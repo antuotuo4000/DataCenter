@@ -1,0 +1,2867 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Estate Atlas · 全球房地产产业图谱</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --paper: #ffffff;
+      --panel: #fcfcfc;
+      --ink: #333333;
+      --muted: #727272;
+      --subtle: #9a9a9a;
+      --line: #dedfdf;
+      --line-strong: #c9cbcc;
+      --accent: #333333;
+      --g-dev: #71899b;
+      --g-industrial: #9b886a;
+      --g-retail: #a89552;
+      --g-specialty: #69927e;
+      --g-capital: #8b86a0;
+      --g-proptech: #6e7e69;
+      --g-supply: #a75f4e;
+      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    #topbar {
+      height: 68px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .view-switcher button {
+      border: 0;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-switcher button.active {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    .inventory-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Explore Bar */
+    #explore-bar {
+      min-height: 46px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .group-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .group-chip:hover {
+      border-color: var(--line-strong);
+      background: #fafafa;
+    }
+    .group-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .search-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 210px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--paper);
+      padding: 0 26px 0 10px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--ink);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--subtle);
+      cursor: pointer;
+      font-size: 13px;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    .listed-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .reset-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Main 3-Pane Workspace */
+    #workspace {
+      height: calc(100vh - 114px);
+      display: grid;
+      grid-template-columns: 31% 1fr 330px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    #workspace[data-layout="network"] {
+      grid-template-columns: 0px 1fr 340px;
+    }
+    #workspace[data-layout="network"] #stage {
+      display: none;
+    }
+    #workspace[data-layout="district"] {
+      grid-template-columns: 1fr 0px 340px;
+    }
+    #workspace[data-layout="district"] #network-panel {
+      display: none;
+    }
+
+    .pane {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pane + .pane {
+      border-left: 1px solid var(--line);
+    }
+
+    .pane-header {
+      height: 40px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(252, 252, 252, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+    .pane-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pane-title strong {
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 6px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .pane-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .mini-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .mini-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Pane 01: 3D Stage */
+    #stage {
+      background: #f4f4f2;
+    }
+    #three-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: grab;
+    }
+    #three-wrap:active { cursor: grabbing; }
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #hotspot-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #hotspot-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 3px 9px 3px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .hotspot-btn:hover {
+      transform: translate(-50%, -50%) scale(1.04);
+      border-color: var(--ink);
+      z-index: 10;
+    }
+    .hotspot-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      z-index: 12;
+    }
+    .hotspot-btn.dimmed {
+      opacity: 0.38;
+    }
+    .hotspot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    #scene-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      z-index: 4;
+      backdrop-filter: blur(4px);
+    }
+    #scene-badge strong { color: var(--ink); }
+
+    #scene-controls {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+    .sc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sc-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 140px;
+    }
+    .sc-slider-wrap label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sc-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    .sc-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      width: 30px;
+      text-align: right;
+    }
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .speed-group button {
+      border: 0;
+      background: var(--paper);
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .speed-group button + button {
+      border-left: 1px solid var(--line);
+    }
+    .speed-group button.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Pane 02: Network Graph */
+    #network-panel {
+      background: var(--bg);
+    }
+    #graph-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-image: radial-gradient(#d7d9da 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+      cursor: grab;
+    }
+    #graph-wrap:active { cursor: grabbing; }
+    #graph-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .graph-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-line {
+      width: 18px;
+      height: 2px;
+      display: inline-block;
+    }
+
+    #relation-popover {
+      position: absolute;
+      max-width: 260px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      z-index: 20;
+      display: none;
+      font-size: 12px;
+    }
+    #relation-popover.visible { display: block; }
+    .rp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rp-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #f0f1f2;
+      color: var(--ink);
+    }
+    .rp-close {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+    }
+    .rp-pair {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .rp-desc {
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    /* Pane 03: Sidebar */
+    #sidebar {
+      background: var(--paper);
+    }
+    #sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+    }
+    .context-banner {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .context-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .context-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .context-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .topic-tab {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .topic-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Selected Company Detail Card */
+    .detail-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+    .dc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dc-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .dc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ticker-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #efefef;
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .dc-summary {
+      font-size: 12px;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.55;
+    }
+    .dc-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .metric-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    .metric-label {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .dc-route {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--paper);
+      border-left: 2px solid var(--ink);
+      padding: 5px 8px;
+      margin-bottom: 10px;
+    }
+    .dc-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .dc-btn {
+      flex: 1;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+    }
+    .dc-btn:hover {
+      border-color: var(--ink);
+    }
+    .dc-btn.primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .dc-relations-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+    .rel-card {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      transition: border-color 0.14s;
+    }
+    .rel-card:hover { border-color: var(--ink); }
+    .rel-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .rel-type {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .rel-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Company List */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .company-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      margin-bottom: 6px;
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .company-row:hover {
+      border-color: var(--line-strong);
+      background: #fafafa;
+    }
+    .company-row.selected {
+      border-color: var(--ink);
+      background: #f4f5f6;
+    }
+    .cr-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .cr-mono {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .cr-info {
+      min-width: 0;
+    }
+    .cr-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cr-meta {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cr-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cmp-mini {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cmp-mini.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Compare Sticky Bar */
+    #compare-bar {
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      padding: 9px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #compare-bar.visible { display: flex; }
+    .cmp-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .cmp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .cmp-chip button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 0;
+    }
+
+    /* Dialog Modals */
+    dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 0;
+      max-width: 760px;
+      width: calc(100vw - 32px);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    }
+    dialog::backdrop {
+      background: rgba(25, 27, 29, 0.35);
+      backdrop-filter: blur(2px);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 16px 18px 20px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .cmp-col {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      background: var(--panel);
+    }
+    .cmp-col h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+    .cmp-row {
+      border-top: 1px solid var(--line);
+      padding: 7px 0;
+      font-size: 12px;
+    }
+    .cmp-row-k {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .source-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1080px) {
+      #workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 38vh 36vh 1fr;
+        overflow-y: auto;
+      }
+      .pane + .pane {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <h1>Real Estate Atlas</h1>
+      <span class="subtitle">全球房地产与不动产产业链交互图谱 · 2026 财报实证版</span>
+    </div>
+    <div class="view-switcher" role="tablist" aria-label="视图切换">
+      <button class="active" data-view="linked">联动视图</button>
+      <button data-view="network">公司全景</button>
+      <button data-view="district">城市街区</button>
+    </div>
+    <div class="inventory-pill" id="inventory-pill">7 环节 · 26 公司 · 26 关系</div>
+  </header>
+
+  <section id="explore-bar">
+    <div class="group-filters" id="group-filters"></div>
+    <div class="search-controls">
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="找公司、股票代码、业务" autocomplete="off" />
+        <button id="search-clear" class="search-clear" title="清除搜索">×</button>
+      </div>
+      <label class="listed-toggle">
+        <input id="listed-only" type="checkbox" />
+        上市相关
+      </label>
+      <button id="reset-all" class="reset-btn">全部</button>
+    </div>
+  </section>
+
+  <main id="workspace" data-layout="linked">
+    <!-- Pane 01: 3D Mixed-Use Urban Real Estate District -->
+    <section id="stage" class="pane">
+      <div class="pane-header">
+        <div class="pane-title">01 / DISTRICT<strong>城市街区剖面模型</strong></div>
+        <div class="pane-actions">
+          <button class="mini-btn active" id="btn-overview">整座街区</button>
+          <button class="mini-btn" id="btn-reset-cam">复位视角</button>
+          <button class="mini-btn" id="btn-front-cam">正面</button>
+        </div>
+      </div>
+      <div id="three-wrap">
+        <canvas id="three-canvas"></canvas>
+        <svg id="hotspot-svg"></svg>
+        <div id="hotspot-layer"></div>
+        <div id="scene-badge">当前聚焦：<strong id="scene-focus-name">整座综合城市街区</strong></div>
+      </div>
+      <div id="scene-controls">
+        <div class="sc-row">
+          <button class="mini-btn" id="btn-cutaway">打开建筑外壳</button>
+          <div class="sc-slider-wrap">
+            <label for="explode-slider">分层展开</label>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+            <span class="sc-val" id="explode-val">0%</span>
+          </div>
+        </div>
+        <div class="sc-row">
+          <button class="mini-btn active" id="btn-play">暂停动效</button>
+          <div class="speed-group" id="speed-group">
+            <button data-speed="0.4">0.4x</button>
+            <button data-speed="1" class="active">1x</button>
+            <button data-speed="2">2x</button>
+          </div>
+          <span style="font-size:11px;color:var(--muted);">拖拽旋转 · 滚轮缩放</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 02: Interactive Company Relationship Graph -->
+    <section id="network-panel" class="pane">
+      <div class="pane-header">
+        <div class="pane-title">02 / GRAPH<strong>产业链与公司关系图谱</strong></div>
+        <div class="pane-actions">
+          <button class="mini-btn active" id="toggle-hub-edges">业务环节</button>
+          <button class="mini-btn active" id="toggle-rel-edges">公司关系</button>
+          <button class="mini-btn" id="btn-fit-graph">适配画布</button>
+        </div>
+      </div>
+      <div id="graph-wrap">
+        <svg id="graph-svg"></svg>
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-line" style="background:#b9bdbd;"></span>环节归属</span>
+          <span class="legend-item"><span class="legend-line" style="background:#555;border-top:1px dashed #555;height:0;"></span>生态合作 / 竞合 / 资本</span>
+          <span class="legend-item"><span style="width:6px;height:6px;border-radius:50%;background:#333;display:inline-block;"></span>已上市</span>
+        </div>
+        <div id="relation-popover">
+          <div class="rp-head">
+            <span class="rp-badge" id="rp-type">合作</span>
+            <button class="rp-close" id="rp-close">×</button>
+          </div>
+          <div class="rp-pair" id="rp-pair"></div>
+          <div class="rp-desc" id="rp-desc"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 03: Contextual Sidebar -->
+    <aside id="sidebar" class="pane">
+      <div class="pane-header">
+        <div class="pane-title">03 / INDEX<strong>环节说明与公司名录</strong></div>
+        <div class="pane-actions">
+          <span id="sidebar-count" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">26 家</span>
+        </div>
+      </div>
+      <div id="sidebar-scroll">
+        <div class="context-banner">
+          <div class="context-eyebrow" id="ctx-eyebrow">GLOBAL REAL ESTATE VALUE CHAIN</div>
+          <h2 class="context-title" id="ctx-title">全球房地产全产业链</h2>
+          <p class="context-desc" id="ctx-desc">点击左侧 3D 城市街区建筑群或中间图谱节点，联动探索住宅开发、物流仓储、商业体验、数字与医养 REITs、资管服务、房产科技及按揭建材全链条。</p>
+        </div>
+        <div class="topic-tabs" id="topic-tabs"></div>
+        <div id="selected-detail"></div>
+        <div class="list-header">
+          <span>筛选结果</span>
+          <span id="list-subcount">26 / 26</span>
+        </div>
+        <div id="company-list"></div>
+      </div>
+      <div id="compare-bar">
+        <div class="cmp-chips" id="cmp-chips"></div>
+        <button class="mini-btn active" id="btn-open-compare">对比</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Company Profile Modal -->
+  <dialog id="profile-modal">
+    <div class="modal-head">
+      <h2 id="pm-title">公司资料</h2>
+      <button class="mini-btn" id="pm-close">关闭</button>
+    </div>
+    <div class="modal-body" id="pm-body"></div>
+  </dialog>
+
+  <!-- Compare Modal -->
+  <dialog id="compare-modal">
+    <div class="modal-head">
+      <h2>公司横向对比（最多 3 家）</h2>
+      <button class="mini-btn" id="cm-close">关闭</button>
+    </div>
+    <div class="modal-body" id="cm-body"></div>
+  </dialog>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. GROUNDED 2026 REAL ESTATE ECOSYSTEM DATASET
+  // =========================================================================
+  const GROUPS = [
+    {
+      id: 'dev',
+      name: '住宅与综合开发',
+      short: '住宅开发',
+      color: '#71899b',
+      scenePart: '住宅塔楼与塔吊工地',
+      desc: '负责土地整备、规模化单户住宅建造及城市综合体开发，现金流受利率周期、土地期权化与交付周转率驱动。',
+      camTarget: [-4.4, 2.5, -2.5],
+      camOffset: [11, 9, 12],
+      hotspotAnchor: [-4.4, 4.9, -2.5],
+      hotspotOffset: [-58, -28]
+    },
+    {
+      id: 'industrial',
+      name: '工业物流与仓储 REITs',
+      short: '物流仓储',
+      color: '#9b886a',
+      scenePart: '高标物流园与自助仓储',
+      desc: '持有并运营现代电商履约仓、冷链节点与城市自助仓储设施，核心指标为出租率、同店 NOI 增速与租金重置空间。',
+      camTarget: [4.6, 1.4, -3.4],
+      camOffset: [12, 9, 11],
+      hotspotAnchor: [4.6, 2.7, -3.4],
+      hotspotOffset: [46, -24]
+    },
+    {
+      id: 'retail',
+      name: '商业零售与体验地产',
+      short: '商业零售',
+      color: '#a89552',
+      scenePart: '购物中心与净租赁街区',
+      desc: '覆盖头部区域购物中心、奥莱、三净租赁（NNN）单租户物业及文旅体验资产，依靠高坪效租户与长租约锁定现金流。',
+      camTarget: [-3.9, 1.3, 3.3],
+      camOffset: [11, 8.5, 12],
+      hotspotAnchor: [-3.9, 2.5, 3.3],
+      hotspotOffset: [-52, 26]
+    },
+    {
+      id: 'specialty',
+      name: '数字基建与医养特种 REITs',
+      short: '特种 REITs',
+      color: '#69927e',
+      scenePart: '通信铁塔、数据中心与康养院',
+      desc: '受益于 AI 算力扩张、5G 覆盖与老龄化刚需的高景气细分不动产，包含通信铁塔、互联数据中心及高端康养社区。',
+      camTarget: [4.3, 2.4, 2.8],
+      camOffset: [12, 9.5, 11],
+      hotspotAnchor: [4.3, 4.7, 2.8],
+      hotspotOffset: [52, 22]
+    },
+    {
+      id: 'capital',
+      name: '商业服务与不动产资管',
+      short: '资管服务',
+      color: '#8b86a0',
+      scenePart: '甲级写字楼与资管中心',
+      desc: '连接机构资本与全球商业物业的核心枢纽，涵盖租赁代理、资本市场顾问、设施管理以及万亿级私募不动产基金。',
+      camTarget: [0.0, 3.2, -0.4],
+      camOffset: [12, 10, 12],
+      hotspotAnchor: [0.0, 6.4, -0.4],
+      hotspotOffset: [4, -34]
+    },
+    {
+      id: 'proptech',
+      name: '房产科技与交易平台',
+      short: '房产科技',
+      color: '#6e7e69',
+      scenePart: '数字交易环与短租网络',
+      desc: '通过商办大数据、住宅挂牌流量、AI 房源撮合与全球短租生态重构不动产信息透明度与交易效率。',
+      camTarget: [0.0, 5.1, 0.2],
+      camOffset: [13, 10.5, 13],
+      hotspotAnchor: [-0.2, 5.2, 2.3],
+      hotspotOffset: [-6, 8]
+    },
+    {
+      id: 'supply',
+      name: '按揭金融与建造供应链',
+      short: '按揭建材',
+      color: '#a75f4e',
+      scenePart: 'BIM 设计室、建材枢纽与按揭馆',
+      desc: '支撑房产全生命周期的上游软件与实体供给，包括数字按揭放款与贷款服务、AEC/BIM 设计软件及家装涂料流通。',
+      camTarget: [-0.2, 1.2, 4.9],
+      camOffset: [11, 8, 12],
+      hotspotAnchor: [-0.2, 2.3, 4.9],
+      hotspotOffset: [12, 34]
+    }
+  ];
+
+  const TOPICS = [
+    { id: 'scale_homebuilders', group: 'dev', name: '规模化住宅开发' },
+    { id: 'luxury_mixed_dev', group: 'dev', name: '高端住宅与综合体' },
+    { id: 'logistics_reits', group: 'industrial', name: '现代物流园 REITs' },
+    { id: 'self_storage', group: 'industrial', name: '自助仓储运营' },
+    { id: 'malls_outlets', group: 'retail', name: '核心购物中心与奥莱' },
+    { id: 'net_lease_exp', group: 'retail', name: '净租赁与体验地产' },
+    { id: 'digital_reits', group: 'specialty', name: '数据中心与通信铁塔' },
+    { id: 'healthcare_reits', group: 'specialty', name: '康养与医疗不动产' },
+    { id: 'cre_services', group: 'capital', name: '商办代理与设施管理' },
+    { id: 'real_estate_pe', group: 'capital', name: '私募不动产与另类资管' },
+    { id: 'cre_data_listing', group: 'proptech', name: '商办数据与住宅挂牌' },
+    { id: 'short_term_broker', group: 'proptech', name: '短租生态与居住服务' },
+    { id: 'mortgage_fintech', group: 'supply', name: '数字按揭与贷款服务' },
+    { id: 'bim_materials', group: 'supply', name: 'BIM 软件与建材涂料' }
+  ];
+
+  const COMPANIES = [
+    // 1. dev
+    {
+      id: 'dhi', name: 'D.R. Horton', cn: '霍顿房屋', mono: 'DHI', group: 'dev', topic: 'scale_homebuilders',
+      listed: true, ticker: 'NYSE: DHI', hq: '美国·德克萨斯',
+      m1Label: 'FY26 合并营收', m1Val: '$33.0B', m2Label: 'FY26 房屋交付', m2Val: '84,202 套',
+      summary: '全美销量最大的住宅开发商。FY2026（截至2026年9月）实现住宅销售营收306亿美元、净利润29亿美元（摊薄EPS 10.11美元）与35亿美元经营现金流，并运营租售型住宅及 Forestar 土地开发平台。',
+      route: '轻资产土地期权 + 高周转刚需住宅 + 自建租赁社区',
+      sourceTitle: 'D.R. Horton FY2026 Q4 & Full-Year Earnings Release',
+      sourceUrl: 'https://investor.drhorton.com/~/media/Files/D/D-R-Horton-IR/press-release/dhi-q4-2026-earnings-release.pdf'
+    },
+    {
+      id: 'len', name: 'Lennar', cn: '莱纳房屋', mono: 'LEN', group: 'dev', topic: 'scale_homebuilders',
+      listed: true, ticker: 'NYSE: LEN', hq: '美国·佛罗里达',
+      m1Label: 'Q3 FY26 营收', m1Val: '$8.0B', m2Label: '单季交付 / 毛利率', m2Val: '20,840 套 / 15.8%',
+      summary: '北美核心规模化住宅建造商，通过精准定价与按揭利率补贴维持交付节奏。2026财年Q3实现营收80亿美元、积压订单63亿美元（16,857套），房屋建造债务资本比低至16.6%。',
+      route: '标准化制造节拍 + 金融服务配套 + 轻资产土地剥离',
+      sourceTitle: 'Lennar Q3 FY2026 Financial Results',
+      sourceUrl: 'https://investors.lennar.com/press-releases/2026/09-16-2026-213038087'
+    },
+    {
+      id: 'phm', name: 'PulteGroup', cn: '普尔特集团', mono: 'PHM', group: 'dev', topic: 'scale_homebuilders',
+      listed: true, ticker: 'NYSE: PHM', hq: '美国·佐治亚',
+      m1Label: 'Q3 2026 住宅营收', m1Val: '$3.9B', m2Label: '住宅毛利率', m2Val: '24.8%',
+      summary: '主打改善型与活跃长者（Del Webb）社区的美国头部房企。2026年Q3交付6,876套住宅、净利润4.76亿美元，期末积压订单10,298套（货值64亿美元，同比增3%），季度回购3.5亿美元。',
+      route: '多品牌细分客群 + 高毛利改善产品 + 稳健股东回报',
+      sourceTitle: 'PulteGroup Q3 2026 Financial Results',
+      sourceUrl: 'https://newsroom.pultegroup.com/273672-pultegroup-reports-third-quarter-2026-financial-results/'
+    },
+    {
+      id: 'tol', name: 'Toll Brothers', cn: '托尔兄弟', mono: 'TOL', group: 'dev', topic: 'luxury_mixed_dev',
+      listed: true, ticker: 'NYSE: TOL', hq: '美国·宾夕法尼亚',
+      m1Label: 'FY26 豪宅营收', m1Val: '$10.57B', m2Label: '调整后毛利率', m2Val: '25.8%',
+      summary: '美国豪华住宅开发龙头，客群以高净值与全款/低杠杆改善买家为主。FY2026住宅销售营收105.7亿美元，平均售价约101万美元，期末净负债资本比仅10.9%，全年向股东返还8.06亿美元。',
+      route: '高净值定制豪宅 + 优越学区土储 + 强资产负债表',
+      sourceTitle: 'Toll Brothers FY2026 Results Analysis',
+      sourceUrl: 'https://www.openbookanalytics.com/news/insights/toll-brothers-tol-stock-analysis-latest-results-earnings-share-price-2026'
+    },
+    {
+      id: 'shkp', name: 'Sun Hung Kai Properties', cn: '新鸿基地产', mono: 'SHKP', group: 'dev', topic: 'luxury_mixed_dev',
+      listed: true, ticker: 'HKEX: 0016', hq: '中国香港',
+      m1Label: 'FY25/26 集团营收', m1Val: 'HK$941.9亿', m2Label: '基础盈利', m2Val: 'HK$228.5亿',
+      summary: '亚太标杆综合地产发展商，以香港及大湾区铁路上盖综合体、甲级商办（ICC/IFC）与高端商场著称。2025/26财年营收同比增18.2%，物业销售收入541.91亿港元，全年派息增至每股3.91港元。',
+      route: 'TOD 铁路上盖综合开发 + 顶级收租物业双轮驱动',
+      sourceTitle: 'Sun Hung Kai Properties 2025/26 Annual Results',
+      sourceUrl: 'https://www.shkp.com/Content/Uploads/FinReports/SHKPAR_EN_2025_26.pdf'
+    },
+
+    // 2. industrial
+    {
+      id: 'pld', name: 'Prologis', cn: '普洛斯', mono: 'PLD', group: 'industrial', topic: 'logistics_reits',
+      listed: true, ticker: 'NYSE: PLD', hq: '美国·加州',
+      m1Label: 'Q3 2026 Core FFO', m1Val: '$1.60/股', m2Label: '期末出租率 / NOI', m2Val: '95.6% / +5.9%',
+      summary: '全球最大的现代物流不动产 REIT。2026年Q3新签租约5,590万平方英尺，同店现金NOI增长5.9%，加权平均债务利率仅3.3%；全年Core FFO指引6.22–6.30美元，并加速向物流园数据中心电力转化。',
+      route: '消费门户高标仓 + 战略资本管理 + 园区能源与算力升级',
+      sourceTitle: 'Prologis Q3 2026 Financial Results',
+      sourceUrl: 'https://ir.prologis.com/news-events/press-releases/detail/1055/prologis-reports-third-quarter-2026-results'
+    },
+    {
+      id: 'psa', name: 'Public Storage', cn: '公共存储', mono: 'PSA', group: 'industrial', topic: 'self_storage',
+      listed: true, ticker: 'NYSE: PSA', hq: '美国·加州',
+      m1Label: 'Q3 2026 Core FFO', m1Val: '$4.34/股', m2Label: '全年 FFO 指引', m2Val: '$16.90–$17.10',
+      summary: '全球自助仓储 REIT 龙头，依托 PS Next 数字化定价与运营平台提升利润率。2026年Q3新迁入租金同比上涨9%（创2022年Q2以来最强），正整合 NSA 与加拿大资产组合，净负债/EBITDA 仅3.4倍。',
+      route: '高密度城市自助仓 + 数字化动态定价 + 租户保险增值',
+      sourceTitle: 'Public Storage Q3 2026 Earnings Call & Guidance',
+      sourceUrl: 'https://www.tradingkey.com/news/transcripts/262243932-tradingkey'
+    },
+
+    // 3. retail
+    {
+      id: 'spg', name: 'Simon Property Group', cn: '西蒙地产', mono: 'SPG', group: 'retail', topic: 'malls_outlets',
+      listed: true, ticker: 'NYSE: SPG', hq: '美国·印第安纳',
+      m1Label: 'Q3 2026 总营收', m1Val: '$1.815B', m2Label: '租户坪效 (TTM)', m2Val: '$852/sqft (+14.8%)',
+      summary: '全球顶级购物中心与 Premium Outlets 运营商。2026年前9个月FFO达34.64亿美元（每股9.12美元），美国物业NOI增长6.6%，基础租金同比涨6.1%，上调全年不动产FFO指引至13.30–13.40美元。',
+      route: 'A 级核心购物中心 + 奥特莱斯 + 约90亿美元充裕流动性',
+      sourceTitle: 'Simon Property Group Q3 2026 Results',
+      sourceUrl: 'https://investors.simon.com/news-releases/news-release-details/simonr-reports-third-quarter-2026-results-increases-guidance'
+    },
+    {
+      id: 'o', name: 'Realty Income', cn: '不动产收益信托', mono: 'O', group: 'retail', topic: 'net_lease_exp',
+      listed: true, ticker: 'NYSE: O', hq: '美国·加州',
+      m1Label: 'Q3 2026 总营收', m1Val: '$1.622B', m2Label: 'Q3 AFFO / 股', m2Val: '$1.12 (+3.7%)',
+      summary: '以“月度派息公司”闻名的全球三净租赁（NNN）巨头，横跨欧美零售、工业与数据中心资产。2026年Q3新增投资中工业占57.3%、零售占31.0%、数据中心占11.7%，欧洲初始现金收益率达7.1%。',
+      route: '长期三净租赁合约 + 欧美跨区域配置 + 稳健月度股息',
+      sourceTitle: 'Realty Income Q3 2026 Operating Results',
+      sourceUrl: 'https://www.realtyincome.com/investors/press-releases/realty-income-announces-operating-results-three-and-nine-months-ended-4'
+    },
+    {
+      id: 'vici', name: 'VICI Properties', cn: '维西体验地产', mono: 'VICI', group: 'retail', topic: 'net_lease_exp',
+      listed: true, ticker: 'NYSE: VICI', hq: '美国·纽约',
+      m1Label: 'Q3 2026 总营收', m1Val: '$1.1B (+5.8%)', m2Label: '全年 AFFO 指引', m2Val: '$2.47–$2.48/股',
+      summary: '专注拉斯维加斯大道地标度假村、综合娱乐场与体验式文旅不动产的体验型 REIT。2026年Q3 AFFO达6.85亿美元（同比增7.5%），季度派息上调至0.46美元，拥有超长期通胀挂钩租约。',
+      route: '稀缺地标体验资产 + 超长期净租赁 + 通胀挂钩租金递增',
+      sourceTitle: 'VICI Properties Q3 2026 Results',
+      sourceUrl: 'https://investors.viciproperties.com/news-releases/news-release-details/vici-properties-inc-announces-third-quarter-2026-results'
+    },
+
+    // 4. specialty
+    {
+      id: 'well', name: 'Welltower', cn: '惠尔托医养', mono: 'WELL', group: 'specialty', topic: 'healthcare_reits',
+      listed: true, ticker: 'NYSE: WELL', hq: '美国·俄亥俄',
+      m1Label: 'Q3 2026 营收增速', m1Val: '+38% YoY', m2Label: 'SHOP 同店 NOI', m2Val: '+21% YoY',
+      summary: '全球最大的康养与医疗健康不动产 REIT。2026年Q3标准化FFO达1.67美元（+24.6%），康养运营组合（SHOP）连续16季同店NOI增速超20%、利润率达31.7%；2026年已完成/宣布210亿美元高回报收购。',
+      route: '银发经济刚需康养 + 数据驱动运营赋能 + 场外精准并购',
+      sourceTitle: 'Welltower Q3 2026 Earnings Release',
+      sourceUrl: 'https://welltower.com/investors/press-release-details/?id=811'
+    },
+    {
+      id: 'amt', name: 'American Tower', cn: '美国电塔', mono: 'AMT', group: 'specialty', topic: 'digital_reits',
+      listed: true, ticker: 'NYSE: AMT', hq: '美国·马萨诸塞',
+      m1Label: '市值规模 (2026.12)', m1Val: '~$84.3B', m2Label: '2026E FFO / 营收', m2Val: '$10.61 / $11.05B',
+      summary: '全球通信铁塔与边缘数字基础设施 REIT 龙头，通过多租户共享单座铁塔实现高边际利润，并通过 CoreSite 平台布局互联数据中心，承接 5G 与低时延边缘计算网络需求。',
+      route: '多租户通信铁塔共享 + CoreSite 边缘互联数据中心',
+      sourceTitle: 'American Tower 2026 Forecast & Consensus',
+      sourceUrl: 'https://www.gngresearch.com/stock/AMT/forecast/'
+    },
+    {
+      id: 'eqix', name: 'Equinix', cn: '易昆尼克斯', mono: 'EQIX', group: 'specialty', topic: 'digital_reits',
+      listed: true, ticker: 'NASDAQ: EQIX', hq: '美国·加州',
+      m1Label: '2026 营收指引', m1Val: '$10.21–$10.29B', m2Label: '调整后 EBITDA', m2Val: '>$5.2B',
+      summary: '全球零售托管与网络互联数据中心 REIT 霸主。受益于企业 AI 推理部署与云互联需求激增，公司上调2026全年营收指引至102.1–102.9亿美元（同比增11%–12%），EBITDA 突破52亿美元。',
+      route: '高密度网络互联生态 + xScale 超大规模算力园区',
+      sourceTitle: 'Equinix 2026 Guidance & AI Infrastructure Update',
+      sourceUrl: 'https://www.kucoin.com/news/flash/5-data-center-stocks-to-watch-in-2026-amid-ai-infrastructure-growth'
+    },
+    {
+      id: 'dlr', name: 'Digital Realty', cn: '数字房产信托', mono: 'DLR', group: 'specialty', topic: 'digital_reits',
+      listed: true, ticker: 'NYSE: DLR', hq: '美国·德克萨斯',
+      m1Label: '核心驱动', m1Val: 'AI / 云批发租赁', m2Label: '2026 FFO 指引', m2Val: '全年上调',
+      summary: '全球领先的超大规模与企业级数据中心 REIT，通过 PlatformDIGITAL 服务全球云厂商与 AI 模型训练集群；2026年受高功率算力机房签约旺盛推动上调全年 FFO 预期。',
+      route: '超大规模算力园区开发 + 机构合资资本循环',
+      sourceTitle: 'Digital Realty 2026 FFO Outlook',
+      sourceUrl: 'https://www.kucoin.com/news/flash/5-data-center-stocks-to-watch-in-2026-amid-ai-infrastructure-growth'
+    },
+
+    // 5. capital
+    {
+      id: 'cbre', name: 'CBRE Group', cn: '世邦魏理仕', mono: 'CBRE', group: 'capital', topic: 'cre_services',
+      listed: true, ticker: 'NYSE: CBRE', hq: '美国·德克萨斯',
+      m1Label: 'Q3 2026 营收', m1Val: '$11.5B (+13%)', m2Label: '资管 AUM / 贷款服务', m2Val: '>$155B / >$500B',
+      summary: '全球规模最大的商业地产服务与投资公司。2026年Q3核心EPS大增28%至2.05美元，全球大宗交易营收同比增28%（美国+37%），基础设施服务TTM营收达45亿美元（+50%），开发管线296亿美元。',
+      route: '交易租赁代理 + 全球设施管理 + 商业地产贷款与开发',
+      sourceTitle: 'CBRE Group Q3 2026 Financial Results',
+      sourceUrl: 'https://ir.cbre.com/press-releases/detail/271/cbre-group-inc-reports-financial-results-for-q3-2026'
+    },
+    {
+      id: 'jll', name: 'JLL', cn: '仲量联行', mono: 'JLL', group: 'capital', topic: 'cre_services',
+      listed: true, ticker: 'NYSE: JLL', hq: '美国·伊利诺伊',
+      m1Label: 'Q3 2026 营收', m1Val: '$7.3B (+12%)', m2Label: '租赁咨询 / 资本市场', m2Val: '+27% / +21%',
+      summary: '全球商业地产专业服务巨头。2026年Q3受美国工业、甲级办公与数据中心租赁加速带动，租赁咨询营收飙升27%，调整后EBITDA增33%至4.60亿美元，全年股票回购规模将突破10亿美元。',
+      route: '商办租赁与资本市场顾问 + 工作场所管理 + LaSalle 资管',
+      sourceTitle: 'JLL Q3 2026 Financial Results',
+      sourceUrl: 'https://ir.jll.com/news-releases/press-release-details/2026/JLL-Reports-Financial-Results-for-Third-Quarter-2026/default.aspx'
+    },
+    {
+      id: 'bx', name: 'Blackstone', cn: '黑石集团', mono: 'BX', group: 'capital', topic: 'real_estate_pe',
+      listed: true, ticker: 'NYSE: BX', hq: '美国·纽约',
+      m1Label: 'Q3 2026 总 AUM', m1Val: '$1.368T', m2Label: 'Q3 可分配盈利 DE', m2Val: '$1.7B ($1.32/股)',
+      summary: '全球最大的私募不动产与另类资产管理巨头，重仓物流、数据中心与租赁住房。2026年Q3费用相关收益（FRE）达16亿美元，旗舰非上市信托 BREIT 实现连续21个月正回报，亚洲地产基金12个月增值24%。',
+      route: '永续资本工具 (BREIT) + 全球机会型地产基金 + 数据中心平台',
+      sourceTitle: 'Blackstone Q3 2026 Earnings Press Release',
+      sourceUrl: 'https://s23.q4cdn.com/714267708/files/content_files/Blackstone3Q26EarningsPressRelease.pdf'
+    },
+    {
+      id: 'bn', name: 'Brookfield', cn: '博枫集团', mono: 'BN', group: 'capital', topic: 'real_estate_pe',
+      listed: true, ticker: 'NYSE: BN', hq: '加拿大·多伦多',
+      m1Label: 'Q3 2026 合并营收', m1Val: '$20.69B', m2Label: '收费资本 AUM', m2Val: '$682B (+13%)',
+      summary: '全球顶级实物资产与核心不动产投资集团，横跨顶级办公、商业零售、基础设施与能源转型。2026年Q3合并净利润19.14亿美元，LTM可分配盈利64亿美元，旗下资管平台季度DE达7.55亿美元。',
+      route: '核心实物资产运营 + 保险永续资金 + 全球不动产与基建基金',
+      sourceTitle: 'Brookfield Corporation Q3 2026 Results',
+      sourceUrl: 'https://bn.brookfield.com/press-releases/brookfield-corporation-reports-16-increase-earnings'
+    },
+
+    // 6. proptech
+    {
+      id: 'csgp', name: 'CoStar Group', cn: '科斯塔集团', mono: 'CSGP', group: 'proptech', topic: 'cre_data_listing',
+      listed: true, ticker: 'NASDAQ: CSGP', hq: '美国·弗吉尼亚',
+      m1Label: 'Q3 2026 营收', m1Val: '$952M (+14%)', m2Label: '调整后 EBITDA', m2Val: '$229M (翻倍)',
+      summary: '全球商业地产数据基础设施与线上市场霸主，旗下拥有 CoStar、LoopNet、Apartments.com 与 Homes.com。2026年Q3商办营收4.92亿美元、住宅4.60亿美元（+23%），并收购 Zonda 及拟购航拍数据商 Vexcel。',
+      route: '独家商办数据库订阅 + 高频租赁/买卖门户 + 地理航拍资产',
+      sourceTitle: 'CoStar Group Q3 2026 Record Revenue Release',
+      sourceUrl: 'https://investors.costargroup.com/news-releases/news-release-details/costar-group-reports-record-third-quarter-revenue-952-million'
+    },
+    {
+      id: 'zg', name: 'Zillow Group', cn: '齐洛集团', mono: 'ZG', group: 'proptech', topic: 'cre_data_listing',
+      listed: true, ticker: 'NASDAQ: ZG', hq: '美国·华盛顿州',
+      m1Label: 'Q3 2026 营收', m1Val: '$724M (+7%)', m2Label: '月活独立用户', m2Val: '2.15 亿 (77%份额)',
+      summary: '美国住宅房产搜索超级入口，Q3 2026访问量达23亿次。正从纯广告流量向“住房超级应用”转型：租赁营收增26%至2.20亿美元（多户公寓+35%），按揭营收增32%（购房放款20亿美元，+55%）。',
+      route: '国民级住宅流量入口 + 经纪人线索分发 + 租赁与自营按揭闭环',
+      sourceTitle: 'Zillow Group Q3 2026 Financial Results',
+      sourceUrl: 'https://investors.zillowgroup.com/news-and-events/news/news-details/2026/Zillow-Group-Reports-Third-Quarter-2026-Financial-Results/default.aspx'
+    },
+    {
+      id: 'abnb', name: 'Airbnb', cn: '爱彼迎', mono: 'ABNB', group: 'proptech', topic: 'short_term_broker',
+      listed: true, ticker: 'NASDAQ: ABNB', hq: '美国·加州',
+      m1Label: 'Q3 2026 营收', m1Val: '$4.9B (+19%)', m2Label: '总预订额 GBV', m2Val: '$27.7B (+21%)',
+      summary: '全球非标住宿与短租不动产变现平台。2026年Q3间夜与席位预订达1.55亿（+16%），调整后EBITDA达25亿美元（利润率52%），并通过 AI 原生客服将单笔预订支持成本压降超17%，全面拓展酒店与体验服务。',
+      route: '全球闲置房源网络效应 + 单一15.5%服务费率 + AI 原生运营',
+      sourceTitle: 'Airbnb Q3 2026 Financial Results',
+      sourceUrl: 'https://news.airbnb.com/airbnb-q3-2026-financial-results'
+    },
+    {
+      id: 'beke', name: 'KE Holdings', cn: '贝壳找房', mono: 'BEKE', group: 'proptech', topic: 'short_term_broker',
+      listed: true, ticker: 'NYSE: BEKE', hq: '中国·北京',
+      m1Label: 'Q3 2026 净营收', m1Val: '¥210 亿元', m2Label: 'Q3 净利润变动', m2Val: '+193.9% YoY',
+      summary: '中国领先的线上线下一体化房产交易与居住服务平台，通过 ACN 经纪人合作网络与真房源楼盘字典重构存量房交易效率，2026年Q3净营收超市场一致预期且盈利能力显著修复，延伸家装家居与省心租业务。',
+      route: '楼盘字典真房源 + ACN 跨店合作网络 + “一体三翼”家装租赁',
+      sourceTitle: '贝壳 2026 年第三季度业绩报道',
+      sourceUrl: 'https://news.qq.com/rain/a/20261117A040XD00'
+    },
+
+    // 7. supply
+    {
+      id: 'rkt', name: 'Rocket Companies', cn: '火箭按揭', mono: 'RKT', group: 'supply', topic: 'mortgage_fintech',
+      listed: true, ticker: 'NYSE: RKT', hq: '美国·密歇根',
+      m1Label: 'Q3 2026 净营收', m1Val: '$3.28B', m2Label: '单季放款 / 服务盘', m2Val: '$43.6B / $2.0T',
+      summary: '全美领先的数字化按揭贷款与住房金融平台。2026年Q3重返GAAP盈利（净利7.09亿美元，调整后EBITDA 7.48亿美元），闭环放款436亿美元，管理着行业规模领先的2.0万亿美元（910万笔）按揭服务组合。',
+      route: '全流程数字化审批 + 2万亿美元 MSR 客户再融资复购飞轮',
+      sourceTitle: 'Rocket Companies Q3 2026 Results',
+      sourceUrl: 'https://ir.rocketcompanies.com/news-and-events/press-releases/press-release-details/2026/Rocket-Companies-Announces-Third-Quarter-2026-Results/default.aspx'
+    },
+    {
+      id: 'adsk', name: 'Autodesk', cn: '欧特克', mono: 'ADSK', group: 'supply', topic: 'bim_materials',
+      listed: true, ticker: 'NASDAQ: ADSK', hq: '美国·加州',
+      m1Label: 'Q3 FY27 营收', m1Val: '$2.16B (+17%)', m2Label: 'AEC 建筑产品线', m2Val: '$1.097B (+19%)',
+      summary: '全球建筑、工程与施工（AEC）BIM 软件绝对标准制定者（Revit / AutoCAD / Construction Cloud）。2026年Q3 FY27 AEC板块营收破10.97亿美元，AI 自动出图与施工云协作驱动全年自由现金流指引达27.3亿美元。',
+      route: 'BIM 建筑数字孪生标准 + 施工全周期云协作 + Agentic AI 设计',
+      sourceTitle: 'Autodesk Q3 FY2027 Results',
+      sourceUrl: 'https://investors.autodesk.com/news-releases/news-release-details/autodesk-inc-announces-fiscal-2027-third-quarter-results'
+    },
+    {
+      id: 'hd', name: 'The Home Depot', cn: '家得宝', mono: 'HD', group: 'supply', topic: 'bim_materials',
+      listed: true, ticker: 'NYSE: HD', hq: '美国·佐治亚',
+      m1Label: 'Q3 FY26 销售额', m1Val: '$43.4B (+4.9%)', m2Label: 'Q3 净利润', m2Val: '$3.7B',
+      summary: '全球最大的建材零售与专业承包商（Pro）供应链枢纽。2026财年Q3实现销售额434亿美元、同店销售增长2.2%，同时服务存量房 DIY 翻新市场与大型商业/住宅建造承包商采购。',
+      route: '全美建材仓储零售网 + Pro 专业承包商 B2B 供应链整合',
+      sourceTitle: 'The Home Depot Q3 FY2026 Earnings Analysis',
+      sourceUrl: 'https://www.smartkarma.com/insights/home-depot-s-43-4-billion-quarter-can-sales-growth-outrun-a-squeeze-on-margins'
+    },
+    {
+      id: 'shw', name: 'Sherwin-Williams', cn: '宣伟涂料', mono: 'SHW', group: 'supply', topic: 'bim_materials',
+      listed: true, ticker: 'NYSE: SHW', hq: '美国·俄亥俄',
+      m1Label: 'Q3 2026 净销售额', m1Val: '$6.86B (+7.9%)', m2Label: '涂料门店集团营收', m2Val: '$4.02B',
+      summary: '全球建筑与工业涂料龙头，依托北美数千家直营专业涂料门店深度绑定住宅开发商与翻新承包商。2026年Q3实现净销售额68.6亿美元、EBITDA 13.9亿美元，门店同店销售增长3.9%。',
+      route: '直营专业门店渠道 + 住宅新建与存量重涂双场景渗透',
+      sourceTitle: 'Sherwin-Williams Q3 2026 Financial Results',
+      sourceUrl: 'https://investors.sherwin-williams.com/press-releases/press-release-details/2026/The-Sherwin-Williams-Company-Reports-2026-Third-Quarter-Financial-Results/default.aspx'
+    }
+  ];
+
+  const RELATIONS = [
+    { from: 'dhi', to: 'len', type: '竞合', note: '美国前两大单户住宅开发商，在太阳带与刚需市场展开土地期权与交付周转竞争。' },
+    { from: 'dhi', to: 'shw', type: '供应', note: '大规模新建住宅交付高度依赖宣伟等建筑涂料与直营门店配送网络。' },
+    { from: 'len', to: 'hd', type: '供应', note: '家得宝 Pro 专业承包商供应链为规模化住宅建造及交付后家装提供核心建材。' },
+    { from: 'phm', to: 'tol', type: '竞合', note: '在改善型及高端社区开发领域形成差异化错位竞争，均维持24%以上高毛利率。' },
+    { from: 'adsk', to: 'shkp', type: '软件', note: '大型铁路上盖综合体与甲级商办采用 Autodesk BIM/Revit 进行全周期建筑设计与施工协同。' },
+    { from: 'adsk', to: 'pld', type: '软件', note: '标准化高标物流园与数据中心改造依赖 AEC 建筑云平台缩短设计与施工工期。' },
+    { from: 'pld', to: 'cbre', type: '代理', note: 'CBRE 2026年Q3美国工业租赁大增16%，是 Prologis 等物流 REITs 的核心租赁与大宗交易顾问。' },
+    { from: 'pld', to: 'bx', type: '竞合', note: '同为全球现代物流仓核心持有方，在核心城市门户工业资产定价与并购中互为标杆。' },
+    { from: 'pld', to: 'dlr', type: '转型', note: 'Prologis 正将具备电力接入优势的物流园区转化为数据中心，与数字房产信托形成算力基础设施交集。' },
+    { from: 'o', to: 'dlr', type: '合资', note: 'Realty Income 2026年新增投资中11.7%配置数据中心，并通过合资开发切入超大规模数字不动产。' },
+    { from: 'o', to: 'spg', type: '互补', note: '分别代表单租户三净租赁（NNN）与核心区域购物中心两大商业零售不动产范式。' },
+    { from: 'vici', to: 'bx', type: '交易', note: '黑石与 VICI 在拉斯维加斯等顶级体验式文旅度假村产权交易与售后回租中深度联动。' },
+    { from: 'eqix', to: 'dlr', type: '竞合', note: '全球前两大上市数据中心 REITs，分别主导网络互联托管与超大规模算力园区市场。' },
+    { from: 'eqix', to: 'amt', type: '互联', note: '美国电塔旗下 CoreSite 与 Equinix 共同构建云厂商、5G 通信与边缘计算的物理互联层。' },
+    { from: 'well', to: 'cbre', type: '顾问', note: 'Welltower 2026年落地210亿美元康养收购，高度联动商业地产估值、融资与设施管理生态。' },
+    { from: 'cbre', to: 'jll', type: '竞合', note: '全球商业地产服务双寡头，在甲级写字楼租赁、资本市场顾问及跨国企业设施管理全面竞争。' },
+    { from: 'cbre', to: 'csgp', type: '数据', note: 'CBRE 经纪与估值团队广泛使用 CoStar / LoopNet 商办数据库进行租金基准与空置率分析。' },
+    { from: 'jll', to: 'bn', type: '服务', note: 'JLL 为博枫等全球核心办公与综合体资产持有方提供租赁代理与资管顾问服务。' },
+    { from: 'bx', to: 'bn', type: '竞合', note: '全球另类不动产资管双雄，合计管理超2万亿美元级实物与私募资本，角逐全球核心资产。' },
+    { from: 'csgp', to: 'zg', type: '竞合', note: 'CoStar 旗下 Homes.com 与 Apartments.com 正与 Zillow 在美国住宅挂牌与公寓租赁流量正面交锋。' },
+    { from: 'zg', to: 'rkt', type: '金融', note: 'Zillow 自营按揭与 Rocket Companies 共同竞争美国购房者的数字化按揭转化与再融资入口。' },
+    { from: 'rkt', to: 'dhi', type: '金融', note: '住宅开发商自建金融部门与 Rocket 等独立数字按揭巨头共同决定新房与二手房购买力。' },
+    { from: 'abnb', to: 'zg', type: '生态', note: '分别主导短租旅居与长租买卖两端，共同影响住宅资产的租金收益率与流动性定价。' },
+    { from: 'beke', to: 'zg', type: '对标', note: '中美两大居住服务平台，分别以重度线下 ACN 闭环与轻资产流量分发演化出不同商业模型。' },
+    { from: 'hd', to: 'shw', type: '渠道', note: '共同服务存量房翻新与新建住宅产业链，分别掌握综合建材零售与专业涂料直营两大渠道。' },
+    { from: 'psa', to: 'bx', type: '资本', note: '自助仓储与私募不动产基金在周期底部加速并购整合区域性仓储资产包。' }
+  ];
+
+  // =========================================================================
+  // 2. APPLICATION STATE
+  // =========================================================================
+  const state = {
+    layout: 'linked',        // linked | network | district
+    groupId: null,           // null or group id
+    topicId: null,           // null or topic id
+    companyId: null,         // null or company id
+    search: '',
+    listedOnly: false,
+    showHubEdges: true,
+    showRelEdges: true,
+    cutaway: false,
+    explode: 0,
+    playing: true,
+    speed: 1,
+    compareIds: []
+  };
+
+  const groupMap = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+  const topicMap = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const companyMap = Object.fromEntries(COMPANIES.map(c => [c.id, c]));
+
+  function getFilteredCompanies() {
+    const q = state.search.trim().toLowerCase();
+    return COMPANIES.filter(c => {
+      if (state.groupId && c.group !== state.groupId) return false;
+      if (state.topicId && c.topic !== state.topicId) return false;
+      if (state.listedOnly && !c.listed) return false;
+      if (q) {
+        const hay = `${c.name} ${c.cn} ${c.ticker} ${c.hq} ${c.summary} ${c.route} ${groupMap[c.group].name} ${topicMap[c.topic].name}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function getCompanyRelations(cid) {
+    return RELATIONS.filter(r => r.from === cid || r.to === cid).map(r => ({
+      ...r,
+      otherId: r.from === cid ? r.to : r.from
+    }));
+  }
+
+  // =========================================================================
+  // 3. THREE.JS 3D MIXED-USE URBAN REAL ESTATE DISTRICT MAQUETTE
+  // =========================================================================
+  class DistrictScene {
+    constructor(canvas, wrapEl, svgEl, hotspotLayer) {
+      this.canvas = canvas;
+      this.wrap = wrapEl;
+      this.svg = svgEl;
+      this.hotspotLayer = hotspotLayer;
+      this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      this.scene = new THREE.Scene();
+      this.scene.background = new THREE.Color(0xf4f4f2);
+
+      this.frustumSpan = 21;
+      this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+      this.target = new THREE.Vector3(0, 1.5, 0.4);
+      this.desiredTarget = this.target.clone();
+      this.spherical = new THREE.Spherical(28, Math.PI * 0.34, Math.PI * 0.24);
+      this.desiredSpherical = this.spherical.clone();
+      this.zoomFactor = 1.0;
+      this.desiredZoom = 1.0;
+
+      this.root = new THREE.Group();
+      this.scene.add(this.root);
+
+      this.groupNodes = {};
+      this.shellMeshes = [];
+      this.interiorMeshes = [];
+      this.animatedItems = [];
+      this.focusRing = null;
+      this.hotspots = [];
+      this.clock = new THREE.Clock();
+      this.elapsed = 0;
+
+      this.setupLights();
+      this.buildBasePlinth();
+      this.buildDistrictModules();
+      this.buildFocusRing();
+      this.buildHotspots();
+      this.bindPointer();
+      this.resize();
+      window.addEventListener('resize', () => this.resize());
+      this.animate();
+    }
+
+    setupLights() {
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xe2e0da, 0.78);
+      this.scene.add(hemi);
+
+      const dir = new THREE.DirectionalLight(0xfffdf8, 0.72);
+      dir.position.set(16, 26, 18);
+      dir.castShadow = true;
+      dir.shadow.mapSize.set(1024, 1024);
+      dir.shadow.camera.near = 2;
+      dir.shadow.camera.far = 70;
+      const d = 14;
+      dir.shadow.camera.left = -d;
+      dir.shadow.camera.right = d;
+      dir.shadow.camera.top = d;
+      dir.shadow.camera.bottom = -d;
+      dir.shadow.bias = -0.0005;
+      this.scene.add(dir);
+
+      const fill = new THREE.DirectionalLight(0xdce6f0, 0.28);
+      fill.position.set(-14, 10, -12);
+      this.scene.add(fill);
+    }
+
+    mat(hex, opts = {}) {
+      return new THREE.MeshStandardMaterial({
+        color: hex,
+        roughness: opts.roughness ?? 0.68,
+        metalness: opts.metalness ?? 0.08,
+        transparent: !!opts.transparent,
+        opacity: opts.opacity ?? 1.0
+      });
+    }
+
+    addOutline(mesh, color = 0x55585a, opacity = 0.22) {
+      const edges = new THREE.EdgesGeometry(mesh.geometry);
+      const line = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+      );
+      mesh.add(line);
+      return line;
+    }
+
+    buildBasePlinth() {
+      // Architectural paper maquette base
+      const baseGeo = new THREE.BoxGeometry(15.2, 0.45, 13.8);
+      const baseMesh = new THREE.Mesh(baseGeo, this.mat(0xebebea, { roughness: 0.9 }));
+      baseMesh.position.set(0, -0.225, 0.4);
+      baseMesh.receiveShadow = true;
+      this.addOutline(baseMesh, 0xbdbdbd, 0.5);
+      this.root.add(baseMesh);
+
+      // Subtle urban street avenues (crossroads)
+      const roadMat = this.mat(0xdfe1e2, { roughness: 0.92 });
+      const roadH = new THREE.Mesh(new THREE.BoxGeometry(14.8, 0.03, 1.2), roadMat);
+      roadH.position.set(0, 0.015, 0.4);
+      roadH.receiveShadow = true;
+      this.root.add(roadH);
+
+      const roadV = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.03, 13.4), roadMat);
+      roadV.position.set(0, 0.015, 0.4);
+      roadV.receiveShadow = true;
+      this.root.add(roadV);
+
+      // Subtle grid lines
+      const grid = new THREE.GridHelper(15, 15, 0xd4d6d7, 0xe4e5e6);
+      grid.position.set(0, 0.02, 0.4);
+      grid.material.transparent = true;
+      grid.material.opacity = 0.45;
+      this.root.add(grid);
+    }
+
+    registerGroup(id, basePos, explodeVec) {
+      const g = new THREE.Group();
+      g.position.copy(basePos);
+      g.userData = { id, basePos: basePos.clone(), explodeVec: explodeVec.clone() };
+      this.root.add(g);
+      this.groupNodes[id] = g;
+      return g;
+    }
+
+    buildDistrictModules() {
+      // 1. DEV: Residential Twin Towers + Construction Crane (#71899b)
+      const devG = this.registerGroup('dev', new THREE.Vector3(-4.4, 0, -2.5), new THREE.Vector3(-1.8, 0.9, -1.2));
+      const devMat = this.mat(0x71899b);
+      const devLight = this.mat(0x9fb3c2);
+      // Plot pad
+      const devPad = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.12, 4.2), this.mat(0xe6eaed));
+      devPad.position.y = 0.06;
+      devPad.receiveShadow = true;
+      devG.add(devPad);
+
+      // Tower A (shell + interior slabs)
+      const tAShell = new THREE.Mesh(new THREE.BoxGeometry(1.75, 4.2, 1.55), this.mat(0x71899b, { transparent: true, opacity: 0.96 }));
+      tAShell.position.set(-1.0, 2.22, -0.5);
+      tAShell.castShadow = true;
+      tAShell.receiveShadow = true;
+      this.addOutline(tAShell, 0x3b4d5a, 0.35);
+      devG.add(tAShell);
+      this.shellMeshes.push(tAShell);
+
+      // Interior floors for Tower A
+      for (let i = 0; i < 6; i++) {
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 1.3), this.mat(0xdce5ec));
+        slab.position.set(-1.0, 0.55 + i * 0.64, -0.5);
+        devG.add(slab);
+        this.interiorMeshes.push(slab);
+      }
+
+      // Tower B (stepped residential block)
+      const tB = new THREE.Mesh(new THREE.BoxGeometry(1.45, 3.1, 1.45), devLight);
+      tB.position.set(1.05, 1.67, 0.45);
+      tB.castShadow = true;
+      this.addOutline(tB, 0x455866, 0.3);
+      devG.add(tB);
+
+      // Single-family pitched-roof homes row
+      for (let i = 0; i < 2; i++) {
+        const house = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.65, 0.82), this.mat(0xb8c6d1));
+        house.position.set(-1.3 + i * 1.1, 0.44, 1.35);
+        house.castShadow = true;
+        this.addOutline(house, 0x5a6d7b, 0.3);
+        devG.add(house);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.64, 0.42, 4), devMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(-1.3 + i * 1.1, 0.96, 1.35);
+        devG.add(roof);
+      }
+
+      // Construction Tower Crane
+      const craneMast = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.9, 0.18), this.mat(0xc8a44d));
+      craneMast.position.set(1.15, 2.55, -1.15);
+      devG.add(craneMast);
+      const craneArmGroup = new THREE.Group();
+      craneArmGroup.position.set(1.15, 4.95, -1.15);
+      const jib = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.14, 0.14), this.mat(0xc8a44d));
+      jib.position.x = -0.7;
+      craneArmGroup.add(jib);
+      const hookLine = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.1, 6), this.mat(0x555555));
+      hookLine.position.set(-1.55, -0.58, 0);
+      craneArmGroup.add(hookLine);
+      devG.add(craneArmGroup);
+      this.animatedItems.push({ type: 'crane', obj: craneArmGroup });
+
+      // 2. INDUSTRIAL: High-Bay Logistics Warehouse + Self-Storage (#9b886a)
+      const indG = this.registerGroup('industrial', new THREE.Vector3(4.6, 0, -3.4), new THREE.Vector3(1.8, 0.8, -1.4));
+      const indPad = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.12, 3.8), this.mat(0xedeae4));
+      indPad.position.y = 0.06;
+      indPad.receiveShadow = true;
+      indG.add(indPad);
+
+      const whShell = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.65, 2.2), this.mat(0x9b886a, { transparent: true, opacity: 0.96 }));
+      whShell.position.set(-0.2, 0.94, -0.45);
+      whShell.castShadow = true;
+      this.addOutline(whShell, 0x5c4f3c, 0.35);
+      indG.add(whShell);
+      this.shellMeshes.push(whShell);
+
+      // Interior racking aisles
+      for (let r = -1; r <= 1; r++) {
+        const rack = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.1, 0.34), this.mat(0xd7cbb8));
+        rack.position.set(-0.2, 0.68, -0.45 + r * 0.62);
+        indG.add(rack);
+        this.interiorMeshes.push(rack);
+      }
+
+      // Roof solar / skylights
+      for (let s = 0; s < 3; s++) {
+        const sky = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.06, 1.5), this.mat(0xc8bfa9));
+        sky.position.set(-1.1 + s * 0.9, 1.8, -0.45);
+        indG.add(sky);
+      }
+
+      // Self-storage vertical block
+      const storage = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.95, 1.2), this.mat(0xb8a68a));
+      storage.position.set(1.65, 1.09, 0.95);
+      storage.castShadow = true;
+      this.addOutline(storage, 0x6b5d47, 0.3);
+      indG.add(storage);
+
+      // Freight trucks at loading dock
+      for (let t = 0; t < 2; t++) {
+        const truck = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.38, 0.92), this.mat(0x6e6250));
+        truck.position.set(-1.2 + t * 1.1, 0.31, 1.15);
+        indG.add(truck);
+        this.animatedItems.push({ type: 'truck', obj: truck, baseZ: 1.15, phase: t * 1.6 });
+      }
+
+      // 3. RETAIL: Shopping Mall Atrium & Net-Lease Promenade (#a89552)
+      const retG = this.registerGroup('retail', new THREE.Vector3(-3.9, 0, 3.3), new THREE.Vector3(-1.7, 0.7, 1.4));
+      const retPad = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.12, 3.8), this.mat(0xefede4));
+      retPad.position.y = 0.06;
+      retPad.receiveShadow = true;
+      retG.add(retPad);
+
+      const mallShell = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 2.1), this.mat(0xa89552, { transparent: true, opacity: 0.95 }));
+      mallShell.position.set(-0.35, 0.87, -0.35);
+      mallShell.castShadow = true;
+      this.addOutline(mallShell, 0x695c2d, 0.35);
+      retG.add(mallShell);
+      this.shellMeshes.push(mallShell);
+
+      // Glass vaulted atrium skylight
+      const atrium = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 16, 1, false, 0, Math.PI), this.mat(0xdfd3a2, { transparent: true, opacity: 0.78 }));
+      atrium.rotation.z = Math.PI / 2;
+      atrium.position.set(-0.35, 1.62, -0.35);
+      retG.add(atrium);
+
+      // Interior concourse
+      const concourse = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.12, 1.6), this.mat(0xf5eccd));
+      concourse.position.set(-0.35, 0.85, -0.35);
+      retG.add(concourse);
+      this.interiorMeshes.push(concourse);
+
+      // Corner NNN retail pavilion
+      const nnn = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.92, 1.1), this.mat(0xc7b87e));
+      nnn.position.set(1.45, 0.58, 0.95);
+      nnn.castShadow = true;
+      this.addOutline(nnn, 0x706334, 0.3);
+      retG.add(nnn);
+
+      // 4. SPECIALTY: Telecom Tower + Data Center + Senior Living (#69927e)
+      const specG = this.registerGroup('specialty', new THREE.Vector3(4.3, 0, 2.8), new THREE.Vector3(1.8, 1.1, 1.3));
+      const specPad = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.12, 4.0), this.mat(0xe6eee9));
+      specPad.position.y = 0.06;
+      specPad.receiveShadow = true;
+      specG.add(specPad);
+
+      // AI Data Center block
+      const dcShell = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.65, 1.85), this.mat(0x69927e, { transparent: true, opacity: 0.96 }));
+      dcShell.position.set(-0.85, 0.94, -0.7);
+      dcShell.castShadow = true;
+      this.addOutline(dcShell, 0x3b594b, 0.35);
+      specG.add(dcShell);
+      this.shellMeshes.push(dcShell);
+
+      // Interior server rows
+      for (let i = 0; i < 3; i++) {
+        const srv = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.0, 0.28), this.mat(0xc8dfd4));
+        srv.position.set(-0.85, 0.65, -1.15 + i * 0.45);
+        specG.add(srv);
+        this.interiorMeshes.push(srv);
+      }
+
+      // Telecom Tower + pulsing ring
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.34, 4.2, 6), this.mat(0x4b705e));
+      tower.position.set(1.35, 2.2, -0.85);
+      tower.castShadow = true;
+      specG.add(tower);
+      const pulseRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.03, 8, 24), this.mat(0x69927e, { transparent: true, opacity: 0.75 }));
+      pulseRing.rotation.x = Math.PI / 2;
+      pulseRing.position.set(1.35, 4.0, -0.85);
+      specG.add(pulseRing);
+      this.animatedItems.push({ type: 'pulse', obj: pulseRing });
+
+      // Senior Living Courtyard Pavilion
+      const senior = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.15, 1.25), this.mat(0x95b8a7));
+      senior.position.set(0.25, 0.7, 1.05);
+      senior.castShadow = true;
+      this.addOutline(senior, 0x456355, 0.3);
+      specG.add(senior);
+
+      // 5. CAPITAL: Central Grade-A Office Skyscraper & Asset Management Core (#8b86a0)
+      const capG = this.registerGroup('capital', new THREE.Vector3(0.0, 0, -0.4), new THREE.Vector3(0, 1.6, -0.4));
+      const capPad = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 3.4), this.mat(0xebeaf0));
+      capPad.position.y = 0.07;
+      capPad.receiveShadow = true;
+      capG.add(capPad);
+
+      // Main stepped skyscraper shell
+      const skyShell = new THREE.Mesh(new THREE.BoxGeometry(2.05, 5.4, 2.05), this.mat(0x8b86a0, { transparent: true, opacity: 0.94 }));
+      skyShell.position.set(0, 2.84, 0);
+      skyShell.castShadow = true;
+      this.addOutline(skyShell, 0x4e4a61, 0.38);
+      capG.add(skyShell);
+      this.shellMeshes.push(skyShell);
+
+      // Crown penthouse
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.9, 1.35), this.mat(0xaba7bd));
+      crown.position.set(0, 5.95, 0);
+      crown.castShadow = true;
+      this.addOutline(crown, 0x57526b, 0.35);
+      capG.add(crown);
+
+      // Interior elevator core & floor plates
+      const core = new THREE.Mesh(new THREE.BoxGeometry(0.65, 5.1, 0.65), this.mat(0x5f5a75));
+      core.position.set(0, 2.7, 0);
+      capG.add(core);
+      this.interiorMeshes.push(core);
+      for (let f = 0; f < 7; f++) {
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.08, 1.82), this.mat(0xe0deeb));
+        plate.position.set(0, 0.65 + f * 0.72, 0);
+        capG.add(plate);
+        this.interiorMeshes.push(plate);
+      }
+
+      // 6. PROPTECH: Floating Digital Data Ring & Listing Satellites (#6e7e69)
+      const ptG = this.registerGroup('proptech', new THREE.Vector3(0.0, 4.9, 0.2), new THREE.Vector3(0, 2.3, 0.4));
+      const orbitRing = new THREE.Mesh(
+        new THREE.TorusGeometry(3.8, 0.045, 10, 64),
+        this.mat(0x6e7e69, { transparent: true, opacity: 0.72 })
+      );
+      orbitRing.rotation.x = Math.PI / 2;
+      ptG.add(orbitRing);
+
+      const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.3, 0.03, 8, 48),
+        this.mat(0x96a691, { transparent: true, opacity: 0.55 })
+      );
+      innerRing.rotation.x = Math.PI / 2;
+      innerRing.position.y = 0.45;
+      ptG.add(innerRing);
+
+      const satGroup = new THREE.Group();
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const node = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), this.mat(0x6e7e69));
+        node.position.set(Math.cos(ang) * 3.8, 0, Math.sin(ang) * 3.8);
+        satGroup.add(node);
+      }
+      ptG.add(satGroup);
+      this.animatedItems.push({ type: 'orbit', obj: satGroup });
+
+      // 7. SUPPLY: BIM Engineering Studio, Materials Hub & Mortgage Pavilion (#a75f4e)
+      const supG = this.registerGroup('supply', new THREE.Vector3(-0.2, 0, 4.9), new THREE.Vector3(0, 0.6, 1.9));
+      const supPad = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 2.5), this.mat(0xf2e9e7));
+      supPad.position.y = 0.06;
+      supPad.receiveShadow = true;
+      supG.add(supPad);
+
+      // Mortgage Finance Pavilion
+      const mort = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.35, 1.35), this.mat(0xa75f4e, { transparent: true, opacity: 0.96 }));
+      mort.position.set(-1.05, 0.79, 0);
+      mort.castShadow = true;
+      this.addOutline(mort, 0x6b382c, 0.35);
+      supG.add(mort);
+      this.shellMeshes.push(mort);
+
+      // BIM & Building Materials Depot
+      const depot = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.1, 1.4), this.mat(0xc78b7d));
+      depot.position.set(0.95, 0.67, 0);
+      depot.castShadow = true;
+      this.addOutline(depot, 0x734237, 0.3);
+      supG.add(depot);
+
+      // Stacked building material modules
+      for (let m = 0; m < 3; m++) {
+        const matBlock = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.8), this.mat(0x8a4839));
+        matBlock.position.set(0.45 + m * 0.5, 1.33, 0);
+        supG.add(matBlock);
+      }
+    }
+
+    buildFocusRing() {
+      const geo = new THREE.RingGeometry(1.8, 2.05, 48);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x333333,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.65
+      });
+      this.focusRing = new THREE.Mesh(geo, mat);
+      this.focusRing.rotation.x = -Math.PI / 2;
+      this.focusRing.position.y = 0.16;
+      this.focusRing.visible = false;
+      this.root.add(this.focusRing);
+    }
+
+    buildHotspots() {
+      this.hotspotLayer.innerHTML = '';
+      this.svg.innerHTML = '';
+      this.hotspots = GROUPS.map(g => {
+        const btn = document.createElement('button');
+        btn.className = 'hotspot-btn';
+        btn.innerHTML = `<span class="hotspot-dot" style="background:${g.color}"></span><span>${g.short}</span>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectGroup(state.groupId === g.id ? null : g.id);
+        });
+        this.hotspotLayer.appendChild(btn);
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('stroke', g.color);
+        line.setAttribute('stroke-width', '1.15');
+        line.setAttribute('stroke-opacity', '0.68');
+        this.svg.appendChild(line);
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('r', '2.8');
+        dot.setAttribute('fill', g.color);
+        this.svg.appendChild(dot);
+
+        return { group: g, btn, line, dot };
+      });
+    }
+
+    overviewSpan() {
+      const w = this.wrap.clientWidth || 400;
+      const h = this.wrap.clientHeight || 500;
+      const asp = w / Math.max(h, 1);
+      return Math.max(18.5, 22.0 / Math.min(asp, 1.35));
+    }
+
+    resize() {
+      const w = this.wrap.clientWidth;
+      const h = this.wrap.clientHeight;
+      if (!w || !h) return;
+      this.renderer.setSize(w, h, false);
+      const asp = w / h;
+      const span = this.overviewSpan() / this.zoomFactor;
+      this.camera.left = (-span * asp) / 2;
+      this.camera.right = (span * asp) / 2;
+      this.camera.top = span / 2;
+      this.camera.bottom = -span / 2;
+      this.camera.updateProjectionMatrix();
+    }
+
+    bindPointer() {
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      this.wrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hotspot-btn')) return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        this.wrap.setPointerCapture(e.pointerId);
+      });
+      this.wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        this.desiredSpherical.theta -= dx * 0.0075;
+        this.desiredSpherical.phi = Math.max(0.45, Math.min(1.42, this.desiredSpherical.phi - dy * 0.0065));
+      });
+      this.wrap.addEventListener('pointerup', () => { dragging = false; });
+      this.wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.92 : 1.08;
+        this.desiredZoom = Math.max(0.68, Math.min(2.3, this.desiredZoom * factor));
+      }, { passive: false });
+    }
+
+    focusGroup(groupId) {
+      if (!groupId) {
+        this.desiredTarget.set(0, 1.5, 0.4);
+        this.desiredZoom = 1.0;
+        this.focusRing.visible = false;
+        document.getElementById('scene-focus-name').textContent = '整座综合城市街区';
+        return;
+      }
+      const g = groupMap[groupId];
+      if (!g) return;
+      this.desiredTarget.set(g.camTarget[0], g.camTarget[1], g.camTarget[2]);
+      this.desiredZoom = 1.42;
+      this.focusRing.visible = true;
+      this.focusRing.position.set(g.camTarget[0], 0.16, g.camTarget[2]);
+      this.focusRing.material.color.set(g.color);
+      document.getElementById('scene-focus-name').textContent = `${g.name} · ${g.scenePart}`;
+    }
+
+    resetCamera(mode = 'iso') {
+      if (mode === 'front') {
+        this.desiredSpherical.set(28, Math.PI * 0.46, 0);
+      } else {
+        this.desiredSpherical.set(28, Math.PI * 0.34, Math.PI * 0.24);
+      }
+      if (!state.groupId) {
+        this.desiredTarget.set(0, 1.5, 0.4);
+        this.desiredZoom = 1.0;
+      }
+    }
+
+    applyState() {
+      // Cutaway shell transparency
+      this.shellMeshes.forEach(m => {
+        m.material.opacity = state.cutaway ? 0.24 : 0.95;
+        m.material.depthWrite = !state.cutaway;
+      });
+      // Group highlight dimming
+      const activeG = state.companyId ? companyMap[state.companyId].group : state.groupId;
+      GROUPS.forEach(g => {
+        const node = this.groupNodes[g.id];
+        const targetPos = node.userData.basePos.clone().addScaledVector(node.userData.explodeVec, state.explode);
+        node.position.copy(targetPos);
+        node.traverse(child => {
+          if (child.isMesh && child.material && !this.shellMeshes.includes(child)) {
+            if (!activeG || activeG === g.id) {
+              child.material.emissive && child.material.emissive.setHex(activeG === g.id ? 0x161616 : 0x000000);
+            } else {
+              child.material.emissive && child.material.emissive.setHex(0x000000);
+            }
+          }
+        });
+      });
+
+      // Update hotspot classes
+      this.hotspots.forEach(h => {
+        h.btn.classList.toggle('active', activeG === h.group.id);
+        h.btn.classList.toggle('dimmed', !!activeG && activeG !== h.group.id);
+      });
+    }
+
+    updateHotspots() {
+      const w = this.wrap.clientWidth;
+      const h = this.wrap.clientHeight;
+      if (!w || !h) return;
+      const v = new THREE.Vector3();
+      const padX = 52;
+      const padY = 20;
+
+      this.hotspots.forEach(({ group, btn, line, dot }) => {
+        const node = this.groupNodes[group.id];
+        const offset = node.position.clone().sub(node.userData.basePos);
+        v.set(
+          group.hotspotAnchor[0] + offset.x,
+          group.hotspotAnchor[1] + offset.y,
+          group.hotspotAnchor[2] + offset.z
+        );
+        v.project(this.camera);
+        const ax = (v.x * 0.5 + 0.5) * w;
+        const ay = (-v.y * 0.5 + 0.5) * h;
+
+        const scaleOff = w < 380 ? 0.72 : 1.0;
+        const bx = Math.max(padX, Math.min(w - padX, ax + group.hotspotOffset[0] * scaleOff));
+        const by = Math.max(padY + 26, Math.min(h - padY, ay + group.hotspotOffset[1] * scaleOff));
+
+        btn.style.left = `${bx}px`;
+        btn.style.top = `${by}px`;
+
+        line.setAttribute('x1', ax.toFixed(1));
+        line.setAttribute('y1', ay.toFixed(1));
+        line.setAttribute('x2', bx.toFixed(1));
+        line.setAttribute('y2', by.toFixed(1));
+        dot.setAttribute('cx', ax.toFixed(1));
+        dot.setAttribute('cy', ay.toFixed(1));
+      });
+    }
+
+    animate() {
+      requestAnimationFrame(() => this.animate());
+      const dt = Math.min(this.clock.getDelta(), 0.05);
+      if (state.playing) {
+        this.elapsed += dt * state.speed;
+      }
+
+      // Smooth camera interpolation
+      this.target.lerp(this.desiredTarget, 0.09);
+      this.spherical.theta += (this.desiredSpherical.theta - this.spherical.theta) * 0.1;
+      this.spherical.phi += (this.desiredSpherical.phi - this.spherical.phi) * 0.1;
+      const prevZoom = this.zoomFactor;
+      this.zoomFactor += (this.desiredZoom - this.zoomFactor) * 0.1;
+      if (Math.abs(this.zoomFactor - prevZoom) > 0.0005) {
+        this.resize();
+      }
+
+      const camPos = new THREE.Vector3().setFromSpherical(this.spherical).add(this.target);
+      this.camera.position.copy(camPos);
+      this.camera.lookAt(this.target);
+
+      // Subtle living motion
+      this.animatedItems.forEach(item => {
+        if (item.type === 'crane') {
+          item.obj.rotation.y = Math.sin(this.elapsed * 0.45) * 0.65;
+        } else if (item.type === 'orbit') {
+          item.obj.rotation.y = this.elapsed * 0.32;
+        } else if (item.type === 'pulse') {
+          const s = 1 + 0.35 * Math.sin(this.elapsed * 2.1);
+          item.obj.scale.set(s, s, 1);
+          item.obj.material.opacity = 0.78 - 0.35 * Math.sin(this.elapsed * 2.1);
+        } else if (item.type === 'truck') {
+          item.obj.position.z = item.baseZ + Math.sin(this.elapsed * 0.8 + item.phase) * 0.22;
+        }
+      });
+
+      if (this.focusRing && this.focusRing.visible) {
+        const s = 1 + 0.06 * Math.sin(this.elapsed * 2.6);
+        this.focusRing.scale.set(s, s, 1);
+      }
+
+      this.renderer.render(this.scene, this.camera);
+      this.updateHotspots();
+    }
+  }
+
+  // =========================================================================
+  // 4. INTERACTIVE WEIGHTED BINARY-PARTITION SVG COMPANY GRAPH
+  // =========================================================================
+  class CompanyGraph {
+    constructor(svgEl, wrapEl) {
+      this.svg = svgEl;
+      this.wrap = wrapEl;
+      this.vb = { x: 0, y: 0, w: 1000, h: 700 };
+      this.nodePos = {};
+      this.hubPos = {};
+      this.bindPanZoom();
+      this.computeLayout();
+    }
+
+    // Weighted binary-partition treemap for 7 real estate groups
+    partition(items, rect) {
+      if (items.length === 1) {
+        return [{ item: items[0], rect }];
+      }
+      const total = items.reduce((s, it) => s + it.weight, 0);
+      let acc = 0, splitIdx = 1;
+      for (let i = 0; i < items.length - 1; i++) {
+        acc += items[i].weight;
+        if (acc >= total / 2) { splitIdx = i + 1; break; }
+      }
+      const leftItems = items.slice(0, splitIdx);
+      const rightItems = items.slice(splitIdx);
+      const ratio = leftItems.reduce((s, it) => s + it.weight, 0) / total;
+      const horizontal = rect.w >= rect.h;
+      let r1, r2;
+      if (horizontal) {
+        const w1 = rect.w * ratio;
+        r1 = { x: rect.x, y: rect.y, w: w1, h: rect.h };
+        r2 = { x: rect.x + w1, y: rect.y, w: rect.w - w1, h: rect.h };
+      } else {
+        const h1 = rect.h * ratio;
+        r1 = { x: rect.x, y: rect.y, w: rect.w, h: h1 };
+        r2 = { x: rect.x, y: rect.y + h1, w: rect.w, h: rect.h - h1 };
+      }
+      return [...this.partition(leftItems, r1), ...this.partition(rightItems, r2)];
+    }
+
+    computeLayout() {
+      const items = GROUPS.map(g => {
+        const comps = COMPANIES.filter(c => c.group === g.id);
+        return { group: g, comps, weight: comps.length + 1.4 };
+      });
+      const cells = this.partition(items, { x: 24, y: 24, w: 952, h: 652 });
+      this.cells = cells;
+
+      cells.forEach(({ item, rect }) => {
+        const pad = 12;
+        const inner = { x: rect.x + pad, y: rect.y + pad, w: rect.w - pad * 2, h: rect.h - pad * 2 };
+        const hubX = inner.x + inner.w / 2;
+        const hubY = inner.y + 28;
+        this.hubPos[item.group.id] = { x: hubX, y: hubY, rect: inner };
+
+        const n = item.comps.length;
+        const cols = inner.w > 290 ? Math.min(n, 3) : Math.min(n, 2);
+        const rows = Math.ceil(n / cols);
+        const areaTop = inner.y + 64;
+        const areaH = Math.max(80, inner.h - 74);
+        const cellW = inner.w / cols;
+        const cellH = areaH / rows;
+
+        item.comps.forEach((c, idx) => {
+          const r = Math.floor(idx / cols);
+          const col = idx % cols;
+          const rowCount = (r === rows - 1) ? (n - r * cols) : cols;
+          const rowOffset = ((cols - rowCount) * cellW) / 2;
+          const cx = inner.x + rowOffset + col * cellW + cellW / 2;
+          const cy = areaTop + r * cellH + cellH / 2;
+          this.nodePos[c.id] = { x: cx, y: cy };
+        });
+      });
+    }
+
+    fit() {
+      this.vb = { x: 0, y: 0, w: 1000, h: 700 };
+      this.updateViewBox();
+    }
+
+    updateViewBox() {
+      this.svg.setAttribute('viewBox', `${this.vb.x} ${this.vb.y} ${this.vb.w} ${this.vb.h}`);
+    }
+
+    bindPanZoom() {
+      let dragging = false, sx = 0, sy = 0, orig = null;
+      this.wrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-clickable]')) return;
+        dragging = true;
+        sx = e.clientX;
+        sy = e.clientY;
+        orig = { ...this.vb };
+        hidePopover();
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = this.wrap.getBoundingClientRect();
+        const scaleX = this.vb.w / rect.width;
+        const scaleY = this.vb.h / rect.height;
+        this.vb.x = orig.x - (e.clientX - sx) * scaleX;
+        this.vb.y = orig.y - (e.clientY - sy) * scaleY;
+        this.updateViewBox();
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+
+      this.wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = this.wrap.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width;
+        const my = (e.clientY - rect.top) / rect.height;
+        const factor = e.deltaY > 0 ? 1.1 : 0.9;
+        const nw = Math.max(380, Math.min(1800, this.vb.w * factor));
+        const nh = Math.max(266, Math.min(1260, this.vb.h * factor));
+        this.vb.x += (this.vb.w - nw) * mx;
+        this.vb.y += (this.vb.h - nh) * my;
+        this.vb.w = nw;
+        this.vb.h = nh;
+        this.updateViewBox();
+      }, { passive: false });
+    }
+
+    render() {
+      const filtered = new Set(getFilteredCompanies().map(c => c.id));
+      const activeCid = state.companyId;
+      const activeRelNeighbors = new Set();
+      if (activeCid) {
+        getCompanyRelations(activeCid).forEach(r => activeRelNeighbors.add(r.otherId));
+      }
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs = {}, text = '') => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text) node.textContent = text;
+        return node;
+      };
+
+      this.svg.innerHTML = '';
+      this.updateViewBox();
+
+      const bgLayer = el('g');
+      const hubEdgeLayer = el('g');
+      const relEdgeLayer = el('g');
+      const nodeLayer = el('g');
+      this.svg.append(bgLayer, hubEdgeLayer, relEdgeLayer, nodeLayer);
+
+      // 1. Cluster enclosures + Hub pills
+      this.cells.forEach(({ item }) => {
+        const g = item.group;
+        const hp = this.hubPos[g.id];
+        const isGroupActive = !state.groupId || state.groupId === g.id;
+
+        const box = el('rect', {
+          x: hp.rect.x, y: hp.rect.y, width: hp.rect.w, height: hp.rect.h,
+          rx: 10, fill: '#ffffff', 'fill-opacity': isGroupActive ? '0.62' : '0.28',
+          stroke: state.groupId === g.id ? g.color : '#dfe1e2',
+          'stroke-width': state.groupId === g.id ? '1.8' : '1'
+        });
+        bgLayer.appendChild(box);
+
+        // Hub Pill
+        const pillW = Math.min(hp.rect.w - 18, 162);
+        const hubG = el('g', { cursor: 'pointer', 'data-clickable': '1' });
+        hubG.appendChild(el('rect', {
+          x: hp.x - pillW / 2, y: hp.y - 13, width: pillW, height: 26, rx: 13,
+          fill: g.color, opacity: isGroupActive ? '1' : '0.35'
+        }));
+        hubG.appendChild(el('text', {
+          x: hp.x, y: hp.y + 4, 'text-anchor': 'middle',
+          fill: '#ffffff', 'font-size': '11.5', 'font-weight': '600'
+        }, g.name));
+        hubG.addEventListener('click', () => selectGroup(state.groupId === g.id ? null : g.id));
+        nodeLayer.appendChild(hubG);
+      });
+
+      // 2. Hub-to-Company edges
+      if (state.showHubEdges) {
+        COMPANIES.forEach(c => {
+          const hp = this.hubPos[c.group];
+          const np = this.nodePos[c.id];
+          const isVis = filtered.has(c.id);
+          const isHi = activeCid === c.id;
+          const midY = (hp.y + 13 + np.y) / 2;
+          const d = `M ${hp.x} ${hp.y + 13} Q ${hp.x} ${midY} ${np.x} ${np.y - 17}`;
+          hubEdgeLayer.appendChild(el('path', {
+            d, fill: 'none',
+            stroke: isHi ? groupMap[c.group].color : '#c7cacb',
+            'stroke-width': isHi ? '1.8' : '1',
+            'stroke-opacity': isVis ? (activeCid && !isHi ? '0.22' : '0.72') : '0.1'
+          }));
+        });
+      }
+
+      // 3. Inter-company Relationship curved edges
+      if (state.showRelEdges) {
+        RELATIONS.forEach(r => {
+          const p1 = this.nodePos[r.from];
+          const p2 = this.nodePos[r.to];
+          if (!p1 || !p2) return;
+          const bothVis = filtered.has(r.from) && filtered.has(r.to);
+          const involvesActive = activeCid && (r.from === activeCid || r.to === activeCid);
+          if (!bothVis && !involvesActive) return;
+
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const cx = mx - dy * 0.14;
+          const cy = my + dx * 0.14;
+          const d = `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`;
+
+          const opacity = activeCid ? (involvesActive ? '0.92' : '0.09') : '0.32';
+          const path = el('path', {
+            d, fill: 'none',
+            stroke: involvesActive ? '#333333' : '#7a7e80',
+            'stroke-width': involvesActive ? '1.9' : '1.1',
+            'stroke-dasharray': r.type === '竞合' ? '4 3' : 'none',
+            'stroke-opacity': opacity,
+            cursor: 'pointer',
+            'data-clickable': '1'
+          });
+
+          // Wide invisible hit area
+          const hit = el('path', {
+            d, fill: 'none', stroke: 'transparent', 'stroke-width': '12',
+            cursor: 'pointer', 'data-clickable': '1'
+          });
+          const onEdgeClick = (ev) => {
+            ev.stopPropagation();
+            showPopover(r, ev.clientX, ev.clientY);
+          };
+          path.addEventListener('click', onEdgeClick);
+          hit.addEventListener('click', onEdgeClick);
+          relEdgeLayer.append(path, hit);
+
+          if (involvesActive) {
+            const lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+            const ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+            const lblG = el('g', { cursor: 'pointer', 'data-clickable': '1' });
+            lblG.appendChild(el('rect', {
+              x: lx - 18, y: ly - 9, width: 36, height: 18, rx: 4,
+              fill: '#333333'
+            }));
+            lblG.appendChild(el('text', {
+              x: lx, y: ly + 3.5, 'text-anchor': 'middle',
+              fill: '#ffffff', 'font-size': '9.5', 'font-weight': '600'
+            }, r.type));
+            lblG.addEventListener('click', onEdgeClick);
+            relEdgeLayer.appendChild(lblG);
+          }
+        });
+      }
+
+      // 4. Company Monogram Cards
+      COMPANIES.forEach(c => {
+        const p = this.nodePos[c.id];
+        const g = groupMap[c.group];
+        const isVis = filtered.has(c.id);
+        const isSel = activeCid === c.id;
+        const isRel = activeRelNeighbors.has(c.id);
+        const dim = !isVis || (activeCid && !isSel && !isRel);
+
+        const cardW = 104, cardH = 38;
+        const cg = el('g', {
+          transform: `translate(${p.x - cardW / 2}, ${p.y - cardH / 2})`,
+          cursor: 'pointer',
+          opacity: dim ? '0.26' : '1',
+          'data-clickable': '1'
+        });
+
+        cg.appendChild(el('rect', {
+          width: cardW, height: cardH, rx: 6,
+          fill: isSel ? '#333333' : '#ffffff',
+          stroke: isSel ? '#333333' : (isRel ? g.color : '#cfd2d3'),
+          'stroke-width': isSel || isRel ? '1.8' : '1'
+        }));
+
+        // Monogram badge
+        cg.appendChild(el('rect', {
+          x: 6, y: 7, width: 28, height: 24, rx: 4,
+          fill: isSel ? '#525252' : g.color
+        }));
+        cg.appendChild(el('text', {
+          x: 20, y: 22.5, 'text-anchor': 'middle',
+          fill: '#ffffff', 'font-family': 'Consolas, monospace',
+          'font-size': '9.5', 'font-weight': '700'
+        }, c.mono));
+
+        // Company label
+        const shortName = c.cn.length > 6 ? c.cn.slice(0, 6) : c.cn;
+        cg.appendChild(el('text', {
+          x: 40, y: 17.5, fill: isSel ? '#ffffff' : '#333333',
+          'font-size': '10.5', 'font-weight': '600'
+        }, shortName));
+
+        cg.appendChild(el('text', {
+          x: 40, y: 30, fill: isSel ? '#d0d0d0' : '#787878',
+          'font-family': 'Consolas, monospace', 'font-size': '8.5'
+        }, c.ticker.split(': ')[1] || c.mono));
+
+        // Listed dot
+        if (c.listed) {
+          cg.appendChild(el('circle', {
+            cx: cardW - 7, cy: 8, r: 2.5,
+            fill: isSel ? '#ffffff' : g.color
+          }));
+        }
+
+        cg.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          hidePopover();
+          selectCompany(state.companyId === c.id ? null : c.id);
+        });
+        nodeLayer.appendChild(cg);
+      });
+    }
+  }
+
+  // =========================================================================
+  // 5. POPOVER, SIDEBAR, MODALS & INTERACTION SYNC
+  // =========================================================================
+  const popover = document.getElementById('relation-popover');
+  function showPopover(rel, clientX, clientY) {
+    const wrapRect = document.getElementById('graph-wrap').getBoundingClientRect();
+    const c1 = companyMap[rel.from];
+    const c2 = companyMap[rel.to];
+    document.getElementById('rp-type').textContent = rel.type;
+    document.getElementById('rp-pair').textContent = `${c1.cn} ↔ ${c2.cn}`;
+    document.getElementById('rp-desc').textContent = rel.note;
+    popover.classList.add('visible');
+    const left = Math.min(wrapRect.width - 270, Math.max(12, clientX - wrapRect.left + 10));
+    const top = Math.min(wrapRect.height - 130, Math.max(12, clientY - wrapRect.top + 10));
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+  }
+  function hidePopover() {
+    popover.classList.remove('visible');
+  }
+
+  function selectGroup(gid) {
+    state.groupId = gid;
+    state.topicId = null;
+    if (state.companyId && gid && companyMap[state.companyId].group !== gid) {
+      state.companyId = null;
+    }
+    syncAll();
+  }
+
+  function selectCompany(cid) {
+    state.companyId = cid;
+    if (cid) {
+      const c = companyMap[cid];
+      districtScene.focusGroup(c.group);
+    } else {
+      districtScene.focusGroup(state.groupId);
+    }
+    syncAll(false);
+  }
+
+  function toggleCompare(cid) {
+    const idx = state.compareIds.indexOf(cid);
+    if (idx >= 0) {
+      state.compareIds.splice(idx, 1);
+    } else {
+      if (state.compareIds.length >= 3) state.compareIds.shift();
+      state.compareIds.push(cid);
+    }
+    renderSidebar();
+  }
+
+  function openProfileModal(cid) {
+    const c = companyMap[cid];
+    const g = groupMap[c.group];
+    const t = topicMap[c.topic];
+    const rels = getCompanyRelations(cid);
+    document.getElementById('pm-title').textContent = `${c.cn} · ${c.name} (${c.ticker})`;
+    document.getElementById('pm-body').innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+        <span class="group-chip" style="pointer-events:none;border-color:${g.color}"><span class="group-dot" style="background:${g.color}"></span>${g.name}</span>
+        <span class="ticker-tag">${t.name}</span>
+        <span class="ticker-tag">${c.hq}</span>
+      </div>
+      <div class="dc-metrics" style="margin-bottom:14px;">
+        <div class="metric-box"><div class="metric-label">${c.m1Label}</div><div class="metric-val">${c.m1Val}</div></div>
+        <div class="metric-box"><div class="metric-label">${c.m2Label}</div><div class="metric-val">${c.m2Val}</div></div>
+      </div>
+      <p style="font-size:13px;line-height:1.65;margin:0 0 12px;">${c.summary}</p>
+      <div class="dc-route" style="margin-bottom:14px;"><strong>核心商业路线：</strong>${c.route}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">关联企业（${rels.length} 条）：${rels.map(r => `${companyMap[r.otherId].cn}（${r.type}）`).join('、') || '暂无'}</div>
+      <a class="source-link" href="${c.sourceUrl}" target="_blank" rel="noopener noreferrer">2026 公开财报 / 资料来源：${c.sourceTitle} ↗</a>
+    `;
+    document.getElementById('profile-modal').showModal();
+  }
+
+  function openCompareModal() {
+    if (!state.compareIds.length) return;
+    const cols = state.compareIds.map(id => {
+      const c = companyMap[id];
+      const g = groupMap[c.group];
+      return `
+        <div class="cmp-col">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <span class="group-dot" style="background:${g.color}"></span>
+            <span style="font-size:11px;color:var(--muted);">${g.name}</span>
+          </div>
+          <h3>${c.cn}</h3>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:8px;">${c.name} · ${c.ticker}</div>
+          <div class="cmp-row"><div class="cmp-row-k">细分赛道</div><div>${topicMap[c.topic].name}</div></div>
+          <div class="cmp-row"><div class="cmp-row-k">${c.m1Label}</div><div style="font-family:var(--font-mono);font-weight:600;">${c.m1Val}</div></div>
+          <div class="cmp-row"><div class="cmp-row-k">${c.m2Label}</div><div style="font-family:var(--font-mono);font-weight:600;">${c.m2Val}</div></div>
+          <div class="cmp-row"><div class="cmp-row-k">总部</div><div>${c.hq}</div></div>
+          <div class="cmp-row"><div class="cmp-row-k">核心路线</div><div>${c.route}</div></div>
+          <div class="cmp-row"><div class="cmp-row-k">2026 实证摘要</div><div style="color:var(--muted);line-height:1.5;">${c.summary}</div></div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cm-body').innerHTML = `<div class="cmp-grid">${cols}</div>`;
+    document.getElementById('compare-modal').showModal();
+  }
+
+  function renderGroupFilters() {
+    const el = document.getElementById('group-filters');
+    el.innerHTML = GROUPS.map(g => `
+      <button class="group-chip ${state.groupId === g.id ? 'active' : ''}" data-group="${g.id}">
+        <span class="group-dot" style="background:${g.color}"></span>
+        <span>${g.short}</span>
+      </button>
+    `).join('');
+    el.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => selectGroup(state.groupId === b.dataset.group ? null : b.dataset.group));
+    });
+  }
+
+  function renderSidebar() {
+    const filtered = getFilteredCompanies();
+    document.getElementById('sidebar-count').textContent = `${filtered.length} 家`;
+    document.getElementById('list-subcount').textContent = `${filtered.length} / ${COMPANIES.length}`;
+
+    // Context Banner
+    const g = state.groupId ? groupMap[state.groupId] : null;
+    const eyebrow = document.getElementById('ctx-eyebrow');
+    const title = document.getElementById('ctx-title');
+    const desc = document.getElementById('ctx-desc');
+    if (g) {
+      eyebrow.innerHTML = `<span class="group-dot" style="background:${g.color}"></span> ${g.scenePart}`;
+      title.textContent = g.name;
+      desc.textContent = g.desc;
+    } else {
+      eyebrow.textContent = 'GLOBAL REAL ESTATE VALUE CHAIN';
+      title.textContent = '全球房地产全产业链';
+      desc.textContent = '点击左侧 3D 城市街区建筑群或中间图谱节点，联动探索住宅开发、物流仓储、商业体验、数字与医养 REITs、资管服务、房产科技及按揭建材全链条。';
+    }
+
+    // Topic Tabs
+    const tabsWrap = document.getElementById('topic-tabs');
+    const relevantTopics = g ? TOPICS.filter(t => t.group === g.id) : [];
+    if (relevantTopics.length) {
+      tabsWrap.innerHTML = `
+        <button class="topic-tab ${!state.topicId ? 'active' : ''}" data-topic="">全部环节</button>
+        ${relevantTopics.map(t => `<button class="topic-tab ${state.topicId === t.id ? 'active' : ''}" data-topic="${t.id}">${t.name}</button>`).join('')}
+      `;
+      tabsWrap.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.topicId = b.dataset.topic || null;
+          syncAll(false);
+        });
+      });
+    } else {
+      tabsWrap.innerHTML = '';
+    }
+
+    // Selected Company Card
+    const detailWrap = document.getElementById('selected-detail');
+    if (state.companyId) {
+      const c = companyMap[state.companyId];
+      const cg = groupMap[c.group];
+      const rels = getCompanyRelations(c.id);
+      const inCmp = state.compareIds.includes(c.id);
+      detailWrap.innerHTML = `
+        <div class="detail-card">
+          <div class="dc-top">
+            <div>
+              <h3 class="dc-name">${c.cn}</h3>
+              <div class="dc-sub">${c.name} · ${c.hq}</div>
+            </div>
+            <span class="ticker-tag">${c.ticker}</span>
+          </div>
+          <p class="dc-summary">${c.summary}</p>
+          <div class="dc-metrics">
+            <div class="metric-box"><div class="metric-label">${c.m1Label}</div><div class="metric-val">${c.m1Val}</div></div>
+            <div class="metric-box"><div class="metric-label">${c.m2Label}</div><div class="metric-val">${c.m2Val}</div></div>
+          </div>
+          <div class="dc-route" style="border-left-color:${cg.color}">${c.route}</div>
+          <div class="dc-actions">
+            <button class="dc-btn" id="btn-open-profile">公司资料 ↗</button>
+            <button class="dc-btn ${inCmp ? 'primary' : ''}" id="btn-toggle-cmp">${inCmp ? '已加入比较 ✓' : '+ 加入比较'}</button>
+          </div>
+          ${rels.length ? `
+            <div class="dc-relations-title">公司之间的连接 (${rels.length})</div>
+            ${rels.map(r => {
+              const o = companyMap[r.otherId];
+              return `
+                <div class="rel-card" data-jump="${o.id}">
+                  <div class="rel-card-top">
+                    <span>${o.cn} (${o.mono})</span>
+                    <span class="rel-type">${r.type}</span>
+                  </div>
+                  <div class="rel-note">${r.note}</div>
+                </div>
+              `;
+            }).join('')}
+          ` : ''}
+        </div>
+      `;
+      document.getElementById('btn-open-profile').addEventListener('click', () => openProfileModal(c.id));
+      document.getElementById('btn-toggle-cmp').addEventListener('click', () => toggleCompare(c.id));
+      detailWrap.querySelectorAll('.rel-card').forEach(rc => {
+        rc.addEventListener('click', () => selectCompany(rc.dataset.jump));
+      });
+    } else {
+      detailWrap.innerHTML = '';
+    }
+
+    // Filtered Company List
+    const listWrap = document.getElementById('company-list');
+    if (!filtered.length) {
+      listWrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;">未找到匹配公司，可点击右上角“全部”重置筛选。</div>`;
+    } else {
+      listWrap.innerHTML = filtered.map(c => {
+        const cg = groupMap[c.group];
+        const inCmp = state.compareIds.includes(c.id);
+        return `
+          <div class="company-row ${state.companyId === c.id ? 'selected' : ''}" data-cid="${c.id}">
+            <div class="cr-left">
+              <div class="cr-mono" style="background:${cg.color}">${c.mono}</div>
+              <div class="cr-info">
+                <div class="cr-name">${c.cn} <span style="font-weight:400;color:var(--muted);font-size:11px;">${c.name}</span></div>
+                <div class="cr-meta">${c.ticker} · ${c.m1Val}</div>
+              </div>
+            </div>
+            <div class="cr-right">
+              <button class="cmp-mini ${inCmp ? 'active' : ''}" data-cmp="${c.id}" title="加入对比">${inCmp ? '已选' : '对比'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listWrap.querySelectorAll('.company-row').forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-cmp]')) return;
+          selectCompany(state.companyId === row.dataset.cid ? null : row.dataset.cid);
+        });
+      });
+      listWrap.querySelectorAll('[data-cmp]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCompare(btn.dataset.cmp);
+        });
+      });
+    }
+
+    // Compare Bar
+    const cmpBar = document.getElementById('compare-bar');
+    const cmpChips = document.getElementById('cmp-chips');
+    if (state.compareIds.length) {
+      cmpBar.classList.add('visible');
+      cmpChips.innerHTML = state.compareIds.map(id => `
+        <span class="cmp-chip">${companyMap[id].cn} <button data-rm="${id}">×</button></span>
+      `).join('');
+      cmpChips.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => toggleCompare(b.dataset.rm));
+      });
+    } else {
+      cmpBar.classList.remove('visible');
+    }
+  }
+
+  function syncAll(refocusCamera = true) {
+    renderGroupFilters();
+    renderSidebar();
+    graph.render();
+    if (refocusCamera) {
+      districtScene.focusGroup(state.companyId ? companyMap[state.companyId].group : state.groupId);
+    }
+    districtScene.applyState();
+    document.getElementById('btn-overview').classList.toggle('active', !state.groupId && !state.companyId);
+  }
+
+  // =========================================================================
+  // 6. INITIALIZE & BIND CONTROLS
+  // =========================================================================
+  const districtScene = new DistrictScene(
+    document.getElementById('three-canvas'),
+    document.getElementById('three-wrap'),
+    document.getElementById('hotspot-svg'),
+    document.getElementById('hotspot-layer')
+  );
+  const graph = new CompanyGraph(
+    document.getElementById('graph-svg'),
+    document.getElementById('graph-wrap')
+  );
+
+  // View mode switcher
+  document.querySelectorAll('.view-switcher button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.view-switcher button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.layout = btn.dataset.view;
+      document.getElementById('workspace').setAttribute('data-layout', state.layout);
+      setTimeout(() => districtScene.resize(), 30);
+    });
+  });
+
+  // Search & Filter controls
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  searchInput.addEventListener('input', () => {
+    state.search = searchInput.value;
+    searchClear.classList.toggle('visible', !!state.search);
+    syncAll(false);
+  });
+  searchClear.addEventListener('click', () => {
+    state.search = '';
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    syncAll(false);
+  });
+  document.getElementById('listed-only').addEventListener('change', (e) => {
+    state.listedOnly = e.target.checked;
+    syncAll(false);
+  });
+  document.getElementById('reset-all').addEventListener('click', () => {
+    state.groupId = null;
+    state.topicId = null;
+    state.companyId = null;
+    state.search = '';
+    state.listedOnly = false;
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    document.getElementById('listed-only').checked = false;
+    hidePopover();
+    districtScene.resetCamera('iso');
+    graph.fit();
+    syncAll(true);
+  });
+
+  // 3D Stage Controls
+  document.getElementById('btn-overview').addEventListener('click', () => {
+    state.groupId = null;
+    state.topicId = null;
+    state.companyId = null;
+    districtScene.resetCamera('iso');
+    syncAll(true);
+  });
+  document.getElementById('btn-reset-cam').addEventListener('click', () => districtScene.resetCamera('iso'));
+  document.getElementById('btn-front-cam').addEventListener('click', () => districtScene.resetCamera('front'));
+
+  document.getElementById('btn-cutaway').addEventListener('click', (e) => {
+    state.cutaway = !state.cutaway;
+    e.target.classList.toggle('active', state.cutaway);
+    e.target.textContent = state.cutaway ? '关闭建筑外壳' : '打开建筑外壳';
+    districtScene.applyState();
+  });
+
+  document.getElementById('explode-slider').addEventListener('input', (e) => {
+    state.explode = parseFloat(e.target.value);
+    document.getElementById('explode-val').textContent = `${Math.round(state.explode * 100)}%`;
+    districtScene.applyState();
+  });
+
+  document.getElementById('btn-play').addEventListener('click', (e) => {
+    state.playing = !state.playing;
+    e.target.classList.toggle('active', state.playing);
+    e.target.textContent = state.playing ? '暂停动效' : '播放动效';
+  });
+
+  document.querySelectorAll('#speed-group button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#speed-group button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.speed = parseFloat(b.dataset.speed);
+    });
+  });
+
+  // Graph Controls
+  document.getElementById('toggle-hub-edges').addEventListener('click', (e) => {
+    state.showHubEdges = !state.showHubEdges;
+    e.target.classList.toggle('active', state.showHubEdges);
+    graph.render();
+  });
+  document.getElementById('toggle-rel-edges').addEventListener('click', (e) => {
+    state.showRelEdges = !state.showRelEdges;
+    e.target.classList.toggle('active', state.showRelEdges);
+    graph.render();
+  });
+  document.getElementById('btn-fit-graph').addEventListener('click', () => graph.fit());
+  document.getElementById('rp-close').addEventListener('click', hidePopover);
+
+  // Modals
+  document.getElementById('pm-close').addEventListener('click', () => document.getElementById('profile-modal').close());
+  document.getElementById('cm-close').addEventListener('click', () => document.getElementById('compare-modal').close());
+  document.getElementById('btn-open-compare').addEventListener('click', openCompareModal);
+
+  // Initial render
+  syncAll(true);
+})();
+</script>
+</body>
+</html>
