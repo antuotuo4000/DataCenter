@@ -1,0 +1,2805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Media Atlas · 全球媒体娱乐产业图谱</title>
+<style>
+:root{
+  font-family:"Inter","SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+  font-size:14px;
+  line-height:1.55;
+  color:#333;
+  background:#f7f7f7;
+  font-synthesis:none;
+  --ink:#333;
+  --muted:#727272;
+  --line:#dedfdf;
+  --paper:#f7f7f7;
+  --accent:#555;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;
+  color:inherit;
+  background:transparent;
+  border:0;
+  border-radius:5px;
+  padding:8px 10px;
+  font-size:13px;
+  line-height:1.5;
+  transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;
+}
+button:hover{background:#e9ebea}
+button[aria-pressed=true]{background:#dedede;color:#222}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid #777f7b;
+  outline-offset:3px;
+}
+a{color:#5a655e;text-underline-offset:3px}
+a:hover{color:#222}
+
+header{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:0 28px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.wordmark{
+  border:0;
+  padding:0;
+  font:600 14px "Inter","Segoe UI",sans-serif;
+  letter-spacing:1.8px;
+  white-space:nowrap;
+  background:transparent;
+}
+.wordmark:hover{background:transparent;color:#111}
+.wordmark span{
+  font:400 13px "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
+  margin-left:14px;
+  color:var(--muted);
+}
+.view-switch{
+  display:flex;
+  gap:24px;
+  background:none;
+  border:0;
+  border-radius:0;
+  padding:0;
+  height:100%;
+  align-items:stretch;
+}
+.view-switch button{
+  border:0;
+  border-bottom:2px solid transparent;
+  padding:0 2px;
+  white-space:nowrap;
+  border-radius:0;
+  color:#777;
+}
+.view-switch button:hover{background:none;color:#333}
+.view-switch button[aria-pressed=true]{
+  background:none;
+  color:#222;
+  border-color:#333;
+  font-weight:600;
+}
+#inventory{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.explore-bar{
+  min-height:66px;
+  padding:10px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+#group-list{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+#group-list button{
+  font-size:13px;
+  border:0;
+  border-bottom:2px solid transparent;
+  padding:8px 0;
+  border-radius:0;
+  white-space:nowrap;
+  color:#666;
+}
+#group-list button:hover{background:none;color:#222}
+#group-list button[aria-pressed=true]{
+  background:none;
+  color:#222;
+  border-color:var(--group-color,#444);
+  font-weight:600;
+}
+#group-list button:before{
+  content:"";
+  display:inline-block;
+  width:6px;
+  height:6px;
+  background:var(--group-color,#666);
+  border-radius:50%;
+  margin-right:6px;
+  vertical-align:1px;
+}
+.search-tools{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-shrink:0;
+}
+.search-tools input[type=search]{
+  width:215px;
+  background:#ffffffb3;
+  border:1px solid #d9dcda;
+  border-radius:6px;
+  font-size:12px;
+  padding:8px 11px;
+  outline-color:#777f7b;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-tools input[type=search]::placeholder{color:#858b88}
+.search-tools input[type=search]:focus{
+  border-color:#9da6a1;
+  box-shadow:0 0 0 3px #68776d14;
+}
+.listed-filter{
+  font-size:13px;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#555;
+  cursor:pointer;
+}
+input[type=checkbox]{
+  accent-color:#59625c;
+  width:13px;
+  height:13px;
+  margin:0;
+  cursor:pointer;
+}
+#clear-filters{
+  white-space:nowrap;
+  padding:7px 10px;
+  color:#555;
+}
+
+main{
+  height:calc(100dvh - 138px);
+  min-height:500px;
+  display:grid;
+  grid-template-columns:minmax(310px,.92fr) minmax(420px,1.26fr) 310px;
+  overflow:hidden;
+}
+main[data-layout=network]{grid-template-columns:minmax(0,1fr) 330px}
+main[data-layout=network] #stage{display:none}
+main[data-layout=campus]{grid-template-columns:minmax(0,1fr) 340px}
+main[data-layout=campus] #network-panel{display:none}
+
+/* Pane 1: 3D Media Campus Stage */
+#stage{
+  position:relative;
+  min-width:0;
+  background:var(--paper);
+  overflow:hidden;
+  border-right:1px solid var(--line);
+}
+#stage canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+}
+#stage canvas:active{cursor:grabbing}
+.pane-label{
+  font:11px Consolas,"SFMono-Regular",Menlo,monospace;
+  letter-spacing:1.4px;
+  color:#919191;
+}
+#stage>.pane-label{
+  position:absolute;
+  top:20px;
+  left:20px;
+  right:20px;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:none;
+}
+#configuration-label{
+  font:12px "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
+  color:#7a7f7c;
+}
+.scene-toolbar{
+  position:absolute;
+  top:47px;
+  left:18px;
+  z-index:3;
+  display:flex;
+  gap:2px;
+  background:#ffffffcc;
+  backdrop-filter:blur(6px);
+  border:1px solid #dcdfdc;
+  border-radius:6px;
+  padding:3px;
+  box-shadow:0 1px 2px #23332908;
+}
+.scene-toolbar button{
+  padding:4px 8px;
+  font-size:12px;
+  background:transparent;
+  border:0;
+  border-radius:3px;
+  color:#626964;
+}
+.scene-toolbar button:hover{background:#e9ece9;color:#252c28}
+#scene-footer{
+  position:absolute;
+  bottom:14px;
+  left:18px;
+  right:18px;
+  font-size:11px;
+  color:#919191;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  pointer-events:none;
+  z-index:2;
+}
+#scene-caption{color:#6d726e;max-width:74%;line-height:1.5}
+#hotspots,#part-labels{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+.hotspot{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  pointer-events:auto;
+  background:#f7f7f7eb;
+  border:0;
+  border-bottom:1.5px solid #bfc6c1;
+  border-radius:2px;
+  font-size:12px;
+  padding:4px 8px;
+  white-space:nowrap;
+  color:#383d3a;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.hotspot:hover{background:#e6eae7;border-bottom-color:#59625c;color:#111}
+.hotspot.highlighted{
+  background:#59625c;
+  color:#fff;
+  border-bottom-color:#59625c;
+}
+#hotspot-lines{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+#hotspot-lines line{stroke:#c4c7c5;stroke-width:.9}
+.part-label{
+  position:absolute;
+  transform:translate(-50%,-100%);
+  background:#fffffff0;
+  padding:4px 8px;
+  border:1px solid #d7dcd8;
+  border-radius:4px;
+  font-size:11px;
+  color:#525a54;
+  max-width:155px;
+  text-align:center;
+  line-height:1.45;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+.part-label:after{
+  content:"";
+  position:absolute;
+  bottom:-10px;
+  left:50%;
+  height:10px;
+  width:1px;
+  background:#b5b9b6;
+}
+#scene-loading{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  padding:12px 16px;
+  background:#fbfbfbe8;
+  border:1px solid var(--line);
+  border-radius:6px;
+  font-size:13px;
+  color:var(--muted);
+  z-index:4;
+}
+#scene-error{
+  position:absolute;
+  bottom:60px;
+  left:16px;
+  right:16px;
+  background:#ececec;
+  border:1px solid #d5d5d5;
+  border-radius:6px;
+  padding:12px 14px;
+  font-size:13px;
+  color:#555;
+  z-index:10;
+}
+#scene-controls{
+  position:absolute;
+  bottom:40px;
+  left:18px;
+  right:18px;
+  background:#f7f7f7d9;
+  backdrop-filter:blur(6px);
+  border:1px solid #e1e4e2;
+  border-radius:8px;
+  padding:10px 12px;
+  z-index:3;
+}
+.control-title{
+  font-size:13px;
+  font-weight:600;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:6px;
+  color:#2b302d;
+}
+.control-title span{font-size:11px;color:var(--muted);font-weight:400}
+.structure-controls,.playback{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.structure-controls{margin:6px 0}
+.structure-controls label,.playback label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  white-space:nowrap;
+  color:#4f5651;
+}
+.structure-controls input[type=range]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:104px;
+  height:5px;
+  background:#d2d7d3;
+  border-radius:4px;
+  cursor:pointer;
+}
+.structure-controls input[type=range]::-webkit-slider-thumb{
+  appearance:none;
+  -webkit-appearance:none;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid #8a958d;
+  box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+#play{
+  min-width:68px;
+  height:30px;
+  padding:0 10px;
+  background:#59625c;
+  color:#fff;
+  font-size:12px;
+  border:1px solid #59625c;
+  border-radius:5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+#play:hover{background:#444e47;border-color:#444e47}
+.playback select{
+  border:1px solid #d9ddda;
+  border-radius:5px;
+  background:#ffffffd0;
+  padding:4px 7px;
+  font-size:12px;
+  color:var(--ink);
+}
+#readouts{
+  font:11px Consolas,monospace;
+  color:#747a76;
+  margin-left:auto;
+}
+.hidden{display:none!important}
+
+/* Pane 2: Company Network */
+#network-panel{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  background:var(--paper);
+}
+.network-heading{
+  position:absolute;
+  top:20px;
+  left:22px;
+  right:20px;
+  pointer-events:none;
+  z-index:2;
+}
+.network-heading h1{
+  font-size:21px;
+  line-height:1.45;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  margin:6px 0 3px;
+  color:#222;
+}
+.network-heading p{
+  font-size:13px;
+  line-height:1.6;
+  color:#666;
+  margin:4px 0 0;
+}
+#network-host{
+  position:absolute;
+  inset:92px 0 44px;
+}
+.company-network{
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+  user-select:none;
+}
+.company-network:active{cursor:grabbing}
+.technical-link{
+  fill:none;
+  stroke-width:1.1;
+  opacity:.24;
+  pointer-events:none;
+}
+.technical-link.related{opacity:.42}
+.network-hub{cursor:pointer}
+.network-hub rect{opacity:.9;transition:opacity .15s}
+.network-hub:hover rect{opacity:1}
+.network-hub text{
+  fill:#fff;
+  text-anchor:middle;
+  font:500 13px "PingFang SC","Microsoft YaHei",sans-serif;
+  pointer-events:none;
+}
+.network-hub .hub-count{
+  font:11px Consolas,monospace;
+  opacity:.85;
+}
+.network-hub.active rect{stroke:#333;stroke-width:2.5}
+.company-node{cursor:pointer;transition:opacity .18s}
+.company-node.dim{opacity:.16}
+.node-halo{fill:none;stroke-width:1.6;opacity:0;transition:opacity .15s}
+.node-card{fill:#ffffff;stroke:#e2e5e3;stroke-width:1}
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo{opacity:1}
+.company-node.selected .node-halo{stroke-width:2.6}
+.company-node.selected .node-card{fill:#eef1ee;stroke:#444;stroke-width:1.6}
+.node-abbr{
+  font:700 10px Consolas,"SFMono-Regular",monospace;
+  text-anchor:middle;
+  letter-spacing:.2px;
+  pointer-events:none;
+}
+.node-name{
+  font:11.5px "PingFang SC","Microsoft YaHei",sans-serif;
+  text-anchor:middle;
+  fill:#3f4441;
+  paint-order:stroke;
+  stroke:#f7f7f7;
+  stroke-width:3.5px;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.company-node.selected .node-name{font-weight:700;fill:#111}
+.listed-dot{fill:#768279;stroke:#fff;stroke-width:1.4}
+.relationship{cursor:pointer}
+.relationship path{fill:none;stroke-width:1.4;opacity:.38;transition:opacity .15s,stroke-width .15s}
+.relationship .edge-hit{stroke:transparent;stroke-width:14;opacity:1;pointer-events:stroke}
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit){stroke-width:2.5;opacity:.95}
+.relationship text{
+  font:11px "PingFang SC","Microsoft YaHei",sans-serif;
+  text-anchor:middle;
+  paint-order:stroke;
+  stroke:#f7f7f7;
+  stroke-width:4px;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.off{display:none}
+.network-legend{
+  position:absolute;
+  bottom:15px;
+  left:20px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  font-size:11px;
+  color:#777;
+  z-index:2;
+}
+.network-legend label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.network-legend input{width:11px;height:11px}
+.legend-dot:before{
+  content:"";
+  width:6px;
+  height:6px;
+  background:#768279;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:5px;
+  vertical-align:1px;
+}
+.network-tools{
+  position:absolute;
+  right:16px;
+  bottom:12px;
+  display:flex;
+  gap:0;
+  border:1px solid #d8ddda;
+  border-radius:6px;
+  overflow:hidden;
+  background:#ffffffe0;
+  box-shadow:0 1px 3px #23332908;
+  z-index:2;
+}
+.network-tools button{
+  background:transparent;
+  padding:6px 10px;
+  font-size:12px;
+  border-radius:0;
+}
+.network-tools button+button{border-left:1px solid #e2e5e3}
+.network-tools button:hover{background:#e9edea}
+#relation-popover{
+  position:absolute;
+  z-index:6;
+  left:20px;
+  right:20px;
+  bottom:52px;
+  padding:15px 16px;
+  background:#fafbfa;
+  border:1px solid #d1d7d2;
+  border-radius:8px;
+  box-shadow:0 8px 26px rgba(35,51,41,.12);
+  font-size:13px;
+}
+#relation-popover b{font-size:14px;color:#222}
+#relation-popover strong{display:block;margin-top:6px;font-size:12px;color:#626b64}
+#relation-popover p{font-size:13px;line-height:1.7;margin:6px 0 8px;color:#4a504c}
+#relation-popover a{font-size:12px}
+.popover-close{float:right;padding:2px 7px;font-size:15px;line-height:1}
+
+/* Pane 3: Sidebar */
+#sidebar{
+  overflow-y:auto;
+  padding:22px 20px;
+  border-left:1px solid var(--line);
+  scrollbar-width:thin;
+  background:var(--paper);
+  position:relative;
+}
+.eyebrow{
+  font:11px Consolas,"SFMono-Regular",monospace;
+  letter-spacing:1.1px;
+  color:#909090;
+}
+#sidebar h2{font-size:18px;line-height:1.5;font-weight:600;margin:8px 0}
+#sidebar h3{font-size:13px;font-weight:600;margin:12px 0 6px}
+#sidebar p{font-size:13px;line-height:1.75;color:#626864;margin:6px 0 11px}
+#topic-tabs,.capabilities{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+#topic-tabs:empty{display:none}
+#topic-tabs button,.capabilities button{
+  font-size:12px;
+  padding:5px 9px;
+  background:#ffffffa0;
+  border:1px solid #dce1dc;
+  border-radius:5px;
+  color:#4f5651;
+}
+#topic-tabs button:hover,.capabilities button:hover{background:#ecefec;color:#111}
+#topic-tabs button[aria-pressed=true]{
+  background:#e6ece7;
+  color:#2b382f;
+  border-color:#9aa89e;
+  font-weight:600;
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  margin:18px 0 10px;
+}
+.section-heading h2{font-size:14px;margin:0}
+.section-heading span{font:12px Consolas,monospace;color:#8e9490}
+
+.company{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  width:100%;
+  text-align:left;
+  padding:13px 4px;
+  margin-bottom:0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+}
+.company>span:nth-child(2){flex:1;min-width:0}
+.badge{
+  width:34px;
+  height:34px;
+  border-radius:7px;
+  border:1px solid #dfe4e0;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font:700 10px Consolas,"SFMono-Regular",monospace;
+  letter-spacing:.2px;
+  position:relative;
+  overflow:hidden;
+}
+.badge:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:var(--badge-color,#666);
+}
+.company strong{font-size:14px;font-weight:600;line-height:1.45;display:block;color:#222}
+.company p{font-size:12px;line-height:1.65;margin:3px 0;color:#666c68}
+.company small{font-size:11px;line-height:1.5;color:#878c89;display:block}
+.company .ticker{
+  font:11px Consolas,"SFMono-Regular",monospace;
+  color:#5b6d5f;
+  margin-top:2px;
+  letter-spacing:.15px;
+}
+.card-arrow{font-size:13px;color:#a8ada9;padding-top:2px}
+.company:hover{background:#ecefeb}
+.company:hover .card-arrow{color:#415046}
+.company.active{background:#e7ebe8;border-bottom-color:#aeb6b0}
+
+.company-hero{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:14px 0 10px;
+}
+.company-hero .badge{width:44px;height:44px;font-size:12px;border-radius:9px}
+.company-hero h2{margin:0;font-size:19px;line-height:1.35;color:#1d211e}
+.company-hero small{
+  font:12px Consolas,"PingFang SC",monospace;
+  color:#667069;
+  line-height:1.5;
+  display:block;
+  margin-top:3px;
+}
+.company-one{font-size:13.5px;color:#393e3b;line-height:1.7}
+.route-copy{font-size:12.5px;color:#5f6661;line-height:1.75}
+.metric-box{
+  background:#ffffffb8;
+  border:1px solid #dfe4e0;
+  border-radius:7px;
+  padding:9px 11px;
+  margin:10px 0;
+  font-size:12px;
+  color:#48504b;
+  line-height:1.65;
+}
+.metric-box strong{color:#232825;font-weight:600}
+.company-actions{display:flex;gap:7px;margin:14px 0}
+.company-actions button{
+  font-size:12px;
+  border:1px solid #d4dbd5;
+  border-radius:5px;
+  background:#ffffffb8;
+  padding:7px 11px;
+}
+.company-actions button:first-child{
+  background:#59625c;
+  border-color:#59625c;
+  color:#fff;
+}
+.company-actions button:first-child:hover{background:#444e47}
+.relationship-list{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:14px;
+}
+.relationship-list h3{font-size:13.5px;margin:0 0 6px;color:#2b302d}
+.relation-card{padding:9px 0;border-bottom:1px solid #e1e3e2}
+.relation-card button{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  border:0;
+  padding:3px 2px;
+  text-align:left;
+  width:100%;
+}
+.relation-card .badge{width:24px;height:24px;font-size:8.5px;border-radius:5px}
+.relation-card strong{font-size:13px;font-weight:600;color:#252a27}
+.relation-card button>span:last-child{
+  margin-left:auto;
+  font-size:11px;
+  color:#757c77;
+  text-align:right;
+}
+.relation-card p{font-size:12px;line-height:1.65;margin:5px 0 4px;color:#5e6560}
+.relation-card a{font-size:11px}
+.empty{padding:18px 0;color:#808682;font-size:13px}
+
+#compare-bar{
+  position:sticky;
+  bottom:-22px;
+  margin:14px -20px -22px;
+  background:#e6eae7;
+  border-top:1px solid #c2c9c4;
+  padding:10px 16px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:12px;
+  z-index:4;
+}
+#compare-bar span{font-weight:600;color:#2f3631;margin-right:auto}
+#compare-bar button{
+  font-size:12px;
+  padding:5px 10px;
+  background:#fff;
+  border:1px solid #c8cfc9;
+}
+#compare-bar #show-compare{background:#59625c;color:#fff;border-color:#59625c}
+
+dialog{
+  border:1px solid #d4dad5;
+  border-radius:12px;
+  background:#f7f7f7;
+  color:var(--ink);
+  width:min(900px,calc(100% - 32px));
+  max-height:calc(100dvh - 40px);
+  padding:0;
+  box-shadow:0 20px 90px rgba(30,40,34,.22);
+}
+dialog::backdrop{background:rgba(45,52,47,.32);backdrop-filter:blur(4px)}
+.dialog-top{
+  position:sticky;
+  top:0;
+  background:#f2f4f2;
+  border-bottom:1px solid var(--line);
+  padding:12px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font:12px Consolas,monospace;
+  color:#7b827d;
+  z-index:2;
+}
+#dialog-content{padding:22px 28px 34px}
+.profile h1{font-size:24px;font-weight:600;margin:0;color:#1d211e}
+.profile section{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.profile h2{font-size:15px;margin:0 0 10px;color:#262b28}
+.profile p,.profile li{font-size:14px;line-height:1.85;color:#4a514c}
+.profile ul{padding-left:18px;margin:6px 0}
+.profile table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.profile td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.profile td:first-child{width:110px;color:#7e8580;font-weight:500}
+.comparison{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+  margin-top:16px;
+}
+.comparison section{
+  min-width:0;
+  border-top:0;
+  margin-top:0;
+  padding:14px;
+  background:#ffffffa6;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.comparison .company-hero{margin-top:0}
+.comparison .company-hero h2{font-size:16px}
+.comparison h3{font-size:12px;color:#7b827d;margin:12px 0 4px;letter-spacing:.3px}
+.comparison p{font-size:13px;margin:0;line-height:1.65}
+
+#compact-companies{display:none}
+
+@media(min-width:981px){
+  body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  header,.explore-bar{flex-shrink:0}
+  main{flex:1;height:auto}
+}
+@media(max-width:980px){
+  header{padding:0 16px;height:60px;gap:12px}
+  .wordmark span{display:none}
+  #inventory{display:none}
+  .explore-bar{padding:10px 16px;flex-direction:column;align-items:stretch;gap:10px}
+  .search-tools{width:100%}
+  .search-tools input[type=search]{flex:1;width:auto}
+  main{
+    height:auto;
+    min-height:0;
+    grid-template-columns:1fr!important;
+    overflow:visible;
+  }
+  #stage{height:58vh;min-height:380px;border-right:0;border-bottom:1px solid var(--line)}
+  #network-panel{height:58vh;min-height:400px;border-bottom:1px solid var(--line)}
+  #sidebar{border-left:0;overflow:visible}
+  #dialog-content{padding:18px 18px 28px}
+}
+@media(max-width:640px){
+  .view-switch{gap:12px}
+  .view-switch button{font-size:12px}
+  #group-list{gap:10px}
+  #group-list button{font-size:12px;padding:5px 0}
+  .network-heading h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="home" class="wordmark" type="button">MEDIA ATLAS <span>全球媒体娱乐产业图谱</span></button>
+  <nav class="view-switch" aria-label="视图切换">
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="campus" aria-pressed="false">制播园区</button>
+  </nav>
+  <span id="inventory"></span>
+</header>
+
+<div class="explore-bar">
+  <div id="group-list" role="toolbar" aria-label="产业环节筛选"></div>
+  <div class="search-tools">
+    <input id="global-search" type="search" placeholder="找公司、股票代码、业务" aria-label="搜索公司、股票代码、业务">
+    <label class="listed-filter"><input id="listed-only" type="checkbox">上市相关</label>
+    <button id="clear-filters" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的媒体娱乐制播与体验园区三维图谱">
+    <div class="pane-label">01 / MEDIA CAMPUS<span id="configuration-label">内容制片 · 分发 · 现场体验</span></div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整座园区</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建三维媒体娱乐园区…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选园区功能区，查看对应商业环节与龙头公司</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div class="network-heading">
+      <div class="pane-label">02 / COMPANY NETWORK</div>
+      <h1 id="network-title">一座内容生态园区，连接全球媒体娱乐</h1>
+      <p id="network-subtitle">公司 × 业务环节 × 版权授权与渠道连接</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="compact-companies"></div>
+    <div id="relation-popover" class="hidden" role="dialog" aria-label="公司关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>业务环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识媒体娱乐产业</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>MEDIA ATLAS / 公司资料</span>
+    <button id="dialog-close" type="button" aria-label="关闭资料">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED MEDIA & ENTERTAINMENT INDUSTRY DATA (7 Groups, 15 Topics, 28 Companies, 26 Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'studio',    name:'影视制片与 IP',  color:'#71899b', anchor:[-5.0, 2.2, -1.6], hotspotOffset:[-56,-116], topics:['studio.film','studio.ip']},
+  {id:'streaming', name:'流媒体与视频',   color:'#69927e', anchor:[ 0.0, 2.4,  1.2], hotspotOffset:[-22, 118], topics:['streaming.svod','streaming.ugc']},
+  {id:'gaming',    name:'互动游戏与引擎', color:'#8b86a0', anchor:[ 0.2, 2.1, -2.8], hotspotOffset:[112,-124], topics:['gaming.console','gaming.ugc','gaming.engine']},
+  {id:'music',     name:'音乐与音频',     color:'#a75f4e', anchor:[-4.6, 1.8,  2.2], hotspotOffset:[-54,  84], topics:['music.dsp','music.label']},
+  {id:'social_ad', name:'社交与数字广告', color:'#a89552', anchor:[ 4.8, 3.4,  2.4], hotspotOffset:[ 44, 102], topics:['social.platform','ad.programmatic']},
+  {id:'live_ip',   name:'现场演出与院线', color:'#9b886a', anchor:[ 5.6, 2.2, -1.4], hotspotOffset:[ 82, -26], topics:['live.concerts','live.sports','live.cinema']},
+  {id:'infra',     name:'视听标准与终端', color:'#6e7e69', anchor:[ 0.0, 5.8,  0.4], hotspotOffset:[  6, -80], topics:['infra.av','infra.ctv']}
+];
+
+const TOPICS = {
+  'studio.film': {
+    id:'studio.film', name:'好莱坞制片与院线大片', group:'studio',
+    characteristic:'顶级制片厂通过院线窗口期、流媒体订阅与全球版权授权多重变现，2026 年头部大片与行业并购整合（如 Paramount Skydance 与 WBD 竞购博弈）重塑内容格局。',
+    labels:[
+      {text:'弧形虚拟拍摄 LED 摄影棚', point:[-5.4, 2.8, -1.8]},
+      {text:'电影摄影轨道与灯光桁架', point:[-4.2, 1.8, -0.8]}
+    ]
+  },
+  'studio.ip': {
+    id:'studio.ip', name:'超级 IP 生态与衍生变现', group:'studio',
+    characteristic:'将影视与游戏经典 IP 延展至主题乐园、消费品授权与跨媒介电影（如《超级马力欧银河大电影》票房突破 7.5 亿英镑），构建高利润长尾现金流。',
+    labels:[
+      {text:'IP 制作工坊与片库中枢', point:[-5.0, 2.4, -2.2]},
+      {text:'跨媒介影游联动通道', point:[-2.6, 2.2, -2.4]}
+    ]
+  },
+  'streaming.svod': {
+    id:'streaming.svod', name:'订阅制流媒体 (SVOD + 广告)', group:'streaming',
+    characteristic:'截至 2026 年 7 月，流媒体已占美国电视总观看时长 49.0%（远超有线与无线电视）；头部平台全面转向“提价 + 含广告套餐 + 体育/活动直播拉新”。',
+    labels:[
+      {text:'流媒体播控中心与多屏墙', point:[0.0, 2.8, 0.6]},
+      {text:'屋顶全球内容分发上行天线', point:[0.0, 5.8, 0.4]}
+    ]
+  },
+  'streaming.ugc': {
+    id:'streaming.ugc', name:'长短视频与创作者平台', group:'streaming',
+    characteristic:'以 YouTube 为代表的视频平台占据全球客厅与移动端最高注意力份额，2026 年全球视频广告支出预计达 4,791 亿美元（占全媒体广告 35.7%）。',
+    labels:[
+      {text:'全球视频分发与推荐引擎', point:[0.8, 3.2, 0.4]},
+      {text:'创作者信号接入网关', point:[2.2, 2.6, 1.4]}
+    ]
+  },
+  'gaming.console': {
+    id:'gaming.console', name:'主机硬件与 3A 大作', group:'gaming',
+    characteristic:'2026 年迎来主机与顶级内容超级周期：任天堂 Switch 2 累计出货达 2,635 万台，《GTA VI》于 2026 年 11 月发售即突破 16 亿美元销售额。',
+    labels:[
+      {text:'动作捕捉实验室与 3A 研发区', point:[0.2, 2.5, -2.8]},
+      {text:'全息游戏展示与主机联调台', point:[0.2, 1.5, -2.4]}
+    ]
+  },
+  'gaming.ugc': {
+    id:'gaming.ugc', name:'UGC 沉浸式游戏平台', group:'gaming',
+    characteristic:'以 Roblox 为代表的创作者驱动型平台结合 AI 生成工具与更高分成机制（18+ 创新游戏 DevEx 提至 37.8%），推动日活破 1.32 亿与全年龄段破圈。',
+    labels:[
+      {text:'UGC 创作者协作与 AI 推理池', point:[1.4, 2.2, -2.6]},
+      {text:'实时多人互动服务器节点', point:[-1.0, 2.0, -2.8]}
+    ]
+  },
+  'gaming.engine': {
+    id:'gaming.engine', name:'实时 3D 引擎与发行', group:'gaming',
+    characteristic:'跨平台游戏引擎与长线运营发行商支撑手游、主机与空间计算内容生产，将实时 3D 渲染延伸至影视虚拟拍摄与广告变现。',
+    labels:[
+      {text:'实时 3D 渲染与资产管线', point:[-0.6, 2.6, -2.8]},
+      {text:'虚拟摄影棚实时引擎同步', point:[-2.8, 2.6, -2.2]}
+    ]
+  },
+  'music.dsp': {
+    id:'music.dsp', name:'音乐与播客流媒体', group:'music',
+    characteristic:'音乐流媒体迈入高盈利收获期，Spotify 付费订阅突破 3.06 亿、毛利率攀升至 33%，并通过提价、有声书与演唱会优先购票释放存量用户价值。',
+    labels:[
+      {text:'母带混音控制台与音频分发', point:[-4.6, 2.0, 2.2]},
+      {text:'空间音频声场监听区', point:[-3.6, 1.6, 2.0]}
+    ]
+  },
+  'music.label': {
+    id:'music.label', name:'唱片公司与音乐版权', group:'music',
+    characteristic:'环球、华纳与索尼三大唱片巨头掌握全球核心录制音乐与词曲版权，2026 年受益于流媒体批发分成优化、黑胶复苏及 AI 音乐授权新增长曲线。',
+    labels:[
+      {text:'隔音声学录音棚与版权库', point:[-5.4, 2.2, 2.4]},
+      {text:'艺人与词曲版权授权通道', point:[-3.0, 2.0, 1.4]}
+    ]
+  },
+  'social.platform': {
+    id:'social.platform', name:'社交媒体与 AI 广告投放', group:'social_ad',
+    characteristic:'2026 年全球全媒体广告支出预计达 1.34 万亿美元，社交广告增速居首（+21.3% 至 3,946 亿美元）；Alphabet、Amazon 与 Meta 合计占据海外近六成份额。',
+    labels:[
+      {text:'创作者播客阁楼与社交中台', point:[4.6, 2.2, 2.2]},
+      {text:'AI 智能投放数字幕墙塔楼', point:[5.2, 4.2, 2.6]}
+    ]
+  },
+  'ad.programmatic': {
+    id:'ad.programmatic', name:'程序化广告与 CTV 营销技术', group:'social_ad',
+    characteristic:'独立需求方平台（DSP）、供应方平台（SSP）与移动 AI 广告引擎（如 AppLovin Axon）正重塑联网电视（CTV）与开放互联网的广告归因与变现效率。',
+    labels:[
+      {text:'程序化竞价信号脉冲通道', point:[3.2, 3.8, 1.8]},
+      {text:'CTV 与移动应用归因引擎', point:[4.8, 3.0, 1.8]}
+    ]
+  },
+  'live.concerts': {
+    id:'live.concerts', name:'全球巡演、场馆与票务', group:'live_ip',
+    characteristic:'数字与 AI 时代反而推高真实线下体验需求，2026 年全球大型体育场巡演与音乐节观演人次屡创新高，Live Nation 全年观众逼近 1.8 亿人次。',
+    labels:[
+      {text:'大型演艺场馆与阶梯观众席', point:[5.8, 2.2, -1.4]},
+      {text:'舞台灯光桁架与票务核验口', point:[4.6, 3.2, -1.8]}
+    ]
+  },
+  'live.sports': {
+    id:'live.sports', name:'顶级体育赛事与格斗 IP', group:'live_ip',
+    characteristic:'稀缺的实时体育直播版权成为流媒体与电视网必争之地，TKO 旗下 UFC、WWE 与 IMG 凭借多年期媒体版权长约锁定超高 EBITDA 利润率。',
+    labels:[
+      {text:'综合体育直播转播场地', point:[6.4, 1.8, -1.4]},
+      {text:'全球体育媒体版权上行链', point:[3.6, 4.4, -0.8]}
+    ]
+  },
+  'live.cinema': {
+    id:'live.cinema', name:'高端巨幕影院与线下乐园', group:'live_ip',
+    characteristic:'IMAX 与 Dolby Cinema 高端影厅持续拉动大片首周票房占比，同时主题乐园与邮轮体验（Disney Experiences）成为娱乐巨头最稳健的利润压舱石。',
+    labels:[
+      {text:'高端巨幕银幕与沉浸影厅', point:[6.8, 2.6, -1.4]},
+      {text:'杜比全景声影院声场阵列', point:[5.2, 3.6, -1.4]}
+    ]
+  },
+  'infra.av': {
+    id:'infra.av', name:'空间音频与 HDR 视听标准', group:'infra',
+    characteristic:'Dolby Atmos 与 Dolby Vision 作为全球视听底层专利标准，贯穿影院、Apple/Netflix 流媒体、头部音乐专辑、智能汽车与 Meta AI 眼镜。',
+    labels:[
+      {text:'杜比视界与全景声编码塔', point:[0.0, 5.8, 0.4]},
+      {text:'全链路视听标准下发信号', point:[2.6, 5.2, -0.6]}
+    ]
+  },
+  'infra.ctv': {
+    id:'infra.ctv', name:'联网电视系统 (CTV OS)', group:'infra',
+    characteristic:'掌控客厅大屏入口的 CTV 操作系统（如 Roku）通过免费广告支持电视（FAST）频道、内容分发抽成与大屏程序化广告实现高毛利平台化变现。',
+    labels:[
+      {text:'客厅 CTV 操作系统网关', point:[-1.8, 5.4, 0.6]},
+      {text:'流媒体与广告聚合分发链路', point:[2.0, 4.8, 1.6]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // STUDIO & IP
+  {
+    id:'disney', name:'Disney 迪士尼', abbr:'DIS', exchange:'NYSE', ticker:'DIS', groupId:'studio',
+    one:'全球唯一打通好莱坞制片、流媒体、体育与主题乐园的超级 IP 帝国',
+    topics:['studio.film','studio.ip','streaming.svod','live.cinema'],
+    capabilityLabels:['Disney+ / Hulu / ESPN','主题乐园与体验','皮克斯/漫威/星战 IP'],
+    route:'以 260 亿美元级年度内容与体育投入喂养全球 IP 飞轮，流媒体实现双位数利润率（11.5%），同时以高回报体验乐园板块贡献核心现金流。',
+    metric:'FY2026 总营收 1,023 亿美元（年增 8%），板块营业利润 197 亿美元（年增 12%）；Q4 流媒体营收 61 亿美元（+19%），体验板块 Q4 营业利润 22.5 亿美元（+20%）。',
+    hq:'美国加州伯班克', products:['Disney+ / Hulu / ESPN','迪士尼主题乐园与邮轮','漫威 / 皮克斯 / 卢卡斯影业']
+  },
+  {
+    id:'sony', name:'Sony 索尼集团', abbr:'SONY', exchange:'NYSE / TYO', ticker:'SONY / 6758', groupId:'studio',
+    one:'横跨游戏主机、好莱坞影视制片与全球顶级音乐版权的综合娱乐巨头',
+    topics:['studio.film','gaming.console','music.label'],
+    capabilityLabels:['PlayStation 主机生态','索尼影业 (漫威蜘蛛侠等)','索尼音乐版权'],
+    route:'聚焦“创意娱乐愿景”，同时拥有 PlayStation 分发平台、索尼音乐与动画（Crunchyroll）及索尼影业，以中立“军火商”姿态向各大流媒体供片。',
+    metric:'FY26 Q1 音乐板块单季表现强劲；旗下《蜘蛛侠：崭新之日》刷新 Dolby Cinema 北美最高首周末票房纪录；与微软共同受益于《GTA VI》主机热销。',
+    hq:'日本东京', products:['PlayStation 5 生态','Sony Pictures 影业','Sony Music 音乐集团']
+  },
+  {
+    id:'wbd', name:'Warner Bros. Discovery', abbr:'WBD', exchange:'NASDAQ', ticker:'WBD', groupId:'studio',
+    one:'坐拥华纳兄弟片库、HBO 精品剧集与 DC 宇宙的老牌好莱坞制片巨头',
+    topics:['studio.film','studio.ip','streaming.svod'],
+    capabilityLabels:['华纳兄弟电影与片库','HBO / Max 流媒体','DC 与哈利波特 IP'],
+    route:'依托深厚影视版权库与 HBO 精品剧集能力，在传统有线电视收缩背景下推进流媒体全球扩张与行业战略并购整合。',
+    metric:'2026 年成为流媒体与传统制片厂并购焦点的核心标的，终止与 Netflix 协议并转向 Paramount Skydance 竞争方案。',
+    hq:'美国纽约', products:['Warner Bros. Pictures','HBO & Max 流媒体','DC Studios']
+  },
+  {
+    id:'psky', name:'Paramount Skydance', abbr:'PSKY', exchange:'NASDAQ', ticker:'PSKY', groupId:'studio',
+    one:'整合派拉蒙百年片库、CBS 电视网与 Skydance 制片能力的好莱坞新势力',
+    topics:['studio.film','streaming.svod','live.sports'],
+    capabilityLabels:['派拉蒙影业与 CBS','Paramount+ 流媒体','顶级体育媒体版权'],
+    route:'合并后强化大片制片产能与体育赛事转播权布局（如签下 UFC 新媒体版权协议），并积极参与行业头部片库并购整合。',
+    metric:'2026 年推动对 WBD 的竞争性收购方案，同时其与 TKO 签署的新媒体版权协议推动 UFC Q3 营收大增 60%。',
+    hq:'美国加州洛杉矶', products:['Paramount Pictures','CBS & Paramount+','Skydance 制片工作室']
+  },
+  {
+    id:'cmcsa', name:'Comcast 康卡斯特', abbr:'CMCSA', exchange:'NASDAQ', ticker:'CMCSA', groupId:'studio',
+    one:'集环球影业、环球影城主题乐园、Peacock 流媒体与宽带渠道于一体的媒体巨头',
+    topics:['studio.film','live.cinema','streaming.svod'],
+    capabilityLabels:['环球影业与照明娱乐','环球影城主题乐园','NBC & Peacock'],
+    route:'通过环球影业动画与动作大片（如任天堂联名电影）赋能全球主题乐园扩张，并以宽带与体育转播权稳固家庭娱乐入口。',
+    metric:'与 Netflix、Disney、Amazon 及 YouTube 共同构成美国客厅视频观看时长核心竞争阵营。',
+    hq:'美国宾夕法尼亚州费城', products:['Universal Pictures','Universal Studios 乐园','Peacock 流媒体']
+  },
+
+  // STREAMING & VIDEO
+  {
+    id:'nflx', name:'Netflix 奈飞', abbr:'NFLX', exchange:'NASDAQ', ticker:'NFLX', groupId:'streaming',
+    one:'全球付费订阅规模最大的流媒体霸主，正向“订阅 + 广告 + 直播”多引擎进化',
+    topics:['streaming.svod','studio.film','live.sports'],
+    capabilityLabels:['3.25 亿+ 全球付费会员','含广告套餐高速增长','大型体育与活动直播'],
+    route:'以全球化本土原创内容建立极高用户粘性，将直播活动（占内容支出约 5%）作为核心拉新工具，并快速放量广告变现引擎。',
+    metric:'全球付费会员突破 3.25 亿；2025 全年营收 452 亿美元（+16%，营业利润率 29.5%）；2026 营收指引 507–517 亿美元，广告收入逼近 30 亿美元。',
+    hq:'美国加州洛斯盖图斯', products:['Netflix 全球流媒体','Netflix Ads 广告平台','NFL 圣诞大战等直播活动']
+  },
+  {
+    id:'googl', name:'Alphabet (YouTube)', abbr:'GOOGL', exchange:'NASDAQ', ticker:'GOOGL', groupId:'streaming',
+    one:'占据全球客厅大屏与移动端最高观看时长的全生态视频与数字广告霸主',
+    topics:['streaming.ugc','social.platform','ad.programmatic'],
+    capabilityLabels:['YouTube 长短视频与 TV','全栈数字广告生态','创作者分成飞轮'],
+    route:'以零边际内容制作成本的创作者生态结合 YouTube TV 与 Shorts，同时掌握搜索、展示与视频全栈广告变现闭环。',
+    metric:'截至 2026Q2 过去 12 个月广告营收约 3,150 亿美元；YouTube 是 Netflix 等流媒体在总观看时长上最大的竞争对手。',
+    hq:'美国加州山景城', products:['YouTube & Shorts','YouTube TV','Google Ads 全栈广告']
+  },
+  {
+    id:'amzn', name:'Amazon (Prime Video)', abbr:'AMZN', exchange:'NASDAQ', ticker:'AMZN', groupId:'streaming',
+    one:'以电商会员生态与零售媒体广告双轮驱动的流媒体与制片巨头',
+    topics:['streaming.svod','studio.film','ad.programmatic'],
+    capabilityLabels:['Prime Video & MGM','高意图零售媒体广告','体育直播与广告层级'],
+    route:'将 Prime Video 深度嵌入 Prime 会员体系并引入默认广告层级，结合 MGM 片库与亚马逊站内购买意图数据，打造高转化大屏广告平台。',
+    metric:'2025 年广告营收 686 亿美元，截至 2026Q2 过去 12 个月广告营收升至约 760 亿美元。',
+    hq:'美国华盛顿州西雅图', products:['Prime Video','Amazon MGM Studios','Amazon Ads & Twitch']
+  },
+  {
+    id:'aapl', name:'Apple 苹果服务', abbr:'AAPL', exchange:'NASDAQ', ticker:'AAPL', groupId:'streaming',
+    one:'依托全球高端硬件终端生态的精品流媒体、音乐与顶级体育分发平台',
+    topics:['streaming.svod','music.dsp','infra.av'],
+    capabilityLabels:['Apple TV+ 精品剧集','Apple Music 空间音频','F1 顶级体育直播'],
+    route:'以高品质内容与顶级视听规格（Dolby Vision + Dolby Atmos）提升硬件生态粘性，持续加码全球体育直播与游戏订阅服务。',
+    metric:'已上线支持杜比视界与杜比全景声的 Formula 1（F1）赛事流媒体直播，并全面布局 Apple Music 与 App Store 娱乐分发。',
+    hq:'美国加州库比蒂诺', products:['Apple TV+','Apple Music','App Store & Apple Arcade']
+  },
+
+  // GAMING & ENGINES
+  {
+    id:'nintendo', name:'Nintendo 任天堂', abbr:'7974', exchange:'TYO / OTC', ticker:'7974.T / NTDOY', groupId:'gaming',
+    one:'掌握全球最具号召力合家欢游戏 IP 与软硬一体主机生态的娱乐殿堂',
+    topics:['gaming.console','studio.ip'],
+    capabilityLabels:['Switch 2 次世代主机','马力欧 / 塞尔达超级 IP','电影与乐园跨界变现'],
+    route:'凭借超高软件附带率（半年度主机与软件销量比达 11.6 倍）实现极高营业利润率，并通过动画电影与环球影城园区放大 IP 生命周期。',
+    metric:'FY2026 营收达 145.8 亿美元（+98.6% 创纪录）；截至 2026 年 9 月底 Switch 2 累计出货 2,635 万台、初代 Switch 达 1.572 亿台；《超级马力欧银河大电影》票房超 7.5 亿英镑。',
+    hq:'日本京都', products:['Nintendo Switch 2','超级马力欧 / 塞尔达传说','任天堂影业联名电影']
+  },
+  {
+    id:'ttwo', name:'Take-Two Interactive', abbr:'TTWO', exchange:'NASDAQ', ticker:'TTWO', groupId:'gaming',
+    one:'坐拥 Rockstar Games《GTA》与 2K 体育系列的全球顶级 3A 游戏发行商',
+    topics:['gaming.console'],
+    capabilityLabels:['Rockstar 《GTA VI》','2K Sports (NBA 2K)','Zynga 移动游戏'],
+    route:'以十年磨一剑的顶级开放世界 3A 大作撬动主机与在线长线消费（Recurrent Consumer Spending），叠加 NBA 2K 年货稳定现金流。',
+    metric:'旗下重磅旗舰《GTA VI》于 2026 年 11 月正式发售，初期销售额迅速突破 16 亿美元，带动主机合作伙伴索尼与微软股价同步走强。',
+    hq:'美国纽约', products:['Grand Theft Auto VI','NBA 2K 系列','Zynga 移动游戏矩阵']
+  },
+  {
+    id:'rblx', name:'Roblox 罗布乐思', abbr:'RBLX', exchange:'NYSE', ticker:'RBLX', groupId:'gaming',
+    one:'全球最大的 UGC 沉浸式互动娱乐与 AI 辅助创作平台',
+    topics:['gaming.ugc','gaming.engine'],
+    capabilityLabels:['1.32 亿日活用户','AI 创作与 400+ 模型','18+ 成人用户高变现'],
+    route:'通过 Roblox Studio、AI 助手与提升开发者分成比例（美国 18+ 创新游戏 DevEx 提至 37.8%）激发长尾内容爆发，Top 10 之外体验贡献 65% 消费增量。',
+    metric:'2026Q1 营收 14 亿美元（+39%）、预订量 17 亿美元（+43%）、自由现金流 5.96 亿美元（+40%），DAU 达 1.32 亿，月付费用户 3,100 万（+52%）。',
+    hq:'美国加州圣马特奥', products:['Roblox 互动平台','Roblox Studio & AI Assistant','沉浸式虚拟经济生态']
+  },
+  {
+    id:'msft', name:'Microsoft Gaming', abbr:'MSFT', exchange:'NASDAQ', ticker:'MSFT', groupId:'gaming',
+    one:'融合 Xbox 主机、Game Pass 订阅与动视暴雪顶级 IP 的跨端游戏巨头',
+    topics:['gaming.console','streaming.svod'],
+    capabilityLabels:['Xbox 主机与云游戏','Game Pass 订阅服务','动视暴雪 / 贝塞斯达'],
+    route:'推进“多终端 + 订阅制 + 云游戏”战略，将第一方 3A 大作与第三方大作（如《GTA VI》）覆盖主机、PC 与云端玩家。',
+    metric:'作为《GTA VI》核心主机首发平台伙伴之一，同步推动 Xbox 生态向跨端订阅与云端串流演进。',
+    hq:'美国华盛顿州雷德蒙德', products:['Xbox Series X|S','Xbox Game Pass','Activision Blizzard King']
+  },
+  {
+    id:'ea', name:'Electronic Arts (EA)', abbr:'EA', exchange:'NASDAQ', ticker:'EA', groupId:'gaming',
+    one:'全球体育竞技与在线服务型（Live-Service）游戏发行龙头',
+    topics:['gaming.console'],
+    capabilityLabels:['EA Sports FC / Madden','在线服务型长线运营','多平台 3A 发行'],
+    route:'围绕足球、橄榄球等顶级体育联盟独家授权打造高复购在线模式，形成抗周期的经常性数字内容收入。',
+    metric:'全球核心上市互动娱乐发行商，与 Take-Two、任天堂、Roblox 构成美股游戏核心阵营。',
+    hq:'美国加州红木城', products:['EA Sports FC','Madden NFL','Apex Legends']
+  },
+  {
+    id:'unity', name:'Unity Software', abbr:'U', exchange:'NYSE', ticker:'U', groupId:'gaming',
+    one:'全球手游、跨端游戏与实时 3D 交互内容核心开发引擎及变现平台',
+    topics:['gaming.engine','ad.programmatic'],
+    capabilityLabels:['实时 3D 开发引擎','跨平台移动游戏底座','应用内广告变现'],
+    route:'以“创作引擎 + 成长变现”双轮模式服务全球数百万游戏与空间计算开发者，并拓展至影视虚拟制片与工业数字孪生。',
+    metric:'全球最广泛使用的跨平台实时 3D 游戏开发与移动游戏变现基础设施之一。',
+    hq:'美国加州旧金山', products:['Unity Engine 实时 3D 引擎','Unity Grow 变现套件']
+  },
+  {
+    id:'nexon', name:'Nexon 纳克森', abbr:'3659', exchange:'TYO / OTC', ticker:'3659.T / NEXOF', groupId:'gaming',
+    one:'深耕亚太与全球市场的在线长线运营网游与经典 IP 发行商',
+    topics:['gaming.console','gaming.ugc'],
+    capabilityLabels:['长生命周期在线网游','跨端动作与 RPG IP','亚太与欧美同步发行'],
+    route:'擅长运营跨越十余年的常青在线游戏系列，并持续将核心 IP 拓展至主机、PC 与移动端多平台。',
+    metric:'全球主要上市游戏发行商之一，以高留存常青在线服务型游戏著称。',
+    hq:'日本东京', products:['地下城与勇士 (DNF)','冒险岛 (MapleStory)','FC Online']
+  },
+
+  // MUSIC & AUDIO
+  {
+    id:'spot', name:'Spotify 声田', abbr:'SPOT', exchange:'NYSE', ticker:'SPOT', groupId:'music',
+    one:'全球最大音频流媒体平台，已全面步入规模化盈利与毛利率扩张周期',
+    topics:['music.dsp','live.concerts'],
+    capabilityLabels:['3.06 亿付费订阅用户','7.88 亿月活 (MAU)','音乐 + 播客 + 演艺票务'],
+    route:'凭借超高用户留存与算法推荐掌握提价权，同步拓展播客、有声书及与 Ticketmaster 联动的演唱会优先购票（Spotify Reserved）提升单用户价值。',
+    metric:'2026Q3 营收约 50 亿欧元（约 56 亿美元，+16%），付费订阅 3.06 亿（+9%），MAU 达 7.88 亿（+11%），毛利率 33%，营业利润 6.72 亿欧元。',
+    hq:'瑞典斯德哥尔摩', products:['Spotify 音乐与播客','Spotify Audiobooks','Spotify Reserved 票务合作']
+  },
+  {
+    id:'umg', name:'Universal Music (UMG)', abbr:'UMG', exchange:'EURONEXT', ticker:'UMG.AS', groupId:'music',
+    one:'全球市场份额第一的唱片与音乐版权巨头，手握顶级流行艺人曲库',
+    topics:['music.label'],
+    capabilityLabels:['全球第一录制音乐曲库','流媒体批发提价分成','音乐出版与黑胶复苏'],
+    route:'向 Spotify、Apple Music、YouTube 等全渠道收取版权分成，并借助流媒体订阅提价与收购 Downtown Music Holdings 巩固版权定价权。',
+    metric:'2026Q2 营收 32.9 亿欧元（37.9 亿美元，+10.5%）；2026Q3 录制音乐订阅收入按固定汇率大增 19.2%，受益于流媒体批发分成提升。',
+    hq:'荷兰希尔弗瑟姆 / 美国圣莫尼卡', products:['环球录制音乐 (Taylor Swift 等)','Universal Music Publishing','黑胶实体与衍生授权']
+  },
+  {
+    id:'wmg', name:'Warner Music (WMG)', abbr:'WMG', exchange:'NASDAQ', ticker:'WMG', groupId:'music',
+    one:'全球三大唱片与词曲出版巨头之一，积极布局流媒体新约与 AI 音乐授权',
+    topics:['music.label'],
+    capabilityLabels:['华纳录制音乐与出版','优化 DSP 版权合约','AI 音乐授权新曲线'],
+    route:'通过精细化成本控制与改善流媒体平台（DSP）分成条款实现利润率扩张，并将生成式 AI 音乐合规授权打造为增量收入来源。',
+    metric:'FY2026 全年营收同比增 10.9% 创历史新高（录制音乐 55.07 亿美元、音乐出版 13.31 亿美元），自由现金流达 7.66 亿美元（+42%）。',
+    hq:'美国纽约', products:['Atlantic / Warner Records','Warner Chappell 词曲出版','AI 音乐版权授权业务']
+  },
+
+  // SOCIAL & DIGITAL AD
+  {
+    id:'meta', name:'Meta Platforms', abbr:'META', exchange:'NASDAQ', ticker:'META', groupId:'social_ad',
+    one:'全球最大社交应用矩阵与 AI 端到端广告投放变现巨头',
+    topics:['social.platform','ad.programmatic'],
+    capabilityLabels:['Instagram / Reels / Facebook','Advantage+ AI 广告引擎','Meta AI 眼镜内容生态'],
+    route:'以 Reels 短视频与 AI 推荐拉升全球社交停留时长，用 Advantage+ 自动化广告大幅提升广告单价（+12%）与展示量（+14%），同时拓展 AI 眼镜第一视角音频创作。',
+    metric:'2025 全年广告营收 1,962 亿美元（+22%）；2026Q2 单季广告营收 594 亿美元（+27%），Advantage+ 年化收入规模突破 750 亿美元。',
+    hq:'美国加州门洛帕克', products:['Instagram & Reels','Facebook & WhatsApp','Advantage+ AI & Meta AI 眼镜']
+  },
+  {
+    id:'app', name:'AppLovin', abbr:'APP', exchange:'NASDAQ', ticker:'APP', groupId:'social_ad',
+    one:'以 Axon AI 算法为核心的超高利润率移动游戏与电商广告引擎龙头',
+    topics:['ad.programmatic','gaming.engine'],
+    capabilityLabels:['Axon AI 广告引擎','移动游戏买量与变现','60.8% 超高净利率'],
+    route:'依靠深度学习驱动的 Axon 竞价与归因引擎，精准匹配移动游戏及电商广告主的高价值用户，成为独立广告技术领域盈利标杆。',
+    metric:'2025 财年营收 54.8 亿美元，净利率高达 60.8%，是移动广告技术领域增长与盈利能力最突出的独立平台。',
+    hq:'美国加州帕洛阿尔托', products:['Axon AI 广告引擎','MAX 应用内竞价平台']
+  },
+  {
+    id:'ttd', name:'The Trade Desk', abbr:'TTD', exchange:'NASDAQ', ticker:'TTD', groupId:'social_ad',
+    one:'开放互联网与联网电视（CTV）独立需求方广告平台（DSP）领军者',
+    topics:['ad.programmatic','infra.ctv'],
+    capabilityLabels:['CTV 联网电视独立 DSP','OpenAds 出版商直连','跨平台数据归因'],
+    route:'站在“围墙花园”之外，帮助品牌广告主以透明、程序化方式直采流媒体、CTV 与开放网页优质视频库存。',
+    metric:'2025 全年营收 29.0 亿美元（+18%）；2026Q2 营收 7.15 亿美元，持续深耕 CTV 与 OpenAds 出版商直连模式。',
+    hq:'美国加州文图拉', products:['Kokai AI 投放平台','OpenAds 直连模型','UID2 身份标识标准']
+  },
+  {
+    id:'snap', name:'Snap', abbr:'SNAP', exchange:'NYSE', ticker:'SNAP', groupId:'social_ad',
+    one:'聚焦年轻群体熟人社交、AR 增强现实滤镜与短视频分发的社交平台',
+    topics:['social.platform'],
+    capabilityLabels:['Snapchat 熟人社交','AR 增强现实滤镜','订阅 + 品牌广告'],
+    route:'结合 Snapchat+ 订阅增值服务与 AR 沉浸式品牌广告，在年轻世代中维持高频视觉沟通粘性。',
+    metric:'2025 全年总营收 59.3 亿美元（同比增长 11%，含广告与订阅收入）。',
+    hq:'美国加州圣莫尼卡', products:['Snapchat','Snapchat+ 订阅','AR Lens Studio']
+  },
+  {
+    id:'mgni', name:'Magnite', abbr:'MGNI', exchange:'NASDAQ', ticker:'MGNI', groupId:'social_ad',
+    one:'全球最大的独立供应方广告平台（SSP），深度聚焦 CTV 流媒体广告库存变现',
+    topics:['ad.programmatic','infra.ctv'],
+    capabilityLabels:['独立 CTV 供应方平台','流媒体广告库存管理','程序化竞价连接'],
+    route:'服务流媒体平台、电视网与 CTV 操作系统，帮助内容出版商高效对接各大 DSP 并最大化单次曝光收益。',
+    metric:'全球最大独立 SSP，核心增长引擎来自联网电视（CTV）与含广告流媒体库存扩张。',
+    hq:'美国纽约', products:['SpringServe CTV 广告服务器','ClearLine 直连交易平台']
+  },
+
+  // LIVE EVENTS & CINEMA
+  {
+    id:'lyv', name:'Live Nation', abbr:'LYV', exchange:'NYSE', ticker:'LYV', groupId:'live_ip',
+    one:'垄断全球大型巡演主办、场馆运营与 Ticketmaster 票务的现场娱乐绝对霸主',
+    topics:['live.concerts','music.dsp'],
+    capabilityLabels:['全球演唱会与音乐节','Ticketmaster 票务平台','场馆与品牌赞助'],
+    route:'构建“艺人巡演主办 + 自营场馆 + Ticketmaster 票务 + 国际品牌赞助”垂直闭环，国际市场高增成为核心驱动力。',
+    metric:'2026Q3 营收 101 亿美元（+19% 创纪录），单季观众 6,100 万人次（全年逼近 1.8 亿），Ticketmaster 单季售出 9,800 万张付费票（GTV 112 亿美元）。',
+    hq:'美国加州比佛利山庄', products:['Live Nation Concerts','Ticketmaster 票务','Venue Nation 自营场馆']
+  },
+  {
+    id:'tko', name:'TKO Group', abbr:'TKO', exchange:'NYSE', ticker:'TKO', groupId:'live_ip',
+    one:'整合 UFC 综合格斗、WWE 职业摔角与 IMG 体育营销的顶级体育娱乐巨头',
+    topics:['live.sports','live.concerts'],
+    capabilityLabels:['UFC 综合格斗 IP','WWE 体育娱乐','IMG 全球体育版权营销'],
+    route:'掌握不可替代的格斗与体育娱乐自有 IP，绝大多数核心媒体版权收入已锁定未来 5 至 7 年，盈利能力与现金流极其强劲。',
+    metric:'2026Q3 营收 13.6 亿美元（+21%），UFC 营收大增 60% 至 5.19 亿美元（EBITDA 利润率 55%）；2026 全年营收指引上调至 57.9–58.3 亿美元。',
+    hq:'美国纽约', products:['UFC 赛事与媒体版权','WWE 摔角娱乐','IMG & On Location']
+  },
+  {
+    id:'imax', name:'IMAX', abbr:'IMAX', exchange:'NYSE', ticker:'IMAX', groupId:'live_ip',
+    one:'全球高端巨幕影院放映系统、特制摄影机与大片重制技术标杆',
+    topics:['live.cinema','studio.film'],
+    capabilityLabels:['IMAX 特制拍摄与放映','全球高端巨幕网络','大片票房高溢价分成'],
+    route:'从好莱坞大片前期特制摄影机拍摄切入，在院线端以技术授权与票房分成模式捕获高端观影消费升级红利。',
+    metric:'与全球顶级制片厂及院线深度合作，持续提升高票价大片在高端巨幕银幕的票房占比。',
+    hq:'加拿大密西沙加 / 美国纽约', products:['IMAX with Laser 放映系统','IMAX 胶片与数字摄影机','DMR 巨幕重制技术']
+  },
+
+  // AV TECH & CTV INFRA
+  {
+    id:'dlb', name:'Dolby 杜比实验室', abbr:'DLB', exchange:'NYSE', ticker:'DLB', groupId:'infra',
+    one:'贯穿影院、流媒体、音乐、汽车与 AI 眼镜的全球视听底层专利授权龙头',
+    topics:['infra.av','live.cinema','music.dsp'],
+    capabilityLabels:['Dolby Atmos 全景声','Dolby Vision 视界','Dolby Cinema 影厅'],
+    route:'以高毛利技术专利许可模式嵌入全产业链：上游赋能电影/唱片母带制作，中游覆盖流媒体与影院，下游按终端设备收取稳定授权费。',
+    metric:'FY2026 营收 14.2 亿美元（+5%），Non-GAAP 营业利润率 34.5%；连续 52 周北美周末票房冠军均登陆 Dolby Cinema，拓展至 Apple F1 与 Meta AI 眼镜。',
+    hq:'美国加州旧金山', products:['Dolby Atmos 全景声','Dolby Vision 杜比视界','Dolby Cinema & OptiView']
+  },
+  {
+    id:'roku', name:'Roku', abbr:'ROKU', exchange:'NASDAQ', ticker:'ROKU', groupId:'infra',
+    one:'北美领先的联网电视（CTV）操作系统、流媒体聚合入口与大屏广告平台',
+    topics:['infra.ctv','ad.programmatic','streaming.svod'],
+    capabilityLabels:['北美核心 CTV 操作系统','The Roku Channel (FAST)','大屏广告与订阅分发'],
+    route:'以低价电视硬件与智能电视 OS 授权占领家庭客厅入口，通过流媒体订阅分成、首页推广位与 CTV 视频广告持续提升平台毛利。',
+    metric:'2026Q2 平台营收（广告与订阅）达 12.2 亿美元（同比增长 25%），充分受益于流媒体占据美国电视总观看时长 49.0% 的结构性趋势。',
+    hq:'美国加州圣何塞', products:['Roku OS 电视系统','The Roku Channel','OneView CTV 广告平台']
+  }
+];
+
+const RELATIONS = [
+  {id:'m1',  source:'umg',      target:'spot',    type:'licensing',   label:'录制音乐版权授权', detail:'环球音乐向 Spotify 授权全球顶级艺人曲库，并凭借流媒体订阅提价与批发条款优化推动 2026Q3 订阅分成大增 19.2%。', url:'https://www.forbes.com/sites/legalentertainment/2026/11/13/spotify-and-universal-music-groups-earnings-reveal-a-more-complicated-story-of-booming-music-industry/'},
+  {id:'m2',  source:'wmg',      target:'spot',    type:'licensing',   label:'版权分成与新约',   detail:'华纳音乐与流媒体平台（DSP）达成改善后的版权合约条款，推动 2026 财年营收创历史新高。', url:'https://investors.wmg.com/news-events/news-releases/news-details/2026/Warner-Music-Group-Corp--Reports-Results-for-Fiscal-Fourth-Quarter-and-Full-Year-Ended-September-30-2026/default.aspx'},
+  {id:'m3',  source:'spot',     target:'lyv',     type:'partnership', label:'Spotify Reserved 票务', detail:'Spotify 与 Live Nation 旗下 Ticketmaster 达成新票务合作（Spotify Reserved），让高粘性乐迷更便捷购买演唱会门票。', url:'https://finance.biggo.com/news/ir_LYV_20260730_ebc2512cdccb'},
+  {id:'m4',  source:'psky',     target:'tko',     type:'rights',      label:'UFC 新媒体版权协议', detail:'TKO 旗下 UFC 受益于与 Skydance 签署的新媒体版权协议，2026Q3 营收同比飙升 60% 至 5.19 亿美元。', url:'https://247wallst.com/cards/tko-group-holdings-q3-2026-earnings-tko-01m6m921veqkqj4xbft1sxf7zx'},
+  {id:'m5',  source:'psky',     target:'wbd',     type:'ma',          label:'制片厂并购竞购',   detail:'Warner Bros. Discovery 终止原定与 Netflix 的交易方案，转而推进来自 Paramount Skydance 的竞争性收购提议。', url:'https://www.openbookanalytics.com/news/insights/breaking-down-netflix-nflx-shares-subscriptions-and-ad-breaks'},
+  {id:'m6',  source:'wbd',      target:'nflx',    type:'ma',          label:'内容授权与竞购博弈', detail:'Netflix 曾深度参与对 WBD 的收购竞逐，同时双方在流媒体订阅与好莱坞片库授权上存在复杂竞合。', url:'https://finance.biggo.com/news/nRRk7psBE5UokKaw9L7c'},
+  {id:'m7',  source:'ttwo',     target:'sony',    type:'platform',    label:'《GTA VI》主机首发', detail:'《GTA VI》2026 年 11 月发售迅速突破 16 亿美元销售额，直接拉动主机平台伙伴索尼 PlayStation 表现。', url:'https://www.perplexity.ai/finance/TTWO?comparing=TTWO,EA,NTDOY,NEXOF,PLTK,U'},
+  {id:'m8',  source:'ttwo',     target:'msft',    type:'platform',    label:'Xbox 主机生态合作', detail:'微软 Xbox 作为《GTA VI》核心主机合作伙伴，与 Take-Two 共享重磅 3A 大作发售带来的软硬件消费红利。', url:'https://www.perplexity.ai/finance/TTWO?comparing=TTWO,EA,NTDOY,NEXOF,PLTK,U'},
+  {id:'m9',  source:'nintendo', target:'cmcsa',   type:'ip',          label:'马力欧电影与乐园', detail:'任天堂与康卡斯特旗下环球影业/照明娱乐深度合作，打造《超级马力欧银河大电影》（票房破 7.5 亿英镑）及超级任天堂世界主题园区。', url:'https://briefledger.co.uk/nintendo-statistics/'},
+  {id:'m10', source:'dlb',      target:'aapl',    type:'tech',        label:'F1 杜比视界与全景声', detail:'苹果现已采用 Dolby Vision 与 Dolby Atmos 规格流媒体直播 Formula 1 顶级赛车赛事。', url:'https://investor.dolby.com/news-events/financial-news/news-details/2026/Dolby-Laboratories-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results/default.aspx'},
+  {id:'m11', source:'dlb',      target:'meta',    type:'tech',        label:'Meta AI 眼镜全景声', detail:'Meta AI 智能眼镜已支持以 Dolby Atmos 全景声录制音频并直接分享至 Instagram。', url:'https://investor.dolby.com/news-events/financial-news/news-details/2026/Dolby-Laboratories-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results/default.aspx'},
+  {id:'m12', source:'dlb',      target:'sony',    type:'tech',        label:'Dolby Cinema 票房纪录', detail:'索尼影业大片《蜘蛛侠：崭新之日》创下 Dolby Cinema 北美最高首周末票房纪录。', url:'https://investor.dolby.com/news-events/financial-news/news-details/2026/Dolby-Laboratories-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results/default.aspx'},
+  {id:'m13', source:'dlb',      target:'umg',     type:'tech',        label:'顶级专辑全景声母带', detail:'环球音乐旗下 Taylor Swift 等顶级艺人专辑持续采用 Dolby Atmos 空间音频规格发行。', url:'https://investor.dolby.com/news-events/financial-news/news-details/2026/Dolby-Laboratories-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results/default.aspx'},
+  {id:'m14', source:'roku',     target:'nflx',    type:'distribution',label:'CTV 客厅入口分发', detail:'Roku 作为北美核心联网电视操作系统，为 Netflix、Disney+ 等头部流媒体提供大屏入口分发与首页导流。', url:'https://www.digitalapplied.com/blog/digital-advertising-statistics-2026-data-points'},
+  {id:'m15', source:'roku',     target:'disney',  type:'distribution',label:'流媒体与广告分发', detail:'Disney+ 与 Hulu 依托 Roku 等 CTV 操作系统覆盖北美数千万联网电视家庭用户。', url:'https://www.digitalapplied.com/blog/digital-advertising-statistics-2026-data-points'},
+  {id:'m16', source:'ttd',      target:'mgni',    type:'adtech',      label:'DSP × SSP 交易对接', detail:'全球最大独立 DSP（The Trade Desk）与最大独立 CTV SSP（Magnite）协同构建开放互联网与联网电视程序化广告链路。', url:'https://www.saashero.net/strategy/top-adtech-companies-2026/'},
+  {id:'m17', source:'ttd',      target:'roku',    type:'adtech',      label:'CTV 程序化广告采购', detail:'The Trade Desk 帮助品牌广告主以程序化方式采购 Roku 及流媒体平台上的高价值联网电视广告库存。', url:'https://www.saashero.net/strategy/top-adtech-companies-2026/'},
+  {id:'m18', source:'mgni',     target:'disney',  type:'adtech',      label:'流媒体广告库存变现', detail:'独立供应方平台 Magnite 协助流媒体与媒体巨头高效管理和变现 CTV 含广告层级库存。', url:'https://www.saashero.net/strategy/top-adtech-companies-2026/'},
+  {id:'m19', source:'app',      target:'unity',   type:'adtech',      label:'移动游戏广告变现竞合', detail:'AppLovin（Axon AI 引擎）与 Unity 在全球移动游戏开发与程序化买量变现生态中深度交织。', url:'https://www.saashero.net/strategy/top-adtech-companies-2026/'},
+  {id:'m20', source:'googl',    target:'nflx',    type:'ecosystem',   label:'客厅视频注意力核心竞合', detail:'YouTube 与 Netflix 共同领跑全球视频与客厅大屏观看时长，塑造 2026 年流媒体占美国家庭电视 49% 份额的新格局。', url:'https://www.openbookanalytics.com/news/insights/breaking-down-netflix-nflx-shares-subscriptions-and-ad-breaks'},
+  {id:'m21', source:'sony',     target:'spot',    type:'licensing',   label:'索尼音乐曲库分发', detail:'索尼音乐集团作为全球三大唱片之一，通过 Spotify 与 Apple Music 将全球艺人录音作品分发给数亿付费听众。', url:'https://www.sony.com/en/SonyInfo/IR/library/presen/er/pdf/26q1_sonypre.pdf'},
+  {id:'m22', source:'umg',      target:'lyv',     type:'partnership', label:'头部艺人全球巡演', detail:'唱片巨头旗下顶级流行艺人与 Live Nation 协同运营全球体育场巡演，打通线上流媒体热度与线下高客单价演出。', url:'https://news.livenationentertainment.com/news/live-nation-entertainment-reports-third-quarter-2026-results'},
+  {id:'m23', source:'imax',     target:'disney',  type:'distribution',label:'大片巨幕放映合作', detail:'迪士尼漫威、皮克斯等年度旗舰大片广泛采用 IMAX 高端巨幕放映，提升首周末高票价票房占比。', url:'https://s206.q4cdn.com/979796730/files/content_files/q4-fy26-earnings.pdf'},
+  {id:'m24', source:'imax',     target:'wbd',     type:'distribution',label:'特制摄影机与巨幕院线', detail:'华纳兄弟多部重磅科幻与动作大片采用 IMAX 特制摄影机拍摄并登陆全球 IMAX 影厅。', url:'https://www.openbookanalytics.com/news/insights/breaking-down-netflix-nflx-shares-subscriptions-and-ad-breaks'},
+  {id:'m25', source:'rblx',     target:'ttwo',    type:'ecosystem',   label:'互动娱乐时间争夺', detail:'2026 年 11 月《GTA VI》发售期间，市场高度关注头部 3A 主机大作对 Roblox 等 UGC 平台日活时长的阶段性分流效应。', url:'https://www.perplexity.ai/finance/TTWO?comparing=TTWO,EA,NTDOY,NEXOF,PLTK,U'},
+  {id:'m26', source:'amzn',     target:'meta',    type:'adtech',      label:'海外数字广告三巨头', detail:'WARC 预计 2026 年 Alphabet、Amazon 与 Meta 合计占据中国以外全球广告支出的 59.7%（6,596 亿美元）。', url:'https://www.digitalapplied.com/blog/digital-advertising-statistics-2026-data-points'}
+];
+
+const RELATION_COLORS = {
+  licensing:    '#a75f4e',
+  partnership:  '#627c68',
+  rights:       '#af7852',
+  ma:           '#8b86a0',
+  platform:     '#71899b',
+  ip:           '#9b886a',
+  tech:         '#6e7e69',
+  distribution: '#3f8775',
+  adtech:       '#a89552',
+  ecosystem:    '#638da1'
+};
+
+const PRIORITY = ['nflx','disney','googl','meta','spot','nintendo','ttwo','rblx','lyv','tko','sony','umg','amzn','aapl','dlb','app','ttd','roku','wmg','wbd','psky','imax','msft','ea','unity','cmcsa','snap','mgni'];
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D MEDIA & ENTERTAINMENT CAMPUS (Three.js r128)
+   ========================================================= */
+class MediaCampusScene {
+  constructor(stage, {onState, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.spinners = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.layers = {};
+
+    this.target = new THREE.Vector3(0.4, 2.0, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.66;
+    this.phi = 1.02;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 22.0;
+    this.desiredSpan = 22.0;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0xf7f7f7);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    // Architectural studio lighting
+    this.scene.add(new THREE.AmbientLight(0xffffff, 0.74));
+    const key = new THREE.DirectionalLight(0xfffcf2, 0.78);
+    key.position.set(16, 28, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xe6eff6, 0.44);
+    fill.position.set(-18, 14, -14);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xf6efe6, 0.25);
+    rim.position.set(0, -10, 16);
+    this.scene.add(rim);
+
+    this.buildCampus();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.72,
+      metalness: opts.metalness ?? 0.12,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.88) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.45, metalness: 0.2, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.1, speed = 0.26, offset = 0) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 10, 8), new THREE.MeshBasicMaterial({color}));
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildCampus() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Campus Plinth & Architectural Floor Zones
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.layers.base = baseGroup;
+
+    this.addBox(baseGroup, 16.8, 0.36, 9.6, 0.4, -0.18, 0.0, this.mat(0xe7e9e7, {roughness: 0.88}));
+    // Zone floor pads
+    this.addBox(baseGroup, 4.8, 0.2, 4.4, -5.0, 0.1, -1.8, this.mat(0xdce2e6, {roughness: 0.84})); // Studio
+    this.addBox(baseGroup, 4.8, 0.2, 3.6, -5.0, 0.1,  2.4, this.mat(0xe6ddd9, {roughness: 0.84})); // Music
+    this.addBox(baseGroup, 4.6, 0.2, 4.2,  0.2, 0.1, -2.2, this.mat(0xe1e0e8, {roughness: 0.84})); // Gaming
+    this.addBox(baseGroup, 4.6, 0.24, 3.8, 0.2, 0.12, 2.0, this.mat(0xdce5df, {roughness: 0.84})); // Streaming
+    this.addBox(baseGroup, 4.8, 0.2, 4.8,  5.6, 0.1, -1.6, this.mat(0xe5e1d8, {roughness: 0.84})); // Live / Cinema
+    this.addBox(baseGroup, 4.2, 0.2, 3.2,  5.3, 0.1,  2.6, this.mat(0xe6e3d5, {roughness: 0.84})); // Social & Ad Tower
+
+    // 2. Cutaway Architectural Shell & Glass Atrium Roof
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.layers.shell = shellGroup;
+
+    const wallMat = this.mat(0xeeefed, {transparent: true, opacity: 0.84, roughness: 0.82});
+    const glassMat = this.mat(0xdbe5ea, {transparent: true, opacity: 0.32, roughness: 0.2, metalness: 0.1});
+    const frameMat = this.mat(0x9aa29d, {roughness: 0.5, metalness: 0.3});
+
+    const backWall = this.addBox(shellGroup, 16.0, 4.8, 0.16, 0.4, 2.6, -4.3, wallMat);
+    const leftWall = this.addBox(shellGroup, 0.16, 4.8, 8.6, -7.55, 2.6, 0.0, wallMat);
+    const roofCanopy = this.addBox(shellGroup, 12.6, 0.2, 8.4, -1.2, 5.05, 0.0, this.mat(0xe4e7e4, {transparent: true, opacity: 0.85}));
+    const atriumGlass = this.addBox(shellGroup, 4.4, 0.12, 4.0, 0.2, 5.12, 0.2, glassMat);
+    this.shellMeshes.push(backWall, leftWall, roofCanopy, atriumGlass);
+
+    for (const [cx, cz] of [[-7.55,-4.3],[-7.55,4.3],[-2.4,-4.3],[-2.4,4.3],[2.8,-4.3],[2.8,4.3],[8.2,-4.3]]) {
+      this.addBox(shellGroup, 0.2, 4.9, 0.2, cx, 2.65, cz, frameMat);
+    }
+
+    // 3. Wing A: Virtual LED-Volume Soundstage (Studio & IP)
+    const studioGroup = new THREE.Group();
+    root.add(studioGroup);
+    this.layers.studio = studioGroup;
+
+    const studioMat = this.mat(0x71899b, {roughness: 0.38, metalness: 0.3});
+    // Curved LED Volume Wall
+    const ledGeo = new THREE.CylinderGeometry(2.1, 2.1, 2.9, 24, 1, true, Math.PI * 0.72, Math.PI * 0.85);
+    const ledWall = new THREE.Mesh(ledGeo, this.mat(0x71899b, {doubleSide: true, roughness: 0.35, metalness: 0.25}));
+    ledWall.position.set(-4.8, 1.68, -1.7);
+    studioGroup.add(ledWall);
+    // Illuminated inner screen accent
+    const ledInner = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.04, 2.04, 2.5, 24, 1, true, Math.PI * 0.76, Math.PI * 0.77),
+      this.mat(0xa8c0d1, {doubleSide: true, roughness: 0.2})
+    );
+    ledInner.position.set(-4.8, 1.68, -1.7);
+    studioGroup.add(ledInner);
+    // Overhead lighting truss & cinema camera on dolly track
+    this.addBox(studioGroup, 3.6, 0.12, 0.12, -5.0, 3.85, -1.6, frameMat);
+    this.addBox(studioGroup, 0.12, 0.12, 2.8, -5.0, 3.85, -1.6, frameMat);
+    this.addBox(studioGroup, 2.4, 0.06, 0.36, -4.7, 0.25, -0.7, this.mat(0x7a807d));
+    this.addBox(studioGroup, 0.56, 0.42, 0.42, -4.4, 1.15, -0.7, this.mat(0x3f464a, {metalness: 0.4}));
+    this.addBox(studioGroup, 0.18, 0.85, 0.18, -4.4, 0.65, -0.7, this.mat(0x5a6164));
+
+    // 4. Wing B: Acoustic Recording & Mastering Studio (Music & Audio)
+    const musicGroup = new THREE.Group();
+    root.add(musicGroup);
+    this.layers.music = musicGroup;
+
+    const musicAccent = this.mat(0xa75f4e, {roughness: 0.45, metalness: 0.2});
+    // Acoustic vocal booth
+    this.addBox(musicGroup, 2.0, 2.7, 2.0, -5.9, 1.55, 2.3, this.mat(0xdcd6d2, {transparent: true, opacity: 0.55}));
+    this.addBox(musicGroup, 2.08, 0.16, 2.08, -5.9, 2.95, 2.3, musicAccent);
+    // Acoustic wall baffles (vertical terracotta ribs)
+    for (let i = 0; i < 6; i++) {
+      this.addBox(musicGroup, 0.12, 2.2, 0.22, -6.95, 1.4, 1.2 + i * 0.42, musicAccent);
+    }
+    // Mixing console desk
+    this.addBox(musicGroup, 1.75, 0.82, 0.95, -3.7, 0.62, 2.35, this.mat(0x525755, {roughness: 0.5}));
+    this.addBox(musicGroup, 1.65, 0.12, 0.72, -3.7, 1.06, 2.35, musicAccent);
+    // Floating acoustic wave ring (spins gently)
+    const waveRing = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 10, 32), musicAccent);
+    waveRing.position.set(-4.6, 3.25, 2.3);
+    waveRing.rotation.x = Math.PI / 2;
+    musicGroup.add(waveRing);
+    this.spinners.push({mesh: waveRing, axis: 'z', speed: 1.4});
+
+    // 5. Wing C: Interactive Game & Motion-Capture Lab (Gaming)
+    const gameGroup = new THREE.Group();
+    root.add(gameGroup);
+    this.layers.gaming = gameGroup;
+
+    const gameAccent = this.mat(0x8b86a0, {roughness: 0.38, metalness: 0.32});
+    // Mocap truss frame
+    for (const [gx, gz] of [[-1.6,-3.6],[1.8,-3.6],[-1.6,-0.9],[1.8,-0.9]]) {
+      this.addBox(gameGroup, 0.14, 3.3, 0.14, gx, 1.85, gz, this.mat(0x7c7b88));
+    }
+    this.addBox(gameGroup, 3.5, 0.14, 0.14, 0.1, 3.5, -3.6, gameAccent);
+    this.addBox(gameGroup, 3.5, 0.14, 0.14, 0.1, 3.5, -0.9, gameAccent);
+    // Dev workstations
+    for (const dx of [-1.0, 0.1, 1.2]) {
+      this.addBox(gameGroup, 0.75, 0.65, 0.55, dx, 0.52, -3.15, this.mat(0x5a5e66));
+      this.addBox(gameGroup, 0.62, 0.42, 0.06, dx, 1.06, -3.32, gameAccent);
+    }
+    // Rotating holographic game polyhedron in center of mocap stage
+    const holo = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.72, 0),
+      this.mat(0x8b86a0, {roughness: 0.25, metalness: 0.45})
+    );
+    holo.position.set(0.1, 1.75, -2.0);
+    gameGroup.add(holo);
+    this.spinners.push({mesh: holo, axis: 'y', speed: 1.2});
+    // Pedestal
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.24, 24), this.mat(0xd3d1dc));
+    ped.position.set(0.1, 0.32, -2.0);
+    gameGroup.add(ped);
+
+    // 6. Wing D: Central Streaming Master Control Hub (Streaming & Video)
+    const streamGroup = new THREE.Group();
+    root.add(streamGroup);
+    this.layers.streaming = streamGroup;
+
+    const streamAccent = this.mat(0x69927e, {roughness: 0.36, metalness: 0.3});
+    // Multi-screen broadcast wall
+    this.addBox(streamGroup, 3.4, 2.25, 0.18, 0.1, 1.9, 0.72, this.mat(0x3e4742));
+    for (let c = 0; c < 3; c++) {
+      for (let r = 0; r < 2; r++) {
+        this.addBox(streamGroup, 0.96, 0.85, 0.06, -1.0 + c * 1.1, 1.42 + r * 0.98, 0.84, streamAccent);
+      }
+    }
+    // Curved broadcast operator console
+    this.addBox(streamGroup, 3.0, 0.72, 0.78, 0.1, 0.58, 2.35, this.mat(0xd3dad5));
+    this.addBox(streamGroup, 2.8, 0.1, 0.58, 0.1, 0.98, 2.35, streamAccent);
+
+    // 7. Wing E: Live Arena & Premium Cinema Hall (Live & Cinema)
+    const liveGroup = new THREE.Group();
+    root.add(liveGroup);
+    this.layers.live = liveGroup;
+
+    const liveAccent = this.mat(0x9b886a, {roughness: 0.48, metalness: 0.22});
+    // Giant curved IMAX / Concert screen wall on far right
+    this.addBox(liveGroup, 0.26, 3.3, 4.1, 7.65, 2.0, -1.6, this.mat(0x45423d));
+    this.addBox(liveGroup, 0.1, 2.8, 3.7, 7.48, 2.05, -1.6, this.mat(0xc9b99c, {roughness: 0.25}));
+    // Stepped amphitheater / cinema seating tiers
+    for (let t = 0; t < 5; t++) {
+      this.addBox(liveGroup, 0.55, 0.28 + t * 0.26, 3.6, 5.9 - t * 0.62, 0.34 + t * 0.13, -1.6, t % 2 === 0 ? liveAccent : this.mat(0x7c705e));
+    }
+    // Overhead arena light truss
+    this.addBox(liveGroup, 0.2, 0.2, 4.2, 6.2, 4.1, -1.6, this.mat(0x636764));
+
+    // 8. Wing F: Creator Loft & Digital Billboard Tower (Social & Digital Ad)
+    const socialGroup = new THREE.Group();
+    root.add(socialGroup);
+    this.layers.social = socialGroup;
+
+    const adAccent = this.mat(0xa89552, {roughness: 0.4, metalness: 0.28});
+    // Vertical media tower on front-right corner
+    this.addBox(socialGroup, 2.3, 4.8, 2.2, 5.4, 2.6, 2.6, this.mat(0x525651, {roughness: 0.55}));
+    // Glowing digital billboard screens on front & side faces
+    this.addBox(socialGroup, 1.95, 2.8, 0.1, 5.4, 3.25, 3.74, adAccent);
+    this.addBox(socialGroup, 0.1, 2.8, 1.85, 6.59, 3.25, 2.6, this.mat(0xc7b56b, {roughness: 0.3}));
+    // Horizontal ad ticker bar
+    this.addBox(socialGroup, 2.42, 0.32, 2.32, 5.4, 1.45, 2.6, this.mat(0xd4c37b));
+
+    // 9. Rooftop Audiovisual Standards, Spatial Audio & CTV Edge Array (Infra)
+    const infraGroup = new THREE.Group();
+    root.add(infraGroup);
+    this.layers.infra = infraGroup;
+
+    const infraAccent = this.mat(0x6e7e69, {roughness: 0.42, metalness: 0.3});
+    // Encoding & CTV Edge housing on roof
+    this.addBox(infraGroup, 4.2, 0.85, 2.4, -0.2, 5.6, 0.3, this.mat(0xd6dbd7));
+    this.addBox(infraGroup, 4.0, 0.16, 2.2, -0.2, 6.08, 0.3, infraAccent);
+    // Rotating broadcast / CDN uplink dish
+    const dishBase = new THREE.Group();
+    dishBase.position.set(1.2, 6.2, 0.3);
+    const dish = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.85, 0.16, 0.36, 20),
+      this.mat(0x6e7e69, {roughness: 0.35, metalness: 0.35})
+    );
+    dish.rotation.z = -0.45;
+    dish.position.y = 0.48;
+    dishBase.add(dish);
+    infraGroup.add(dishBase);
+    this.spinners.push({mesh: dishBase, axis: 'y', speed: 0.75});
+
+    // Animated content & ad-signal delivery arcs connecting production -> distribution -> audience
+    const streams = [
+      {pts:[[-5.0, 2.6, -1.6], [-2.5, 4.6, -0.6], [0.0, 5.7, 0.3]], color: 0x71899b, speed: 0.26}, // Studio -> Hub
+      {pts:[[-4.6, 2.6,  2.2], [-2.2, 4.2,  1.4], [0.0, 5.7, 0.3]], color: 0xa75f4e, speed: 0.24}, // Music -> Hub
+      {pts:[[ 0.1, 2.4, -2.0], [ 0.1, 4.4, -0.9], [0.0, 5.7, 0.3]], color: 0x8b86a0, speed: 0.28}, // Gaming -> Hub
+      {pts:[[ 0.0, 5.7,  0.3], [ 3.2, 5.4, -0.7], [6.6, 2.8,-1.6]], color: 0x69927e, speed: 0.25}, // Hub -> Cinema/Live
+      {pts:[[ 0.0, 5.7,  0.3], [ 2.8, 5.5,  1.6], [5.4, 4.6, 2.6]], color: 0xa89552, speed: 0.30}  // Hub -> Social/Ad Tower
+    ];
+    streams.forEach((st, i) => {
+      const {curve} = this.addTube(infraGroup, st.pts, 0.048, st.color, 0.75);
+      this.addPulse(infraGroup, curve, st.color, 0.11, st.speed, i * 0.19);
+      this.addPulse(infraGroup, curve, st.color, 0.11, st.speed, i * 0.19 + 0.5);
+    });
+
+    // Focus rings layer
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(16.8, 19.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.4, 2.0, 0.0);
+    this.desiredTheta = 0.66;
+    this.desiredPhi = 1.02;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.04;
+    this.desiredPhi = 1.24;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      studio:    {theta: 0.45, phi: 1.02, zoom: 1.72},
+      streaming: {theta: 0.35, phi: 0.96, zoom: 1.75},
+      gaming:    {theta: 0.58, phi: 0.92, zoom: 1.78},
+      music:     {theta: 0.48, phi: 1.04, zoom: 1.82},
+      social_ad: {theta: 0.72, phi: 1.04, zoom: 1.68},
+      live_ip:   {theta: 0.88, phi: 0.98, zoom: 1.62},
+      infra:     {theta: 0.68, phi: 0.84, zoom: 1.48}
+    };
+    const p = presets[groupId] || {theta: 0.66, phi: 1.0, zoom: 1.5};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['studio','streaming','gaming','music'].includes(groupId)) {
+      this.state.interior = true;
+    }
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.15, 0.08, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return {x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h};
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(58, Math.min(w - 58, p.x + g.hotspotOffset[0] * (w < 460 ? 0.6 : 0.88)));
+        const ty = Math.max(84, Math.min(h - 52, p.y + g.hotspotOffset[1] * (h < 460 ? 0.68 : 0.92)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const offY = (this.state.group === 'infra') ? this.explode * 2.1 : 0;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1] + offY, l.point[2]));
+        el.style.left = Math.max(76, Math.min(w - 76, p.x)) + 'px';
+        el.style.top = Math.max(70, Math.min(h - 110, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 42;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    // Exploded architectural layer separation
+    if (this.layers.infra)     this.layers.infra.position.y = this.explode * 2.1;
+    if (this.layers.shell)     this.layers.shell.position.y = this.explode * 1.7;
+    if (this.layers.studio)    this.layers.studio.position.x = -this.explode * 1.25;
+    if (this.layers.music)     this.layers.music.position.set(-this.explode * 1.1, 0, this.explode * 1.0);
+    if (this.layers.gaming)    this.layers.gaming.position.z = -this.explode * 1.25;
+    if (this.layers.live)      this.layers.live.position.x = this.explode * 1.3;
+    if (this.layers.social)    this.layers.social.position.set(this.explode * 1.1, 0, this.explode * 1.1);
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.geometry.parameters.height < 0.15 ? 0.32 : 0.84;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.5;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const sp of this.spinners) {
+        sp.mesh.rotation[sp.axis] += dt * sp.speed * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="媒体娱乐产业公司关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(68, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 72}" y="${y - 20}" width="144" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 家</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#7c827d';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.4;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#666';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 26 : 23}" stroke="${color}"/>
+        <rect class="node-card" x="-19" y="-19" width="38" height="38" rx="9" style="${active ? 'stroke:' + color + ';stroke-width:2;' : ''}"/>
+        <rect x="-19" y="15" width="38" height="4" rx="2" fill="${color}" opacity=".85"/>
+        <text class="node-abbr" x="0" y="3" fill="${active ? '#111' : '#3c433e'}">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="16" cy="-16" r="4"/>' : ''}
+        <text class="node-name" y="33">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#666';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => `<button class="company ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+    ${badge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      ${c.ticker ? `<small class="ticker">${esc(listing(c))}</small>` : ''}
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0, 3).map(topicName).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  return `<div class="relationship-list">
+    <h3>公司之间的连接 (${rels.length})</h3>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  return `<div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(listing(c) || c.hq)}</small>
+    </div>
+  </div>
+  <p class="company-one">${esc(c.one)}</p>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="metric-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
+  <p class="route-copy">${esc(c.route)}</p>
+  <div class="company-actions">
+    <button type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+    <button type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较' : '加入比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 个业务环节 · ${RELATIONS.length} 条产业连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}">${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的产业连接`
+    : topicId
+      ? `${topicName(topicId)} · 公司图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 公司图谱`
+        : '一座内容生态园区，连接全球媒体娱乐';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 家公司 · 点击节点查看业务与上下游连接`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(groupById.get(active.groupId)?.name || '产业公司')}</div>`;
+  } else if (topicId) {
+    $('selection-info').innerHTML = `<div class="eyebrow">SECTOR / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `<div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分赛道，查看该环节在媒体娱乐生态中的位置与核心上市龙头。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE THE INDUSTRY</div>
+      <h2>公司做什么，连接谁？</h2>
+      <p>点选左侧三维媒体娱乐园区功能区，或点击图谱中的公司节点，沿内容制片、流媒体、游戏、音乐、广告与现场演艺探索产业全景。</p>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同赛道与关联公司' : topicId ? '这个环节有哪些公司' : '从公司认识媒体娱乐产业';
+  $('related-count').textContent = `${listToShow.length} 家`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配公司，试试股票代码（如 NFLX、DIS、SPOT、TTWO）或业务关键词（如 流媒体、演唱会、CTV）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" type="button">比较业务</button><button id="clear-compare" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>三维剖面与内容流向控制</span></div>
+    <div class="structure-controls">
+      <label><input id="interior" type="checkbox" ${s.interior ? 'checked' : ''}>打开建筑外壳</label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>流向速度 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '透视模式' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选园区功能区，查看对应商业环节与龙头公司';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '透视模式' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c))}</small></div></div>
+    <p>${esc(c.one)}</p>
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c))}</td></tr>
+      <tr><td>总部地点</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>业务与商业模式</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品与核心 IP</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE COMPANIES</div>
+    <h1>媒体娱乐公司业务横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c))}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>商业路径</h3>
+        <p>${esc(c.route)}</p>
+        <h3>所在业务环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new MediaCampusScene($('stage'), {
+  onState: onSceneState,
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+document.addEventListener('click', e => {
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+})();
+</script>
+</body>
+</html>
