@@ -1,0 +1,3361 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nintendo Atlas · 任天堂生态与 Switch 2 产业链图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — NINTENDO EDITION
+   Obsidian Dark & Alabaster Light · Nintendo Crimson + Joy-Con Cyan ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090B;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.84);
+  --bg-card-solid: #141418;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-canvas: #09090B;
+
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(255, 42, 60, 0.46);
+
+  --accent: #FF2A3C;
+  --accent-2: #00C3E3;
+  --accent-3: #3B82F6;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(230, 0, 18, 0.16);
+  --accent-tint-hover: rgba(230, 0, 18, 0.24);
+
+  --spotlight-color: rgba(255, 42, 60, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.90);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-canvas: #F4F5F8;
+
+  --fg: #09090B;
+  --fg-secondary: #52525B;
+  --fg-muted: #71717A;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(230, 0, 18, 0.36);
+
+  --accent: #E60012;
+  --accent-2: #009BB8;
+  --accent-3: #2563EB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(230, 0, 18, 0.09);
+  --accent-tint-hover: rgba(230, 0, 18, 0.15);
+
+  --spotlight-color: rgba(230, 0, 18, 0.11);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #FAFAFA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.inspira-shimmer-btn,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #C80010 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px -4px rgba(230, 0, 18, 0.52);
+  white-space: nowrap;
+}
+.inspira-shimmer-btn::after,
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.inspira-shimmer-btn:hover,
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(230, 0, 18, 0.62);
+  filter: brightness(1.06);
+}
+.inspira-outline-btn,
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-outline-btn:hover,
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(230, 0, 18, 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #E60012 0%, #FF2A3C 55%, #00C3E3 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(230, 0, 18, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(230, 0, 18, 0.22);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(230, 0, 18, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 228px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.inspira-switch-label,
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.inspira-switch,
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.inspira-switch::after,
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inspira-switch:checked,
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(230, 0, 18, 0.5);
+}
+.inspira-switch:checked::after,
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 348px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (SWITCH 2 & 4K DOCK)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+/* Floating Inspira Dock */
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #C80010);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(230, 0, 18, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 184px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+/* Floating Border-Beam Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(230, 0, 18, 0.65);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #C80010);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(230, 0, 18, 0.08), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(230, 0, 18, 0.35));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.38; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (SPOTLIGHT CARDS)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 18px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 18px; line-height: 1.38; font-weight: 700; margin: 6px 0 8px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13px; line-height: 1.65; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #C80010);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  margin-bottom: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.initial { font-size: 13px; font-family: var(--font-sans); }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company strong { font-size: 13.5px; font-weight: 700; line-height: 1.4; display: block; color: var(--fg); }
+.company p { font-size: 12px; line-height: 1.5; margin: 3px 0; color: var(--fg-secondary); }
+.company small { font-size: 11px; line-height: 1.45; color: var(--fg-muted); display: block; }
+.company .ticker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent-2); margin-top: 2px; }
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(230, 0, 18, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge, .company-hero .initial { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+.company-one { font-size: 13px; font-weight: 400; color: var(--fg) !important; line-height: 1.68; }
+.route-copy { font-size: 12.5px; color: var(--fg-secondary); line-height: 1.68; }
+
+.metric-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--fg);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--accent); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge, .relation-card .initial { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.58; margin: 6px 0 4px; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -18px;
+  margin: 14px -18px -18px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .inspira-switch-label, .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="7" height="14" rx="3"/>
+        <rect x="15" y="5" width="7" height="14" rx="3"/>
+        <circle cx="5.5" cy="10" r="1.2" fill="currentColor"/>
+        <circle cx="18.5" cy="14" r="1.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">NINTENDO ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 任天堂生态与 Switch 2 产业链</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">主机拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、芯片或 IP" aria-label="搜索公司、股票代码、芯片或 IP">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 Nintendo Switch 2 与底座三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / SWITCH 2 HARDWARE</span>
+      <span id="configuration-label" class="pane-badge">7.9" 120Hz · 4K 底座</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整机全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 Switch 2 三维硬件拆解模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选主机部件或生态区域，查看对应供应商与第一方矩阵</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM NETWORK</div>
+      <h1 id="network-title">一台 Switch 2，串联全球软硬与 IP 帝国</h1>
+      <p id="network-subtitle">核心供应商 × 第一方工作室 × 影游与乐园生态</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从核心节点认识任天堂生态</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>NINTENDO ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED NINTENDO ECOSYSTEM & SWITCH 2 DATA
+      (7 Groups, 17 Topics, 28 Entities, 26 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',          name:'任天堂本体与平台', color:'#E60012', anchor:[ 0.0, 2.3,  0.8], hotspotOffset:[-28, -98], topics:['core.console','core.financials']},
+  {id:'silicon',       name:'核心芯片与代工',   color:'#0288D1', anchor:[-0.5, 2.1,  0.2], hotspotOffset:[-86, 108], topics:['silicon.soc','silicon.connectivity','silicon.pmic']},
+  {id:'memory',        name:'存储、屏幕与传感', color:'#7B61FF', anchor:[ 1.5, 2.2,  0.6], hotspotOffset:[ 72, 134], topics:['memory.dram_nand','memory.display','memory.sensors']},
+  {id:'manufacturing', name:'整机组装与封测',   color:'#8D6E63', anchor:[ 0.0, 1.3, -1.9], hotspotOffset:[108, -76], topics:['manufacturing.odm','manufacturing.osat']},
+  {id:'studios',       name:'第一方工作室集群', color:'#00897B', anchor:[-4.8, 2.1,  0.3], hotspotOffset:[-36,-116], topics:['studios.flagship','studios.support']},
+  {id:'ecosystem',     name:'数字服务与协作',   color:'#C78A00', anchor:[ 4.8, 2.1,  0.3], hotspotOffset:[ 34,  54], topics:['ecosystem.account','ecosystem.partners']},
+  {id:'ip',            name:'影视与主题乐园 IP', color:'#D84315', anchor:[ 0.0, 3.6, -2.0], hotspotOffset:[ 20,-148], topics:['ip.movies','ip.parks']}
+];
+
+const TOPICS = {
+  'core.console': {
+    id:'core.console', name:'Switch 2 混合主机平台', group:'core',
+    characteristic:'2025 年 6 月 5 日发售（单机 $449.99 / 《马力欧赛车 世界》同捆 $499.99），配备 7.9 英寸 1080p 120Hz HDR LCD、磁吸鼠标功能 Joy-Con 2 与内置风扇 4K 底座；截至 2026 年 9 月底出货 2,635 万台、软件 7,321 万份，成为任天堂史上销售最快主机。',
+    labels:[
+      {text:'7.9" 1080p 120Hz HDR 屏幕', point:[0.0, 2.5, 0.85]},
+      {text:'内置主动散热 4K 60Hz 底座', point:[0.0, 2.7, -2.1]}
+    ]
+  },
+  'core.financials': {
+    id:'core.financials', name:'业绩与数字转型飞轮', group:'core',
+    characteristic:'FY2027 上半财年（2026 年 4–9 月）营收 9,660 亿日元，营业利润同比大增 49.1% 至 2,165 亿日元；数字版软件营收大增 60.5% 至 2,496 亿日元（占软件营收 60.7%），IP 收入近翻倍至 627 亿日元。',
+    labels:[
+      {text:'初代 Switch 累计出货 1.572 亿台', point:[-1.4, 2.6, 0.7]},
+      {text:'数字软件占比升至 60.7%', point:[1.6, 2.6, 0.7]}
+    ]
+  },
+  'silicon.soc': {
+    id:'silicon.soc', name:'定制 Tegra SoC 与 8nm 代工', group:'silicon',
+    characteristic:'采用 NVIDIA 定制 GMLX30-A1（Tegra T239）芯片，集成 8 核 ARM Cortex-A78C CPU 与 Ampere 架构 GPU；首次由三星晶圆代工（8nm FinFET）量产，打破任天堂过往对台积电的单一依赖。',
+    labels:[
+      {text:'NVIDIA GMLX30-A1 主芯片', point:[-0.5, 2.1, 0.2]},
+      {text:'铜质热管与主动离心风扇', point:[0.7, 2.5, 0.1]}
+    ]
+  },
+  'silicon.connectivity': {
+    id:'silicon.connectivity', name:'无线连接、音频与 USB-C', group:'silicon',
+    characteristic:'主板与 Joy-Con 2 分别搭载联发科 MT3681AEN Wi-Fi/蓝牙与 MT3689BCA 蓝牙芯片，配合英飞凌 USB-C 控制器、瑞昱 ALC5658 音频编解码及恩智浦 NFC 芯片。',
+    labels:[
+      {text:'MediaTek Wi-Fi / 蓝牙芯片', point:[-2.1, 2.5, 0.1]},
+      {text:'Infineon 双 USB-C 控制器', point:[0.0, 0.8, 0.2]}
+    ]
+  },
+  'silicon.pmic': {
+    id:'silicon.pmic', name:'电源管理与热监测 IC', group:'silicon',
+    characteristic:'为兼顾掌机续航与底座高功耗输出，主板及手柄密集采用德州仪器、亚德诺（ADI）、瑞萨与罗姆的多颗电源管理、电量计、快充及温控传感器芯片。',
+    labels:[
+      {text:'TI / ADI / Renesas 电源管理阵', point:[-1.4, 1.4, 0.15]},
+      {text:'Joy-Con 2 独立充放电管理', point:[4.7, 1.7, 0.35]}
+    ]
+  },
+  'memory.dram_nand': {
+    id:'memory.dram_nand', name:'12GB LPDDR5X 与 256GB UFS 3.1', group:'memory',
+    characteristic:'内存跃升至 12GB LPDDR5X（128-bit，底座模式 6,400 MT/s），内置 256GB UFS 3.1 高速闪存（由 SK 海力士与美光等核心供应），并支持最高 2TB microSD Express 扩展卡。',
+    labels:[
+      {text:'Micron LPDDR5X 内存模组', point:[0.9, 2.1, 0.25]},
+      {text:'SK hynix 256GB UFS 3.1 闪存', point:[1.8, 1.5, 0.15]}
+    ]
+  },
+  'memory.display': {
+    id:'memory.display', name:'7.9 英寸 120Hz HDR 显示屏', group:'memory',
+    characteristic:'由夏普（Sharp）供应 7.9 英寸 1080p LCD 面板（279 ppi），支持最高 120Hz 高刷新率、HDR10 与可变刷新率（VRR），在保持纤薄机身下大幅提升掌机观感。',
+    labels:[
+      {text:'Sharp 7.9" 1080p 120Hz LCD', point:[0.0, 2.2, 0.92]},
+      {text:'HDR10 + VRR 高刷显示驱动', point:[1.9, 2.7, 0.88]}
+    ]
+  },
+  'memory.sensors': {
+    id:'memory.sensors', name:'六轴陀螺仪与 NFC 传感', group:'memory',
+    characteristic:'主机本体搭载意法半导体加速计与陀螺仪，磁吸 Joy-Con 2 内置 TDK-InvenSense 六轴惯性传感与恩智浦 PN7160 NFC 控制器，支撑体感、鼠标模式与 amiibo 交互。',
+    labels:[
+      {text:'TDK 6 轴 IMU 与 NXP NFC', point:[4.8, 2.5, 0.45]},
+      {text:'STMicro 主板体感传感器', point:[-1.9, 1.5, 0.25]}
+    ]
+  },
+  'manufacturing.odm': {
+    id:'manufacturing.odm', name:'全球化整机组装与产能', group:'manufacturing',
+    characteristic:'鸿海（Foxconn）承接 Switch 2 核心整机代工，并将主要组装产能布局至越南以规避关税风险；2026 年 11 月新批次版本改进 Joy-Con 电池螺丝固定，iFixit 可维修性升至 5/10。',
+    labels:[
+      {text:'越南产线整机系统集成', point:[0.0, 1.3, -1.9]},
+      {text:'磁吸滑轨与精密机身结构', point:[-3.5, 2.1, 0.35]}
+    ]
+  },
+  'manufacturing.osat': {
+    id:'manufacturing.osat', name:'先进封装与芯片测试', group:'manufacturing',
+    characteristic:'晶圆从韩国三星产线出厂后，运往安靠（Amkor）等封测伙伴位于菲律宾等地的工厂完成封装与测试，再汇聚至东南亚完成整机装配。',
+    labels:[
+      {text:'SoC 封装测试与质量校验', point:[-0.5, 1.9, -0.3]},
+      {text:'跨国供应链协同交付', point:[1.2, 1.2, -1.6]}
+    ]
+  },
+  'studios.flagship': {
+    id:'studios.flagship', name:'京都本部与旗舰独占研发', group:'studios',
+    characteristic:'以京都企划制作本部（EPD）为核心，协同 Monolith Soft、Retro Studios 打造《马力欧赛车 世界》《朋友收集 梦想生活》（半年 881 万份）、《斯普拉遁 奇袭者》与《银河战士 Prime》等百万级常青作品。',
+    labels:[
+      {text:'左侧磁吸 Joy-Con 2 交互层', point:[-4.8, 2.2, 0.4]},
+      {text:'EPD + 第一方核心游戏矩阵', point:[-4.6, 1.3, 0.4]}
+    ]
+  },
+  'studios.support': {
+    id:'studios.support', name:'并购扩张与技术移植支援', group:'studios',
+    characteristic:'任天堂持续通过小步精准并购强化内部研发底座：涵盖 SRD（编程）、Nintendo Pictures（动画过场）、Shiver Entertainment（第三方大作移植）以及 2026 年 4 月收购的 Nintendo Studios Singapore。',
+    labels:[
+      {text:'Shiver 跨平台移植与优化', point:[-4.8, 2.8, 0.2]},
+      {text:'新加坡工作室 3D 美术资产', point:[-4.5, 1.7, -0.4]}
+    ]
+  },
+  'ecosystem.account': {
+    id:'ecosystem.account', name:'4 亿 Nintendo Account 底座', group:'ecosystem',
+    characteristic:'全球 Nintendo Account 数量突破 4 亿，年度活跃游戏玩家达 1.28 亿，Switch Online 付费会员超 3,400 万；通过账号体系实现 Switch 1 到 Switch 2 的跨世代用户平滑迁移。',
+    labels:[
+      {text:'右侧 Joy-Con 2 与 C 键社交入口', point:[4.8, 2.2, 0.4]},
+      {text:'4 亿账号与 3,400 万+ 会员', point:[4.6, 1.3, 0.4]}
+    ]
+  },
+  'ecosystem.partners': {
+    id:'ecosystem.partners', name:'长期外部开发协作伙伴', group:'ecosystem',
+    characteristic:'与万代南梦宫、DeNA 等日本老牌伙伴建立股权与合资深度绑定，既支撑《任天堂明星大乱斗》《斯普拉遁》等大作协作，也共同运营后台数字基础设施。',
+    labels:[
+      {text:'Nintendo Systems 云端与账号', point:[4.7, 2.8, 0.1]},
+      {text:'日系核心大厂深度共研', point:[4.4, 1.6, -0.4]}
+    ]
+  },
+  'ip.movies': {
+    id:'ip.movies', name:'全球院线电影与 IP 破圈', group:'ip',
+    characteristic:'2026 年 4 月 3 日与照明娱乐、环球影业联合推出的《超级马力欧银河大电影》大获成功，助推任天堂半财年 IP 收入近翻倍至 627 亿日元；与索尼影业合作的《塞尔达传说》真人电影定档 2027 年 3 月。',
+    labels:[
+      {text:'4K 底座与客厅影游生态', point:[0.0, 3.6, -2.0]},
+      {text:'马力欧电影 2026 / 塞尔达 2027', point:[-1.8, 3.5, -1.9]}
+    ]
+  },
+  'ip.parks': {
+    id:'ip.parks', name:'超级任天堂世界主题乐园', group:'ip',
+    characteristic:'携手环球目的地与体验（Universal），将马力欧卡丁车与咚奇刚国度落地奥兰多 Epic Universe 等全球主题乐园，通过 Power-Up Band 手环打通线下游玩与数字账号体验。',
+    labels:[
+      {text:'奥兰多 Epic Universe 主题园区', point:[1.8, 3.5, -1.9]},
+      {text:'Power-Up Band NFC 虚实联动', point:[4.8, 2.4, -0.3]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'nintendo', name:'Nintendo 任天堂', abbr:'NTDO', exchange:'TYO / OTC', ticker:'7974 / NTDOY', groupId:'core',
+    one:'全球领先的软硬一体游戏主机平台与顶级常青 IP 娱乐帝国',
+    topics:['core.console','core.financials','studios.flagship','ecosystem.account'],
+    capabilityLabels:['Switch 2 平台','4 亿账号生态','常青第一方 IP'],
+    route:'以“扩大接触任天堂 IP 人群”为核心战略，借 Switch 2 实现主机平滑换代，同时通过高毛利数字软件、NSO 会员、大电影与环球主题乐园构建跨世代 IP 飞轮。',
+    metric:'截至 2026 年 9 月底 Switch 2 出货 2,635 万台、软件 7,321 万份（10 月底实销破 2,500 万台）；FY27 H1 营收 9,660 亿日元、营业利润 2,165 亿日元（+49.1%），数字占比 60.7%，IP 收入 627 亿日元。',
+    hq:'日本京都市南区', products:['Nintendo Switch 2','Nintendo Switch (1.572 亿台)','《马力欧赛车 世界》','Nintendo Switch Online']
+  },
+  {
+    id:'nvidia', name:'NVIDIA 英伟达', abbr:'NVDA', exchange:'NASDAQ', ticker:'NVDA', groupId:'silicon',
+    one:'Nintendo Switch 2 定制核心 SoC（Tegra T239 / GMLX30-A1）设计商',
+    topics:['silicon.soc','core.console'],
+    capabilityLabels:['GMLX30-A1 定制 SoC','Ampere 架构 GPU','低功耗光追与超分'],
+    route:'延续与任天堂的长期芯片合作，为 Switch 2 打造集 8 核 ARM Cortex-A78C CPU 与定制 Ampere GPU 于一体的高效能处理器，兼顾掌机续航与底座 4K 输出。',
+    metric:'iFixit 拆解确认主板核心为 NVIDIA GMLX30-A1（Tegra T239），支持掌机 1080p 120Hz 与底座 4K 60Hz 输出。',
+    hq:'美国加州圣克拉拉', products:['Tegra T239 (GMLX30-A1) SoC','定制图形驱动与开发工具']
+  },
+  {
+    id:'samsung', name:'Samsung 三星电子', abbr:'SMSN', exchange:'KRX', ticker:'005930', groupId:'silicon',
+    one:'Switch 2 核心 SoC 8nm 晶圆代工商与高速存储卡战略伙伴',
+    topics:['silicon.soc','memory.dram_nand'],
+    capabilityLabels:['8nm FinFET 晶圆代工','高良率稳定量产','microSD Express 卡'],
+    route:'凭借成熟的 8nm 工艺良率与有竞争力的定价，打破台积电在任天堂主机芯片代工上的长期垄断，并同步协同供应 microSD Express 高速扩展卡。',
+    metric:'行业研报测算，随 Switch 2 首年出货突破 2,000 万台，三星晶圆代工有望斩获约 1.6 万亿韩元（约 12 亿美元）营收。',
+    hq:'韩国水原', products:['8nm FinFET 晶圆代工服务','Switch 2 认证 microSD Express']
+  },
+  {
+    id:'mediatek', name:'MediaTek 联发科', abbr:'MTK', exchange:'TWSE', ticker:'2454', groupId:'silicon',
+    one:'Switch 2 主机 Wi-Fi/蓝牙与 Joy-Con 2 无线通信核心芯片商',
+    topics:['silicon.connectivity'],
+    capabilityLabels:['MT3681AEN Wi-Fi/BT','MT3689BCA 手柄蓝牙','低延迟无线连接'],
+    route:'全面切入任天堂新一代主机无线通信链路，同时为主板提供高速 Wi-Fi/蓝牙主控，并为磁吸 Joy-Con 2 提供独立低功耗蓝牙 SoC。',
+    metric:'iFixit 芯片拆解清单确认：主板搭载 MT3681AEN，Joy-Con 2 搭载 MT3689BCA。',
+    hq:'中国台湾新竹', products:['MT3681AEN Wi-Fi & BT 芯片','MT3689BCA 蓝牙 SoC']
+  },
+  {
+    id:'ti', name:'Texas Instruments 德州仪器', abbr:'TXN', exchange:'NASDAQ', ticker:'TXN', groupId:'silicon',
+    one:'Switch 2 主板与手柄多路供电、充电与温控核心模拟芯片商',
+    topics:['silicon.pmic'],
+    capabilityLabels:['多路电源多路复用','eFuse 与降压转换','TMP451 温度传感'],
+    route:'覆盖主机内部多达 6 颗以上关键电源开关、降压转换与电池充电 IC，保障掌机与 4K 底座频繁切换时的电力安全与精准热保护。',
+    metric:'iFixit 拆解识别出 TPS2121、TPS62825、TPS25200、TPS2553、TMP451 及 Joy-Con 充电芯片 BQ25618。',
+    hq:'美国得克萨斯州达拉斯', products:['TPS2121 / TPS62825 电源芯片','TMP451 温度传感器','BQ25618 手柄充电管理']
+  },
+  {
+    id:'adi', name:'Analog Devices 亚德诺', abbr:'ADI', exchange:'NASDAQ', ticker:'ADI', groupId:'silicon',
+    one:'Switch 2 核心 PMIC、电量计、快充与手柄功放芯片供应商',
+    topics:['silicon.pmic','silicon.connectivity'],
+    capabilityLabels:['MAX77851 主控 PMIC','MAX17050 电量计','MAX98388 D 类功放'],
+    route:'整合原 Maxim 高性能模拟产品线，负责主机单节锂电池精准计量、充放电调度与 Joy-Con 2 音频放大。',
+    metric:'iFixit 拆解确认主板及手柄搭载 MAX17050、MAX77851SAWJ、MAX77986、MAX77801 与 MAX98388。',
+    hq:'美国马萨诸塞州威尔明顿', products:['MAX77851SAWJ PMIC','MAX17050 电量计','MAX98388 音频功放']
+  },
+  {
+    id:'renesas', name:'Renesas 瑞萨电子', abbr:'RNEC', exchange:'TYO', ticker:'6723', groupId:'silicon',
+    one:'Switch 2 主板关键电源管理 IC（PMIC）日系半导体伙伴',
+    topics:['silicon.pmic'],
+    capabilityLabels:['DA9092 电源管理','高可靠低功耗设计','日系长期供应链'],
+    route:'依托并购 Dialog 后的高集成度电源管理技术，为 Switch 2 主板背面供电轨提供稳定电压调节与功耗优化。',
+    metric:'iFixit 主板背面拆解确认采用瑞萨 DA9092 电源管理芯片。',
+    hq:'日本东京', products:['DA9092 电源管理 IC']
+  },
+  {
+    id:'rohm', name:'Rohm 罗姆半导体', abbr:'ROHM', exchange:'TYO', ticker:'6963', groupId:'silicon',
+    one:'京都本土半导体伙伴，供应 Switch 2 升压与反相 DC-DC 芯片',
+    topics:['silicon.pmic'],
+    capabilityLabels:['BD8316GWL DC-DC','京都本土紧密协作','高效率电源转换'],
+    route:'与任天堂同处京都，长期作为其硬件核心模拟器件伙伴，为 Switch 2 显示与系统供电提供紧凑型升压/反相转换方案。',
+    metric:'iFixit 主板拆解确认搭载罗姆 BD8316GWL 升压与反相 DC-DC 转换器。',
+    hq:'日本京都市右京区', products:['BD8316GWL DC-DC 转换器']
+  },
+  {
+    id:'infineon', name:'Infineon 英飞凌', abbr:'IFX', exchange:'ETR', ticker:'IFX', groupId:'silicon',
+    one:'Switch 2 双 USB Type-C 接口供电与视频协议控制芯片商',
+    topics:['silicon.connectivity','silicon.pmic'],
+    capabilityLabels:['CP10359AT USB-C 控','PD 快充与 DP 传输','底座高速对接'],
+    route:'支撑 Switch 2 机身顶部与底部双 USB-C 接口的充电协议握手、外设接入与底座 4K 视频信号输出。',
+    metric:'iFixit 主板正面拆解确认搭载 Infineon CP10359AT USB Type-C 控制器。',
+    hq:'德国诺伊比贝格', products:['CP10359AT USB Type-C 控制器']
+  },
+  {
+    id:'nxp', name:'NXP 恩智浦', abbr:'NXPI', exchange:'NASDAQ', ticker:'NXPI', groupId:'silicon',
+    one:'Joy-Con 2 内置 NFC 控制芯片供应商，赋能 amiibo 与乐园联动',
+    topics:['memory.sensors','silicon.connectivity','ip.parks'],
+    capabilityLabels:['PN7160 NFC 控制器','amiibo 近场读取','虚实互动底座'],
+    route:'通过高灵敏度低功耗 NFC 芯片，将实体 amiibo 手办、游戏内道具解锁以及主题乐园手环体验无缝接入 Switch 2。',
+    metric:'iFixit Joy-Con 2 背面拆解确认采用 NXP PN7160B1HN/C100 NFC 控制器。',
+    hq:'荷兰埃因霍温', products:['PN7160B1HN NFC 控制器']
+  },
+  {
+    id:'realtek', name:'Realtek 瑞昱半导体', abbr:'RTK', exchange:'TWSE', ticker:'2379', groupId:'silicon',
+    one:'Switch 2 主板高保真音频编解码器（Audio Codec）核心供应商',
+    topics:['silicon.connectivity'],
+    capabilityLabels:['ALC5658 音频编解码','掌机立体声优化','低功耗语音处理'],
+    route:'为 Switch 2 扬声器、耳机接口及语音聊天功能提供高信噪比、低功耗的音频信号编解码支持。',
+    metric:'iFixit 主板拆解确认搭载 Realtek ALC5658 音频编解码芯片。',
+    hq:'中国台湾新竹', products:['ALC5658 音频编解码器']
+  },
+  {
+    id:'micron', name:'Micron 美光科技', abbr:'MU', exchange:'NASDAQ', ticker:'MU', groupId:'memory',
+    one:'Switch 2 12GB LPDDR5X 高带宽运行内存核心供应商',
+    topics:['memory.dram_nand'],
+    capabilityLabels:['12GB LPDDR5X 内存','6,400 MT/s 底座带宽','低功耗移动 DRAM'],
+    route:'提供 128-bit 宽位宽高速 LPDDR5 内存颗粒（单颗 6GB × 2），满足新一代第一方与第三方 3A 移植游戏的高分辨率贴图与帧率需求。',
+    metric:'iFixit 拆解确认主板正面配备美光 MT62F768M64D4EK 6GB LPDDR5 内存模组。',
+    hq:'美国爱达荷州博伊西', products:['MT62F768M64D4EK LPDDR5 模组']
+  },
+  {
+    id:'sk-hynix', name:'SK hynix SK海力士', abbr:'SKH', exchange:'KRX', ticker:'000660', groupId:'memory',
+    one:'Switch 2 内置 256GB UFS 3.1 高速闪存核心供应商',
+    topics:['memory.dram_nand'],
+    capabilityLabels:['256GB UFS 3.1 闪存','高速游戏加载','大容量内置存储'],
+    route:'将 Switch 2 机身内置存储较初代翻升至 256GB 并升级为 UFS 3.1 协议，大幅缩短大型开放世界游戏的读取与切换时间。',
+    metric:'iFixit 主板背面拆解确认采用 SK hynix HN8T15DEHKX075 256GB UFS 3.1 闪存模块。',
+    hq:'韩国利川', products:['HN8T15DEHKX075 256GB UFS 3.1']
+  },
+  {
+    id:'sharp', name:'Sharp 夏普', abbr:'SHRP', exchange:'TYO', ticker:'6753', groupId:'memory',
+    one:'Switch 2 7.9 英寸 1080p 120Hz HDR LCD 屏幕核心供应商',
+    topics:['memory.display'],
+    capabilityLabels:['7.9 英寸 1080p LCD','120Hz 高刷 + VRR','HDR10 广色域'],
+    route:'依托鸿海集团体系与高世代液晶面板制造经验，为 Switch 2 供应兼具高刷新率、低功耗与成本可控的 7.9 英寸大尺寸 LCD 屏幕。',
+    metric:'支撑 Switch 2 实现 279 ppi、1080p 最高 120Hz 与 HDR10/VRR 掌机显示规格。',
+    hq:'日本大阪堺市', products:['7.9" 1080p 120Hz HDR LCD 面板']
+  },
+  {
+    id:'stm', name:'STMicroelectronics 意法半导体', abbr:'STM', exchange:'NYSE', ticker:'STM', groupId:'memory',
+    one:'Switch 2 主机本体加速度计与陀螺仪体感传感器供应商',
+    topics:['memory.sensors'],
+    capabilityLabels:['主机端加速计/陀螺仪','低漂移体感捕捉','高集成 MEMS'],
+    route:'为主机掌机模式下的倾斜瞄准、体感交互与姿态识别提供高精度 MEMS 惯性测量数据。',
+    metric:'iFixit 主板拆解确认主机本体内置 STMicroelectronics 加速计与陀螺仪。',
+    hq:'瑞士日内瓦', products:['主机端 MEMS 加速计与陀螺仪']
+  },
+  {
+    id:'tdk', name:'TDK-InvenSense', abbr:'TDK', exchange:'TYO', ticker:'6762', groupId:'memory',
+    one:'Joy-Con 2 六轴惯性传感（IMU）核心供应商',
+    topics:['memory.sensors'],
+    capabilityLabels:['ICM-42607-PN 六轴 IMU','精准体感与鼠标辅助','低功耗传感'],
+    route:'为左右磁吸 Joy-Con 2 提供高响应六轴加速计与陀螺仪，确保挥拍、体感瞄准与全新桌面鼠标交互的精准流畅。',
+    metric:'iFixit Joy-Con 2 拆解确认搭载 TDK-InvenSense ICM-42607-PN 6 轴传感器。',
+    hq:'日本东京', products:['ICM-42607-PN 6 轴加速计与陀螺仪']
+  },
+  {
+    id:'foxconn', name:'Foxconn 鸿海精密', abbr:'2317', exchange:'TWSE', ticker:'2317', groupId:'manufacturing',
+    one:'Switch 2 全球核心整机代工（ODM/EMS）与越南产线制造巨头',
+    topics:['manufacturing.odm','memory.display'],
+    capabilityLabels:['越南基地整机组装','垂直整合夏普屏幕','全球爬坡交付'],
+    route:'将 Switch 2 组装重心布局于越南工厂以有效缓冲关税冲击，并联动旗下夏普面板资源，保障首年超 2,000 万台级高速交付。',
+    metric:'承接 Switch 2 全球核心整机组装任务，助力 2025–2026 年创下任天堂最快出货纪录。',
+    hq:'中国台湾新北', products:['Switch 2 整机系统组装','4K 底座与配件制造']
+  },
+  {
+    id:'amkor', name:'Amkor Technology 安靠', abbr:'AMKR', exchange:'NASDAQ', ticker:'AMKR', groupId:'manufacturing',
+    one:'Switch 2 核心芯片跨国封装与测试（OSAT）关键伙伴',
+    topics:['manufacturing.osat'],
+    capabilityLabels:['先进半导体封装','菲律宾封测基地','高良率测试'],
+    route:'衔接韩国晶圆厂与东南亚整机组装线，在菲律宾等基地完成核心半导体器件的高密度封装与出厂测试。',
+    metric:'Switch 2 全球化芯片供应链“韩国晶圆→菲律宾封测→越南整机”中的关键中枢环节。',
+    hq:'美国亚利桑那州坦佩', products:['SoC 封装与晶圆级测试服务']
+  },
+  {
+    id:'epd', name:'Nintendo EPD 企划制作本部', abbr:'EPD', exchange:'', ticker:'', groupId:'studios',
+    one:'任天堂京都核心第一方研发中枢，缔造全球现象级独占大作',
+    topics:['studios.flagship','core.console'],
+    capabilityLabels:['马力欧 / 塞尔达 / 斯普拉遁','软硬协同创新','超长尾销量神话'],
+    route:'深度参与主机硬件定义（如磁吸 Joy-Con 2 鼠标玩法），以极高首年装机附带率软件拉动新主机普及与高毛利软件营收爆发。',
+    metric:'2026 年 4–9 月推出《朋友收集 梦想生活》（881 万份）、《节奏天国 律动》（289 万份）、《斯普拉遁 奇袭者》（242 万份），《马力欧赛车 世界》再增 178 万份。',
+    hq:'日本京都市南区', products:['《马力欧赛车 世界》','《朋友收集 梦想生活》','《斯普拉遁 奇袭者》','《节奏天国 律动》']
+  },
+  {
+    id:'monolith', name:'Monolith Soft', abbr:'MONO', exchange:'', ticker:'', groupId:'studios',
+    one:'任天堂全资第一方开放世界技术标杆与美术支援主力',
+    topics:['studios.flagship','studios.support'],
+    capabilityLabels:['《异度神剑》系列','京都分部美术协力','开放世界引擎'],
+    route:'东京本部专注《异度神剑》等大型 RPG 研发，京都分部长期深度支援 EPD 的《斯普拉遁》《动物森友会》与《马力欧赛车 世界》美术设计。',
+    metric:'已成为任天堂开放世界地图构建与 Switch 2 旗舰大作联合开发不可或缺的技术支柱。',
+    hq:'日本东京 / 京都', products:['《异度神剑》系列','《马力欧赛车 世界》协力开发','《斯普拉遁》美术支援']
+  },
+  {
+    id:'retro', name:'Retro Studios', abbr:'RTRO', exchange:'', ticker:'', groupId:'studios',
+    one:'任天堂北美核心第一方工作室，执掌《银河战士 Prime》系列',
+    topics:['studios.flagship'],
+    capabilityLabels:['《银河战士 Prime》','《咚奇刚国度》','欧美硬核动作射击'],
+    route:'立足美国得克萨斯州，补齐任天堂在第一人称动作冒险与高规格写实画面领域的研发拼图，面向欧美核心玩家群。',
+    metric:'负责重启并深耕《银河战士 Prime》与《咚奇刚国度》两大经典千万级影响力 IP。',
+    hq:'美国得克萨斯州奥斯汀', products:['《银河战士 Prime》系列','《咚奇刚国度》系列']
+  },
+  {
+    id:'srd', name:'SRD 系统研发', abbr:'SRD', exchange:'', ticker:'', groupId:'studios',
+    one:'合作逾 30 年后于 2022 年全资并购的核心程序开发子公司',
+    topics:['studios.support'],
+    capabilityLabels:['底层程序工程','任天堂本部深度驻场','工具链与引擎'],
+    route:'与任天堂京都本部紧密协作逾三十年，2022 年 4 月成为全资子公司后，全面稳固第一方核心游戏的程序开发与跨世代工具链传承。',
+    metric:'2022 年 4 月 1 日正式完成全资收购，由中乡俊彦出任代表董事兼社长。',
+    hq:'日本京都', products:['第一方核心程序架构','内部开发工具链支持']
+  },
+  {
+    id:'shiver', name:'Shiver Entertainment', abbr:'SHVR', exchange:'', ticker:'', groupId:'studios',
+    one:'任天堂收购的北美专业跨平台移植与优化工作室',
+    topics:['studios.support'],
+    capabilityLabels:['第三方 3A 移植','Switch 2 性能调优','欧美发行商桥梁'],
+    route:'专注于将主流跨平台大作高质量移植至任天堂主机，帮助 2K Games 等第三方大厂加速将体育与 3A 作品带入 Switch 2 生态。',
+    metric:'继成功移植 Switch 版《霍格沃茨之遗》后，被收购并助力 2K 将《WWE 2K》《NBA 2K》系列登陆 Switch 2。',
+    hq:'美国佛罗里达州迈阿密', products:['《WWE 2K / NBA 2K》Switch 2 移植','《霍格沃茨之遗》Switch 移植']
+  },
+  {
+    id:'nss', name:'Nintendo Studios Singapore', abbr:'NSS', exchange:'', ticker:'', groupId:'studios',
+    one:'2026 年 4 月收购原万代南梦宫新加坡工作室组建的亚洲美术中心',
+    topics:['studios.support'],
+    capabilityLabels:['3D 建模与环境美术','动画资产量产','东南亚研发布局'],
+    route:'2026 年 4 月任天堂从万代南梦宫收购其 80% 股权并更名，将其强大的 3D 场景与角色资产制作力收归自有体系，缩短旗舰新作研发周期。',
+    metric:'2026 年 4 月 1 日正式更名为 Nintendo Studios Singapore，此前曾深度参与《斯普拉遁 3》开发。',
+    hq:'新加坡', products:['3D 场景与角色资产制作','任天堂第一方大作美术协力']
+  },
+  {
+    id:'nintendo-pictures', name:'Nintendo Pictures', abbr:'NPIC', exchange:'', ticker:'', groupId:'studios',
+    one:'任天堂全资影像与动画制作子公司，服务游戏过场与短片内容',
+    topics:['studios.support','ip.movies'],
+    capabilityLabels:['CG 动画与过场演出','角色动作设计','IP 影像内容'],
+    route:'2022 年并购成立后，专注为任天堂 EPD 游戏提供电影级动画、角色演出与视觉设计支持，并拓展任天堂自有影像内容版图。',
+    metric:'直接嵌入式服务京都 EPD 核心作品的动画与过场制作管线。',
+    hq:'日本东京', products:['第一方游戏 CG 过场与动画','任天堂 IP 影像短片']
+  },
+  {
+    id:'dena', name:'DeNA / Nintendo Systems', abbr:'DeNA', exchange:'TYO', ticker:'2432', groupId:'ecosystem',
+    one:'任天堂合资数字平台伙伴，构筑 4 亿账号与在线服务底座',
+    topics:['ecosystem.account','ecosystem.partners'],
+    capabilityLabels:['Nintendo Systems 合资','4 亿账号架构','手游与会员系统'],
+    route:'与任天堂共同成立 Nintendo Systems，负责强化 Nintendo Account 云端架构、eShop 数字化基建及跨世代在线会员体验。',
+    metric:'支撑全球 4 亿 Nintendo Account、1.28 亿年度活跃玩家及超 3,400 万 Switch Online 付费会员。',
+    hq:'日本东京涩谷', products:['Nintendo Account 后台系统','Nintendo Switch Online 基础设施']
+  },
+  {
+    id:'bandai-namco', name:'Bandai Namco 万代南梦宫', abbr:'BNAM', exchange:'TYO', ticker:'7832', groupId:'ecosystem',
+    one:'任天堂长期外部大作联合开发与亚洲工作室生态合作伙伴',
+    topics:['ecosystem.partners'],
+    capabilityLabels:['外部核心大作共研','长期 IP 信任合作','东南亚工作室移交'],
+    route:'长期作为任天堂最重要的外部联合开发伙伴之一；2026 年 4 月将其新加坡子公司 80% 股权出售给任天堂，双方研发合作进入更精细分工阶段。',
+    metric:'曾通过旗下新加坡工作室深度协力《斯普拉遁 3》，并于 2026 年 4 月完成该工作室控股权交割。',
+    hq:'日本东京港区', products:['任天堂外部联合开发项目','跨平台第三方大作']
+  },
+  {
+    id:'universal', name:'Universal 环球目的地与影业', abbr:'CMCS', exchange:'NASDAQ', ticker:'CMCSA', groupId:'ip',
+    one:'超级任天堂世界主题乐园与马力欧动画电影全球发行核心盟友',
+    topics:['ip.parks','ip.movies'],
+    capabilityLabels:['超级任天堂世界园区','奥兰多 Epic Universe','全球院线发行'],
+    route:'在线下打造含“超级马力欧乐园”与“咚奇刚国度”的沉浸式主题园区（含 Power-Up Band 手环互动），在线上携手照明娱乐全球发行马力欧大电影。',
+    metric:'2025–2026 年奥兰多 Epic Universe 园区全面运营，并与照明娱乐于 2026 年 4 月 3 日推出《超级马力欧银河大电影》。',
+    hq:'美国佛罗里达州奥兰多 / 加州', products:['SUPER NINTENDO WORLD','Mine-Cart Madness 矿车过山车','《超级马力欧银河大电影》发行']
+  },
+  {
+    id:'illumination', name:'Illumination 照明娱乐', abbr:'ILLU', exchange:'NASDAQ', ticker:'CMCSA', groupId:'ip',
+    one:'《超级马力欧银河大电影》核心动画制片伙伴（康卡斯特旗下）',
+    topics:['ip.movies'],
+    capabilityLabels:['顶级合家欢动画制片','宫本茂深度监制','全球票房破圈引擎'],
+    route:'与任天堂联合开发马力欧系列动画电影，在忠实还原游戏世界观的同时放大全球非游戏玩家对任天堂角色的情感认知。',
+    metric:'2026 年 4 月 3 日上映的《超级马力欧银河大电影》直接助推任天堂 FY27 H1 IP 收入近翻倍至 627 亿日元。',
+    hq:'美国加州圣莫尼卡', products:['《超级马力欧银河大电影》(2026)','《超级马力欧兄弟大电影》']
+  },
+  {
+    id:'sony-pictures', name:'Sony Pictures 索尼影业', abbr:'SONY', exchange:'TYO / NYSE', ticker:'6758 / SONY', groupId:'ip',
+    one:'《塞尔达传说》真人电影联合投资与全球院线发行伙伴',
+    topics:['ip.movies'],
+    capabilityLabels:['《塞尔达传说》真人电影','跨阵营顶级 IP 合作','2027 年 3 月全球档期'],
+    route:'突破主机硬件阵营界限，与任天堂共同出资并负责全球发行《塞尔达传说》真人院线大片，由 Bo Bragason 与 Benjamin Evan Ainsworth 领衔主演。',
+    metric:'定档 2027 年 3 月全球上映，成为继马力欧之后任天堂第二大院线级 IP 支柱。',
+    hq:'美国加州卡尔弗城', products:['《塞尔达传说》真人电影 (2027)']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'nvidia',       target:'nintendo',     type:'silicon',     label:'GMLX30-A1 定制芯片', detail:'英伟达为 Nintendo Switch 2 定制 Tegra T239（GMLX30-A1）处理器，集成 8 核 Cortex-A78C CPU 与 Ampere GPU。', url:'https://www.tomshardware.com/video-games/nintendo/nintendo-switch-2-gets-disassembled-nvidia-chip-gets-its-close-up'},
+  {id:'r2',  source:'samsung',      target:'nvidia',       type:'foundry',     label:'8nm FinFET 晶圆代工', detail:'三星晶圆代工采用 8nm 工艺量产 Switch 2 的英伟达 Tegra SoC，打破任天堂过往由台积电独家代工的格局。', url:'https://www.digitimes.com/news/a20250527PD219/samsung-production-samsung-foundry-nintendo-tsmc.html'},
+  {id:'r3',  source:'samsung',      target:'nintendo',     type:'supply',      label:'SoC 代工 + microSD Express', detail:'三星不仅代工核心主芯片，还协同供应高速 microSD Express 扩展卡，首年芯片代工营收预估约 12 亿美元。', url:'https://www.digitimes.com/news/a20250527PD219/samsung-production-samsung-foundry-nintendo-tsmc.html'},
+  {id:'r4',  source:'micron',       target:'nintendo',     type:'supply',      label:'12GB LPDDR5X 内存', detail:'iFixit 拆解确认 Switch 2 主板正面搭载美光 MT62F768M64D4EK 6GB LPDDR5 内存模组，组成 12GB 高带宽运行内存。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r5',  source:'sk-hynix',     target:'nintendo',     type:'supply',      label:'256GB UFS 3.1 闪存', detail:'iFixit 拆解确认 Switch 2 主板背面采用 SK 海力士 HN8T15DEHKX075 256GB UFS 3.1 闪存与主控。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r6',  source:'mediatek',     target:'nintendo',     type:'supply',      label:'主机与手柄无线芯片', detail:'联发科同时供应主机端 MT3681AEN Wi-Fi/蓝牙控制器以及 Joy-Con 2 内的 MT3689BCA 蓝牙 SoC。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r7',  source:'sharp',        target:'nintendo',     type:'supply',      label:'7.9" 120Hz HDR LCD', detail:'鸿海旗下夏普为 Switch 2 供应 7.9 英寸 1080p 120Hz HDR10/VRR 液晶显示面板。', url:'https://english.elpais.com/economy-and-business/2025-06-03/from-mario-to-the-barrio-globalization-explained-through-the-nintendo-switch-2.html'},
+  {id:'r8',  source:'foxconn',      target:'nintendo',     type:'odm',         label:'越南产线整机组装', detail:'鸿海在越南工厂承接 Switch 2 整机系统组装，以有效应对关税并支撑 2,635 万台级全球快速铺货。', url:'https://english.elpais.com/economy-and-business/2025-06-03/from-mario-to-the-barrio-globalization-explained-through-the-nintendo-switch-2.html'},
+  {id:'r9',  source:'foxconn',      target:'sharp',        type:'ecosystem',   label:'母子公司垂直整合', detail:'夏普为鸿海控股子公司，双方在 Switch 2 显示面板与整机组装环节形成紧密协同。', url:'https://english.elpais.com/economy-and-business/2025-06-03/from-mario-to-the-barrio-globalization-explained-through-the-nintendo-switch-2.html'},
+  {id:'r10', source:'amkor',        target:'samsung',      type:'foundry',     label:'菲律宾芯片封测衔接', detail:'三星代工出厂的晶圆送往安靠（Amkor）菲律宾等基地完成封装与测试，再运往越南整机产线。', url:'https://english.elpais.com/economy-and-business/2025-06-03/from-mario-to-the-barrio-globalization-explained-through-the-nintendo-switch-2.html'},
+  {id:'r11', source:'ti',           target:'nintendo',     type:'supply',      label:'电源开关与温控 IC', detail:'德州仪器为 Switch 2 主板与手柄供应 TPS2121、TPS62825、TMP451 温控传感器及 BQ25618 充电芯片。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r12', source:'adi',          target:'nintendo',     type:'supply',      label:'PMIC、电量计与功放', detail:'亚德诺供应 MAX77851SAWJ 主电源管理、MAX17050 电量计、MAX77986 充电及 Joy-Con MAX98388 功放。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r13', source:'renesas',      target:'nintendo',     type:'supply',      label:'DA9092 电源管理', detail:'瑞萨电子向 Switch 2 主板背面提供高集成度 DA9092 电源管理芯片。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r14', source:'rohm',         target:'nintendo',     type:'supply',      label:'京都本土 DC-DC 供应', detail:'总部同在京都的罗姆为 Switch 2 供应 BD8316GWL 升压与反相 DC-DC 转换器。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r15', source:'infineon',     target:'nintendo',     type:'supply',      label:'USB Type-C 控制器', detail:'英飞凌供应 CP10359AT USB-C 控制芯片，管理主机供电与 4K 底座高速连接。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r16', source:'nxp',          target:'nintendo',     type:'supply',      label:'Joy-Con 2 NFC 控制', detail:'恩智浦 PN7160B1HN 芯片内置于 Joy-Con 2，支撑 amiibo 近场扫描与主题乐园互动。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r17', source:'realtek',      target:'nintendo',     type:'supply',      label:'ALC5658 音频编解码', detail:'瑞昱半导体为主板提供 ALC5658 音频编解码芯片，支撑高质量掌机与语音音频输出。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r18', source:'stm',          target:'nintendo',     type:'supply',      label:'主机端体感传感器', detail:'意法半导体为主机主板提供加速计与陀螺仪传感器，赋能掌机体感操作。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r19', source:'tdk',          target:'nintendo',     type:'supply',      label:'Joy-Con 2 六轴 IMU', detail:'TDK-InvenSense ICM-42607-PN 为磁吸 Joy-Con 2 提供精准六轴体感与姿态感知。', url:'https://www.ifixit.com/Teardown/Nintendo+Switch+2+Chip+ID/188725'},
+  {id:'r20', source:'epd',          target:'nintendo',     type:'studio',      label:'京都第一方核心引擎', detail:'企划制作本部（EPD）推出《马力欧赛车 世界》《朋友收集 梦想生活》等百万级独占大作，直接驱动主机与数字营收增长。', url:'https://igamemag.com/nintendo-switch-2-sales/'},
+  {id:'r21', source:'monolith',     target:'epd',          type:'studio',      label:'开放世界与美术协力', detail:'Monolith Soft 京都分部深度参与《马力欧赛车 世界》《斯普拉遁》《动物森友会》等 EPD 旗舰作品的美术与场景开发。', url:'https://en.wikipedia.org/wiki/List_of_Nintendo_development_teams'},
+  {id:'r22', source:'nintendo',     target:'nss',          type:'acquisition', label:'2026 年 4 月收购 80%', detail:'任天堂于 2026 年 4 月 1 日从万代南梦宫收购其新加坡工作室 80% 股权并更名为 Nintendo Studios Singapore，强化 3D 资产自研能力。', url:'https://www.recalbox.com/blog/2025-11-27-nintendo-bandai-namco-studio-singapore-jeu-video'},
+  {id:'r23', source:'bandai-namco', target:'nss',          type:'acquisition', label:'剥离新加坡工作室', detail:'原为万代南梦宫新加坡工作室（曾深度协力《斯普拉遁 3》），2026 年 4 月正式转由任天堂控股。', url:'https://www.gamedeveloper.com/business/nintendo-to-acquire-splatoon-3-co-developer-bandai-namco-studios-singapore'},
+  {id:'r24', source:'nintendo',     target:'shiver',       type:'acquisition', label:'收购强化第三方移植', detail:'任天堂收购迈阿密工作室 Shiver Entertainment，加速将《WWE 2K》《NBA 2K》等跨平台大作高质量引入 Switch 2。', url:'https://en.wikipedia.org/wiki/List_of_Nintendo_development_teams'},
+  {id:'r25', source:'nintendo',     target:'srd',          type:'acquisition', label:'全资并购编程底座', detail:'2022 年 4 月将合作超 30 年的 SRD 收归全资子公司，稳固任天堂核心游戏程序与工具链研发。', url:'https://en.wikipedia.org/wiki/List_of_Nintendo_development_teams'},
+  {id:'r26', source:'dena',         target:'nintendo',     type:'ecosystem',   label:'4 亿账号与 NSO 基建', detail:'双方围绕 Nintendo Account 与合资公司持续打磨数字生态，支撑 4 亿账号与超 3,400 万付费会员。', url:'https://www.shacknews.com/article/146676/nintendo-accounts-hit-400-million'},
+  {id:'r27', source:'universal',    target:'nintendo',     type:'ip',          label:'超级任天堂世界乐园', detail:'携手在奥兰多 Epic Universe 等全球度假区运营超级任天堂世界（含马力欧与咚奇刚园区），并借 Power-Up Band 打通互动。', url:'https://www.universalorlando.com/web/en/us/epic-universe/worlds/super-nintendo-world'},
+  {id:'r28', source:'illumination', target:'nintendo',     type:'ip',          label:'2026 马力欧银河电影', detail:'与照明娱乐及环球影业联合制作的《超级马力欧银河大电影》2026 年 4 月 3 日上映，助推半财年 IP 收入近翻倍至 627 亿日元。', url:'https://www.newscentermaine.com/article/news/nation-world/first-look-super-mario-galaxy-movie/507-9ac99ec5-bb2e-49b7-85d9-eddaf6b2b9eb'},
+  {id:'r29', source:'sony-pictures',target:'nintendo',     type:'ip',          label:'2027 塞尔达真人电影', detail:'跨阵营与索尼影业联合推出《塞尔达传说》真人院线电影，预计 2027 年 3 月全球上映。', url:'https://www.newscentermaine.com/article/news/nation-world/first-look-super-mario-galaxy-movie/507-9ac99ec5-bb2e-49b7-85d9-eddaf6b2b9eb'},
+  {id:'r30', source:'nintendo-pictures', target:'epd',     type:'studio',      label:'动画与过场演出支援', detail:'2022 年收购成立的 Nintendo Pictures 专注为 EPD 核心游戏提供动画、设计与过场演出支持。', url:'https://en.wikipedia.org/wiki/List_of_Nintendo_development_teams'},
+  {id:'r31', source:'retro',        target:'nintendo',     type:'studio',      label:'北美旗舰动作冒险', detail:'第一方工作室 Retro Studios 执掌《银河战士 Prime》与《咚奇刚国度》系列开发。', url:'https://en.wikipedia.org/wiki/List_of_Nintendo_development_teams'}
+];
+
+const RELATION_COLORS = {
+  silicon:     '#0288D1',
+  foundry:     '#3B82F6',
+  supply:      '#2E7D32',
+  odm:         '#8D6E63',
+  studio:      '#00897B',
+  acquisition: '#E60012',
+  ecosystem:   '#C78A00',
+  ip:          '#D84315'
+};
+
+const PRIORITY = ['nintendo','nvidia','samsung','epd','universal','illumination','sony-pictures','foxconn','sharp','micron','sk-hynix','mediatek','monolith','nss','dena','shiver','retro','ti','adi','nxp','amkor','bandai-namco'];
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D NINTENDO SWITCH 2 & 4K DOCK SCENE (Three.js r128)
+   ========================================================= */
+class Switch2Scene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.fans = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.layers = {};
+
+    this.target = new THREE.Vector3(0.0, 2.0, -0.35);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.56;
+    this.phi = 1.08;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 14.5;
+    this.desiredSpan = 14.5;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧任天堂生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧任天堂生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090b);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfffcf8, 0.88);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xd6f3ff, 0.52);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffccd2, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildSwitch2();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090b : 0xf4f5f8);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.66 : 0.78;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x16181f : 0xe4e8ef);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x262a35 : 0xcbd4e0);
+    if (this.bodyMat) this.bodyMat.color.setHex(isDark ? 0x242730 : 0x2c303a);
+    if (this.dockMat) this.dockMat.color.setHex(isDark ? 0x1c1f27 : 0x252a34);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.55,
+      metalness: opts.metalness ?? 0.18,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 24), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.92) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.4, metalness: 0.28, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.085, speed = 0.28, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildSwitch2() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Minimal Showcase Plinth
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.layers.base = baseGroup;
+
+    this.plinthMat = this.mat(0x16181f, {roughness: 0.85, metalness: 0.08});
+    this.gridMat = this.mat(0x262a35, {roughness: 0.9});
+    this.addBox(baseGroup, 13.8, 0.28, 7.6, 0, -0.14, -0.45, this.plinthMat);
+    for (let x = -6.0; x <= 6.0; x += 1.2) {
+      this.addBox(baseGroup, 0.025, 0.015, 7.2, x, 0.01, -0.45, this.gridMat);
+    }
+    for (let z = -3.6; z <= 2.8; z += 1.2) {
+      this.addBox(baseGroup, 13.4, 0.015, 0.025, 0, 0.01, z, this.gridMat);
+    }
+
+    // 2. Main Console Shell + 7.9" 1080p 120Hz Display (Fades in interior mode)
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.layers.shell = shellGroup;
+
+    this.bodyMat = this.mat(0x242730, {transparent: true, opacity: 0.96, roughness: 0.45, metalness: 0.22});
+    const screenBezelMat = this.mat(0x0c0e13, {transparent: true, opacity: 0.94, roughness: 0.2, metalness: 0.15});
+    const screenGlassMat = this.mat(0x1a2638, {
+      transparent: true, opacity: 0.86, roughness: 0.12, metalness: 0.1,
+      emissive: 0x0b1f33, emissiveIntensity: 0.55
+    });
+    const uiTileRed = this.mat(0xe60012, {transparent: true, opacity: 0.88, emissive: 0xe60012, emissiveIntensity: 0.45});
+    const uiTileCyan = this.mat(0x00c3e3, {transparent: true, opacity: 0.85, emissive: 0x00c3e3, emissiveIntensity: 0.35});
+    const uiTileGold = this.mat(0xf59e0b, {transparent: true, opacity: 0.85, emissive: 0xf59e0b, emissiveIntensity: 0.25});
+    const uiTileGreen = this.mat(0x10b981, {transparent: true, opacity: 0.85, emissive: 0x10b981, emissiveIntensity: 0.25});
+
+    // Rear housing & frame
+    const backShell = this.addBox(shellGroup, 6.8, 3.85, 0.28, 0, 2.15, 0.12, this.bodyMat);
+    // U-shaped kickstand hint on back
+    const standBar = this.addBox(shellGroup, 4.6, 0.16, 0.08, 0, 0.95, -0.05, this.mat(0x3a404f, {transparent: true, opacity: 0.9}));
+    // Top & bottom USB-C ports + game card slot
+    this.addBox(shellGroup, 0.42, 0.08, 0.18, 0, 4.08, 0.28, this.mat(0x64748b, {metalness: 0.6}));
+    this.addBox(shellGroup, 0.42, 0.08, 0.18, 0, 0.22, 0.28, this.mat(0x64748b, {metalness: 0.6}));
+    this.addBox(shellGroup, 0.78, 0.06, 0.16, 2.35, 4.08, 0.26, this.mat(0x475569));
+
+    // Front Display Assembly (slides forward on explode)
+    const displayGroup = new THREE.Group();
+    root.add(displayGroup);
+    this.layers.display = displayGroup;
+
+    const bezel = this.addBox(displayGroup, 6.72, 3.76, 0.10, 0, 2.15, 0.72, screenBezelMat);
+    const panel = this.addBox(displayGroup, 6.18, 3.36, 0.04, 0, 2.15, 0.79, screenGlassMat);
+    // Minimal Switch 2 Home UI game tiles on screen
+    const tile1 = this.addBox(displayGroup, 1.18, 1.18, 0.02, -1.95, 2.22, 0.82, uiTileRed);
+    const tile2 = this.addBox(displayGroup, 1.18, 1.18, 0.02, -0.65, 2.22, 0.82, uiTileCyan);
+    const tile3 = this.addBox(displayGroup, 1.18, 1.18, 0.02,  0.65, 2.22, 0.82, uiTileGold);
+    const tile4 = this.addBox(displayGroup, 1.18, 1.18, 0.02,  1.95, 2.22, 0.82, uiTileGreen);
+    const navBar = this.addBox(displayGroup, 2.8, 0.14, 0.02, 0, 1.18, 0.82, this.mat(0x94a3b8, {transparent: true, opacity: 0.65}));
+    this.shellMeshes.push(backShell, standBar, bezel, panel, tile1, tile2, tile3, tile4, navBar);
+
+    // 3. Internal Motherboard, NVIDIA GMLX30-A1 SoC, Memory & Copper Cooling
+    const boardGroup = new THREE.Group();
+    root.add(boardGroup);
+    this.layers.board = boardGroup;
+
+    const pcbMat = this.mat(0x13382c, {roughness: 0.65, metalness: 0.15});
+    const socDieMat = this.mat(0x0288d1, {roughness: 0.25, metalness: 0.65, emissive: 0x0288d1, emissiveIntensity: 0.25});
+    const socFrameMat = this.mat(0x94a3b8, {roughness: 0.3, metalness: 0.7});
+    const dramMat = this.mat(0x7b61ff, {roughness: 0.35, metalness: 0.4});
+    const nandMat = this.mat(0x5b46d9, {roughness: 0.38, metalness: 0.38});
+    const wifiMat = this.mat(0x00897b, {roughness: 0.35, metalness: 0.45});
+    const pmicMat = this.mat(0xc78a00, {roughness: 0.4, metalness: 0.4});
+    const copperMat = this.mat(0xd97742, {roughness: 0.28, metalness: 0.72});
+    const battMat = this.mat(0x2a2f3a, {roughness: 0.6, metalness: 0.2});
+
+    // Mainboard PCB + Battery block
+    this.addBox(boardGroup, 6.2, 3.25, 0.08, 0, 2.12, 0.38, pcbMat);
+    this.addBox(boardGroup, 2.25, 2.55, 0.14, 1.82, 2.02, 0.48, battMat);
+
+    // NVIDIA GMLX30-A1 (Tegra T239) SoC
+    this.addBox(boardGroup, 1.15, 1.15, 0.07, -0.55, 2.15, 0.46, socFrameMat);
+    this.addBox(boardGroup, 0.78, 0.78, 0.09, -0.55, 2.15, 0.49, socDieMat);
+
+    // Micron 2x 6GB LPDDR5X modules flanking SoC
+    this.addBox(boardGroup, 0.42, 0.62, 0.08, 0.36, 2.48, 0.46, dramMat);
+    this.addBox(boardGroup, 0.42, 0.62, 0.08, 0.36, 1.72, 0.46, dramMat);
+
+    // SK hynix 256GB UFS 3.1 NAND Flash
+    this.addBox(boardGroup, 0.68, 0.56, 0.08, -0.55, 1.15, 0.46, nandMat);
+
+    // MediaTek Wi-Fi/BT + STMicro IMU + TI/ADI/Renesas/Rohm PMIC array
+    this.addBox(boardGroup, 0.65, 0.55, 0.08, -2.05, 2.65, 0.46, wifiMat);
+    this.addBox(boardGroup, 0.34, 0.34, 0.08, -2.15, 1.65, 0.46, this.mat(0x00c3e3, {metalness: 0.4}));
+    this.addBox(boardGroup, 0.45, 0.36, 0.08, -1.45, 1.25, 0.46, pmicMat);
+    this.addBox(boardGroup, 0.38, 0.36, 0.08, -1.95, 1.15, 0.46, pmicMat);
+    this.addBox(boardGroup, 0.44, 0.28, 0.08,  0.15, 0.92, 0.46, this.mat(0x38bdf8, {metalness: 0.45}));
+
+    // Copper Heat Pipe + Centrifugal Fan
+    this.addTube(boardGroup, [[-0.55, 2.15, 0.54], [0.15, 2.75, 0.55], [0.85, 3.05, 0.52]], 0.085, 0xd97742, 0.96);
+    const fanRing = this.addCyl(boardGroup, 0.62, 0.62, 0.14, 0.95, 2.95, 0.48, this.mat(0x334155, {metalness: 0.5}), Math.PI / 2);
+    const fanBlades = new THREE.Group();
+    fanBlades.position.set(0.95, 2.95, 0.53);
+    this.addBox(fanBlades, 0.96, 0.12, 0.04, 0, 0, 0, this.mat(0x94a3b8));
+    this.addBox(fanBlades, 0.12, 0.96, 0.04, 0, 0, 0, this.mat(0x94a3b8));
+    boardGroup.add(fanBlades);
+    this.fans.push({mesh: fanBlades, axis: 'z'});
+
+    // 4. Magnetic Joy-Con 2 Controllers (Left Cyan Accent & Right Crimson Accent)
+    const joyL = new THREE.Group();
+    const joyR = new THREE.Group();
+    root.add(joyL);
+    root.add(joyR);
+    this.layers.joyL = joyL;
+    this.layers.joyR = joyR;
+
+    const jcBodyMat = this.mat(0x1f232c, {roughness: 0.45, metalness: 0.18});
+    const cyanAccent = this.mat(0x00c3e3, {roughness: 0.35, metalness: 0.2, emissive: 0x00c3e3, emissiveIntensity: 0.3});
+    const redAccent  = this.mat(0xe60012, {roughness: 0.35, metalness: 0.2, emissive: 0xe60012, emissiveIntensity: 0.35});
+    const btnMat     = this.mat(0x0b0d12, {roughness: 0.4});
+    const stickTop   = this.mat(0x2f3542, {roughness: 0.5});
+
+    // Left Joy-Con 2
+    this.addBox(joyL, 1.48, 3.82, 0.56, -4.35, 2.15, 0.42, jcBodyMat);
+    this.addBox(joyL, 0.14, 3.55, 0.42, -3.55, 2.15, 0.42, cyanAccent); // magnetic rail accent
+    this.addCyl(joyL, 0.34, 0.34, 0.18, -4.35, 3.05, 0.76, cyanAccent, Math.PI / 2);
+    this.addCyl(joyL, 0.28, 0.28, 0.10, -4.35, 3.05, 0.84, stickTop, Math.PI / 2);
+    for (const [bx, by] of [[-4.35,2.28],[-4.35,1.76],[-4.62,2.02],[-4.08,2.02]]) {
+      this.addCyl(joyL, 0.12, 0.12, 0.08, bx, by, 0.72, btnMat, Math.PI / 2);
+    }
+    this.addBox(joyL, 0.24, 0.24, 0.08, -4.08, 1.24, 0.72, btnMat); // Capture
+
+    // Right Joy-Con 2 (with C button & NFC/IMU glow)
+    this.addBox(joyR, 1.48, 3.82, 0.56, 4.35, 2.15, 0.42, jcBodyMat);
+    this.addBox(joyR, 0.14, 3.55, 0.42, 3.55, 2.15, 0.42, redAccent); // magnetic rail accent
+    this.addCyl(joyR, 0.34, 0.34, 0.18, 4.35, 1.95, 0.76, redAccent, Math.PI / 2);
+    this.addCyl(joyR, 0.28, 0.28, 0.10, 4.35, 1.95, 0.84, stickTop, Math.PI / 2);
+    for (const [bx, by] of [[4.35,3.26],[4.35,2.74],[4.08,3.00],[4.62,3.00]]) {
+      this.addCyl(joyR, 0.12, 0.12, 0.08, bx, by, 0.72, btnMat, Math.PI / 2);
+    }
+    this.addCyl(joyR, 0.12, 0.12, 0.08, 4.08, 1.22, 0.72, redAccent, Math.PI / 2); // C / Home button
+
+    // 5. Rear 4K Cooling Dock
+    const dockGroup = new THREE.Group();
+    root.add(dockGroup);
+    this.layers.dock = dockGroup;
+
+    this.dockMat = this.mat(0x1c1f27, {roughness: 0.48, metalness: 0.24});
+    this.addBox(dockGroup, 7.6, 3.65, 1.45, 0, 1.85, -2.05, this.dockMat);
+    this.addBox(dockGroup, 6.8, 0.12, 0.14, 0, 3.72, -1.35, redAccent);
+    // Dock internal cooling fan visible on top-rear
+    const dockFan = new THREE.Group();
+    dockFan.position.set(0, 3.70, -2.15);
+    this.addBox(dockFan, 1.1, 0.04, 0.14, 0, 0, 0, this.mat(0x64748b));
+    this.addBox(dockFan, 0.14, 0.04, 1.1, 0, 0, 0, this.mat(0x64748b));
+    dockGroup.add(dockFan);
+    this.fans.push({mesh: dockFan, axis: 'y'});
+
+    // 6. Data, Power & Wireless Signal Flow Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    this.layers.flow = flowGroup;
+
+    const dockData = this.addTube(flowGroup, [[0, 0.25, 0.28], [0, 0.25, -1.35], [0, 1.85, -2.05]], 0.038, 0xe60012, 0.78);
+    const joyLinkL = this.addTube(flowGroup, [[-4.35, 2.15, 0.42], [-2.05, 2.65, 0.46]], 0.032, 0x00c3e3, 0.7);
+    const joyLinkR = this.addTube(flowGroup, [[ 4.35, 2.15, 0.42], [ 0.95, 2.45, 0.46], [-0.55, 2.15, 0.46]], 0.032, 0xff2a3c, 0.7);
+    this.addPulse(flowGroup, dockData.curve, 0xff2a3c, 0.095, 0.32, 0.0);
+    this.addPulse(flowGroup, dockData.curve, 0xff2a3c, 0.095, 0.32, 0.5);
+    this.addPulse(flowGroup, joyLinkL.curve, 0x00c3e3, 0.085, 0.38, 0.15);
+    this.addPulse(flowGroup, joyLinkR.curve, 0xff5252, 0.085, 0.38, 0.65);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(11.8, 14.5 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.0, -0.35);
+    this.desiredTheta = 0.56;
+    this.desiredPhi = 1.08;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.38;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      core:          {theta: 0.32, phi: 1.12, zoom: 1.32},
+      silicon:       {theta: 0.25, phi: 1.18, zoom: 1.85},
+      memory:        {theta: -0.22, phi: 1.15, zoom: 1.8},
+      manufacturing: {theta: 0.78, phi: 0.96, zoom: 1.42},
+      studios:       {theta: 0.42, phi: 1.14, zoom: 1.6},
+      ecosystem:     {theta: -0.42, phi: 1.14, zoom: 1.6},
+      ip:            {theta: 0.65, phi: 0.92, zoom: 1.38}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.08, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['silicon','memory'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.065, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(66, Math.min(w - 66, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.9)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 36;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    // Exploded view mechanics: Joy-Con 2 magnetic detach, display lift forward, dock slide back
+    if (this.layers.display) this.layers.display.position.z = this.explode * 2.15;
+    if (this.layers.board)   this.layers.board.position.z   = this.explode * 0.72;
+    if (this.layers.joyL)    this.layers.joyL.position.x    = -this.explode * 1.45;
+    if (this.layers.joyR)    this.layers.joyR.position.x    =  this.explode * 1.45;
+    if (this.layers.dock)    this.layers.dock.position.z    = -this.explode * 1.65;
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.86 : 0.94;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.5;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const f of this.fans) {
+        if (f.axis === 'z') f.mesh.rotation.z -= dt * 6.5 * this.state.speed;
+        else f.mesh.rotation.y += dt * 4.5 * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="任天堂生态与产业链公司关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(68, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 76}" y="${y - 20}" width="152" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#E60012';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#E60012';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('nintendo_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#E60012';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+    ${badge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      ${c.ticker ? `<small class="ticker">${esc(listing(c))}</small>` : ''}
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0, 3).map(topicName).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  return `<div class="relationship-list">
+    <h3>生态与供应链连接 (${rels.length})</h3>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  return `<div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(listing(c) || c.hq)}</small>
+    </div>
+  </div>
+  <p class="company-one">${esc(c.one)}</p>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="metric-box inspira-beam-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
+  <p class="route-copy">${esc(c.route)}</p>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">生态档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一台 Switch 2，串联全球软硬与 IP 帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看芯片、工作室或 IP 合作`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">NODE / ${esc(groupById.get(active.groupId)?.name || '任天堂生态')}</div>`;
+  } else if (topicId) {
+    $('selection-info').innerHTML = `<div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `<div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D Switch 2 模型中定位对应结构，并查看核心合作方与财务指标。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE NINTENDO</div>
+      <h2>任天堂的护城河由谁共同构成？</h2>
+      <p>点选左侧 Switch 2 三维主机部件，或点击图谱中的供应商、第一方工作室与影游伙伴，拆解任天堂软硬协同与 IP 变现闭环。</p>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '这个环节有哪些参与者' : '从核心节点认识任天堂生态';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 7974、NVDA、005930）或关键词（如 Switch 2、Tegra、马力欧、乐园）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开机身外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选主机部件或生态区域，查看对应供应商与第一方矩阵';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '非上市 / 内部子公司')}</td></tr>
+      <tr><td>总部地点</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在任天堂生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或作品</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>任天堂生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new Switch2Scene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('nintendo_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
