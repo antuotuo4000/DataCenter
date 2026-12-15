@@ -1,915 +1,1499 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mui-color-scheme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Data Center Atlas · AI 数据中心产业图谱</title>
+<title>Data Center Atlas · AI 数据中心产业图谱 (Material UI)</title>
 <style>
-:root{
-  font-family:"Inter","SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
-  font-size:14px;
-  line-height:1.55;
-  color:#333;
-  background:#f7f7f7;
-  font-synthesis:none;
-  --ink:#333;
-  --muted:#727272;
-  --line:#dedfdf;
-  --paper:#f7f7f7;
-  --accent:#555;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink)}
-button,input,select{font:inherit}
-button{
-  cursor:pointer;
-  color:inherit;
-  background:transparent;
-  border:0;
-  border-radius:5px;
-  padding:8px 10px;
-  font-size:13px;
-  line-height:1.5;
-  transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;
-}
-button:hover{background:#e9ebea}
-button[aria-pressed=true]{background:#dedede;color:#222}
-button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid #777f7b;
-  outline-offset:3px;
-}
-a{color:#5a655e;text-underline-offset:3px}
-a:hover{color:#222}
+/* =========================================================================
+   MATERIAL UI (MUI v6/v7) BRANDING & DOCS DESIGN SYSTEM TOKENS
+   Light & Obsidian Dark Color Schemes + CSS Variables
+   ========================================================================= */
+:root,
+[data-mui-color-scheme="light"] {
+  --mui-font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --mui-font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
 
-header{
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  padding:0 28px;
-  border-bottom:1px solid var(--line);
-  background:var(--paper);
-}
-.wordmark{
-  border:0;
-  padding:0;
-  font:600 14px "Inter","Segoe UI",sans-serif;
-  letter-spacing:1.8px;
-  white-space:nowrap;
-  background:transparent;
-}
-.wordmark:hover{background:transparent;color:#111}
-.wordmark span{
-  font:400 13px "PingFang SC","Microsoft YaHei",sans-serif;
-  letter-spacing:0;
-  margin-left:14px;
-  color:var(--muted);
-}
-.view-switch{
-  display:flex;
-  gap:24px;
-  background:none;
-  border:0;
-  border-radius:0;
-  padding:0;
-  height:100%;
-  align-items:stretch;
-}
-.view-switch button{
-  border:0;
-  border-bottom:2px solid transparent;
-  padding:0 2px;
-  white-space:nowrap;
-  border-radius:0;
-  color:#777;
-}
-.view-switch button:hover{background:none;color:#333}
-.view-switch button[aria-pressed=true]{
-  background:none;
-  color:#222;
-  border-color:#333;
-  font-weight:600;
-}
-#inventory{
-  font-size:12px;
-  color:var(--muted);
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
+  /* Primary: MUI Blue */
+  --mui-palette-primary-main: #007FFF;
+  --mui-palette-primary-dark: #0059B2;
+  --mui-palette-primary-light: #66B2FF;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-tint: rgba(0, 127, 255, 0.08);
+  --mui-palette-primary-tintHover: rgba(0, 127, 255, 0.14);
+  --mui-palette-primary-border: rgba(0, 127, 255, 0.28);
+
+  /* Surfaces & Neutrals */
+  --mui-palette-background-default: #F5F7FA;
+  --mui-palette-background-paper: #FFFFFF;
+  --mui-palette-background-subtle: #F3F6F9;
+  --mui-palette-background-glass: rgba(255, 255, 255, 0.84);
+  --mui-palette-background-canvas: #F3F6F9;
+
+  /* Text */
+  --mui-palette-text-primary: #1A2027;
+  --mui-palette-text-secondary: #46505A;
+  --mui-palette-text-muted: #6F7E8C;
+
+  /* Dividers & Actions */
+  --mui-palette-divider: #E5EAF2;
+  --mui-palette-border-strong: #CDD7E1;
+  --mui-palette-action-hover: rgba(26, 32, 39, 0.045);
+  --mui-palette-action-selected: rgba(0, 127, 255, 0.09);
+
+  /* Blueprint Grid */
+  --mui-grid-dot: rgba(0, 89, 178, 0.09);
+  --mui-svg-stroke-bg: #F5F7FA;
+
+  /* Shadows (MUI Elevation) */
+  --mui-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --mui-shadow-2: 0 2px 8px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mui-shadow-4: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --mui-shadow-8: 0 20px 50px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  --mui-radius-sm: 6px;
+  --mui-radius-md: 10px;
+  --mui-radius-lg: 14px;
+  --mui-radius-pill: 9999px;
 }
 
-.explore-bar{
-  min-height:66px;
-  padding:10px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  border-bottom:1px solid var(--line);
-  background:var(--paper);
-}
-#group-list{
-  display:flex;
-  gap:16px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-#group-list button{
-  font-size:13px;
-  border:0;
-  border-bottom:2px solid transparent;
-  padding:8px 0;
-  border-radius:0;
-  white-space:nowrap;
-  color:#666;
-}
-#group-list button:hover{background:none;color:#222}
-#group-list button[aria-pressed=true]{
-  background:none;
-  color:#222;
-  border-color:var(--group-color,#444);
-  font-weight:600;
-}
-#group-list button:before{
-  content:"";
-  display:inline-block;
-  width:6px;
-  height:6px;
-  background:var(--group-color,#666);
-  border-radius:50%;
-  margin-right:6px;
-  vertical-align:1px;
-}
-.search-tools{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  flex-shrink:0;
-}
-.search-tools input[type=search]{
-  width:215px;
-  background:#ffffffb3;
-  border:1px solid #d9dcda;
-  border-radius:6px;
-  font-size:12px;
-  padding:8px 11px;
-  outline-color:#777f7b;
-  transition:border-color .15s,box-shadow .15s;
-}
-.search-tools input[type=search]::placeholder{color:#858b88}
-.search-tools input[type=search]:focus{
-  border-color:#9da6a1;
-  box-shadow:0 0 0 3px #68776d14;
-}
-.listed-filter{
-  font-size:13px;
-  white-space:nowrap;
-  display:flex;
-  align-items:center;
-  gap:5px;
-  color:#555;
-  cursor:pointer;
-}
-input[type=checkbox]{
-  accent-color:#59625c;
-  width:13px;
-  height:13px;
-  margin:0;
-  cursor:pointer;
-}
-#clear-filters{
-  white-space:nowrap;
-  padding:7px 10px;
-  color:#555;
+[data-mui-color-scheme="dark"] {
+  --mui-palette-primary-main: #3399FF;
+  --mui-palette-primary-dark: #66B2FF;
+  --mui-palette-primary-light: #0059B2;
+  --mui-palette-primary-contrastText: #0B0E11;
+  --mui-palette-primary-tint: rgba(51, 153, 255, 0.14);
+  --mui-palette-primary-tintHover: rgba(51, 153, 255, 0.22);
+  --mui-palette-primary-border: rgba(51, 153, 255, 0.36);
+
+  --mui-palette-background-default: #0F1214;
+  --mui-palette-background-paper: #141A1F;
+  --mui-palette-background-subtle: #1A2229;
+  --mui-palette-background-glass: rgba(15, 18, 20, 0.84);
+  --mui-palette-background-canvas: #0F1214;
+
+  --mui-palette-text-primary: #F3F6F9;
+  --mui-palette-text-secondary: #B2BAC2;
+  --mui-palette-text-muted: #8796A5;
+
+  --mui-palette-divider: rgba(194, 224, 255, 0.10);
+  --mui-palette-border-strong: rgba(194, 224, 255, 0.20);
+  --mui-palette-action-hover: rgba(194, 224, 255, 0.06);
+  --mui-palette-action-selected: rgba(51, 153, 255, 0.16);
+
+  --mui-grid-dot: rgba(102, 178, 255, 0.10);
+  --mui-svg-stroke-bg: #0F1214;
+
+  --mui-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --mui-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --mui-shadow-4: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --mui-shadow-8: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
 
-main{
-  height:calc(100dvh - 138px);
-  min-height:500px;
-  display:grid;
-  grid-template-columns:minmax(310px,.92fr) minmax(420px,1.26fr) 310px;
-  overflow:hidden;
+/* CssBaseline */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--mui-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-default);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
 }
-main[data-layout=network]{grid-template-columns:minmax(0,1fr) 330px}
-main[data-layout=network] #stage{display:none}
-main[data-layout=facility]{grid-template-columns:minmax(0,1fr) 340px}
-main[data-layout=facility] #network-panel{display:none}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--mui-radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 120ms ease;
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main);
+  outline-offset: 2px;
+}
+a {
+  color: var(--mui-palette-primary-main);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
 
-/* Pane 1: 3D Data Center Stage */
-#stage{
-  position:relative;
-  min-width:0;
-  background:var(--paper);
-  overflow:hidden;
-  border-right:1px solid var(--line);
-}
-#stage canvas{
-  display:block;
-  width:100%;
-  height:100%;
-  touch-action:none;
-  cursor:grab;
-}
-#stage canvas:active{cursor:grabbing}
-.pane-label{
-  font:11px Consolas,"SFMono-Regular",Menlo,monospace;
-  letter-spacing:1.4px;
-  color:#919191;
-}
-#stage>.pane-label{
-  position:absolute;
-  top:20px;
-  left:20px;
-  right:20px;
-  z-index:2;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  pointer-events:none;
-}
-#configuration-label{
-  font:12px "PingFang SC","Microsoft YaHei",sans-serif;
-  letter-spacing:0;
-  color:#7a7f7c;
-}
-.scene-toolbar{
-  position:absolute;
-  top:47px;
-  left:18px;
-  z-index:3;
-  display:flex;
-  gap:2px;
-  background:#ffffffcc;
-  backdrop-filter:blur(6px);
-  border:1px solid #dcdfdc;
-  border-radius:6px;
-  padding:3px;
-  box-shadow:0 1px 2px #23332908;
-}
-.scene-toolbar button{
-  padding:4px 8px;
-  font-size:12px;
-  background:transparent;
-  border:0;
-  border-radius:3px;
-  color:#626964;
-}
-.scene-toolbar button:hover{background:#e9ece9;color:#252c28}
-#scene-footer{
-  position:absolute;
-  bottom:14px;
-  left:18px;
-  right:18px;
-  font-size:11px;
-  color:#919191;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  pointer-events:none;
-  z-index:2;
-}
-#scene-caption{color:#6d726e;max-width:74%;line-height:1.5}
-#hotspots,#part-labels{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:2;
-}
-.hotspot{
-  position:absolute;
-  transform:translate(-50%,-50%);
-  pointer-events:auto;
-  background:#f7f7f7eb;
-  border:0;
-  border-bottom:1.5px solid #bfc6c1;
-  border-radius:2px;
-  font-size:12px;
-  padding:4px 8px;
-  white-space:nowrap;
-  color:#383d3a;
-  box-shadow:0 1px 3px rgba(0,0,0,.04);
-}
-.hotspot:hover{background:#e6eae7;border-bottom-color:#59625c;color:#111}
-.hotspot.highlighted{
-  background:#59625c;
-  color:#fff;
-  border-bottom-color:#59625c;
-}
-#hotspot-lines{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:1;
-}
-#hotspot-lines line{stroke:#c4c7c5;stroke-width:.9}
-.part-label{
-  position:absolute;
-  transform:translate(-50%,-100%);
-  background:#fffffff0;
-  padding:4px 8px;
-  border:1px solid #d7dcd8;
-  border-radius:4px;
-  font-size:11px;
-  color:#525a54;
-  max-width:150px;
-  text-align:center;
-  line-height:1.45;
-  box-shadow:0 2px 6px rgba(0,0,0,.05);
-}
-.part-label:after{
-  content:"";
-  position:absolute;
-  bottom:-10px;
-  left:50%;
-  height:10px;
-  width:1px;
-  background:#b5b9b6;
-}
-#scene-loading{
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  padding:12px 16px;
-  background:#fbfbfbe8;
-  border:1px solid var(--line);
-  border-radius:6px;
-  font-size:13px;
-  color:var(--muted);
-  z-index:4;
-}
-#scene-error{
-  position:absolute;
-  bottom:60px;
-  left:16px;
-  right:16px;
-  background:#ececec;
-  border:1px solid #d5d5d5;
-  border-radius:6px;
-  padding:12px 14px;
-  font-size:13px;
-  color:#555;
-  z-index:10;
-}
-#scene-controls{
-  position:absolute;
-  bottom:40px;
-  left:18px;
-  right:18px;
-  background:#f7f7f7d9;
-  backdrop-filter:blur(6px);
-  border:1px solid #e1e4e2;
-  border-radius:8px;
-  padding:10px 12px;
-  z-index:3;
-}
-.control-title{
-  font-size:13px;
-  font-weight:600;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:6px;
-  color:#2b302d;
-}
-.control-title span{font-size:11px;color:var(--muted);font-weight:400}
-.structure-controls,.playback{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:10px;
-}
-.structure-controls{margin:6px 0}
-.structure-controls label,.playback label{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:12px;
-  white-space:nowrap;
-  color:#4f5651;
-}
-.structure-controls input[type=range]{
-  appearance:none;
-  -webkit-appearance:none;
-  width:104px;
-  height:5px;
-  background:#d2d7d3;
-  border-radius:4px;
-  cursor:pointer;
-}
-.structure-controls input[type=range]::-webkit-slider-thumb{
-  appearance:none;
-  -webkit-appearance:none;
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:#fff;
-  border:1px solid #8a958d;
-  box-shadow:0 1px 3px rgba(0,0,0,.15);
-}
-#play{
-  min-width:68px;
-  height:30px;
-  padding:0 10px;
-  background:#59625c;
-  color:#fff;
-  font-size:12px;
-  border:1px solid #59625c;
-  border-radius:5px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-}
-#play:hover{background:#444e47;border-color:#444e47}
-.playback select{
-  border:1px solid #d9ddda;
-  border-radius:5px;
-  background:#ffffffd0;
-  padding:4px 7px;
-  font-size:12px;
-  color:var(--ink);
-}
-#readouts{
-  font:11px Consolas,monospace;
-  color:#747a76;
-  margin-left:auto;
-}
-.hidden{display:none!important}
+/* Custom MUI Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--mui-palette-border-strong); border-radius: 99px; }
 
-/* Pane 2: Company Network */
-#network-panel{
-  position:relative;
-  min-width:0;
-  overflow:hidden;
-  background:var(--paper);
+/* =========================================================================
+   MUI APPBAR (STICKY FROSTED GLASS)
+   ========================================================================= */
+.mui-appbar {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  position: relative;
+  z-index: 20;
 }
-.network-heading{
-  position:absolute;
-  top:20px;
-  left:22px;
-  right:20px;
-  pointer-events:none;
-  z-index:2;
+.mui-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 6px 4px 2px;
+  border-radius: var(--mui-radius-md);
+  white-space: nowrap;
 }
-.network-heading h1{
-  font-size:21px;
-  line-height:1.45;
-  font-weight:600;
-  letter-spacing:-0.01em;
-  margin:6px 0 3px;
-  color:#222;
+.mui-brand:hover { background: var(--mui-palette-action-hover); }
+.mui-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #007FFF 0%, #0059B2 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 127, 255, 0.30);
+  flex-shrink: 0;
 }
-.network-heading p{
-  font-size:13px;
-  line-height:1.6;
-  color:#666;
-  margin:4px 0 0;
+.mui-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-#network-host{
-  position:absolute;
-  inset:92px 0 44px;
+.mui-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mui-palette-text-primary);
 }
-.company-network{
-  width:100%;
-  height:100%;
-  touch-action:none;
-  cursor:grab;
-  user-select:none;
+.mui-brand-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+  border: 1px solid var(--mui-palette-primary-border);
 }
-.company-network:active{cursor:grabbing}
-.technical-link{
-  fill:none;
-  stroke-width:1.1;
-  opacity:.24;
-  pointer-events:none;
+
+/* MUI Segmented Tabs (View Switch) */
+.mui-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
 }
-.technical-link.related{opacity:.42}
-.network-hub{cursor:pointer}
-.network-hub rect{opacity:.9;transition:opacity .15s}
-.network-hub:hover rect{opacity:1}
-.network-hub text{
-  fill:#fff;
-  text-anchor:middle;
-  font:500 13px "PingFang SC","Microsoft YaHei",sans-serif;
-  pointer-events:none;
+.mui-tabs button {
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  color: var(--mui-palette-text-secondary);
+  white-space: nowrap;
 }
-.network-hub .hub-count{
-  font:11px Consolas,monospace;
-  opacity:.85;
+.mui-tabs button:hover {
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-action-hover);
 }
-.network-hub.active rect{stroke:#333;stroke-width:2.5}
-.company-node{cursor:pointer;transition:opacity .18s}
-.company-node.dim{opacity:.16}
-.node-halo{fill:none;stroke-width:1.6;opacity:0;transition:opacity .15s}
-.node-card{fill:#ffffff;stroke:#e2e5e3;stroke-width:1}
+.mui-tabs button[aria-pressed="true"] {
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-primary-main);
+  box-shadow: var(--mui-shadow-1);
+}
+
+.mui-appbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#inventory {
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mui-palette-text-muted);
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  white-space: nowrap;
+}
+.mui-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--mui-radius-md);
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-secondary);
+}
+.mui-icon-btn:hover {
+  border-color: var(--mui-palette-primary-border);
+  color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-tint);
+}
+
+/* =========================================================================
+   MUI FILTER TOOLBAR (CHIPS + OUTLINED SEARCH + SWITCH)
+   ========================================================================= */
+.mui-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--mui-palette-background-paper);
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  white-space: nowrap;
+}
+.mui-chip:hover {
+  border-color: var(--mui-palette-border-strong);
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-action-hover);
+}
+.mui-chip .chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--group-color, var(--mui-palette-primary-main));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"] {
+  background: var(--mui-palette-primary-tint);
+  border-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--mui-palette-primary-border);
+}
+
+.search-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.mui-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mui-search-field svg {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--mui-palette-text-muted);
+  pointer-events: none;
+}
+.mui-search-field input[type="search"] {
+  width: 206px;
+  height: 34px;
+  padding: 0 42px 0 32px;
+  border-radius: var(--mui-radius-md);
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-subtle);
+  font-size: 12.5px;
+  color: var(--mui-palette-text-primary);
+  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+.mui-search-field input[type="search"]::placeholder {
+  color: var(--mui-palette-text-muted);
+}
+.mui-search-field input[type="search"]:focus {
+  outline: none;
+  background: var(--mui-palette-background-paper);
+  border-color: var(--mui-palette-primary-main);
+  box-shadow: 0 0 0 3px var(--mui-palette-primary-tint);
+}
+.mui-kbd {
+  position: absolute;
+  right: 8px;
+  font-family: var(--mui-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  color: var(--mui-palette-text-muted);
+  pointer-events: none;
+}
+
+/* MUI Switch */
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--mui-palette-border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 180ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mui-switch:checked {
+  background: var(--mui-palette-primary-main);
+}
+.mui-switch:checked::after {
+  transform: translateX(14px);
+}
+
+/* MUI Buttons */
+.mui-btn-outlined {
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--mui-radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+.mui-btn-contained {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border: 1px solid var(--mui-palette-primary-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--mui-radius-md);
+  box-shadow: 0 2px 6px rgba(0, 127, 255, 0.24);
+  white-space: nowrap;
+}
+.mui-btn-contained:hover {
+  background: var(--mui-palette-primary-dark);
+  border-color: var(--mui-palette-primary-dark);
+}
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 114px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 340px;
+  overflow: hidden;
+  background: var(--mui-palette-background-default);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 360px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 360px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D DATA CENTER STAGE
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--mui-palette-background-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--mui-palette-divider);
+}
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mui-palette-primary-main);
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  box-shadow: var(--mui-shadow-1);
+}
+#configuration-label {
+  font-family: var(--mui-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mui-palette-text-secondary);
+}
+
+/* Floating MUI ButtonGroup */
+.scene-toolbar {
+  position: absolute;
+  top: 52px;
+  left: 16px;
+  z-index: 3;
+  display: inline-flex;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+  box-shadow: var(--mui-shadow-2);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0;
+  color: var(--mui-palette-text-secondary);
+}
+.scene-toolbar button + button {
+  border-left: 1px solid var(--mui-palette-divider);
+}
+.scene-toolbar button:hover {
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  font-size: 11.5px;
+  color: var(--mui-palette-text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption {
+  color: var(--mui-palette-text-secondary);
+  font-weight: 500;
+  max-width: 72%;
+  line-height: 1.45;
+}
+#hotspots, #part-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--mui-palette-text-primary);
+  box-shadow: var(--mui-shadow-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--mui-palette-primary-main));
+}
+.hotspot:hover {
+  border-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+.hotspot.highlighted {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border-color: var(--mui-palette-primary-main);
+  box-shadow: 0 4px 14px rgba(0, 127, 255, 0.35);
+}
+.hotspot.highlighted::before { background: #fff; }
+
+#hotspot-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+#hotspot-lines line {
+  stroke: var(--mui-palette-border-strong);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--mui-palette-background-paper);
+  padding: 5px 10px;
+  border: 1px solid var(--mui-palette-primary-border);
+  border-radius: var(--mui-radius-sm);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-primary);
+  max-width: 168px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--mui-shadow-2);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  height: 10px;
+  width: 1.5px;
+  background: var(--mui-palette-primary-main);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  box-shadow: var(--mui-shadow-2);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px;
+  left: 16px;
+  right: 16px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid #EF5350;
+  border-radius: var(--mui-radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--mui-palette-text-primary);
+  z-index: 10;
+}
+
+/* Floating MUI Paper Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 38px;
+  left: 16px;
+  right: 16px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--mui-shadow-4);
+  z-index: 3;
+}
+.control-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--mui-palette-text-primary);
+}
+.control-title span {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  color: var(--mui-palette-primary-main);
+  font-weight: 500;
+}
+.structure-controls, .playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--mui-palette-text-secondary);
+}
+/* MUI Slider */
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 112px;
+  height: 4px;
+  background: var(--mui-palette-border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mui-palette-primary-main);
+  border: 2px solid var(--mui-palette-background-paper);
+  box-shadow: 0 1px 4px rgba(0, 127, 255, 0.45);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--mui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#play:hover { background: var(--mui-palette-primary-dark); }
+.playback select {
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-sm);
+  background: var(--mui-palette-background-paper);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--mui-palette-text-primary);
+}
+#readouts {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  color: var(--mui-palette-text-muted);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: COMPANY NETWORK (MUI BLUEPRINT GRID CANVAS)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--mui-palette-background-default);
+  background-image: radial-gradient(var(--mui-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+.network-heading {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--mui-palette-text-primary);
+}
+.network-heading p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mui-palette-text-secondary);
+  margin: 0;
+}
+#network-host {
+  position: absolute;
+  inset: 84px 0 46px;
+}
+.company-network {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.company-network:active { cursor: grabbing; }
+.technical-link {
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.28;
+  pointer-events: none;
+}
+.technical-link.related { opacity: 0.48; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.94; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.06); }
+.network-hub text {
+  fill: #FFFFFF;
+  text-anchor: middle;
+  font: 600 13px var(--mui-font-sans);
+  pointer-events: none;
+}
+.network-hub .hub-count {
+  font: 500 11px var(--mui-font-mono);
+  opacity: 0.9;
+}
+.network-hub.active rect {
+  stroke: var(--mui-palette-primary-main);
+  stroke-width: 3;
+}
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card {
+  fill: var(--mui-palette-background-paper);
+  stroke: var(--mui-palette-border-strong);
+  stroke-width: 1.1;
+}
 .company-node:hover .node-halo,
 .company-node.selected .node-halo,
-.company-node.neighbor .node-halo{opacity:1}
-.company-node.selected .node-halo{stroke-width:2.6}
-.company-node.selected .node-card{fill:#eef1ee;stroke:#444;stroke-width:1.6}
-.node-abbr{
-  font:700 10px Consolas,"SFMono-Regular",monospace;
-  text-anchor:middle;
-  letter-spacing:.2px;
-  pointer-events:none;
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--mui-palette-primary-tint);
+  stroke: var(--mui-palette-primary-main);
+  stroke-width: 2;
 }
-.node-name{
-  font:11.5px "PingFang SC","Microsoft YaHei",sans-serif;
-  text-anchor:middle;
-  fill:#3f4441;
-  paint-order:stroke;
-  stroke:#f7f7f7;
-  stroke-width:3.5px;
-  stroke-linejoin:round;
-  pointer-events:none;
+.node-abbr {
+  font: 700 10px var(--mui-font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--mui-palette-text-primary);
+  pointer-events: none;
 }
-.company-node.selected .node-name{font-weight:700;fill:#111}
-.listed-dot{fill:#768279;stroke:#fff;stroke-width:1.4}
-.relationship{cursor:pointer}
-.relationship path{fill:none;stroke-width:1.4;opacity:.38;transition:opacity .15s,stroke-width .15s}
-.relationship .edge-hit{stroke:transparent;stroke-width:14;opacity:1;pointer-events:stroke}
+.node-name {
+  font: 500 11.5px var(--mui-font-sans);
+  text-anchor: middle;
+  fill: var(--mui-palette-text-secondary);
+  paint-order: stroke;
+  stroke: var(--mui-svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name {
+  font-weight: 700;
+  fill: var(--mui-palette-primary-main);
+}
+.listed-dot {
+  fill: var(--mui-palette-primary-main);
+  stroke: var(--mui-palette-background-paper);
+  stroke-width: 1.6;
+}
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.4; opacity: 0.42; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
 .relationship:hover path:not(.edge-hit),
-.relationship.active path:not(.edge-hit){stroke-width:2.5;opacity:.95}
-.relationship text{
-  font:11px "PingFang SC","Microsoft YaHei",sans-serif;
-  text-anchor:middle;
-  paint-order:stroke;
-  stroke:#f7f7f7;
-  stroke-width:4px;
-  stroke-linejoin:round;
-  pointer-events:none;
+.relationship.active path:not(.edge-hit) { stroke-width: 2.6; opacity: 0.96; }
+.relationship text {
+  font: 600 11px var(--mui-font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mui-svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
-.off{display:none}
-.network-legend{
-  position:absolute;
-  bottom:15px;
-  left:20px;
-  display:flex;
-  gap:14px;
-  align-items:center;
-  font-size:11px;
-  color:#777;
-  z-index:2;
-}
-.network-legend label{display:flex;gap:5px;align-items:center;cursor:pointer}
-.network-legend input{width:11px;height:11px}
-.legend-dot:before{
-  content:"";
-  width:6px;
-  height:6px;
-  background:#768279;
-  border-radius:50%;
-  display:inline-block;
-  margin-right:5px;
-  vertical-align:1px;
-}
-.network-tools{
-  position:absolute;
-  right:16px;
-  bottom:12px;
-  display:flex;
-  gap:0;
-  border:1px solid #d8ddda;
-  border-radius:6px;
-  overflow:hidden;
-  background:#ffffffe0;
-  box-shadow:0 1px 3px #23332908;
-  z-index:2;
-}
-.network-tools button{
-  background:transparent;
-  padding:6px 10px;
-  font-size:12px;
-  border-radius:0;
-}
-.network-tools button+button{border-left:1px solid #e2e5e3}
-.network-tools button:hover{background:#e9edea}
-#relation-popover{
-  position:absolute;
-  z-index:6;
-  left:20px;
-  right:20px;
-  bottom:52px;
-  padding:15px 16px;
-  background:#fafbfa;
-  border:1px solid #d1d7d2;
-  border-radius:8px;
-  box-shadow:0 8px 26px rgba(35,51,41,.12);
-  font-size:13px;
-}
-#relation-popover b{font-size:14px;color:#222}
-#relation-popover strong{display:block;margin-top:6px;font-size:12px;color:#626b64}
-#relation-popover p{font-size:13px;line-height:1.7;margin:6px 0 8px;color:#4a504c}
-#relation-popover a{font-size:12px}
-.popover-close{float:right;padding:2px 7px;font-size:15px;line-height:1}
+.off { display: none; }
 
-/* Pane 3: Sidebar */
-#sidebar{
-  overflow-y:auto;
-  padding:22px 20px;
-  border-left:1px solid var(--line);
-  scrollbar-width:thin;
-  background:var(--paper);
-  position:relative;
+/* Bottom Floating Legend & Zoom ButtonGroup */
+.network-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  box-shadow: var(--mui-shadow-1);
+  z-index: 2;
 }
-.eyebrow{
-  font:11px Consolas,"SFMono-Regular",monospace;
-  letter-spacing:1.1px;
-  color:#909090;
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--mui-palette-primary-main); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--mui-palette-primary-main);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: 0;
 }
-#sidebar h2{font-size:18px;line-height:1.5;font-weight:600;margin:8px 0}
-#sidebar h3{font-size:13px;font-weight:600;margin:12px 0 6px}
-#sidebar p{font-size:13px;line-height:1.75;color:#626864;margin:6px 0 11px}
-#topic-tabs,.capabilities{
-  display:flex;
-  gap:5px;
-  flex-wrap:wrap;
-  margin:10px 0;
-}
-#topic-tabs:empty{display:none}
-#topic-tabs button,.capabilities button{
-  font-size:12px;
-  padding:5px 9px;
-  background:#ffffffa0;
-  border:1px solid #dce1dc;
-  border-radius:5px;
-  color:#4f5651;
-}
-#topic-tabs button:hover,.capabilities button:hover{background:#ecefec;color:#111}
-#topic-tabs button[aria-pressed=true]{
-  background:#e6ece7;
-  color:#2b382f;
-  border-color:#9aa89e;
-  font-weight:600;
-}
-.section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-top:1px solid var(--line);
-  padding-top:16px;
-  margin:18px 0 10px;
-}
-.section-heading h2{font-size:14px;margin:0}
-.section-heading span{font:12px Consolas,monospace;color:#8e9490}
 
-.company{
-  display:flex;
-  align-items:flex-start;
-  gap:11px;
-  width:100%;
-  text-align:left;
-  padding:13px 4px;
-  margin-bottom:0;
-  background:transparent;
-  border:0;
-  border-bottom:1px solid var(--line);
-  border-radius:0;
+.network-tools {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: inline-flex;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+  background: var(--mui-palette-background-paper);
+  box-shadow: var(--mui-shadow-2);
+  z-index: 2;
 }
-.company>span:nth-child(2){flex:1;min-width:0}
-.badge{
-  width:34px;
-  height:34px;
-  border-radius:7px;
-  border:1px solid #dfe4e0;
-  background:#fff;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  font:700 10px Consolas,"SFMono-Regular",monospace;
-  letter-spacing:.2px;
-  position:relative;
-  overflow:hidden;
+.network-tools button {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 0;
+  color: var(--mui-palette-text-secondary);
 }
-.badge:after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  height:3px;
-  background:var(--badge-color,#666);
+.network-tools button + button { border-left: 1px solid var(--mui-palette-divider); }
+.network-tools button:hover {
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
 }
-.company strong{font-size:14px;font-weight:600;line-height:1.45;display:block;color:#222}
-.company p{font-size:12px;line-height:1.65;margin:3px 0;color:#666c68}
-.company small{font-size:11px;line-height:1.5;color:#878c89;display:block}
-.company .ticker{
-  font:11px Consolas,"SFMono-Regular",monospace;
-  color:#5b6d5f;
-  margin-top:2px;
-  letter-spacing:.15px;
-}
-.card-arrow{font-size:13px;color:#a8ada9;padding-top:2px}
-.company:hover{background:#ecefeb}
-.company:hover .card-arrow{color:#415046}
-.company.active{background:#e7ebe8;border-bottom-color:#aeb6b0}
 
-.company-hero{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  margin:14px 0 10px;
+/* MUI Card Popover for Relation Detail */
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px;
+  right: 18px;
+  bottom: 54px;
+  padding: 16px 18px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-primary-border);
+  border-radius: var(--mui-radius-lg);
+  box-shadow: var(--mui-shadow-4);
+  font-size: 13px;
 }
-.company-hero .badge{width:44px;height:44px;font-size:12px;border-radius:9px}
-.company-hero h2{margin:0;font-size:19px;line-height:1.35;color:#1d211e}
-.company-hero small{
-  font:12px Consolas,"PingFang SC",monospace;
-  color:#667069;
-  line-height:1.5;
-  display:block;
-  margin-top:3px;
+#relation-popover b { font-size: 14.5px; color: var(--mui-palette-text-primary); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
 }
-.company-one{font-size:13.5px;color:#393e3b;line-height:1.7}
-.route-copy{font-size:12.5px;color:#5f6661;line-height:1.75}
-.metric-box{
-  background:#ffffffb8;
-  border:1px solid #dfe4e0;
-  border-radius:7px;
-  padding:9px 11px;
-  margin:10px 0;
-  font-size:12px;
-  color:#48504b;
-  line-height:1.65;
+#relation-popover p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 8px;
+  color: var(--mui-palette-text-secondary);
 }
-.metric-box strong{color:#232825;font-weight:600}
-.company-actions{display:flex;gap:7px;margin:14px 0}
-.company-actions button{
-  font-size:12px;
-  border:1px solid #d4dbd5;
-  border-radius:5px;
-  background:#ffffffb8;
-  padding:7px 11px;
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--mui-radius-sm);
+  color: var(--mui-palette-text-muted);
+  font-size: 17px;
+  line-height: 1;
 }
-.company-actions button:first-child{
-  background:#59625c;
-  border-color:#59625c;
-  color:#fff;
-}
-.company-actions button:first-child:hover{background:#444e47}
-.relationship-list{
-  border-top:1px solid var(--line);
-  padding-top:12px;
-  margin-top:14px;
-}
-.relationship-list h3{font-size:13.5px;margin:0 0 6px;color:#2b302d}
-.relation-card{padding:9px 0;border-bottom:1px solid #e1e3e2}
-.relation-card button{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  border:0;
-  padding:3px 2px;
-  text-align:left;
-  width:100%;
-}
-.relation-card .badge{width:24px;height:24px;font-size:8.5px;border-radius:5px}
-.relation-card strong{font-size:13px;font-weight:600;color:#252a27}
-.relation-card button>span:last-child{
-  margin-left:auto;
-  font-size:11px;
-  color:#757c77;
-  text-align:right;
-}
-.relation-card p{font-size:12px;line-height:1.65;margin:5px 0 4px;color:#5e6560}
-.relation-card a{font-size:11px}
-.empty{padding:18px 0;color:#808682;font-size:13px}
+.popover-close:hover { background: var(--mui-palette-action-hover); color: var(--mui-palette-text-primary); }
 
-#compare-bar{
-  position:sticky;
-  bottom:-22px;
-  margin:14px -20px -22px;
-  background:#e6eae7;
-  border-top:1px solid #c2c9c4;
-  padding:10px 16px;
-  display:flex;
-  gap:8px;
-  align-items:center;
-  font-size:12px;
-  z-index:4;
+/* =========================================================================
+   PANE 3: MUI INSPECTOR SIDEBAR (PAPER SURFACE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px;
+  border-left: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  position: relative;
 }
-#compare-bar span{font-weight:600;color:#2f3631;margin-right:auto}
-#compare-bar button{
-  font-size:12px;
-  padding:5px 10px;
-  background:#fff;
-  border:1px solid #c8cfc9;
+.eyebrow {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mui-palette-primary-main);
+  text-transform: uppercase;
 }
-#compare-bar #show-compare{background:#59625c;color:#fff;border-color:#59625c}
+#sidebar h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 6px 0 8px;
+  color: var(--mui-palette-text-primary);
+}
+#sidebar h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  color: var(--mui-palette-text-primary);
+}
+#sidebar p {
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--mui-palette-text-secondary);
+  margin: 6px 0 10px;
+}
 
-dialog{
-  border:1px solid #d4dad5;
-  border-radius:12px;
-  background:#f7f7f7;
-  color:var(--ink);
-  width:min(900px,calc(100% - 32px));
-  max-height:calc(100dvh - 40px);
-  padding:0;
-  box-shadow:0 20px 90px rgba(30,40,34,.22);
+#topic-tabs, .capabilities {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
 }
-dialog::backdrop{background:rgba(45,52,47,.32);backdrop-filter:blur(4px)}
-.dialog-top{
-  position:sticky;
-  top:0;
-  background:#f2f4f2;
-  border-bottom:1px solid var(--line);
-  padding:12px 24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font:12px Consolas,monospace;
-  color:#7b827d;
-  z-index:2;
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  color: var(--mui-palette-text-secondary);
 }
-#dialog-content{padding:22px 28px 34px}
-.profile h1{font-size:24px;font-weight:600;margin:0;color:#1d211e}
-.profile section{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
-.profile h2{font-size:15px;margin:0 0 10px;color:#262b28}
-.profile p,.profile li{font-size:14px;line-height:1.85;color:#4a514c}
-.profile ul{padding-left:18px;margin:6px 0}
-.profile table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
-.profile td{padding:8px 6px;border-bottom:1px solid var(--line)}
-.profile td:first-child{width:110px;color:#7e8580;font-weight:500}
-.comparison{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-  margin-top:16px;
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
 }
-.comparison section{
-  min-width:0;
-  border-top:0;
-  margin-top:0;
-  padding:14px;
-  background:#ffffffa6;
-  border:1px solid var(--line);
-  border-radius:8px;
+#topic-tabs button[aria-pressed="true"] {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border-color: var(--mui-palette-primary-main);
+  font-weight: 600;
 }
-.comparison .company-hero{margin-top:0}
-.comparison .company-hero h2{font-size:16px}
-.comparison h3{font-size:12px;color:#7b827d;margin:12px 0 4px;letter-spacing:.3px}
-.comparison p{font-size:13px;margin:0;line-height:1.65}
 
-#compact-companies{display:none}
-
-@media(min-width:981px){
-  body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-  header,.explore-bar{flex-shrink:0}
-  main{flex:1;height:auto}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 16px;
+  margin: 16px 0 10px;
 }
-@media(max-width:980px){
-  header{padding:0 16px;height:60px;gap:12px}
-  .wordmark span{display:none}
-  #inventory{display:none}
-  .explore-bar{padding:10px 16px;flex-direction:column;align-items:stretch;gap:10px}
-  .search-tools{width:100%}
-  .search-tools input[type=search]{flex:1;width:auto}
-  main{
-    height:auto;
-    min-height:0;
-    grid-template-columns:1fr!important;
-    overflow:visible;
+.section-heading h2 { font-size: 14px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-background-subtle);
+  color: var(--mui-palette-text-muted);
+}
+
+/* MUI ListItemButton Company Cards */
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 6px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-subtle);
+  color: var(--mui-palette-text-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--mui-font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: var(--badge-color, var(--mui-palette-primary-main));
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--mui-palette-text-primary);
+}
+.company p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 3px 0;
+  color: var(--mui-palette-text-secondary);
+}
+.company small {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--mui-palette-text-muted);
+  display: block;
+}
+.company .ticker {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mui-palette-primary-main);
+  margin-top: 2px;
+}
+.card-arrow { font-size: 13px; color: var(--mui-palette-text-muted); padding-top: 2px; }
+.company:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-action-hover);
+  box-shadow: var(--mui-shadow-1);
+}
+.company:hover .card-arrow { color: var(--mui-palette-primary-main); }
+.company.active {
+  background: var(--mui-palette-primary-tint);
+  border-color: var(--mui-palette-primary-main);
+}
+
+/* Selected Company Detail Card */
+.company-hero {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 10px;
+}
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 11px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.company-hero small {
+  font-family: var(--mui-font-mono);
+  font-size: 12px;
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+.company-one { font-size: 13.5px; font-weight: 500; color: var(--mui-palette-text-primary) !important; line-height: 1.65; }
+.route-copy { font-size: 12.5px; color: var(--mui-palette-text-secondary); line-height: 1.7; }
+
+/* MUI Alert / Metric Callout */
+.metric-box {
+  background: var(--mui-palette-primary-tint);
+  border: 1px solid var(--mui-palette-primary-border);
+  border-left: 3.5px solid var(--mui-palette-primary-main);
+  border-radius: var(--mui-radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--mui-palette-text-primary);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--mui-palette-primary-main); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list {
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.relation-card button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 2px;
+  text-align: left;
+  width: 100%;
+}
+.relation-card button:hover strong { color: var(--mui-palette-primary-main); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 6px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--mui-palette-text-primary); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  color: var(--mui-palette-text-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.6; margin: 6px 0 4px; color: var(--mui-palette-text-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--mui-palette-text-muted); font-size: 13px; text-align: center; }
+
+/* Sticky MUI Snackbar Compare Bar */
+#compare-bar {
+  position: sticky;
+  bottom: -20px;
+  margin: 14px -20px -20px;
+  background: var(--mui-palette-background-paper);
+  border-top: 1px solid var(--mui-palette-primary-border);
+  box-shadow: 0 -4px 16px rgba(0, 127, 255, 0.10);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--mui-palette-text-primary); margin-right: auto; }
+
+/* =========================================================================
+   MUI DIALOG (COMPANY PROFILE & COMPARISON)
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-lg);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-primary);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--mui-shadow-8);
+}
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(5px);
+}
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mui-palette-primary-main);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 28px 34px; }
+.profile h1 { font-size: 24px; font-weight: 700; margin: 0; color: var(--mui-palette-text-primary); }
+.profile section {
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--mui-palette-text-primary); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.8; color: var(--mui-palette-text-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+}
+.profile td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child {
+  width: 116px;
+  color: var(--mui-palette-text-muted);
+  font-weight: 600;
+  background: var(--mui-palette-background-subtle);
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mui-palette-primary-main);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS (DESKTOP, IPAD, MOBILE)
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .mui-appbar, .mui-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .mui-appbar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 58px;
+    padding: 10px 14px;
+    gap: 10px;
   }
-  #stage{height:58vh;min-height:380px;border-right:0;border-bottom:1px solid var(--line)}
-  #network-panel{height:58vh;min-height:400px;border-bottom:1px solid var(--line)}
-  #sidebar{border-left:0;overflow:visible}
-  #dialog-content{padding:18px 18px 28px}
+  .mui-brand-chip { display: none; }
+  #inventory { display: none; }
+  .mui-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .mui-search-field { flex: 1; min-width: 0; }
+  .mui-search-field input[type="search"] { width: 100%; }
+  main {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr !important;
+    overflow: visible;
+  }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--mui-palette-divider); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--mui-palette-divider); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
 }
-@media(max-width:640px){
-  .view-switch{gap:12px}
-  .view-switch button{font-size:12px}
-  #group-list{gap:10px}
-  #group-list button{font-size:12px;padding:5px 0}
-  .network-heading h1{font-size:18px}
+@media (max-width: 720px) {
+  .mui-appbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 8px;
+    padding: 10px 12px;
+  }
+  .mui-brand {
+    padding: 2px 4px 2px 0;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .mui-brand-icon { width: 28px; height: 28px; border-radius: 8px; }
+  .mui-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .mui-brand-chip {
+    display: inline-flex;
+    font-size: 10.5px;
+    padding: 1px 7px;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mui-appbar-right { margin-left: auto; }
+  .mui-tabs {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+  }
+  .mui-tabs button {
+    width: 100%;
+    padding: 6px 6px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .mui-appbar-right { display: none; }
+  .mui-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .mui-search-field input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .mui-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 17px; }
 }
 </style>
 </head>
 <body>
-<header>
-  <button id="home" class="wordmark" type="button">DATA CENTER ATLAS <span>AI 数据中心产业图谱</span></button>
-  <nav class="view-switch" aria-label="视图切换">
+<header class="mui-appbar">
+  <button id="home" class="mui-brand" type="button">
+    <span class="mui-brand-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </span>
+    <span class="mui-brand-text">
+      <span class="mui-brand-title">DATA CENTER ATLAS</span>
+      <span class="mui-brand-chip">AI 数据中心产业图谱</span>
+    </span>
+  </button>
+
+  <nav class="mui-tabs" aria-label="视图切换">
     <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
     <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
     <button type="button" data-layout="facility" aria-pressed="false">数据中心</button>
   </nav>
-  <span id="inventory"></span>
+
+  <div class="mui-appbar-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="mui-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
 </header>
 
-<div class="explore-bar">
+<div class="mui-toolbar">
   <div id="group-list" role="toolbar" aria-label="产业环节筛选"></div>
   <div class="search-tools">
-    <input id="global-search" type="search" placeholder="找公司、股票代码、技术" aria-label="搜索公司、股票代码、技术">
-    <label class="listed-filter"><input id="listed-only" type="checkbox">上市相关</label>
-    <button id="clear-filters" type="button">全部</button>
+    <div class="mui-search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、技术" aria-label="搜索公司、股票代码、技术">
+      <span class="mui-kbd">⌘K</span>
+    </div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
   </div>
 </div>
 
 <main id="workspace" data-layout="linked">
   <section id="stage" aria-label="可旋转的 AI 数据中心三维图谱">
-    <div class="pane-label">01 / DATA CENTER<span id="configuration-label">120kW 液冷机柜 · 800V 架构</span></div>
+    <div class="pane-label">
+      <span class="pane-badge">01 / DATA CENTER</span>
+      <span id="configuration-label" class="pane-badge">120kW 液冷机柜 · 800V 架构</span>
+    </div>
     <svg id="hotspot-lines" aria-hidden="true"></svg>
     <div id="hotspots"></div>
     <div class="scene-toolbar">
@@ -934,7 +1518,6 @@ dialog::backdrop{background:rgba(45,52,47,.32);backdrop-filter:blur(4px)}
       <p id="network-subtitle">公司 × 技术环节 × 供应链与战略连接</p>
     </div>
     <div id="network-host"></div>
-    <div id="compact-companies"></div>
     <div id="relation-popover" class="hidden" role="dialog" aria-label="公司关系详情"></div>
     <div class="network-legend">
       <label><input id="technology-edges" type="checkbox" checked>技术环节</label>
@@ -964,7 +1547,7 @@ dialog::backdrop{background:rgba(45,52,47,.32);backdrop-filter:blur(4px)}
 <dialog id="company-dialog">
   <div class="dialog-top">
     <span>DATA CENTER ATLAS / 公司资料</span>
-    <button id="dialog-close" type="button" aria-label="关闭资料">关闭 ×</button>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭资料">关闭 ×</button>
   </div>
   <div id="dialog-content"></div>
 </dialog>
@@ -978,16 +1561,16 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* =========================================================
-   1. GROUNDED INDUSTRY DATA (7 Groups, 16 Topics, 35 Companies, 28 Relations)
+   1. GROUNDED INDUSTRY DATA (7 Groups, 18 Topics, 35 Companies, 28 Relations)
    ========================================================= */
 const GROUPS = [
-  {id:'compute',  name:'算力芯片',       color:'#71899b', anchor:[-3.2, 2.3,  1.5], hotspotOffset:[-42,  95], topics:['compute.gpu','compute.asic','compute.foundry']},
-  {id:'memory',   name:'高带宽存储',     color:'#8b86a0', anchor:[-1.8, 2.5,  1.8], hotspotOffset:[ 18, 128], topics:['memory.hbm','memory.dram']},
-  {id:'network',  name:'高速互联与光通信', color:'#69927e', anchor:[ 0.0, 4.4,  0.0], hotspotOffset:[ -8,-126], topics:['network.switch','network.optics','network.connectivity']},
-  {id:'rack',     name:'服务器与整柜',   color:'#9b886a', anchor:[ 2.2, 2.1,  1.5], hotspotOffset:[ 48, 108], topics:['rack.odm','rack.oem']},
-  {id:'cooling',  name:'液冷与热管理',   color:'#a75f4e', anchor:[ 1.6, 6.2, -1.2], hotspotOffset:[ 88, -74], topics:['cooling.cdu','cooling.coldplate']},
-  {id:'power',    name:'供配电与能源',   color:'#a89552', anchor:[ 8.8, 2.0,  0.6], hotspotOffset:[  6,  86], topics:['power.rack','power.grid','power.gen']},
-  {id:'operator', name:'云端与算力托管', color:'#6e7e69', anchor:[-5.6, 1.6, -2.4], hotspotOffset:[-34, -92], topics:['operator.hyperscaler','operator.neocloud','operator.colo']}
+  {id:'compute',  name:'算力芯片',       color:'#0288D1', anchor:[-3.2, 2.3,  1.5], hotspotOffset:[-42,  95], topics:['compute.gpu','compute.asic','compute.foundry']},
+  {id:'memory',   name:'高带宽存储',     color:'#7B61FF', anchor:[-1.8, 2.5,  1.8], hotspotOffset:[ -8, 118], topics:['memory.hbm','memory.dram']},
+  {id:'network',  name:'高速互联与光通信', color:'#00897B', anchor:[ 0.0, 4.4,  0.0], hotspotOffset:[ -8,-126], topics:['network.switch','network.optics','network.connectivity']},
+  {id:'rack',     name:'服务器与整柜',   color:'#8D6E63', anchor:[ 2.2, 2.1,  1.5], hotspotOffset:[ 34, 138], topics:['rack.odm','rack.oem']},
+  {id:'cooling',  name:'液冷与热管理',   color:'#D84315', anchor:[ 1.6, 6.2, -1.2], hotspotOffset:[ 88, -74], topics:['cooling.cdu','cooling.coldplate']},
+  {id:'power',    name:'供配电与能源',   color:'#C78A00', anchor:[ 8.8, 2.0,  0.6], hotspotOffset:[  6,  86], topics:['power.rack','power.grid','power.gen']},
+  {id:'operator', name:'云端与算力托管', color:'#2E7D32', anchor:[-5.6, 1.6, -2.4], hotspotOffset:[-34, -92], topics:['operator.hyperscaler','operator.neocloud','operator.colo']}
 ];
 
 const TOPICS = {
@@ -1138,7 +1721,6 @@ const TOPICS = {
 };
 
 const COMPANIES = [
-  // COMPUTE
   {
     id:'nvidia', name:'NVIDIA 英伟达', abbr:'NVDA', exchange:'NASDAQ', ticker:'NVDA', groupId:'compute',
     one:'AI GPU、机柜级整机架构与 CUDA 全栈平台核心主导者',
@@ -1175,8 +1757,6 @@ const COMPANIES = [
     metric:'2026Q3 HPC 营收占比达 68%，7nm 以下制程占晶圆营收 79%；2026 年资本支出维持 600–640 亿美元。',
     hq:'中国台湾新竹', products:['3nm / N2 先进制程','CoWoS 2.5D 先进封装','SoIC 3D 堆叠技术']
   },
-
-  // MEMORY
   {
     id:'sk-hynix', name:'SK海力士', abbr:'SKH', exchange:'KRX', ticker:'000660', groupId:'memory',
     one:'HBM3E 与新一代 HBM4 高带宽存储绝对领军者',
@@ -1195,8 +1775,6 @@ const COMPANIES = [
     metric:'2026 年 HBM 产能已售罄，并在 2026 年初签署行业首批五年期长期客户供应协议。',
     hq:'美国爱达荷州博伊西', products:['HBM3E 堆叠存储','数据中心 DDR5','高吞吐企业级 NVMe SSD']
   },
-
-  // NETWORKING & OPTICS
   {
     id:'arista', name:'Arista Networks', abbr:'ANET', exchange:'NYSE', ticker:'ANET', groupId:'network',
     one:'超大规模云端高速以太网交换机与 EOS 软件操作系统龙头',
@@ -1251,8 +1829,6 @@ const COMPANIES = [
     metric:'AI 集群内部高速连接核心受益标的，覆盖 PCIe、以太网及 CXL 互连芯片。',
     hq:'美国加州圣克拉拉', products:['Aries PCIe Retimer','Taurus 以太网智能线缆芯片','Leo CXL 内存控制器']
   },
-
-  // SERVERS & RACKS
   {
     id:'foxconn', name:'鸿海 Foxconn', abbr:'2317', exchange:'TWSE', ticker:'2317', groupId:'rack',
     one:'全球最大 AI 服务器与 GB / Vera Rubin 液冷整柜垂直整合代工龙头',
@@ -1307,8 +1883,6 @@ const COMPANIES = [
     metric:'横跨服务器整柜与网络交换硬件制造的关键供应链节点。',
     hq:'加拿大多伦多', products:['800G 数据中心交换机','定制 AI 服务器平台','机柜级集成服务']
   },
-
-  // COOLING
   {
     id:'vertiv', name:'Vertiv 维谛技术', abbr:'VRT', exchange:'NYSE', ticker:'VRT', groupId:'cooling',
     one:'数据中心电源与液冷热管理一体化纯正基础设施龙头',
@@ -1336,8 +1910,6 @@ const COMPANIES = [
     metric:'2026Q3 营收 590.89 亿新台币（年增 51.8%），毛利率 33.86%；已交付 Vera Rubin 液冷方案并切入 TPU/Trainium。',
     hq:'中国台湾新北', products:['双面芯片水冷板','机柜分液歧管 (Manifold)','液冷机箱与 CDU']
   },
-
-  // POWER & ENERGY
   {
     id:'eaton', name:'Eaton 伊顿', abbr:'ETN', exchange:'NYSE', ticker:'ETN', groupId:'power',
     one:'“从电网到芯片”全链路配电、开关柜与 UPS 电力管理巨头',
@@ -1401,8 +1973,6 @@ const COMPANIES = [
     metric:'全球数据中心备用电源核心装备提供商，受益于 GW 级园区扩建潮。',
     hq:'美国印第安纳州哥伦布', products:['Centum 系列大功率发电机组','燃气发电与混合动力备电']
   },
-
-  // OPERATORS & CLOUD
   {
     id:'msft', name:'Microsoft 微软', abbr:'MSFT', exchange:'NASDAQ', ticker:'MSFT', groupId:'operator',
     one:'全球超大规模 Azure AI 云端运营商与企业级算力变现龙头',
@@ -1500,14 +2070,14 @@ const RELATIONS = [
 ];
 
 const RELATION_COLORS = {
-  foundry:     '#71899b',
-  supply:      '#627c68',
-  investment:  '#af7852',
-  codesign:    '#a75f4e',
-  deployment:  '#3f8775',
-  power:       '#a89552',
-  ecosystem:   '#8b86a0',
-  integration: '#638da1'
+  foundry:     '#0288D1',
+  supply:      '#2E7D32',
+  investment:  '#ED6C02',
+  codesign:    '#D84315',
+  deployment:  '#00897B',
+  power:       '#C78A00',
+  ecosystem:   '#7B61FF',
+  integration: '#007FFF'
 };
 
 const PRIORITY = ['nvidia','tsmc','sk-hynix','broadcom','arista','vertiv','eaton','foxconn','coherent','lumentum','orcl','amzn','msft','crwv','delta','avc','gev','ceg','eqix','nvent'];
@@ -1549,7 +2119,6 @@ class DataCenterScene {
     this.shellMeshes = [];
     this.layers = {};
 
-    // Spherical orbit state (smooth damping)
     this.target = new THREE.Vector3(1.8, 2.1, 0.0);
     this.desiredTarget = this.target.clone();
     this.theta = 0.68;
@@ -1563,6 +2132,10 @@ class DataCenterScene {
     this.dragging = false;
     this.lastPtr = null;
 
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
     try {
       this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
     } catch (e) {
@@ -1570,19 +2143,19 @@ class DataCenterScene {
       return;
     }
 
-    this.renderer.setClearColor(0xf7f7f7);
+    this.renderer.setClearColor(0xf3f6f9);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.stage.prepend(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
 
-    // Architectural studio lighting matching robot-atlas
-    this.scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-    const key = new THREE.DirectionalLight(0xfffcf2, 0.78);
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfffcf5, 0.80);
     key.position.set(16, 28, 18);
     this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xe6eff6, 0.42);
+    const fill = new THREE.DirectionalLight(0xdbeeff, 0.48);
     fill.position.set(-18, 14, -14);
     this.scene.add(fill);
     const rim = new THREE.DirectionalLight(0xf6efe6, 0.25);
@@ -1599,6 +2172,16 @@ class DataCenterScene {
     this.raf = requestAnimationFrame(this.tick);
     onReady?.();
     this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x0f1214 : 0xf3f6f9);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.62 : 0.74;
+    if (this.basePadMat) this.basePadMat.color.setHex(isDark ? 0x1e2730 : 0xe3e9f0);
+    if (this.slabMat) this.slabMat.color.setHex(isDark ? 0x26323e : 0xd6e0ea);
+    if (this.wallMat) this.wallMat.color.setHex(isDark ? 0x2a3642 : 0xedf2f7);
+    if (this.roofMat) this.roofMat.color.setHex(isDark ? 0x25303b : 0xdfe7ef);
   }
 
   mat(color, opts = {}) {
@@ -1642,54 +2225,48 @@ class DataCenterScene {
     const root = new THREE.Group();
     this.scene.add(root);
 
-    // 1. Base Plinth & Raised Floor Grid (Operator / Colo)
+    // 1. Base Plinth & Raised Floor Grid
     const baseGroup = new THREE.Group();
     root.add(baseGroup);
     this.layers.base = baseGroup;
 
-    const stoneMat = this.mat(0xe7e9e7, {roughness: 0.88, metalness: 0.04});
-    const slabMat = this.mat(0xdce0dd, {roughness: 0.85, metalness: 0.05});
-    const gridMat = this.mat(0xcdd2ce, {roughness: 0.9});
+    this.basePadMat = this.mat(0xe3e9f0, {roughness: 0.88, metalness: 0.04});
+    this.slabMat = this.mat(0xd6e0ea, {roughness: 0.85, metalness: 0.05});
+    const gridMat = this.mat(0xb8c7d8, {roughness: 0.9});
 
-    // Main campus concrete pad
-    this.addBox(baseGroup, 19.6, 0.36, 9.6, 2.0, -0.18, 0, stoneMat);
-    // Raised floor platform for compute hall
-    this.addBox(baseGroup, 11.4, 0.34, 7.6, -1.0, 0.17, 0, slabMat);
-    // Subtle raised floor tile lines
+    this.addBox(baseGroup, 19.6, 0.36, 9.6, 2.0, -0.18, 0, this.basePadMat);
+    this.addBox(baseGroup, 11.4, 0.34, 7.6, -1.0, 0.17, 0, this.slabMat);
     for (let x = -6.2; x <= 4.2; x += 1.04) {
       this.addBox(baseGroup, 0.03, 0.02, 7.4, x, 0.35, 0, gridMat);
     }
     for (let z = -3.4; z <= 3.4; z += 1.04) {
       this.addBox(baseGroup, 11.2, 0.02, 0.03, -1.0, 0.35, z, gridMat);
     }
-    // Power room floor pad
-    this.addBox(baseGroup, 3.8, 0.26, 7.6, 6.7, 0.13, 0, this.mat(0xe3e1d9, {roughness: 0.86}));
-    // Exterior utility yard pad
-    this.addBox(baseGroup, 3.4, 0.16, 7.6, 10.4, 0.08, 0, this.mat(0xdde0dc, {roughness: 0.92}));
+    this.addBox(baseGroup, 3.8, 0.26, 7.6, 6.7, 0.13, 0, this.mat(0xdfe3e8, {roughness: 0.86}));
+    this.addBox(baseGroup, 3.4, 0.16, 7.6, 10.4, 0.08, 0, this.mat(0xd6dce3, {roughness: 0.92}));
 
     // 2. Architectural Cutaway Building Shell & Roof
     const shellGroup = new THREE.Group();
     root.add(shellGroup);
     this.layers.shell = shellGroup;
 
-    const wallMat = this.mat(0xeeefed, {transparent: true, opacity: 0.86, roughness: 0.82});
-    const glassMat = this.mat(0xd9e3e8, {transparent: true, opacity: 0.34, roughness: 0.2, metalness: 0.1});
-    const frameMat = this.mat(0x9ca39e, {roughness: 0.5, metalness: 0.3});
+    this.wallMat = this.mat(0xedf2f7, {transparent: true, opacity: 0.86, roughness: 0.82});
+    this.roofMat = this.mat(0xdfe7ef, {transparent: true, opacity: 0.88});
+    const glassMat = this.mat(0x99ccff, {transparent: true, opacity: 0.24, roughness: 0.18, metalness: 0.12});
+    const frameMat = this.mat(0x7c8ea0, {roughness: 0.5, metalness: 0.3});
 
-    // Back wall & left wall (cutaway front/right for visibility)
-    const backWall = this.addBox(shellGroup, 15.6, 5.1, 0.18, 1.0, 2.85, -3.85, wallMat);
-    const leftWall = this.addBox(shellGroup, 0.18, 5.1, 7.8, -6.75, 2.85, 0, wallMat);
-    const dividerWall = this.addBox(shellGroup, 0.14, 4.9, 6.6, 4.75, 2.75, -0.4, this.mat(0xe5e7e4, {transparent: true, opacity: 0.65}));
+    const backWall = this.addBox(shellGroup, 15.6, 5.1, 0.18, 1.0, 2.85, -3.85, this.wallMat);
+    const leftWall = this.addBox(shellGroup, 0.18, 5.1, 7.8, -6.75, 2.85, 0, this.wallMat);
+    const dividerWall = this.addBox(shellGroup, 0.14, 4.9, 6.6, 4.75, 2.75, -0.4, this.mat(0xdde5ee, {transparent: true, opacity: 0.65}));
     const frontGlass = this.addBox(shellGroup, 11.4, 4.8, 0.06, -1.0, 2.75, 3.82, glassMat);
-    const roofDeck = this.addBox(shellGroup, 15.9, 0.22, 8.0, 1.0, 5.42, 0, this.mat(0xe2e5e2, {transparent: true, opacity: 0.88}));
+    const roofDeck = this.addBox(shellGroup, 15.9, 0.22, 8.0, 1.0, 5.42, 0, this.roofMat);
     this.shellMeshes.push(backWall, leftWall, dividerWall, frontGlass, roofDeck);
 
-    // Structural perimeter columns
     for (const [cx, cz] of [[-6.75,-3.85],[-6.75,3.82],[4.75,-3.85],[4.75,3.82],[8.65,-3.85],[8.65,3.82]]) {
       this.addBox(shellGroup, 0.22, 5.2, 0.22, cx, 2.88, cz, frameMat);
     }
 
-    // 3. AI Compute Rack Rows (Racks + GPU Compute + HBM Memory)
+    // 3. AI Compute Rack Rows
     const rackGroup = new THREE.Group();
     root.add(rackGroup);
     this.layers.racks = rackGroup;
@@ -1698,54 +2275,43 @@ class DataCenterScene {
     root.add(computeGroup);
     this.layers.compute = computeGroup;
 
-    const rackBodyMat = this.mat(0x4b5154, {roughness: 0.55, metalness: 0.28});
-    const rackTrimMat = this.mat(0x7c8480, {roughness: 0.4, metalness: 0.35});
-    const rackAccentMat = this.mat(0x9b886a, {roughness: 0.5, metalness: 0.25});
-    const gpuMat = this.mat(0x71899b, {roughness: 0.35, metalness: 0.45});
-    const hbmMat = this.mat(0x8b86a0, {roughness: 0.35, metalness: 0.42});
-    const copperMat = this.mat(0xb87f52, {roughness: 0.32, metalness: 0.62});
-    const switchTrayMat = this.mat(0x69927e, {roughness: 0.4, metalness: 0.35});
+    const rackBodyMat = this.mat(0x3a4654, {roughness: 0.52, metalness: 0.32});
+    const rackTrimMat = this.mat(0x6e8094, {roughness: 0.4, metalness: 0.35});
+    const rackAccentMat = this.mat(0x8d6e63, {roughness: 0.5, metalness: 0.25});
+    const gpuMat = this.mat(0x0288d1, {roughness: 0.32, metalness: 0.45});
+    const hbmMat = this.mat(0x7b61ff, {roughness: 0.35, metalness: 0.42});
+    const copperMat = this.mat(0xc9834b, {roughness: 0.3, metalness: 0.65});
+    const switchTrayMat = this.mat(0x00897b, {roughness: 0.38, metalness: 0.35});
 
-    // Two aisles: Front row (z = +1.55) and Back row (z = -1.55), 5 racks each
     const rackXs = [-3.3, -1.8, -0.3, 1.2, 2.7];
     rackXs.forEach((rx, idx) => {
       for (const rz of [1.55, -1.55]) {
         const isHero = (idx <= 1 && rz > 0);
-        // Rack outer frame
-        this.addBox(rackGroup, 1.05, 3.35, 1.28, rx, 2.02, rz, isHero ? this.mat(0x5a6266, {transparent: true, opacity: 0.42, roughness: 0.5}) : rackBodyMat);
-        // Top & bottom trim
+        this.addBox(rackGroup, 1.05, 3.35, 1.28, rx, 2.02, rz, isHero ? this.mat(0x4a5a6a, {transparent: true, opacity: 0.40, roughness: 0.5}) : rackBodyMat);
         this.addBox(rackGroup, 1.09, 0.1, 1.32, rx, 3.7, rz, rackTrimMat);
         this.addBox(rackGroup, 1.09, 0.08, 1.32, rx, 0.38, rz, rackAccentMat);
-        // Rear vertical Bus Bar (copper)
         this.addBox(rackGroup, 0.08, 3.1, 0.08, rx + 0.35, 2.0, rz > 0 ? rz - 0.64 : rz + 0.64, copperMat);
 
-        // Compute trays + middle NVSwitch trays
         for (let u = 0; u < 9; u++) {
           const ty = 0.68 + u * 0.31;
           const isSwitch = (u === 4 || u === 5);
           if (isHero) {
-            // Pull-out detailed GPU + HBM compute blade
             const tray = new THREE.Group();
             tray.position.set(rx, ty, rz);
-            // PCB tray
-            this.addBox(tray, 0.92, 0.08, 1.12, 0, 0, 0, this.mat(0x3f5448, {roughness: 0.6}));
+            this.addBox(tray, 0.92, 0.08, 1.12, 0, 0, 0, this.mat(0x2d4a3e, {roughness: 0.6}));
             if (isSwitch) {
               this.addBox(tray, 0.86, 0.14, 0.96, 0, 0.08, 0, switchTrayMat);
             } else {
-              // Dual Blackwell/Rubin GPU cold-plate dies
               this.addBox(tray, 0.28, 0.12, 0.32, -0.2, 0.09, 0.14, gpuMat);
               this.addBox(tray, 0.28, 0.12, 0.32,  0.2, 0.09, 0.14, gpuMat);
-              // HBM3E/HBM4 vertical stacks flanking each GPU
               for (const sx of [-0.39, -0.01, 0.39]) {
                 this.addBox(tray, 0.07, 0.13, 0.26, sx, 0.095, 0.14, hbmMat);
               }
-              // Grace/Vera CPU + DDR5 rear
-              this.addBox(tray, 0.42, 0.1, 0.26, 0, 0.08, -0.28, this.mat(0x8899a6, {roughness: 0.4, metalness: 0.4}));
+              this.addBox(tray, 0.42, 0.1, 0.26, 0, 0.08, -0.28, this.mat(0x66b2ff, {roughness: 0.4, metalness: 0.4}));
             }
             computeGroup.add(tray);
           } else {
-            // Standard rack bezel strip
-            this.addBox(rackGroup, 0.94, 0.18, 0.04, rx, ty, rz > 0 ? rz + 0.65 : rz - 0.65, isSwitch ? switchTrayMat : this.mat(0x697074, {roughness: 0.48}));
+            this.addBox(rackGroup, 0.94, 0.18, 0.04, rx, ty, rz > 0 ? rz + 0.65 : rz - 0.65, isSwitch ? switchTrayMat : this.mat(0x5a6875, {roughness: 0.48}));
           }
         }
       }
@@ -1756,29 +2322,26 @@ class DataCenterScene {
     root.add(netGroup);
     this.layers.network = netGroup;
 
-    const trayMat = this.mat(0x87998f, {roughness: 0.5, metalness: 0.35});
-    const opticMat = this.mat(0x69927e, {roughness: 0.35, metalness: 0.32});
-    // Overhead cable trays along both rack rows and center spine
+    const trayMat = this.mat(0x6c8a85, {roughness: 0.5, metalness: 0.35});
+    const opticMat = this.mat(0x00897b, {roughness: 0.35, metalness: 0.32});
     this.addBox(netGroup, 8.6, 0.08, 0.62, -0.3, 4.25,  1.55, trayMat);
     this.addBox(netGroup, 8.6, 0.08, 0.62, -0.3, 4.25, -1.55, trayMat);
     this.addBox(netGroup, 1.3, 0.10, 3.8,  -0.3, 4.35,  0.0,  trayMat);
-    // Spine optical switch boxes
     for (const sx of [-1.2, 0.0, 1.2]) {
       this.addBox(netGroup, 0.78, 0.28, 0.92, sx, 4.54, 0.0, opticMat);
     }
-    // Animated optical fiber links
     const optPaths = [
       [[-3.3, 3.7, 1.55], [-3.3, 4.32, 1.55], [-1.2, 4.48, 0.0], [1.2, 4.48, 0.0], [2.7, 4.32, -1.55], [2.7, 3.7, -1.55]],
       [[-1.8, 3.7, -1.55], [-1.8, 4.32, -1.55], [0.0, 4.52, 0.0], [1.2, 4.32, 1.55], [1.2, 3.7, 1.55]],
       [[-0.3, 3.7, 1.55], [-0.3, 4.45, 0.0], [-0.3, 3.7, -1.55]]
     ];
     optPaths.forEach((pts, i) => {
-      const {curve} = this.addTube(netGroup, pts, 0.042, 0x69927e, 0.85);
-      this.addPulse(netGroup, curve, 0x3b8a6b, 0.09, 0.34, i * 0.31);
-      this.addPulse(netGroup, curve, 0x3b8a6b, 0.09, 0.34, i * 0.31 + 0.5);
+      const {curve} = this.addTube(netGroup, pts, 0.042, 0x00897b, 0.88);
+      this.addPulse(netGroup, curve, 0x26a69a, 0.095, 0.34, i * 0.31);
+      this.addPulse(netGroup, curve, 0x26a69a, 0.095, 0.34, i * 0.31 + 0.5);
     });
 
-    // 5. Liquid Cooling: Row-End CDUs, Supply/Return Manifolds & Rooftop Chillers
+    // 5. Liquid Cooling: CDUs, Supply/Return Manifolds & Rooftop Chillers
     const coolGroup = new THREE.Group();
     root.add(coolGroup);
     this.layers.cooling = coolGroup;
@@ -1787,85 +2350,76 @@ class DataCenterScene {
     root.add(roofCoolGroup);
     this.layers.roofCooling = roofCoolGroup;
 
-    const cduMat = this.mat(0xa75f4e, {roughness: 0.45, metalness: 0.22});
-    const cduBodyMat = this.mat(0xd5dad7, {roughness: 0.6, metalness: 0.18});
-    // Two row-end modular CDU cabinets
+    const cduMat = this.mat(0xd84315, {roughness: 0.45, metalness: 0.22});
+    const cduBodyMat = this.mat(0xcfd8e3, {roughness: 0.6, metalness: 0.18});
     for (const cz of [1.55, -1.55]) {
       this.addBox(coolGroup, 1.15, 3.25, 1.25, -4.95, 1.98, cz, cduBodyMat);
       this.addBox(coolGroup, 0.24, 2.9, 1.28, -4.48, 1.98, cz, cduMat);
     }
-    // Cold supply pipe (slate blue) & warm return pipe (terracotta)
     const coldPipePts = [[-4.95, 3.55, 1.55], [-4.95, 3.9, 2.5], [2.9, 3.9, 2.5], [2.9, 3.5, 1.55]];
     const hotPipePts  = [[2.9, 3.5, -1.55], [2.9, 3.95, -2.65], [-4.95, 3.95, -2.65], [-4.95, 5.75, -2.65], [-1.8, 5.75, -1.6]];
-    const coldPipe = this.addTube(coolGroup, coldPipePts, 0.07, 0x62859c, 0.92);
-    const hotPipe  = this.addTube(coolGroup, hotPipePts,  0.07, 0xb86652, 0.92);
-    this.addPulse(coolGroup, coldPipe.curve, 0x3b769e, 0.105, 0.22, 0.0);
-    this.addPulse(coolGroup, coldPipe.curve, 0x3b769e, 0.105, 0.22, 0.5);
-    this.addPulse(coolGroup, hotPipe.curve,  0xc9553c, 0.105, 0.22, 0.2);
-    this.addPulse(coolGroup, hotPipe.curve,  0xc9553c, 0.105, 0.22, 0.7);
+    const coldPipe = this.addTube(coolGroup, coldPipePts, 0.07, 0x007fff, 0.92);
+    const hotPipe  = this.addTube(coolGroup, hotPipePts,  0.07, 0xd84315, 0.92);
+    this.addPulse(coolGroup, coldPipe.curve, 0x3399ff, 0.105, 0.22, 0.0);
+    this.addPulse(coolGroup, coldPipe.curve, 0x3399ff, 0.105, 0.22, 0.5);
+    this.addPulse(coolGroup, hotPipe.curve,  0xff5722, 0.105, 0.22, 0.2);
+    this.addPulse(coolGroup, hotPipe.curve,  0xff5722, 0.105, 0.22, 0.7);
 
-    // Rooftop Modular Dry Coolers / Chillers (4 units with spinning fans)
     for (const rx of [-3.2, -0.6, 2.0, 4.6]) {
-      this.addBox(roofCoolGroup, 2.05, 1.05, 2.6, rx, 6.06, -1.2, this.mat(0xd7dcd9, {roughness: 0.65}));
+      this.addBox(roofCoolGroup, 2.05, 1.05, 2.6, rx, 6.06, -1.2, this.mat(0xcfd8e3, {roughness: 0.65}));
       this.addBox(roofCoolGroup, 1.95, 0.12, 2.5, rx, 6.62, -1.2, cduMat);
       for (const fz of [-1.8, -0.6]) {
         const ring = new THREE.Mesh(
           new THREE.CylinderGeometry(0.42, 0.42, 0.12, 20),
-          this.mat(0x525a55, {roughness: 0.5})
+          this.mat(0x455a64, {roughness: 0.5})
         );
         ring.position.set(rx, 6.68, fz);
         roofCoolGroup.add(ring);
         const fan = new THREE.Group();
         fan.position.set(rx, 6.75, fz);
-        this.addBox(fan, 0.72, 0.03, 0.11, 0, 0, 0, this.mat(0xf0f2f0));
-        this.addBox(fan, 0.11, 0.03, 0.72, 0, 0, 0, this.mat(0xf0f2f0));
+        this.addBox(fan, 0.72, 0.03, 0.11, 0, 0, 0, this.mat(0xf3f6f9));
+        this.addBox(fan, 0.11, 0.03, 0.72, 0, 0, 0, this.mat(0xf3f6f9));
         roofCoolGroup.add(fan);
         this.fans.push(fan);
       }
     }
 
-    // 6. Power Room (800V DC Power Racks, UPS, Switchgear) & Exterior Substation/Turbines
+    // 6. Power Room & Exterior Substation/Turbines
     const powerGroup = new THREE.Group();
     root.add(powerGroup);
     this.layers.power = powerGroup;
 
-    const powerAccent = this.mat(0xa89552, {roughness: 0.45, metalness: 0.28});
-    const upsMat = this.mat(0x676b66, {roughness: 0.58, metalness: 0.24});
-    const busMat = this.mat(0xc49c45, {roughness: 0.35, metalness: 0.55});
+    const powerAccent = this.mat(0xc78a00, {roughness: 0.45, metalness: 0.28});
+    const upsMat = this.mat(0x546e7a, {roughness: 0.58, metalness: 0.24});
+    const busMat = this.mat(0xd49b2a, {roughness: 0.35, metalness: 0.55});
 
-    // Switchgear & UPS cabinets in electrical gallery
     for (const pz of [-2.2, -0.6, 1.0, 2.4]) {
       this.addBox(powerGroup, 1.15, 2.9, 1.18, 6.0, 1.72, pz, upsMat);
       this.addBox(powerGroup, 1.18, 0.22, 1.2, 6.0, 3.05, pz, powerAccent);
-      this.addBox(powerGroup, 0.95, 2.6, 1.05, 7.6, 1.56, pz, this.mat(0x7c8079, {roughness: 0.6}));
+      this.addBox(powerGroup, 0.95, 2.6, 1.05, 7.6, 1.56, pz, this.mat(0x607d8b, {roughness: 0.6}));
     }
-    // Overhead 800V HVDC busways feeding compute hall
     this.addBox(powerGroup, 9.6, 0.14, 0.22, 1.4, 3.92,  0.85, busMat);
     this.addBox(powerGroup, 9.6, 0.14, 0.22, 1.4, 3.92, -0.85, busMat);
-    const pwrCurve1 = this.addTube(powerGroup, [[10.4, 2.1, -0.85], [7.6, 3.92, -0.85], [-3.2, 3.92, -0.85]], 0.055, 0xa89552, 0.95);
-    const pwrCurve2 = this.addTube(powerGroup, [[10.4, 2.1,  0.85], [7.6, 3.92,  0.85], [-3.2, 3.92,  0.85]], 0.055, 0xa89552, 0.95);
-    this.addPulse(powerGroup, pwrCurve1.curve, 0xd49b2a, 0.105, 0.28, 0.0);
-    this.addPulse(powerGroup, pwrCurve1.curve, 0xd49b2a, 0.105, 0.28, 0.5);
-    this.addPulse(powerGroup, pwrCurve2.curve, 0xd49b2a, 0.105, 0.28, 0.25);
-    this.addPulse(powerGroup, pwrCurve2.curve, 0xd49b2a, 0.105, 0.28, 0.75);
+    const pwrCurve1 = this.addTube(powerGroup, [[10.4, 2.1, -0.85], [7.6, 3.92, -0.85], [-3.2, 3.92, -0.85]], 0.055, 0xc78a00, 0.95);
+    const pwrCurve2 = this.addTube(powerGroup, [[10.4, 2.1,  0.85], [7.6, 3.92,  0.85], [-3.2, 3.92,  0.85]], 0.055, 0xc78a00, 0.95);
+    this.addPulse(powerGroup, pwrCurve1.curve, 0xffb300, 0.105, 0.28, 0.0);
+    this.addPulse(powerGroup, pwrCurve1.curve, 0xffb300, 0.105, 0.28, 0.5);
+    this.addPulse(powerGroup, pwrCurve2.curve, 0xffb300, 0.105, 0.28, 0.25);
+    this.addPulse(powerGroup, pwrCurve2.curve, 0xffb300, 0.105, 0.28, 0.75);
 
-    // Exterior Substation Transformers, Gas Turbine & Backup Generators
-    // Step-down transformers
     for (const tz of [-2.2, -0.4]) {
-      this.addBox(powerGroup, 1.5, 1.9, 1.3, 10.4, 1.12, tz, this.mat(0x888d86, {roughness: 0.55, metalness: 0.3}));
+      this.addBox(powerGroup, 1.5, 1.9, 1.3, 10.4, 1.12, tz, this.mat(0x78909c, {roughness: 0.55, metalness: 0.3}));
       for (const ix of [9.95, 10.4, 10.85]) {
-        const ins = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.75, 10), this.mat(0x6d7570));
+        const ins = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.75, 10), this.mat(0x546e7a));
         ins.position.set(ix, 2.42, tz);
         powerGroup.add(ins);
       }
     }
-    // Backup generator / fuel cell enclosure
-    this.addBox(powerGroup, 1.75, 1.65, 2.6, 10.4, 0.98, 2.0, this.mat(0xb8a66a, {roughness: 0.55, metalness: 0.2}));
-    const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.5, 12), this.mat(0x5d625e, {metalness: 0.4}));
+    this.addBox(powerGroup, 1.75, 1.65, 2.6, 10.4, 0.98, 2.0, this.mat(0xd4a438, {roughness: 0.55, metalness: 0.2}));
+    const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.5, 12), this.mat(0x455a64, {metalness: 0.4}));
     stack.position.set(10.8, 2.45, 2.6);
     powerGroup.add(stack);
 
-    // Focus rings layer (highlighted when a company is selected)
     this.focusLayer = new THREE.Group();
     root.add(this.focusLayer);
   }
@@ -1944,11 +2498,8 @@ class DataCenterScene {
   }
 
   reset() {
-    if (this.state.group) {
-      this.focusGroup(this.state.group, this.state.topic);
-    } else {
-      this.overview();
-    }
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
   }
 
   front() {
@@ -1977,10 +2528,7 @@ class DataCenterScene {
     this.desiredTheta = p.theta;
     this.desiredPhi = p.phi;
     this.desiredZoom = p.zoom;
-    // Automatically reveal interior for internal hardware subsystems
-    if (['compute','memory','network','rack'].includes(groupId)) {
-      this.state.interior = true;
-    }
+    if (['compute','memory','network','rack'].includes(groupId)) this.state.interior = true;
     this.emit();
   }
 
@@ -2009,38 +2557,17 @@ class DataCenterScene {
     this.emit();
   }
 
-  setInterior(v) {
-    this.state.interior = Boolean(v);
-    this.emit();
-  }
-
-  setSeparation(v) {
-    this.state.separation = Math.max(0, Math.min(1, Number(v) || 0));
-    this.emit();
-  }
-
-  togglePlay() {
-    this.state.playing = !this.state.playing;
-    this.emit();
-  }
-
-  setSpeed(v) {
-    this.state.speed = Number(v) || 1;
-    this.emit();
-  }
-
-  emit() {
-    this.onState?.({...this.state});
-  }
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
 
   projectToScreen(vec3) {
     const v = vec3.clone().project(this.camera);
     const w = this.stage.clientWidth;
     const h = this.stage.clientHeight;
-    return {
-      x: (v.x * 0.5 + 0.5) * w,
-      y: (-v.y * 0.5 + 0.5) * h
-    };
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
   }
 
   updateOverlays() {
@@ -2048,7 +2575,6 @@ class DataCenterScene {
     const h = this.stage.clientHeight;
     if (!w || !h) return;
 
-    // Hotspots (shown in overview mode)
     const hotspotsEl = $('hotspots');
     const linesEl = $('hotspot-lines');
     const showHotspots = !this.state.group;
@@ -2059,15 +2585,15 @@ class DataCenterScene {
       let lineSvg = '';
       if (!hotspotsEl.children.length) {
         hotspotsEl.innerHTML = GROUPS.map(g =>
-          `<button class="hotspot" type="button" data-hotspot-group="${g.id}">${esc(g.name)}</button>`
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
         ).join('');
       }
       GROUPS.forEach((g, i) => {
         const btn = hotspotsEl.children[i];
         if (!btn) return;
         const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
-        const tx = Math.max(54, Math.min(w - 54, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.85)));
-        const ty = Math.max(82, Math.min(h - 52, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.9)));
+        const tx = Math.max(60, Math.min(w - 60, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.9)));
         btn.style.left = tx + 'px';
         btn.style.top = ty + 'px';
         btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
@@ -2076,7 +2602,6 @@ class DataCenterScene {
       linesEl.innerHTML = lineSvg;
     }
 
-    // Active part labels (shown when a topic is focused)
     const labelsEl = $('part-labels');
     if (this.labels.length && this.state.group) {
       if (labelsEl.children.length !== this.labels.length) {
@@ -2087,8 +2612,8 @@ class DataCenterScene {
         if (!el) return;
         const offsetY = (this.state.group === 'cooling' && l.point[1] > 5) ? this.explode * 2.2 : (this.state.group === 'network' ? this.explode * 1.4 : 0);
         const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1] + offsetY, l.point[2]));
-        el.style.left = Math.max(76, Math.min(w - 76, p.x)) + 'px';
-        el.style.top = Math.max(70, Math.min(h - 110, p.y - 12)) + 'px';
+        el.style.left = Math.max(82, Math.min(w - 82, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
       });
     } else if (labelsEl.children.length) {
       labelsEl.innerHTML = '';
@@ -2101,7 +2626,6 @@ class DataCenterScene {
     const dt = Math.min(0.05, (now - this.lastTime) / 1000);
     this.lastTime = now;
 
-    // Smooth camera damping
     const k = 1 - Math.exp(-dt * 7.5);
     this.target.lerp(this.desiredTarget, k);
     this.theta += (this.desiredTheta - this.theta) * k;
@@ -2118,12 +2642,10 @@ class DataCenterScene {
     this.camera.lookAt(this.target);
     this.updateCameraFrustum();
 
-    // Smooth explode & interior cutaway blend
     const sk = 1 - Math.exp(-dt * 8);
     this.explode += (this.state.separation - this.explode) * sk;
     this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
 
-    // Apply exploded layer offsets
     if (this.layers.roofCooling) this.layers.roofCooling.position.y = this.explode * 2.4;
     if (this.layers.network)     this.layers.network.position.y = this.explode * 1.45;
     if (this.layers.compute)     this.layers.compute.position.z = this.explode * 1.35;
@@ -2131,14 +2653,12 @@ class DataCenterScene {
     if (this.layers.power)       this.layers.power.position.x = this.explode * 1.45;
     if (this.layers.shell)       this.layers.shell.position.y = this.explode * 1.8;
 
-    // Fade architectural shell when interior mode is enabled
     for (const m of this.shellMeshes) {
-      const baseOp = m.geometry.parameters.depth < 0.1 ? 0.34 : 0.86;
+      const baseOp = m.geometry.parameters.depth < 0.1 ? 0.24 : 0.86;
       m.material.opacity = baseOp * (1 - this.interiorBlend * 0.84);
       m.material.depthWrite = this.interiorBlend < 0.5;
     }
 
-    // Animate pulses, fans & focus rings
     if (this.state.playing) {
       this.phase += dt * this.state.speed;
       for (const p of this.pulses) {
@@ -2434,7 +2954,7 @@ class CompanyGraph {
       const count = this.groupCount(g);
       const active = this.groupId === g.id || selGroups.has(g.id);
       hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
-        <rect x="${x - 72}" y="${y - 20}" width="144" height="40" rx="20" fill="${g.color}"/>
+        <rect x="${x - 74}" y="${y - 20}" width="148" height="40" rx="20" fill="${g.color}"/>
         <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
         <text class="hub-count" x="${x}" y="${y + 13}">${count} 家</text>
       </g>`;
@@ -2459,7 +2979,7 @@ class CompanyGraph {
       const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
       if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
       const active = r.source === this.selection || r.target === this.selection;
-      const color = RELATION_COLORS[r.type] || '#7c827d';
+      const color = RELATION_COLORS[r.type] || '#007FFF';
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
       const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
       const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
@@ -2470,7 +2990,7 @@ class CompanyGraph {
       const lx = (ax + 2 * mx + bx) / 4;
       const ly = (ay + 2 * my + by) / 4;
       directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
-        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.4;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
         <path class="edge-hit" d="${path}"/>
         <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
       </g>`;
@@ -2485,15 +3005,15 @@ class CompanyGraph {
       const active = c.id === this.selection;
       const neighbor = neighbors.has(c.id);
       const dim = !isRelevant(c);
-      const color = groupById.get(c.groupId)?.color || '#666';
+      const color = groupById.get(c.groupId)?.color || '#007FFF';
       nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
         <title>${esc(c.name + ' · ' + c.one)}</title>
-        <circle class="node-halo" r="${active ? 26 : 23}" stroke="${color}"/>
-        <rect class="node-card" x="-19" y="-19" width="38" height="38" rx="9" style="${active ? 'stroke:' + color + ';stroke-width:2;' : ''}"/>
-        <rect x="-19" y="15" width="38" height="4" rx="2" fill="${color}" opacity=".85"/>
-        <text class="node-abbr" x="0" y="3" fill="${active ? '#111' : '#3c433e'}">${esc(c.abbr)}</text>
-        ${c.ticker ? '<circle class="listed-dot" cx="16" cy="-16" r="4"/>' : ''}
-        <text class="node-name" y="33">${esc(shortName(c.name, p.labelWidth))}</text>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
       </g>`;
     }
 
@@ -2506,7 +3026,7 @@ class CompanyGraph {
 }
 
 /* =========================================================
-   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   4. APP STATE & SYNCHRONIZED MUI UI CONTROLLER
    ========================================================= */
 let scene, graph;
 let selected = null;
@@ -2516,9 +3036,19 @@ let query = '';
 let listedOnly = false;
 let compare = [];
 let lastControlSig = '';
+let isDark = false;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-mui-color-scheme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('dca_mui_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
 
 function badge(c) {
-  const color = groupById.get(c.groupId)?.color || '#666';
+  const color = groupById.get(c.groupId)?.color || '#007FFF';
   return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
 }
 
@@ -2587,8 +3117,8 @@ function companyDetailHTML(c) {
   <div class="metric-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
   <p class="route-copy">${esc(c.route)}</p>
   <div class="company-actions">
-    <button type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
-    <button type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较' : '加入比较'}</button>
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入比较'}</button>
   </div>
   ${relationDetails(c)}`;
 }
@@ -2597,9 +3127,9 @@ function updateUI() {
   const list = visibleCompanies();
   const active = byId.get(selected);
 
-  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 个技术环节 · ${RELATIONS.length} 条产业连接`;
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
   $('group-list').innerHTML = GROUPS.map(g =>
-    `<button type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}">${esc(g.name)}</button>`
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
   ).join('');
 
   $('network-title').textContent = active
@@ -2668,7 +3198,7 @@ function updateUI() {
 
   $('compare-bar').classList.toggle('hidden', !compare.length);
   if (compare.length) {
-    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" type="button">比较业务</button><button id="clear-compare" type="button">清空</button>`;
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" class="mui-btn-contained" type="button">比较业务</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
   }
 }
 
@@ -2678,9 +3208,9 @@ function renderSceneControls(s) {
   if (!s.group) return;
   const g = groupById.get(s.group);
   const t = s.topic;
-  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>三维剖面与流向控制</span></div>
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 剖面与流向控制</span></div>
     <div class="structure-controls">
-      <label><input id="interior" type="checkbox" ${s.interior ? 'checked' : ''}>打开建筑外壳</label>
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开建筑外壳</span></label>
       <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
     </div>
     <div class="playback">
@@ -2773,7 +3303,7 @@ function openRelationPopover(rid) {
   const pop = $('relation-popover');
   pop.classList.remove('hidden');
   pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
-    <b>${esc(src.name)} → ${esc(tgt.name)}</b>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
     <strong>${esc(r.label)}</strong>
     <p>${esc(r.detail)}</p>
     ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
@@ -2858,7 +3388,25 @@ scene = new DataCenterScene($('stage'), {
   }
 });
 
-// Event delegation
+// Restore saved theme preference
+try {
+  const saved = localStorage.getItem('dca_mui_theme');
+  if (saved === 'dark') applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+// ⌘K / Ctrl+K Search Shortcut
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
 document.addEventListener('click', e => {
   const hs = e.target.closest('[data-hotspot-group]');
   if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
