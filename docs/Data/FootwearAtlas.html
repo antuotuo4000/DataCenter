@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Footwear Atlas · 全球鞋业产业图谱</title>
+<style>
+:root{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;
+  line-height:1.55;
+  color:#333;
+  background:#f7f7f7;
+  font-synthesis:none;
+  --ink:#333;
+  --muted:#727272;
+  --line:#dedfdf;
+  --paper:#f7f7f7;
+  --accent:#59625c;
+  --accent-hover:#444e47;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;color:inherit;background:transparent;border:0;border-radius:5px;
+  padding:8px 10px;font-size:13px;line-height:1.5;
+  transition:background-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1);
+}
+button:hover{background:#e9ebea}
+button[aria-pressed=true]{background:#dedede;color:#222}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid #777f7b;outline-offset:3px;
+}
+a{color:#5a655e;text-underline-offset:3px}
+header{
+  height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 28px;border-bottom:1px solid var(--line);background:var(--paper);
+}
+.wordmark{
+  border:0;padding:0;font:600 14px "Segoe UI","PingFang SC",sans-serif;
+  letter-spacing:1.8px;white-space:nowrap;display:flex;align-items:baseline;
+}
+.wordmark:hover{background:transparent;color:#111}
+.wordmark span{font:13px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:14px;color:var(--muted);font-weight:400}
+.view-switch{display:flex;gap:24px;height:100%;align-items:stretch}
+.view-switch button{
+  border:0;border-bottom:2px solid transparent;padding:0 2px;white-space:nowrap;border-radius:0;color:#777;
+}
+.view-switch button:hover{background:transparent;color:#333}
+.view-switch button[aria-pressed=true]{background:none;color:#222;border-color:#333;font-weight:600}
+#inventory{font-size:12px;color:var(--muted);white-space:nowrap;font-family:Consolas,"SFMono-Regular",monospace}
+
+.explore-bar{
+  min-height:66px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;border-bottom:1px solid var(--line);background:var(--paper);
+}
+#group-list{display:flex;gap:14px;flex-wrap:wrap}
+#group-list button{
+  font-size:13px;border:0;border-bottom:2px solid transparent;padding:8px 0;border-radius:0;
+  white-space:nowrap;color:#666;display:inline-flex;align-items:center;
+}
+#group-list button:hover{background:transparent;color:#222}
+#group-list button[aria-pressed=true]{background:none;color:#222;border-color:var(--group-color,#444);font-weight:600}
+#group-list button::before{
+  content:"";display:inline-block;width:6px;height:6px;background:var(--group-color);
+  border-radius:50%;margin-right:6px;
+}
+.search-tools{display:flex;align-items:center;gap:10px}
+.search-tools input[type=search]{
+  width:215px;background:#ffffffc7;border:1px solid #d9dcda;border-radius:6px;
+  font-size:12px;padding:7px 11px;outline-color:#777f7b;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-tools input[type=search]::placeholder{color:#858b88}
+.search-tools input[type=search]:focus{border-color:#9da6a1;box-shadow:0 0 0 3px rgba(104,119,109,.08)}
+.listed-filter{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:5px;color:#555;cursor:pointer}
+input[type=checkbox]{accent-color:#59625c;width:13px;height:13px;margin:0;cursor:pointer}
+#clear-filters{white-space:nowrap;padding:6px 10px;font-size:12px;color:#555;border:1px solid #d9dcda;background:#ffffffb3}
+#clear-filters:hover{background:#e9ece9;color:#222}
+
+main{
+  height:calc(100dvh - 138px);min-height:480px;display:grid;
+  grid-template-columns:minmax(300px,.92fr) minmax(400px,1.25fr) 310px;overflow:hidden;
+}
+#stage{position:relative;min-width:0;background:var(--paper);overflow:hidden;border-right:1px solid var(--line)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.pane-label{font:11px Consolas,"SFMono-Regular",monospace;letter-spacing:1.4px;color:#8c8c8c}
+#stage>.pane-label{
+  position:absolute;top:18px;left:20px;right:20px;z-index:2;display:flex;
+  justify-content:space-between;align-items:center;pointer-events:none;
+}
+#configuration-label{font:12px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;color:#666}
+.scene-toolbar{
+  position:absolute;top:46px;left:18px;z-index:3;display:flex;gap:2px;
+  background:#ffffffcf;border:1px solid #dcdfdc;border-radius:6px;padding:3px;
+  box-shadow:0 1px 2px rgba(35,51,41,.04);backdrop-filter:blur(6px);
+}
+.scene-toolbar button{padding:4px 8px;font-size:12px;background:transparent;border:0;border-radius:4px;color:#59615b}
+.scene-toolbar button:hover{background:#e9ece9;color:#222}
+#scene-footer{
+  position:absolute;bottom:11px;left:18px;right:18px;font-size:11px;color:#8e8e8e;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;z-index:2;
+}
+#scene-caption{color:#6f6f6f;max-width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hotspots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hotspot{
+  position:absolute;transform:translate(-50%,-50%);pointer-events:auto;
+  background:#f7f7f7eb;border:0;border-bottom:1.5px solid #bfc6c0;border-radius:3px 3px 0 0;
+  font-size:12px;padding:4px 8px;white-space:nowrap;color:#444;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+  transition:background-color .16s,color .16s,border-color .16s,opacity .16s;
+}
+.hotspot:hover{background:#e7ebe8;color:#111;border-color:#59625c}
+.hotspot.highlighted{background:#59625c;color:#fff;border-color:#59625c;font-weight:600}
+.hotspot.dimmed{opacity:.38}
+#hotspot-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#hotspot-lines line{stroke:#c4c8c5;stroke-width:.9}
+#hotspot-lines line.active{stroke:#59625c;stroke-width:1.4}
+#scene-loading{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 16px;
+  background:#fbfbfbee;border:1px solid #e0e3e0;border-radius:6px;font-size:12px;color:var(--muted);z-index:4;
+}
+#scene-controls{
+  position:absolute;bottom:34px;left:18px;right:18px;z-index:3;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  background:#f7f7f7eb;border-top:1px solid #e2e5e2;padding:8px 2px 4px;backdrop-filter:blur(6px);
+}
+.structure-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.structure-controls label{display:flex;align-items:center;gap:7px;font-size:12px;color:#555;white-space:nowrap}
+.structure-controls input[type=range]{
+  appearance:none;-webkit-appearance:none;width:96px;height:4px;background:#d2d7d3;
+  border-radius:4px;accent-color:#555;cursor:pointer;
+}
+.structure-controls input[type=range]::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:1.5px solid #7d8780;box-shadow:0 1px 3px rgba(32,51,37,.16);
+}
+#play{
+  min-width:78px;height:30px;padding:0 10px;background:#59625c;color:#fff;font-size:12px;
+  border:1px solid #59625c;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+#play:hover{background:#444e47;border-color:#444e47}
+#readouts{font:11px Consolas,"SFMono-Regular",monospace;color:#787878}
+.hidden{display:none!important}
+
+#network-panel{position:relative;min-width:0;overflow:hidden;background:var(--paper)}
+.network-heading{position:absolute;top:18px;left:22px;right:20px;pointer-events:none;z-index:2}
+.network-heading h1{font-size:21px;line-height:1.4;font-weight:600;letter-spacing:-0.01em;margin:6px 0 3px;color:#222}
+.network-heading p{font-size:13px;line-height:1.65;color:#666;margin:4px 0 0}
+#network-host{position:absolute;inset:88px 0 42px}
+.company-network{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;display:block}
+.company-network:active{cursor:grabbing}
+.technical-link{fill:none;stroke-width:1;opacity:.22;pointer-events:none;transition:opacity .18s}
+.technical-link.related{opacity:.48;stroke-width:1.4}
+.technical-link.dim{opacity:.05}
+.network-hub{cursor:pointer}
+.network-hub rect{opacity:.9;transition:opacity .18s,stroke-width .18s}
+.network-hub:hover rect{opacity:1}
+.network-hub text{fill:#ffffff;text-anchor:middle;font:600 13px "PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}
+.network-hub .hub-count{font:10px Consolas,monospace;opacity:.85;font-weight:400}
+.network-hub.active rect{stroke:#2e3330;stroke-width:2.5}
+.company-node{cursor:pointer;transition:opacity .18s}
+.company-node.dim{opacity:.14}
+.node-halo{fill:transparent;stroke-width:1.6;opacity:0;transition:opacity .18s}
+.node-card{fill:#ffffff;stroke:#dcdfdd;stroke-width:1;transition:fill .16s,stroke .16s}
+.company-node:hover .node-halo,.company-node.selected .node-halo,.company-node.neighbor .node-halo{opacity:1}
+.company-node.selected .node-halo{stroke-width:2.8}
+.company-node.selected .node-card{fill:#eef1ef;stroke:#59625c;stroke-width:1.4}
+.node-initial{font:600 11px Consolas,"Segoe UI",sans-serif;text-anchor:middle;fill:#555;pointer-events:none}
+.node-name{
+  font:11.5px "PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#3b3f3d;
+  paint-order:stroke;stroke:#f7f7f7;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none;
+}
+.company-node.selected .node-name{font-weight:700;fill:#111}
+.listed-dot{fill:#6c7a70;stroke:#ffffff;stroke-width:1.5}
+.relationship{cursor:pointer;transition:opacity .18s}
+.relationship.dim{opacity:.08}
+.relationship path{fill:none;stroke:var(--edge-color,#8b938e);stroke-width:1.6;opacity:.52;transition:stroke-width .15s,opacity .15s}
+.relationship .edge-hit{stroke:transparent;stroke-width:14;opacity:1}
+.relationship:hover path:not(.edge-hit),.relationship.active path:not(.edge-hit){stroke-width:2.8;opacity:1}
+.relationship text{
+  font:10.5px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5f6662;text-anchor:middle;
+  paint-order:stroke;stroke:#f7f7f7;stroke-width:4px;stroke-linejoin:round;pointer-events:none;
+}
+.relationship.hide-label text{display:none}
+.off{display:none}
+
+.network-legend{
+  position:absolute;bottom:14px;left:20px;display:flex;gap:14px;align-items:center;
+  font-size:11.5px;color:#727874;z-index:2;
+}
+.network-legend label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.network-legend input{width:12px;height:12px}
+.legend-dot::before{
+  content:"";width:6px;height:6px;background:#6c7a70;border-radius:50%;
+  display:inline-block;margin-right:5px;vertical-align:middle;
+}
+.network-tools{
+  position:absolute;right:16px;bottom:10px;display:flex;gap:0;border:1px solid #d8ddda;
+  border-radius:6px;overflow:hidden;background:#ffffffdf;box-shadow:0 1px 3px rgba(35,51,41,.05);z-index:2;
+}
+.network-tools button{background:transparent;padding:5px 10px;font-size:12px;border-radius:0;color:#4f5752}
+.network-tools button+button{border-left:1px solid #e2e5e3}
+.network-tools button:hover{background:#e9edea;color:#111}
+
+#relation-popover{
+  position:absolute;z-index:6;left:20px;right:20px;bottom:52px;padding:14px 16px;
+  background:#fcfcfc;border:1px solid #cfd6d1;border-radius:8px;
+  box-shadow:0 8px 26px rgba(35,51,41,.11);font-size:13px;
+}
+#relation-popover .pop-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+#relation-popover .pop-title{font-weight:600;color:#222;font-size:13.5px}
+#relation-popover .pop-tag{font-size:11px;color:#59625c;background:#ebefec;padding:2px 7px;border-radius:4px}
+#relation-popover p{font-size:12.5px;line-height:1.7;margin:4px 0 8px;color:#555}
+#relation-popover .pop-actions{display:flex;gap:8px;flex-wrap:wrap}
+#relation-popover .pop-actions button{font-size:12px;padding:4px 9px;border:1px solid #d5dcd7;background:#fff}
+.popover-close{padding:2px 7px;font-size:14px;color:#777}
+
+#sidebar{
+  overflow:auto;padding:22px 20px;border-left:1px solid var(--line);
+  scrollbar-width:thin;background:var(--paper);position:relative;
+}
+.eyebrow{font:11px Consolas,"SFMono-Regular",monospace;letter-spacing:1.1px;color:#8c8c8c}
+#sidebar h2{font-size:18px;line-height:1.45;font-weight:600;margin:8px 0 6px;color:#222}
+#sidebar h3{font-size:13.5px;font-weight:600;margin:0 0 8px;color:#2c2f2d}
+#sidebar p{font-size:13px;line-height:1.75;color:#626864;margin:6px 0 11px}
+#topic-tabs,.capabilities{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#topic-tabs:empty{display:none}
+#topic-tabs button,.capabilities button{
+  font-size:12px;padding:4px 9px;background:#ffffffa8;border:1px solid #dce1dc;border-radius:5px;color:#505753;
+}
+#topic-tabs button:hover,.capabilities button:hover{background:#ebefec;color:#111}
+#topic-tabs button[aria-pressed=true]{background:#e4eae5;color:#243027;border-color:#98a69b;font-weight:600}
+
+.section-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);padding-top:16px;margin:18px 0 10px;
+}
+.section-heading h2{font-size:14px!important;margin:0!important;color:#333}
+.section-heading span{font:12px Consolas,monospace;color:#8c8c8c}
+
+.company{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  padding:13px 4px;margin-bottom:0;background:transparent;border:0;
+  border-bottom:1px solid var(--line);border-radius:0;
+}
+.company>span:nth-child(2){flex:1;min-width:0}
+.badge-logo{
+  width:34px;height:34px;border-radius:7px;flex-shrink:0;display:grid;place-items:center;
+  font:600 11.5px Consolas,"Segoe UI",sans-serif;border:1px solid #e1e5e2;
+  background:#ffffff;color:#4a534d;letter-spacing:-0.02em;
+}
+.company strong{font-size:14px;font-weight:600;line-height:1.4;display:block;color:#222}
+.company p{font-size:12px!important;line-height:1.6!important;margin:3px 0!important;color:#626864!important}
+.company small{font-size:11px;line-height:1.5;color:#868b88;display:block}
+.company .ticker{font:11px Consolas,"PingFang SC",sans-serif;color:#5b6d60;margin-top:2px}
+.card-arrow{font-size:13px;color:#a8adaa;padding-top:2px}
+.company:hover{background:#ecefeb;border-color:#d5dbd6;padding-left:6px;padding-right:6px}
+.company:hover .card-arrow{color:#445448}
+.company.active{background:#e9eeea;border-color:#b8c2ba;padding-left:6px;padding-right:6px}
+
+.company-hero{display:flex;gap:12px;align-items:center;margin:12px 0 10px}
+.company-hero .badge-logo{width:44px;height:44px;font-size:13px;border-radius:9px}
+.company-hero h2{margin:0!important;font-size:19px!important;line-height:1.3!important}
+.company-hero small{font-size:12px;color:#6a756d;line-height:1.5;display:block;margin-top:3px;font-family:Consolas,"PingFang SC",sans-serif}
+.company-one{font-size:13.5px!important;color:#3b403d!important;margin-top:6px!important}
+.flagship-box{
+  background:#ffffffb8;border:1px solid #dfe3e0;border-radius:7px;padding:10px 12px;margin:10px 0;
+}
+.flagship-box .fb-label{font:10.5px Consolas,monospace;color:#878e89;letter-spacing:.8px;margin-bottom:4px}
+.flagship-box .fb-models{font-size:12.5px;font-weight:600;color:#282d2a;line-height:1.5}
+.flagship-box .fb-specs{font-size:11.5px;color:#5e6761;margin-top:4px;line-height:1.55}
+.route-copy{font-size:12px!important;color:#666d68!important}
+.company-actions{display:flex;gap:7px;margin:14px 0}
+.company-actions button{font-size:12px;border:1px solid #d4dbd5;border-radius:5px;background:#ffffffb3;padding:6px 11px}
+.company-actions button:first-child{background:#59625c;border-color:#59625c;color:#fff}
+.company-actions button:first-child:hover{background:#444e47}
+
+.relationship-list{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.relation-card{padding:9px 0;border-bottom:1px solid #e4e6e4}
+.relation-card button{display:flex;gap:8px;align-items:center;border:0;padding:2px 0;text-align:left;width:100%}
+.relation-card button:hover{background:transparent}
+.relation-card .badge-logo{width:24px;height:24px;font-size:10px;border-radius:5px}
+.relation-card strong{font-size:13px;font-weight:600;color:#2a2e2b}
+.relation-card button>span:last-child{margin-left:auto;font-size:11px;color:#737b75;white-space:nowrap}
+.relation-card p{font-size:12px!important;line-height:1.6!important;margin:5px 0 2px!important;color:#666c68!important}
+
+.empty{padding:20px 0;color:#7b817d;font-size:13px}
+
+#compare-bar{
+  position:sticky;bottom:-22px;background:#e6eae7;border:1px solid #bcc5be;border-radius:7px;
+  padding:9px 10px;margin-top:14px;display:flex;gap:8px;align-items:center;font-size:12px;z-index:5;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+#compare-bar span{font-weight:600;color:#333;margin-right:auto}
+#compare-bar button{font-size:12px;padding:5px 9px;border:1px solid #c2cbc4;background:#fff}
+#compare-bar #show-compare{background:#59625c;color:#fff;border-color:#59625c}
+#compare-bar #show-compare:hover{background:#444e47}
+
+dialog{
+  border:1px solid #d4dad5;border-radius:12px;background:#f7f7f7;color:var(--ink);
+  width:min(920px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:0;
+  box-shadow:0 24px 80px rgba(30,36,32,.22);overflow:auto;
+}
+dialog::backdrop{background:rgba(48,52,50,.36);backdrop-filter:blur(4px)}
+.dialog-top{
+  position:sticky;top:0;background:#f3f5f3;border-bottom:1px solid var(--line);
+  padding:12px 24px;display:flex;justify-content:space-between;align-items:center;
+  font:12px Consolas,monospace;color:#7b827d;z-index:2;
+}
+#dialog-close{padding:4px 9px;font-size:12.5px;color:#444;border:1px solid #d7dcd8;background:#fff}
+#dialog-content{padding:22px 28px 34px}
+.profile h1{font-size:24px;font-weight:600;margin:0;color:#1d211f}
+.profile section{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.profile h2{font-size:15px;font-weight:600;margin:0 0 10px;color:#282d2a}
+.profile p,.profile li{font-size:13.5px;line-height:1.85;color:#4a504c}
+.profile ul{margin:6px 0;padding-left:18px}
+.profile table{width:100%;border-collapse:collapse;font-size:13.5px}
+.profile td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.profile td:first-child{width:120px;color:#7c827e;font-weight:500}
+.comparison{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:22px}
+.comparison section{min-width:0;border-top:0;padding-top:0;margin-top:0;background:#fff;border:1px solid #e1e5e2;border-radius:8px;padding:16px}
+.comparison .comp-row{border-top:1px solid #ecefed;padding-top:10px;margin-top:10px}
+.comparison .comp-label{font:11px Consolas,monospace;color:#858c87;margin-bottom:3px}
+.comparison .comp-val{font-size:13px;line-height:1.65;color:#353a37}
+
+main[data-layout=network]{grid-template-columns:minmax(0,1fr) 330px}
+main[data-layout=network] #stage{display:none}
+main[data-layout=shoe]{grid-template-columns:minmax(0,1fr) 350px}
+main[data-layout=shoe] #network-panel{display:none}
+
+#compact-companies{display:none}
+
+@media(min-width:981px){
+  body{height:100dvh;display:flex;flex-direction:column}
+  header,.explore-bar{flex-shrink:0}
+  main{flex:1;height:auto;min-height:0}
+}
+@media(min-width:1600px){
+  main{grid-template-columns:minmax(360px,.92fr) minmax(580px,1.4fr) 340px}
+  #sidebar{padding:26px}
+}
+@media(max-width:1120px){
+  header{padding:0 18px}
+  .wordmark span{display:none}
+  #inventory{display:none}
+  .explore-bar{flex-wrap:wrap;padding:9px 14px;gap:8px}
+  .search-tools{margin-left:auto}
+  main{grid-template-columns:minmax(270px,.86fr) minmax(340px,1.14fr) 280px}
+  #sidebar{padding:18px 14px}
+  .network-heading h1{font-size:19px}
+}
+@media(max-width:980px){
+  main{height:auto;min-height:0;grid-template-columns:minmax(240px,.85fr) minmax(300px,1.15fr);overflow:visible}
+  #stage,#network-panel{height:62dvh;min-height:460px}
+  #sidebar{grid-column:1 / -1;border-top:1px solid var(--line);border-left:0;overflow:visible;padding:22px}
+  #companies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .company{border:1px solid #e2e6e3;border-radius:7px;padding:12px;background:#ffffff8c}
+  .relationship-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  .relationship-list>h3{grid-column:1 / -1}
+  main[data-layout=network],main[data-layout=shoe]{grid-template-columns:1fr}
+  main[data-layout=network] #network-panel,main[data-layout=shoe] #stage{height:72dvh;min-height:540px}
+  #compare-bar{bottom:0;position:fixed;left:50%;transform:translateX(-50%);z-index:10;border-radius:8px 8px 0 0;min-width:260px}
+}
+@media(min-width:601px) and (max-width:980px){
+  #compact-companies{display:flex;position:absolute;left:12px;right:12px;bottom:42px;gap:8px;z-index:2}
+  #compact-companies>button{
+    flex:1;min-width:0;background:#f7f7f7f2;display:flex;align-items:flex-start;gap:9px;
+    padding:9px 10px;text-align:left;border:1px solid #dce1dd;border-radius:6px;
+  }
+  #compact-companies .badge-logo{width:28px;height:28px;font-size:10px}
+  #compact-companies b{font-size:12.5px;display:block;color:#222}
+  #compact-companies small{font-size:11px;color:#7a827d;display:block}
+  #compact-companies p{font-size:11.5px;line-height:1.5;margin:3px 0 0;color:#5f6662;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #network-host{bottom:140px}
+}
+@media(max-width:600px){
+  header{height:58px;padding:0 12px;gap:8px}
+  .wordmark{font-size:12.5px;letter-spacing:1px}
+  .view-switch{gap:12px}
+  .view-switch button{font-size:12px;padding:0 2px}
+  .explore-bar{padding:8px 12px}
+  #group-list{gap:10px}
+  #group-list button{font-size:12px;padding:6px 0}
+  .search-tools{width:100%;margin:0;gap:7px}
+  .search-tools input[type=search]{flex:1;width:0;min-width:0}
+  main{grid-template-columns:1fr}
+  #stage{height:58dvh;min-height:400px;border-right:0;border-bottom:1px solid var(--line)}
+  #network-panel{height:70dvh;min-height:480px}
+  #companies{grid-template-columns:1fr}
+  #sidebar{padding:18px 14px}
+  .relationship-list{display:block}
+  .comparison{display:flex;overflow:auto;gap:14px}
+  .comparison>section{min-width:240px}
+  #dialog-content{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,.hotspot,.company-node,.relationship{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="home" class="wordmark" type="button">FOOTWEAR ATLAS <span>全球鞋业产业图谱</span></button>
+  <nav class="view-switch" aria-label="视图切换">
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="shoe" aria-pressed="false">鞋履结构</button>
+  </nav>
+  <span id="inventory"></span>
+</header>
+
+<div class="explore-bar">
+  <div id="group-list" role="tablist" aria-label="鞋业环节分类"></div>
+  <div class="search-tools">
+    <input id="global-search" type="search" placeholder="找品牌、代工、材料、股票代码" aria-label="搜索鞋业公司、品牌、股票代码或材料技术">
+    <label class="listed-filter"><input id="listed-only" type="checkbox">上市相关</label>
+    <button id="clear-filters" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的跑鞋三维结构图谱">
+    <div class="pane-label">
+      <span>01 / SHOE ARCHITECTURE</span>
+      <span id="configuration-label">超临界中底 · 碳板 · 编织鞋面</span>
+    </div>
+    <div id="stage-canvas-wrap" style="position:absolute;inset:0"></div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整鞋</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">侧面</button>
+    </div>
+    <div id="scene-loading" role="status">正在加载三维鞋履图谱…</div>
+    <div id="scene-controls">
+      <div class="structure-controls">
+        <label>层间分解 <input id="explode-range" type="range" min="0" max="100" value="24" aria-label="鞋履层间分解程度"></label>
+        <button id="play" type="button" aria-pressed="true">⏸ 回弹流</button>
+      </div>
+      <div id="readouts">5 LAYERS · CUSHION FLOW</div>
+    </div>
+    <div id="scene-footer">
+      <span id="scene-caption">点击三维部位或标注，联动查看对应鞋业公司</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel" aria-label="全球鞋业公司关系网络图">
+    <div class="network-heading">
+      <div class="pane-label">02 / COMPANY NETWORK</div>
+      <h1 id="network-title">一双跑鞋，连接整个产业</h1>
+      <p id="network-subtitle">品牌 × 核心材料 × 代工制造 × 全球零售</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="compact-companies"></div>
+    <div id="relation-popover" class="hidden" role="dialog" aria-label="公司合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>技术环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar" aria-label="公司详情与目录">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识鞋业产业链</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span id="dialog-title">FOOTWEAR ATLAS / 公司资料</span>
+    <button id="dialog-close" type="button" aria-label="关闭窗口">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ==================== 1. GROUNDED 2025-2026 FOOTWEAR ATLAS DATA ==================== */
+const GROUPS = [
+  { id:'brands',     name:'整鞋品牌',   color:'#5a6f64', desc:'主导全球跑步、篮球、户外越野与复古休闲趋势的头部运动与生活鞋履品牌。' },
+  { id:'upper',      name:'鞋面与织物', color:'#58728a', desc:'决定透气、包裹、轻量化与防水透湿性能的工程提花网布、功能薄膜与碳纤材料。' },
+  { id:'midsole',    name:'中底与碳板', color:'#557a7c', desc:'以 PEBAX、E-TPU 超临界发泡与全掌碳板驱动能量回弹与厚底缓震革命。' },
+  { id:'outsole',    name:'外底与抓地', color:'#8b6b58', desc:'提供湿地止滑、耐磨橡胶配方与越野耳齿抓地系统的专业大底材料巨头。' },
+  { id:'components', name:'鞋垫与配件', color:'#7d637d', desc:'覆盖开孔泡棉鞋垫、BOA 旋钮微调锁紧系统与环保水性粘合剂等关键部件。' },
+  { id:'oem',        name:'代工与制造', color:'#8c7a52', desc:'将台湾/亚洲研发打样中心与越南、印尼、中国智能产线结合的全球顶级鞋履制造商。' },
+  { id:'retail',     name:'渠道与零售', color:'#7a7068', desc:'连接品牌批发、全渠道运动零售巨头与全球球鞋鉴定二级交易市场。' }
+];
+
+const TOPICS = [
+  { id:'brands.running',    group:'brands', name:'竞速与厚底跑鞋', characteristic:'以超临界发泡中底与几何滚动作用于马拉松竞速与日常慢跑，成为增长最快赛道。', input:'跑者步态、足弓支撑与配速需求', output:'高能量回弹与低冲击跑步体验' },
+  { id:'brands.lifestyle',  group:'brands', name:'复古与休闲鞋履', characteristic:'依托经典鞋型（Samba、990、Air Force 1、软木鞋床）实现高频复购与跨季常青。', input:'历史档案鞋型与当代穿搭审美', output:'高毛利、长生命周期爆款矩阵' },
+  { id:'brands.outdoor',    group:'brands', name:'户外越野与机能', characteristic:'融合防水薄膜、专业大底耳齿与防撞鞋头，由山野越野向都市机能延伸。', input:'泥泞、湿滑岩面与长距离负重环境', output:'全天候防滑防护与稳定抓地' },
+
+  { id:'upper.knit',        group:'upper', name:'工程提花与编织', characteristic:'通过分区密度针织/提花一体成型减少缝线与废料，兼顾包裹锁定与透气散热。', input:'功能纱线与数字化针织工艺', output:'轻量贴合的工程鞋面' },
+  { id:'upper.membrane',    group:'upper', name:'防水透湿薄膜', characteristic:'在鞋面内衬复合微孔防水膜，阻隔外部雨雪同时排出足部汗气。', input:'ePTFE / ePE 微孔膜与压胶贴合', output:'全天候干爽防水鞋舱' },
+  { id:'upper.carbon',      group:'upper', name:'碳纤维与结构纱', characteristic:'高模量碳纤维用于全掌推进板与抗扭片，高强纱线强化鞋面抗撕裂性能。', input:'航空级碳纤丝束与预浸树脂', output:'高刚性推进与轻量化支撑' },
+
+  { id:'midsole.pebax',     group:'midsole', name:'PEBAX 超临界发泡', characteristic:'聚醚嵌段酰胺弹性体具备超低密度与极高能量回弹，是顶级马拉松碳板鞋核心原料。', input:'生物基/石油基 PEBAX 粒子与超临界流体', output:'轻量高回弹竞速中底' },
+  { id:'midsole.etpu',      group:'midsole', name:'E-TPU 爆米花发泡', characteristic:'发泡热塑性聚氨酯（如 Infinergy）在宽温域保持 >75% 回弹与耐压缩形变。', input:'TPU 珠粒与蒸汽/超临界发泡工艺', output:'耐久软弹的运动与劳保中底' },
+  { id:'midsole.comfort',   group:'midsole', name:'软木与一体注塑', characteristic:'天然软木乳胶鞋床或 Croslite 一体发泡成型，主打极致足弓贴合与居家通勤舒适。', input:'天然软木/乳胶或闭孔发泡树脂', output:'高毛利舒适休闲鞋底' },
+
+  { id:'outsole.trail',     group:'outsole', name:'越野湿滑抓地底', characteristic:'采用高粘滞橡胶（如 Vibram Megagrip）与深耳齿几何结构，攻克湿滑岩面与泥地。', input:'特种橡胶配方与 3–5mm 耳齿模具', output:'多地形强咬地与可换底寿命' },
+  { id:'outsole.road',      group:'outsole', name:'公路耐磨橡胶底', characteristic:'引入汽车轮胎橡胶技术（如马牌橡胶），在湿润柏油路面提升抓地与耐磨里程。', input:'轮胎级炭黑/硅烷改性橡胶', output:'高里程公路防滑大底' },
+
+  { id:'components.insole', group:'components', name:'透气缓震鞋垫', characteristic:'开孔聚氨酯鞋垫提供贴脚初感、吸湿透气与长效抗压缩形变。', input:'开孔 PU 泡棉与回收再生配方', output:'轻质透气的足底接触层' },
+  { id:'components.fit',    group:'components', name:'BOA 旋钮锁紧', characteristic:'以钢丝/织物系带配合微调旋钮替代传统鞋带，实现单手精准包裹与零松脱。', input:'微调旋钮、低摩擦导槽与高强系带', output:'均匀包裹与快速穿脱体验' },
+  { id:'components.bond',   group:'components', name:'环保鞋用粘合剂', characteristic:'水性聚氨酯与低 VOC 胶粘体系将鞋面、中底与大底牢固贴合，满足全球环保标准。', input:'水性聚合物胶粘剂与表面处理剂', output:'高剥离强度与自动化喷胶产线' },
+
+  { id:'oem.athletic',      group:'oem', name:'头部运动鞋大厂', characteristic:'年产能达上亿双，在越南、印尼与东南亚建立自动化产线，深度绑定国际头部品牌。', input:'品牌设计图纸、专属模具与原材料', output:'高良率、规模化整鞋交付' },
+  { id:'oem.luxury',        group:'oem', name:'高端与奢华制鞋', characteristic:'专注复杂工艺、真皮拼接与高客单价时尚运动鞋，平衡小批量快反与高毛利。', input:'精品皮革、复杂鞋楦与手工/精密工艺', output:'高单价奢华与高端运动鞋履' },
+  { id:'oem.rd',            group:'oem', name:'鞋楦开发与打样', characteristic:'以台湾/亚洲研发中心作为“大脑”，联合品牌共研新中底模具并向海外工厂复制量产。', input:'生物力学数据与新材料试模', output:'可量产的标准化工艺包' },
+
+  { id:'retail.omni',       group:'retail', name:'全渠道运动零售', characteristic:'以大型旗舰店与数字化会员运营承接 Nike、Adidas、HOKA、On 等品牌核心批发流量。', input:'全球品牌货盘与门店体验空间', output:'规模化消费者触达与库存周转' },
+  { id:'retail.china',      group:'retail', name:'中国运动零售网络', characteristic:'深耕大中华区线下门店与私域社群，向多品牌户外/跑步买手模式转型。', input:'国际运动与新兴越野品牌授权', output:'覆盖一至四线城市的零售服务' },
+  { id:'retail.resale',     group:'retail', name:'球鞋鉴定二级市场', characteristic:'通过实时竞价撮合与实物真伪查验，为限量球鞋提供透明定价与全球流通。', input:'限量发售球鞋与收藏交易需求', output:'标准化鉴定交易与价格指数' }
+];
+
+const COMPANIES = [
+  {
+    id:'nike', name:'Nike', abbr:'NK', aliases:['耐克','Jordan','Converse','Air Max','Pegasus'],
+    group:'brands', topics:['brands.running','brands.lifestyle'],
+    listed:true, exchange:'NYSE', ticker:'NKE',
+    scale:'FY2026 总营收 $46.4B · Nike 品牌鞋类 $29.5B',
+    founded:'1964', hq:'美国 · 俄勒冈州比弗顿',
+    one:'全球第一大运动鞋巨头，拥有 Nike、Jordan（$7.0B）与 Converse（$1.2B），鞋类占品牌营收约三分之二。',
+    flagship:'Air Force 1 / Jordan / Pegasus / Vomero / Alphafly（ZoomX PEBAX）',
+    specs:'FY2026（截至2026年5月）总营收 $46.4B，其中批发渠道增至 $27.5B，Nike Direct 为 $17.7B。',
+    route:'顶级运动员 IP + ZoomX/Air 气垫科技护城河 + 批发与直营再平衡战略。',
+    updates:['2026财年鞋类营收 $29.5B，仍几乎是第二名 Adidas 鞋类体量的两倍。','CEO Elliott Hill 推进渠道修复，批发收入回升至 $27.5B，Pegasus 与 Vomero 跑鞋线强势反弹。','依托丰泰、裕元、华利等亚洲顶级代工体系供应全球市场。']
+  },
+  {
+    id:'adidas', name:'Adidas', abbr:'AD', aliases:['阿迪达斯','Samba','Gazelle','Adizero','Boost'],
+    group:'brands', topics:['brands.lifestyle','brands.running'],
+    listed:true, exchange:'ETR', ticker:'ADS.DE',
+    scale:'2025年创纪录营收 €24.8B · 鞋类 €14.2B',
+    founded:'1949', hq:'德国 · 黑措根奥拉赫',
+    one:'全球第二大鞋履品牌，凭借 Samba/Gazelle 复古薄底潮与 Adizero 竞速线实现业绩强势反弹。',
+    flagship:'Samba / Gazelle / Adizero Adios Pro（Lightstrike Pro + 马牌大底）/ Ultraboost',
+    specs:'2025年营收 €24.8B（汇率中性 +10%），鞋类营收 €14.2B（汇率中性 +12%），营业利润大增至 €2.06B。',
+    route:'Terrace 复古鞋型引爆潮流 + 巴斯夫 Boost / 马牌大底材料深度联名。',
+    updates:['2025年创下 €24.8B 营收新高，营业利润从 €1.34B 跃升至 €2.06B。','Samba 与 Gazelle 持续领跑全球复古运动休闲鞋赛道。','签署为期十年的利物浦球衣及装备合作协议，强化全球足球与运动心智。']
+  },
+  {
+    id:'anta', name:'安踏体育 · ANTA', abbr:'AT', aliases:['安踏','FILA','Descente','Amer Sports'],
+    group:'brands', topics:['brands.running','brands.outdoor','brands.lifestyle'],
+    listed:true, exchange:'HKEX', ticker:'2020.HK',
+    scale:'2025年创纪录营收 ¥802.2亿（+13.3%）· 鞋类 ¥315亿',
+    founded:'1991', hq:'中国 · 福建晋江',
+    one:'全球第三大鞋服集团，以“单聚焦、多品牌、全球化”矩阵涵盖安踏、FILA 及亚玛芬体育（Salomon/始祖鸟）。',
+    flagship:'安踏氮科技跑鞋（C202 / PG7）/ FILA 时尚运动 / 领衔控股 Amer Sports',
+    specs:'2025年总营收 RMB 80.22B（约 $11B），其中安踏主品牌 RMB 34.8B、FILA 中国 RMB 28.4B，鞋类营收 RMB 31.50B。',
+    route:'氮科技自研中底 + 多品牌分层运营（大众专业 + 时尚运动 + 高端户外）。',
+    updates:['2025年总营收突破 802.2 亿元人民币，同比增长 13.3%，鞋类营收达 315 亿元。','牵头财团收购并推动 Amer Sports（含 Salomon、始祖鸟）成为全球高端户外标杆。']
+  },
+  {
+    id:'deckers', name:'Deckers · HOKA', abbr:'HK', aliases:['HOKA','UGG','Teva','Clifton','Bondi'],
+    group:'brands', topics:['brands.running','brands.outdoor','brands.lifestyle'],
+    listed:true, exchange:'NYSE', ticker:'DECK',
+    scale:'FY2026 创纪录营收 $5.47B · HOKA $2.59B（+15.9%）',
+    founded:'1973', hq:'美国 · 加州戈莱塔',
+    one:'旗下 HOKA 以超厚缓震中底与滚动几何席卷全球跑鞋市场，与 UGG 共同撑起高盈利鞋履帝国。',
+    flagship:'HOKA Clifton / Bondi / Speedgoat（Vibram Megagrip）/ UGG 雪地靴',
+    specs:'截至 2026年3月31日财年总营收 $5.47B，其中 HOKA 净销售额达 $2.587B（同比 +15.9%）。',
+    route:'超厚轻质缓震（Max Cushioning）差异化品类开创 + 深度联手 Vibram 打造越野爆款。',
+    updates:['2026财年 HOKA 营收突破 $2.59B，成为增速仅次于 On 的全球头部跑鞋品牌。','联合 Vibram 推出首款可换大底的户外凉鞋 Infini Hike TC，探索循环耐用制鞋。']
+  },
+  {
+    id:'on', name:'On · 昂跑', abbr:'ON', aliases:['On Running','CloudTec','Helion','瑞士跑鞋'],
+    group:'brands', topics:['brands.running','brands.lifestyle'],
+    listed:true, exchange:'NYSE', ticker:'ONON',
+    scale:'2025年净销售额同比劲增 +30.0%（领跑行业）',
+    founded:'2010', hq:'瑞士 · 苏黎世',
+    one:'全球增速最快的头部运动鞋品牌，以标志性 CloudTec 镂空中底与极简瑞士美学破圈高端跑鞋与通勤。',
+    flagship:'Cloudmonster / Cloudtilt / Cloudspike 10000m（Helion + Arkema Pebax）',
+    specs:'2025年净销售额大涨 30.0%，成为公开财报中增长最快的全球主流鞋履品牌。',
+    route:'专利 CloudTec 镂空结构 + 阿科玛 Pebax 竞速泡棉 + 高端直营与生活方式延伸。',
+    updates:['2025年以 30.0% 的营收增速领跑全球主流运动鞋挑战者阵营。','Cloudspike 10000m 田径钉鞋采用 Helion 与阿科玛 Pebax 泡棉组合，征战世界田联顶级赛事。']
+  },
+  {
+    id:'asics', name:'ASICS · 亚瑟士', abbr:'AS', aliases:['亚瑟士','Onitsuka Tiger','鬼冢虎','Gel-Kayano'],
+    group:'brands', topics:['brands.running','brands.lifestyle'],
+    listed:true, exchange:'TSE', ticker:'7936.T',
+    scale:'2025年创纪录营收 ¥8109亿日元（+19.5%，约 $5.3B）',
+    founded:'1949', hq:'日本 · 神户',
+    one:'百年专业跑鞋与足部生物力学权威，凭借 Gel-Kayano 稳定跑鞋与鬼冢虎复古鞋双线爆发。',
+    flagship:'Gel-Kayano / Gel-Nimbus / Metaspeed 碳板竞速 / Onitsuka Tiger 鬼冢虎',
+    specs:'2025年营收 8109 亿日元，同比高增 19.5%，在专业稳定慢跑与亚洲/欧洲复古鞋市场同步放量。',
+    route:'神户人体工学研究所驱动 + 专业跑鞋与 Onitsuka Tiger 时尚线双引擎。',
+    updates:['2025年创下 8109 亿日元历史最高营收，同比大增 19.5%。','Gel-Kayano 与 Gel-Nimbus 稳居全球专业慢跑鞋推荐榜前列，鬼冢虎全球溢价能力持续提升。']
+  },
+  {
+    id:'newbalance', name:'New Balance', abbr:'NB', aliases:['新百伦','990','550','9060','Fresh Foam'],
+    group:'brands', topics:['brands.lifestyle','brands.running'],
+    listed:false, exchange:'', ticker:'',
+    scale:'私有巨头 · 2025年营收 $9.2B（+19%，连续5年双位数增长）',
+    founded:'1906', hq:'美国 · 波士顿',
+    one:'罕见仍保留美英本土工厂的百年私有鞋企，靠 990/550/9060 复古鞋与 Fresh Foam X 跑鞋连续五年高速增长。',
+    flagship:'Made in USA 990 系列 / 550 / 9060 / Fresh Foam X 1080（提供 4E 宽楦）',
+    specs:'2025年全球销售额达 $9.2B（同比 +19%），多宽度鞋楦（最宽至 4E）树立行业舒适标杆。',
+    route:'美英本土高端制造背书 + 复古慢跑美学破圈 + 全宽楦专业跑步体验。',
+    updates:['2025年营收攀升至 $9.2B，连续第五年实现双位数高增长。','成功将 990、550、9060 从“老爹鞋”重塑为年轻消费群体的日常百搭核心鞋款。']
+  },
+  {
+    id:'skechers', name:'Skechers · 斯凯奇', abbr:'SK', aliases:['斯凯奇','Slip-ins'],
+    group:'brands', topics:['brands.lifestyle','brands.running'],
+    listed:false, exchange:'', ticker:'',
+    scale:'2025年营收约 $9.64B（转入私有化运营）',
+    founded:'1992', hq:'美国 · 加州曼哈顿海滩',
+    one:'全球第四大鞋履品牌，凭借 Hands Free Slip-ins 一脚蹬免弯腰舒适科技横扫大众通勤市场。',
+    flagship:'Skechers Hands Free Slip-ins / Max Cushioning / Arch Fit',
+    specs:'2025年营收达 $9.64B 量级，在舒适通勤与高性价比大众鞋履市场占据全球领先地位。',
+    route:'实用主义舒适创新（免系带一脚蹬）+ 全球高覆盖批发与奥莱分销网络。',
+    updates:['2025年营收维持在 90–96 亿美元高位并完成向私有化所有权过渡。','舒适鞋履大趋势推动 Slip-ins 系列成为全球复购率最高的日常鞋款之一。']
+  },
+  {
+    id:'puma', name:'PUMA · 彪马', abbr:'PM', aliases:['彪马','Nitro','Speedcat'],
+    group:'brands', topics:['brands.running','brands.lifestyle'],
+    listed:true, exchange:'ETR', ticker:'PUM.DE',
+    scale:'2025年营收 €7.30B · 鞋类 €4.11B',
+    founded:'1948', hq:'德国 · 黑措根奥拉赫',
+    one:'横跨跑步、足球、赛车与运动时尚的德国老牌，以 Nitro 氮气中底与赛车薄底鞋开辟差异化市场。',
+    flagship:'Deviate Nitro 碳板跑鞋 / Speedcat 赛车鞋 / Future 足球鞋',
+    specs:'2025年总营收 €7.30B，其中鞋类营收 €4.11B，占整体业务超过 56%。',
+    route:'Nitro 氮气发泡跑鞋矩阵 + 赛车/足球基因驱动的薄底潮流鞋型。',
+    updates:['2025年鞋类贡献 €4.11B 营收，并持续重组亚太至大洋洲区域管理架构以提效。']
+  },
+  {
+    id:'lining', name:'李宁 · Li-Ning', abbr:'LN', aliases:['李宁','䨻','赤兔','飞电'],
+    group:'brands', topics:['brands.running','brands.lifestyle'],
+    listed:true, exchange:'HKEX', ticker:'2331.HK',
+    scale:'2025年营收 ¥296.0亿（+3.2%）',
+    founded:'1990', hq:'中国 · 北京',
+    one:'中国专业运动科技领军品牌，以“䨻（Boom）”超临界发泡中底与碳核芯矩阵深耕跑步与篮球鞋履。',
+    flagship:'飞电竞速碳板跑鞋 / 赤兔 / 超轻系列 / 韦德之道（Way of Wade）',
+    specs:'2025年总营收 RMB 29.60B（同比 +3.2%），聚焦跑步、篮球、羽毛球等专业运动鞋核心品类。',
+    route:'“单品牌、多品类、多渠道”策略 + 䨻科技平台全价格带下放。',
+    updates:['2025年稳健实现 296 亿元营收，跑步鞋矩阵成为大中华区最具竞争力的专业线之一。']
+  },
+  {
+    id:'birkenstock', name:'Birkenstock', abbr:'BK', aliases:['勃肯','软木鞋','Boston','Arizona'],
+    group:'brands', topics:['brands.lifestyle','midsole.comfort'],
+    listed:true, exchange:'NYSE', ticker:'BIRK',
+    scale:'FY2026 营收 €2.35B（固定汇率 +15%）· 经调 EBITDA €728M',
+    founded:'1774', hq:'德国 · 林茨',
+    one:'拥有 250 年历史的德国解剖学软木鞋床标杆，以 31.0% 高 EBITDA 利润率与德国本土垂直制造独树一帜。',
+    flagship:'Arizona 双扣凉鞋 / Boston 包头博肯鞋 / 解剖学软木乳胶鞋床',
+    specs:'FY2026（截至2026年9月）营收 €2.35B，经调毛利率接近 59.6%，中国市场同比大增近 40%。',
+    route:'垂直一体化欧洲自有工厂 + 稀缺配额制控货 + 软木足弓支撑护城河。',
+    updates:['2026年12月发布 FY2026 财报：营收 €2.35B（固定汇率 +15%），经调 EBITDA 达 €728M（利润率 31.0%）。','亚太地区高速扩张，中国区增速近 40%，全年亚太净增 16 家直营店至 57 家。']
+  },
+  {
+    id:'crocs', name:'Crocs', abbr:'CX', aliases:['卡骆驰','洞洞鞋','HEYDUDE','Croslite'],
+    group:'brands', topics:['brands.lifestyle','midsole.comfort'],
+    listed:true, exchange:'NASDAQ', ticker:'CROX',
+    scale:'Q3 2026 单季营收 $1.043B（+4.6%）· 连续三次上调全年指引',
+    founded:'2002', hq:'美国 · 科罗拉多州布鲁姆菲尔德',
+    one:'凭专利 Croslite 一体发泡洞洞鞋与智必星（Jibbitz）个性化生态，打造超高毛利休闲鞋商业模式。',
+    flagship:'Classic Clog 经典洞洞鞋 / Jibbitz 鞋花生态 / HEYDUDE 休闲鞋',
+    specs:'Q3 2026 合并营收 $1.043B（Crocs 品牌 $873M，DTC +8.2%；HEYDUDE 恢复 +6% 增长）。',
+    route:'专利闭孔树脂一体注塑降本 + IP 联名与鞋花配件高复购生态。',
+    updates:['2026年10月发布 Q3 2026 财报并连续第三次上调全年营收与利润指引，单季回购 $250M 股票。','HEYDUDE 品牌重回正增长（+6%），Crocs 主品牌 DTC 渠道增长 8.2%。']
+  },
+  {
+    id:'salomon', name:'Amer · Salomon', abbr:'SL', aliases:['萨洛蒙','Amer Sports','XT-6','亚玛芬'],
+    group:'brands', topics:['brands.outdoor','brands.lifestyle'],
+    listed:true, exchange:'NYSE', ticker:'AS',
+    scale:'纽交所上市 · 安踏领衔控股的户外运动集团核心鞋履品牌',
+    founded:'1947', hq:'法国 · 阿讷西 / 芬兰 · 赫尔辛基',
+    one:'源自阿尔卑斯山地的越野跑鞋专家，XT-6 与 Speedcross 成功实现专业山野向全球 Gorpcore 潮流跨界。',
+    flagship:'Salomon XT-6 / Speedcross / S/LAB 越野竞速（GORE-TEX + Quicklace）',
+    specs:'隶属 Amer Sports（NYSE: AS），深度结合防水薄膜、高抓地大底与裕元等顶级代工制造。',
+    route:'专业山地越野基因 + 都市机能时尚破圈 + 亚太直营加速扩张。',
+    updates:['在安踏牵头赋能下，Salomon 鞋履成为 Amer Sports 增速最强劲的核心增长引擎之一。']
+  },
+  {
+    id:'goretex', name:'W. L. Gore · GORE-TEX', abbr:'GT', aliases:['戈尔特斯','防水膜','ePE'],
+    group:'upper', topics:['upper.membrane','brands.outdoor'],
+    listed:false, exchange:'', ticker:'',
+    scale:'私有材料巨头 · 全球高端防水透湿鞋膜标准',
+    founded:'1958', hq:'美国 · 特拉华州纽瓦克',
+    one:'以微孔防水透湿薄膜技术定义户外鞋履“干爽透气”标准，广泛搭载于 Salomon、HOKA、Nike Trail 与 ASICS。',
+    flagship:'GORE-TEX Invisible Fit / 新一代无氟环保 ePE 防水透湿膜',
+    specs:'微孔比水滴小 2 万倍却大于水蒸气分子，新一代 ePE 膜实现更轻薄且低环境足迹。',
+    route:'材料配方专利 + 严苛成鞋出厂防水认证体系（Guaranteed to Keep You Dry）。',
+    updates:['持续推进无氟环保 ePE 薄膜在主流越野跑鞋与户外徒步鞋中的全面切换。']
+  },
+  {
+    id:'paiho', name:'台湾百和 · Paiho', abbr:'PH', aliases:['百和','织带','一片式鞋面','9938'],
+    group:'upper', topics:['upper.knit','components.fit'],
+    listed:true, exchange:'TWSE', ticker:'9938.TW',
+    scale:'台股上市 · 全球运动鞋辅料与提花网布龙头',
+    founded:'1979', hq:'中国台湾 · 彰化',
+    one:'全球运动品牌核心鞋材供应商，产品从粘扣带、鞋带延伸至高附加值梭织提花一片式鞋面。',
+    flagship:'梭织提花鞋面 / 环保功能鞋带 / 粘扣带与松紧织带',
+    specs:'深度切入 Nike、Adidas、On、HOKA 等国际运动鞋厂供应链，具备全球多地就近配套产能。',
+    route:'垂直整合纱线染整与提花织造，从传统辅料升级至结构性功能鞋面。',
+    updates:['随 On、HOKA 等新兴跑鞋客户放量，高毛利梭织提花鞋面与功能织带占比持续提升。']
+  },
+  {
+    id:'toray', name:'东丽 · Toray', abbr:'TR', aliases:['Toray','碳纤维','功能纤维','3402'],
+    group:'upper', topics:['upper.carbon','upper.knit'],
+    listed:true, exchange:'TSE', ticker:'3402.T',
+    scale:'日股上市 · 全球碳纤维与高端功能纤维领导者',
+    founded:'1926', hq:'日本 · 东京',
+    one:'全球碳纤维产业霸主，其高模量碳纤维材料与超细功能纤维支撑马拉松碳板推进系统与轻量工程鞋面。',
+    flagship:'TORAYCA 碳纤维复合材料 / 高强轻量工程网布纤维',
+    specs:'碳纤维全球份额领先，为竞速跑鞋全掌异形碳板提供高刚性、低重量与抗疲劳性能。',
+    route:'上游高分子化工与航空级碳纤维技术向高端竞速鞋履降维应用。',
+    updates:['高模量轻量碳纤维与再生功能纤维在 2026 年马拉松竞速鞋中渗透率进一步提高。']
+  },
+  {
+    id:'arkema', name:'阿科玛 · Arkema', abbr:'AK', aliases:['Pebax','Pebax Rnew','尼龙弹性体'],
+    group:'midsole', topics:['midsole.pebax'],
+    listed:true, exchange:'EPA', ticker:'AKE.PA',
+    scale:'欧交所上市 · 顶级竞速跑鞋 Pebax 弹性体核心供应商',
+    founded:'2004', hq:'法国 · 科隆布',
+    one:'发明并掌握 Pebax 与生物基 Pebax Rnew 聚醚嵌段酰胺，是全球超级跑鞋超临界高回弹中底的源头材料巨头。',
+    flagship:'Pebax 弹性体 / Pebax Rnew（高达 97% 蓖麻油生物基）/ Rilsan 3D 打印鞋材',
+    specs:'搭载于 On Cloudspike 10000m 钉鞋及全球多款顶级马拉松竞速鞋，兼具超轻与高能量回馈。',
+    route:'特种聚酰胺化学专利 + 蓖麻油生物基低碳路线，卡位顶级运动鞋最核心的原料环节。',
+    updates:['与 On Running 等品牌联合打造 Cloudspike 竞速鞋，推动生物基 Pebax Rnew 在跑鞋、滑雪靴与足球鞋大底全面普及。']
+  },
+  {
+    id:'basf', name:'巴斯夫 · BASF', abbr:'BF', aliases:['Infinergy','E-TPU','Boost','超临界'],
+    group:'midsole', topics:['midsole.etpu'],
+    listed:true, exchange:'ETR', ticker:'BAS.DE',
+    scale:'德股上市 · 全球化工巨头与 E-TPU 爆米花中底发明者',
+    founded:'1865', hq:'德国 · 路德维希港',
+    one:'以 Infinergy 发泡热塑性聚氨酯（E-TPU）与超临界发泡（SCF）解决方案掀起现代跑鞋缓震革命。',
+    flagship:'Infinergy SP9631（脂肪族，回弹 >75%）/ Infinergy 241MP / Elastollan TPU',
+    specs:'脂肪族 Infinergy 密度低至 80–110 g/L、摆锤回弹 >75%，支持蒸汽模塑、釜压与超临界注塑发泡，可循环回收。',
+    route:'从 Adidas Boost 联名开创 E-TPU 时代，扩展至全行业运动跑鞋、休闲与安全劳保鞋中底。',
+    updates:['推出支持质量平衡法生物基与再生原料的 Infinergy 脂肪族超临界发泡系列，兼顾高回弹与抗黄变。']
+  },
+  {
+    id:'vibram', name:'Vibram', abbr:'VB', aliases:['黄金大底','Megagrip','Traction Lug'],
+    group:'outsole', topics:['outsole.trail'],
+    listed:false, exchange:'', ticker:'',
+    scale:'意大利私有巨头 · 全球高性能户外与越野大底代名词',
+    founded:'1937', hq:'意大利 · 阿尔比扎泰',
+    one:'标志性黄色八角形“黄金大底”，以 Megagrip 湿地止滑配方与 Traction Lug 耳齿科技统治全球越野跑鞋。',
+    flagship:'Vibram Megagrip / Vibram Traction Lug / Vibram Litebase 轻量化大底',
+    specs:'在湿岩与泥地抓地实测中表现标杆，深度绑定 HOKA Speedgoat 等顶级越野跑鞋与可换底项目。',
+    route:'特种橡胶配方研发 + 与头部品牌联合开发定制耳齿与可更换大底（Resolable）服务。',
+    updates:['与 HOKA 深度合作越野跑鞋系列，并共同推出首款支持官方换底服务的户外凉鞋 Infini Hike TC。']
+  },
+  {
+    id:'continental', name:'马牌 · Continental', abbr:'CT', aliases:['Continental','马牌橡胶','德国大陆'],
+    group:'outsole', topics:['outsole.road'],
+    listed:true, exchange:'ETR', ticker:'CON.DE',
+    scale:'德股上市 · 将汽车轮胎橡胶配方引入公路跑鞋的跨界标杆',
+    founded:'1871', hq:'德国 · 汉诺威',
+    one:'依托百年汽车轮胎抓地配方积累，与 Adidas 长期联合研发高耐磨湿地防滑跑鞋大底。',
+    flagship:'Continental Rubber 公路竞速与马拉松大底配方',
+    specs:'显著提升雨天柏油路面抓地力与前掌蹬伸效率，广泛搭载于 Adidas Adizero 与 Ultraboost 系列。',
+    route:'轮胎级硅烷/橡胶复配技术跨界赋能顶级马拉松与公路训练鞋。',
+    updates:['持续作为 Adidas Adizero 竞速碳板系列的核心大底技术标签，在潮湿赛道保持优异止滑口碑。']
+  },
+  {
+    id:'ortholite', name:'OrthoLite', abbr:'OL', aliases:['欧索莱','鞋垫','开孔泡棉'],
+    group:'components', topics:['components.insole'],
+    listed:false, exchange:'', ticker:'',
+    scale:'全球领先的开孔 PU 性能鞋垫品牌（覆盖数百个鞋企）',
+    founded:'1997', hq:'美国 · 马萨诸塞州阿默斯特',
+    one:'全球运动鞋与休闲鞋幕后“第一脚感”定义者，以高透气、抗压缩形变的开孔聚氨酯鞋垫成为行业标配。',
+    flagship:'OrthoLite X40 高回弹鞋垫 / OrthoLite Hybrid 再生橡胶泡棉鞋垫',
+    specs:'开孔结构实现 95%–100% 透气性，长期穿着压缩形变率低于 5%，深度配套各大品牌 OEM 工厂。',
+    route:'在亚洲核心制鞋基地就近设厂，直接向裕元、华利、丰泰等代工厂直供定制鞋垫。',
+    updates:['扩大含回收橡胶与生物基成分的环保再生鞋垫产能，响应品牌碳中和要求。']
+  },
+  {
+    id:'boa', name:'BOA Technology', abbr:'BO', aliases:['BOA旋钮','BOA Fit System','系带系统'],
+    group:'components', topics:['components.fit'],
+    listed:false, exchange:'', ticker:'',
+    scale:'私有科技公司 · 精密旋钮微调锁紧系统开创者',
+    founded:'2001', hq:'美国 · 科罗拉多州丹佛',
+    one:'以微调旋钮与高强轻质系带取代传统鞋带，通过运动生物力学实验室验证，广泛应用于越野跑、骑行与劳保鞋。',
+    flagship:'BOA Fit System（Li2 / PerformFit Wrap 裹足结构）',
+    specs:'实现毫米级单手微调、全天候零松脱，显著提升越野下坡与急转时的足跟锁定与力量传导。',
+    route:'精密机械旋钮专利 + 丹佛生物力学实验室联合品牌共创 PerformFit 包裹鞋面结构。',
+    updates:['与多家越野跑鞋、高尔夫及专业安全鞋品牌深化双旋钮 PerformFit 裹足系统合作。']
+  },
+  {
+    id:'henkel', name:'汉高 · Henkel', abbr:'HKL', aliases:['Henkel','Loctite','水性鞋胶'],
+    group:'components', topics:['components.bond'],
+    listed:true, exchange:'ETR', ticker:'HEN3.DE',
+    scale:'德股上市 · 全球第一大工业与鞋用粘合剂供应商',
+    founded:'1876', hq:'德国 · 杜塞尔多夫',
+    one:'为全球顶级制鞋代工厂提供低 VOC 水性鞋胶与自动化喷涂方案，解决 PEBAX/TPU 等新型中底粘接难题。',
+    flagship:'Loctite / Bonderite 水性聚氨酯鞋用胶粘剂与表面处理剂',
+    specs:'适配超临界发泡等极难粘接的高分子中底，助力代工厂削减溶剂排放并导入机器人自动涂胶。',
+    route:'环保水性胶粘化学配方 + 配合品牌与 OEM 产线实现无溶剂绿色制造。',
+    updates:['持续针对 PEBAX、E-TPU 等新型超临界中底迭代高剥离强度水性粘接方案。']
+  },
+  {
+    id:'yueyuen', name:'裕元集团 · 宝成', abbr:'YY', aliases:['裕元','宝成','Pou Chen','0551','宝胜'],
+    group:'oem', topics:['oem.athletic','oem.rd','retail.china'],
+    listed:true, exchange:'HKEX / TWSE', ticker:'0551.HK / 9904.TW',
+    scale:'全球最大运动及休闲鞋 OEM/ODM 制造商',
+    founded:'1988', hq:'中国香港 / 中国台湾 · 台中',
+    one:'全球规模最大的品牌运动鞋代工霸主，同时旗下宝胜国际（Pou Sheng）运营中国大型运动零售网络。',
+    flagship:'全球跨国制鞋制造网络（越南/印尼/中国）+ 宝胜国际零售平台',
+    specs:'核心客户涵盖 Nike、Adidas、ASICS、New Balance、Salomon 等全球顶级运动品牌；2026年12月获大中华区最佳可持续发展报告奖。',
+    route:'台湾研发中心统筹打样 + 东南亚多国基地分散关税风险 + 制造与零售双平台。',
+    updates:['持续推进“制造+零售”端到端智能平台转型，并获 2026 年大中华区 IR Impact 最佳可持续发展报告荣誉。','与丰泰合计供应 Nike 全球超三分之一鞋履产能。']
+  },
+  {
+    id:'fengtay', name:'丰泰企业 · Feng Tay', abbr:'FT', aliases:['丰泰','9910','Nike核心代工'],
+    group:'oem', topics:['oem.athletic','oem.rd'],
+    listed:true, exchange:'TWSE', ticker:'9910.TW',
+    scale:'台股上市 · Nike 历史最悠久核心代工伙伴（年供超 1 亿双）',
+    founded:'1971', hq:'中国台湾 · 云林',
+    one:'深度绑定 Nike 半个世纪的顶级制鞋大厂，以高难度气垫、乔丹正代与专业跑鞋研发量产能力闻名业界。',
+    flagship:'Nike 高阶气垫鞋 / Jordan / 专业跑步鞋 ODM 研发与量产',
+    specs:'单对 Nike 年供应量突破 1 亿双；2026年5月营收同比强势反弹 +11.7%。',
+    route:'高度聚焦大客户深度协同研发，以台湾总部作为高阶鞋款研发“大脑”，在越南、印尼、印度规模量产。',
+    updates:['2026年5月单月营收同比大增 11.7%，展现核心客户高阶跑鞋与经典线订单复苏韧性。']
+  },
+  {
+    id:'huali', name:'华利集团 · Huali', abbr:'HL', aliases:['华利','中山华利','300979'],
+    group:'oem', topics:['oem.athletic','oem.rd'],
+    listed:true, exchange:'SZSE', ticker:'300979.SZ',
+    scale:'A股上市 · 全球领先运动鞋专业制造商与高成长品牌首选伙伴',
+    founded:'2004', hq:'中国 · 广东中山',
+    one:'深耕越南及印尼的高效率运动鞋制造巨头，以优异盈利能力与快反交付深度绑定 Nike、Deckers（HOKA/UGG）、On 与 New Balance。',
+    flagship:'专业运动鞋、户外靴与休闲鞋大规模 ODM/OEM 产线',
+    specs:'客户结构高度优质且均衡，精准卡位 HOKA、On、New Balance 等高成长挑战者品牌红利。',
+    route:'极致精益制造 + 高成长新兴品牌提前卡位 + 东南亚持续扩产。',
+    updates:['持续受益于 HOKA、On 等新兴跑鞋客户高速扩张，稳居全球盈利能力最强的上市鞋企代工龙头之一。']
+  },
+  {
+    id:'stella', name:'九兴控股 · Stella', abbr:'ST', aliases:['九兴','Stella International','1836'],
+    group:'oem', topics:['oem.luxury','oem.athletic'],
+    listed:true, exchange:'HKEX', ticker:'1836.HK',
+    scale:'港股上市 · 1H2026 营收 $786.7M（出货 2750 万双）',
+    founded:'1982', hq:'中国香港 / 中国台湾',
+    one:'专注奢华时尚鞋履与高端运动鞋的精品代工龙头，兼具欧洲奢侈品牌工艺底蕴与 Nike 等高端运动线产能。',
+    flagship:'高端运动鞋 / 欧洲奢侈品牌鞋履与精品手袋制造',
+    specs:'1H2025 营收 $775.1M（营业利润率 10.9%），1H2026 营收增至 $786.7M、均价提升 1.8%，净现金充裕。',
+    route:'“高端运动 + 奢华时尚”高单价差异化定位 + 越南/印尼新厂扩建与包袋业务延伸。',
+    updates:['2026年持续优化东南亚布局，扩建越南与印尼产能并退出菲律宾工厂，单双平均售价稳步上行。']
+  },
+  {
+    id:'dicks', name:"Dick's Sporting Goods", abbr:'DK', aliases:['迪克体育','DKS','House of Sport'],
+    group:'retail', topics:['retail.omni'],
+    listed:true, exchange:'NYSE', ticker:'DKS',
+    scale:'纽交所上市 · 美国最大全渠道运动用品与鞋履零售商',
+    founded:'1948', hq:'美国 · 宾夕法尼亚州科拉奥波利斯',
+    one:'以体验式超级门店 House of Sport 与全渠道会员体系，成为 Nike、HOKA、On、Brooks 在北美最重要的零售伙伴。',
+    flagship:'House of Sport 体验旗舰店 / 专业跑鞋墙与全渠道即时履约',
+    specs:'北美运动鞋批发核心承接者，高成长跑鞋品牌（On/HOKA）与 Nike 批发回归的双向受益者。',
+    route:'大店体验化升级 + 高粘性体育社群会员 + 数字化库存履约。',
+    updates:['随着 Nike 战略性回调批发渠道以及 HOKA/On 持续扩容，鞋履专区坪效成为核心增长引擎。']
+  },
+  {
+    id:'jdsports', name:'JD Sports', abbr:'JD', aliases:['JD Sports Fashion','英国球鞋零售'],
+    group:'retail', topics:['retail.omni'],
+    listed:true, exchange:'LSE', ticker:'JD.L',
+    scale:'伦交所上市 · 全球运动时尚与球鞋零售巨头',
+    founded:'1981', hq:'英国 · 伯里',
+    one:'被誉为“运动鞋之王”，以强大的年轻潮流客群与独家配色货盘横跨英国、欧洲与北美市场。',
+    flagship:'JD Sports 全球球鞋旗舰店 / 品牌独家配色（Only at JD）',
+    specs:'深度掌握 Nike、Adidas、New Balance、ASICS 等品牌青年潮流鞋履的欧美核心分销权。',
+    route:'跨国并购扩张 + 品牌独家限定配色 + 年轻街头文化定位。',
+    updates:['在全球多品牌运动时尚零售整合中持续巩固欧美青年球鞋消费首选地位。']
+  },
+  {
+    id:'footlocker', name:'Foot Locker', abbr:'FL', aliases:['富乐客','球鞋专卖'],
+    group:'retail', topics:['retail.omni'],
+    listed:true, exchange:'NYSE', ticker:'FL',
+    scale:'纽交所上市 · 全球标志性球鞋文化专卖连锁',
+    founded:'1974', hq:'美国 · 纽约',
+    one:'全球球鞋文化发源地级专卖渠道，正从高度依赖单一巨头转向 Nike、Adidas、New Balance、On、HOKA 多元货盘。',
+    flagship:'Foot Locker / Kids Foot Locker / Champs Sports',
+    specs:'在北美与欧洲拥有广泛购物中心与街铺触点，深度联动篮球与街头球鞋文化。',
+    route:'Lace Up 门店焕新计划 + 拓展非 Nike 高成长品牌货架占比。',
+    updates:['受益于头部品牌重返多品牌批发渠道以及复古慢跑鞋（NB/ASICS/Adidas）需求升温。']
+  },
+  {
+    id:'topsports', name:'滔搏 · Topsports', abbr:'TP', aliases:['滔搏','6110','中国运动零售'],
+    group:'retail', topics:['retail.china','retail.omni'],
+    listed:true, exchange:'HKEX', ticker:'6110.HK',
+    scale:'港股上市 · 中国领先的运动鞋服全渠道零售运营商',
+    founded:'1999', hq:'中国 · 上海',
+    one:'大中华区核心运动零售巨头，正积极从传统大牌代理向 HOKA、Salomon、专业越野跑买手与社群运营升级。',
+    flagship:'全国数千家直营运动门店 / 数字化私域社群 / 新兴户外跑步合作品牌',
+    specs:'长期深耕中国运动零售，具备覆盖一至四线城市的门店运营与会员数字化能力。',
+    route:'传统主力品牌精细化运营 + 引入高景气户外/越野新品牌构建多元矩阵。',
+    updates:['2026年面对大牌线上授权调整，加速拓展 HOKA、越野跑与细分运动生活方式品牌合作。']
+  },
+  {
+    id:'stockx', name:'StockX', abbr:'SX', aliases:['绿叉','球鞋二级市场','转售'],
+    group:'retail', topics:['retail.resale'],
+    listed:false, exchange:'', ticker:'',
+    scale:'全球标志性球鞋鉴定与实时竞价二级交易平台',
+    founded:'2016', hq:'美国 · 底特律',
+    one:'以股票交易所式“出价/要价”撮合机制与全球实物鉴定中心，为限量球鞋建立实时价格发现体系。',
+    flagship:'StockX 球鞋实时竞价平台 / 全球多地实物查验中心',
+    specs:'覆盖 Jordan、Nike Dunk、Adidas Samba、New Balance、ASICS、Salomon 等全球热门鞋款二级流通。',
+    route:'中心化实物真伪查验 + 匿名双边撮合 + 全球跨境履约。',
+    updates:['二级市场热点由单一篮球鞋全面转向复古慢跑（ASICS/NB）、薄底（Adidas）与越野机能（Salomon）鞋款。']
+  }
+];
+
+const RELATIONS = [
+  { id:'r1',  source:'nike',       target:'fengtay',    label:'年供1亿双+', detail:'丰泰是 Nike 历史最悠久的核心代工伙伴之一，单向 Nike 年供应量突破 1 亿双，主攻高阶气垫与 Jordan 鞋款。' },
+  { id:'r2',  source:'nike',       target:'yueyuen',    label:'核心代工', detail:'裕元集团（宝成）为 Nike 全球最大代工伙伴之一，与丰泰合计供应 Nike 全球超三分之一鞋履产能。' },
+  { id:'r3',  source:'nike',       target:'huali',      label:'主力制造', detail:'华利集团为 Nike 核心运动鞋制造商，在越南与印尼产线承接高效率规模订单。' },
+  { id:'r4',  source:'nike',       target:'stella',     label:'高端鞋款', detail:'九兴控股为 Nike 供应高单价、复杂工艺的高端运动鞋履。' },
+  { id:'r5',  source:'adidas',     target:'yueyuen',    label:'全球代工', detail:'裕元集团长期为 Adidas 提供全球运动与休闲鞋 ODM/OEM 制造服务。' },
+  { id:'r6',  source:'adidas',     target:'basf',       label:'Infinergy/Boost', detail:'巴斯夫与 Adidas 联合开创 E-TPU（Infinergy/Boost）爆米花中底时代，彻底改写运动鞋缓震标准。' },
+  { id:'r7',  source:'adidas',     target:'continental',label:'马牌大底', detail:'马牌将汽车轮胎橡胶技术引入 Adidas Adizero 与 Ultraboost 跑鞋大底，显著提升湿地抓地与耐磨性。' },
+  { id:'r8',  source:'deckers',    target:'vibram',     label:'Megagrip联名', detail:'HOKA 越野跑鞋深度搭载 Vibram Megagrip 黄金大底，并联合推出首款可换底凉鞋 Infini Hike TC。' },
+  { id:'r9',  source:'deckers',    target:'huali',      label:'核心代工', detail:'华利集团是 Deckers（HOKA 与 UGG）核心鞋履代工伙伴，深度分享 HOKA 高成长红利。' },
+  { id:'r10', source:'on',         target:'arkema',     label:'Pebax中底', detail:'On Cloudspike 10000m 等顶级竞速鞋采用 Helion 与阿科玛 Pebax 弹性体泡棉组合实现高回弹。' },
+  { id:'r11', source:'on',         target:'huali',      label:'成长伙伴', detail:'华利集团切入瑞士高成长跑鞋品牌 On 供应链，为其提供精密运动鞋制造产能。' },
+  { id:'r12', source:'anta',       target:'salomon',    label:'控股协同', detail:'安踏领衔财团收购 Amer Sports（含 Salomon、始祖鸟），助力 Salomon 在全球及亚太加速放量。' },
+  { id:'r13', source:'salomon',    target:'goretex',    label:'防水科技', detail:'Salomon 越野与户外鞋履广泛搭载 GORE-TEX 防水透湿薄膜，塑造全天候机能口碑。' },
+  { id:'r14', source:'salomon',    target:'yueyuen',    label:'越野制造', detail:'裕元集团作为 Salomon 核心制造伙伴，承接高复杂度户外越野鞋生产。' },
+  { id:'r15', source:'asics',      target:'yueyuen',    label:'专业代工', detail:'裕元集团为 ASICS 生产专业慢跑鞋及运动休闲鞋履，支撑其全球高增长交付。' },
+  { id:'r16', source:'newbalance', target:'yueyuen',    label:'全球代工', detail:'除美英本土工厂外，New Balance 依托裕元集团等亚洲大厂满足全球 $9.2B 规模供应。' },
+  { id:'r17', source:'newbalance', target:'huali',      label:'主力制造', detail:'华利集团服务 New Balance 运动与复古跑鞋产能需求。' },
+  { id:'r18', source:'deckers',    target:'goretex',    label:'户外防水', detail:'HOKA 徒步与全天候越野鞋采用 GORE-TEX 防水膜提升恶劣天气防护能力。' },
+  { id:'r19', source:'salomon',    target:'boa',        label:'精准锁紧', detail:'BOA 旋钮锁紧系统广泛应用于越野跑、滑雪及户外机能鞋，与品牌共研包裹体验。' },
+  { id:'r20', source:'nike',       target:'paiho',      label:'提花与辅料', detail:'台湾百和为 Nike 等国际巨头供应提花鞋面、功能织带与鞋带辅料。' },
+  { id:'r21', source:'adidas',     target:'paiho',      label:'鞋面辅料', detail:'台湾百和深度配套 Adidas 全球鞋厂的织带、鞋带及工程网布需求。' },
+  { id:'r22', source:'nike',       target:'toray',      label:'碳板与纤维', detail:'东丽碳纤维与高端功能纱线支撑顶级竞速跑鞋的轻量化与推进板性能。' },
+  { id:'r23', source:'ortholite',  target:'yueyuen',    label:'鞋垫直供', detail:'OrthoLite 在亚洲制鞋基地就近配套，向裕元等大型代工厂直供定制透气缓震鞋垫。' },
+  { id:'r24', source:'henkel',     target:'yueyuen',    label:'环保粘合', detail:'汉高水性低 VOC 鞋用胶粘剂服务裕元等头部代工厂的绿色自动化贴合产线。' },
+  { id:'r25', source:'nike',       target:'dicks',      label:'北美核心渠道', detail:"Dick's Sporting Goods 是 Nike 北美最重要的全渠道批发零售伙伴之一。" },
+  { id:'r26', source:'deckers',    target:'dicks',      label:'跑鞋扩容', detail:"HOKA 在 Dick's Sporting Goods 体验门店持续扩大专业跑鞋墙陈列。" },
+  { id:'r27', source:'adidas',     target:'jdsports',   label:'欧美潮鞋', detail:'JD Sports 为 Adidas Samba/Gazelle 等年轻潮流鞋款提供欧美核心零售与独家配色渠道。' },
+  { id:'r28', source:'nike',       target:'footlocker', label:'球鞋专卖', detail:'Foot Locker 作为全球标志性球鞋专卖渠道，与 Nike 保持长期核心货盘合作。' },
+  { id:'r29', source:'adidas',     target:'topsports',  label:'大中华零售', detail:'滔搏为中国核心运动零售运营商，承接 Adidas、HOKA 等多品牌线下门店与私域运营。' },
+  { id:'r30', source:'nike',       target:'stockx',     label:'二级定价', detail:'Nike 与 Jordan 限量鞋款长期占据 StockX 全球二级鉴定交易市场的核心成交份额。' }
+];
+
+/* ==================== 2. LOOKUPS & STATE ==================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicById = new Map(TOPICS.map(t => [t.id, t]));
+const companyById = new Map(COMPANIES.map(c => [c.id, c]));
+
+const state = {
+  layout: 'linked',
+  groupId: null,
+  topicId: null,
+  selected: null,
+  query: '',
+  listedOnly: false,
+  compare: [],
+  showTechEdges: true,
+  showRelEdges: true,
+  activeRelation: null,
+  explode: 0.24,
+  flowPlaying: true
+};
+
+const PRIORITY = ['nike','adidas','anta','deckers','on','asics','newbalance','yueyuen','huali','fengtay','arkema','basf','vibram','birkenstock','crocs','salomon'];
+
+function relationsFor(id){ return RELATIONS.filter(r => r.source === id || r.target === id); }
+function peersOf(id){ return new Set(relationsFor(id).flatMap(r => [r.source, r.target])); }
+function listingText(c){ return c.listed ? [c.exchange, c.ticker].filter(Boolean).join(' · ') : c.scale; }
+
+function visibleCompanies(){
+  let list = COMPANIES;
+  if(state.topicId){
+    list = list.filter(c => c.topics.includes(state.topicId));
+  } else if(state.groupId){
+    const gTopics = new Set(TOPICS.filter(t => t.group === state.groupId).map(t => t.id));
+    list = list.filter(c => c.group === state.groupId || c.topics.some(t => gTopics.has(t)));
+  }
+  if(state.listedOnly){
+    list = list.filter(c => c.listed);
+  }
+  if(state.query){
+    const q = state.query.toLowerCase();
+    list = list.filter(c => [
+      c.name, c.one, c.ticker, c.exchange, c.flagship, c.route, c.scale,
+      ...c.aliases,
+      ...c.topics.map(t => topicById.get(t)?.name || '')
+    ].join(' ').toLowerCase().includes(q));
+  }
+  return list;
+}
+
+function logoBadge(c){
+  const col = groupById.get(c.group)?.color || '#59625c';
+  return `<span class="badge-logo" style="border-color:${col}44;color:${col}">${esc(c.abbr)}</span>`;
+}
+
+/* ==================== 3. THREE.JS 3D EXPLODED RUNNING SHOE STAGE ==================== */
+class SneakerAtlasScene {
+  constructor(container){
+    this.container = container;
+    this.hasWebGL = false;
+    this.layers = {};
+    this.layerList = [];
+    this.pickables = [];
+    this.energyDots = [];
+    this.focusedGroups = new Set();
+    this.activeGroup = null;
+    this.explode = state.explode;
+    this.playing = state.flowPlaying;
+    this.clock = 0;
+
+    // Camera spherical orbit state (3/4 heroic sneaker view)
+    this.targetYaw = 0.46;
+    this.targetPitch = 0.24;
+    this.targetDist = 11.8;
+    this.targetLookY = -0.15;
+    this.yaw = this.targetYaw;
+    this.pitch = this.targetPitch;
+    this.dist = this.targetDist;
+    this.lookY = this.targetLookY;
+    this.dragging = false;
+    this.pointerMoved = false;
+    this.lastX = 0;
+    this.lastY = 0;
+
+    // Floating hotspot anchors (base position + explode multiplier)
+    this.anchors = [
+      { id:'brands',     label:'整鞋品牌',   base:[ 0.1,  1.25, 0],   expY: 1.1, off:[ 1.55,  0.48, 0] },
+      { id:'upper',      label:'鞋面与织物', base:[-0.55, 0.72, 0.2], expY: 0.9, off:[-1.35,  0.42, 0] },
+      { id:'components', label:'鞋垫与配件', base:[ 0.35, 0.28, 0.2], expY: 0.45,off:[ 1.65,  0.12, 0] },
+      { id:'midsole',    label:'中底与碳板', base:[-0.1, -0.22, 0.2], expY:-0.25,off:[-1.75, -0.05, 0] },
+      { id:'outsole',    label:'外底与抓地', base:[ 0.2, -0.68, 0.2], expY:-0.85,off:[ 1.65, -0.25, 0] },
+      { id:'oem',        label:'代工与制造', base:[-0.95,-1.22, 0],   expY:-0.95,off:[-1.15, -0.25, 0] },
+      { id:'retail',     label:'渠道与零售', base:[ 1.45,-1.18, 0],   expY:-0.95,off:[ 0.95, -0.28, 0] }
+    ];
+
+    this.init();
+  }
+
+  init(){
+    const loading = $('scene-loading');
+    if(typeof THREE === 'undefined'){
+      this.initFallback2D();
+      loading.classList.add('hidden');
+      return;
+    }
+    try{
+      this.renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.setClearColor(0xf7f7f7, 1);
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      this.container.appendChild(this.renderer.domElement);
+      this.hasWebGL = true;
+    } catch(e){
+      this.initFallback2D();
+      loading.classList.add('hidden');
+      return;
+    }
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0xf7f7f7);
+    this.scene.fog = new THREE.Fog(0xf7f7f7, 13, 24);
+
+    this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    this.raycaster = new THREE.Raycaster();
+
+    // Soft studio lighting
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xd9ddd9, 0.94);
+    this.scene.add(hemi);
+
+    const key = new THREE.DirectionalLight(0xffffff, 0.72);
+    key.position.set(5, 8, 6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.bias = -0.001;
+    this.scene.add(key);
+
+    const fill = new THREE.DirectionalLight(0xeef3f0, 0.42);
+    fill.position.set(-5, 3, -4);
+    this.scene.add(fill);
+
+    // Subtle floor shadow catcher
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 18),
+      new THREE.ShadowMaterial({ opacity: 0.06 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -1.95;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+
+    this.root = new THREE.Group();
+    this.scene.add(this.root);
+
+    this.buildSneaker();
+    this.buildEnergyFlow();
+    this.buildHotspotsDOM();
+    this.bindEvents();
+    this.resize();
+    loading.classList.add('hidden');
+    this.animate();
+  }
+
+  makeMat(hex, opts={}){
+    return new THREE.MeshStandardMaterial({
+      color: new THREE.Color(hex),
+      roughness: opts.roughness ?? 0.52,
+      metalness: opts.metalness ?? 0.08,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: new THREE.Color(opts.emissive || 0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0
+    });
+  }
+
+  addEdges(mesh, color=0x4f5652, opacity=0.22){
+    const edges = new THREE.EdgesGeometry(mesh.geometry, 24);
+    mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color, transparent:true, opacity })));
+  }
+
+  registerLayer(id, baseY, expY, group){
+    group.userData = { groupId:id, baseY, expY };
+    group.position.y = baseY;
+    this.layers[id] = group;
+    this.layerList.push(group);
+    this.root.add(group);
+    group.traverse(obj => {
+      if(obj.isMesh){
+        obj.userData.groupId = id;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        this.pickables.push(obj);
+      }
+    });
+  }
+
+  extrudeProfile(points, depth, bevel=0.06){
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+    for(let i=1;i<points.length;i++) shape.lineTo(points[i][0], points[i][1]);
+    shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth, bevelEnabled:true, bevelThickness:bevel, bevelSize:bevel, bevelSegments:3, curveSegments:16
+    });
+    geo.translate(0, 0, -depth / 2);
+    return geo;
+  }
+
+  buildSneaker(){
+    // 1. OUTSOLE & TRACTION LUGS (y = -0.68)
+    const gOutsole = new THREE.Group();
+    const outsoleGeo = this.extrudeProfile([
+      [-1.78, 0.08], [-1.58, -0.05], [-0.45, -0.09], [0.92, -0.07],
+      [1.68, 0.04],  [1.82, 0.16],   [1.65, 0.18],   [0.90, 0.06],
+      [-0.45, 0.04], [-1.52, 0.09],  [-1.74, 0.16]
+    ], 1.06, 0.04);
+    const outsoleMesh = new THREE.Mesh(outsoleGeo, this.makeMat('#8b6b58', { roughness:0.65 }));
+    this.addEdges(outsoleMesh, 0x573f31, 0.35);
+    gOutsole.add(outsoleMesh);
+    // Traction lugs underneath
+    for(let i=-4;i<=4;i++){
+      const x = i * 0.35;
+      const yOff = Math.abs(i) >= 4 ? -0.03 : -0.12;
+      const lug = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.94), this.makeMat('#6e5140', { roughness:0.7 }));
+      lug.position.set(x, yOff, 0);
+      gOutsole.add(lug);
+    }
+    this.registerLayer('outsole', -0.66, -0.85, gOutsole);
+
+    // 2. MAXIMALIST SUPERCRITICAL MIDSOLE + CARBON PLATE (y = -0.22)
+    const gMidsole = new THREE.Group();
+    const midGeo = this.extrudeProfile([
+      [-1.75, 0.10], [-1.42, -0.14], [-0.35, -0.18], [1.05, -0.14],
+      [1.76, 0.05],  [1.84, 0.24],   [1.20, 0.30],   [0.10, 0.34],
+      [-1.25, 0.42], [-1.72, 0.32]
+    ], 1.12, 0.07);
+    const midMesh = new THREE.Mesh(midGeo, this.makeMat('#e4ecec', { roughness:0.46 }));
+    this.addEdges(midMesh, 0x557a7c, 0.36);
+    gMidsole.add(midMesh);
+
+    // Side cushioning pods (CloudTec / supercritical sculpt detail)
+    for(let i=-2;i<=2;i++){
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.24, 16), this.makeMat('#557a7c', { roughness:0.38 }));
+      pod.rotation.x = Math.PI / 2;
+      pod.position.set(i * 0.46 - 0.1, 0.02, 0);
+      gMidsole.add(pod);
+    }
+
+    // Curved Carbon Fiber Propulsion Plate nestled atop midsole
+    const plateGeo = this.extrudeProfile([
+      [-1.52, 0.38], [-0.45, 0.26], [0.55, 0.18], [1.58, 0.22],
+      [1.62, 0.27],  [0.55, 0.23],  [-0.45, 0.31], [-1.50, 0.43]
+    ], 0.88, 0.015);
+    const plateMesh = new THREE.Mesh(plateGeo, this.makeMat('#2f393b', { roughness:0.25, metalness:0.45 }));
+    this.addEdges(plateMesh, 0x73989a, 0.55);
+    gMidsole.add(plateMesh);
+    this.carbonPlate = plateMesh;
+    this.registerLayer('midsole', -0.22, -0.25, gMidsole);
+
+    // 3. ANATOMICAL INSOLE & BOA DIAL LOCK (y = 0.26)
+    const gComp = new THREE.Group();
+    const insoleGeo = this.extrudeProfile([
+      [-1.48, 0.12], [-0.40, 0.02], [0.85, 0.02], [1.56, 0.08],
+      [1.56, 0.15],  [0.85, 0.09],  [-0.40, 0.09], [-1.46, 0.20]
+    ], 0.90, 0.025);
+    const insoleMesh = new THREE.Mesh(insoleGeo, this.makeMat('#8f758f', { roughness:0.55 }));
+    this.addEdges(insoleMesh, 0x594259, 0.38);
+    gComp.add(insoleMesh);
+
+    // BOA micro-adjust dial + lacing bridges positioned above midfoot
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.09, 20), this.makeMat('#684f68', { roughness:0.3, metalness:0.35 }));
+    dial.position.set(0.05, 0.62, 0.48);
+    dial.rotation.x = Math.PI / 2.2;
+    this.addEdges(dial, 0xd8c8d8, 0.5);
+    gComp.add(dial);
+    for(let i=0;i<3;i++){
+      const lace = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.64), this.makeMat('#7d637d', { roughness:0.45 }));
+      lace.position.set(0.22 + i * 0.24, 0.44 - i * 0.06, 0);
+      lace.rotation.z = -0.35;
+      gComp.add(lace);
+    }
+    this.registerLayer('components', 0.22, 0.45, gComp);
+
+    // 4. AERODYNAMIC ENGINEERED KNIT UPPER SHELL (y = 0.58)
+    const gUpper = new THREE.Group();
+    const upperGeo = this.extrudeProfile([
+      [-1.58, 0.02], [-1.52, 0.88], [-1.18, 0.98], [-0.72, 0.72],
+      [-0.25, 0.90], [0.42, 0.56],  [1.22, 0.34],  [1.68, 0.16],
+      [1.64, 0.00],  [0.85, -0.04], [-0.45, -0.04], [-1.45, 0.00]
+    ], 0.98, 0.09);
+    const upperMesh = new THREE.Mesh(upperGeo, this.makeMat('#69849c', { roughness:0.56 }));
+    this.addEdges(upperMesh, 0x3b5064, 0.34);
+    gUpper.add(upperMesh);
+
+    // Ankle collar opening accent
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.06, 10, 28), this.makeMat('#4c647a', { roughness:0.45 }));
+    collar.rotation.x = Math.PI / 2;
+    collar.rotation.y = 0.2;
+    collar.position.set(-0.92, 0.86, 0);
+    gUpper.add(collar);
+    this.registerLayer('upper', 0.50, 0.90, gUpper);
+
+    // 5. BRAND SILHOUETTE HALO (y = 0.82)
+    const gBrands = new THREE.Group();
+    const swooshArc = new THREE.Mesh(
+      new THREE.TorusGeometry(1.55, 0.024, 10, 64, Math.PI * 1.15),
+      this.makeMat('#5a6f64', { roughness:0.3, metalness:0.2 })
+    );
+    swooshArc.rotation.z = 0.18;
+    swooshArc.rotation.y = 0.22;
+    swooshArc.position.set(0.05, 0.18, 0);
+    gBrands.add(swooshArc);
+    const crest = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), this.makeMat('#5a6f64', { roughness:0.28, metalness:0.25 }));
+    crest.position.set(0.05, 1.38, 0);
+    this.addEdges(crest, 0x2e3b34, 0.5);
+    gBrands.add(crest);
+    this.brandCrest = crest;
+    this.registerLayer('brands', 0.52, 1.05, gBrands);
+
+    // 6. OEM MANUFACTURING MOLD BASE (y = -1.28)
+    const gOem = new THREE.Group();
+    const moldBase = new THREE.Mesh(new THREE.BoxGeometry(3.85, 0.14, 1.75), this.makeMat('#e4dfd4', { roughness:0.65 }));
+    this.addEdges(moldBase, 0x8c7a52, 0.4);
+    gOem.add(moldBase);
+    for(let i=-1;i<=1;i++){
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 1.55), this.makeMat('#8c7a52', { roughness:0.42 }));
+      rail.position.set(i * 1.25, 0.10, 0);
+      gOem.add(rail);
+    }
+    this.registerLayer('oem', -1.26, -1.25, gOem);
+
+    // 7. GLOBAL RETAIL DISTRIBUTION RING (y = -1.26)
+    const gRetail = new THREE.Group();
+    const retailRing = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.03, 10, 72), this.makeMat('#7a7068', { roughness:0.42 }));
+    retailRing.rotation.x = Math.PI / 2;
+    gRetail.add(retailRing);
+    for(let i=0;i<6;i++){
+      const a = (i / 6) * Math.PI * 2;
+      const store = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.18), this.makeMat('#7a7068', { roughness:0.4 }));
+      store.position.set(Math.cos(a) * 2.38, 0.08, Math.sin(a) * 2.38);
+      gRetail.add(store);
+    }
+    this.retailGroup = gRetail;
+    this.registerLayer('retail', -1.26, -1.25, gRetail);
+  }
+
+  buildEnergyFlow(){
+    // Rising cushioning energy-return particles under the sole
+    const geo = new THREE.SphereGeometry(0.048, 10, 10);
+    const mat = new THREE.MeshBasicMaterial({ color:0x557a7c });
+    for(let i=0;i<14;i++){
+      const dot = new THREE.Mesh(geo, mat);
+      dot.userData = {
+        t: i / 14,
+        x: -1.2 + (i % 7) * 0.42,
+        z: ((i % 3) - 1) * 0.34,
+        speed: 0.24 + (i % 3) * 0.04
+      };
+      this.root.add(dot);
+      this.energyDots.push(dot);
+    }
+  }
+
+  buildHotspotsDOM(){
+    const host = $('hotspots');
+    const svg = $('hotspot-lines');
+    host.innerHTML = this.anchors.map(a =>
+      `<button type="button" class="hotspot" data-hotspot="${a.id}">${esc(a.label)}</button>`
+    ).join('');
+    svg.innerHTML = this.anchors.map(a =>
+      `<line data-line="${a.id}" x1="0" y1="0" x2="0" y2="0"></line>`
+    ).join('');
+    host.querySelectorAll('.hotspot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const gid = btn.dataset.hotspot;
+        selectGroup(state.groupId === gid ? null : gid);
+      });
+    });
+  }
+
+  bindEvents(){
+    const el = this.renderer.domElement;
+    el.addEventListener('pointerdown', e => {
+      this.dragging = true;
+      this.pointerMoved = false;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e => {
+      if(!this.dragging) return;
+      const dx = e.clientX - this.lastX;
+      const dy = e.clientY - this.lastY;
+      if(Math.abs(dx) > 2 || Math.abs(dy) > 2) this.pointerMoved = true;
+      this.targetYaw -= dx * 0.008;
+      this.targetPitch = Math.max(-0.35, Math.min(1.05, this.targetPitch + dy * 0.007));
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+    });
+    el.addEventListener('pointerup', e => {
+      this.dragging = false;
+      if(!this.pointerMoved){
+        const rect = el.getBoundingClientRect();
+        const mouse = new THREE.Vector2(
+          ((e.clientX - rect.left) / rect.width) * 2 - 1,
+          -((e.clientY - rect.top) / rect.height) * 2 + 1
+        );
+        this.raycaster.setFromCamera(mouse, this.camera);
+        const hits = this.raycaster.intersectObjects(this.pickables, false);
+        if(hits.length){
+          const gid = hits[0].object.userData.groupId;
+          if(gid) selectGroup(state.groupId === gid ? null : gid);
+        }
+      }
+    });
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.targetDist = Math.max(5.5, Math.min(13.5, this.targetDist + e.deltaY * 0.004));
+    }, { passive:false });
+    window.addEventListener('resize', () => this.resize());
+  }
+
+  resize(){
+    if(!this.hasWebGL) return;
+    const rect = this.container.getBoundingClientRect();
+    const w = Math.max(100, rect.width);
+    const h = Math.max(100, rect.height);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+  }
+
+  setExplode(val){ this.explode = val; }
+  setPlaying(val){ this.playing = val; }
+
+  resetView(){
+    this.targetYaw = 0.46;
+    this.targetPitch = 0.24;
+    this.targetDist = 11.8;
+    this.targetLookY = -0.15;
+  }
+
+  frontView(){
+    this.targetYaw = 0.0;
+    this.targetPitch = 0.12;
+    this.targetDist = 11.2;
+    this.targetLookY = -0.15;
+  }
+
+  focusGroup(gid, companyGroups=null){
+    this.activeGroup = gid;
+    this.focusedGroups = new Set(companyGroups || (gid ? [gid] : []));
+    const hasFocus = this.focusedGroups.size > 0;
+
+    if(gid && this.layers[gid]){
+      const ly = this.layers[gid].userData.baseY + this.layers[gid].userData.expY * this.explode * 0.7;
+      this.targetLookY = ly * 0.55;
+      this.targetDist = 9.2;
+    } else if(!hasFocus){
+      this.targetLookY = -0.15;
+      this.targetDist = 11.8;
+    }
+
+    if(this.hasWebGL){
+      this.layerList.forEach(layer => {
+        const id = layer.userData.groupId;
+        const active = !hasFocus || this.focusedGroups.has(id);
+        layer.traverse(obj => {
+          if(obj.isMesh && obj.material){
+            obj.material.transparent = !active || obj.material.opacity < 1;
+            obj.material.opacity = active ? 0.96 : 0.22;
+            if(obj.material.emissive){
+              obj.material.emissiveIntensity = (hasFocus && this.focusedGroups.has(id)) ? 0.16 : 0;
+              if(hasFocus && this.focusedGroups.has(id)){
+                obj.material.emissive.set(groupById.get(id)?.color || '#59625c');
+              }
+            }
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('#hotspots .hotspot').forEach(btn => {
+      const id = btn.dataset.hotspot;
+      btn.classList.toggle('highlighted', this.focusedGroups.has(id));
+      btn.classList.toggle('dimmed', hasFocus && !this.focusedGroups.has(id));
+    });
+    document.querySelectorAll('#hotspot-lines line').forEach(ln => {
+      ln.classList.toggle('active', this.focusedGroups.has(ln.dataset.line));
+    });
+  }
+
+  updateHotspotPositions(){
+    if(!this.hasWebGL) return;
+    const rect = this.container.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if(w < 50 || h < 50) return;
+
+    this.anchors.forEach(a => {
+      const yPos = a.base[1] + a.expY * this.explode * 0.85;
+      const p3 = new THREE.Vector3(a.base[0], yPos, a.base[2]);
+      const pEnd = new THREE.Vector3(a.base[0] + a.off[0] * 0.68, yPos + a.off[1], a.base[2] + a.off[2]);
+      p3.project(this.camera);
+      pEnd.project(this.camera);
+
+      const x1 = (p3.x * 0.5 + 0.5) * w;
+      const y1 = (-p3.y * 0.5 + 0.5) * h;
+      const x2 = Math.max(58, Math.min(w - 58, (pEnd.x * 0.5 + 0.5) * w));
+      const y2 = Math.max(82, Math.min(h - 90, (-pEnd.y * 0.5 + 0.5) * h));
+
+      const btn = document.querySelector(`#hotspots [data-hotspot="${a.id}"]`);
+      const ln = document.querySelector(`#hotspot-lines [data-line="${a.id}"]`);
+      if(btn){
+        btn.style.left = `${x2.toFixed(1)}px`;
+        btn.style.top = `${y2.toFixed(1)}px`;
+      }
+      if(ln){
+        ln.setAttribute('x1', x1.toFixed(1));
+        ln.setAttribute('y1', y1.toFixed(1));
+        ln.setAttribute('x2', x2.toFixed(1));
+        ln.setAttribute('y2', y2.toFixed(1));
+      }
+    });
+  }
+
+  animate(){
+    if(!this.hasWebGL) return;
+    requestAnimationFrame(() => this.animate());
+    this.clock += 0.016;
+
+    this.yaw += (this.targetYaw - this.yaw) * 0.1;
+    this.pitch += (this.targetPitch - this.pitch) * 0.1;
+    this.dist += (this.targetDist - this.dist) * 0.1;
+    this.lookY += (this.targetLookY - this.lookY) * 0.1;
+
+    if(!this.dragging && this.playing){
+      this.targetYaw += 0.0014;
+    }
+
+    this.camera.position.set(
+      Math.sin(this.yaw) * Math.cos(this.pitch) * this.dist,
+      this.lookY + Math.sin(this.pitch) * this.dist,
+      Math.cos(this.yaw) * Math.cos(this.pitch) * this.dist
+    );
+    this.camera.lookAt(0, this.lookY, 0);
+
+    // Explode & gentle gait cushioning wave
+    const pulse = this.playing ? Math.sin(this.clock * 2.2) * 0.045 : 0;
+    this.layerList.forEach(layer => {
+      const id = layer.userData.groupId;
+      const bounce = (id === 'oem' || id === 'retail') ? 0 : pulse * (id === 'upper' || id === 'brands' ? 1.2 : 0.7);
+      const targetY = layer.userData.baseY + layer.userData.expY * this.explode * 0.85 + bounce;
+      layer.position.y += (targetY - layer.position.y) * 0.14;
+    });
+
+    if(this.carbonPlate){
+      this.carbonPlate.position.y = this.explode * 0.24;
+    }
+    if(this.playing){
+      if(this.brandCrest) this.brandCrest.rotation.y += 0.012;
+      if(this.retailGroup) this.retailGroup.rotation.y += 0.0025;
+      this.energyDots.forEach(dot => {
+        dot.visible = true;
+        dot.userData.t = (dot.userData.t + dot.userData.speed * 0.016) % 1;
+        const y = -0.85 + dot.userData.t * (1.85 + this.explode * 0.9);
+        dot.position.set(dot.userData.x, y, dot.userData.z);
+      });
+    } else {
+      this.energyDots.forEach(dot => { dot.visible = false; });
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateHotspotPositions();
+  }
+
+  initFallback2D(){
+    this.container.innerHTML = `<svg viewBox="0 0 360 480" style="width:100%;height:100%;display:block">
+      ${[
+        {id:'brands',     y:75,  w:190, label:'整鞋品牌',   c:'#5a6f64'},
+        {id:'upper',      y:135, w:220, label:'鞋面与织物', c:'#58728a'},
+        {id:'components', y:195, w:215, label:'鞋垫与配件', c:'#7d637d'},
+        {id:'midsole',    y:255, w:245, label:'中底与碳板', c:'#557a7c'},
+        {id:'outsole',    y:315, w:255, label:'外底与抓地', c:'#8b6b58'},
+        {id:'oem',        y:375, w:265, label:'代工与制造', c:'#8c7a52'},
+        {id:'retail',     y:430, w:265, label:'渠道与零售', c:'#7a7068'}
+      ].map(r => `<g style="cursor:pointer" data-fallback-layer="${r.id}">
+        <rect x="${180 - r.w/2}" y="${r.y - 20}" width="${r.w}" height="38" rx="6" fill="${r.c}" opacity="0.9"></rect>
+        <text x="180" y="${r.y + 4}" text-anchor="middle" fill="#fff" font-size="12" font-family="PingFang SC,Microsoft YaHei,sans-serif">${r.label}</text>
+      </g>`).join('')}
+    </svg>`;
+    this.container.querySelectorAll('[data-fallback-layer]').forEach(el => {
+      el.addEventListener('click', () => {
+        const gid = el.dataset.fallbackLayer;
+        selectGroup(state.groupId === gid ? null : gid);
+      });
+    });
+  }
+}
+
+/* ==================== 4. SVG ECOSYSTEM NETWORK GRAPH ==================== */
+class FootwearNetworkGraph {
+  constructor(host){
+    this.host = host;
+    this.svgNS = 'http://www.w3.org/2000/svg';
+    this.vb = { x:-550, y:-440, w:1100, h:870 };
+    this.defaultVB = { ...this.vb };
+    this.panning = false;
+    this.lastPt = { x:0, y:0 };
+
+    this.hubPos = {
+      brands:     { x:   0, y:-215 },
+      upper:      { x:-325, y:-105 },
+      midsole:    { x: 325, y:-115 },
+      outsole:    { x:-345, y: 115 },
+      components: { x: 340, y: 110 },
+      oem:        { x:-165, y: 265 },
+      retail:     { x: 185, y: 265 }
+    };
+
+    this.nodePos = {};
+    this.computeLayout();
+    this.renderBase();
+    this.bindInteractions();
+  }
+
+  computeLayout(){
+    const byGroup = {};
+    GROUPS.forEach(g => { byGroup[g.id] = []; });
+    COMPANIES.forEach(c => byGroup[c.group].push(c));
+
+    // Custom clean radial placement for 13 brands (2 concentric rings) & 6 other groups
+    const brandList = byGroup.brands;
+    brandList.forEach((c, i) => {
+      const inner = i < 6;
+      const idx = inner ? i : i - 6;
+      const total = inner ? 6 : brandList.length - 6;
+      const startA = inner ? -Math.PI * 0.92 : -Math.PI * 0.98;
+      const span = inner ? Math.PI * 1.84 : Math.PI * 1.96;
+      const a = startA + (idx / total) * span;
+      const rx = inner ? 128 : 198;
+      const ry = inner ? 92 : 148;
+      this.nodePos[c.id] = {
+        x: this.hubPos.brands.x + Math.cos(a) * rx,
+        y: this.hubPos.brands.y + Math.sin(a) * ry
+      };
+    });
+
+    const otherAngles = {
+      upper:      [-2.35, -1.4, 2.35],
+      midsole:    [-1.15, 0.35],
+      outsole:    [-2.25, 2.35],
+      components: [-0.95, 0.05, 1.05],
+      oem:        [-2.55, 2.7, 1.85, 0.9],
+      retail:     [-0.55, 0.28, 1.12, 1.95, 2.68]
+    };
+
+    GROUPS.filter(g => g.id !== 'brands').forEach(g => {
+      const list = byGroup[g.id];
+      const hub = this.hubPos[g.id];
+      const angles = otherAngles[g.id] || [];
+      list.forEach((c, i) => {
+        const a = angles[i] !== undefined ? angles[i] : (i / list.length) * Math.PI * 2;
+        const r = list.length >= 5 ? (i % 2 === 0 ? 105 : 132) : 106;
+        this.nodePos[c.id] = {
+          x: hub.x + Math.cos(a) * r,
+          y: hub.y + Math.sin(a) * r
+        };
+      });
+    });
+  }
+
+  el(tag, attrs={}){
+    const n = document.createElementNS(this.svgNS, tag);
+    Object.entries(attrs).forEach(([k,v]) => n.setAttribute(k, v));
+    return n;
+  }
+
+  renderBase(){
+    this.host.innerHTML = '';
+    this.svg = this.el('svg', { class:'company-network', viewBox:`${this.vb.x} ${this.vb.y} ${this.vb.w} ${this.vb.h}` });
+
+    this.gTech = this.el('g', { id:'g-tech' });
+    this.gRel  = this.el('g', { id:'g-rel' });
+    this.gHubs = this.el('g', { id:'g-hubs' });
+    this.gNodes= this.el('g', { id:'g-nodes' });
+    this.svg.append(this.gTech, this.gRel, this.gHubs, this.gNodes);
+
+    // 1. Technical links
+    COMPANIES.forEach(c => {
+      const p = this.nodePos[c.id];
+      const linkedGroups = new Set([c.group, ...c.topics.map(t => topicById.get(t)?.group).filter(Boolean)]);
+      linkedGroups.forEach(gid => {
+        const h = this.hubPos[gid];
+        const col = groupById.get(gid)?.color || '#888';
+        this.gTech.appendChild(this.el('line', {
+          class:'technical-link',
+          x1:p.x.toFixed(1), y1:p.y.toFixed(1),
+          x2:h.x.toFixed(1), y2:h.y.toFixed(1),
+          stroke:col, 'data-company':c.id, 'data-group':gid
+        }));
+      });
+    });
+
+    // 2. Relationship edges
+    RELATIONS.forEach(r => {
+      const a = this.nodePos[r.source], b = this.nodePos[r.target];
+      if(!a || !b) return;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const bend = Math.min(46, len * 0.15);
+      const cx = mx - (dy / len) * bend, cy = my + (dx / len) * bend;
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      const col = groupById.get(companyById.get(r.source)?.group)?.color || '#7d8580';
+
+      const g = this.el('g', {
+        class:'relationship hide-label',
+        'data-rel':r.id, 'data-source':r.source, 'data-target':r.target,
+        style:`--edge-color:${col}`
+      });
+      g.appendChild(this.el('path', { d }));
+      g.appendChild(this.el('path', { d, class:'edge-hit' }));
+      const tx = 0.25*a.x + 0.5*cx + 0.25*b.x;
+      const ty = 0.25*a.y + 0.5*cy + 0.25*b.y;
+      const label = this.el('text', { x:tx.toFixed(1), y:(ty - 3).toFixed(1) });
+      label.textContent = r.label;
+      g.appendChild(label);
+      g.addEventListener('click', e => { e.stopPropagation(); showRelationPopover(r); });
+      this.gRel.appendChild(g);
+    });
+
+    // 3. Hubs
+    GROUPS.forEach(g => {
+      const p = this.hubPos[g.id];
+      const count = COMPANIES.filter(c => c.group === g.id).length;
+      const hub = this.el('g', { class:'network-hub', 'data-hub':g.id, transform:`translate(${p.x},${p.y})` });
+      hub.appendChild(this.el('rect', { x:-50, y:-21, width:100, height:42, rx:7, fill:g.color }));
+      const t1 = this.el('text', { x:0, y:-2 }); t1.textContent = g.name;
+      const t2 = this.el('text', { x:0, y:14, class:'hub-count' }); t2.textContent = `${count} 家核心`;
+      hub.append(t1, t2);
+      hub.addEventListener('click', e => {
+        e.stopPropagation();
+        selectGroup(state.groupId === g.id ? null : g.id);
+      });
+      this.gHubs.appendChild(hub);
+    });
+
+    // 4. Company nodes
+    COMPANIES.forEach(c => {
+      const p = this.nodePos[c.id];
+      const col = groupById.get(c.group)?.color || '#59625c';
+      const node = this.el('g', { class:'company-node', 'data-node':c.id, transform:`translate(${p.x},${p.y})` });
+      node.appendChild(this.el('circle', { class:'node-halo', r:21, stroke:col }));
+      node.appendChild(this.el('rect', { class:'node-card', x:-16, y:-16, width:32, height:32, rx:7 }));
+      const abbr = this.el('text', { class:'node-initial', x:0, y:4, style:`fill:${col}` });
+      abbr.textContent = c.abbr;
+      const name = this.el('text', { class:'node-name', x:0, y:29 });
+      name.textContent = c.name.split(' · ')[0];
+      node.append(abbr, name);
+      if(c.listed) node.appendChild(this.el('circle', { class:'listed-dot', cx:13, cy:-13, r:3.8 }));
+      node.addEventListener('click', e => { e.stopPropagation(); selectCompany(c.id); });
+      this.gNodes.appendChild(node);
+    });
+
+    this.host.appendChild(this.svg);
+  }
+
+  bindInteractions(){
+    this.svg.addEventListener('pointerdown', e => {
+      if(e.target.closest('.company-node') || e.target.closest('.network-hub') || e.target.closest('.relationship')) return;
+      this.panning = true;
+      this.lastPt = { x:e.clientX, y:e.clientY };
+      this.svg.setPointerCapture(e.pointerId);
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if(!this.panning) return;
+      const rect = this.svg.getBoundingClientRect();
+      this.vb.x -= (e.clientX - this.lastPt.x) * (this.vb.w / Math.max(1, rect.width));
+      this.vb.y -= (e.clientY - this.lastPt.y) * (this.vb.h / Math.max(1, rect.height));
+      this.lastPt = { x:e.clientX, y:e.clientY };
+      this.applyVB();
+    });
+    this.svg.addEventListener('pointerup', () => { this.panning = false; });
+    this.svg.addEventListener('click', () => {
+      $('relation-popover').classList.add('hidden');
+      state.activeRelation = null;
+      this.update();
+    });
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY > 0 ? 1.12 : 0.89);
+    }, { passive:false });
+  }
+
+  applyVB(){ this.svg.setAttribute('viewBox', `${this.vb.x.toFixed(1)} ${this.vb.y.toFixed(1)} ${this.vb.w.toFixed(1)} ${this.vb.h.toFixed(1)}`); }
+  zoom(factor){
+    const nw = Math.max(360, Math.min(1800, this.vb.w * factor));
+    const nh = Math.max(280, Math.min(1400, this.vb.h * factor));
+    this.vb.x += (this.vb.w - nw) / 2;
+    this.vb.y += (this.vb.h - nh) / 2;
+    this.vb.w = nw; this.vb.h = nh;
+    this.applyVB();
+  }
+  fit(){ this.vb = { ...this.defaultVB }; this.applyVB(); }
+
+  update(){
+    const vis = visibleCompanies();
+    const visSet = new Set(vis.map(c => c.id));
+    const sel = state.selected;
+    const selPeers = sel ? peersOf(sel) : new Set();
+    const isFiltering = !!(sel || state.groupId || state.topicId || state.query || state.listedOnly);
+
+    this.gTech.classList.toggle('off', !state.showTechEdges);
+    this.gRel.classList.toggle('off', !state.showRelEdges);
+
+    this.gHubs.querySelectorAll('.network-hub').forEach(h => {
+      h.classList.toggle('active', state.groupId === h.dataset.hub);
+    });
+    this.gNodes.querySelectorAll('.company-node').forEach(n => {
+      const id = n.dataset.node;
+      const isSel = sel === id;
+      const isNeighbor = sel && selPeers.has(id) && !isSel;
+      const active = sel ? (isSel || isNeighbor) : (!isFiltering || visSet.has(id));
+      n.classList.toggle('selected', isSel);
+      n.classList.toggle('neighbor', !!isNeighbor);
+      n.classList.toggle('dim', !active);
+    });
+    this.gTech.querySelectorAll('.technical-link').forEach(l => {
+      const cid = l.dataset.company, gid = l.dataset.group;
+      const rel = sel ? cid === sel : (state.groupId ? gid === state.groupId && visSet.has(cid) : false);
+      const dim = isFiltering && !rel && !(visSet.has(cid) && !sel);
+      l.classList.toggle('related', rel);
+      l.classList.toggle('dim', dim);
+    });
+    this.gRel.querySelectorAll('.relationship').forEach(g => {
+      const s = g.dataset.source, t = g.dataset.target, rid = g.dataset.rel;
+      const isAct = state.activeRelation === rid || (sel && (s === sel || t === sel));
+      const bothVis = visSet.has(s) && visSet.has(t);
+      const dim = sel ? !isAct : (isFiltering && !bothVis);
+      g.classList.toggle('active', !!isAct);
+      g.classList.toggle('dim', !!dim);
+      g.classList.toggle('hide-label', !isAct);
+    });
+  }
+}
+
+/* ==================== 5. UI RENDERING & SYNC ==================== */
+let scene3D, netGraph;
+
+function renderGroupBar(){
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button type="button" role="tab" data-group="${g.id}" aria-pressed="${state.groupId === g.id}" style="--group-color:${g.color}">${esc(g.name)}</button>`
+  ).join('');
+  $('group-list').querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const gid = btn.dataset.group;
+      selectGroup(state.groupId === gid ? null : gid);
+    });
+  });
+}
+
+function renderCompanyCard(c){
+  return `<button type="button" class="company ${state.selected === c.id ? 'active' : ''}" data-company="${esc(c.id)}">
+    ${logoBadge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      <small class="ticker">${esc(listingText(c))}</small>
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0,3).map(t => topicById.get(t)?.name || t).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`;
+}
+
+function renderCompanyDetail(c){
+  const rels = relationsFor(c.id);
+  const inCompare = state.compare.includes(c.id);
+  return `
+    <div class="company-hero">
+      ${logoBadge(c)}
+      <div>
+        <h2>${esc(c.name)}</h2>
+        <small>${esc(listingText(c))}</small>
+      </div>
+    </div>
+    <p class="company-one">${esc(c.one)}</p>
+    <div class="flagship-box">
+      <div class="fb-label">FLAGSHIP PRODUCTS & TECH</div>
+      <div class="fb-models">${esc(c.flagship)}</div>
+      <div class="fb-specs">${esc(c.specs)}</div>
+    </div>
+    <div class="capabilities">
+      ${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicById.get(t)?.name || t)} ↗</button>`).join('')}
+    </div>
+    <p class="route-copy">${esc(c.route)}</p>
+    <div class="company-actions">
+      <button type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+      <button type="button" data-compare="${esc(c.id)}">${inCompare ? '已加入比较 ✓' : '加入比较'}</button>
+    </div>
+    ${rels.length ? `<div class="relationship-list">
+      <h3>产业链上下游连接（${rels.length}）</h3>
+      ${rels.map(r => {
+        const other = companyById.get(r.source === c.id ? r.target : r.source);
+        return `<div class="relation-card">
+          <button type="button" data-company="${esc(other.id)}">
+            ${logoBadge(other)}
+            <strong>${esc(other.name)}</strong>
+            <span>${esc(r.label)}</span>
+          </button>
+          <p>${esc(r.detail)}</p>
+        </div>`;
+      }).join('')}
+    </div>` : ''}
+  `;
+}
+
+function showRelationPopover(r){
+  state.activeRelation = r.id;
+  const a = companyById.get(r.source), b = companyById.get(r.target);
+  const pop = $('relation-popover');
+  pop.innerHTML = `
+    <div class="pop-head">
+      <span class="pop-title">${esc(a.name)} ↔ ${esc(b.name)}</span>
+      <span class="pop-tag">${esc(r.label)}</span>
+      <button type="button" class="popover-close" id="pop-close" aria-label="关闭关系说明">×</button>
+    </div>
+    <p>${esc(r.detail)}</p>
+    <div class="pop-actions">
+      <button type="button" data-jump="${esc(a.id)}">查看 ${esc(a.name)} ↗</button>
+      <button type="button" data-jump="${esc(b.id)}">查看 ${esc(b.name)} ↗</button>
+    </div>
+  `;
+  pop.classList.remove('hidden');
+  $('pop-close').addEventListener('click', () => {
+    pop.classList.add('hidden');
+    state.activeRelation = null;
+    netGraph.update();
+  });
+  pop.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pop.classList.add('hidden');
+      state.activeRelation = null;
+      selectCompany(btn.dataset.jump);
+    });
+  });
+  netGraph.update();
+}
+
+function openProfileDialog(cid){
+  const c = companyById.get(cid);
+  if(!c) return;
+  const rels = relationsFor(c.id);
+  $('dialog-title').textContent = `FOOTWEAR ATLAS / ${c.name}`;
+  $('dialog-content').innerHTML = `
+    <div class="profile">
+      <div class="company-hero" style="margin-top:0">
+        ${logoBadge(c)}
+        <div>
+          <h1>${esc(c.name)}</h1>
+          <small>${esc(groupById.get(c.group)?.name || '')} · ${esc(listingText(c))}</small>
+        </div>
+      </div>
+      <p style="font-size:14.5px;color:#333;margin-top:10px">${esc(c.one)}</p>
+      <section>
+        <h2>企业档案与核心产品</h2>
+        <table>
+          <tr><td>产业链位置</td><td>${esc(groupById.get(c.group)?.name || '')}（${esc(c.topics.map(t => topicById.get(t)?.name).join(' / '))}）</td></tr>
+          <tr><td>成立 / 总部</td><td>${esc(c.founded)} · ${esc(c.hq)}</td></tr>
+          <tr><td>体量 / 代码</td><td>${esc(c.scale)} ${c.ticker ? `(${esc(c.exchange)}: ${esc(c.ticker)})` : ''}</td></tr>
+          <tr><td>代表产品/技术</td><td><strong>${esc(c.flagship)}</strong></td></tr>
+          <tr><td>关键数据</td><td>${esc(c.specs)}</td></tr>
+          <tr><td>核心护城河</td><td>${esc(c.route)}</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>2025–2026 关键动态</h2>
+        <ul>${c.updates.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
+      </section>
+      ${rels.length ? `<section>
+        <h2>上下游合作关系（${rels.length}）</h2>
+        <ul>${rels.map(r => {
+          const other = companyById.get(r.source === c.id ? r.target : r.source);
+          return `<li><strong>${esc(other.name)}（${esc(r.label)}）</strong>：${esc(r.detail)}</li>`;
+        }).join('')}</ul>
+      </section>` : ''}
+    </div>
+  `;
+  $('company-dialog').showModal();
+}
+
+function openCompareDialog(){
+  const items = state.compare.map(id => companyById.get(id)).filter(Boolean);
+  if(!items.length) return;
+  $('dialog-title').textContent = `FOOTWEAR ATLAS / 企业对比（${items.length} 家）`;
+  $('dialog-content').innerHTML = `
+    <div class="comparison">
+      ${items.map(c => `<section>
+        <div class="company-hero" style="margin:0 0 10px">
+          ${logoBadge(c)}
+          <div>
+            <h2 style="margin:0;font-size:17px">${esc(c.name)}</h2>
+            <small>${esc(groupById.get(c.group)?.name || '')}</small>
+          </div>
+        </div>
+        <div class="comp-row"><div class="comp-label">体量 / 上市状态</div><div class="comp-val">${esc(c.scale)}</div></div>
+        <div class="comp-row"><div class="comp-label">代表产品与技术</div><div class="comp-val"><strong>${esc(c.flagship)}</strong></div></div>
+        <div class="comp-row"><div class="comp-label">关键财务与参数</div><div class="comp-val">${esc(c.specs)}</div></div>
+        <div class="comp-row"><div class="comp-label">商业模式与壁垒</div><div class="comp-val">${esc(c.route)}</div></div>
+        <div class="comp-row"><div class="comp-label">覆盖环节</div><div class="comp-val">${esc(c.topics.map(t => topicById.get(t)?.name).join(' · '))}</div></div>
+      </section>`).join('')}
+    </div>
+  `;
+  $('company-dialog').showModal();
+}
+
+function toggleCompare(cid){
+  const idx = state.compare.indexOf(cid);
+  if(idx >= 0) state.compare.splice(idx, 1);
+  else {
+    if(state.compare.length >= 3) state.compare.shift();
+    state.compare.push(cid);
+  }
+  updateAll();
+}
+
+function updateAll(){
+  renderGroupBar();
+  const list = visibleCompanies();
+  const active = state.selected ? companyById.get(state.selected) : null;
+  const activeGroup = state.groupId ? groupById.get(state.groupId) : null;
+  const activeTopic = state.topicId ? topicById.get(state.topicId) : null;
+
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${GROUPS.length} 大环节 · ${TOPICS.length} 个技术点`;
+
+  $('network-title').textContent = active
+    ? `${active.name}的鞋业连接`
+    : activeTopic
+      ? `${activeTopic.name} · 公司图谱`
+      : activeGroup
+        ? `${activeGroup.name} · 公司图谱`
+        : '一双跑鞋，连接整个产业';
+  $('network-subtitle').textContent = active
+    ? `${active.topics.map(t => topicById.get(t)?.name).join(' · ')} / ${listingText(active)}`
+    : `${list.length} 家公司 · 点击节点查看材料、代工与渠道连接`;
+
+  $('configuration-label').textContent = active
+    ? `聚焦：${active.name}`
+    : activeTopic
+      ? `${activeGroup?.name || ''} · ${activeTopic.name}`
+      : activeGroup
+        ? `部位：${activeGroup.name}`
+        : '超临界中底 · 碳板 · 编织鞋面';
+
+  $('readouts').textContent = active
+    ? `${active.topics.length} TOPICS · ${relationsFor(active.id).length} LINKS`
+    : activeGroup
+      ? `${activeGroup.name} · ${list.length} COMPANIES`
+      : `5 LAYERS · ${state.flowPlaying ? 'CUSHION FLOW' : 'PAUSED'}`;
+
+  if(active){
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(groupById.get(active.group)?.name || '鞋业公司')}</div>`;
+  } else if(activeTopic){
+    $('selection-info').innerHTML = `
+      <div class="eyebrow">TECHNOLOGY / ${esc(activeGroup?.name || '')}</div>
+      <h2>${esc(activeTopic.name)}</h2>
+      <p>${esc(activeTopic.characteristic)}</p>
+      <p style="font-size:12px;color:#78807b"><strong>输入：</strong>${esc(activeTopic.input)}<br><strong>输出：</strong>${esc(activeTopic.output)}</p>
+    `;
+  } else if(activeGroup){
+    $('selection-info').innerHTML = `
+      <div class="eyebrow">SHOE LAYER / ${esc(activeGroup.id.toUpperCase())}</div>
+      <h2>${esc(activeGroup.name)}</h2>
+      <p>${esc(activeGroup.desc)}</p>
+    `;
+  } else {
+    $('selection-info').innerHTML = `
+      <div class="eyebrow">EXPLORE THE FOOTWEAR CHAIN</div>
+      <h2>公司做什么，连接谁？</h2>
+      <p>从一双跑鞋的鞋面、中底、外底与制造基地出发，沿材料、代工与零售关系探索全球鞋业版图。</p>
+    `;
+  }
+
+  const groupTopics = state.groupId ? TOPICS.filter(t => t.group === state.groupId) : [];
+  $('topic-tabs').innerHTML = groupTopics.map(t =>
+    `<button type="button" data-topic="${esc(t.id)}" aria-pressed="${state.topicId === t.id}">${esc(t.name)}</button>`
+  ).join('');
+  $('topic-tabs').querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tid = btn.dataset.topic;
+      selectTopic(state.topicId === tid ? null : tid);
+    });
+  });
+
+  $('company-detail').innerHTML = active ? renderCompanyDetail(active) : '';
+  $('company-detail').querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => selectTopic(btn.dataset.topic));
+  });
+  $('company-detail').querySelectorAll('[data-profile]').forEach(btn => {
+    btn.addEventListener('click', () => openProfileDialog(btn.dataset.profile));
+  });
+  $('company-detail').querySelectorAll('[data-compare]').forEach(btn => {
+    btn.addEventListener('click', () => toggleCompare(btn.dataset.compare));
+  });
+  $('company-detail').querySelectorAll('[data-company]').forEach(btn => {
+    btn.addEventListener('click', () => selectCompany(btn.dataset.company));
+  });
+
+  let listToShow = [...list];
+  if(active){
+    const pSet = peersOf(active.id);
+    listToShow = COMPANIES.filter(c => c.id !== active.id && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a,b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else if(!state.groupId && !state.topicId && !state.query){
+    listToShow.sort((a,b) => {
+      const ia = PRIORITY.indexOf(a.id), ib = PRIORITY.indexOf(b.id);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
+  }
+
+  $('company-list-title').textContent = active ? '同环节与上下游关联公司' : activeTopic ? '这个环节有哪些公司' : '从公司认识鞋业产业链';
+  $('related-count').textContent = `${listToShow.length} 家`;
+  $('companies').innerHTML = listToShow.length
+    ? listToShow.map(renderCompanyCard).join('')
+    : '<p class="empty">未找到匹配结果，试试搜索 Nike、HOKA、Vibram、华利或 Pebax。</p>';
+  $('companies').querySelectorAll('[data-company]').forEach(btn => {
+    btn.addEventListener('click', () => selectCompany(btn.dataset.company));
+  });
+
+  const compactItems = active ? [active] : listToShow.slice(0, 2);
+  $('compact-companies').innerHTML = compactItems.map(c =>
+    `<button type="button" data-company="${esc(c.id)}">${logoBadge(c)}<span><b>${esc(c.name)}</b><small>${esc(listingText(c))}</small><p>${esc(c.one)}</p></span></button>`
+  ).join('');
+  $('compact-companies').querySelectorAll('[data-company]').forEach(btn => {
+    btn.addEventListener('click', () => selectCompany(btn.dataset.company));
+  });
+
+  const bar = $('compare-bar');
+  bar.classList.toggle('hidden', state.compare.length === 0);
+  if(state.compare.length > 0){
+    bar.innerHTML = `<span>已选 ${state.compare.length}/3 家</span><button type="button" id="show-compare">比较业务</button><button type="button" id="clear-compare">清空</button>`;
+    $('show-compare').addEventListener('click', openCompareDialog);
+    $('clear-compare').addEventListener('click', () => { state.compare = []; updateAll(); });
+  }
+
+  if(scene3D){
+    if(active){
+      const cGroups = [active.group, ...active.topics.map(t => topicById.get(t)?.group).filter(Boolean)];
+      scene3D.focusGroup(null, cGroups);
+    } else {
+      scene3D.focusGroup(state.groupId);
+    }
+  }
+  if(netGraph) netGraph.update();
+}
+
+/* ==================== 6. ACTIONS ==================== */
+function selectGroup(gid){
+  state.selected = null; state.topicId = null; state.groupId = gid; state.activeRelation = null;
+  $('relation-popover').classList.add('hidden');
+  updateAll();
+}
+function selectTopic(tid){
+  state.selected = null; state.topicId = tid;
+  state.groupId = tid ? topicById.get(tid)?.group || null : state.groupId;
+  state.activeRelation = null;
+  $('relation-popover').classList.add('hidden');
+  updateAll();
+}
+function selectCompany(cid){
+  if(!companyById.has(cid)) return;
+  state.selected = cid; state.topicId = null; state.groupId = null; state.query = '';
+  $('global-search').value = ''; state.activeRelation = null;
+  $('relation-popover').classList.add('hidden');
+  updateAll();
+  $('sidebar').scrollTop = 0;
+}
+function resetOverview(){
+  state.selected = null; state.groupId = null; state.topicId = null;
+  state.query = ''; state.listedOnly = false; state.activeRelation = null;
+  $('global-search').value = ''; $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene3D?.resetView(); netGraph?.fit();
+  updateAll();
+}
+
+/* ==================== 7. BOOTSTRAP ==================== */
+function initApp(){
+  scene3D = new SneakerAtlasScene($('stage-canvas-wrap'));
+  netGraph = new FootwearNetworkGraph($('network-host'));
+
+  $('home').addEventListener('click', resetOverview);
+  document.querySelectorAll('.view-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.layout = btn.dataset.layout;
+      $('workspace').dataset.layout = state.layout;
+      document.querySelectorAll('.view-switch button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      setTimeout(() => scene3D?.resize(), 30);
+    });
+  });
+
+  $('global-search').addEventListener('input', e => {
+    state.query = e.target.value.trim();
+    if(state.query) state.selected = null;
+    updateAll();
+  });
+  $('listed-only').addEventListener('change', e => { state.listedOnly = e.target.checked; updateAll(); });
+  $('clear-filters').addEventListener('click', resetOverview);
+
+  $('back').addEventListener('click', () => {
+    state.selected = null; state.groupId = null; state.topicId = null;
+    scene3D?.resetView(); updateAll();
+  });
+  $('reset').addEventListener('click', () => scene3D?.resetView());
+  $('front').addEventListener('click', () => scene3D?.frontView());
+  $('explode-range').addEventListener('input', e => {
+    state.explode = Number(e.target.value) / 100;
+    scene3D?.setExplode(state.explode);
+  });
+  $('play').addEventListener('click', () => {
+    state.flowPlaying = !state.flowPlaying;
+    scene3D?.setPlaying(state.flowPlaying);
+    $('play').textContent = state.flowPlaying ? '⏸ 回弹流' : '▶ 回弹流';
+    $('play').setAttribute('aria-pressed', String(state.flowPlaying));
+    updateAll();
+  });
+
+  $('technology-edges').addEventListener('change', e => { state.showTechEdges = e.target.checked; netGraph?.update(); });
+  $('relation-edges').addEventListener('change', e => { state.showRelEdges = e.target.checked; netGraph?.update(); });
+  $('zoom-in').addEventListener('click', () => netGraph?.zoom(0.84));
+  $('zoom-out').addEventListener('click', () => netGraph?.zoom(1.18));
+  $('zoom-fit').addEventListener('click', () => netGraph?.fit());
+
+  $('dialog-close').addEventListener('click', () => $('company-dialog').close());
+  $('company-dialog').addEventListener('click', e => { if(e.target === $('company-dialog')) $('company-dialog').close(); });
+
+  updateAll();
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3387 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tobacco Atlas · 全球烟草与新型烟草产业图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — TOBACCO INDUSTRY EDITION
+   Obsidian Dark & Alabaster Light · Warm Amber Gold / Emerald / Copper
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090B;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.86);
+  --bg-card-solid: #141418;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-canvas: #09090B;
+
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(245, 158, 11, 0.46);
+
+  --accent: #F59E0B;
+  --accent-2: #10B981;
+  --accent-3: #EA580C;
+  --accent-contrast: #1A1002;
+  --accent-tint: rgba(245, 158, 11, 0.14);
+  --accent-tint-hover: rgba(245, 158, 11, 0.22);
+
+  --spotlight-color: rgba(245, 158, 11, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.90);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-canvas: #F5F4F0;
+
+  --fg: #09090B;
+  --fg-secondary: #52525B;
+  --fg-muted: #71717A;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(217, 119, 6, 0.42);
+
+  --accent: #D97706;
+  --accent-2: #059669;
+  --accent-3: #C2410C;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 6, 0.10);
+  --accent-tint-hover: rgba(217, 119, 6, 0.17);
+
+  --spotlight-color: rgba(217, 119, 6, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #FAFAFA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.inspira-shimmer-btn,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px -4px rgba(245, 158, 11, 0.48);
+  white-space: nowrap;
+}
+.inspira-shimmer-btn::after,
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.inspira-shimmer-btn:hover,
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(245, 158, 11, 0.58);
+  filter: brightness(1.06);
+}
+.inspira-outline-btn,
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-outline-btn:hover,
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(245, 158, 11, 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 55%, var(--accent-2) 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.40), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 56%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(245, 158, 11, 0.18);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(245, 158, 11, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 228px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.inspira-switch-label,
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.inspira-switch,
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.inspira-switch::after,
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inspira-switch:checked,
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+.inspira-switch:checked::after,
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 348px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+/* Floating Inspira Dock */
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 178px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+/* Floating Border-Beam Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: COMPANY NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(245, 158, 11, 0.08), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.92; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.38; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (SPOTLIGHT CARDS)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 18px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 18px; line-height: 1.38; font-weight: 700; margin: 6px 0 8px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13px; line-height: 1.65; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  margin-bottom: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.initial { font-size: 13px; font-family: var(--font-sans); }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company strong { font-size: 13.5px; font-weight: 700; line-height: 1.4; display: block; color: var(--fg); }
+.company p { font-size: 12px; line-height: 1.5; margin: 3px 0; color: var(--fg-secondary); }
+.company small { font-size: 11px; line-height: 1.45; color: var(--fg-muted); display: block; }
+.company .ticker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(245, 158, 11, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge, .company-hero .initial { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); font-weight: 600; display: block; margin-top: 2px; }
+.company-one { font-size: 13px; font-weight: 400; color: var(--fg) !important; line-height: 1.68; }
+.route-copy { font-size: 12.5px; color: var(--fg-secondary); line-height: 1.68; }
+
+.metric-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--fg);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--accent); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge, .relation-card .initial { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.58; margin: 6px 0 4px; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -18px;
+  margin: 14px -18px -18px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .inspira-switch-label, .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">TOBACCO ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 全球烟草与新型烟草产业图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">烟草工厂</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="产业环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、HNB / 丝束" aria-label="搜索公司、股票代码、业务技术">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的现代烟草与新型烟草智能工厂三维图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / TOBACCO FACTORY</span>
+      <span id="configuration-label" class="pane-badge">卷烟 · HNB · 口含烟全链路</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整座工厂</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建三维烟草智能工厂模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选工厂工段，查看对应工艺与核心公司</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / COMPANY NETWORK</div>
+      <h1 id="network-title">从一片烟叶到无烟时代，连接全球烟草产业</h1>
+      <p id="network-subtitle">公司 × 工艺环节 × 供应链与无烟转型连接</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="公司关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>工艺环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识全球烟草产业链</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>TOBACCO ATLAS · INSPIRA UI / 公司资料</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭资料">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED TOBACCO INDUSTRY DATA
+      7 Groups · 16 Topics · 29 Companies · 24 Relations
+   ========================================================= */
+const GROUPS = [
+  {id:'leaf',      name:'烟叶与薄片',     color:'#65A30D', anchor:[-4.8, 2.0,  1.2], hotspotOffset:[-64,  58], topics:['leaf.curing','leaf.reconstituted']},
+  {id:'materials', name:'丝束与烟用纸',   color:'#0288D1', anchor:[-2.4, 2.2, -1.6], hotspotOffset:[-105,-94], topics:['materials.tow','materials.paper']},
+  {id:'flavors',   name:'香精与烟标',     color:'#9333EA', anchor:[-2.0, 2.2,  1.6], hotspotOffset:[-42, 122], topics:['flavors.essence','flavors.packaging']},
+  {id:'machinery', name:'烟机与智能物流', color:'#D97706', anchor:[ 0.8, 2.6,  0.0], hotspotOffset:[ 20,-168], topics:['machinery.making','machinery.logistics']},
+  {id:'hnb',       name:'HNB与雾化制造',  color:'#059669', anchor:[ 3.4, 2.1,  1.8], hotspotOffset:[ -8, 166], topics:['hnb.device','hnb.vape']},
+  {id:'oral',      name:'口含烟与烟碱',   color:'#DB2777', anchor:[ 2.8, 4.7, -1.5], hotspotOffset:[ 98, -86], topics:['oral.nicotine','oral.pouches']},
+  {id:'brands',    name:'全球巨头与贸易', color:'#EA580C', anchor:[ 8.6, 2.0,  0.4], hotspotOffset:[ 68,  92], topics:['brands.global','brands.china','brands.regional','brands.trade']}
+];
+
+const TOPICS = {
+  'leaf.curing': {
+    id:'leaf.curing', name:'烟叶采购与打叶复烤', group:'leaf',
+    characteristic:'涵盖烤烟（Virginia）、白肋烟（Burley）、香料烟（Oriental）等主流品种的跨洲采购、分级醇化与打叶复烤，决定卷烟香气底蕴与燃烧稳定性。',
+    labels:[
+      {text:'金黄烤烟 / 白肋烟叶原料垛', point:[-5.2, 2.5, 1.5]},
+      {text:'恒温醇化与打叶复烤输送线', point:[-4.0, 1.8, 0.2]}
+    ]
+  },
+  'leaf.reconstituted': {
+    id:'leaf.reconstituted', name:'再造烟叶与 HNB 薄片', group:'leaf',
+    characteristic:'将烟梗与烟末经造纸法/稠浆法重组为均匀薄片，既是传统卷烟降焦减害的关键辅料，更是 HNB 加热不燃烧烟弹发烟基质的核心载体。',
+    labels:[
+      {text:'稠浆法 / 造纸法薄片辊压机', point:[-4.8, 2.3, -1.2]},
+      {text:'HNB 专用发烟基质切片', point:[-3.6, 2.0, -1.6]}
+    ]
+  },
+  'materials.tow': {
+    id:'materials.tow', name:'二醋酸纤维丝束', group:'materials',
+    characteristic:'用于制造卷烟与 HNB 降温滤嘴棒的高壁垒化工特种材料，全球供给高度集中于少数化工巨头，具备极强定价权与长约属性。',
+    labels:[
+      {text:'二醋酸纤维丝束高密度打包件', point:[-2.8, 2.3, -1.7]},
+      {text:'高速滤棒成型与降温段单元', point:[-1.6, 2.1, -1.5]}
+    ]
+  },
+  'materials.paper': {
+    id:'materials.paper', name:'卷烟纸、成型纸与接装纸', group:'materials',
+    characteristic:'特种透气卷烟纸、低引燃倾向（LIP）盘纸与 HNB 专用包裹纸直接影响抽吸阻尼、燃烧速率及加热导热均匀性。',
+    labels:[
+      {text:'高透气度卷烟纸大盘卷', point:[-2.0, 2.5, -2.2]},
+      {text:'成型纸与水松纸涂布分切', point:[-1.0, 2.0, -2.0]}
+    ]
+  },
+  'flavors.essence': {
+    id:'flavors.essence', name:'烟用香精香料与雾化液', group:'flavors',
+    characteristic:'赋予卷烟品牌独特辨识度与抽吸满足感的核心配方环节；随着《加热卷烟》标准落地，低温适配型 HNB 专用香精成为高毛利增量。',
+    labels:[
+      {text:'不锈钢全自动加香加料储罐', point:[-2.2, 2.6, 1.8]},
+      {text:'HNB 低温香精微胶囊调配', point:[-1.3, 2.2, 1.4]}
+    ]
+  },
+  'flavors.packaging': {
+    id:'flavors.packaging', name:'烟标印刷与防伪包装', group:'flavors',
+    characteristic:'融合凹版印刷、镭射转移纸、微纳光学防伪与环保卡纸工艺，是烟草品牌形象与防伪溯源的第一触点。',
+    labels:[
+      {text:'多色凹印防伪烟标产线', point:[-1.8, 2.1, 2.3]},
+      {text:'烟盒模切与二维码溯源区', point:[-0.8, 1.8, 2.2]}
+    ]
+  },
+  'machinery.making': {
+    id:'machinery.making', name:'高速制丝与卷接包烟机', group:'machinery',
+    characteristic:'每分钟逾万支级超高速卷烟机、滤嘴接装机、高速包装机及 HNB 多段式复合烟支组装装备，代表精密机电一体化最高水准。',
+    labels:[
+      {text:'超高速卷接包联合机组', point:[0.6, 2.7, 0.2]},
+      {text:'在线激光打孔与视觉质检', point:[1.6, 2.4, -0.3]}
+    ]
+  },
+  'machinery.logistics': {
+    id:'machinery.logistics', name:'烟草智能立库与物流', group:'machinery',
+    characteristic:'自动化立体高架库（AS/RS）、AGV 无人搬运车与工商协同分拣系统，实现片烟醇化、辅料配送到成品出库全流程无人化。',
+    labels:[
+      {text:'自动化高架立库与堆垛机', point:[0.8, 3.6, -2.1]},
+      {text:'AGV 智能配料与出库输送', point:[1.8, 1.6, 0.6]}
+    ]
+  },
+  'hnb.device': {
+    id:'hnb.device', name:'HNB 加热烟具制造', group:'hnb',
+    characteristic:'从针式/片式加热演进至电磁感应加热（如 IQOS ILUMA、Glo Hilo），对温控芯片、精密注塑与自动化整机组装提出消费电子级要求。',
+    labels:[
+      {text:'HNB 电磁感应加热模组产线', point:[3.4, 2.5, 1.9]},
+      {text:'洁净车间整机老化与气密检测', point:[4.2, 2.0, 1.2]}
+    ]
+  },
+  'hnb.vape': {
+    id:'hnb.vape', name:'合规雾化电子烟代工', group:'hnb',
+    characteristic:'陶瓷雾化芯与合规封闭式/换弹式雾化系统在欧美 PMTA 与欧盟 TPD 监管趋严下加速向头部 ODM 与合规品牌集中。',
+    labels:[
+      {text:'微孔陶瓷雾化芯烧结单元', point:[2.8, 2.2, 2.4]},
+      {text:'自动化注油与合规烟弹封装', point:[3.9, 1.9, 2.4]}
+    ]
+  },
+  'oral.nicotine': {
+    id:'oral.nicotine', name:'高纯合成与提取烟碱', group:'oral',
+    characteristic:'为现代口含烟（尼古丁袋）与雾化电子烟提供高纯度手性左旋合成烟碱或植物提取烟碱，受各国医药/烟草双重合规资质严控。',
+    labels:[
+      {text:'医药级高纯烟碱合成反应釜', point:[2.6, 5.1, -1.6]},
+      {text:'手性纯化与 FDA/欧盟合规质检', point:[3.5, 4.7, -1.2]}
+    ]
+  },
+  'oral.pouches': {
+    id:'oral.pouches', name:'现代口含烟 (尼古丁袋)', group:'oral',
+    characteristic:'不含烟叶、无烟无味的口服白色尼古丁袋是全球增速最快的无烟品类（2026年预计超90亿美元，2026–2033 CAGR 24.7%）。',
+    labels:[
+      {text:'无纺布微型袋高速定量灌装', point:[2.4, 4.9, -0.8]},
+      {text:'ZYN / Velo / on! 罐装分拣线', point:[3.8, 4.6, -2.0]}
+    ]
+  },
+  'brands.global': {
+    id:'brands.global', name:'跨国烟草巨头 (Big Tobacco)', group:'brands',
+    characteristic:'传统卷烟凭借强定价权与高自由现金流支撑分红，同时全力押注 IQOS、Glo、Vuse、Ploom、ZYN 等无烟产品重塑增长曲线。',
+    labels:[
+      {text:'全球多市场品牌分销枢纽', point:[8.4, 2.5, 0.2]},
+      {text:'无烟产品与卷烟双轨调度', point:[9.8, 2.0, -1.2]}
+    ]
+  },
+  'brands.china': {
+    id:'brands.china', name:'中国烟草专卖体系', group:'brands',
+    characteristic:'实行国家专卖管理与工商协同机制，稳居全球最大单一卷烟消费与制造市场，并依托《加热卷烟》国标稳步推进新型烟草规范布局。',
+    labels:[
+      {text:'国家级工商协同物流调度', point:[6.4, 2.4, 0.6]},
+      {text:'专卖体系合规溯源中心', point:[6.8, 2.2, -1.4]}
+    ]
+  },
+  'brands.regional': {
+    id:'brands.regional', name:'亚太与区域龙头烟企', group:'brands',
+    characteristic:'亚太地区占全球烟草市场约45.2%份额，韩国 KT&G、印度 ITC 等区域龙头在各自本土市场与海外 HNB 细分赛道具备显著优势。',
+    labels:[
+      {text:'亚太区域保税与港口集运', point:[9.6, 1.9, 1.8]},
+      {text:'区域本土品牌与免税专柜', point:[8.2, 2.1, 2.2]}
+    ]
+  },
+  'brands.trade': {
+    id:'brands.trade', name:'烟叶进出口与免税贸易', group:'brands',
+    characteristic:'连接全球优质烟叶产区（巴西、津巴布韦、美国等）与中国及全球免税渠道的跨境供应链平台，具备独家牌照与高周转壁垒。',
+    labels:[
+      {text:'跨境烟叶与成品集装箱码头', point:[10.2, 1.8, -0.4]},
+      {text:'国际机场免税与卷烟出口仓', point:[8.8, 2.3, -1.8]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'pmi', name:'Philip Morris 菲莫国际', abbr:'PM', exchange:'NYSE', ticker:'PM', groupId:'brands',
+    one:'全球无烟转型领航者，IQOS 加热烟草与 ZYN 口含烟双引擎巨头',
+    topics:['brands.global','hnb.device','oral.pouches'],
+    capabilityLabels:['IQOS 加热不燃烧','ZYN 现代口含烟','Marlboro 国际卷烟'],
+    route:'以“无烟未来”为核心战略，目标是2030年三分之二收入来自无烟产品；依托 IQOS 在全球加热烟草约72%份额与 ZYN 在美国口含烟主导地位，实现收入与毛利率双升。',
+    metric:'2025年无烟收入169亿美元（占比41.6%，毛利率69.2%）；2026Q1无烟占比升至43%；2026Q3单季净营收114亿美元（有机+7.1%），2025年全球卷烟出货6,074亿支。',
+    hq:'美国康涅狄格州斯坦福 / 瑞士洛桑', products:['IQOS ILUMA 加热烟草','ZYN 尼古丁袋','Marlboro 国际版','VEEV 雾化电子烟']
+  },
+  {
+    id:'bat', name:'British American Tobacco 英美烟草', abbr:'BTI', exchange:'NYSE / LSE', ticker:'BTI / BATS', groupId:'brands',
+    one:'多品类新型烟草协同推进的全球跨国烟草巨头',
+    topics:['brands.global','hnb.device','hnb.vape','oral.pouches'],
+    capabilityLabels:['Vuse 合规雾化','Glo Hilo 加热烟草','Velo 现代口含烟'],
+    route:'覆盖雾化（Vuse）、加热不燃烧（Glo Hilo）与口含烟（Velo）全品类无烟矩阵，借助传统卷烟稳健现金流与思摩尔等核心供应链推动 Glo Hilo 全球放量。',
+    metric:'2026年TTM营收约337.8亿美元；2026H1新型烟草业务收入占比升至15.8%（2025年为14.1%）；Vuse保持美国零售雾化高份额，Velo口含烟高速增长。',
+    hq:'英国伦敦', products:['Vuse 雾化电子烟','Glo Hilo 加热不燃烧','Velo 现代口含烟','Dunhill / Lucky Strike']
+  },
+  {
+    id:'altria', name:'Altria 奥驰亚', abbr:'MO', exchange:'NYSE', ticker:'MO', groupId:'brands',
+    one:'美国本土烟草龙头，Marlboro 美国运营商与高股息现金牛',
+    topics:['brands.global','oral.pouches','hnb.vape'],
+    capabilityLabels:['Marlboro 美国份额','on! 现代口含烟','NJOY 合规雾化'],
+    route:'深耕美国本土市场，依靠 Marlboro 高端定价权维持逾70%毛利率与高股息回报，同时通过 on! 尼古丁袋与 NJOY 合规雾化布局无烟增量。',
+    metric:'2026Q3营收61.3亿美元（TTM约235.2亿美元），Marlboro美国零售份额39.7%（高端59.5%）；2026Q2 on!口含烟品类销量份额达14.4%。',
+    hq:'美国弗吉尼亚州里士满', products:['Marlboro（美国市场）','on! 尼古丁袋','NJOY 雾化电子烟','Copenhagen 无烟烟草']
+  },
+  {
+    id:'jt', name:'Japan Tobacco 日本烟草', abbr:'2914', exchange:'TSE', ticker:'2914.T', groupId:'brands',
+    one:'全球化布局领先的跨国烟草集团与 Ploom 加热烟草推进者',
+    topics:['brands.global','hnb.device'],
+    capabilityLabels:['Winston / Camel / MEVIUS','Ploom 加热不燃烧','海外烟草占比逾81%'],
+    route:'凭借海外强劲提价能力与新兴市场份额扩张实现连续多年营收增长，同时加速新一代 Ploom 加热烟草在日本本土及欧洲市场的渗透。',
+    metric:'2025年总营收3.47万亿日元（同比+10.1%），2026Q3 TTM营收达3.83万亿日元；烟草业务占比91.8%，海外市场贡献81.9%营收。',
+    hq:'日本东京', products:['Ploom 加热不燃烧','Winston / Camel','MEVIUS / LD 卷烟']
+  },
+  {
+    id:'imperial', name:'Imperial Brands 帝国烟草', abbr:'IMB', exchange:'LSE', ticker:'IMB.L', groupId:'brands',
+    one:'聚焦核心市场现金流回报与 Zone 口含烟/雾化的欧洲跨国烟企',
+    topics:['brands.global','oral.pouches'],
+    capabilityLabels:['欧洲与美洲核心卷烟','Zone 现代口含烟','Pulze / blu 新型烟草'],
+    route:'聚焦重点优势市场维持高现金转化与股票回购分红，并在欧美市场以“挑战者”策略推进 Zone 尼古丁袋、blu 雾化与 Pulze 加热烟草。',
+    metric:'在6个主要国家市场占据主导地位；通过持续提价抵消传统卷烟销量下行，2024年新型烟草收入同比增24.2%，美洲与欧洲双双双位数增长。',
+    hq:'英国布里斯托尔', products:['Zone 口服尼古丁袋','Pulze 加热烟草','blu 电子烟','Davidoff / West']
+  },
+  {
+    id:'cntc', name:'中国烟草总公司', abbr:'CNTC', exchange:'', ticker:'', groupId:'brands',
+    one:'全球最大单一烟草市场产销主体与国家烟草专卖核心体系',
+    topics:['brands.china','leaf.curing'],
+    capabilityLabels:['国家烟草专卖体系','中华 / 玉溪 / 芙蓉王','加热卷烟国标统筹'],
+    route:'统筹全国卷烟工业、商业流通与烟叶专卖收购，以高税利贡献与全产业链协同稳居全球最大烟草体系，并依托《加热卷烟》强制性国标推进规范化创新。',
+    metric:'主导全球最大单一烟草消费与制造市场，2026年7月底国家烟草专卖局正式发布《加热卷烟》强制性国家标准框架，引领国内产业链升级。',
+    hq:'中国北京', products:['中华 / 玉溪 / 利群 / 芙蓉王','中烟自主 HNB 加热卷烟体系']
+  },
+  {
+    id:'ctihk', name:'中烟香港', abbr:'6055', exchange:'HKEX', ticker:'06055.HK', groupId:'brands',
+    one:'中国烟草体系唯一烟草业务上市平台，独家经营烟叶进口与卷烟出口',
+    topics:['brands.trade','brands.china','leaf.curing'],
+    capabilityLabels:['烟叶类产品进口独家','免税与卷烟出口','中烟巴西供应链整合'],
+    route:'承载中国烟草海外业务整合与资本运作使命，手握烟叶进口与卷烟出口独家牌照壁垒，并通过收购中烟巴西等外延并购持续提升盈利能力。',
+    metric:'2025年营收145.8亿港元（同比+11.5%），归母净利润9.8亿港元（同比+14.8%）；十四五期间（2020–2025）营收CAGR达33%、净利CAGR达56%。',
+    hq:'中国香港', products:['海外烟叶类产品进口','国产品牌免税卷烟出口','巴西烟叶采购与加工','新型烟草出口贸易']
+  },
+  {
+    id:'ktng', name:'KT&G 韩国烟草', abbr:'KT&G', exchange:'KRX', ticker:'033780.KS', groupId:'brands',
+    one:'韩国卷烟与 lil 加热不燃烧龙头，借力菲莫国际出海全球',
+    topics:['brands.regional','hnb.device'],
+    capabilityLabels:['lil 加热不燃烧平台','ESSE 细支卷烟','全球战略分销合作'],
+    route:'在本土稳居卷烟与 HNB 领先地位，并与菲莫国际建立长期海外分销合作，将 lil 烟具及专用烟弹推向数十个国际市场。',
+    metric:'2026年TTM营收突破7.02万亿韩元，持续拓展细支卷烟与 lil 系列海外无烟产品版图。',
+    hq:'韩国大田', products:['lil SOLID / lil HYBRID','ESSE 细支卷烟','Raison / Bohem']
+  },
+  {
+    id:'itc', name:'ITC Limited', abbr:'ITC', exchange:'NSE', ticker:'ITC.NS', groupId:'brands',
+    one:'印度绝对领先的合规卷烟制造与多元消费品巨头',
+    topics:['brands.regional'],
+    capabilityLabels:['印度合规卷烟龙头','烟叶农业一体化','亚太高成长消费市场'],
+    route:'背靠亚太全球最大烟草消费区域（占全球市场45.2%），在印度建立覆盖烟叶农业、纸板包装到全国分销的深厚护城河。',
+    metric:'2026年TTM营收约7,725亿卢比，依托印度庞大消费基数与结构升级保持高利润率。',
+    hq:'印度加尔各答', products:['Classic / Gold Flake 卷烟','印度优质烤烟采购出口']
+  },
+  {
+    id:'uvv', name:'Universal Corp 环球烟叶', abbr:'UVV', exchange:'NYSE', ticker:'UVV', groupId:'leaf',
+    one:'全球最大独立 B2B 烟叶采购、打叶复烤与再造烟叶供应商',
+    topics:['leaf.curing','leaf.reconstituted'],
+    capabilityLabels:['五大洲烟叶采购网络','烤烟 / 白肋 / 香料烟','再造烟叶与 MobiLeaf'],
+    route:'与全球五大洲烟农深度合作并实施良好农业规范（GAP），为跨国卷烟及新型烟草巨头提供定制化拼配、复烤及再造烟叶薄片。',
+    metric:'横跨五大洲运营烟叶供应链，推出 MobiLeaf 等面向下一代无烟产品的创新烟草原料组合。',
+    hq:'美国弗吉尼亚州里士满', products:['烤烟 / 白肋烟 / 香料烟','再造烟叶 (Recon)','MobiLeaf 新型烟草原料']
+  },
+  {
+    id:'pyxus', name:'Pyxus International', abbr:'PYX', exchange:'', ticker:'', groupId:'leaf',
+    one:'全球主要独立烟叶采购加工商与可持续农业供应链专家',
+    topics:['leaf.curing'],
+    capabilityLabels:['全球合规烟叶采购','打叶复烤加工','农业可追溯体系'],
+    route:'面向全球顶级卷烟制造商供应高一致性、可追溯的烤烟与白肋烟叶，构建从田间农艺指导到港口交付的垂直服务链。',
+    metric:'与 Universal Corp 并列全球两大跨国独立烟叶采购与复烤加工核心供应商。',
+    hq:'美国北卡罗来纳州莫里斯维尔', products:['优质烤烟与白肋烟叶','定制烟叶拼配与复烤服务']
+  },
+  {
+    id:'celanese', name:'Celanese 塞拉尼斯', abbr:'CE', exchange:'NYSE', ticker:'CE', groupId:'materials',
+    one:'全球乙酰基产业链与烟用二醋酸纤维丝束核心化工龙头',
+    topics:['materials.tow'],
+    capabilityLabels:['二醋酸纤维丝束','乙酰基垂直一体化','全球长约高壁垒供应'],
+    route:'依托上游醋酸/醋酐一体化成本优势，在全球烟用滤嘴丝束领域拥有极高集中度，受益于传统卷烟稳定需求与 HNB 降温滤嘴耗材增量。',
+    metric:'2025年集团净销售额95.44亿美元，其中乙酰基产业链（含烟用丝束）实现调整后EBIT 6.95亿美元、EBITDA 9.47亿美元（利润率22%）。',
+    hq:'美国得克萨斯州达拉斯', products:['二醋酸纤维滤嘴丝束','醋酸纤维素片','乙酰基中间体']
+  },
+  {
+    id:'eastman', name:'Eastman 伊士曼', abbr:'EMN', exchange:'NYSE', ticker:'EMN', groupId:'materials',
+    one:'全球核心特种材料与 Estron 烟用醋酸纤维丝束供应商',
+    topics:['materials.tow'],
+    capabilityLabels:['Estron 醋酸纤维丝束','滤嘴过滤特种材料','可持续纤维素工艺'],
+    route:'旗下 Estron 纤维素醋酸丝束长期服务全球跨国烟企与区域卷烟厂，并探索生物降解与新型烟草专用滤嘴材料技术。',
+    metric:'全球烟用醋酸纤维丝束寡头格局中的核心美股特种化工供应商之一。',
+    hq:'美国田纳西州金斯波特', products:['Estron 纤维素醋酸滤嘴丝束','特种过滤纤维素材料']
+  },
+  {
+    id:'mativ', name:'Mativ Holdings', abbr:'MATV', exchange:'NYSE', ticker:'MATV', groupId:'materials',
+    one:'原 SWM 合并组建的全球特种卷烟纸、成型纸与过滤材料龙头',
+    topics:['materials.paper','leaf.reconstituted'],
+    capabilityLabels:['特种卷烟纸与 LIP 盘纸','成型纸与滤嘴纸','特种工程材料'],
+    route:'承袭施伟策-摩迪（SWM）在低引燃倾向卷烟纸、高透气成型纸与再造烟叶领域的深厚积累，服务全球主要烟草制造商。',
+    metric:'2025年全年净销售额19.87亿美元（有机增长2.5%），调整后EBITDA 2.25亿美元，自由现金流9,380万美元（同比+139%）。',
+    hq:'美国佐治亚州阿尔法雷塔', products:['LIP 低引燃卷烟纸','高透气成型纸','特种过滤与包装材料']
+  },
+  {
+    id:'hengfeng', name:'恒丰纸业', abbr:'600356', exchange:'SSE', ticker:'600356.SH', groupId:'materials',
+    one:'中国特种卷烟配套用纸龙头，加速布局烟标与 HNB 专用纸',
+    topics:['materials.paper','flavors.packaging'],
+    capabilityLabels:['高透气卷烟纸','成型纸与接装原纸','HNB 加热烟草专用纸'],
+    route:'作为国内烟用特种造纸领军企业，覆盖卷烟纸、滤棒成型纸与接装原纸全系列，并拓展烟标业务与国内 HNB 专用阻燃/导热纸研发。',
+    metric:'2025年实现营收28.22亿元（同比+1.8%），归母净利润1.98亿元（同比+70.7%），扣非净利1.70亿元（同比+40.3%）。',
+    hq:'中国黑龙江牡丹江', products:['特种卷烟盘纸','高透滤棒成型纸','HNB 专用包裹与降温纸']
+  },
+  {
+    id:'minfeng', name:'民丰特纸', abbr:'600235', exchange:'SSE', ticker:'600235.SH', groupId:'materials',
+    one:'中国历史悠久的特种卷烟纸与描图纸/工业配套纸制造商',
+    topics:['materials.paper'],
+    capabilityLabels:['卷烟纸与成型纸','中烟体系长期配套','特种纤维造纸'],
+    route:'长期深度配套中国烟草总公司下属多家重点卷烟工业企业，专注高品质特种卷烟纸与环保型烟用配套纸张生产。',
+    metric:'A股核心烟用特种纸上市公司之一，与恒丰纸业共同构成国内卷烟纸主力供给阵营。',
+    hq:'中国浙江嘉兴', products:['特种卷烟纸','滤嘴棒成型纸','格拉辛与工业特种纸']
+  },
+  {
+    id:'huabao-hk', name:'华宝国际', abbr:'0336', exchange:'HKEX', ticker:'00336.HK', groupId:'flavors',
+    one:'中国烟用香精、再造烟叶薄片与 HNB 专用原料绝对龙头',
+    topics:['flavors.essence','leaf.reconstituted'],
+    capabilityLabels:['烟用香精行业龙头','造纸法再造烟叶','HNB 低温专用香精与薄片'],
+    route:'深耕国内中烟核心配方体系，前瞻性布局加热不燃烧专用低温香精、发烟薄片及香精微胶囊技术，直接受益于国内 HNB 监管落地。',
+    metric:'国内烟用香精与再造烟叶核心龙头；2026年随着《加热卷烟》强制性国标推进，HNB专用香精与薄片业务迎来关键窗口期。',
+    hq:'中国香港 / 上海', products:['传统卷烟烟用香精','HNB 加热不燃烧专用香精','造纸法再造烟叶薄片']
+  },
+  {
+    id:'huabao-sz', name:'华宝股份', abbr:'300741', exchange:'SZSE', ticker:'300741.SZ', groupId:'flavors',
+    one:'华宝国际旗下 A 股核心香精平台，覆盖烟用与食品风味配方',
+    topics:['flavors.essence'],
+    capabilityLabels:['A股烟用香精龙头','定制化风味调配','中烟核心供应商'],
+    route:'承接国内各大中烟工业公司核心卷烟品牌的香精配方研发与稳定交付，具备极高客户粘性与高毛利率特征。',
+    metric:'2026年前三季度风味业务板块实现营收约6.8亿元，深度受益于中高端卷烟与新型烟草香精升级需求。',
+    hq:'中国西藏拉萨 / 上海', products:['烟用定制香精','爆珠与新型烟草风味方案','食品用香精']
+  },
+  {
+    id:'boton', name:'中国波顿', abbr:'3318', exchange:'HKEX', ticker:'03318.HK', groupId:'flavors',
+    one:'老牌烟用香精与海外雾化电子烟烟油/香料综合供应商',
+    topics:['flavors.essence','hnb.vape'],
+    capabilityLabels:['烟用香精香料','电子烟雾化烟液','海外新型烟草供应链'],
+    route:'横跨国内传统烟用香精与海外电子烟烟油香料两大板块，兼具香料提取研发与终端合规烟油制造能力。',
+    metric:'港股核心香精与雾化烟液标的之一，服务海内外多家卷烟与新型烟草企业。',
+    hq:'中国广东深圳', products:['烟用香精香料','合规电子烟烟油','HNB 调香方案']
+  },
+  {
+    id:'jinjia', name:'劲嘉股份', abbr:'002191', exchange:'SZSE', ticker:'002191.SZ', groupId:'flavors',
+    one:'中国烟标印刷包装龙头，延伸布局新型烟草包装与烟具配套',
+    topics:['flavors.packaging','hnb.device'],
+    capabilityLabels:['高端防伪烟标印刷','精品彩盒包装','新型烟草配套布局'],
+    route:'长期服务国内主要中烟工业公司中高端卷烟烟标印刷，凭借防伪工艺、设计能力与产能规模稳居行业前列，并拓展新型烟草产业链合作。',
+    metric:'国内烟标行业代表性上市公司，覆盖多省中烟重点品牌卷烟包装与防伪彩盒供应。',
+    hq:'中国广东深圳', products:['激光防伪烟标','高端卷烟礼盒包装','新型烟草包材与烟具配套']
+  },
+  {
+    id:'jiyou', name:'集友股份', abbr:'603429', exchange:'SSE', ticker:'603429.SH', groupId:'flavors',
+    one:'烟用接装纸、烟标与新型烟草薄片/滤棒材料专精企业',
+    topics:['flavors.packaging','leaf.reconstituted'],
+    capabilityLabels:['烟用接装纸 (水松纸)','烟标印刷','HNB 薄片与滤棒材料'],
+    route:'以烟用接装纸和烟标为基本盘，持续投入加热不燃烧卷烟薄片及专用滤棒材料研发，完善烟用新材料矩阵。',
+    metric:'A股兼具烟用接装纸、烟标与新型烟草材料研发的专精配套企业。',
+    hq:'中国安徽太湖', products:['高端烟用接装纸','烟标印刷','新型烟草薄片与滤嘴棒材料']
+  },
+  {
+    id:'korber', name:'Körber / Hauni 豪尼', abbr:'HAUNI', exchange:'', ticker:'', groupId:'machinery',
+    one:'全球顶级高速卷烟机、制丝线与 HNB 烟支制造装备霸主',
+    topics:['machinery.making'],
+    capabilityLabels:['PROTOS 超高速卷接机','制丝与滤棒成型线','HNB 多段烟支制造装备'],
+    route:'德国科尔伯集团（Körber）旗下核心技术板块，几乎垄断全球超高速卷烟机与高端 HNB 复合烟支组装机械的技术标准。',
+    metric:'服务全球绝大多数跨国烟草巨头与重点卷烟工厂，提供从制丝、滤棒到 HNB 烟弹装配的整线装备。',
+    hq:'德国汉堡', products:['PROTOS 高速卷接机组','KDF 滤棒成型机','HNB 加热烟支专用组装线']
+  },
+  {
+    id:'kunchuan', name:'昆船智能', abbr:'301311', exchange:'SZSE', ticker:'301311.SZ', groupId:'machinery',
+    one:'中国烟草智能物流、制丝自动化与立体高架库核心系统集成商',
+    topics:['machinery.logistics','machinery.making'],
+    capabilityLabels:['烟草自动化立库 (AS/RS)','AGV 智能物流系统','制丝与复烤成套装备'],
+    route:'背靠中国船舶集团，长期深耕烟草行业智能制造与自动化物流技改，是国内中烟工业与商业物流中心核心装备供应商。',
+    metric:'A股烟草智能物流与自动化装备代表龙头，深度承建全国多地卷烟厂高架库与制丝线升级项目。',
+    hq:'中国云南昆明', products:['烟草自动化立体仓库','智能 AGV / 穿梭车系统','打叶复烤与制丝物流线']
+  },
+  {
+    id:'smoore', name:'思摩尔国际', abbr:'6969', exchange:'HKEX', ticker:'06969.HK', groupId:'hnb',
+    one:'全球雾化电子烟 ODM 龙头与英美烟草 Glo Hilo 核心 HNB 供应商',
+    topics:['hnb.vape','hnb.device'],
+    capabilityLabels:['FEELM 陶瓷雾化芯','Glo Hilo HNB 核心代工','欧美合规大客户深度绑定'],
+    route:'凭借 FEELM 陶瓷雾化技术稳居全球封闭式雾化代工第一，并与英美烟草深度协同打造新一代 Glo Hilo 加热不燃烧产品，开启 HNB 第二增长曲线。',
+    metric:'2025年下半年起独家/核心供应英美烟草 Glo Hilo 并在日本及波兰全面上市，驱动 HNB 成为公司核心成长引擎。',
+    hq:'中国广东深圳', products:['FEELM 陶瓷雾化模组','Glo Hilo HNB 加热烟具','Vuse 等合规雾化产品代工']
+  },
+  {
+    id:'intretech', name:'盈趣科技', abbr:'002925', exchange:'SZSE', ticker:'002925.SZ', groupId:'hnb',
+    one:'菲莫国际 IQOS 加热不燃烧烟具核心精密部件与组件供应商',
+    topics:['hnb.device'],
+    capabilityLabels:['IQOS 核心精密组件','UDM 智能制造体系','海外东南亚产能布局'],
+    route:'依托 UDM 自主研发与高度自动化产线，长期深度服务菲莫国际 IQOS 烟具精密塑胶件与核心模组制造，随 IQOS 全球及美国拓展持续受益。',
+    metric:'菲莫国际 IQOS 供应链核心 A 股标的，具备大规模精密组件及整机配套量产能力。',
+    hq:'中国福建厦门', products:['IQOS 加热烟具精密结构件','智能控制部件与自动化测试产线']
+  },
+  {
+    id:'rlx', name:'雾芯科技 RLX', abbr:'RLX', exchange:'NYSE', ticker:'RLX', groupId:'hnb',
+    one:'合规雾化电子烟品牌代表，加速东南亚与国际市场扩张',
+    topics:['hnb.vape'],
+    capabilityLabels:['RELX 悦刻合规品牌','海外国际市场拓展','雾化合规渠道网络'],
+    route:'在国内坚持国标合规经营的同时，积极向东南亚及海外规范市场拓展品牌与分销网络，带动整体营收重回高速增长轨道。',
+    metric:'2026年TTM营收约7.30亿美元，实现35.6%强劲增长，国际业务成为重要增长来源。',
+    hq:'中国深圳 / 新加坡', products:['RELX 国标合规电子烟','海外多市场合规雾化产品']
+  },
+  {
+    id:'jincheng', name:'金城医药', abbr:'300233', exchange:'SZSE', ticker:'300233.SZ', groupId:'oral',
+    one:'国内头部高纯合成烟碱与植物提取烟碱合规生产商',
+    topics:['oral.nicotine'],
+    capabilityLabels:['高纯合成烟碱','植物提取烟碱','烟草专卖烟碱资质'],
+    route:'依托医药化工合成壁垒切入新型烟草核心原料赛道，同时布局提取烟碱与合成烟碱，并向国内及韩国等海外新型烟草客户供货。',
+    metric:'国内少数具备规模化合成与提取烟碱生产资质的A股医药化工企业，卡位口含烟与雾化上游原料。',
+    hq:'中国山东淄博', products:['高纯手性合成烟碱','植物提取烟碱','医药中间体']
+  },
+  {
+    id:'rundo', name:'润都股份', abbr:'002923', exchange:'SZSE', ticker:'002923.SZ', groupId:'oral',
+    one:'具备百吨级烟碱产能的特色原料药企，卡位海外口含烟与电子烟原料',
+    topics:['oral.nicotine'],
+    capabilityLabels:['100吨/年烟碱设计产能','FDA / 欧盟合规体系','口服尼古丁上游原料'],
+    route:'凭借通过欧美高标准认证的原料药体系拓展高纯度烟碱（尼古丁）业务，顺应全球现代口含烟（尼古丁袋）爆发趋势。',
+    metric:'2026年前三季度营收10.7亿元（同比+20.98%），归母净利润0.66亿元扭亏为盈；生物碱（尼古丁）项目设计产能达100吨/年。',
+    hq:'中国广东珠海', products:['植物提取及合成烟碱原料','特色化学原料药与制剂']
+  },
+  {
+    id:'tpb', name:'Turning Point Brands', abbr:'TPB', exchange:'NYSE', ticker:'TPB', groupId:'oral',
+    one:'北美现代口服尼古丁袋与特色无烟消费品成长型企业',
+    topics:['oral.pouches','brands.regional'],
+    capabilityLabels:['FRE / ALP 尼古丁袋','Zig-Zag 特色卷烟纸','北美无烟零售渠道'],
+    route:'以高毛利 Zig-Zag 特色卷烟纸为现金流底座，重点发力北美高速成长的现代白色尼古丁袋赛道，承接美国口含烟渗透率飙升红利。',
+    metric:'总市值约10亿美元，深耕北美现代口服尼古丁袋与特色消费品分销网络。',
+    hq:'美国肯塔基州路易斯维尔', products:['FRE 现代尼古丁袋','Zig-Zag 卷烟纸','Stoker\'s 无烟烟草']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'uvv',       target:'pmi',       type:'leaf',       label:'跨洲烟叶直供',     detail:'Universal Corp 横跨五大洲采购与复烤烤烟、白肋烟及再造烟叶，为菲莫国际等跨国烟草巨头提供核心烟叶原料。', url:'https://www.universalcorp.com/universal-leaf-tobacco/'},
+  {id:'r2',  source:'uvv',       target:'bat',       type:'leaf',       label:'全球烟叶供应链',   detail:'Universal Corp 为英美烟草供应高一致性、符合 GAP 规范的优质烟叶与拼配服务。', url:'https://www.universalcorp.com/universal-leaf-tobacco/'},
+  {id:'r3',  source:'pyxus',     target:'jt',        type:'leaf',       label:'可追溯烟叶供应',   detail:'Pyxus International 为日本烟草等国际烟企供应合规可追溯的烤烟与白肋烟原料。', url:'https://tobacconav.com/resources/universal-corporation/'},
+  {id:'r4',  source:'ctihk',     target:'cntc',      type:'trade',      label:'独家烟叶进口与出口', detail:'中烟香港作为中国烟草体系唯一烟草业务上市公司，独家承担海外烟叶类产品进口与国产品牌卷烟出口业务，2025年营收145.8亿港元。', url:'https://wap.eastmoney.com/report/AP202603061820332006.html'},
+  {id:'r5',  source:'celanese',  target:'pmi',       type:'materials',  label:'二醋酸纤维丝束',   detail:'塞拉尼斯依托乙酰基一体化优势，向跨国卷烟与 HNB 巨头供应滤嘴用二醋酸纤维丝束。', url:'https://www.celanese.com/news-and-media/2026/february/celanese-corporation-reports-full-year-2025-and-fourth-quarter-earnings'},
+  {id:'r6',  source:'eastman',   target:'altria',    type:'materials',  label:'Estron 滤嘴丝束',  detail:'伊士曼旗下 Estron 纤维素醋酸丝束长期配套北美及全球卷烟滤嘴制造。', url:'https://tobacconav.com/resources/universal-corporation/'},
+  {id:'r7',  source:'mativ',     target:'pmi',       type:'materials',  label:'特种卷烟纸与成型纸', detail:'Mativ（原 SWM）向全球主要烟草制造商供应低引燃倾向（LIP）卷烟纸、成型纸与特种过滤材料。', url:'https://ir.mativ.com/news/news-details/2026/Mativ-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx'},
+  {id:'r8',  source:'hengfeng',  target:'cntc',      type:'materials',  label:'中烟卷烟纸主力',   detail:'恒丰纸业长期配套国内中烟体系卷烟纸、成型纸并拓展 HNB 专用纸，2025年归母净利润同比大增70.7%。', url:'https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&reportid=829689388846'},
+  {id:'r9',  source:'minfeng',   target:'cntc',      type:'materials',  label:'烟用特种纸配套',   detail:'民丰特纸长期为中国烟草工业企业供应特种卷烟纸与滤棒成型纸。', url:'https://m.sohu.com/a/1113319646_120988576'},
+  {id:'r10', source:'huabao-hk', target:'cntc',      type:'flavors',    label:'烟用香精与薄片',   detail:'华宝国际深耕中烟体系烟用香精与造纸法再造烟叶，定向开发 HNB 专用香精，受益于《加热卷烟》国标发布。', url:'https://www.caiwennews.com/article/1599852.shtml'},
+  {id:'r11', source:'huabao-sz', target:'huabao-hk', type:'equity',     label:'A股香精核心平台',  detail:'华宝股份为华宝国际旗下 A 股上市主体，2026年前三季度风味业务板块营收约6.8亿元。', url:'https://m.sohu.com/a/1100988751_114984'},
+  {id:'r12', source:'jinjia',    target:'cntc',      type:'packaging',  label:'防伪烟标印刷',     detail:'劲嘉股份长期服务全国多家重点中烟工业公司的高端防伪烟标与精品彩盒包装。', url:'https://m.sohu.com/a/1113319646_120988576'},
+  {id:'r13', source:'jiyou',     target:'cntc',      type:'packaging',  label:'接装纸与薄片材料', detail:'集友股份向中烟体系供应烟用接装纸与烟标，并研发加热不燃烧卷烟薄片及滤棒材料。', url:'https://pdf.dfcfw.com/pdf/H3_AP202106091496921511_1.pdf'},
+  {id:'r14', source:'korber',    target:'pmi',       type:'machinery',  label:'高速卷接与HNB烟机', detail:'Körber / Hauni 为全球跨国烟草巨头提供超高速卷烟机、滤棒机及 HNB 复合烟支生产线。', url:'https://www.tobaccotactics.org/article/tobacco-companies/'},
+  {id:'r15', source:'korber',    target:'bat',       type:'machinery',  label:'卷烟与新型烟草装备', detail:'Hauni 精密烟草机械广泛服务英美烟草全球制造基地的卷烟与加热烟支产线。', url:'https://www.tobaccotactics.org/article/tobacco-companies/'},
+  {id:'r16', source:'kunchuan',  target:'cntc',      type:'machinery',  label:'智能立库与物流线', detail:'昆船智能长期承建国内中烟工业与商业公司的自动化立体仓库、AGV 及制丝智能物流技改项目。', url:'https://m.sohu.com/a/1113319646_120988576'},
+  {id:'r17', source:'smoore',    target:'bat',       type:'odm',        label:'Glo Hilo & Vuse 代工', detail:'思摩尔国际是英美烟草 Vuse 雾化及新一代 HNB 产品 Glo Hilo 的核心供应商，2025下半年起于日本及波兰全面上市。', url:'https://cn.investing.com/news/stock-market-news/article-3024525'},
+  {id:'r18', source:'intretech', target:'pmi',       type:'odm',        label:'IQOS 烟具核心供应', detail:'盈趣科技为菲莫国际 IQOS 加热不燃烧烟具的核心精密部件与组件供应商，具备规模化自动化交付能力。', url:'https://zx.uptougu.com/report/details/7001337101'},
+  {id:'r19', source:'smoore',    target:'rlx',       type:'odm',        label:'合规陶瓷雾化代工', detail:'思摩尔国际凭借 FEELM 陶瓷雾化技术为雾芯科技等合规电子烟品牌提供核心雾化器研发制造。', url:'https://www.fxbaogao.com/detail/4835438'},
+  {id:'r20', source:'boton',     target:'rlx',       type:'flavors',    label:'合规雾化烟液香料', detail:'中国波顿为国内外合规雾化电子烟产业链提供烟用香精香料与雾化烟液配方支持。', url:'https://www.fxbaogao.com/detail/4835438'},
+  {id:'r21', source:'ktng',      target:'pmi',       type:'alliance',   label:'lil 海外全球分销', detail:'韩国 KT&G 与菲莫国际达成长期国际商业化合作，由菲莫国际代理 lil 加热不燃烧产品在韩国以外市场的全球分销。', url:'https://www.fxbaogao.com/detail/4835438'},
+  {id:'r22', source:'jincheng',  target:'tpb',       type:'oral',       label:'高纯烟碱上游生态', detail:'金城医药具备合成与提取烟碱生产资质，处于全球口含烟与新型烟草高纯尼古丁原料上游生态。', url:'https://news.qq.com/rain/a/20250729A06J9X00'},
+  {id:'r23', source:'rundo',     target:'imperial',  type:'oral',       label:'尼古丁原料供应生态', detail:'润都股份拥有100吨/年烟碱设计产能并通过欧美认证，受益于欧美口含烟（如 Zone / Velo / ZYN）高增需求。', url:'https://trading.opitios.com/a-share/002923/'},
+  {id:'r24', source:'pmi',       target:'altria',    type:'alliance',   label:'Marlboro 区域分治', detail:'菲莫国际运营美国以外的全球 Marlboro 与 IQOS 业务，奥驰亚运营美国本土 Marlboro 及 on! / NJOY 业务，二者同源分立。', url:'https://note.com/kabutabi2000/n/nd27217cf441e?hl=en'}
+];
+
+const RELATION_COLORS = {
+  leaf:      '#65A30D',
+  trade:     '#EA580C',
+  materials: '#0288D1',
+  flavors:   '#9333EA',
+  equity:    '#A855F7',
+  packaging: '#C026D3',
+  machinery: '#D97706',
+  odm:       '#059669',
+  alliance:  '#F59E0B',
+  oral:      '#DB2777'
+};
+
+const PRIORITY = ['pmi','bat','cntc','ctihk','smoore','altria','jt','huabao-hk','intretech','uvv','celanese','hengfeng','imperial','ktng','korber','kunchuan','jinjia','rundo','jincheng','rlx','mativ','eastman','itc'];
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D TOBACCO & HNB SMART FACTORY (Three.js r128)
+   ========================================================= */
+class TobaccoFactoryScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.spinners = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.layers = {};
+
+    this.target = new THREE.Vector3(1.5, 2.2, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.66;
+    this.phi = 1.02;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 22.0;
+    this.desiredSpan = 22.0;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090b);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfff7e6, 0.85);
+    key.position.set(16, 28, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xd8f3ea, 0.45);
+    fill.position.set(-18, 14, -14);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffe7c2, 0.28);
+    rim.position.set(0, -10, 16);
+    this.scene.add(rim);
+
+    this.buildFactory();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090b : 0xf5f4f0);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.64 : 0.76;
+    if (this.basePadMat) this.basePadMat.color.setHex(isDark ? 0x1d2229 : 0xe5e3dc);
+    if (this.slabMat) this.slabMat.color.setHex(isDark ? 0x252c36 : 0xdad7ce);
+    if (this.wallMat) this.wallMat.color.setHex(isDark ? 0x2b323d : 0xefede7);
+    if (this.roofMat) this.roofMat.color.setHex(isDark ? 0x232933 : 0xe2dfd7);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.72,
+      metalness: opts.metalness ?? 0.14,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, seg = 18) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.92) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.42, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.095, speed = 0.25, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildFactory() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Factory Plinth & Industrial Floor Grid
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.layers.base = baseGroup;
+
+    this.basePadMat = this.mat(0x1d2229, {roughness: 0.88, metalness: 0.04});
+    this.slabMat = this.mat(0x252c36, {roughness: 0.84, metalness: 0.06});
+    const gridMat = this.mat(0x3f4a59, {roughness: 0.9});
+
+    this.addBox(baseGroup, 19.6, 0.36, 9.6, 1.8, -0.18, 0, this.basePadMat);
+    this.addBox(baseGroup, 12.6, 0.32, 7.6, -0.6, 0.16, 0, this.slabMat);
+    for (let x = -6.4; x <= 5.2; x += 1.16) {
+      this.addBox(baseGroup, 0.03, 0.02, 7.4, x, 0.33, 0, gridMat);
+    }
+    for (let z = -3.4; z <= 3.4; z += 1.13) {
+      this.addBox(baseGroup, 12.2, 0.02, 0.03, -0.6, 0.33, z, gridMat);
+    }
+    // Logistics Dock Apron
+    this.addBox(baseGroup, 5.2, 0.22, 7.6, 8.6, 0.11, 0, this.mat(0x2a313b, {roughness: 0.9}));
+
+    // 2. Architectural Cutaway Building Shell
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.layers.shell = shellGroup;
+
+    this.wallMat = this.mat(0x2b323d, {transparent: true, opacity: 0.84, roughness: 0.82});
+    this.roofMat = this.mat(0x232933, {transparent: true, opacity: 0.86});
+    const glassMat = this.mat(0xf5c878, {transparent: true, opacity: 0.18, roughness: 0.18, metalness: 0.15});
+    const frameMat = this.mat(0x6e7b8b, {roughness: 0.5, metalness: 0.35});
+
+    const backWall = this.addBox(shellGroup, 12.8, 5.5, 0.18, -0.6, 3.05, -3.85, this.wallMat);
+    const leftWall = this.addBox(shellGroup, 0.18, 5.5, 7.8, -6.95, 3.05, 0, this.wallMat);
+    const frontGlass = this.addBox(shellGroup, 12.6, 5.2, 0.06, -0.6, 2.95, 3.82, glassMat);
+    const roofDeck = this.addBox(shellGroup, 13.1, 0.22, 8.0, -0.6, 5.82, 0, this.roofMat);
+    this.shellMeshes.push(backWall, leftWall, frontGlass, roofDeck);
+
+    for (const [cx, cz] of [[-6.95,-3.85],[-6.95,3.82],[0.0,-3.85],[0.0,3.82],[5.75,-3.85],[5.75,3.82]]) {
+      this.addBox(shellGroup, 0.22, 5.6, 0.22, cx, 3.08, cz, frameMat);
+    }
+
+    // 3. Zone 1: Leaf Curing & Reconstituted Tobacco (Left Bay)
+    const leafGroup = new THREE.Group();
+    root.add(leafGroup);
+    this.layers.leaf = leafGroup;
+
+    const leafGoldMat = this.mat(0xb8860b, {roughness: 0.78, metalness: 0.05});
+    const leafGreenMat = this.mat(0x65a30d, {roughness: 0.72, metalness: 0.08});
+    const reconMat = this.mat(0x9a6b32, {roughness: 0.65, metalness: 0.12});
+    const steelMat = this.mat(0x64748b, {roughness: 0.45, metalness: 0.45});
+
+    // Stacked cured tobacco leaf bales
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 2; col++) {
+        this.addBox(leafGroup, 1.05, 0.68, 0.95, -5.6 + col * 1.25, 0.68 + row * 0.74, 1.85, row === 0 ? leafGoldMat : leafGreenMat);
+        this.addBox(leafGroup, 1.08, 0.06, 0.98, -5.6 + col * 1.25, 0.36 + row * 0.74, 1.85, steelMat);
+      }
+    }
+    // Reconstituted tobacco sheet roller line (back-left)
+    this.addBox(leafGroup, 2.3, 1.5, 1.4, -4.9, 1.1, -1.4, this.mat(0x3f4e3d, {roughness: 0.6}));
+    for (const rx of [-5.5, -4.9, -4.3]) {
+      const roller = this.addCyl(leafGroup, 0.24, 0.24, 1.48, rx, 2.05, -1.4, reconMat);
+      roller.rotation.x = Math.PI / 2;
+      this.spinners.push({mesh: roller, axis: 'z', speed: 2.2});
+    }
+    this.addBox(leafGroup, 2.2, 0.08, 1.1, -4.9, 2.32, -1.4, leafGoldMat);
+
+    // 4. Zone 2: Acetate Tow & Specialty Cigarette Paper (Back-Mid)
+    const matGroup = new THREE.Group();
+    root.add(matGroup);
+    this.layers.materials = matGroup;
+
+    const towMat = this.mat(0xe2e8f0, {roughness: 0.55, metalness: 0.08});
+    const towAccent = this.mat(0x0288d1, {roughness: 0.4, metalness: 0.3});
+    // Tow bales + paper reels
+    for (const bx of [-3.0, -2.0]) {
+      this.addBox(matGroup, 0.85, 1.45, 1.0, bx, 1.05, -2.2, towMat);
+      this.addBox(matGroup, 0.88, 0.14, 1.04, bx, 1.72, -2.2, towAccent);
+    }
+    for (const px of [-2.8, -1.7]) {
+      const reel = this.addCyl(matGroup, 0.44, 0.44, 0.42, px, 2.45, -1.5, towMat, 22);
+      reel.rotation.x = Math.PI / 2;
+      this.spinners.push({mesh: reel, axis: 'z', speed: -1.8});
+      const core = this.addCyl(matGroup, 0.16, 0.16, 0.46, px, 2.45, -1.5, towAccent, 14);
+      core.rotation.x = Math.PI / 2;
+    }
+
+    // 5. Zone 3: Flavors Dosing Tanks & Gravure Packaging (Front-Mid-Left)
+    const flavGroup = new THREE.Group();
+    root.add(flavGroup);
+    this.layers.flavors = flavGroup;
+
+    const tankMat = this.mat(0x94a3b8, {roughness: 0.28, metalness: 0.65});
+    const purpleMat = this.mat(0x9333ea, {roughness: 0.4, metalness: 0.25});
+    for (const tx of [-2.7, -1.8]) {
+      this.addCyl(flavGroup, 0.36, 0.36, 2.0, tx, 1.35, 1.7, tankMat, 20);
+      this.addCyl(flavGroup, 0.38, 0.38, 0.22, tx, 2.15, 1.7, purpleMat, 20);
+    }
+    this.addBox(flavGroup, 1.6, 1.1, 0.9, -1.3, 0.9, 2.5, this.mat(0x4c1d95, {roughness: 0.5}));
+    this.addBox(flavGroup, 1.4, 0.18, 0.72, -1.3, 1.52, 2.5, purpleMat);
+
+    // 6. Zone 4: Central High-Speed Tobacco Machinery & AS/RS Smart Logistics
+    const machGroup = new THREE.Group();
+    root.add(machGroup);
+    this.layers.machinery = machGroup;
+
+    const machBody = this.mat(0x334155, {roughness: 0.48, metalness: 0.38});
+    const amberMat = this.mat(0xd97706, {roughness: 0.36, metalness: 0.35});
+    // High-speed PROTOS-style making & packing line
+    this.addBox(machGroup, 4.2, 1.65, 1.55, 0.7, 1.15, 0.0, machBody);
+    this.addBox(machGroup, 4.26, 0.18, 1.6, 0.7, 2.04, 0.0, amberMat);
+    this.addBox(machGroup, 1.2, 0.75, 1.2, -0.3, 2.48, 0.0, this.mat(0x475569, {roughness: 0.4, metalness: 0.45}));
+    this.addBox(machGroup, 1.4, 0.85, 1.2, 1.5, 2.52, 0.0, this.mat(0x475569, {roughness: 0.4, metalness: 0.45}));
+
+    // Automated AS/RS Smart Warehouse Rack (back-center)
+    for (let level = 0; level < 4; level++) {
+      this.addBox(machGroup, 2.6, 0.08, 1.05, 0.8, 0.75 + level * 0.72, -2.3, steelMat);
+      for (const bx of [-0.1, 0.8, 1.7]) {
+        this.addBox(machGroup, 0.62, 0.48, 0.76, bx, 1.05 + level * 0.72, -2.3, level % 2 === 0 ? amberMat : this.mat(0x94a3b8));
+      }
+    }
+
+    // 7. Zone 5: HNB & Vaping Cleanroom Assembly Line (Front-Right)
+    const hnbGroup = new THREE.Group();
+    root.add(hnbGroup);
+    this.layers.hnb = hnbGroup;
+
+    const emeraldMat = this.mat(0x059669, {roughness: 0.32, metalness: 0.36});
+    const cleanWhite = this.mat(0xcbd5e1, {roughness: 0.55, metalness: 0.15});
+    this.addBox(hnbGroup, 3.2, 1.4, 1.8, 3.4, 1.05, 1.9, cleanWhite);
+    this.addBox(hnbGroup, 3.26, 0.16, 1.84, 3.4, 1.82, 1.9, emeraldMat);
+    // Precision HNB induction stations
+    for (const hx of [2.4, 3.4, 4.4]) {
+      this.addBox(hnbGroup, 0.65, 0.78, 0.85, hx, 2.28, 1.9, this.mat(0x064e3b, {roughness: 0.4}));
+      this.addCyl(hnbGroup, 0.12, 0.12, 0.36, hx, 2.82, 1.9, emeraldMat, 12);
+    }
+
+    // 8. Zone 6: Oral Nicotine & Synthesis Mezzanine Cleanroom (Upper Right-Back)
+    const oralGroup = new THREE.Group();
+    root.add(oralGroup);
+    this.layers.oral = oralGroup;
+
+    const pinkMat = this.mat(0xdb2777, {roughness: 0.35, metalness: 0.32});
+    this.addBox(oralGroup, 3.4, 0.18, 2.6, 3.2, 3.85, -1.5, steelMat);
+    this.addBox(oralGroup, 3.1, 1.25, 2.2, 3.2, 4.58, -1.5, this.mat(0x3f2336, {transparent: true, opacity: 0.78}));
+    this.addBox(oralGroup, 3.16, 0.14, 2.24, 3.2, 5.24, -1.5, pinkMat);
+    for (const ox of [2.3, 3.2, 4.1]) {
+      this.addCyl(oralGroup, 0.28, 0.28, 1.05, ox, 4.55, -1.5, tankMat, 16);
+    }
+
+    // 9. Zone 7: Global Brand & Export Logistics Dock (Right Exterior)
+    const brandGroup = new THREE.Group();
+    root.add(brandGroup);
+    this.layers.brands = brandGroup;
+
+    const orangeMat = this.mat(0xea580c, {roughness: 0.45, metalness: 0.25});
+    const darkContainer = this.mat(0x475569, {roughness: 0.55, metalness: 0.28});
+    // Shipping containers & dispatch hub
+    this.addBox(brandGroup, 2.6, 1.55, 1.35, 8.2, 0.98, -1.8, orangeMat);
+    this.addBox(brandGroup, 2.6, 1.55, 1.35, 8.2, 0.98,  0.2, darkContainer);
+    this.addBox(brandGroup, 2.6, 1.55, 1.35, 8.2, 2.58, -1.8, this.mat(0x0f766e, {roughness: 0.5}));
+    // Export Truck / Cargo Bay
+    this.addBox(brandGroup, 2.4, 1.45, 1.25, 8.4, 1.05, 2.2, this.mat(0xf59e0b, {roughness: 0.48}));
+    this.addBox(brandGroup, 0.85, 1.1, 1.15, 10.0, 0.88, 2.2, cleanWhite);
+
+    // 10. Animated Process Flow Pipelines & Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    this.layers.flow = flowGroup;
+
+    // Main Tobacco Leaf -> Flavors -> Machinery -> Global Export Pipeline
+    const mainPipe = this.addTube(flowGroup, [
+      [-5.0, 2.3, 1.4], [-3.2, 2.3, 1.6], [-1.5, 2.3, 0.8], [0.7, 2.3, 0.0], [3.6, 2.2, 0.0], [7.8, 1.8, 0.2]
+    ], 0.06, 0xf59e0b, 0.92);
+    this.addPulse(flowGroup, mainPipe.curve, 0xfbbf24, 0.11, 0.24, 0.0);
+    this.addPulse(flowGroup, mainPipe.curve, 0xfbbf24, 0.11, 0.24, 0.33);
+    this.addPulse(flowGroup, mainPipe.curve, 0xfbbf24, 0.11, 0.24, 0.66);
+
+    // Materials (Tow & Paper) -> Machinery -> HNB Line
+    const matPipe = this.addTube(flowGroup, [
+      [-2.4, 2.4, -1.6], [-0.4, 2.5, -1.0], [1.4, 2.4, 0.4], [3.4, 2.3, 1.9], [7.8, 1.6, 2.1]
+    ], 0.052, 0x10b981, 0.9);
+    this.addPulse(flowGroup, matPipe.curve, 0x34d399, 0.10, 0.27, 0.15);
+    this.addPulse(flowGroup, matPipe.curve, 0x34d399, 0.10, 0.27, 0.65);
+
+    // Oral Nicotine Synthesis Mezzanine -> Export Dispatch
+    const oralPipe = this.addTube(flowGroup, [
+      [2.6, 4.6, -1.5], [4.6, 4.4, -1.5], [6.4, 3.2, -1.8], [8.0, 2.6, -1.8]
+    ], 0.048, 0xdb2777, 0.88);
+    this.addPulse(flowGroup, oralPipe.curve, 0xf472b6, 0.095, 0.30, 0.2);
+    this.addPulse(flowGroup, oralPipe.curve, 0xf472b6, 0.095, 0.30, 0.7);
+
+    // Rooftop HVAC Exhaust Fans
+    const roofFanGroup = new THREE.Group();
+    root.add(roofFanGroup);
+    this.layers.roofFans = roofFanGroup;
+    for (const fx of [-4.2, -1.4, 1.4]) {
+      this.addCyl(roofFanGroup, 0.55, 0.62, 0.35, fx, 6.08, -1.8, this.mat(0x475569), 18);
+      const blades = new THREE.Group();
+      blades.position.set(fx, 6.28, -1.8);
+      this.addBox(blades, 0.88, 0.03, 0.12, 0, 0, 0, cleanWhite);
+      this.addBox(blades, 0.12, 0.03, 0.88, 0, 0, 0, cleanWhite);
+      roofFanGroup.add(blades);
+      this.spinners.push({mesh: blades, axis: 'y', speed: 4.2});
+    }
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(16.8, 20.5 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(1.5, 2.2, 0.0);
+    this.desiredTheta = 0.66;
+    this.desiredPhi = 1.02;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.04;
+    this.desiredPhi = 1.24;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      leaf:      {theta: 0.48, phi: 1.02, zoom: 1.85},
+      materials: {theta: 0.42, phi: 0.92, zoom: 1.88},
+      flavors:   {theta: 0.38, phi: 1.04, zoom: 1.92},
+      machinery: {theta: 0.62, phi: 0.96, zoom: 1.60},
+      hnb:       {theta: 0.56, phi: 1.00, zoom: 1.72},
+      oral:      {theta: 0.78, phi: 0.86, zoom: 1.65},
+      brands:    {theta: 0.88, phi: 1.02, zoom: 1.48}
+    };
+    const p = presets[groupId] || {theta: 0.68, phi: 1.0, zoom: 1.5};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['leaf','materials','flavors','machinery','hnb','oral'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.15, 0.08, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(64, Math.min(w - 64, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.9)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const offsetY = (this.state.group === 'oral') ? this.explode * 1.8 : 0;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1] + offsetY, l.point[2]));
+        el.style.left = Math.max(82, Math.min(w - 82, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 42;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    if (this.layers.roofFans)  this.layers.roofFans.position.y = this.explode * 2.5;
+    if (this.layers.shell)     this.layers.shell.position.y = this.explode * 2.0;
+    if (this.layers.oral)      this.layers.oral.position.y = this.explode * 1.65;
+    if (this.layers.leaf)      this.layers.leaf.position.x = -this.explode * 1.35;
+    if (this.layers.flavors)   this.layers.flavors.position.z = this.explode * 1.25;
+    if (this.layers.hnb)       this.layers.hnb.position.z = this.explode * 1.35;
+    if (this.layers.brands)    this.layers.brands.position.x = this.explode * 1.55;
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.geometry.parameters.depth < 0.1 ? 0.18 : 0.85;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.85);
+      m.material.depthWrite = this.interiorBlend < 0.5;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const s of this.spinners) {
+        s.mesh.rotation[s.axis] += dt * s.speed * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="全球烟草产业公司关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(68, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 76}" y="${y - 20}" width="152" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 家</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#F59E0B';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#F59E0B';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('tobacco_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#F59E0B';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+    ${badge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      ${c.ticker ? `<small class="ticker">${esc(listing(c))}</small>` : ''}
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0, 3).map(topicName).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  return `<div class="relationship-list">
+    <h3>公司之间的连接 (${rels.length})</h3>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  return `<div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(listing(c) || c.hq)}</small>
+    </div>
+  </div>
+  <p class="company-one">${esc(c.one)}</p>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="metric-box inspira-beam-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
+  <p class="route-copy">${esc(c.route)}</p>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的产业连接`
+    : topicId
+      ? `${topicName(topicId)} · 公司图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 公司图谱`
+        : '从一片烟叶到无烟时代，连接全球烟草产业';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 家公司 · 点击节点查看业务与上下游连接`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(groupById.get(active.groupId)?.name || '产业公司')}</div>`;
+  } else if (topicId) {
+    $('selection-info').innerHTML = `<div class="eyebrow">PROCESS / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `<div class="eyebrow">SEGMENT / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分工艺环节，查看该环节在烟草智能工厂中的位置与核心供应商。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE THE INDUSTRY</div>
+      <h2>公司做什么，连接谁？</h2>
+      <p>点选左侧三维烟草工厂工段，或点击图谱中的公司节点，沿烟叶、丝束、香精、烟机、HNB 与全球品牌探索产业全景。</p>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与关联公司' : topicId ? '这个环节有哪些公司' : '从公司认识全球烟草产业链';
+  $('related-count').textContent = `${listToShow.length} 家`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配公司，试试股票代码（如 PM、BTI、06055、06969）或关键词（如 HNB、丝束、口含烟）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" class="mui-btn-contained" type="button">比较业务</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 剖面与流向控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开建筑外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>产线速度 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '透视模式' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选工厂工段，查看对应工艺与核心公司';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '透视模式' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || '非上市 / 专卖体系')}</small></div></div>
+    <p>${esc(c.one)}</p>
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '非上市 / 国有专卖')}</td></tr>
+      <tr><td>总部地点</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>业务与技术路线</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品与方案</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE COMPANIES</div>
+    <h1>烟草产业链公司业务横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || '非上市')}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>业务路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>在产业链中的位置</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new TobaccoFactoryScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+// Restore saved theme preference
+try {
+  const saved = localStorage.getItem('tobacco_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {
+  applyTheme(true);
+}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+// ⌘K / Ctrl+K Search Shortcut
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3052 @@
+<!doctype html>
+<html lang="zh-CN" data-mui-color-scheme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI Model Atlas · 人工智能大模型产业图谱 (MUI Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* =========================================================================
+       Material UI (MUI v6/v7) Design Tokens — Light & Obsidian Dark Schemes
+       ========================================================================= */
+    :root,
+    [data-mui-color-scheme="light"] {
+      --mui-palette-primary-main: #007FFF;
+      --mui-palette-primary-dark: #0059B2;
+      --mui-palette-primary-light: #66B2FF;
+      --mui-palette-primary-soft: rgba(0, 127, 255, 0.08);
+      --mui-palette-primary-softHover: rgba(0, 127, 255, 0.14);
+      --mui-palette-secondary-main: #6B5CE7;
+      --mui-palette-success-main: #1AA251;
+      --mui-palette-success-soft: rgba(26, 162, 81, 0.1);
+      --mui-palette-warning-main: #D97706;
+      --mui-palette-background-default: #F3F6F9;
+      --mui-palette-background-paper: #FFFFFF;
+      --mui-palette-background-subtle: #F8FAFC;
+      --mui-palette-background-glass: rgba(255, 255, 255, 0.84);
+      --mui-palette-text-primary: #1A2027;
+      --mui-palette-text-secondary: #4E5D6C;
+      --mui-palette-text-disabled: #8A99A8;
+      --mui-palette-divider: #E5EAF2;
+      --mui-palette-border-strong: #CDD7E1;
+      --mui-palette-action-hover: rgba(0, 127, 255, 0.05);
+      --mui-palette-action-selected: rgba(0, 127, 255, 0.10);
+      --mui-palette-chip-bg: #F1F5F9;
+      --mui-palette-canvas-bg: #F6F8FB;
+      --mui-palette-grid-dot: rgba(15, 23, 42, 0.06);
+      --mui-palette-label-stroke: #FFFFFF;
+      --mui-shadows-1: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --mui-shadows-2: 0 2px 8px -1px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      --mui-shadows-8: 0 12px 32px -4px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --mui-shadows-dialog: 0 24px 64px -12px rgba(15, 23, 42, 0.28);
+      --mui-shape-borderRadius: 10px;
+      --mui-shape-pill: 9999px;
+      --mui-easing: cubic-bezier(0.4, 0, 0.2, 1);
+      color-scheme: light;
+    }
+
+    [data-mui-color-scheme="dark"] {
+      --mui-palette-primary-main: #3399FF;
+      --mui-palette-primary-dark: #0072E5;
+      --mui-palette-primary-light: #66B2FF;
+      --mui-palette-primary-soft: rgba(51, 153, 255, 0.14);
+      --mui-palette-primary-softHover: rgba(51, 153, 255, 0.22);
+      --mui-palette-secondary-main: #A78BFA;
+      --mui-palette-success-main: #34D399;
+      --mui-palette-success-soft: rgba(52, 211, 153, 0.14);
+      --mui-palette-warning-main: #FBBF24;
+      --mui-palette-background-default: #0B0E11;
+      --mui-palette-background-paper: #12171D;
+      --mui-palette-background-subtle: #161D25;
+      --mui-palette-background-glass: rgba(18, 23, 29, 0.86);
+      --mui-palette-text-primary: #F0F4F8;
+      --mui-palette-text-secondary: #9FB0C2;
+      --mui-palette-text-disabled: #64748B;
+      --mui-palette-divider: #202A36;
+      --mui-palette-border-strong: #2E3B4B;
+      --mui-palette-action-hover: rgba(51, 153, 255, 0.09);
+      --mui-palette-action-selected: rgba(51, 153, 255, 0.18);
+      --mui-palette-chip-bg: #1B232D;
+      --mui-palette-canvas-bg: #0E1318;
+      --mui-palette-grid-dot: rgba(148, 163, 184, 0.08);
+      --mui-palette-label-stroke: #0E1318;
+      --mui-shadows-1: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --mui-shadows-2: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+      --mui-shadows-8: 0 14px 36px -4px rgba(0, 0, 0, 0.65);
+      --mui-shadows-dialog: 0 24px 64px -12px rgba(0, 0, 0, 0.8);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--mui-palette-text-primary);
+      background: var(--mui-palette-background-default);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: transparent; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--mui-palette-primary-main);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       MUI AppBar (Sticky Frosted Glass Header)
+       ========================================================================= */
+    .mui-appbar {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--mui-palette-divider);
+      position: relative;
+      z-index: 30;
+    }
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background 150ms var(--mui-easing);
+      white-space: nowrap;
+    }
+    .brand-btn:hover { background: var(--mui-palette-action-hover); }
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #007FFF 0%, #6B5CE7 100%);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 8px rgba(0, 127, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.9px;
+      color: var(--mui-palette-text-primary);
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      padding-left: 10px;
+      border-left: 1px solid var(--mui-palette-divider);
+      letter-spacing: 0;
+    }
+
+    /* MUI ToggleButtonGroup for View Switch */
+    .mui-toggle-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--mui-palette-chip-bg);
+      border: 1px solid var(--mui-palette-divider);
+      gap: 2px;
+    }
+    .mui-toggle-btn {
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      transition: all 160ms var(--mui-easing);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mui-toggle-btn:hover {
+      color: var(--mui-palette-text-primary);
+      background: var(--mui-palette-action-hover);
+    }
+    .mui-toggle-btn[aria-pressed="true"] {
+      background: var(--mui-palette-background-paper);
+      color: var(--mui-palette-primary-main);
+      font-weight: 600;
+      box-shadow: var(--mui-shadows-1);
+    }
+
+    .appbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .inventory-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      background: var(--mui-palette-chip-bg);
+      border: 1px solid var(--mui-palette-divider);
+      padding: 4px 10px;
+      border-radius: var(--mui-shape-pill);
+      white-space: nowrap;
+    }
+    .mui-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--mui-palette-divider);
+      background: var(--mui-palette-background-paper);
+      color: var(--mui-palette-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 150ms var(--mui-easing);
+    }
+    .mui-icon-btn:hover {
+      border-color: var(--mui-palette-primary-main);
+      color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+    }
+
+    /* =========================================================================
+       MUI Explore Bar (Layer Filter Chips + OutlinedInput + Switches)
+       ========================================================================= */
+    .explore-bar {
+      min-height: 54px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--mui-palette-background-paper);
+      border-bottom: 1px solid var(--mui-palette-divider);
+      position: relative;
+      z-index: 20;
+    }
+    #group-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    #group-list::-webkit-scrollbar { display: none; }
+    .layer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8.5px;
+      border-radius: var(--mui-shape-pill);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      background: var(--mui-palette-background-subtle);
+      border: 1px solid var(--mui-palette-divider);
+      white-space: nowrap;
+      transition: all 150ms var(--mui-easing);
+    }
+    .layer-chip:hover {
+      border-color: var(--group-color, var(--mui-palette-primary-main));
+      color: var(--mui-palette-text-primary);
+      background: var(--mui-palette-action-hover);
+    }
+    .layer-chip[aria-pressed="true"] {
+      background: var(--group-color, var(--mui-palette-primary-main));
+      border-color: var(--group-color, var(--mui-palette-primary-main));
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+    .layer-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--group-color, #007FFF);
+      flex-shrink: 0;
+    }
+    .layer-chip[aria-pressed="true"] .dot {
+      background: #FFFFFF;
+    }
+
+    .search-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .mui-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .mui-search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--mui-palette-text-disabled);
+      pointer-events: none;
+      display: inline-flex;
+    }
+    #global-search {
+      width: 185px;
+      height: 34px;
+      padding: 0 42px 0 32px;
+      border-radius: 8px;
+      border: 1px solid var(--mui-palette-border-strong);
+      background: var(--mui-palette-background-subtle);
+      font-size: 12.5px;
+      color: var(--mui-palette-text-primary);
+      transition: all 150ms var(--mui-easing);
+    }
+    #global-search::placeholder { color: var(--mui-palette-text-disabled); }
+    #global-search:focus {
+      outline: none;
+      border-color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-background-paper);
+      box-shadow: 0 0 0 3px var(--mui-palette-primary-soft);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--mui-palette-text-disabled);
+      background: var(--mui-palette-background-paper);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .mui-switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .mui-switch-label input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--mui-palette-border-strong);
+      position: relative;
+      transition: background 180ms var(--mui-easing);
+      cursor: pointer;
+      margin: 0;
+    }
+    .mui-switch-label input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 180ms var(--mui-easing);
+    }
+    .mui-switch-label input:checked {
+      background: var(--mui-palette-primary-main);
+    }
+    .mui-switch-label input:checked::after {
+      transform: translateX(13px);
+    }
+    .mui-text-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mui-palette-primary-main);
+      transition: background 150ms var(--mui-easing);
+      white-space: nowrap;
+    }
+    .mui-text-btn:hover { background: var(--mui-palette-primary-soft); }
+
+    /* =========================================================================
+       Main 3-Pane Linked Workspace (Robot Atlas Layout Architecture)
+       ========================================================================= */
+    #workspace {
+      height: calc(100dvh - 114px);
+      min-height: 460px;
+      display: grid;
+      grid-template-columns: minmax(300px, 0.88fr) minmax(420px, 1.32fr) 330px;
+      overflow: hidden;
+      background: var(--mui-palette-background-default);
+    }
+    #workspace[data-layout="network"] {
+      grid-template-columns: 0px 1fr 340px;
+    }
+    #workspace[data-layout="network"] #stage {
+      display: none;
+    }
+    #workspace[data-layout="model"] {
+      grid-template-columns: 1fr 0px 340px;
+    }
+    #workspace[data-layout="model"] #network-panel {
+      display: none;
+    }
+
+    /* =========================================================================
+       Pane 01: 3D AI Model Architecture Stage (Three.js + Hotspots)
+       ========================================================================= */
+    #stage {
+      position: relative;
+      min-width: 0;
+      background: var(--mui-palette-canvas-bg);
+      background-image: radial-gradient(var(--mui-palette-grid-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-right: 1px solid var(--mui-palette-divider);
+      overflow: hidden;
+    }
+    #three-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #three-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #three-container canvas:active { cursor: grabbing; }
+
+    .pane-header-overlay {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .pane-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--mui-palette-text-disabled);
+      text-transform: uppercase;
+    }
+    .stage-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+      border: 1px solid rgba(0, 127, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: var(--mui-shape-pill);
+    }
+
+    .scene-toolbar {
+      position: absolute;
+      top: 44px;
+      left: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: 8px;
+      box-shadow: var(--mui-shadows-1);
+      overflow: hidden;
+    }
+    .scene-toolbar button {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+      transition: all 140ms var(--mui-easing);
+    }
+    .scene-toolbar button + button {
+      border-left: 1px solid var(--mui-palette-divider);
+    }
+    .scene-toolbar button:hover {
+      background: var(--mui-palette-action-hover);
+      color: var(--mui-palette-text-primary);
+    }
+    .scene-toolbar button[aria-pressed="true"] {
+      background: var(--mui-palette-primary-soft);
+      color: var(--mui-palette-primary-main);
+      font-weight: 600;
+    }
+
+    #hotspot-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+    #hotspot-lines line {
+      stroke: var(--mui-palette-border-strong);
+      stroke-width: 1;
+      stroke-dasharray: 2 2;
+      opacity: 0.75;
+    }
+    #hotspot-lines line.active {
+      stroke: var(--mui-palette-primary-main);
+      stroke-width: 1.8;
+      stroke-dasharray: none;
+      opacity: 1;
+    }
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--mui-palette-divider);
+      color: var(--mui-palette-text-primary);
+      box-shadow: var(--mui-shadows-1);
+      white-space: nowrap;
+      transition: transform 150ms var(--mui-easing), border-color 150ms, background 150ms, color 150ms;
+    }
+    .hotspot .hs-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hotspot:hover {
+      border-color: var(--mui-palette-primary-main);
+      transform: translate(-50%, -50%) scale(1.04);
+      z-index: 6;
+    }
+    .hotspot.highlighted {
+      background: var(--mui-palette-primary-main);
+      border-color: var(--mui-palette-primary-main);
+      color: #FFFFFF;
+      box-shadow: var(--mui-shadows-2);
+      z-index: 7;
+    }
+    .hotspot.highlighted .hs-dot { background: #FFFFFF !important; }
+
+    .stage-bottom-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: 9px;
+      padding: 7px 12px;
+      box-shadow: var(--mui-shadows-1);
+    }
+    .explode-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--mui-palette-text-secondary);
+    }
+    .explode-control input[type="range"] {
+      width: 78px;
+      accent-color: var(--mui-palette-primary-main);
+      cursor: pointer;
+    }
+    #scene-caption {
+      font-size: 11.5px;
+      color: var(--mui-palette-text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       Pane 02: Interactive Company × Architecture Network Graph (SVG)
+       ========================================================================= */
+    #network-panel {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--mui-palette-background-default);
+      background-image: radial-gradient(var(--mui-palette-grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .network-heading {
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      right: 20px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .network-heading h1 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+      color: var(--mui-palette-text-primary);
+    }
+    .network-heading p {
+      font-size: 12.5px;
+      color: var(--mui-palette-text-secondary);
+      margin: 0;
+    }
+
+    #network-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .company-network {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .company-network:active { cursor: grabbing; }
+
+    .technical-link {
+      fill: none;
+      stroke-width: 1.15;
+      opacity: 0.22;
+      pointer-events: none;
+      transition: opacity 180ms var(--mui-easing), stroke-width 180ms;
+    }
+    .technical-link.related {
+      opacity: 0.62;
+      stroke-width: 1.8;
+    }
+    .technical-link.dim { opacity: 0.04; }
+
+    .network-hub { cursor: pointer; transition: opacity 180ms; }
+    .network-hub.dim { opacity: 0.24; }
+    .network-hub rect {
+      rx: 10;
+      ry: 10;
+      transition: all 180ms var(--mui-easing);
+    }
+    .network-hub.active rect {
+      stroke: var(--mui-palette-text-primary);
+      stroke-width: 2.5;
+    }
+    .network-hub text {
+      fill: #FFFFFF;
+      text-anchor: middle;
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .network-hub .hub-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.88;
+    }
+
+    .company-node { cursor: pointer; transition: opacity 180ms var(--mui-easing); }
+    .company-node.dim { opacity: 0.16; }
+    .node-halo {
+      fill: none;
+      stroke-width: 2;
+      opacity: 0;
+      transition: opacity 150ms;
+    }
+    .company-node:hover .node-halo,
+    .company-node.selected .node-halo,
+    .company-node.neighbor .node-halo { opacity: 1; }
+    .company-node.selected .node-halo { stroke-width: 3; }
+
+    .node-card {
+      fill: var(--mui-palette-background-paper);
+      stroke: var(--mui-palette-border-strong);
+      stroke-width: 1.2;
+      transition: all 150ms;
+    }
+    .company-node.selected .node-card {
+      fill: var(--mui-palette-primary-main);
+      stroke: var(--mui-palette-primary-dark);
+      stroke-width: 1.6;
+    }
+    .node-initial {
+      font-size: 11px;
+      font-weight: 700;
+      text-anchor: middle;
+      fill: var(--mui-palette-text-primary);
+      pointer-events: none;
+    }
+    .company-node.selected .node-initial { fill: #FFFFFF; }
+    .node-name {
+      font-size: 11.5px;
+      font-weight: 500;
+      text-anchor: middle;
+      fill: var(--mui-palette-text-primary);
+      paint-order: stroke;
+      stroke: var(--mui-palette-label-stroke);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .company-node.selected .node-name {
+      font-weight: 700;
+      fill: var(--mui-palette-primary-main);
+    }
+    .listed-dot {
+      fill: var(--mui-palette-success-main);
+      stroke: var(--mui-palette-background-paper);
+      stroke-width: 1.6;
+    }
+    .open-dot {
+      fill: var(--mui-palette-primary-main);
+      stroke: var(--mui-palette-background-paper);
+      stroke-width: 1.6;
+    }
+
+    .relationship { cursor: pointer; transition: opacity 180ms; }
+    .relationship.dim { opacity: 0.08; }
+    .relationship path.edge-vis {
+      fill: none;
+      stroke-width: 1.7;
+      opacity: 0.58;
+      transition: stroke-width 140ms, opacity 140ms;
+    }
+    .relationship .edge-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 14;
+    }
+    .relationship:hover path.edge-vis,
+    .relationship.active path.edge-vis {
+      stroke-width: 3;
+      opacity: 1;
+    }
+    .relationship text {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--mui-palette-text-secondary);
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: var(--mui-palette-label-stroke);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 140ms;
+    }
+    .relationship:hover text,
+    .relationship.active text,
+    .relationship.highlight text { opacity: 1; }
+    .off { display: none !important; }
+
+    .network-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 126px;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--mui-palette-divider);
+      font-size: 11.5px;
+      color: var(--mui-palette-text-secondary);
+      box-shadow: var(--mui-shadows-1);
+    }
+    .network-legend label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .network-legend input { accent-color: var(--mui-palette-primary-main); margin: 0; }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .network-tools {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      z-index: 4;
+      display: flex;
+      background: var(--mui-palette-background-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--mui-shadows-1);
+    }
+    .network-tools button {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mui-palette-text-secondary);
+      transition: all 140ms;
+    }
+    .network-tools button + button { border-left: 1px solid var(--mui-palette-divider); }
+    .network-tools button:hover {
+      background: var(--mui-palette-action-hover);
+      color: var(--mui-palette-primary-main);
+    }
+
+    #relation-popover {
+      position: absolute;
+      z-index: 10;
+      left: 16px;
+      right: 16px;
+      bottom: 58px;
+      max-width: 480px;
+      padding: 14px 16px;
+      background: var(--mui-palette-background-paper);
+      border: 1px solid var(--mui-palette-border-strong);
+      border-radius: var(--mui-shape-borderRadius);
+      box-shadow: var(--mui-shadows-8);
+      font-size: 12.5px;
+    }
+    .popover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .popover-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--mui-palette-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .popover-close:hover { background: var(--mui-palette-action-hover); }
+
+    /* =========================================================================
+       Pane 03: MUI Inspector Sidebar & Sticky Compare Bar
+       ========================================================================= */
+    #sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--mui-palette-background-paper);
+      border-left: 1px solid var(--mui-palette-divider);
+      overflow: hidden;
+      position: relative;
+    }
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px 20px;
+      scrollbar-width: thin;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      color: var(--mui-palette-text-disabled);
+      text-transform: uppercase;
+    }
+    .sidebar-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      line-height: 1.35;
+      color: var(--mui-palette-text-primary);
+    }
+    .sidebar-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--mui-palette-text-secondary);
+      margin: 0 0 12px;
+    }
+
+    #topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    #topic-tabs:empty { display: none; }
+    .topic-chip {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--mui-palette-divider);
+      background: var(--mui-palette-background-subtle);
+      color: var(--mui-palette-text-secondary);
+      transition: all 140ms;
+    }
+    .topic-chip:hover { border-color: var(--mui-palette-primary-main); color: var(--mui-palette-text-primary); }
+    .topic-chip[aria-pressed="true"] {
+      background: var(--mui-palette-primary-soft);
+      border-color: var(--mui-palette-primary-main);
+      color: var(--mui-palette-primary-main);
+      font-weight: 600;
+    }
+
+    /* Selected Company MUI Card */
+    .detail-card {
+      background: var(--mui-palette-background-subtle);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: var(--mui-shape-borderRadius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--mui-shadows-1);
+    }
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .detail-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--mui-palette-text-primary);
+    }
+    .detail-meta {
+      font-size: 11.5px;
+      color: var(--mui-palette-text-secondary);
+      margin-top: 2px;
+    }
+    .mui-chip-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--mui-palette-chip-bg);
+      color: var(--mui-palette-text-secondary);
+      border: 1px solid var(--mui-palette-divider);
+      white-space: nowrap;
+    }
+    .mui-chip-sm.primary {
+      background: var(--mui-palette-primary-soft);
+      color: var(--mui-palette-primary-main);
+      border-color: rgba(0, 127, 255, 0.25);
+    }
+    .mui-chip-sm.success {
+      background: var(--mui-palette-success-soft);
+      color: var(--mui-palette-success-main);
+      border-color: rgba(26, 162, 81, 0.25);
+    }
+    .detail-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .kv-box {
+      background: var(--mui-palette-background-paper);
+      border: 1px solid var(--mui-palette-divider);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .kv-label {
+      font-size: 10.5px;
+      color: var(--mui-palette-text-disabled);
+      margin-bottom: 2px;
+    }
+    .kv-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mui-palette-text-primary);
+    }
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mui-btn-contained {
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--mui-palette-primary-main);
+      color: #FFFFFF;
+      text-align: center;
+      transition: background 150ms;
+    }
+    .mui-btn-contained:hover { background: var(--mui-palette-primary-dark); }
+    .mui-btn-outlined {
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--mui-palette-border-strong);
+      background: var(--mui-palette-background-paper);
+      color: var(--mui-palette-text-primary);
+      text-align: center;
+      transition: all 150ms;
+    }
+    .mui-btn-outlined:hover {
+      border-color: var(--mui-palette-primary-main);
+      color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+    }
+    .mui-btn-outlined.active {
+      border-color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+      color: var(--mui-palette-primary-main);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--mui-palette-divider);
+      padding-top: 14px;
+      margin: 12px 0 10px;
+    }
+    .section-heading h2 {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--mui-palette-text-primary);
+    }
+    #related-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--mui-palette-text-disabled);
+    }
+
+    /* Company List Items */
+    #companies {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .company-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--mui-palette-divider);
+      background: var(--mui-palette-background-paper);
+      cursor: pointer;
+      transition: all 150ms var(--mui-easing);
+      text-align: left;
+      width: 100%;
+    }
+    .company-row:hover {
+      border-color: var(--mui-palette-primary-light);
+      background: var(--mui-palette-action-hover);
+    }
+    .company-row.selected {
+      border-color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+      box-shadow: 0 0 0 1px var(--mui-palette-primary-main);
+    }
+    .co-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .co-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .co-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .co-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mui-palette-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .co-sub {
+      font-size: 11.5px;
+      color: var(--mui-palette-text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .co-pin-btn {
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mui-palette-text-disabled);
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .co-pin-btn:hover {
+      color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+    }
+    .co-pin-btn.pinned {
+      color: var(--mui-palette-primary-main);
+      background: var(--mui-palette-primary-soft);
+      border-color: rgba(0, 127, 255, 0.3);
+    }
+
+    /* Sticky MUI Compare Bar */
+    #compare-bar {
+      padding: 10px 14px;
+      background: var(--mui-palette-background-subtle);
+      border-top: 1px solid var(--mui-palette-divider);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .compare-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--mui-shape-pill);
+      background: var(--mui-palette-primary-soft);
+      color: var(--mui-palette-primary-main);
+    }
+    .compare-chip button {
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+      color: inherit;
+    }
+    .compare-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       MUI Dialog (Full Dossier & Side-by-Side Comparison)
+       ========================================================================= */
+    dialog#company-dialog {
+      width: min(760px, calc(100vw - 28px));
+      max-height: calc(100dvh - 48px);
+      padding: 0;
+      border: 1px solid var(--mui-palette-border-strong);
+      border-radius: 14px;
+      background: var(--mui-palette-background-paper);
+      color: var(--mui-palette-text-primary);
+      box-shadow: var(--mui-shadows-dialog);
+      overflow: hidden;
+    }
+    dialog#company-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--mui-palette-divider);
+      background: var(--mui-palette-background-subtle);
+    }
+    .dialog-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--mui-palette-text-secondary);
+    }
+    #dialog-content {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: calc(100dvh - 110px);
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .dossier-section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mui-palette-text-primary);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--mui-palette-divider);
+      background: var(--mui-palette-background-subtle);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 140ms;
+    }
+    .rel-item:hover { border-color: var(--mui-palette-primary-main); }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--mui-palette-divider);
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th {
+      width: 110px;
+      font-weight: 600;
+      color: var(--mui-palette-text-secondary);
+      background: var(--mui-palette-background-subtle);
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       Responsive Breakpoints (Desktop >=1025, Tablet <=1024, Mobile <=640)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      #workspace {
+        grid-template-columns: 1fr 310px;
+      }
+      #workspace[data-layout="linked"] #stage {
+        display: none;
+      }
+      #workspace[data-layout="model"] {
+        grid-template-columns: 1fr 310px;
+      }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 640px) {
+      body { overflow: auto; }
+      .mui-appbar { padding: 0 12px; gap: 8px; height: 54px; }
+      .brand-title { font-size: 12.5px; }
+      .inventory-chip, #theme-toggle { display: none !important; }
+      .mui-toggle-btn { padding: 5px 9px; font-size: 12px; }
+      .explore-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .search-tools { flex-wrap: wrap; gap: 8px; }
+      .mui-search-wrap { flex: 1; min-width: 160px; }
+      #global-search { width: 100%; }
+      #workspace {
+        height: auto;
+        min-height: calc(100dvh - 148px);
+        grid-template-columns: 1fr !important;
+        overflow: visible;
+      }
+      #stage, #network-panel {
+        height: 460px;
+        border-right: 0;
+        border-bottom: 1px solid var(--mui-palette-divider);
+      }
+      #workspace[data-layout="linked"] #stage { display: block; }
+      #sidebar { border-left: 0; overflow: visible; }
+      .dossier-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- MUI Sticky Frosted-Glass AppBar -->
+  <header class="mui-appbar">
+    <button id="home" class="brand-btn" title="重置所有筛选与视角">
+      <span class="brand-logo">AI</span>
+      <span class="brand-title">AI MODEL ATLAS</span>
+      <span class="brand-sub">人工智能大模型产业图谱</span>
+    </button>
+
+    <nav class="mui-toggle-group" aria-label="视图切换">
+      <button class="mui-toggle-btn" data-layout="linked" aria-pressed="true">联动视图</button>
+      <button class="mui-toggle-btn" data-layout="network" aria-pressed="false">公司全景</button>
+      <button class="mui-toggle-btn" data-layout="model" aria-pressed="false">模型架构</button>
+    </nav>
+
+    <div class="appbar-right">
+      <span id="inventory" class="inventory-chip"></span>
+      <button id="theme-toggle" class="mui-icon-btn" title="切换浅色 / 暗黑主题 (MUI Color Scheme)" aria-label="切换主题">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MUI Explore & Filter Toolbar -->
+  <div class="explore-bar">
+    <div id="group-list" role="toolbar" aria-label="技术层级筛选"></div>
+    <div class="search-tools">
+      <div class="mui-search-wrap">
+        <span class="mui-search-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="global-search" type="search" placeholder="找公司、旗舰模型、代码、技术" aria-label="搜索公司、模型或技术" />
+        <span class="kbd-hint">⌘K</span>
+      </div>
+      <label class="mui-switch-label">
+        <input id="listed-only" type="checkbox" />
+        <span>上市</span>
+      </label>
+      <label class="mui-switch-label">
+        <input id="open-only" type="checkbox" />
+        <span>开源权重</span>
+      </label>
+      <button id="clear-filters" class="mui-text-btn">全部</button>
+    </div>
+  </div>
+
+  <!-- 3-Pane Linked Workspace -->
+  <main id="workspace" data-layout="linked">
+    <!-- Pane 01: Interactive 3D AI Model Architecture Stack -->
+    <section id="stage" aria-label="可旋转的 AI 大模型三维技术栈">
+      <div class="pane-header-overlay">
+        <span class="pane-label">01 / AI MODEL STACK</span>
+        <span id="configuration-label" class="stage-badge">Transformer · MoE · Agentic</span>
+      </div>
+      <div id="three-container"></div>
+      <svg id="hotspot-lines" aria-hidden="true"></svg>
+      <div id="hotspots"></div>
+      <div class="scene-toolbar" role="group" aria-label="三维视角控制">
+        <button id="btn-fullstack">全栈</button>
+        <button id="btn-reset">复位视角</button>
+        <button id="btn-front">正面</button>
+        <button id="btn-autorotate" aria-pressed="true">旋转</button>
+      </div>
+      <div class="stage-bottom-bar">
+        <label class="explode-control">
+          <span>拆解层</span>
+          <input id="explode-slider" type="range" min="0" max="1" step="0.02" value="0.48" aria-label="调整三维模型层间距" />
+        </label>
+        <span id="scene-caption">点击 3D 模块，联动技术与公司 · 拖动旋转</span>
+      </div>
+    </section>
+
+    <!-- Pane 02: Interactive Company × Layer × Relationship Network -->
+    <section id="network-panel" aria-label="AI 大模型公司与关系网络图">
+      <div class="network-heading">
+        <div class="pane-label">02 / COMPANY NETWORK</div>
+        <h1 id="network-title">一个大模型，连接整个 AI 产业</h1>
+        <p id="network-subtitle">基础实验室 × 算力底座 × 人才渊源与云生态</p>
+      </div>
+      <div id="network-host"></div>
+      <div id="relation-popover" class="hidden" role="status"></div>
+      <div class="network-legend">
+        <label><input id="technology-edges" type="checkbox" checked />技术环节</label>
+        <label><input id="relation-edges" type="checkbox" checked />公司关系</label>
+        <span class="legend-item"><span class="legend-swatch" style="background:#8B5CF6"></span>人才渊源</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#007FFF"></span>算力芯片</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0EA5E9"></span>云与生态</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1AA251"></span>上市</span>
+      </div>
+      <div class="network-tools" role="group" aria-label="网络图缩放控制">
+        <button id="zoom-out" aria-label="缩小网络图">−</button>
+        <button id="zoom-in" aria-label="放大网络图">＋</button>
+        <button id="zoom-fit">全景</button>
+      </div>
+    </section>
+
+    <!-- Pane 03: MUI Inspector Sidebar & Multi-Company Compare Bar -->
+    <aside id="sidebar" aria-label="公司详情与列表">
+      <div class="sidebar-scroll">
+        <div id="selection-info"></div>
+        <div id="topic-tabs"></div>
+        <div id="company-detail"></div>
+        <div class="section-heading">
+          <h2 id="company-list-title">从公司认识 AI 大模型</h2>
+          <span id="related-count"></span>
+        </div>
+        <div id="companies"></div>
+      </div>
+      <div id="compare-bar" class="hidden"></div>
+    </aside>
+  </main>
+
+  <!-- MUI Dossier & Comparison Dialog -->
+  <dialog id="company-dialog">
+    <div class="dialog-top">
+      <span id="dialog-eyebrow" class="dialog-eyebrow">AI MODEL ATLAS / 公司档案</span>
+      <button id="dialog-close" class="mui-text-btn" aria-label="关闭窗口">关闭 ×</button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script>
+    /* =========================================================================
+       1. Grounded 2026 AI Model Industry Dataset (All Verified via Search)
+       ========================================================================= */
+    const LAYERS = [
+      {
+        id: 'compute',
+        name: '算力与芯片',
+        en: 'Compute & Silicon',
+        color: '#2563EB',
+        yIndex: 0,
+        summary: '大模型训练与推理的物理基座，涵盖 GPU 加速器、定制 AI ASIC、先进制程代工与机柜级高速互连。',
+        topics: ['GPU 集群', '定制 ASIC', '先进制程代工', '机柜互连 NVLink']
+      },
+      {
+        id: 'cloud',
+        name: '云集群与分发',
+        en: 'Cloud & Distribution',
+        color: '#0891B2',
+        yIndex: 1,
+        summary: '超大规模云厂商与超算中心，决定模型的训练算力供给与数十亿终端用户的触达分发通道。',
+        topics: ['超算集群', '多云 API 分发', '消费级入口']
+      },
+      {
+        id: 'architecture',
+        name: '基础架构与 MoE',
+        en: 'Transformer & MoE',
+        color: '#4F46E5',
+        yIndex: 2,
+        summary: '以 2017 年 Transformer 为原点，演进至超大规模稀疏混合专家 (MoE) 与百万级长上下文稀疏注意力。',
+        topics: ['Transformer 源流', '稀疏 MoE', '百万上下文']
+      },
+      {
+        id: 'reasoning',
+        name: '强化推理',
+        en: 'RL & Reasoning',
+        color: '#7C3AED',
+        yIndex: 3,
+        summary: '通过大规模强化学习与测试时计算，在前沿数学、深度编程与长周期任务中实现高阶推理跃升。',
+        topics: ['长思维链推理', '数学与竞赛', '测试时扩展']
+      },
+      {
+        id: 'multimodal',
+        name: '多模态与世界模型',
+        en: 'Multimodal & World',
+        color: '#DB2777',
+        yIndex: 4,
+        summary: '融合文本、图像、音频、视频的原生全模态理解，以及面向三维空间物理规律的世界模型。',
+        topics: ['原生全模态', '空间智能与3D', '世界模型']
+      },
+      {
+        id: 'agentic',
+        name: '智能体与代码',
+        en: 'Agentic & Coding',
+        color: '#EA580C',
+        yIndex: 5,
+        summary: '具备跨应用工具调用、自主软件工程、长周期任务执行与多智能体科研协作能力的执行层。',
+        topics: ['自主编程 Agent', '工具调用', '企业工作流']
+      },
+      {
+        id: 'open_weights',
+        name: '开源权重生态',
+        en: 'Open Weights',
+        color: '#059669',
+        yIndex: 6,
+        summary: '以 MIT、Apache 2.0 及社区协议开放参数权重，推动私有化部署与极低推理成本普及。',
+        topics: ['MIT / Apache 2.0', '开放 MoE 权重', '低成本推理']
+      },
+      {
+        id: 'safety',
+        name: '安全对齐与治理',
+        en: 'Safety & Governance',
+        color: '#0D9488',
+        yIndex: 7,
+        summary: '涵盖宪法 AI、可解释性研究、网络攻防分级准入机制与企业级数据本体治理。',
+        topics: ['宪法 AI 与可解释性', '分级安全准入', '企业级治理']
+      }
+    ];
+
+    const COMPANIES = [
+      {
+        id: 'openai', name: 'OpenAI', short: 'OAI', region: '美国 · 旧金山', listed: false, ticker: 'Private (PBC)', openWeights: false,
+        valuation: '$852B (2026.03)', primaryLayer: 'reasoning',
+        layers: ['architecture', 'reasoning', 'multimodal', 'agentic', 'safety'],
+        topics: ['长思维链推理', '数学与竞赛', '自主编程 Agent', '分级安全准入'],
+        flagship: 'GPT-6 Astra', apiPrice: '$10 / $50 (每百万 tokens)',
+        summary: '全球最具商业影响力的前沿独立实验室，ChatGPT 周活达 12 亿，年化营收约 500 亿美元。2026 年 9 月推出旗舰 GPT-6 Astra，同时推进自研推理芯片 Jalapeño 与多云算力布局。',
+        highlights: ['GPT-6 Astra：FrontierMath Tier 4 达 97.6%，ARC-AGI-3 达 99.9%', '2025 年 10 月重组为特拉华州 PBC，2026 年 3 月融资 $122B', '布局 10GW Nvidia、6GW AMD、10GW Broadcom 及 $138B+ AWS 算力'],
+        url: 'https://openai.com'
+      },
+      {
+        id: 'anthropic', name: 'Anthropic', short: 'ANT', region: '美国 · 旧金山', listed: false, ticker: 'Pre-IPO (ANT)', openWeights: false,
+        valuation: '$965B (2026.05)', primaryLayer: 'safety',
+        layers: ['reasoning', 'agentic', 'safety'],
+        topics: ['宪法 AI 与可解释性', '自主编程 Agent', '长思维链推理', '分级安全准入'],
+        flagship: 'Claude Fable 5.1 / Opus 5.5', apiPrice: '$10 / $50 (缓存降价75%)',
+        summary: '由前 OpenAI 核心团队 Dario 与 Daniela Amodei 于 2021 年创立，聚焦 AI 安全、可解释性与企业级代码工程，已于 2026 年 10 月公开递交纳斯达克 S-1 招股书 (ANT)。',
+        highlights: ['Claude Fable 5.1 面向数小时长周期编程与知识工作，缓存读取降价 75%', '坚持纯闭源路线，同时运行于 AWS Trainium、Google TPU 与 Nvidia GPU', '横跨 AWS Bedrock、Google Cloud 与 Microsoft Foundry 三大云分发'],
+        url: 'https://www.anthropic.com'
+      },
+      {
+        id: 'deepmind', name: 'Google DeepMind', short: 'GDM', region: '美国 / 英国', listed: true, ticker: 'GOOGL', openWeights: true,
+        valuation: 'Alphabet 旗下', primaryLayer: 'architecture',
+        layers: ['cloud', 'architecture', 'reasoning', 'multimodal', 'open_weights', 'safety'],
+        topics: ['Transformer 源流', '原生全模态', '长思维链推理', 'MIT / Apache 2.0', '超算集群'],
+        flagship: 'Gemini 4 Carbon / Argon · Gemma 4', apiPrice: '$2 / $10 (Carbon 首发)',
+        summary: '由 Google Brain（2017 Transformer 论文发源地）与 DeepMind（2024 诺贝尔化学奖 AlphaFold）合并而成，拥有 TPU 原生云栈与 10 亿级 Gemini 应用分发优势。',
+        highlights: ['Gemini 4 Carbon 位列 Artificial Analysis Intelligence Index v5.0 第一', 'Gemini 3.8 Flash 面向软件工程与智能体，Terminal-Bench 2.1 达 90.8%', '开源 Gemma 4 (Apache 2.0，最高 31B 稠密模型)，依托 Google Cloud ($99B 运行率)'],
+        url: 'https://deepmind.google'
+      },
+      {
+        id: 'meta', name: 'Meta Superintelligence', short: 'MSL', region: '美国 · 门洛帕克', listed: true, ticker: 'META', openWeights: true,
+        valuation: 'Meta 旗下', primaryLayer: 'multimodal',
+        layers: ['architecture', 'multimodal', 'open_weights'],
+        topics: ['原生全模态', '百万上下文', '开放 MoE 权重', '消费级入口'],
+        flagship: 'Muse Wonder / Muse Spark 1.3', apiPrice: '$1.25 / $4.25 (Spark 1.3)',
+        summary: 'Meta 重组旗下 AI 研发成立 Meta Superintelligence Labs，围绕 Alexandr Wang 构建个人超级智能愿景，触达 Meta 生态 36.4 亿日活用户。',
+        highlights: ['Muse Spark 1.3 支持文本/图像/视频/文件百万上下文，工具调用减少 20%', '2026 年资本开支指引达 1350–1450 亿美元，并与 Broadcom 合作定制 ASIC', '推出 Muse Code 编程环境与个人智能体 Meta Muse'],
+        url: 'https://ai.meta.com'
+      },
+      {
+        id: 'xai', name: 'xAI (SpaceX)', short: 'xAI', region: '美国 · 孟菲斯', listed: false, ticker: 'SpaceX 旗下', openWeights: true,
+        valuation: '已并入 SpaceX', primaryLayer: 'cloud',
+        layers: ['cloud', 'reasoning', 'open_weights'],
+        topics: ['超算集群', '消费级入口', '长思维链推理'],
+        flagship: 'Grok 4.7 (Grok 5 训练中)', apiPrice: '旗舰 $2 输入起',
+        summary: '自 2026 年 2 月起并入 SpaceX 体系，依托孟菲斯 Colossus 超算集群训练 Grok 系列，深度集成于 X 平台，并于 2026 年 8 月以 600 亿美元全股票收购 Cursor。',
+        highlights: ['旗舰 Grok 4.7，下一代 Grok 5 正在 Colossus II 集群训练', '除自用外，已将 Colossus 算力对外出租给 Anthropic 等实验室', '早期 Grok-1 (Apache 2.0) 与 Grok-2.5 开放权重'],
+        url: 'https://x.ai'
+      },
+      {
+        id: 'tml', name: 'Thinking Machines Lab', short: 'TML', region: '美国 · 旧金山', listed: false, ticker: 'Private', openWeights: false,
+        valuation: '$50B (2026.03)', primaryLayer: 'reasoning',
+        layers: ['reasoning', 'agentic'],
+        topics: ['长思维链推理', '自主编程 Agent', '工具调用'],
+        flagship: 'Inkling', apiPrice: '企业/合作访问',
+        summary: '由前 OpenAI CTO Mira Murati 联合 Bob McGrew、Barret Zoph 等核心研究员创立，强调人机协同与研究共享。',
+        highlights: ['2025 年 7 月获 120 亿美元种子轮，2026 年 3 月以 500 亿美元估值完成 B 轮', '首款通用模型 Inkling 覆盖编程、深度推理与智能体工具调用'],
+        url: 'https://thinkingmachines.ai'
+      },
+      {
+        id: 'mistral', name: 'Mistral AI', short: 'MIS', region: '法国 · 巴黎', listed: false, ticker: 'Private', openWeights: true,
+        valuation: '~$15B (2026 Q1)', primaryLayer: 'open_weights',
+        layers: ['architecture', 'open_weights', 'safety'],
+        topics: ['MIT / Apache 2.0', '稀疏 MoE', '企业级治理'],
+        flagship: 'Mistral Large 4', apiPrice: '开源权重 / API',
+        summary: '欧洲最具代表性的独立前沿实验室，由前 DeepMind 与 Meta 研究员创立，主打高参数效率开源权重与欧洲主权 AI 基础设施。',
+        highlights: ['Mistral Large 4 于 2026 年 10 月以改进 MIT 协议开源权重', '在自有设施使用 3,800 颗 NVIDIA Grace Blackwell GPU 训练完成', '2026 Q1 完成 15 亿美元 C 轮融资，服务欧洲政企与金融客户'],
+        url: 'https://mistral.ai'
+      },
+      {
+        id: 'cohere', name: 'Cohere', short: 'COH', region: '加拿大 · 多伦多', listed: false, ticker: 'Private', openWeights: false,
+        valuation: 'Private', primaryLayer: 'safety',
+        layers: ['safety', 'agentic'],
+        topics: ['企业级治理', '企业工作流'],
+        flagship: 'Command Enterprise', apiPrice: '企业级 API',
+        summary: '由前 Google Brain Transformer 核心作者等研究员创立，专注企业级检索增强 (RAG)、私有部署与安全合规大模型。',
+        highlights: ['源自 Google Brain Transformer 学术血脉', '深耕企业级私有云部署、多语言检索与安全合规场景'],
+        url: 'https://cohere.com'
+      },
+      {
+        id: 'amilabs', name: 'AMI Labs', short: 'AMI', region: '法国 · 巴黎', listed: false, ticker: 'Private', openWeights: false,
+        valuation: 'Private', primaryLayer: 'multimodal',
+        layers: ['multimodal', 'architecture'],
+        topics: ['世界模型', '空间智能与3D'],
+        flagship: 'World Model / JEPA 路线', apiPrice: '前沿研发中',
+        summary: '由图灵奖得主、前 Meta 首席 AI 科学家 Yann LeCun 在巴黎创立，探索超越纯自回归预测的世界模型新范式。',
+        highlights: ['聚焦非自回归预测架构与物理世界表征学习', '使巴黎成为除旧金山外最重要的前沿 AI 研发中心之一'],
+        url: 'https://sentiropartners.com/FrontierAILabsWhitepaper'
+      },
+      {
+        id: 'worldlabs', name: 'World Labs', short: 'WL', region: '美国 · 旧金山', listed: false, ticker: 'Private', openWeights: false,
+        valuation: 'Private', primaryLayer: 'multimodal',
+        layers: ['multimodal'],
+        topics: ['空间智能与3D', '世界模型'],
+        flagship: 'Spatial World Models', apiPrice: '前沿产品化',
+        summary: '位于旧金山的空间智能前沿实验室，专注三维空间感知、场景生成与可交互世界模型。',
+        highlights: ['面向三维物理环境理解与空间推理的世界模型底座', '推动多模态大模型从二维像素迈向三维空间智能'],
+        url: 'https://www.worldlabs.ai'
+      },
+      {
+        id: 'reflection', name: 'Reflection AI', short: 'REF', region: '美国 · 纽约', listed: false, ticker: 'Private', openWeights: false,
+        valuation: '$1.5B (2026 Q1)', primaryLayer: 'agentic',
+        layers: ['agentic', 'reasoning'],
+        topics: ['自主编程 Agent', '测试时扩展'],
+        flagship: 'Agentic Coding Systems', apiPrice: '企业研发合作',
+        summary: '由前 Google DeepMind 研究员创立，专注超级自主编程智能体研究，2026 年第一季度晋升独角兽。',
+        highlights: ['2026 Q1 估值达 15 亿美元', '核心团队源自 DeepMind 强化学习与推理方向'],
+        url: 'https://reflection.ai'
+      },
+      {
+        id: 'cursor', name: 'Cursor', short: 'CUR', region: '美国 · 旧金山', listed: false, ticker: 'SpaceX 旗下', openWeights: false,
+        valuation: '$60B 收购 (2026.08)', primaryLayer: 'agentic',
+        layers: ['agentic'],
+        topics: ['自主编程 Agent', '工具调用'],
+        flagship: 'Cursor AI Code Editor', apiPrice: '订阅制 / 企业版',
+        summary: '全球领先的 AI 原生代码编辑器与软件工程智能体入口，2026 年 8 月被 SpaceX 以 600 亿美元全股票收购。',
+        highlights: ['成为前沿代码大模型最重要的开发者分发与交互界面', '并入 SpaceX / xAI 生态后进一步打通底层模型与算力'],
+        url: 'https://cursor.com'
+      },
+      {
+        id: 'perplexity', name: 'Perplexity', short: 'PPX', region: '美国 · 旧金山', listed: false, ticker: 'Private', openWeights: false,
+        valuation: 'Private', primaryLayer: 'agentic',
+        layers: ['agentic', 'reasoning'],
+        topics: ['工具调用', '自主编程 Agent', '测试时扩展'],
+        flagship: 'Perplexity Multi-Agent', apiPrice: '订阅 / Sonar API',
+        summary: '以实时引用问答挑战传统搜索的 AI 引擎，后端自研开源权重预训练与强化学习后训练，并布局多智能体自动化科研系统。',
+        highlights: ['结合实时网页检索、开源模型 RL 后训练与多智能体编排', '探索端到端自动化科学研究流程'],
+        url: 'https://www.perplexity.ai'
+      },
+      {
+        id: 'palantir', name: 'Palantir', short: 'PLTR', region: '美国 · 丹佛', listed: true, ticker: 'PLTR', openWeights: false,
+        valuation: '上市 (NYSE/NASDAQ)', primaryLayer: 'safety',
+        layers: ['agentic', 'safety'],
+        topics: ['企业级治理', '企业工作流'],
+        flagship: 'AIP + Ontology', apiPrice: '企业级合同',
+        summary: '模型中立的企业级 AI 操作系统，通过 Ontology 本体层将 OpenAI、Anthropic、Google 等模型安全接入企业业务数据与工作流。',
+        highlights: ['2026 Q3 营收 23.13 亿美元，美国商业业务同比增长 148%', '不自研基础大模型，而是占据企业级智能体落地与治理中枢'],
+        url: 'https://www.palantir.com'
+      },
+      {
+        id: 'deepseek', name: 'DeepSeek', short: 'DS', region: '中国 · 杭州', listed: false, ticker: 'Private (幻方)', openWeights: true,
+        valuation: '幻方量化支持', primaryLayer: 'open_weights',
+        layers: ['architecture', 'reasoning', 'open_weights'],
+        topics: ['稀疏 MoE', 'MIT / Apache 2.0', '低成本推理', '长思维链推理', '百万上下文'],
+        flagship: 'DeepSeek-V4 Pro / V4.1-Flash', apiPrice: '$0.15/1M 输入 (Flash 错峰)',
+        summary: '由幻方量化支持的前沿实验室，以极致架构效率与 MIT 开源权重重塑全球大模型经济学。2025 年 R1 震撼全球，2026 年推出百万上下文 V4 系列。',
+        highlights: ['V4.1-Flash 采用因果编解码 552B MoE (仅激活 8B/16B)，默认 1M 上下文', 'V3.2 (685B MoE) 引入 DeepSeek Sparse Attention 并融合思考与工具调用', 'MIT 协议开源权重，推理成本压低至西方旗舰的数十分之一'],
+        url: 'https://www.deepseek.com'
+      },
+      {
+        id: 'qwen', name: 'Alibaba Qwen', short: 'QW', region: '中国 · 杭州', listed: true, ticker: 'BABA', openWeights: true,
+        valuation: '阿里巴巴旗下', primaryLayer: 'open_weights',
+        layers: ['cloud', 'architecture', 'multimodal', 'open_weights'],
+        topics: ['开放 MoE 权重', '原生全模态', '百万上下文', '多云 API 分发'],
+        flagship: 'Qwen4-Max / Qwen3.8-Max / 3.5-Omni', apiPrice: '$1.50 / $4.50 (Qwen4-Max)',
+        summary: '全球下载量最大的开源大模型底座，Hugging Face 新增衍生语言模型中占比超 40%。依托阿里云（中国第一大云）实现全尺寸与全模态覆盖。',
+        highlights: ['Qwen4-Max 于 2026 年 11 月正式发布，支持 1M 上下文与强多语言/工具调用', '2026 年 8 月首次开源 2.4T 参数级 Qwen3.8-Max 权重', 'Qwen 3.6 Plus 主打编程智能体，Qwen 3.5-Omni 原生全模态'],
+        url: 'https://qwenlm.github.io'
+      },
+      {
+        id: 'moonshot', name: 'Moonshot AI', short: 'KIMI', region: '中国 · 北京', listed: false, ticker: 'Private', openWeights: true,
+        valuation: 'Private', primaryLayer: 'agentic',
+        layers: ['architecture', 'agentic', 'open_weights'],
+        topics: ['稀疏 MoE', '自主编程 Agent', '开放 MoE 权重'],
+        flagship: 'Kimi K3.1 Pro / Kimi K3 (2.8T)', apiPrice: '开放权重 / API',
+        summary: '中国前沿大模型代表实验室，以超大规模稀疏 MoE 架构在知识工作、编程、3D 创作与自主智能体领域持续突破。',
+        highlights: ['2026 年 7 月发布 2.8 万亿参数 Kimi K3，10 月迭代 Kimi K3.1 Pro', '从 2025 年万亿参数 Kimi K2 起全面拥抱开放权重 MoE 路线'],
+        url: 'https://www.moonshot.cn'
+      },
+      {
+        id: 'zhipu', name: 'Zhipu AI (Z.ai)', short: 'GLM', region: '中国 · 北京', listed: false, ticker: 'Private', openWeights: true,
+        valuation: 'Private', primaryLayer: 'architecture',
+        layers: ['architecture', 'reasoning', 'open_weights'],
+        topics: ['稀疏 MoE', '低成本推理', '长思维链推理', '开放 MoE 权重'],
+        flagship: 'GLM-5.4 / GLM-5.3-Flash', apiPrice: '$0.15 / $0.50 (Flash)',
+        summary: '国际品牌为 Z.ai，中国“大模型四强”之一，2026 年连续推出 GLM-5.3 与 GLM-5.4 系列，兼具前沿推理能力与极具竞争力的 API 成本。',
+        highlights: ['GLM-5.3-Flash 输入 $0.15/1M、输出 $0.50/1M，位居全球性价比第一梯队', '持续发布开放权重 MoE 模型，服务海内外开发者'],
+        url: 'https://www.zhipuai.cn'
+      },
+      {
+        id: 'minimax', name: 'MiniMax', short: 'MMX', region: '中国 · 上海', listed: false, ticker: 'Private', openWeights: true,
+        valuation: 'Private', primaryLayer: 'multimodal',
+        layers: ['multimodal', 'open_weights'],
+        topics: ['原生全模态', '开放 MoE 权重', '低成本推理'],
+        flagship: 'M3.1 Flash', apiPrice: '开放权重 / 低价 API',
+        summary: '中国头部多模态与高效 MoE 实验室，2026 年 10 月推出 M3.1 Flash 并在发布 4 天内开放模型权重。',
+        highlights: ['位列 OpenRouter 全球中国模型调用主力阵营', '兼顾多模态交互体验与高性价比开放权重生态'],
+        url: 'https://www.minimaxi.com'
+      },
+      {
+        id: 'xiaomi', name: 'Xiaomi AI', short: 'MiMo', region: '中国 · 北京', listed: true, ticker: '1810.HK', openWeights: true,
+        valuation: '小米集团旗下', primaryLayer: 'open_weights',
+        layers: ['open_weights', 'architecture'],
+        topics: ['MIT / Apache 2.0', '稀疏 MoE', '低成本推理'],
+        flagship: 'MiMo V2.6', apiPrice: 'MIT 开源权重',
+        summary: '小米自研大模型团队，2026 年 9 月推出 MiMo V2.6 并以宽松 MIT 协议开源，迅速跻身 OpenRouter 中国模型主力提供商之列。',
+        highlights: ['以 MIT 协议发布高效 MoE 开源权重，赋能端云协同生态', '成为 2026 年中国开源模型生态的新锐力量'],
+        url: 'https://www.mi.com'
+      },
+      {
+        id: 'nvidia', name: 'NVIDIA', short: 'NVDA', region: '美国 · 圣克拉拉', listed: true, ticker: 'NVDA', openWeights: true,
+        valuation: '全球算力龙头', primaryLayer: 'compute',
+        layers: ['compute', 'open_weights'],
+        topics: ['GPU 集群', '机柜互连 NVLink', '开放 MoE 权重'],
+        flagship: 'Blackwell / Vera Rubin · NVLink Fusion', apiPrice: '数据中心营收 $193.7B (FY26)',
+        summary: 'AI 算力绝对霸主，占据 75%–86% 数据中心 AI 加速器份额；通过 NVLink Fusion 从芯片迈向整机柜系统公司，并于 2026 年收购 Hugging Face。',
+        highlights: ['FY2026 数据中心营收达 1937 亿美元 (+68% YoY)', 'NVLink Fusion 允许超大规模云将定制 ASIC 接入 NVIDIA 机柜架构', '2026 年收购 Hugging Face 并向 OpenAI、Mistral 等供应核心集群'],
+        url: 'https://www.nvidia.com'
+      },
+      {
+        id: 'tsmc', name: 'TSMC (台积电)', short: 'TSM', region: '中国台湾 · 新竹', listed: true, ticker: 'TSM', openWeights: false,
+        valuation: '全球晶圆代工龙头', primaryLayer: 'compute',
+        layers: ['compute'],
+        topics: ['先进制程代工'],
+        flagship: '先进逻辑制程与 CoWoS 封装', apiPrice: '全球代工份额 ~68%',
+        summary: 'AI 算力产业链最不可替代的制造枢纽，为 NVIDIA、AMD、Broadcom、Apple、Google TPU 与 AWS 芯片提供先进制程代工。',
+        highlights: ['占据全球晶圆代工约 68% 营收份额', '无论 GPU 还是定制 ASIC 路线胜出，均依赖台积电先进节点'],
+        url: 'https://www.tsmc.com'
+      },
+      {
+        id: 'broadcom', name: 'Broadcom (博通)', short: 'AVGO', region: '美国 · 帕洛阿尔托', listed: true, ticker: 'AVGO', openWeights: false,
+        valuation: 'FY26E 营收 ~$133B', primaryLayer: 'compute',
+        layers: ['compute'],
+        topics: ['定制 ASIC', '机柜互连 NVLink'],
+        flagship: 'Custom AI ASIC & Networking', apiPrice: 'ASIC 协同设计份额 ~60%',
+        summary: '全球最大的定制 AI ASIC 协同设计与高速网络芯片巨头，为 Google TPU、Meta、OpenAI、Apple 与字节跳动打造专用加速芯片。',
+        highlights: ['控制约 60% 的定制 AI ASIC 协同设计市场，AI ASIC 营收超 120 亿美元', '仅 Google TPU 项目年合作规模即估计达 80 亿美元', '与 OpenAI 达成 10GW 自研芯片合作协议'],
+        url: 'https://www.broadcom.com'
+      },
+      {
+        id: 'amd', name: 'AMD', short: 'AMD', region: '美国 · 圣克拉拉', listed: true, ticker: 'AMD', openWeights: false,
+        valuation: '第二大 AI GPU 厂商', primaryLayer: 'compute',
+        layers: ['compute'],
+        topics: ['GPU 集群'],
+        flagship: 'Instinct MI 系列加速器', apiPrice: '6GW OpenAI 算力合作',
+        summary: '全球第二大数据中心 AI GPU 供应商，凭借 Instinct MI 系列加速卡持续扩大云厂商与前沿实验室份额。',
+        highlights: ['与 OpenAI 达成 6GW 级大规模算力供应协议', '依托台积电先进制程构建开放 ROCm 软件生态'],
+        url: 'https://www.amd.com'
+      },
+      {
+        id: 'microsoft', name: 'Microsoft Azure', short: 'MSFT', region: '美国 · 雷德蒙德', listed: true, ticker: 'MSFT', openWeights: false,
+        valuation: 'Azure TTM $100B+', primaryLayer: 'cloud',
+        layers: ['cloud', 'safety'],
+        topics: ['多云 API 分发', '超算集群', '企业级治理'],
+        flagship: 'Azure AI / Microsoft Foundry', apiPrice: 'Azure 增速 +39% YoY',
+        summary: '全球第二大云基础设施提供商，OpenAI 长期战略云伙伴；2026 年 4 月修订协议后云联盟更趋开放，Foundry 平台同时托管 GPT-6 与 Claude Fable 5.1。',
+        highlights: ['Azure 云业务年化超 1000 亿美元 (+39% YoY)', '通过企业软件生态与 Microsoft Foundry 提供多模型企业分发'],
+        url: 'https://azure.microsoft.com'
+      },
+      {
+        id: 'aws', name: 'AWS (Amazon)', short: 'AMZN', region: '美国 · 西雅图', listed: true, ticker: 'AMZN', openWeights: false,
+        valuation: 'AWS 运行率 ~$169B', primaryLayer: 'cloud',
+        layers: ['cloud', 'compute'],
+        topics: ['超算集群', '多云 API 分发', '定制 ASIC'],
+        flagship: 'Trainium · Graviton 5 · Bedrock', apiPrice: 'AWS 增速 +24% YoY',
+        summary: '全球规模最大的云基础设施巨头，同时战略投资 OpenAI 与 Anthropic，以自研 Trainium 芯片与 Bedrock 平台构建全栈 AI 云生态。',
+        highlights: ['与 OpenAI 签署超 1380 亿美元云算力协议，同时为 Anthropic 核心算力与股东', '自研 192 核 Graviton 5 CPU 已覆盖超半数新增 AWS CPU 产能'],
+        url: 'https://aws.amazon.com'
+      }
+    ];
+
+    const RELATIONS = [
+      { id: 'r1', from: 'openai', to: 'anthropic', type: 'lineage', label: '核心团队创立', detail: '2021 年由前 OpenAI 研究副总裁 Dario Amodei、Daniela Amodei 等核心人员创立，聚焦 AI 安全与宪法对齐。' },
+      { id: 'r2', from: 'openai', to: 'tml', type: 'lineage', label: '前 CTO 创立', detail: '2025 年由前 OpenAI CTO Mira Murati 联合 Bob McGrew、Barret Zoph 等前 OpenAI 核心高管创立。' },
+      { id: 'r3', from: 'deepmind', to: 'cohere', type: 'lineage', label: 'Transformer 源流', detail: 'Cohere 由前 Google Brain 研究员（含 Transformer 论文作者）创立，延续企业级语言模型路线。' },
+      { id: 'r4', from: 'deepmind', to: 'mistral', type: 'lineage', label: '研究员联合创立', detail: 'Mistral AI 于 2023 年由前 Google DeepMind 与 Meta AI 研究员在巴黎联合创立。' },
+      { id: 'r5', from: 'meta', to: 'mistral', type: 'lineage', label: '研究员联合创立', detail: 'Mistral AI 创始团队成员来自 Meta AI 巴黎实验室，继承高效开源模型研发基因。' },
+      { id: 'r6', from: 'meta', to: 'amilabs', type: 'lineage', label: 'Yann LeCun 创立', detail: '图灵奖得主、前 Meta FAIR 首席 AI 科学家 Yann LeCun 在巴黎创立 AMI Labs，主攻世界模型。' },
+      { id: 'r7', from: 'deepmind', to: 'reflection', type: 'lineage', label: '前研究员创立', detail: 'Reflection AI 由前 Google DeepMind 研究员创立，专注自主编程智能体，2026 Q1 估值达 15 亿美元。' },
+      { id: 'r8', from: 'tsmc', to: 'nvidia', type: 'compute', label: '先进制程代工', detail: '台积电为 NVIDIA Blackwell 及 Vera Rubin 等全系数据中心 AI 加速器提供先进节点代工。' },
+      { id: 'r9', from: 'tsmc', to: 'broadcom', type: 'compute', label: 'ASIC 晶圆代工', detail: '台积电为 Broadcom 协同设计的超大规模云定制 AI ASIC 提供先进制程制造。' },
+      { id: 'r10', from: 'tsmc', to: 'amd', type: 'compute', label: 'MI 系列代工', detail: '台积电为 AMD Instinct MI 系列数据中心 AI GPU 提供先进制程代工。' },
+      { id: 'r11', from: 'nvidia', to: 'openai', type: 'compute', label: '10GW GPU 算力', detail: 'OpenAI 宣布与 NVIDIA 达成 10GW 级算力合作，NVIDIA 并支持 OpenAI 俄亥俄州专属算力园区。' },
+      { id: 'r12', from: 'amd', to: 'openai', type: 'compute', label: '6GW 算力合作', detail: 'OpenAI 与 AMD 达成 6GW 级 MI 系列加速器算力协议，实现多供应商硬件冗余。' },
+      { id: 'r13', from: 'broadcom', to: 'openai', type: 'compute', label: '10GW 定制芯片', detail: 'OpenAI 与 Broadcom 合作开发 10GW 级定制 AI 推理芯片体系，降低推理成本。' },
+      { id: 'r14', from: 'broadcom', to: 'deepmind', type: 'compute', label: 'TPU 协同设计', detail: 'Broadcom 为 Google TPU 的核心 ASIC 协同设计伙伴，年合作规模估计约 80 亿美元。' },
+      { id: 'r15', from: 'broadcom', to: 'meta', type: 'compute', label: '定制 ASIC 与网络', detail: 'Broadcom 为 Meta 设计定制 AI 加速 ASIC 与超大规模集群互连网络方案。' },
+      { id: 'r16', from: 'nvidia', to: 'mistral', type: 'compute', label: '3800 颗 GB 集群', detail: 'Mistral AI 在自有欧洲设施采用 3,800 颗 NVIDIA Grace Blackwell GPU 训练旗舰 Mistral Large 4。' },
+      { id: 'r17', from: 'xai', to: 'anthropic', type: 'compute', label: 'Colossus 算力租赁', detail: 'Anthropic 与 SpaceX / xAI 达成算力合作协议，租用竞争对手的 Colossus 集群训练模型。' },
+      { id: 'r18', from: 'microsoft', to: 'openai', type: 'cloud', label: '战略云与 Foundry', detail: 'Microsoft Azure 为 OpenAI 长期战略伙伴；2026 年 4 月修订协议后仍通过 Azure/Foundry 分发 GPT-6。' },
+      { id: 'r19', from: 'aws', to: 'anthropic', type: 'cloud', label: '投资 + Trainium', detail: 'Amazon 战略投资 Anthropic，提供 Trainium 定制训练算力与 AWS Bedrock 核心分发渠道。' },
+      { id: 'r20', from: 'aws', to: 'openai', type: 'cloud', label: '$138B+ 云与 Bedrock', detail: 'OpenAI 与 AWS 达成超 1380 亿美元算力合作，GPT-6 Astra 已上线 AWS Bedrock。' },
+      { id: 'r21', from: 'deepmind', to: 'anthropic', type: 'cloud', label: '战略投资 + TPU', detail: 'Google 投资 Anthropic，并通过 Google Cloud 与 TPU 集群为其提供算力与多云分发。' },
+      { id: 'r22', from: 'xai', to: 'cursor', type: 'cloud', label: '$60B 全股票收购', detail: 'SpaceX (xAI 母公司) 于 2026 年 8 月完成对 AI 编程编辑器 Cursor 的 600 亿美元全股票收购。' },
+      { id: 'r23', from: 'palantir', to: 'anthropic', type: 'cloud', label: 'AIP 本体集成', detail: 'Palantir AIP 平台通过 Ontology 将 Claude、GPT 与 Gemini 等前沿模型安全接入企业核心工作流。' }
+    ];
+
+    const REL_STYLE = {
+      lineage: { color: '#8B5CF6', name: '人才渊源 / 衍生' },
+      compute: { color: '#007FFF', name: '算力与芯片供应' },
+      cloud:   { color: '#0EA5E9', name: '云分发与战略合作' }
+    };
+
+    /* =========================================================================
+       2. Application State
+       ========================================================================= */
+    const state = {
+      layout: 'linked',
+      theme: 'light',
+      activeGroup: null,
+      activeTopic: null,
+      selectedCompanyId: null,
+      selectedEdgeId: null,
+      searchQuery: '',
+      listedOnly: false,
+      openOnly: false,
+      showTechEdges: true,
+      showRelEdges: true,
+      explode: 0.48,
+      autoRotate: true,
+      compareIds: []
+    };
+
+    const layerMap = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+    const companyMap = Object.fromEntries(COMPANIES.map(c => [c.id, c]));
+
+    function getFilteredCompanies() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return COMPANIES.filter(c => {
+        if (state.listedOnly && !c.listed) return false;
+        if (state.openOnly && !c.openWeights) return false;
+        if (state.activeGroup && !c.layers.includes(state.activeGroup)) return false;
+        if (state.activeTopic && !c.topics.includes(state.activeTopic)) return false;
+        if (q) {
+          const hay = [c.name, c.short, c.ticker, c.region, c.flagship, c.summary, ...c.topics, ...c.layers.map(id => layerMap[id]?.name || '')].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getNeighborIds(companyId) {
+      const s = new Set();
+      RELATIONS.forEach(r => {
+        if (r.from === companyId) s.add(r.to);
+        if (r.to === companyId) s.add(r.from);
+      });
+      return s;
+    }
+
+    /* =========================================================================
+       3. Theme (MUI Color Scheme) & Header Controls
+       ========================================================================= */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-mui-color-scheme', theme);
+      try { localStorage.setItem('ai_model_atlas_theme', theme); } catch (_) {}
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+      if (threeCtx) updateThreeTheme();
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('ai_model_atlas_theme'); } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+    }
+
+    /* =========================================================================
+       4. Three.js Interactive 3D AI Model Architecture Stack (Pane 01)
+       ========================================================================= */
+    let threeCtx = null;
+
+    function initThreeScene() {
+      const container = document.getElementById('three-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1), 0.1, 100);
+      camera.position.set(6.4, 3.6, 8.8);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth || 360, container.clientHeight || 500);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xffffff, 0.72);
+      scene.add(ambient);
+      const dir1 = new THREE.DirectionalLight(0xffffff, 0.85);
+      dir1.position.set(8, 12, 10);
+      scene.add(dir1);
+      const dir2 = new THREE.DirectionalLight(0x66b2ff, 0.45);
+      dir2.position.set(-8, -4, -8);
+      scene.add(dir2);
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      // Central Neural Spine (Vertical Bus)
+      const spineGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.0, 16);
+      const spineMat = new THREE.MeshStandardMaterial({ color: 0x007fff, emissive: 0x0044aa, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.7 });
+      const spineMesh = new THREE.Mesh(spineGeo, spineMat);
+      rootGroup.add(spineMesh);
+
+      // Build 8 distinct 3D geometry layers representing the AI Model Stack
+      const layerMeshes = [];
+      const pickables = [];
+
+      LAYERS.forEach((layer, idx) => {
+        const g = new THREE.Group();
+        const col = new THREE.Color(layer.color);
+        const baseMat = new THREE.MeshStandardMaterial({
+          color: col,
+          emissive: col,
+          emissiveIntensity: 0.16,
+          roughness: 0.28,
+          metalness: 0.22,
+          transparent: true,
+          opacity: 0.88
+        });
+        const wireMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.55 });
+
+        let mainMesh;
+        if (layer.id === 'compute') {
+          // GPU/ASIC Silicon Rack Base
+          const geo = new THREE.BoxGeometry(2.9, 0.34, 2.9);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          g.add(mainMesh);
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat);
+          g.add(edges);
+          // 4 mini chip dies on top
+          const dieGeo = new THREE.BoxGeometry(0.62, 0.12, 0.62);
+          [[-0.75,-0.75],[0.75,-0.75],[-0.75,0.75],[0.75,0.75]].forEach(([x, z]) => {
+            const die = new THREE.Mesh(dieGeo, baseMat);
+            die.position.set(x, 0.22, z);
+            die.userData.layerId = layer.id;
+            g.add(die);
+            pickables.push(die);
+          });
+        } else if (layer.id === 'cloud') {
+          // Hyperscale Cloud Distribution Ring
+          const geo = new THREE.CylinderGeometry(1.55, 1.75, 0.26, 8);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          g.add(mainMesh);
+          g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat));
+        } else if (layer.id === 'architecture') {
+          // Transformer & MoE Parallel Expert Blocks
+          const geo = new THREE.BoxGeometry(2.35, 0.26, 2.35);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          g.add(mainMesh);
+          g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat));
+          const expGeo = new THREE.BoxGeometry(0.4, 0.36, 0.4);
+          for (let i = -1; i <= 1; i++) {
+            for (let j = -1; j <= 1; j++) {
+              if (i === 0 && j === 0) continue;
+              const exp = new THREE.Mesh(expGeo, baseMat);
+              exp.position.set(i * 0.72, 0.08, j * 0.72);
+              exp.userData.layerId = layer.id;
+              g.add(exp);
+              pickables.push(exp);
+            }
+          }
+        } else if (layer.id === 'reasoning') {
+          // RL & Reasoning Torus Core
+          const geo = new THREE.TorusGeometry(1.18, 0.16, 16, 48);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          mainMesh.rotation.x = Math.PI / 2;
+          g.add(mainMesh);
+          const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), baseMat);
+          core.userData.layerId = layer.id;
+          g.add(core);
+          pickables.push(core);
+        } else if (layer.id === 'multimodal') {
+          // Multimodal Hexagonal Prism
+          const geo = new THREE.CylinderGeometry(1.22, 1.22, 0.3, 6);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          g.add(mainMesh);
+          g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat));
+        } else if (layer.id === 'agentic') {
+          // Agentic Loop Ring with Satellite Nodes
+          const geo = new THREE.TorusGeometry(1.05, 0.11, 14, 40);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          mainMesh.rotation.x = Math.PI / 2;
+          g.add(mainMesh);
+          const satGeo = new THREE.SphereGeometry(0.18, 16, 16);
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            const sat = new THREE.Mesh(satGeo, baseMat);
+            sat.position.set(Math.cos(a) * 1.05, 0, Math.sin(a) * 1.05);
+            sat.userData.layerId = layer.id;
+            g.add(sat);
+            pickables.push(sat);
+          }
+        } else if (layer.id === 'open_weights') {
+          // Open-Weight Interlocking Ring
+          const geo = new THREE.CylinderGeometry(0.95, 1.1, 0.24, 24, 1, true);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          mainMesh.material.side = THREE.DoubleSide;
+          g.add(mainMesh);
+          const cap = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.08, 12, 36), baseMat);
+          cap.rotation.x = Math.PI / 2;
+          cap.userData.layerId = layer.id;
+          g.add(cap);
+          pickables.push(cap);
+        } else {
+          // Safety Alignment Halo Crown
+          const geo = new THREE.TorusGeometry(0.82, 0.09, 14, 48);
+          mainMesh = new THREE.Mesh(geo, baseMat);
+          mainMesh.rotation.x = Math.PI / 2;
+          g.add(mainMesh);
+          const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 0), baseMat);
+          crown.userData.layerId = layer.id;
+          g.add(crown);
+          pickables.push(crown);
+        }
+
+        mainMesh.userData.layerId = layer.id;
+        pickables.push(mainMesh);
+
+        g.userData = { layerId: layer.id, idx, baseMat, wireMat };
+        rootGroup.add(g);
+        layerMeshes.push(g);
+      });
+
+      // Rising Token / Data-Flow Particles
+      const pCount = 90;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 0.25 + Math.random() * 1.45;
+        pPos[i * 3] = Math.cos(ang) * rad;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 6.4;
+        pPos[i * 3 + 2] = Math.sin(ang) * rad;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0x3399ff, size: 0.075, transparent: true, opacity: 0.65 });
+      const particles = new THREE.Points(pGeo, pMat);
+      rootGroup.add(particles);
+
+      // Orbit / Drag State
+      const orbit = {
+        theta: 0.62,
+        phi: 1.18,
+        radius: 10.6,
+        targetTheta: 0.62,
+        targetPhi: 1.18,
+        targetRadius: 10.6,
+        targetY: 0,
+        currentY: 0,
+        dragging: false,
+        moved: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      renderer.domElement.addEventListener('pointerdown', e => {
+        orbit.dragging = true;
+        orbit.moved = false;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        renderer.domElement.setPointerCapture(e.pointerId);
+      });
+
+      renderer.domElement.addEventListener('pointermove', e => {
+        if (!orbit.dragging) return;
+        const dx = e.clientX - orbit.lastX;
+        const dy = e.clientY - orbit.lastY;
+        if (Math.abs(dx) + Math.abs(dy) > 3) orbit.moved = true;
+        orbit.targetTheta -= dx * 0.008;
+        orbit.targetPhi = Math.max(0.35, Math.min(2.45, orbit.targetPhi - dy * 0.008));
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+      });
+
+      renderer.domElement.addEventListener('pointerup', e => {
+        orbit.dragging = false;
+        if (!orbit.moved) {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(pickables, false);
+          if (hits.length > 0) {
+            const lid = hits[0].object.userData.layerId;
+            if (lid) toggleGroup(lid);
+          }
+        }
+      });
+
+      renderer.domElement.addEventListener('wheel', e => {
+        e.preventDefault();
+        orbit.targetRadius = Math.max(5.8, Math.min(16, orbit.targetRadius + e.deltaY * 0.008));
+      }, { passive: false });
+
+      // Build Hotspot DOM elements once
+      const hsContainer = document.getElementById('hotspots');
+      const hsLinesSvg = document.getElementById('hotspot-lines');
+      hsContainer.innerHTML = '';
+      hsLinesSvg.innerHTML = '';
+
+      const hotspotEls = {};
+      const hotspotLines = {};
+      LAYERS.forEach((layer, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'hotspot';
+        btn.dataset.layer = layer.id;
+        btn.innerHTML = `<span class="hs-dot" style="background:${layer.color}"></span><span>${layer.name}</span>`;
+        btn.addEventListener('click', () => toggleGroup(layer.id));
+        hsContainer.appendChild(btn);
+        hotspotEls[layer.id] = btn;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        hsLinesSvg.appendChild(line);
+        hotspotLines[layer.id] = line;
+      });
+
+      threeCtx = { scene, camera, renderer, rootGroup, layerMeshes, spineMesh, particles, orbit, hotspotEls, hotspotLines };
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0 && h > 0 && (renderer.domElement.width !== Math.round(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.round(h * renderer.getPixelRatio()))) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+
+        if (state.autoRotate && !orbit.dragging) {
+          orbit.targetTheta += 0.0032;
+        }
+        orbit.theta += (orbit.targetTheta - orbit.theta) * 0.09;
+        orbit.phi += (orbit.targetPhi - orbit.phi) * 0.09;
+        orbit.radius += (orbit.targetRadius - orbit.radius) * 0.09;
+        orbit.currentY += (orbit.targetY - orbit.currentY) * 0.09;
+
+        camera.position.set(
+          orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+          orbit.currentY + orbit.radius * Math.cos(orbit.phi),
+          orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta)
+        );
+        camera.lookAt(0, orbit.currentY, 0);
+
+        // Layer vertical spacing (explode) & highlight pulse
+        const spacing = 0.56 + state.explode * 0.52;
+        const totalH = spacing * (LAYERS.length - 1);
+        spineMesh.scale.y = Math.max(1.2, totalH + 0.15);
+
+        const activeCompany = state.selectedCompanyId ? companyMap[state.selectedCompanyId] : null;
+        const t = performance.now() * 0.001;
+
+        layerMeshes.forEach((g, idx) => {
+          const lid = g.userData.layerId;
+          const targetY = -totalH / 2 + idx * spacing;
+          g.position.y += (targetY - g.position.y) * 0.14;
+
+          const isFocused = state.activeGroup === lid || (activeCompany && activeCompany.layers.includes(lid));
+          const isDimmed = (state.activeGroup && state.activeGroup !== lid) || (activeCompany && !activeCompany.layers.includes(lid));
+
+          const targetScale = isFocused ? 1.08 + Math.sin(t * 2.5) * 0.015 : (isDimmed ? 0.94 : 1.0);
+          g.scale.setScalar(g.scale.x + (targetScale - g.scale.x) * 0.12);
+          g.userData.baseMat.opacity = isFocused ? 0.96 : (isDimmed ? 0.24 : 0.85);
+          g.userData.baseMat.emissiveIntensity = isFocused ? 0.42 : 0.14;
+          if (lid === 'agentic' || lid === 'reasoning') {
+            g.rotation.y += isFocused ? 0.01 : 0.003;
+          }
+        });
+
+        // Animate rising tokens
+        const posArr = particles.geometry.attributes.position.array;
+        const bound = totalH / 2 + 0.6;
+        for (let i = 0; i < pCount; i++) {
+          posArr[i * 3 + 1] += 0.014;
+          if (posArr[i * 3 + 1] > bound) posArr[i * 3 + 1] = -bound;
+        }
+        particles.geometry.attributes.position.needsUpdate = true;
+
+        renderer.render(scene, camera);
+
+        // Project 3D anchor positions to 2D hotspots + SVG leader lines
+        if (w > 40 && h > 40) {
+          const v = new THREE.Vector3();
+          layerMeshes.forEach((g, idx) => {
+            const lid = g.userData.layerId;
+            const side = idx % 2 === 0 ? -1 : 1;
+            v.set(side * 1.15, g.position.y, 0);
+            v.project(camera);
+            const ax = (v.x * 0.5 + 0.5) * w;
+            const ay = (-v.y * 0.5 + 0.5) * h;
+
+            // Place label cleanly on left or right margin so labels never overlap
+            const lx = side < 0 ? Math.max(66, Math.min(ax - 38, w * 0.27)) : Math.min(w - 66, Math.max(ax + 38, w * 0.73));
+            const ly = Math.max(96, Math.min(h - 68, ay));
+
+            const btn = hotspotEls[lid];
+            const line = hotspotLines[lid];
+            const isHighlighted = state.activeGroup === lid || (activeCompany && activeCompany.layers.includes(lid));
+            btn.style.left = `${lx}px`;
+            btn.style.top = `${ly}px`;
+            btn.classList.toggle('highlighted', Boolean(isHighlighted));
+
+            line.setAttribute('x1', ax.toFixed(1));
+            line.setAttribute('y1', ay.toFixed(1));
+            line.setAttribute('x2', lx.toFixed(1));
+            line.setAttribute('y2', ly.toFixed(1));
+            line.classList.toggle('active', Boolean(isHighlighted));
+          });
+        }
+      }
+      animate();
+    }
+
+    function updateThreeTheme() {
+      if (!threeCtx) return;
+      threeCtx.particles.material.color.setHex(state.theme === 'dark' ? 0x66b2ff : 0x007fff);
+    }
+
+    function focusThreeLayer(layerId) {
+      if (!threeCtx) return;
+      if (!layerId) {
+        threeCtx.orbit.targetY = 0;
+        threeCtx.orbit.targetRadius = 10.6;
+        return;
+      }
+      const idx = LAYERS.findIndex(l => l.id === layerId);
+      if (idx >= 0) {
+        const spacing = 0.56 + state.explode * 0.52;
+        const totalH = spacing * (LAYERS.length - 1);
+        threeCtx.orbit.targetY = -totalH / 2 + idx * spacing;
+        threeCtx.orbit.targetRadius = 8.4;
+      }
+    }
+
+    /* =========================================================================
+       5. Interactive SVG Company × Architecture Network Graph (Pane 02)
+       ========================================================================= */
+    const netState = { x: 0, y: 0, scale: 1, dragging: false, lastX: 0, lastY: 0 };
+    let netNodesPos = {};
+    let hubPos = {};
+
+    function computeNetworkPositions() {
+      const cx = 500, cy = 360;
+      const hubRx = 185, hubRy = 140;
+      LAYERS.forEach((l, i) => {
+        const ang = -Math.PI / 2 + (i / LAYERS.length) * Math.PI * 2;
+        hubPos[l.id] = {
+          x: cx + Math.cos(ang) * hubRx,
+          y: cy + Math.sin(ang) * hubRy,
+          ang
+        };
+      });
+
+      // Order companies by primaryLayer and distribute evenly around the outer ellipse for zero overlap
+      const ordered = [];
+      LAYERS.forEach(l => {
+        COMPANIES.filter(c => c.primaryLayer === l.id).forEach(c => ordered.push(c));
+      });
+      const outerRx = 410, outerRy = 292;
+      ordered.forEach((c, idx) => {
+        const ang = -Math.PI / 2 + (idx / ordered.length) * Math.PI * 2;
+        const stagger = idx % 2 === 0 ? 1.0 : 0.92;
+        netNodesPos[c.id] = {
+          x: cx + Math.cos(ang) * outerRx * stagger,
+          y: cy + Math.sin(ang) * outerRy * stagger
+        };
+      });
+    }
+
+    function renderNetwork() {
+      const host = document.getElementById('network-host');
+      if (!host) return;
+      const filtered = getFilteredCompanies();
+      const filteredSet = new Set(filtered.map(c => c.id));
+      const selId = state.selectedCompanyId;
+      const neighbors = selId ? getNeighborIds(selId) : new Set();
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'company-network');
+      svg.setAttribute('viewBox', '0 0 1000 720');
+
+      const root = document.createElementNS(svgNS, 'g');
+      root.setAttribute('id', 'network-viewport');
+      root.setAttribute('transform', `translate(${netState.x},${netState.y}) scale(${netState.scale})`);
+      svg.appendChild(root);
+
+      // 1. Technology Links (Company -> Architecture Hub)
+      const techGroup = document.createElementNS(svgNS, 'g');
+      if (!state.showTechEdges) techGroup.classList.add('off');
+      COMPANIES.forEach(c => {
+        const p1 = netNodesPos[c.id];
+        c.layers.forEach(lid => {
+          const p2 = hubPos[lid];
+          const path = document.createElementNS(svgNS, 'path');
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          const qx = mx + (500 - mx) * 0.14;
+          const qy = my + (360 - my) * 0.14;
+          path.setAttribute('d', `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`);
+          path.setAttribute('stroke', layerMap[lid].color);
+
+          let cls = 'technical-link';
+          const isMatch = filteredSet.has(c.id) && (!state.activeGroup || state.activeGroup === lid);
+          if (selId) {
+            cls += (c.id === selId) ? ' related' : ' dim';
+          } else if (state.activeGroup) {
+            cls += (state.activeGroup === lid && filteredSet.has(c.id)) ? ' related' : ' dim';
+          } else if (!isMatch) {
+            cls += ' dim';
+          }
+          path.setAttribute('class', cls);
+          techGroup.appendChild(path);
+        });
+      });
+      root.appendChild(techGroup);
+
+      // 2. Company-to-Company Relationship Edges
+      const relGroup = document.createElementNS(svgNS, 'g');
+      if (!state.showRelEdges) relGroup.classList.add('off');
+      RELATIONS.forEach(r => {
+        const p1 = netNodesPos[r.from];
+        const p2 = netNodesPos[r.to];
+        if (!p1 || !p2) return;
+
+        const g = document.createElementNS(svgNS, 'g');
+        const bothVisible = filteredSet.has(r.from) && filteredSet.has(r.to);
+        const touchesSel = selId && (r.from === selId || r.to === selId);
+        let cls = 'relationship';
+        if (state.selectedEdgeId === r.id) cls += ' active';
+        if (touchesSel) cls += ' highlight';
+        else if (selId || !bothVisible) cls += ' dim';
+        g.setAttribute('class', cls);
+
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const cx = mx + (500 - mx) * 0.28;
+        const cy = my + (360 - my) * 0.28;
+        const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+
+        const vis = document.createElementNS(svgNS, 'path');
+        vis.setAttribute('class', 'edge-vis');
+        vis.setAttribute('d', d);
+        vis.setAttribute('stroke', REL_STYLE[r.type].color);
+        if (r.type === 'lineage') vis.setAttribute('stroke-dasharray', '5 3');
+        g.appendChild(vis);
+
+        const hit = document.createElementNS(svgNS, 'path');
+        hit.setAttribute('class', 'edge-hit');
+        hit.setAttribute('d', d);
+        g.appendChild(hit);
+
+        const lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+        const ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+        const txt = document.createElementNS(svgNS, 'text');
+        txt.setAttribute('x', lx.toFixed(1));
+        txt.setAttribute('y', (ly - 4).toFixed(1));
+        txt.textContent = r.label;
+        g.appendChild(txt);
+
+        g.addEventListener('click', e => {
+          e.stopPropagation();
+          selectEdge(r.id);
+        });
+        relGroup.appendChild(g);
+      });
+      root.appendChild(relGroup);
+
+      // 3. Architecture Layer Hubs
+      LAYERS.forEach(l => {
+        const p = hubPos[l.id];
+        const count = COMPANIES.filter(c => c.layers.includes(l.id) && filteredSet.has(c.id)).length;
+        const g = document.createElementNS(svgNS, 'g');
+        let cls = 'network-hub';
+        if (state.activeGroup === l.id) cls += ' active';
+        if (state.activeGroup && state.activeGroup !== l.id) cls += ' dim';
+        g.setAttribute('class', cls);
+        g.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`);
+
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', '-54');
+        rect.setAttribute('y', '-20');
+        rect.setAttribute('width', '108');
+        rect.setAttribute('height', '40');
+        rect.setAttribute('fill', l.color);
+        g.appendChild(rect);
+
+        const t1 = document.createElementNS(svgNS, 'text');
+        t1.setAttribute('y', '-2');
+        t1.textContent = l.name;
+        g.appendChild(t1);
+
+        const t2 = document.createElementNS(svgNS, 'text');
+        t2.setAttribute('class', 'hub-count');
+        t2.setAttribute('y', '13');
+        t2.textContent = `${count} 家公司`;
+        g.appendChild(t2);
+
+        g.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleGroup(l.id);
+        });
+        root.appendChild(g);
+      });
+
+      // 4. Company Nodes
+      COMPANIES.forEach(c => {
+        const p = netNodesPos[c.id];
+        const isVis = filteredSet.has(c.id);
+        const isSel = selId === c.id;
+        const isNbr = neighbors.has(c.id);
+        const g = document.createElementNS(svgNS, 'g');
+        let cls = 'company-node';
+        if (isSel) cls += ' selected';
+        else if (isNbr) cls += ' neighbor';
+        else if ((selId && !isNbr) || !isVis) cls += ' dim';
+        g.setAttribute('class', cls);
+        g.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`);
+
+        const halo = document.createElementNS(svgNS, 'circle');
+        halo.setAttribute('class', 'node-halo');
+        halo.setAttribute('r', '23');
+        halo.setAttribute('stroke', layerMap[c.primaryLayer].color);
+        g.appendChild(halo);
+
+        const card = document.createElementNS(svgNS, 'circle');
+        card.setAttribute('class', 'node-card');
+        card.setAttribute('r', '18');
+        g.appendChild(card);
+
+        const init = document.createElementNS(svgNS, 'text');
+        init.setAttribute('class', 'node-initial');
+        init.setAttribute('y', '4');
+        init.textContent = c.short;
+        g.appendChild(init);
+
+        if (c.listed) {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('class', 'listed-dot');
+          dot.setAttribute('cx', '13');
+          dot.setAttribute('cy', '-13');
+          dot.setAttribute('r', '4.2');
+          g.appendChild(dot);
+        } else if (c.openWeights) {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('class', 'open-dot');
+          dot.setAttribute('cx', '13');
+          dot.setAttribute('cy', '-13');
+          dot.setAttribute('r', '4.2');
+          g.appendChild(dot);
+        }
+
+        const label = document.createElementNS(svgNS, 'text');
+        label.setAttribute('class', 'node-name');
+        label.setAttribute('y', '32');
+        label.textContent = c.name;
+        g.appendChild(label);
+
+        g.addEventListener('click', e => {
+          e.stopPropagation();
+          selectCompany(c.id);
+        });
+        root.appendChild(g);
+      });
+
+      // Pan & Zoom Handlers
+      svg.addEventListener('pointerdown', e => {
+        if (e.target.closest('.company-node, .network-hub, .relationship')) return;
+        netState.dragging = true;
+        netState.lastX = e.clientX;
+        netState.lastY = e.clientY;
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener('pointermove', e => {
+        if (!netState.dragging) return;
+        const dx = e.clientX - netState.lastX;
+        const dy = e.clientY - netState.lastY;
+        netState.x += dx;
+        netState.y += dy;
+        netState.lastX = e.clientX;
+        netState.lastY = e.clientY;
+        root.setAttribute('transform', `translate(${netState.x},${netState.y}) scale(${netState.scale})`);
+      });
+      svg.addEventListener('pointerup', () => { netState.dragging = false; });
+      svg.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        netState.scale = Math.max(0.55, Math.min(2.4, netState.scale * factor));
+        root.setAttribute('transform', `translate(${netState.x},${netState.y}) scale(${netState.scale})`);
+      }, { passive: false });
+      svg.addEventListener('click', () => {
+        if (state.selectedEdgeId) {
+          state.selectedEdgeId = null;
+          renderRelationPopover();
+          renderNetwork();
+        }
+      });
+
+      host.innerHTML = '';
+      host.appendChild(svg);
+    }
+
+    function renderRelationPopover() {
+      const pop = document.getElementById('relation-popover');
+      if (!state.selectedEdgeId) {
+        pop.classList.add('hidden');
+        return;
+      }
+      const r = RELATIONS.find(x => x.id === state.selectedEdgeId);
+      if (!r) { pop.classList.add('hidden'); return; }
+      const c1 = companyMap[r.from];
+      const c2 = companyMap[r.to];
+      const st = REL_STYLE[r.type];
+      pop.classList.remove('hidden');
+      pop.innerHTML = `
+        <div class="popover-top">
+          <span class="mui-chip-sm" style="background:${st.color}18;color:${st.color};border-color:${st.color}44">${st.name} · ${r.label}</span>
+          <button class="popover-close" id="close-popover" aria-label="关闭关系说明">×</button>
+        </div>
+        <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">
+          <button class="mui-text-btn" style="padding:2px 4px" data-jump="${c1.id}">${c1.name}</button>
+          <span style="color:var(--mui-palette-text-disabled)">→</span>
+          <button class="mui-text-btn" style="padding:2px 4px" data-jump="${c2.id}">${c2.name}</button>
+        </div>
+        <p style="margin:0;color:var(--mui-palette-text-secondary);line-height:1.55">${r.detail}</p>
+      `;
+      document.getElementById('close-popover').addEventListener('click', () => {
+        state.selectedEdgeId = null;
+        renderRelationPopover();
+        renderNetwork();
+      });
+      pop.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => selectCompany(btn.dataset.jump));
+      });
+    }
+
+    /* =========================================================================
+       6. Sidebar Rendering (Selection Info, Topics, Detail Card, List, Compare)
+       ========================================================================= */
+    function renderGroupChips() {
+      const container = document.getElementById('group-list');
+      container.innerHTML = '';
+      LAYERS.forEach(l => {
+        const btn = document.createElement('button');
+        btn.className = 'layer-chip';
+        btn.style.setProperty('--group-color', l.color);
+        btn.setAttribute('aria-pressed', state.activeGroup === l.id ? 'true' : 'false');
+        btn.innerHTML = `<span class="dot"></span><span>${l.name}</span>`;
+        btn.addEventListener('click', () => toggleGroup(l.id));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSidebar() {
+      const filtered = getFilteredCompanies();
+      const infoEl = document.getElementById('selection-info');
+      const topicsEl = document.getElementById('topic-tabs');
+      const detailEl = document.getElementById('company-detail');
+      const listEl = document.getElementById('companies');
+      const countEl = document.getElementById('related-count');
+
+      // 1. Selection info & Topic sub-tabs
+      if (state.activeGroup) {
+        const l = layerMap[state.activeGroup];
+        infoEl.innerHTML = `
+          <div class="eyebrow" style="color:${l.color}">${l.en}</div>
+          <h2 class="sidebar-title">${l.name}</h2>
+          <p class="sidebar-desc">${l.summary}</p>
+        `;
+        topicsEl.innerHTML = '';
+        l.topics.forEach(t => {
+          const b = document.createElement('button');
+          b.className = 'topic-chip';
+          b.setAttribute('aria-pressed', state.activeTopic === t ? 'true' : 'false');
+          b.textContent = t;
+          b.addEventListener('click', () => {
+            state.activeTopic = state.activeTopic === t ? null : t;
+            renderAll();
+          });
+          topicsEl.appendChild(b);
+        });
+      } else {
+        infoEl.innerHTML = `
+          <div class="eyebrow">2026 FRONTIER AI MAP</div>
+          <h2 class="sidebar-title">大模型全栈产业图谱</h2>
+          <p class="sidebar-desc">点击左侧 3D 模型层级、中间关系网络或下方公司卡片，探索全球前沿实验室、开源生态与算力底座的真实血缘与合作脉络。</p>
+        `;
+        topicsEl.innerHTML = '';
+      }
+
+      // 2. Selected Company Detail Card
+      if (state.selectedCompanyId && companyMap[state.selectedCompanyId]) {
+        const c = companyMap[state.selectedCompanyId];
+        const isPinned = state.compareIds.includes(c.id);
+        const relCount = RELATIONS.filter(r => r.from === c.id || r.to === c.id).length;
+        detailEl.innerHTML = `
+          <div class="detail-card">
+            <div class="detail-head">
+              <div>
+                <h3 class="detail-name">${c.name}</h3>
+                <div class="detail-meta">${c.region} · ${c.ticker}</div>
+              </div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
+                ${c.listed ? '<span class="mui-chip-sm success">上市</span>' : ''}
+                ${c.openWeights ? '<span class="mui-chip-sm primary">开源权重</span>' : '<span class="mui-chip-sm">闭源</span>'}
+              </div>
+            </div>
+            <p class="sidebar-desc" style="margin-bottom:8px">${c.summary}</p>
+            <div class="detail-kv">
+              <div class="kv-box">
+                <div class="kv-label">2026 旗舰模型</div>
+                <div class="kv-val">${c.flagship}</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">定价 / 规模</div>
+                <div class="kv-val">${c.apiPrice}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
+              ${c.layers.map(lid => `<button class="topic-chip" data-pick-layer="${lid}" style="border-color:${layerMap[lid].color}55;color:${layerMap[lid].color}">${layerMap[lid].name}</button>`).join('')}
+            </div>
+            <div class="detail-actions">
+              <button class="mui-btn-outlined ${isPinned ? 'active' : ''}" id="btn-detail-compare">${isPinned ? '✓ 已加入对比' : '+ 加入对比'}</button>
+              <button class="mui-btn-contained" id="btn-open-dossier">完整档案 (${relCount} 条关系)</button>
+            </div>
+          </div>
+        `;
+        detailEl.querySelectorAll('[data-pick-layer]').forEach(btn => {
+          btn.addEventListener('click', () => toggleGroup(btn.dataset.pickLayer));
+        });
+        document.getElementById('btn-detail-compare').addEventListener('click', () => toggleCompare(c.id));
+        document.getElementById('btn-open-dossier').addEventListener('click', () => openCompanyDossier(c.id));
+      } else {
+        detailEl.innerHTML = '';
+      }
+
+      // 3. Company List
+      countEl.textContent = `${filtered.length} / ${COMPANIES.length}`;
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--mui-palette-text-disabled);font-size:12.5px">没有匹配的公司，试试清空筛选条件。</div>`;
+      } else {
+        filtered.forEach(c => {
+          const isSel = state.selectedCompanyId === c.id;
+          const isPinned = state.compareIds.includes(c.id);
+          const row = document.createElement('div');
+          row.className = `company-row ${isSel ? 'selected' : ''}`;
+          row.setAttribute('role', 'button');
+          row.setAttribute('tabindex', '0');
+          row.innerHTML = `
+            <div class="co-avatar" style="background:${layerMap[c.primaryLayer].color}">${c.short}</div>
+            <div class="co-info">
+              <div class="co-title-line">
+                <span class="co-name">${c.name}</span>
+                ${c.listed ? `<span class="mui-chip-sm success" style="padding:1px 5px;font-size:10px">${c.ticker}</span>` : ''}
+              </div>
+              <div class="co-sub">${c.flagship}</div>
+            </div>
+            <button class="co-pin-btn ${isPinned ? 'pinned' : ''}" data-pin="${c.id}" title="加入多公司对比">${isPinned ? '已选' : '对比'}</button>
+          `;
+          row.addEventListener('click', e => {
+            if (e.target.closest('[data-pin]')) return;
+            selectCompany(c.id);
+          });
+          row.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCompany(c.id); }
+          });
+          row.querySelector('[data-pin]').addEventListener('click', e => {
+            e.stopPropagation();
+            toggleCompare(c.id);
+          });
+          listEl.appendChild(row);
+        });
+      }
+
+      // 4. Sticky Compare Bar
+      renderCompareBar();
+    }
+
+    function renderCompareBar() {
+      const bar = document.getElementById('compare-bar');
+      if (state.compareIds.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="compare-chips">
+          ${state.compareIds.map(id => `
+            <span class="compare-chip">
+              ${companyMap[id].name}
+              <button data-remove-compare="${id}" aria-label="移除 ${companyMap[id].name}">×</button>
+            </span>
+          `).join('')}
+        </div>
+        <div class="compare-actions">
+          <button class="mui-btn-contained" id="btn-run-compare" ${state.compareIds.length < 2 ? 'disabled style="opacity:0.55;cursor:not-allowed"' : ''}>
+            开始对比 (${state.compareIds.length}/3)
+          </button>
+          <button class="mui-btn-outlined" style="flex:0 0 auto" id="btn-clear-compare">清空</button>
+        </div>
+      `;
+      bar.querySelectorAll('[data-remove-compare]').forEach(btn => {
+        btn.addEventListener('click', () => toggleCompare(btn.dataset.removeCompare));
+      });
+      document.getElementById('btn-clear-compare').addEventListener('click', () => {
+        state.compareIds = [];
+        renderSidebar();
+      });
+      document.getElementById('btn-run-compare').addEventListener('click', () => {
+        if (state.compareIds.length >= 2) openCompareDialog();
+      });
+    }
+
+    /* =========================================================================
+       7. MUI Dossier & Comparison Dialog
+       ========================================================================= */
+    function openCompanyDossier(id) {
+      const c = companyMap[id];
+      if (!c) return;
+      const dialog = document.getElementById('company-dialog');
+      document.getElementById('dialog-eyebrow').textContent = `AI MODEL ATLAS / 公司档案 · ${c.short}`;
+      const rels = RELATIONS.filter(r => r.from === c.id || r.to === c.id);
+
+      document.getElementById('dialog-content').innerHTML = `
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="co-avatar" style="width:44px;height:44px;font-size:14px;border-radius:11px;background:${layerMap[c.primaryLayer].color}">${c.short}</div>
+            <div>
+              <h2 style="margin:0;font-size:20px;font-weight:700">${c.name}</h2>
+              <div style="font-size:12.5px;color:var(--mui-palette-text-secondary);margin-top:2px">${c.region} · ${c.ticker} · ${c.valuation}</div>
+            </div>
+          </div>
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="mui-btn-outlined" style="flex:0 0 auto;text-decoration:none">官网 / 资料 ↗</a>
+        </div>
+
+        <p style="margin:14px 0;font-size:13.5px;line-height:1.7;color:var(--mui-palette-text-secondary)">${c.summary}</p>
+
+        <div class="dossier-grid">
+          <div class="kv-box">
+            <div class="kv-label">2026 旗舰模型 / 产品</div>
+            <div class="kv-val">${c.flagship}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">API 定价 / 核心指标</div>
+            <div class="kv-val">${c.apiPrice}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">权重与上市状态</div>
+            <div class="kv-val">${c.openWeights ? '支持开源权重' : '纯闭源 / 专有'} · ${c.listed ? '已上市' : '未上市'}</div>
+          </div>
+        </div>
+
+        <div class="dossier-section-title">核心亮点与核验事实</div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--mui-palette-text-secondary)">
+          ${c.highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+
+        <div class="dossier-section-title">覆盖技术层级</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${c.layers.map(lid => `<span class="mui-chip-sm" style="background:${layerMap[lid].color}18;color:${layerMap[lid].color};border-color:${layerMap[lid].color}44">${layerMap[lid].name}</span>`).join('')}
+        </div>
+
+        <div class="dossier-section-title">关联血缘与产业合作 (${rels.length})</div>
+        <div class="rel-list">
+          ${rels.length === 0 ? '<div style="font-size:12.5px;color:var(--mui-palette-text-disabled)">暂无直接图谱连线</div>' : rels.map(r => {
+            const otherId = r.from === c.id ? r.to : r.from;
+            const other = companyMap[otherId];
+            const st = REL_STYLE[r.type];
+            return `
+              <div class="rel-item" data-dossier-jump="${other.id}">
+                <div>
+                  <span class="mui-chip-sm" style="background:${st.color}18;color:${st.color};border-color:${st.color}44;margin-right:6px">${r.label}</span>
+                  <strong>${other.name}</strong>
+                  <div style="font-size:12px;color:var(--mui-palette-text-secondary);margin-top:3px">${r.detail}</div>
+                </div>
+                <span style="color:var(--mui-palette-primary-main);font-weight:600;white-space:nowrap">查看 →</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('[data-dossier-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          const targetId = el.dataset.dossierJump;
+          selectCompany(targetId);
+          openCompanyDossier(targetId);
+        });
+      });
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function openCompareDialog() {
+      const list = state.compareIds.map(id => companyMap[id]).filter(Boolean);
+      if (list.length < 2) return;
+      const dialog = document.getElementById('company-dialog');
+      document.getElementById('dialog-eyebrow').textContent = `AI MODEL ATLAS / 多公司横向对比 (${list.length} 家)`;
+      document.getElementById('dialog-content').innerHTML = `
+        <div style="overflow-x:auto">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                ${list.map(c => `<th style="width:auto;color:var(--mui-palette-text-primary);font-size:14px">${c.name}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>地区与代码</th>${list.map(c => `<td>${c.region}<br><span style="color:var(--mui-palette-text-secondary)">${c.ticker}</span></td>`).join('')}</tr>
+              <tr><th>估值 / 归属</th>${list.map(c => `<td>${c.valuation}</td>`).join('')}</tr>
+              <tr><th>2026 旗舰模型</th>${list.map(c => `<td><strong>${c.flagship}</strong></td>`).join('')}</tr>
+              <tr><th>定价 / 规模</th>${list.map(c => `<td>${c.apiPrice}</td>`).join('')}</tr>
+              <tr><th>开源策略</th>${list.map(c => `<td>${c.openWeights ? '<span class="mui-chip-sm primary">开放权重</span>' : '<span class="mui-chip-sm">纯闭源</span>'}</td>`).join('')}</tr>
+              <tr><th>覆盖层级</th>${list.map(c => `<td>${c.layers.map(l => layerMap[l].name).join(' · ')}</td>`).join('')}</tr>
+              <tr><th>核心亮点</th>${list.map(c => `<td><ul style="margin:0;padding-left:16px;line-height:1.6">${c.highlights.map(h => `<li>${h}</li>`).join('')}</ul></td>`).join('')}</tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    /* =========================================================================
+       8. State Mutations & Global Render
+       ========================================================================= */
+    function toggleGroup(layerId) {
+      state.activeGroup = state.activeGroup === layerId ? null : layerId;
+      state.activeTopic = null;
+      state.selectedEdgeId = null;
+      focusThreeLayer(state.activeGroup);
+      renderAll();
+    }
+
+    function selectCompany(companyId) {
+      state.selectedCompanyId = state.selectedCompanyId === companyId ? null : companyId;
+      state.selectedEdgeId = null;
+      if (state.selectedCompanyId) {
+        const c = companyMap[state.selectedCompanyId];
+        focusThreeLayer(c.primaryLayer);
+      } else {
+        focusThreeLayer(state.activeGroup);
+      }
+      renderAll();
+    }
+
+    function selectEdge(edgeId) {
+      state.selectedEdgeId = state.selectedEdgeId === edgeId ? null : edgeId;
+      renderRelationPopover();
+      renderNetwork();
+    }
+
+    function toggleCompare(companyId) {
+      const idx = state.compareIds.indexOf(companyId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) state.compareIds.shift();
+        state.compareIds.push(companyId);
+      }
+      renderSidebar();
+    }
+
+    function resetAll() {
+      state.activeGroup = null;
+      state.activeTopic = null;
+      state.selectedCompanyId = null;
+      state.selectedEdgeId = null;
+      state.searchQuery = '';
+      state.listedOnly = false;
+      state.openOnly = false;
+      document.getElementById('global-search').value = '';
+      document.getElementById('listed-only').checked = false;
+      document.getElementById('open-only').checked = false;
+      focusThreeLayer(null);
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('inventory').textContent = `${COMPANIES.length} 家公司 · ${LAYERS.length} 层架构 · ${RELATIONS.length} 条关系`;
+      const caption = document.getElementById('scene-caption');
+      if (state.activeGroup) {
+        caption.textContent = `当前聚焦：${layerMap[state.activeGroup].name} (${layerMap[state.activeGroup].en})`;
+      } else if (state.selectedCompanyId) {
+        caption.textContent = `当前聚焦：${companyMap[state.selectedCompanyId].name} 覆盖层级`;
+      } else {
+        caption.textContent = '点击 3D 模块，联动技术与公司 · 拖动旋转';
+      }
+      renderGroupChips();
+      renderNetwork();
+      renderRelationPopover();
+      renderSidebar();
+    }
+
+    /* =========================================================================
+       9. Event Bindings & Bootstrap
+       ========================================================================= */
+    function bindEvents() {
+      // View switcher
+      document.querySelectorAll('.mui-toggle-btn[data-layout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.layout = btn.dataset.layout;
+          document.getElementById('workspace').dataset.layout = state.layout;
+          document.querySelectorAll('.mui-toggle-btn[data-layout]').forEach(b => {
+            b.setAttribute('aria-pressed', b.dataset.layout === state.layout ? 'true' : 'false');
+          });
+        });
+      });
+
+      document.getElementById('home').addEventListener('click', resetAll);
+      document.getElementById('clear-filters').addEventListener('click', resetAll);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Search & switches
+      const searchEl = document.getElementById('global-search');
+      searchEl.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+      window.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchEl.focus();
+          searchEl.select();
+        }
+      });
+
+      document.getElementById('listed-only').addEventListener('change', e => {
+        state.listedOnly = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('open-only').addEventListener('change', e => {
+        state.openOnly = e.target.checked;
+        renderAll();
+      });
+
+      // 3D Stage Toolbar
+      document.getElementById('btn-fullstack').addEventListener('click', () => {
+        state.activeGroup = null;
+        state.activeTopic = null;
+        focusThreeLayer(null);
+        renderAll();
+      });
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        if (!threeCtx) return;
+        threeCtx.orbit.targetTheta = 0.62;
+        threeCtx.orbit.targetPhi = 1.18;
+        threeCtx.orbit.targetRadius = 10.6;
+        threeCtx.orbit.targetY = 0;
+      });
+      document.getElementById('btn-front').addEventListener('click', () => {
+        if (!threeCtx) return;
+        threeCtx.orbit.targetTheta = 0;
+        threeCtx.orbit.targetPhi = 1.48;
+      });
+      document.getElementById('btn-autorotate').addEventListener('click', e => {
+        state.autoRotate = !state.autoRotate;
+        e.currentTarget.setAttribute('aria-pressed', state.autoRotate ? 'true' : 'false');
+      });
+      document.getElementById('explode-slider').addEventListener('input', e => {
+        state.explode = parseFloat(e.target.value);
+      });
+
+      // Network Controls
+      document.getElementById('technology-edges').addEventListener('change', e => {
+        state.showTechEdges = e.target.checked;
+        renderNetwork();
+      });
+      document.getElementById('relation-edges').addEventListener('change', e => {
+        state.showRelEdges = e.target.checked;
+        renderNetwork();
+      });
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        netState.scale = Math.min(2.4, netState.scale * 1.18);
+        renderNetwork();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        netState.scale = Math.max(0.55, netState.scale / 1.18);
+        renderNetwork();
+      });
+      document.getElementById('zoom-fit').addEventListener('click', () => {
+        netState.x = 0; netState.y = 0; netState.scale = 1;
+        renderNetwork();
+      });
+
+      // Dialog Close
+      const dialog = document.getElementById('company-dialog');
+      document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      computeNetworkPositions();
+      bindEvents();
+      initThreeScene();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3534 @@
+<!doctype html>
+<html lang="zh-CN" data-mui-color-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rocket Atlas · 航天火箭产业图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   MATERIAL UI (MUI v6/v7) BRANDING & DOCS DESIGN SYSTEM TOKENS
+   Light & Obsidian Dark Color Schemes + CSS Variables
+   ========================================================================= */
+:root,
+[data-mui-color-scheme="light"] {
+  --mui-font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --mui-font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  /* Primary: MUI Blue */
+  --mui-palette-primary-main: #007FFF;
+  --mui-palette-primary-dark: #0059B2;
+  --mui-palette-primary-light: #66B2FF;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-tint: rgba(0, 127, 255, 0.08);
+  --mui-palette-primary-tintHover: rgba(0, 127, 255, 0.14);
+  --mui-palette-primary-border: rgba(0, 127, 255, 0.28);
+
+  /* Surfaces & Neutrals */
+  --mui-palette-background-default: #F5F7FA;
+  --mui-palette-background-paper: #FFFFFF;
+  --mui-palette-background-subtle: #F3F6F9;
+  --mui-palette-background-glass: rgba(255, 255, 255, 0.84);
+  --mui-palette-background-canvas: #F3F6F9;
+
+  /* Text */
+  --mui-palette-text-primary: #1A2027;
+  --mui-palette-text-secondary: #46505A;
+  --mui-palette-text-muted: #6F7E8C;
+
+  /* Dividers & Actions */
+  --mui-palette-divider: #E5EAF2;
+  --mui-palette-border-strong: #CDD7E1;
+  --mui-palette-action-hover: rgba(26, 32, 39, 0.045);
+  --mui-palette-action-selected: rgba(0, 127, 255, 0.09);
+
+  /* Blueprint Grid */
+  --mui-grid-dot: rgba(0, 89, 178, 0.09);
+  --mui-svg-stroke-bg: #F5F7FA;
+
+  /* Shadows (MUI Elevation) */
+  --mui-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --mui-shadow-2: 0 2px 8px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mui-shadow-4: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --mui-shadow-8: 0 20px 50px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  --mui-radius-sm: 6px;
+  --mui-radius-md: 10px;
+  --mui-radius-lg: 14px;
+  --mui-radius-pill: 9999px;
+}
+
+[data-mui-color-scheme="dark"] {
+  --mui-palette-primary-main: #3399FF;
+  --mui-palette-primary-dark: #66B2FF;
+  --mui-palette-primary-light: #0059B2;
+  --mui-palette-primary-contrastText: #0B0E11;
+  --mui-palette-primary-tint: rgba(51, 153, 255, 0.14);
+  --mui-palette-primary-tintHover: rgba(51, 153, 255, 0.22);
+  --mui-palette-primary-border: rgba(51, 153, 255, 0.36);
+
+  --mui-palette-background-default: #0F1214;
+  --mui-palette-background-paper: #141A1F;
+  --mui-palette-background-subtle: #1A2229;
+  --mui-palette-background-glass: rgba(15, 18, 20, 0.84);
+  --mui-palette-background-canvas: #0F1214;
+
+  --mui-palette-text-primary: #F3F6F9;
+  --mui-palette-text-secondary: #B2BAC2;
+  --mui-palette-text-muted: #8796A5;
+
+  --mui-palette-divider: rgba(194, 224, 255, 0.10);
+  --mui-palette-border-strong: rgba(194, 224, 255, 0.20);
+  --mui-palette-action-hover: rgba(194, 224, 255, 0.06);
+  --mui-palette-action-selected: rgba(51, 153, 255, 0.16);
+
+  --mui-grid-dot: rgba(102, 178, 255, 0.10);
+  --mui-svg-stroke-bg: #0F1214;
+
+  --mui-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --mui-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --mui-shadow-4: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --mui-shadow-8: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+/* CssBaseline */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--mui-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-default);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--mui-radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 120ms ease;
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main);
+  outline-offset: 2px;
+}
+a {
+  color: var(--mui-palette-primary-main);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--mui-palette-border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   MUI APPBAR (STICKY FROSTED GLASS)
+   ========================================================================= */
+.mui-appbar {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  position: relative;
+  z-index: 20;
+}
+.mui-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 6px 4px 2px;
+  border-radius: var(--mui-radius-md);
+  white-space: nowrap;
+}
+.mui-brand:hover { background: var(--mui-palette-action-hover); }
+.mui-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #007FFF 0%, #0059B2 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 127, 255, 0.30);
+  flex-shrink: 0;
+}
+.mui-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mui-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mui-palette-text-primary);
+}
+.mui-brand-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+  border: 1px solid var(--mui-palette-primary-border);
+}
+
+/* MUI Segmented Tabs */
+.mui-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.mui-tabs button {
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  color: var(--mui-palette-text-secondary);
+  white-space: nowrap;
+}
+.mui-tabs button:hover {
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-action-hover);
+}
+.mui-tabs button[aria-pressed="true"] {
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-primary-main);
+  box-shadow: var(--mui-shadow-1);
+}
+
+.mui-appbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#inventory {
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mui-palette-text-muted);
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  white-space: nowrap;
+}
+.mui-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--mui-radius-md);
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-secondary);
+}
+.mui-icon-btn:hover {
+  border-color: var(--mui-palette-primary-border);
+  color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-tint);
+}
+
+/* =========================================================================
+   MUI FILTER TOOLBAR (SINGLE-ROW CHIPS + OUTLINED SEARCH + SWITCH)
+   ========================================================================= */
+.mui-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--mui-palette-background-paper);
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  white-space: nowrap;
+}
+.mui-chip:hover {
+  border-color: var(--mui-palette-border-strong);
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-action-hover);
+}
+.mui-chip .chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--group-color, var(--mui-palette-primary-main));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"] {
+  background: var(--mui-palette-primary-tint);
+  border-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--mui-palette-primary-border);
+}
+
+.search-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.mui-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mui-search-field svg {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--mui-palette-text-muted);
+  pointer-events: none;
+}
+.mui-search-field input[type="search"] {
+  width: 210px;
+  height: 34px;
+  padding: 0 42px 0 32px;
+  border-radius: var(--mui-radius-md);
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-subtle);
+  font-size: 12.5px;
+  color: var(--mui-palette-text-primary);
+  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+.mui-search-field input[type="search"]::placeholder {
+  color: var(--mui-palette-text-muted);
+}
+.mui-search-field input[type="search"]:focus {
+  outline: none;
+  background: var(--mui-palette-background-paper);
+  border-color: var(--mui-palette-primary-main);
+  box-shadow: 0 0 0 3px var(--mui-palette-primary-tint);
+}
+.mui-kbd {
+  position: absolute;
+  right: 8px;
+  font-family: var(--mui-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  color: var(--mui-palette-text-muted);
+  pointer-events: none;
+}
+
+/* MUI Switch */
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--mui-palette-border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 180ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mui-switch:checked {
+  background: var(--mui-palette-primary-main);
+}
+.mui-switch:checked::after {
+  transform: translateX(14px);
+}
+
+/* MUI Buttons */
+.mui-btn-outlined {
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--mui-radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+.mui-btn-contained {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border: 1px solid var(--mui-palette-primary-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--mui-radius-md);
+  box-shadow: 0 2px 6px rgba(0, 127, 255, 0.24);
+  white-space: nowrap;
+}
+.mui-btn-contained:hover {
+  background: var(--mui-palette-primary-dark);
+  border-color: var(--mui-palette-primary-dark);
+}
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 114px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 340px;
+  overflow: hidden;
+  background: var(--mui-palette-background-default);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 360px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="rocket"] { grid-template-columns: minmax(0, 1fr) 360px; }
+main[data-layout="rocket"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D MEDIA CAMPUS STAGE
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--mui-palette-background-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--mui-palette-divider);
+}
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mui-palette-primary-main);
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  box-shadow: var(--mui-shadow-1);
+}
+#configuration-label {
+  font-family: var(--mui-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mui-palette-text-secondary);
+}
+
+/* Floating MUI ButtonGroup */
+.scene-toolbar {
+  position: absolute;
+  top: 52px;
+  left: 16px;
+  z-index: 3;
+  display: inline-flex;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+  box-shadow: var(--mui-shadow-2);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0;
+  color: var(--mui-palette-text-secondary);
+}
+.scene-toolbar button + button {
+  border-left: 1px solid var(--mui-palette-divider);
+}
+.scene-toolbar button:hover {
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  font-size: 11.5px;
+  color: var(--mui-palette-text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption {
+  color: var(--mui-palette-text-secondary);
+  font-weight: 500;
+  max-width: 72%;
+  line-height: 1.45;
+}
+#hotspots, #part-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--mui-palette-text-primary);
+  box-shadow: var(--mui-shadow-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--mui-palette-primary-main));
+}
+.hotspot:hover {
+  border-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+.hotspot.highlighted {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border-color: var(--mui-palette-primary-main);
+  box-shadow: 0 4px 14px rgba(0, 127, 255, 0.35);
+}
+.hotspot.highlighted::before { background: #fff; }
+
+#hotspot-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+#hotspot-lines line {
+  stroke: var(--mui-palette-border-strong);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--mui-palette-background-paper);
+  padding: 5px 10px;
+  border: 1px solid var(--mui-palette-primary-border);
+  border-radius: var(--mui-radius-sm);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-primary);
+  max-width: 168px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--mui-shadow-2);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  height: 10px;
+  width: 1.5px;
+  background: var(--mui-palette-primary-main);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  box-shadow: var(--mui-shadow-2);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px;
+  left: 16px;
+  right: 16px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid #EF5350;
+  border-radius: var(--mui-radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--mui-palette-text-primary);
+  z-index: 10;
+}
+
+/* Floating MUI Paper Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 38px;
+  left: 16px;
+  right: 16px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--mui-shadow-4);
+  z-index: 3;
+}
+.control-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--mui-palette-text-primary);
+}
+.control-title span {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  color: var(--mui-palette-primary-main);
+  font-weight: 500;
+}
+.structure-controls, .playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--mui-palette-text-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 112px;
+  height: 4px;
+  background: var(--mui-palette-border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mui-palette-primary-main);
+  border: 2px solid var(--mui-palette-background-paper);
+  box-shadow: 0 1px 4px rgba(0, 127, 255, 0.45);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--mui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#play:hover { background: var(--mui-palette-primary-dark); }
+.playback select {
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-sm);
+  background: var(--mui-palette-background-paper);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--mui-palette-text-primary);
+}
+#readouts {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  color: var(--mui-palette-text-muted);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: COMPANY NETWORK (MUI BLUEPRINT GRID CANVAS)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--mui-palette-background-default);
+  background-image: radial-gradient(var(--mui-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+.network-heading {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--mui-palette-text-primary);
+}
+.network-heading p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mui-palette-text-secondary);
+  margin: 0;
+}
+#network-host {
+  position: absolute;
+  inset: 84px 0 46px;
+}
+.company-network {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.company-network:active { cursor: grabbing; }
+.technical-link {
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.28;
+  pointer-events: none;
+}
+.technical-link.related { opacity: 0.48; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.94; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.06); }
+.network-hub text {
+  fill: #FFFFFF;
+  text-anchor: middle;
+  font: 600 13px var(--mui-font-sans);
+  pointer-events: none;
+}
+.network-hub .hub-count {
+  font: 500 11px var(--mui-font-mono);
+  opacity: 0.9;
+}
+.network-hub.active rect {
+  stroke: var(--mui-palette-primary-main);
+  stroke-width: 3;
+}
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card {
+  fill: var(--mui-palette-background-paper);
+  stroke: var(--mui-palette-border-strong);
+  stroke-width: 1.1;
+}
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--mui-palette-primary-tint);
+  stroke: var(--mui-palette-primary-main);
+  stroke-width: 2;
+}
+.node-abbr {
+  font: 700 10px var(--mui-font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--mui-palette-text-primary);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--mui-font-sans);
+  text-anchor: middle;
+  fill: var(--mui-palette-text-secondary);
+  paint-order: stroke;
+  stroke: var(--mui-svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name {
+  font-weight: 700;
+  fill: var(--mui-palette-primary-main);
+}
+.listed-dot {
+  fill: var(--mui-palette-primary-main);
+  stroke: var(--mui-palette-background-paper);
+  stroke-width: 1.6;
+}
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.4; opacity: 0.42; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) { stroke-width: 2.6; opacity: 0.96; }
+.relationship text {
+  font: 600 11px var(--mui-font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mui-svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+  box-shadow: var(--mui-shadow-1);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--mui-palette-primary-main); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--mui-palette-primary-main);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: 0;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: inline-flex;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+  background: var(--mui-palette-background-paper);
+  box-shadow: var(--mui-shadow-2);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 0;
+  color: var(--mui-palette-text-secondary);
+}
+.network-tools button + button { border-left: 1px solid var(--mui-palette-divider); }
+.network-tools button:hover {
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px;
+  right: 18px;
+  bottom: 54px;
+  padding: 16px 18px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-primary-border);
+  border-radius: var(--mui-radius-lg);
+  box-shadow: var(--mui-shadow-4);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--mui-palette-text-primary); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+#relation-popover p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 8px;
+  color: var(--mui-palette-text-secondary);
+}
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--mui-radius-sm);
+  color: var(--mui-palette-text-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--mui-palette-action-hover); color: var(--mui-palette-text-primary); }
+
+/* =========================================================================
+   PANE 3: MUI INSPECTOR SIDEBAR (PAPER SURFACE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px;
+  border-left: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mui-palette-primary-main);
+  text-transform: uppercase;
+}
+#sidebar h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 6px 0 8px;
+  color: var(--mui-palette-text-primary);
+}
+#sidebar h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  color: var(--mui-palette-text-primary);
+}
+#sidebar p {
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--mui-palette-text-secondary);
+  margin: 6px 0 10px;
+}
+
+#topic-tabs, .capabilities {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-pill);
+  color: var(--mui-palette-text-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border-color: var(--mui-palette-primary-main);
+  font-weight: 600;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 16px;
+  margin: 16px 0 10px;
+}
+.section-heading h2 { font-size: 14px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-background-subtle);
+  color: var(--mui-palette-text-muted);
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 6px;
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-subtle);
+  color: var(--mui-palette-text-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--mui-font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: var(--badge-color, var(--mui-palette-primary-main));
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--mui-palette-text-primary);
+}
+.company p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 3px 0;
+  color: var(--mui-palette-text-secondary);
+}
+.company small {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--mui-palette-text-muted);
+  display: block;
+}
+.company .ticker {
+  font-family: var(--mui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mui-palette-primary-main);
+  margin-top: 2px;
+}
+.card-arrow { font-size: 13px; color: var(--mui-palette-text-muted); padding-top: 2px; }
+.company:hover {
+  border-color: var(--mui-palette-primary-border);
+  background: var(--mui-palette-action-hover);
+  box-shadow: var(--mui-shadow-1);
+}
+.company:hover .card-arrow { color: var(--mui-palette-primary-main); }
+.company.active {
+  background: var(--mui-palette-primary-tint);
+  border-color: var(--mui-palette-primary-main);
+}
+
+.company-hero {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 10px;
+}
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 11px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.company-hero small {
+  font-family: var(--mui-font-mono);
+  font-size: 12px;
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+.company-one { font-size: 13.5px; font-weight: 500; color: var(--mui-palette-text-primary) !important; line-height: 1.65; }
+.route-copy { font-size: 12.5px; color: var(--mui-palette-text-secondary); line-height: 1.7; }
+
+.metric-box {
+  background: var(--mui-palette-primary-tint);
+  border: 1px solid var(--mui-palette-primary-border);
+  border-left: 3.5px solid var(--mui-palette-primary-main);
+  border-radius: var(--mui-radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--mui-palette-text-primary);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--mui-palette-primary-main); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list {
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.relation-card button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 2px;
+  text-align: left;
+  width: 100%;
+}
+.relation-card button:hover strong { color: var(--mui-palette-primary-main); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 6px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--mui-palette-text-primary); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  color: var(--mui-palette-text-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.6; margin: 6px 0 4px; color: var(--mui-palette-text-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--mui-palette-text-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -20px;
+  margin: 14px -20px -20px;
+  background: var(--mui-palette-background-paper);
+  border-top: 1px solid var(--mui-palette-primary-border);
+  box-shadow: 0 -4px 16px rgba(0, 127, 255, 0.10);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--mui-palette-text-primary); margin-right: auto; }
+
+/* =========================================================================
+   MUI DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-lg);
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-primary);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--mui-shadow-8);
+}
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(5px);
+}
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--mui-palette-background-glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mui-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mui-palette-primary-main);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 28px 34px; }
+.profile h1 { font-size: 24px; font-weight: 700; margin: 0; color: var(--mui-palette-text-primary); }
+.profile section {
+  border-top: 1px solid var(--mui-palette-divider);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--mui-palette-text-primary); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.8; color: var(--mui-palette-text-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  overflow: hidden;
+}
+.profile td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child {
+  width: 116px;
+  color: var(--mui-palette-text-muted);
+  font-weight: 600;
+  background: var(--mui-palette-background-subtle);
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mui-palette-primary-main);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .mui-appbar, .mui-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .mui-appbar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 58px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .mui-brand-chip { display: none; }
+  #inventory { display: none; }
+  .mui-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .mui-search-field { flex: 1; min-width: 0; }
+  .mui-search-field input[type="search"] { width: 100%; }
+  main {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr !important;
+    overflow: visible;
+  }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--mui-palette-divider); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--mui-palette-divider); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .mui-appbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 8px;
+    padding: 10px 12px;
+  }
+  .mui-brand {
+    padding: 2px 4px 2px 0;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .mui-brand-icon { width: 28px; height: 28px; border-radius: 8px; }
+  .mui-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .mui-brand-chip {
+    display: inline-flex;
+    font-size: 10.5px;
+    padding: 1px 7px;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mui-appbar-right { margin-left: auto; }
+  .mui-tabs {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+  }
+  .mui-tabs button {
+    width: 100%;
+    padding: 6px 6px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .mui-appbar-right { display: none; }
+  .mui-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .mui-search-field input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .mui-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 17px; }
+}
+
+
+/* === Rocket Atlas Specific MUI Extensions === */
+.mui-region-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-radius-md);
+  gap: 2px;
+  flex-shrink: 0;
+}
+.mui-region-group button {
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+  color: var(--mui-palette-text-secondary);
+  white-space: nowrap;
+}
+.mui-region-group button:hover {
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-action-hover);
+}
+.mui-region-group button[aria-pressed="true"] {
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-primary-main);
+  box-shadow: var(--mui-shadow-1);
+}
+#stage {
+  display: flex;
+  flex-direction: column;
+}
+.stage-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.stage-canvas-wrap:active { cursor: grabbing; }
+#rocket-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stage-hover-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--mui-palette-text-primary);
+  color: var(--mui-palette-background-paper);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--mui-radius-sm);
+  box-shadow: var(--mui-shadow-2);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -125%);
+  transition: opacity 0.12s ease;
+  z-index: 6;
+}
+.stage-hover-tip.visible { opacity: 1; }
+.rocket-part-deck {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-paper);
+  z-index: 3;
+  flex-shrink: 0;
+}
+.part-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.part-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--mui-radius-pill);
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--mui-palette-background-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mui-palette-text-secondary);
+}
+.part-pill:hover {
+  border-color: var(--mui-palette-primary-border);
+  color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-tint);
+}
+.part-pill.active {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border-color: var(--mui-palette-primary-main);
+  font-weight: 600;
+}
+.part-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.part-pill.active .dot { background: #fff !important; }
+.stage-hint-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mui-palette-text-muted);
+}
+.scene-toolbar button.active {
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+}
+/* SVG Graph theme-aware styling */
+.rk-tech-link {
+  fill: none;
+  stroke-width: 1.15;
+  opacity: 0.34;
+  transition: opacity 0.16s ease, stroke-width 0.16s ease;
+}
+.rk-tech-link.dimmed { opacity: 0.06; }
+.rk-tech-link.highlighted { opacity: 0.85; stroke-width: 1.8; }
+.rk-edge-group { cursor: pointer; }
+.rk-edge-path {
+  fill: none;
+  stroke-width: 1.35;
+  opacity: 0.45;
+  transition: opacity 0.16s ease, stroke-width 0.16s ease;
+}
+.rk-edge-group.dimmed .rk-edge-path { opacity: 0.06; }
+.rk-edge-group.highlighted .rk-edge-path,
+.rk-edge-group:hover .rk-edge-path { opacity: 0.96; stroke-width: 2.2; }
+.rk-edge-hit { fill: none; stroke: transparent; stroke-width: 14; }
+.rk-edge-label {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.rk-edge-group.highlighted .rk-edge-label,
+.rk-edge-group:hover .rk-edge-label { opacity: 1; }
+.rk-edge-label rect {
+  fill: var(--mui-palette-background-paper);
+}
+.rk-edge-label text {
+  fill: var(--mui-palette-text-primary);
+  font-size: 10px;
+  font-weight: 600;
+}
+.rk-hub { cursor: pointer; transition: opacity 0.16s ease; }
+.rk-hub.dimmed { opacity: 0.22; }
+.rk-hub rect {
+  fill: var(--mui-palette-background-paper);
+  stroke-width: 1.8;
+  transition: stroke-width 0.14s ease, filter 0.14s ease;
+}
+.rk-hub.active rect, .rk-hub:hover rect { stroke-width: 2.6; }
+.rk-hub .hub-sub {
+  fill: var(--mui-palette-text-muted);
+  font-size: 10px;
+  font-family: var(--mui-font-mono);
+}
+.rk-node { cursor: pointer; transition: opacity 0.16s ease; }
+.rk-node.dimmed { opacity: 0.16; }
+.rk-node .node-halo { fill: none; stroke-width: 2.2; opacity: 0; transition: opacity 0.15s ease; }
+.rk-node:hover .node-halo { opacity: 0.6; }
+.rk-node.active .node-halo { opacity: 1; }
+.rk-node .node-box {
+  fill: var(--mui-palette-background-paper);
+  stroke-width: 1.5;
+}
+.rk-node.active .node-box {
+  fill: var(--mui-palette-primary-tint);
+  stroke-width: 2.3;
+}
+.rk-node .node-name {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--mui-palette-text-primary);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mui-svg-stroke-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.rk-node.active .node-name {
+  fill: var(--mui-palette-primary-main);
+  font-weight: 700;
+}
+.rk-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.rk-meta-chip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--mui-radius-pill);
+  background: var(--mui-palette-background-subtle);
+  border: 1px solid var(--mui-palette-divider);
+  color: var(--mui-palette-text-secondary);
+}
+@media (max-width: 640px) {
+  .search-tools { flex-wrap: wrap; }
+  .mui-region-group button { padding: 4px 7px; font-size: 11.5px; }
+}
+
+
+/* =========================================================
+   INSPIRA UI (unovue/inspira-ui) DESIGN SYSTEM OVERRIDES
+   ========================================================= */
+@property --inspira-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root[data-mui-color-scheme="dark"] {
+  --mui-palette-primary-main: #38BDF8;
+  --mui-palette-primary-dark: #0EA5E9;
+  --mui-palette-primary-light: #7DD3FC;
+  --mui-palette-primary-contrastText: #050811;
+  --mui-palette-primary-tint: rgba(56, 189, 248, 0.14);
+  --mui-palette-primary-border: rgba(56, 189, 248, 0.42);
+  --mui-palette-background-default: #06070B;
+  --mui-palette-background-paper: #0C0E16;
+  --mui-palette-background-subtle: #111420;
+  --mui-palette-background-glass: rgba(8, 10, 17, 0.80);
+  --mui-palette-text-primary: #F8FAFC;
+  --mui-palette-text-secondary: #94A3B8;
+  --mui-palette-text-muted: #64748B;
+  --mui-palette-divider: rgba(255, 255, 255, 0.09);
+  --mui-palette-action-hover: rgba(255, 255, 255, 0.06);
+  --mui-svg-stroke-bg: rgba(6, 7, 11, 0.92);
+  --mui-shadow-1: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --mui-shadow-2: 0 12px 34px rgba(0, 0, 0, 0.62);
+  --inspira-violet: #A07CFE;
+  --inspira-cyan: #38BDF8;
+  --inspira-rose: #FE8FB5;
+  --inspira-amber: #FFAA40;
+  --inspira-spot: rgba(56, 189, 248, 0.15);
+  --inspira-spot-border: rgba(160, 124, 254, 0.45);
+  --inspira-dot-color: rgba(148, 163, 184, 0.22);
+}
+
+:root[data-mui-color-scheme="light"] {
+  --mui-palette-primary-main: #4F46E5;
+  --mui-palette-primary-dark: #4338CA;
+  --mui-palette-primary-light: #818CF8;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-tint: rgba(79, 70, 229, 0.09);
+  --mui-palette-primary-border: rgba(79, 70, 229, 0.34);
+  --mui-palette-background-default: #F8FAFC;
+  --mui-palette-background-paper: #FFFFFF;
+  --mui-palette-background-subtle: #F1F5F9;
+  --mui-palette-background-glass: rgba(255, 255, 255, 0.82);
+  --mui-palette-text-primary: #0F172A;
+  --mui-palette-text-secondary: #475569;
+  --mui-palette-text-muted: #64748B;
+  --mui-palette-divider: rgba(15, 23, 42, 0.09);
+  --mui-palette-action-hover: rgba(15, 23, 42, 0.04);
+  --mui-svg-stroke-bg: rgba(248, 250, 252, 0.94);
+  --inspira-violet: #7C3AED;
+  --inspira-cyan: #0284C7;
+  --inspira-rose: #EC4899;
+  --inspira-amber: #F59E0B;
+  --inspira-spot: rgba(79, 70, 229, 0.09);
+  --inspira-spot-border: rgba(79, 70, 229, 0.32);
+  --inspira-dot-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Brand Icon & Radiant Shimmer Text */
+.mui-brand-icon {
+  background: linear-gradient(135deg, var(--inspira-cyan), var(--inspira-violet)) !important;
+  color: #fff !important;
+  box-shadow: 0 0 18px rgba(160, 124, 254, 0.42) !important;
+  border-radius: 10px !important;
+}
+
+.mui-brand-title {
+  background: linear-gradient(
+    110deg,
+    var(--mui-palette-text-primary) 20%,
+    var(--inspira-cyan) 45%,
+    var(--inspira-violet) 55%,
+    var(--mui-palette-text-primary) 80%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: inspira-radiant 6.5s linear infinite;
+}
+
+.mui-brand-chip {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(160, 124, 254, 0.16)) !important;
+  border: 1px solid rgba(160, 124, 254, 0.32) !important;
+  color: var(--mui-palette-primary-main) !important;
+}
+
+@keyframes inspira-radiant {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* Glassmorphic AppBar & Morphing Tabs */
+.mui-appbar {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+.mui-tabs {
+  background: var(--mui-palette-background-subtle) !important;
+  border: 1px solid var(--mui-palette-divider) !important;
+  border-radius: 999px !important;
+  padding: 3px !important;
+}
+
+.mui-tabs button {
+  border-radius: 999px !important;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.2s ease !important;
+}
+
+.mui-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(160, 124, 254, 0.22)) !important;
+  color: var(--mui-palette-text-primary) !important;
+  box-shadow: inset 0 0 0 1px rgba(160, 124, 254, 0.45), 0 0 16px rgba(56, 189, 248, 0.18) !important;
+}
+
+:root[data-mui-color-scheme="light"] .mui-tabs button[aria-pressed="true"] {
+  background: #FFFFFF !important;
+  color: var(--mui-palette-primary-main) !important;
+  box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.25), 0 2px 8px rgba(79, 70, 229, 0.12) !important;
+}
+
+#inventory {
+  background: var(--mui-palette-background-subtle) !important;
+  border: 1px solid var(--mui-palette-divider) !important;
+  font-variant-numeric: tabular-nums;
+}
+#inventory b {
+  color: var(--mui-palette-text-primary);
+  font-weight: 700;
+}
+
+/* Glowing Search Input & Region Pill */
+.mui-search-field {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.mui-search-field:focus-within {
+  border-color: var(--inspira-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 0 18px rgba(160, 124, 254, 0.16) !important;
+}
+
+/* Inspira UI Aurora + Meteors Stage Background */
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--mui-palette-background-default) !important;
+}
+
+.inspira-aurora {
+  position: absolute;
+  inset: -25% -20% 10% -20%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 58% 42% at 50% 28%, rgba(56, 189, 248, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 72% 62%, rgba(160, 124, 254, 0.14), transparent 70%),
+    radial-gradient(ellipse 42% 30% at 28% 72%, rgba(251, 146, 60, 0.08), transparent 70%);
+  filter: blur(22px);
+  animation: inspira-aurora-drift 14s ease-in-out infinite alternate;
+}
+
+:root[data-mui-color-scheme="light"] .inspira-aurora {
+  opacity: 0.55;
+  background:
+    radial-gradient(ellipse 58% 42% at 50% 28%, rgba(56, 189, 248, 0.12), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 72% 62%, rgba(124, 58, 237, 0.09), transparent 70%);
+}
+
+@keyframes inspira-aurora-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+.inspira-meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inspira-meteor {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  box-shadow: 0 0 8px 1px rgba(56, 189, 248, 0.85);
+  transform: rotate(215deg);
+  opacity: 0;
+  animation: inspira-meteor-fall var(--d, 5.5s) linear var(--delay, 0s) infinite;
+}
+
+.inspira-meteor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), rgba(160, 124, 254, 0.35), transparent);
+}
+
+:root[data-mui-color-scheme="light"] .inspira-meteors { opacity: 0.25; }
+
+@keyframes inspira-meteor-fall {
+  0% { transform: rotate(215deg) translateX(0); opacity: 0; }
+  8% { opacity: 0.9; }
+  75% { opacity: 0.55; }
+  100% { transform: rotate(215deg) translateX(-340px); opacity: 0; }
+}
+
+#stage > .pane-label,
+#stage > .scene-toolbar,
+#stage > .stage-canvas-wrap,
+#stage > .rocket-part-deck {
+  position: relative;
+  z-index: 2;
+}
+
+.rocket-part-deck {
+  background: var(--mui-palette-background-glass) !important;
+  backdrop-filter: blur(14px);
+}
+
+
+#stage > .pane-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  box-sizing: border-box;
+}
+#configuration-label {
+  font-size: 10.5px !important;
+  padding: 3px 8px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Shimmer Active Buttons (Inspira UI Shimmer Button) */
+.scene-toolbar button.active,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--inspira-cyan), var(--inspira-violet)) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28) !important;
+}
+
+.scene-toolbar button.active::after,
+.mui-btn-contained::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: inspira-shimmer-sweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes inspira-shimmer-sweep {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+/* Interactive Dot Pattern in Network Panel */
+#network-panel {
+  background-color: var(--mui-palette-background-default) !important;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.06), transparent 62%),
+    radial-gradient(var(--inspira-dot-color) 1.15px, transparent 1.15px) !important;
+  background-size: 100% 100%, 22px 22px !important;
+}
+
+#network-title {
+  background: linear-gradient(
+    95deg,
+    var(--mui-palette-text-primary) 15%,
+    var(--inspira-cyan) 55%,
+    var(--inspira-violet) 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Animated Beam on Highlighted Partnership Edges */
+.rk-edge-group.highlighted .rk-edge-path,
+.rk-edge-group:hover .rk-edge-path {
+  stroke-dasharray: 8 5;
+  animation: inspira-beam-flow 0.9s linear infinite;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+@keyframes inspira-beam-flow {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+
+.rk-node:hover .node-box,
+.rk-node.active .node-box {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.32));
+}
+
+.rk-hub:hover rect,
+.rk-hub.active rect {
+  filter: drop-shadow(0 0 12px rgba(160, 124, 254, 0.32));
+}
+
+/* Inspira UI Card Spotlight (cursor-following radial glow) */
+.company,
+.quick-hub,
+.relation-card button {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+
+.company::before,
+.quick-hub::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--inspira-spot), transparent 70%);
+  z-index: 0;
+}
+
+.company:hover::before,
+.quick-hub:hover::before {
+  opacity: 1;
+}
+
+.company:hover {
+  border-color: var(--inspira-spot-border) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.15) !important;
+}
+
+.company > *,
+.quick-hub > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inspira UI Border Beam on Active Dossier Card, Popover & Dialog */
+#company-detail:not(:empty),
+#relation-popover:not(.hidden),
+dialog#company-dialog[open] {
+  position: relative;
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--mui-palette-background-paper), var(--mui-palette-background-paper)) padding-box,
+    conic-gradient(
+      from var(--inspira-beam-angle),
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.08) 65%,
+      var(--inspira-cyan) 78%,
+      var(--inspira-violet) 88%,
+      var(--inspira-amber) 96%,
+      rgba(255, 255, 255, 0.08) 100%
+    ) border-box !important;
+  animation: inspira-border-beam 5.5s linear infinite;
+  border-radius: 14px;
+}
+
+@keyframes inspira-border-beam {
+  from { --inspira-beam-angle: 0deg; }
+  to { --inspira-beam-angle: 360deg; }
+}
+
+/* Part Pill active glow */
+.part-pill.active {
+  background: linear-gradient(135deg, var(--inspira-cyan), var(--inspira-violet)) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Hub chip active glow */
+.group-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(160, 124, 254, 0.22)) !important;
+  border-color: rgba(160, 124, 254, 0.5) !important;
+  color: var(--mui-palette-text-primary) !important;
+  box-shadow: 0 0 12px rgba(160, 124, 254, 0.22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspira-aurora,
+  .inspira-meteor,
+  .mui-brand-title,
+  .scene-toolbar button.active::after,
+  .mui-btn-contained::after,
+  .rk-edge-group.highlighted .rk-edge-path,
+  #company-detail:not(:empty),
+  dialog#company-dialog[open] {
+    animation: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="mui-appbar">
+  <button id="home" class="mui-brand" type="button">
+    <span class="mui-brand-icon" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.5c3.8 2.4 5.5 6.3 5.5 10.6l2 2v3l-3.4-1.1c-.9 1.1-2.1 2-3.4 2.5v2.5h-1.4v-2.5c-1.3-.5-2.5-1.4-3.4-2.5L4.5 18.1v-3l2-2C6.5 8.8 8.2 4.9 12 2.5zm0 4.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/>
+      </svg>
+    </span>
+    <span class="mui-brand-text">
+      <span class="mui-brand-title">ROCKET ATLAS</span>
+      <span class="mui-brand-chip">航天火箭产业图谱</span>
+    </span>
+  </button>
+
+  <nav class="mui-tabs" aria-label="视图切换">
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="rocket" aria-pressed="false">火箭解剖</button>
+  </nav>
+
+  <div class="mui-appbar-right">
+    <span id="inventory"><b class="inspira-ticker" data-target="36">36</b> 家企业 · <b class="inspira-ticker" data-target="8">8</b> 大环节 · <b class="inspira-ticker" data-target="22">22</b> 条关系</span>
+    <button id="theme-toggle" class="mui-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mui-toolbar">
+  <div id="group-list" role="toolbar" aria-label="技术环节筛选"></div>
+  <div class="search-tools">
+    <div class="mui-search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、型号、代码、技术" aria-label="搜索公司、型号、股票代码、技术">
+      <span class="mui-kbd">⌘K</span>
+    </div>
+    <div class="mui-region-group" role="group" aria-label="区域筛选">
+      <button type="button" data-region="all" aria-pressed="true">全球</button>
+      <button type="button" data-region="cn" aria-pressed="false">中国</button>
+      <button type="button" data-region="intl" aria-pressed="false">海外</button>
+    </div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="重型可回收运载火箭三维解剖视图">
+    <div class="inspira-aurora" aria-hidden="true"></div>
+    <div class="inspira-meteors" aria-hidden="true">
+      <span class="inspira-meteor" style="top:6%;left:74%;--d:5.2s;--delay:0.4s"></span>
+      <span class="inspira-meteor" style="top:14%;left:88%;--d:6.6s;--delay:2.1s"></span>
+      <span class="inspira-meteor" style="top:24%;left:62%;--d:4.8s;--delay:3.8s"></span>
+      <span class="inspira-meteor" style="top:38%;left:92%;--d:7.1s;--delay:1.3s"></span>
+      <span class="inspira-meteor" style="top:18%;left:42%;--d:5.9s;--delay:4.6s"></span>
+    </div>
+    <div class="pane-label">
+      <span class="pane-badge">01 / ROCKET</span>
+      <span id="configuration-label" class="pane-badge">液氧甲烷 · 两级入轨 · 垂直回收</span>
+    </div>
+    <div class="scene-toolbar">
+      <button id="btn-rocket-whole" class="active" type="button">整箭</button>
+      <button id="btn-rocket-cutaway" type="button">剖面</button>
+      <button id="btn-rocket-reset" type="button">复位视角</button>
+      <button id="btn-rocket-front" type="button">正面</button>
+    </div>
+    <div class="stage-canvas-wrap" id="stage-canvas-wrap">
+      <canvas id="rocket-canvas"></canvas>
+      <div class="stage-hover-tip" id="stage-hover-tip"></div>
+    </div>
+    <div class="rocket-part-deck">
+      <div class="part-pills" id="part-pills"></div>
+      <div class="stage-hint-row">
+        <span id="scene-caption">点部位，看技术与公司</span>
+        <span>拖动旋转 360°</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div class="network-heading">
+      <div class="pane-label">02 / COMPANY NETWORK</div>
+      <h1 id="network-title">一枚火箭，连接整个航天产业</h1>
+      <p id="network-subtitle">36 家企业 × 8 大技术环节 × 22 条已核验商业合作关系</p>
+    </div>
+    <div id="network-host">
+      <svg class="company-network" id="network-svg" viewBox="55 48 1120 875" preserveAspectRatio="xMidYMid meet" aria-label="航天火箭产业关系图谱">
+        <defs>
+          <marker id="network-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="context-stroke"></path>
+          </marker>
+        </defs>
+        <g id="graph-world"></g>
+      </svg>
+    </div>
+    <div id="relation-popover" class="hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="toggle-tech-links" type="checkbox" checked>技术环节</label>
+      <label><input id="toggle-direct-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识火箭</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>ROCKET ATLAS / 企业资料</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭资料">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script>
+(function() {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const HUBS = [
+    { id: "launch",        name: "整箭与发射服务", color: "#FB7185", x: 615, y: 248, desc: "负责运载火箭总体设计、总装集成与商业/国家发射任务交付。" },
+    { id: "propulsion",    name: "液体与固体推进", color: "#FB923C", x: 1015, y: 205, desc: "液体主发动机（液氧甲烷/液氧煤油/液氢液氧）、固体助推器与涡轮泵核心动力。" },
+    { id: "structures",    name: "箭体结构与材料", color: "#38BDF8", x: 225, y: 375, desc: "不锈钢/铝合金贮箱、碳纤维复合材料整流罩、钛合金结构与固体壳体。" },
+    { id: "avionics",      name: "航电制导与飞控", color: "#34D399", x: 225, y: 155, desc: "箭载惯性导航、飞行控制计算机、宇航级高可靠连接器与遥测通信。" },
+    { id: "reusability",   name: "回收复用与热防护", color: "#A78BFA", x: 1015, y: 475, desc: "一子级垂直回收、海上回收船、主动冷却热防护与快速周转复用技术。" },
+    { id: "upperstage",    name: "载荷整流与上面级", color: "#2DD4BF", x: 615, y: 765, desc: "轨道转移飞行器、多星分离部署机构、高能上面级与商业拼车集成。" },
+    { id: "ground",        name: "发射场与地面测控", color: "#94A3B8", x: 995, y: 755, desc: "商业及国家级发射工位、加注测试设施与全球极地/低轨地面测控站网。" },
+    { id: "constellation", name: "商业卫星与载荷客户", color: "#FBBF24", x: 235, y: 725, desc: "大规模低轨宽带互联网星座、手机直连通信卫星与高频对地观测载荷需求方。" }
+  ];
+
+  const HUB_MAP = Object.fromEntries(HUBS.map(h => [h.id, h]));
+
+  const ROCKET_PARTS = [
+    {
+      id: "fairing",
+      name: "整流罩与载荷舱",
+      en: "FAIRING & PAYLOAD",
+      hubs: ["upperstage", "constellation"],
+      color: "#2DD4BF",
+      summary: "保护卫星载荷穿越大气层，并在入轨后通过分离机构与上面级完成多星精准部署。"
+    },
+    {
+      id: "avionics",
+      name: "航电制导与飞控",
+      en: "AVIONICS & GNC",
+      hubs: ["avionics"],
+      color: "#34D399",
+      summary: "火箭的“大脑与神经”，通过惯导、飞控与高可靠连接器实时解算弹道与姿态。"
+    },
+    {
+      id: "tanks",
+      name: "贮箱与箭体结构",
+      en: "TANKS & AIRFRAME",
+      hubs: ["structures", "launch"],
+      color: "#38BDF8",
+      summary: "承载数百吨低温推进剂与气动载荷，决定整箭结构系数、运力与批量制造成本。"
+    },
+    {
+      id: "recovery",
+      name: "回收与热防护系统",
+      en: "GRID FINS & RECOVERY",
+      hubs: ["reusability"],
+      color: "#A78BFA",
+      summary: "涵盖再入热防护、气动栅格舵、着陆支腿与海上回收平台，是降本增效的核心。"
+    },
+    {
+      id: "engines",
+      name: "发动机与推进集群",
+      en: "PROPULSION CLUSTER",
+      hubs: ["propulsion"],
+      color: "#FB923C",
+      summary: "火箭的“心脏”，以高室压液体发动机或大推力固体助推器提供起飞与入轨推力。"
+    },
+    {
+      id: "launchpad",
+      name: "发射工位与测控网",
+      en: "LAUNCH PAD & TT&C",
+      hubs: ["ground"],
+      color: "#94A3B8",
+      summary: "提供总装测试、推进剂加注、发射工位支撑及全航程遥测跟踪与指令控制。"
+    }
+  ];
+
+  const PART_MAP = Object.fromEntries(ROCKET_PARTS.map(p => [p.id, p]));
+
+  const COMPANIES = [
+    // ── Launch Vehicles & Providers (14 primary around center-top) ──
+    {
+      id: "spacex", name: "SpaceX", en: "Space Exploration Technologies", short: "SpaceX", badge: "SX",
+      region: "intl", hq: "美国得州 Starbase", founded: "2002", listed: true, ticker: "NASDAQ: SPCX",
+      primaryHub: "launch", hubs: ["launch", "propulsion", "reusability"], parts: ["tanks", "engines", "recovery"],
+      flagship: "Falcon 9 / Starship",
+      route: "液氧煤油 & 液氧甲烷全复用",
+      summary: "全球发射频次最高的商业航天企业。Falcon 9 实现常态化回收复用，Starship 超重型火箭采用 33 台 Raptor 液氧甲烷发动机，面向完全快速复用。",
+      x: 525, y: 120
+    },
+    {
+      id: "blueorigin", name: "Blue Origin", en: "蓝色起源", short: "蓝色起源", badge: "BO",
+      region: "intl", hq: "美国华盛顿州 Kent", founded: "2000", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "propulsion", "reusability"], parts: ["tanks", "engines", "recovery"],
+      flagship: "New Glenn / BE-4",
+      route: "液氧甲烷重型可回收",
+      summary: "研发 98 米高、LEO 运力 45 吨的 New Glenn 重型可回收火箭（7 台 BE-4 一级 + BE-3U 氢氧二级），同时向 ULA 供应 BE-4 发动机。",
+      x: 705, y: 120
+    },
+    {
+      id: "ula", name: "ULA", en: "United Launch Alliance", short: "ULA", badge: "UL",
+      region: "intl", hq: "美国科罗拉多州", founded: "", listed: false, ticker: "Boeing/LMT 合资",
+      primaryHub: "launch", hubs: ["launch"], parts: ["tanks", "engines"],
+      flagship: "Vulcan Centaur / Atlas V",
+      route: "液氧甲烷一级 + 氢氧上面级",
+      summary: "美国国家安全航天发射（NSSL）核心主力。新一代 Vulcan Centaur 整合 Blue Origin BE-4、诺格 GEM 63XL 助推器与 Centaur V 上面级。",
+      x: 790, y: 195
+    },
+    {
+      id: "rocketlab", name: "Rocket Lab", en: "Rocket Lab Corporation", short: "Rocket Lab", badge: "RL",
+      region: "intl", hq: "美国加州 Long Beach", founded: "2006", listed: true, ticker: "NASDAQ: RKLB",
+      primaryHub: "launch", hubs: ["launch", "reusability", "upperstage"], parts: ["tanks", "recovery", "fairing"],
+      flagship: "Electron / Neutron",
+      route: "碳纤维小型箭 + 中型可复用",
+      summary: "美国发射频次第二的商业火箭公司。Electron 已完成 69+ 次任务（LEO 300kg），正推进 LEO 运力 13 吨、采用 Archimedes 发动机的可复用中型箭 Neutron。",
+      x: 440, y: 190
+    },
+    {
+      id: "arianegroup", name: "ArianeGroup", en: "ArianeGroup / Arianespace", short: "阿丽亚娜", badge: "AG",
+      region: "intl", hq: "法国", founded: "", listed: false, ticker: "Airbus/Safran 合资",
+      primaryHub: "launch", hubs: ["launch", "propulsion"], parts: ["tanks", "engines"],
+      flagship: "Ariane 6 / Vulcain / Vinci",
+      route: "液氢液氧 + 固体助推",
+      summary: "欧洲主力运载火箭 Ariane 6 的总体抓总与推进系统研制方，搭配 Vinci 再点火氢氧上面级与 P160C 固体助推器，承接欧洲与 Amazon Leo 发射订单。",
+      x: 800, y: 295
+    },
+    {
+      id: "firefly", name: "Firefly Aerospace", en: "Firefly Aerospace, Inc.", short: "Firefly", badge: "FF",
+      region: "intl", hq: "美国得州 Cedar Park", founded: "2014", listed: true, ticker: "NASDAQ: FLY",
+      primaryHub: "launch", hubs: ["launch", "upperstage"], parts: ["tanks", "fairing"],
+      flagship: "Alpha / Eclipse / Blue Ghost",
+      route: "碳纤维小中型液体箭",
+      summary: "2025 年 8 月登陆纳斯达克。运营 Alpha 小型运载火箭，与 Northrop Grumman 联合研制中型箭 Eclipse，并拓展 Elytra 轨道转移与月球着陆器业务。",
+      x: 435, y: 295
+    },
+    {
+      id: "relativity", name: "Relativity Space", en: "Relativity Space", short: "Relativity", badge: "RS",
+      region: "intl", hq: "美国加州 Long Beach", founded: "", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "structures"], parts: ["tanks"],
+      flagship: "Terran R",
+      route: "3D 打印金属箭体 + 可复用",
+      summary: "大型金属 3D 打印火箭先驱，专注研发中重型可复用运载火箭 Terran R，探索增材制造对火箭结构生产周期的颠覆。",
+      x: 475, y: 390
+    },
+    {
+      id: "mhi", name: "三菱重工", en: "Mitsubishi Heavy Industries", short: "三菱重工", badge: "MH",
+      region: "intl", hq: "日本东京", founded: "", listed: true, ticker: "TYO: 7011",
+      primaryHub: "launch", hubs: ["launch"], parts: ["tanks", "engines"],
+      flagship: "H3 运载火箭",
+      route: "液氢液氧 + 固体助推",
+      summary: "日本新一代主力运载火箭 H3 的总承包商，承接 JAXA 商业化发射体系转型并拓展 Eutelsat 等海外商业卫星发射订单。",
+      x: 755, y: 390
+    },
+    {
+      id: "calt", name: "航天一院 (CALT)", en: "中国运载火箭技术研究院", short: "航天一院", badge: "长征",
+      region: "cn", hq: "中国北京", founded: "1957", listed: false, ticker: "CASC 旗下",
+      primaryHub: "launch", hubs: ["launch"], parts: ["tanks", "engines"],
+      flagship: "长征五号 / 长征八号甲",
+      route: "长征系列国家主力谱系",
+      summary: "中国最大的运载火箭研制基地（首任院长钱学森）。抓总研制长征五号、长征八号及长征八号甲等主力型号，支撑国家深空与商业星座组网。",
+      x: 615, y: 410
+    },
+    {
+      id: "landspace", name: "蓝箭航天", en: "LandSpace", short: "蓝箭航天", badge: "蓝箭",
+      region: "cn", hq: "中国北京", founded: "2015", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "propulsion", "reusability"], parts: ["tanks", "engines", "recovery"],
+      flagship: "朱雀二号 / 朱雀三号 (ZQ-3)",
+      route: "不锈钢箭体 + 液氧甲烷复用",
+      summary: "朱雀二号创下全球首款液氧甲烷火箭入轨纪录；朱雀三号于 2025 年 12 月首飞，采用 9 台天鹊 TQ-12B 发动机，LEO 运力 21.3 吨，设计复用 20 次。",
+      x: 525, y: 470
+    },
+    {
+      id: "spacepioneer", name: "天兵科技", en: "Space Pioneer", short: "天兵科技", badge: "天兵",
+      region: "cn", hq: "中国北京", founded: "2015", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "propulsion"], parts: ["tanks", "engines"],
+      flagship: "天龙二号 / 天龙三号",
+      route: "液氧煤油中大型液体箭",
+      summary: "天龙二号成为中国民营首款成功入轨的液体运载火箭；主力研发面向低轨卫星大规模组网的天龙三号中大型液体运载火箭。",
+      x: 615, y: 505
+    },
+    {
+      id: "galacticenergy", name: "星河动力", en: "Galactic Energy", short: "星河动力", badge: "星河",
+      region: "cn", hq: "中国北京经开区", founded: "2018", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "reusability"], parts: ["tanks", "recovery"],
+      flagship: "谷神星一号 / 智神星一号",
+      route: "固体高频发射 + 液体可复用",
+      summary: "中国高频商业发射代表企业，拥有谷神星系列轻小型固体运载火箭，并推进智神星系列中大型可重复使用液体运载火箭。",
+      x: 705, y: 470
+    },
+    {
+      id: "casspace", name: "中科宇航", en: "CAS Space", short: "中科宇航", badge: "中科",
+      region: "cn", hq: "中国北京 / 广州", founded: "2018", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch"], parts: ["tanks"],
+      flagship: "力箭一号 / 力箭二号",
+      route: "固体商业箭 + 液体中型箭",
+      summary: "国内首家混合所有制商业航天企业，主力推进全长 52 米、起飞重量 625 吨的力箭二号中大型液体运载火箭研制。",
+      x: 615, y: 95
+    },
+    {
+      id: "orienspace", name: "东方空间", en: "OrienSpace", short: "东方空间", badge: "东方",
+      region: "cn", hq: "中国北京亦庄 / 山东", founded: "", listed: false, ticker: "",
+      primaryHub: "launch", hubs: ["launch", "reusability"], parts: ["tanks", "recovery"],
+      flagship: "引力一号 / 引力二号",
+      route: "海上大固体 + 原力液氧煤油回收",
+      summary: "引力一号为全球首创全固体捆绑中型火箭（起飞重量 405t、LEO 6.5t，多次海上发射成功）；引力二号采用原力-110 发动机实现芯一级回收（LEO 21.5t）。",
+      x: 755, y: 550
+    },
+
+    // ── Propulsion & Engines (Top-Right) ──
+    {
+      id: "l3harris", name: "Aerojet Rocketdyne", en: "L3Harris Aerojet Rocketdyne", short: "Aerojet", badge: "AR",
+      region: "intl", hq: "美国", founded: "", listed: true, ticker: "NYSE: LHX",
+      primaryHub: "propulsion", hubs: ["propulsion"], parts: ["engines"],
+      flagship: "RS-25 / RL10 / RL10C-X",
+      route: "液氢液氧大推力 & 上面级动力",
+      summary: "隶属 L3Harris（NYSE: LHX），提供 SLS 一级 RS-25 与 ULA Vulcan Centaur 上面级 RL10 液氢液氧发动机，是美国核心独立推进供应商。",
+      x: 940, y: 105
+    },
+    {
+      id: "ihi", name: "IHI 集团", en: "IHI Corporation", short: "IHI", badge: "IH",
+      region: "intl", hq: "日本东京", founded: "", listed: true, ticker: "TYO: 7013",
+      primaryHub: "propulsion", hubs: ["propulsion"], parts: ["engines"],
+      flagship: "SRB-3 助推器 / LE-9 涡轮泵",
+      route: "固体助推器 & 液体涡轮泵",
+      summary: "日本核心航天推进制造商，为三菱重工 H3 运载火箭供应 SRB-3 固体助推器及 LE-9 液氢发动机关键涡轮泵组件。",
+      x: 1110, y: 120
+    },
+    {
+      id: "jiuzhou", name: "九州云箭", en: "Jiuzhou Yunjian", short: "九州云箭", badge: "九州",
+      region: "cn", hq: "中国北京", founded: "", listed: false, ticker: "",
+      primaryHub: "propulsion", hubs: ["propulsion"], parts: ["engines"],
+      flagship: "龙云 / 凌云液氧甲烷发动机",
+      route: "独立商业液体火箭发动机",
+      summary: "专注可重复使用液体火箭发动机研发的商业航天动力企业，面向国内多家商业整箭厂商提供液氧甲烷动力配套。",
+      x: 1125, y: 265
+    },
+
+    // ── Airframe, Tanks & Materials (Mid-Left) ──
+    {
+      id: "northrop", name: "Northrop Grumman", en: "诺斯罗普·格鲁曼", short: "诺格 NOC", badge: "NG",
+      region: "intl", hq: "美国", founded: "", listed: true, ticker: "NYSE: NOC",
+      primaryHub: "structures", hubs: ["structures", "propulsion"], parts: ["tanks", "engines"],
+      flagship: "GEM 63XL / ESPAStar / Eclipse",
+      route: "石墨环氧固体助推与联合整箭",
+      summary: "为 ULA Vulcan 供应单台推力 2,044 kN 的 GEM 63XL 固体助推器，并与 Firefly 联合研制新一代中型运载火箭 Eclipse。",
+      x: 345, y: 315
+    },
+    {
+      id: "beyondgravity", name: "Beyond Gravity", en: "原 RUAG Space", short: "Beyond Grv", badge: "BG",
+      region: "intl", hq: "瑞士", founded: "", listed: false, ticker: "",
+      primaryHub: "structures", hubs: ["structures", "upperstage"], parts: ["fairing", "tanks"],
+      flagship: "Vulcan & Ariane 6 整流罩",
+      route: "大型复合材料整流罩与结构件",
+      summary: "欧洲领先航天结构件供应商，签下 ULA Vulcan 与 ArianeGroup Ariane 6 的复合材料有效载荷整流罩与箭体结构大单。",
+      x: 105, y: 310
+    },
+    {
+      id: "guangwei", name: "光威复材", en: "Weihai Guangwei Composites", short: "光威复材", badge: "光威",
+      region: "cn", hq: "中国山东威海", founded: "", listed: true, ticker: "SZSE: 300699",
+      primaryHub: "structures", hubs: ["structures"], parts: ["tanks", "fairing"],
+      flagship: "航天级碳纤维复合材料",
+      route: "高性能碳纤维箭体材料",
+      summary: "中国航空航天高性能碳纤维及复合材料核心上市供应商，为箭体结构与整流罩轻量化提供关键基础材料。",
+      x: 105, y: 445
+    },
+    {
+      id: "baoti", name: "宝钛股份", en: "Baoti Titanium Industry", short: "宝钛股份", badge: "宝钛",
+      region: "cn", hq: "中国陕西宝鸡", founded: "", listed: true, ticker: "SSE: 600456",
+      primaryHub: "structures", hubs: ["structures"], parts: ["tanks"],
+      flagship: "航天级钛合金型材与锻件",
+      route: "宇航特种金属结构材料",
+      summary: "中国航天级钛及钛合金核心上市龙头，服务于运载火箭高压气瓶、承力结构件与紧固件制造。",
+      x: 245, y: 495
+    },
+
+    // ── Avionics, GNC & Flight Control (Top-Left) ──
+    {
+      id: "htdz", name: "航天电子", en: "China Aerospace Times Electronics", short: "航天电子", badge: "航电",
+      region: "cn", hq: "中国北京", founded: "", listed: true, ticker: "SSE: 600879",
+      primaryHub: "avionics", hubs: ["avionics"], parts: ["avionics"],
+      flagship: "箭载测控通信 / 惯性导航",
+      route: "火箭综合电子与制导导航",
+      summary: "航天科技集团旗下核心航天电子上市平台，深度配套长征系列运载火箭的箭载测控、惯性导航与综合电子分系统。",
+      x: 130, y: 95
+    },
+    {
+      id: "htdq", name: "航天电器", en: "Guizhou Space Appliance", short: "航天电器", badge: "航器",
+      region: "cn", hq: "中国贵州贵阳", founded: "", listed: true, ticker: "SZSE: 002025",
+      primaryHub: "avionics", hubs: ["avionics"], parts: ["avionics"],
+      flagship: "宇航级连接器 / 微特电机",
+      route: "高可靠箭载互连与伺服器件",
+      summary: "宇航级连接器与微特电机核心上市龙头，在运载火箭与商业卫星高可靠互连配套领域占据领先份额。",
+      x: 325, y: 95
+    },
+
+    // ── Reusability & Thermal Protection (Mid-Right) ──
+    {
+      id: "stokespace", name: "Stoke Space", en: "Stoke Space", short: "Stoke", badge: "ST",
+      region: "intl", hq: "美国华盛顿州 Kent", founded: "2019", listed: false, ticker: "",
+      primaryHub: "reusability", hubs: ["reusability", "launch"], parts: ["recovery", "tanks"],
+      flagship: "Nova 全复用两级火箭",
+      route: "主动再生冷却热防护二级复用",
+      summary: "由前 Blue Origin 与 SpaceX 工程师创立，研发两级完全快速复用的 Nova 火箭，独创主动再生冷却金属热防护罩二级构型。",
+      x: 945, y: 375
+    },
+    {
+      id: "deepblue", name: "深蓝航天", en: "Deep Blue Aerospace", short: "深蓝航天", badge: "深蓝",
+      region: "cn", hq: "中国江苏南通", founded: "2016", listed: false, ticker: "",
+      primaryHub: "reusability", hubs: ["reusability"], parts: ["recovery"],
+      flagship: "星云一号可回收液体火箭",
+      route: "液体垂直起降回收复用",
+      summary: "聚焦可回收复用液体运载火箭赛道，在国内率先完成百米级液体运载火箭垂直回收飞行试验。",
+      x: 1125, y: 425
+    },
+    {
+      id: "ispace_cn", name: "星际荣耀", en: "iSpace", short: "星际荣耀", badge: "星际",
+      region: "cn", hq: "中国北京", founded: "2016", listed: false, ticker: "",
+      primaryHub: "reusability", hubs: ["reusability", "launch"], parts: ["recovery", "tanks"],
+      flagship: "双曲线三号 / 星际归航号回收船",
+      route: "液氧甲烷 + 海上平台回收",
+      summary: "研发双曲线一号及中大型液氧甲烷可复用火箭双曲线三号（SQX-3），配套建设长约 100 米的“星际归航号”海上回收船。",
+      x: 1120, y: 555
+    },
+
+    // ── Fairings, Dispensers & Kick Stages (Bottom-Center) ──
+    {
+      id: "impulse", name: "Impulse Space", en: "Impulse Space", short: "Impulse", badge: "IM",
+      region: "intl", hq: "美国加州 Redondo Beach", founded: "2021", listed: false, ticker: "",
+      primaryHub: "upperstage", hubs: ["upperstage"], parts: ["fairing"],
+      flagship: "Mira 轨道转移 / Helios 上面级",
+      route: "高能轨道转移与太空机动",
+      summary: "由 SpaceX 推进元老 Tom Mueller 创立，打造 Mira 轨道拖船与高能 Helios 上面级（Kick Stage），将卫星精准送入高轨。",
+      x: 505, y: 865
+    },
+    {
+      id: "dorbit", name: "D-Orbit", en: "D-Orbit S.p.A.", short: "D-Orbit", badge: "DO",
+      region: "intl", hq: "意大利 Fino Mornasco", founded: "2011", listed: false, ticker: "",
+      primaryHub: "upperstage", hubs: ["upperstage"], parts: ["fairing"],
+      flagship: "ION 卫星载具 / DPOD 分离器",
+      route: "在轨精准部署与太空物流",
+      summary: "意大利太空物流先驱，通过 ION 卫星部署载具与 DPOD/DCUBE 分离机构，搭乘 Falcon 9 等火箭实现星座精准入轨。",
+      x: 615, y: 880
+    },
+    {
+      id: "exolaunch", name: "Exolaunch", en: "Exolaunch GmbH", short: "Exolaunch", badge: "EX",
+      region: "intl", hq: "德国柏林", founded: "", listed: false, ticker: "",
+      primaryHub: "upperstage", hubs: ["upperstage"], parts: ["fairing"],
+      flagship: "商业小卫星多星分离系统",
+      route: "多型号火箭拼车部署集成",
+      summary: "全球领先的小卫星拼车集成与分离系统商，深度合作 SpaceX、Rocket Lab 及 Ariane 6 首飞任务，支撑大规模商业小卫星入轨。",
+      x: 725, y: 865
+    },
+
+    // ── Launch Sites & Ground TT&C (Bottom-Right) ──
+    {
+      id: "hical", name: "海南商业航天发射场", en: "HICAL 文昌商发", short: "海南商发", badge: "海发",
+      region: "cn", hq: "中国海南文昌", founded: "", listed: false, ticker: "",
+      primaryHub: "ground", hubs: ["ground"], parts: ["launchpad"],
+      flagship: "双工位商业航天发射系统",
+      route: "低纬度商业发射基础设施",
+      summary: "中国首个商业航天发射场，具备双工位高频发射能力，已连续保障长征八号、长征八号甲执行千帆星座等批量组网任务。",
+      x: 910, y: 660
+    },
+    {
+      id: "ksc", name: "Kennedy Space Center", en: "NASA 肯尼迪航天中心 (LC-39A)", short: "肯尼迪中心", badge: "KS",
+      region: "intl", hq: "美国佛罗里达州", founded: "", listed: false, ticker: "NASA / Spaceport",
+      primaryHub: "ground", hubs: ["ground"], parts: ["launchpad"],
+      flagship: "LC-39A 工位 / 卫星总装设施",
+      route: "世界级重型与载人发射母港",
+      summary: "美国太空海岸核心发射基地，SpaceX 租用 LC-39A 执行 Falcon 9/Heavy 载人与商业发射，Amazon Leo 亦在此建有卫星集成中心。",
+      x: 1110, y: 715
+    },
+    {
+      id: "ksat", name: "KSAT", en: "Kongsberg Satellite Services", short: "KSAT", badge: "KT",
+      region: "intl", hq: "挪威特罗姆瑟 (Tromsø)", founded: "", listed: false, ticker: "",
+      primaryHub: "ground", hubs: ["ground"], parts: ["launchpad"],
+      flagship: "SvalSat / 全球地面测控站网",
+      route: "极地与全球商业测控服务",
+      summary: "运营 SvalSat 等全球极地与中低纬地面站网络，为运载火箭发射段测控及在轨卫星提供高频通信与数据下传服务。",
+      x: 1085, y: 845
+    },
+
+    // ── Satellite & Payload Customers (Bottom-Left) ──
+    {
+      id: "amazonleo", name: "Amazon Leo", en: "原 Project Kuiper", short: "Amazon Leo", badge: "AL",
+      region: "intl", hq: "美国", founded: "2019", listed: true, ticker: "NASDAQ: AMZN",
+      primaryHub: "constellation", hubs: ["constellation"], parts: ["fairing"],
+      flagship: "低轨宽带星座 (3,232 颗规划)",
+      route: "多火箭采购的巨型宽带星座",
+      summary: "2025 年 11 月由 Project Kuiper 更名为 Amazon Leo，已发射近 400 颗量产星，向 ULA、Arianespace（24 发）、Blue Origin 与 SpaceX 采购超百次发射。",
+      x: 345, y: 635
+    },
+    {
+      id: "spacesail", name: "垣信卫星 (千帆)", en: "Spacesail / G60 千帆星座", short: "垣信千帆", badge: "千帆",
+      region: "cn", hq: "中国上海", founded: "", listed: false, ticker: "",
+      primaryHub: "constellation", hubs: ["constellation"], parts: ["fairing"],
+      flagship: "千帆星座 (G60) 卫星互联网",
+      route: "一箭多星高频组网星座",
+      summary: "建设并运营中国大型低轨卫星互联网“千帆星座”，在轨组网卫星已突破 238 颗，通过长征八号系列在海南商发等基地高频组网。",
+      x: 350, y: 800
+    },
+    {
+      id: "asts", name: "AST SpaceMobile", en: "AST SpaceMobile, Inc.", short: "ASTS", badge: "AS",
+      region: "intl", hq: "美国得州 Midland", founded: "2017", listed: true, ticker: "NASDAQ: ASTS",
+      primaryHub: "constellation", hubs: ["constellation"], parts: ["fairing"],
+      flagship: "BlueBird 手机直连卫星星座",
+      route: "大尺寸相控阵手机直连宽带",
+      summary: "构建支持普通未改装手机直连的 BlueBird 低轨宽带卫星网络，深度依赖 SpaceX Falcon 9 与 Blue Origin New Glenn 的大整流罩运力。",
+      x: 120, y: 660
+    },
+    {
+      id: "planet", name: "Planet Labs", en: "Planet Labs PBC", short: "Planet", badge: "PL",
+      region: "intl", hq: "美国加州 San Francisco", founded: "2010", listed: true, ticker: "NYSE: PL",
+      primaryHub: "constellation", hubs: ["constellation"], parts: ["fairing"],
+      flagship: "全球高频对地观测遥感星群",
+      route: "商业遥感立方星与微小星群",
+      summary: "纽交所上市的全球对地观测遥感巨头，长期通过拼车与专用小火箭发射高频迭代卫星群，服务农业、能源与金融监测。",
+      x: 125, y: 810
+    }
+  ];
+
+  const COMPANY_MAP = Object.fromEntries(COMPANIES.map(c => [c.id, c]));
+
+  const DIRECT_EDGES = [
+    { from: "blueorigin",    to: "ula",         label: "BE-4 发动机供应" },
+    { from: "northrop",      to: "ula",         label: "GEM 63XL 助推器" },
+    { from: "l3harris",      to: "ula",         label: "RL10 上面级动力" },
+    { from: "beyondgravity", to: "ula",         label: "Vulcan 整流罩" },
+    { from: "beyondgravity", to: "arianegroup", label: "Ariane 6 整流罩" },
+    { from: "northrop",      to: "firefly",     label: "Eclipse 联合研制" },
+    { from: "ihi",           to: "mhi",         label: "SRB-3 与涡轮泵" },
+    { from: "amazonleo",     to: "ula",         label: "Vulcan 发射合同" },
+    { from: "amazonleo",     to: "arianegroup", label: "24 发 Ariane 6 合同" },
+    { from: "amazonleo",     to: "blueorigin",  label: "New Glenn 发射合同" },
+    { from: "amazonleo",     to: "spacex",      label: "Falcon 9 发射合同" },
+    { from: "asts",          to: "blueorigin",  label: "BlueBird 发射协议" },
+    { from: "asts",          to: "spacex",      label: "BlueBird 搭载发射" },
+    { from: "exolaunch",     to: "spacex",      label: "拼车部署合作" },
+    { from: "exolaunch",     to: "rocketlab",   label: "小卫星部署合作" },
+    { from: "exolaunch",     to: "arianegroup", label: "Ariane 6 首飞部署" },
+    { from: "dorbit",        to: "spacex",      label: "ION 拼车发射" },
+    { from: "spacex",        to: "ksc",         label: "LC-39A 工位发射" },
+    { from: "calt",          to: "hical",       label: "长征八号双工位发射" },
+    { from: "spacesail",     to: "calt",        label: "千帆星座组网发射" },
+    { from: "spacesail",     to: "hical",       label: "海南商发组网任务" },
+    { from: "htdz",          to: "calt",        label: "长征箭载惯导配套" }
+  ];
+
+const state = {
+  layout: 'linked',
+  search: '',
+  region: 'all',
+  listedOnly: false,
+  selectedPart: null,
+  selectedHub: null,
+  selectedCompany: null,
+  showTechLinks: true,
+  showDirectEdges: true,
+  compareIds: [],
+  cutaway: false,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  isDark: true
+};
+
+function applyTheme(dark) {
+  state.isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-mui-color-scheme', state.isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', state.isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !state.isDark);
+  try { localStorage.setItem('rocket_atlas_inspira_theme', state.isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function getFilteredCompanies() {
+  const q = state.search.trim().toLowerCase();
+  return COMPANIES.filter(c => {
+    if (state.listedOnly && !c.listed) return false;
+    if (state.region !== 'all' && c.region !== state.region) return false;
+    if (state.selectedHub && !c.hubs.includes(state.selectedHub)) return false;
+    if (state.selectedPart) {
+      const part = PART_MAP[state.selectedPart];
+      const matchesPart = c.parts.includes(state.selectedPart) || (part && c.hubs.some(h => part.hubs.includes(h)));
+      if (!matchesPart) return false;
+    }
+    if (q) {
+      const hay = [c.name, c.en, c.short, c.hq, c.ticker, c.flagship, c.route, c.summary, ...c.hubs.map(h => HUB_MAP[h].name)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function getCompanyPartners(cid) {
+  return DIRECT_EDGES.filter(e => e.from === cid || e.to === cid).map(e => ({
+    other: COMPANY_MAP[e.from === cid ? e.to : e.from],
+    label: e.label,
+    dir: e.from === cid ? '→' : '←'
+  }));
+}
+
+function getActiveHubIds() {
+  if (state.selectedHub) return new Set([state.selectedHub]);
+  if (state.selectedPart) return new Set(PART_MAP[state.selectedPart].hubs);
+  if (state.selectedCompany) return new Set(COMPANY_MAP[state.selectedCompany].hubs);
+  return null;
+}
+
+function getActivePartIds() {
+  if (state.selectedPart) return new Set([state.selectedPart]);
+  if (state.selectedCompany) return new Set(COMPANY_MAP[state.selectedCompany].parts);
+  if (state.selectedHub) return new Set(ROCKET_PARTS.filter(p => p.hubs.includes(state.selectedHub)).map(p => p.id));
+  return null;
+}
+
+/* =========================================================
+   2D SVG COMPANY NETWORK GRAPH
+   ========================================================= */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}) => {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  return el;
+};
+
+const networkHost = $('network-host');
+const networkSvg = $('network-svg');
+const graphWorld = $('graph-world');
+
+function applyGraphTransform() {
+  graphWorld.setAttribute('transform', `translate(${615 + state.panX},${480 + state.panY}) scale(${state.zoom}) translate(-615,-480)`);
+}
+
+function openRelationPopover(edge) {
+  const a = COMPANY_MAP[edge.from], b = COMPANY_MAP[edge.to];
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(a.name)} → ${esc(b.name)}</b><br>
+    <strong>${esc(edge.label)}</strong>
+    <p>${esc(a.short)}（${esc(a.flagship)}）与 ${esc(b.short)}（${esc(b.flagship)}）之间的已核验产业合作关系。</p>`;
+  $('close-relation').onclick = () => pop.classList.add('hidden');
+}
+
+function buildNetworkGraph() {
+  graphWorld.innerHTML = '';
+
+  const techLayer = svgEl('g', { id: 'layer-tech-links' });
+  COMPANIES.forEach(c => {
+    c.hubs.forEach(hid => {
+      const hub = HUB_MAP[hid];
+      const mx = (hub.x + c.x) / 2, my = (hub.y + c.y) / 2;
+      const dx = c.x - hub.x, dy = c.y - hub.y;
+      techLayer.appendChild(svgEl('path', {
+        class: 'rk-tech-link',
+        d: `M ${hub.x} ${hub.y} Q ${(mx - dy * 0.08).toFixed(1)} ${(my + dx * 0.08).toFixed(1)} ${c.x} ${c.y}`,
+        stroke: hub.color,
+        'data-company': c.id,
+        'data-hub': hid
+      }));
+    });
+  });
+  graphWorld.appendChild(techLayer);
+
+  const directLayer = svgEl('g', { id: 'layer-direct-edges' });
+  DIRECT_EDGES.forEach((edge, idx) => {
+    const a = COMPANY_MAP[edge.from], b = COMPANY_MAP[edge.to];
+    if (!a || !b) return;
+    const color = HUB_MAP[a.primaryHub].color;
+    const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+    const sx = a.x + (dx / dist) * 22, sy = a.y + (dy / dist) * 22;
+    const ex = b.x - (dx / dist) * 25, ey = b.y - (dy / dist) * 25;
+    const off = (idx % 2 === 0 ? 1 : -1) * Math.min(48, dist * 0.14);
+    const mx = (sx + ex) / 2 - (dy / dist) * off, my = (sy + ey) / 2 + (dx / dist) * off;
+    const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+
+    const g = svgEl('g', { class: 'rk-edge-group', 'data-from': edge.from, 'data-to': edge.to });
+    g.appendChild(svgEl('path', { class: 'rk-edge-hit', d }));
+    g.appendChild(svgEl('path', { class: 'rk-edge-path', d, stroke: color, 'marker-end': 'url(#network-arrow)' }));
+
+    const lx = 0.25 * sx + 0.5 * mx + 0.25 * ex;
+    const ly = 0.25 * sy + 0.5 * my + 0.25 * ey;
+    const lblG = svgEl('g', { class: 'rk-edge-label' });
+    const tw = edge.label.length * 9 + 14;
+    lblG.appendChild(svgEl('rect', { x: (lx - tw / 2).toFixed(1), y: (ly - 10).toFixed(1), width: tw, height: 19, rx: 9.5, stroke: color, 'stroke-width': '1.2' }));
+    const txt = svgEl('text', { x: lx.toFixed(1), y: (ly + 3.2).toFixed(1), 'text-anchor': 'middle' });
+    txt.textContent = edge.label;
+    lblG.appendChild(txt);
+    g.appendChild(lblG);
+    g.addEventListener('click', ev => { ev.stopPropagation(); openRelationPopover(edge); });
+    directLayer.appendChild(g);
+  });
+  graphWorld.appendChild(directLayer);
+
+  const hubLayer = svgEl('g', { id: 'layer-hubs' });
+  HUBS.forEach(h => {
+    const count = COMPANIES.filter(c => c.hubs.includes(h.id)).length;
+    const g = svgEl('g', { class: 'rk-hub', transform: `translate(${h.x},${h.y})`, 'data-hub': h.id });
+    g.appendChild(svgEl('rect', { x: -74, y: -21, width: 148, height: 42, rx: 21, stroke: h.color }));
+    const t1 = svgEl('text', { x: 0, y: -2, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: h.color });
+    t1.textContent = h.name;
+    const t2 = svgEl('text', { class: 'hub-sub', x: 0, y: 13, 'text-anchor': 'middle', 'data-hub-count': h.id });
+    t2.textContent = `${count} 家相关`;
+    g.appendChild(t1); g.appendChild(t2);
+    g.addEventListener('click', ev => { ev.stopPropagation(); toggleHub(h.id); });
+    hubLayer.appendChild(g);
+  });
+  graphWorld.appendChild(hubLayer);
+
+  const nodeLayer = svgEl('g', { id: 'layer-companies' });
+  COMPANIES.forEach(c => {
+    const hc = HUB_MAP[c.primaryHub].color;
+    const g = svgEl('g', { class: 'rk-node', transform: `translate(${c.x},${c.y})`, 'data-company': c.id });
+    g.appendChild(svgEl('circle', { class: 'node-halo', cx: 0, cy: 0, r: 24, stroke: hc }));
+    g.appendChild(svgEl('rect', { class: 'node-box', x: -18, y: -18, width: 36, height: 36, rx: 9, stroke: hc }));
+    const bTxt = svgEl('text', { x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': c.badge.length > 2 ? '10' : '11.5', 'font-weight': '700', fill: hc, 'pointer-events': 'none' });
+    bTxt.textContent = c.badge;
+    g.appendChild(bTxt);
+    if (c.listed) g.appendChild(svgEl('circle', { class: 'listed-dot', cx: 15, cy: -15, r: 4.2 }));
+    const nTxt = svgEl('text', { class: 'node-name', x: 0, y: 32 });
+    nTxt.textContent = c.short;
+    g.appendChild(nTxt);
+    g.addEventListener('click', ev => { ev.stopPropagation(); $('relation-popover').classList.add('hidden'); selectCompany(c.id); });
+    nodeLayer.appendChild(g);
+  });
+  graphWorld.appendChild(nodeLayer);
+  applyGraphTransform();
+}
+
+function updateNetworkStyles(filteredList) {
+  const filteredIds = new Set(filteredList.map(c => c.id));
+  const hasFilter = Boolean(state.search.trim() || state.listedOnly || state.region !== 'all' || state.selectedHub || state.selectedPart);
+  const activeCompany = state.selectedCompany;
+  const neighborIds = new Set();
+  if (activeCompany) {
+    neighborIds.add(activeCompany);
+    DIRECT_EDGES.forEach(e => {
+      if (e.from === activeCompany) neighborIds.add(e.to);
+      if (e.to === activeCompany) neighborIds.add(e.from);
+    });
+  }
+  const activeHubs = getActiveHubIds();
+
+  const techLayer = $('layer-tech-links');
+  techLayer.style.display = state.showTechLinks ? '' : 'none';
+  techLayer.querySelectorAll('.rk-tech-link').forEach(el => {
+    const cid = el.getAttribute('data-company'), hid = el.getAttribute('data-hub');
+    el.classList.remove('dimmed', 'highlighted');
+    if (activeCompany) el.classList.add(cid === activeCompany ? 'highlighted' : 'dimmed');
+    else if (hasFilter) el.classList.add((filteredIds.has(cid) && (!activeHubs || activeHubs.has(hid))) ? 'highlighted' : 'dimmed');
+  });
+
+  const directLayer = $('layer-direct-edges');
+  directLayer.style.display = state.showDirectEdges ? '' : 'none';
+  directLayer.querySelectorAll('.rk-edge-group').forEach(el => {
+    const f = el.getAttribute('data-from'), t = el.getAttribute('data-to');
+    el.classList.remove('dimmed', 'highlighted');
+    if (activeCompany) el.classList.add((f === activeCompany || t === activeCompany) ? 'highlighted' : 'dimmed');
+    else if (hasFilter) el.classList.add((filteredIds.has(f) && filteredIds.has(t)) ? 'highlighted' : 'dimmed');
+  });
+
+  document.querySelectorAll('.rk-hub').forEach(el => {
+    const hid = el.getAttribute('data-hub');
+    const visCount = filteredList.filter(c => c.hubs.includes(hid)).length;
+    const countEl = el.querySelector(`[data-hub-count="${hid}"]`);
+    if (countEl) countEl.textContent = `${visCount} 家相关`;
+    el.classList.remove('dimmed', 'active');
+    if (state.selectedHub === hid) el.classList.add('active');
+    else if ((activeHubs && !activeHubs.has(hid)) || (hasFilter && visCount === 0)) el.classList.add('dimmed');
+  });
+
+  document.querySelectorAll('.rk-node').forEach(el => {
+    const cid = el.getAttribute('data-company');
+    el.classList.remove('dimmed', 'active');
+    if (activeCompany === cid) el.classList.add('active');
+    else if (activeCompany && !neighborIds.has(cid)) el.classList.add('dimmed');
+    else if (!activeCompany && hasFilter && !filteredIds.has(cid)) el.classList.add('dimmed');
+  });
+}
+
+let isPanning = false, panSX = 0, panSY = 0, panOX = 0, panOY = 0;
+networkHost.addEventListener('pointerdown', e => {
+  if (e.target.closest('.rk-node') || e.target.closest('.rk-hub') || e.target.closest('.rk-edge-group')) return;
+  isPanning = true; panSX = e.clientX; panSY = e.clientY; panOX = state.panX; panOY = state.panY;
+  networkHost.setPointerCapture(e.pointerId);
+});
+networkHost.addEventListener('pointermove', e => {
+  if (!isPanning) return;
+  const rect = networkSvg.getBoundingClientRect();
+  const sc = Math.max(1120 / Math.max(1, rect.width), 875 / Math.max(1, rect.height));
+  state.panX = panOX + (e.clientX - panSX) * sc;
+  state.panY = panOY + (e.clientY - panSY) * sc;
+  applyGraphTransform();
+});
+networkHost.addEventListener('pointerup', () => { isPanning = false; });
+networkHost.addEventListener('pointercancel', () => { isPanning = false; });
+networkHost.addEventListener('wheel', e => {
+  e.preventDefault();
+  state.zoom = Math.max(0.58, Math.min(2.4, state.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+  applyGraphTransform();
+}, { passive: false });
+networkSvg.addEventListener('click', e => {
+  if (e.target === networkSvg || e.target === graphWorld) {
+    $('relation-popover').classList.add('hidden');
+    state.selectedCompany = null;
+    renderAll();
+  }
+});
+
+/* =========================================================
+   INTERACTIVE 3D-PROJECTED ROCKET CANVAS (Theme-Synced)
+   ========================================================= */
+const stageWrap = $('stage-canvas-wrap');
+const rocketCanvas = $('rocket-canvas');
+const stageHoverTip = $('stage-hover-tip');
+
+const rocket3D = {
+  yaw: 0.42, pitch: 0.14, targetYaw: 0.42, targetPitch: 0.14,
+  autoSpin: true, dragging: false, lastX: 0, lastY: 0, hoveredPart: null, hitZones: []
+};
+
+function project3D(x, y, z, w, h, scale) {
+  const cosY = Math.cos(rocket3D.yaw), sinY = Math.sin(rocket3D.yaw);
+  const cosP = Math.cos(rocket3D.pitch), sinP = Math.sin(rocket3D.pitch);
+  const x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
+  const y2 = y * cosP - z1 * sinP, z2 = y * sinP + z1 * cosP;
+  const depth = 760 / (760 + z2 * scale * 0.45);
+  return { sx: w * 0.44 + x1 * scale * depth, sy: h * 0.52 + y2 * scale * depth, z: z2 };
+}
+
+function shadeHex(hex, factor, dark) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  const base = dark ? 24 : 245;
+  const r = Math.min(255, Math.round(((num >> 16) & 255) * factor + (1 - factor) * base));
+  const g = Math.min(255, Math.round(((num >> 8) & 255) * factor + (1 - factor) * base));
+  const b = Math.min(255, Math.round((num & 255) * factor + (1 - factor) * base));
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawCylinder(ctx, w, h, scale, yTop, yBot, rTop, rBot, segs, hex, isActive, isCutaway, partId) {
+  const dark = state.isDark;
+  const faces = [];
+  const aStart = isCutaway ? Math.PI * 0.18 : 0;
+  const aEnd = isCutaway ? Math.PI * 1.82 : Math.PI * 2;
+  const step = (aEnd - aStart) / segs;
+  const cosY = Math.cos(rocket3D.yaw), sinY = Math.sin(rocket3D.yaw);
+
+  for (let i = 0; i < segs; i++) {
+    const a0 = aStart + i * step, a1 = a0 + step;
+    const p00 = project3D(Math.cos(a0) * rTop, yTop, Math.sin(a0) * rTop, w, h, scale);
+    const p10 = project3D(Math.cos(a1) * rTop, yTop, Math.sin(a1) * rTop, w, h, scale);
+    const p11 = project3D(Math.cos(a1) * rBot, yBot, Math.sin(a1) * rBot, w, h, scale);
+    const p01 = project3D(Math.cos(a0) * rBot, yBot, Math.sin(a0) * rBot, w, h, scale);
+    const midA = (a0 + a1) / 2, nx = Math.cos(midA), nz = Math.sin(midA);
+    const rnx = nx * cosY - nz * sinY, rnz = nx * sinY + nz * cosY;
+    if (!isCutaway && rnz > 0.22) continue;
+    const light = Math.max(0.28, Math.min(1, 0.62 - rnx * 0.34 - rnz * 0.18));
+    faces.push({ pts: [p00, p10, p11, p01], light, avgZ: (p00.z + p10.z + p11.z + p01.z) / 4 });
+  }
+  faces.sort((a, b) => b.avgZ - a.avgZ);
+  faces.forEach(f => {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+    ctx.lineTo(f.pts[1].sx, f.pts[1].sy);
+    ctx.lineTo(f.pts[2].sx, f.pts[2].sy);
+    ctx.lineTo(f.pts[3].sx, f.pts[3].sy);
+    ctx.closePath();
+    if (isActive) {
+      ctx.fillStyle = shadeHex(hex, 0.7 + f.light * 0.35, dark);
+      ctx.strokeStyle = hex;
+      ctx.lineWidth = 0.9;
+    } else if (dark) {
+      const g = Math.round(52 + f.light * 56);
+      ctx.fillStyle = `rgb(${g},${g + 6},${g + 14})`;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx.lineWidth = 0.7;
+    } else {
+      const g = Math.round(212 + f.light * 38);
+      ctx.fillStyle = `rgb(${g},${g + 2},${g + 5})`;
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.30)';
+      ctx.lineWidth = 0.7;
+    }
+    ctx.fill();
+    ctx.stroke();
+  });
+  const topC = project3D(0, yTop, 0, w, h, scale), botC = project3D(0, yBot, 0, w, h, scale);
+  const maxR = Math.max(rTop, rBot) * scale * 1.15;
+  rocket3D.hitZones.push({ id: partId, x1: Math.min(topC.sx, botC.sx) - maxR, x2: Math.max(topC.sx, botC.sx) + maxR, y1: Math.min(topC.sy, botC.sy), y2: Math.max(topC.sy, botC.sy) });
+}
+
+function drawRocketScene() {
+  const rect = stageWrap.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = rect.width, h = rect.height;
+  if (rocketCanvas.width !== Math.round(w * dpr) || rocketCanvas.height !== Math.round(h * dpr)) {
+    rocketCanvas.width = Math.round(w * dpr);
+    rocketCanvas.height = Math.round(h * dpr);
+  }
+  const ctx = rocketCanvas.getContext('2d');
+  const dark = state.isDark;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  if (state.isDark) {
+    if (!rocket3D._stars) {
+      rocket3D._stars = Array.from({ length: 42 }, (_, idx) => ({
+        x: ((idx * 97 + 19) % 100) / 100,
+        y: ((idx * 53 + 11) % 88) / 100,
+        r: (idx % 3 === 0) ? 1.35 : 0.85,
+        phase: idx * 0.7
+      }));
+    }
+    const tNow = performance.now() * 0.0014;
+    for (const st of rocket3D._stars) {
+      const a = 0.18 + 0.24 * Math.sin(tNow + st.phase);
+      ctx.fillStyle = `rgba(186, 230, 253, ${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Subtle blueprint vertical axis
+  ctx.strokeStyle = dark ? 'rgba(102, 178, 255, 0.14)' : 'rgba(0, 89, 178, 0.12)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.44, 72);
+  ctx.lineTo(w * 0.44, h - 18);
+  ctx.stroke();
+
+  const scale = Math.min(w * 0.64, h * 0.74) / 3.9;
+  rocket3D.hitZones = [];
+  const activeParts = getActivePartIds();
+  const isLit = pid => rocket3D.hoveredPart === pid || state.selectedPart === pid || (activeParts && activeParts.has(pid));
+
+  // Launchpad
+  const padActive = isLit('launchpad');
+  const padPts = [];
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    padPts.push(project3D(Math.cos(a) * 0.92, 1.72, Math.sin(a) * 0.92, w, h, scale));
+  }
+  ctx.beginPath();
+  padPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+  ctx.closePath();
+  ctx.fillStyle = padActive ? 'rgba(141, 110, 99, 0.28)' : dark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(203, 213, 225, 0.48)';
+  ctx.strokeStyle = padActive ? PART_MAP.launchpad.color : dark ? '#475569' : '#94a3b8';
+  ctx.lineWidth = padActive ? 1.6 : 1;
+  ctx.fill(); ctx.stroke();
+
+  // Launch tower lattice
+  const tBase = project3D(-0.62, 1.70, -0.35, w, h, scale), tTop = project3D(-0.62, -1.42, -0.35, w, h, scale);
+  const tBase2 = project3D(-0.78, 1.70, -0.35, w, h, scale), tTop2 = project3D(-0.78, -1.42, -0.35, w, h, scale);
+  ctx.strokeStyle = padActive ? PART_MAP.launchpad.color : dark ? 'rgba(148, 163, 184, 0.42)' : 'rgba(100, 116, 139, 0.48)';
+  ctx.lineWidth = padActive ? 1.5 : 1;
+  ctx.beginPath();
+  ctx.moveTo(tBase.sx, tBase.sy); ctx.lineTo(tTop.sx, tTop.sy);
+  ctx.moveTo(tBase2.sx, tBase2.sy); ctx.lineTo(tTop2.sx, tTop2.sy);
+  for (let k = 0; k <= 8; k++) {
+    const yk = 1.70 - k * 0.39;
+    const pL = project3D(-0.78, yk, -0.35, w, h, scale), pR = project3D(-0.62, yk, -0.35, w, h, scale);
+    ctx.moveTo(pL.sx, pL.sy); ctx.lineTo(pR.sx, pR.sy);
+  }
+  const armY = project3D(-0.62, -0.78, -0.35, w, h, scale), armTip = project3D(-0.24, -0.78, -0.10, w, h, scale);
+  ctx.moveTo(armY.sx, armY.sy); ctx.lineTo(armTip.sx, armTip.sy);
+  ctx.stroke();
+  rocket3D.hitZones.push({ id: 'launchpad', x1: Math.min(...padPts.map(p => p.sx)) - 10, x2: Math.max(...padPts.map(p => p.sx)) + 10, y1: Math.min(...padPts.map(p => p.sy)) - 10, y2: Math.max(...padPts.map(p => p.sy)) + 14 });
+
+  // Engines cluster
+  const engActive = isLit('engines');
+  [[0,0],[0.14,0],[-0.14,0],[0,0.14],[0,-0.14],[0.10,0.10],[-0.10,0.10],[0.10,-0.10],[-0.10,-0.10]].forEach(([bx, bz]) => {
+    const pT = project3D(bx, 1.30, bz, w, h, scale);
+    const pL = project3D(bx - 0.055, 1.56, bz, w, h, scale), pR = project3D(bx + 0.055, 1.56, bz, w, h, scale);
+    ctx.beginPath(); ctx.moveTo(pT.sx - 2, pT.sy); ctx.lineTo(pT.sx + 2, pT.sy); ctx.lineTo(pR.sx, pR.sy); ctx.lineTo(pL.sx, pL.sy); ctx.closePath();
+    ctx.fillStyle = engActive ? PART_MAP.engines.color : dark ? '#64748b' : '#788496';
+    ctx.strokeStyle = engActive ? '#b45309' : dark ? '#94a3b8' : '#475569';
+    ctx.lineWidth = 0.8; ctx.fill(); ctx.stroke();
+  });
+  const engC = project3D(0, 1.44, 0, w, h, scale);
+  rocket3D.hitZones.push({ id: 'engines', x1: engC.sx - 0.28 * scale, x2: engC.sx + 0.28 * scale, y1: engC.sy - 0.16 * scale, y2: engC.sy + 0.16 * scale });
+
+  // Cutaway internals
+  if (state.cutaway) {
+    for (let s = 0; s < 3; s++) {
+      const p1 = project3D(-0.12, -1.28 + s * 0.13, 0, w, h, scale);
+      const p2 = project3D(0.12, -1.20 + s * 0.13, 0, w, h, scale);
+      ctx.fillStyle = 'rgba(0, 137, 123, 0.36)'; ctx.strokeStyle = '#00897B'; ctx.lineWidth = 1;
+      ctx.fillRect(p1.sx, p1.sy, p2.sx - p1.sx, Math.max(8, p2.sy - p1.sy));
+      ctx.strokeRect(p1.sx, p1.sy, p2.sx - p1.sx, Math.max(8, p2.sy - p1.sy));
+    }
+    const drawTank = (y0, y1, fill, label) => {
+      const pt0 = project3D(-0.15, y0, 0, w, h, scale), pt1 = project3D(0.15, y1, 0, w, h, scale);
+      ctx.fillStyle = fill; ctx.strokeStyle = '#0288D1'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(pt0.sx, pt0.sy, pt1.sx - pt0.sx, pt1.sy - pt0.sy, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = dark ? '#e2e8f0' : '#1e293b'; ctx.font = '700 9px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(label, (pt0.sx + pt1.sx) / 2, (pt0.sy + pt1.sy) / 2 + 3);
+    };
+    drawTank(-0.42, 0.28, 'rgba(2, 136, 209, 0.26)', 'LOX');
+    drawTank(0.36, 1.15, 'rgba(230, 81, 0, 0.24)', 'CH4');
+  }
+
+  // Main booster tanks
+  drawCylinder(ctx, w, h, scale, -0.52, 1.30, 0.24, 0.24, 18, PART_MAP.tanks.color, isLit('tanks'), state.cutaway, 'tanks');
+
+  // Grid fins & landing legs
+  const recActive = isLit('recovery');
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+    const pIn = project3D(Math.cos(a) * 0.24, -0.26, Math.sin(a) * 0.24, w, h, scale);
+    const pOut = project3D(Math.cos(a) * 0.42, -0.26, Math.sin(a) * 0.42, w, h, scale);
+    const pOut2 = project3D(Math.cos(a) * 0.42, -0.15, Math.sin(a) * 0.42, w, h, scale);
+    const pIn2 = project3D(Math.cos(a) * 0.24, -0.15, Math.sin(a) * 0.24, w, h, scale);
+    ctx.beginPath(); ctx.moveTo(pIn.sx, pIn.sy); ctx.lineTo(pOut.sx, pOut.sy); ctx.lineTo(pOut2.sx, pOut2.sy); ctx.lineTo(pIn2.sx, pIn2.sy); ctx.closePath();
+    ctx.fillStyle = recActive ? 'rgba(124, 58, 237, 0.42)' : dark ? 'rgba(148, 163, 184, 0.30)' : 'rgba(100, 116, 139, 0.28)';
+    ctx.strokeStyle = recActive ? PART_MAP.recovery.color : dark ? '#94a3b8' : '#64748b';
+    ctx.lineWidth = recActive ? 1.5 : 1; ctx.fill(); ctx.stroke();
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    const pTop = project3D(Math.cos(a) * 0.24, 0.88, Math.sin(a) * 0.24, w, h, scale);
+    const pFoot = project3D(Math.cos(a) * 0.46, 1.52, Math.sin(a) * 0.46, w, h, scale);
+    const pBase = project3D(Math.cos(a) * 0.24, 1.28, Math.sin(a) * 0.24, w, h, scale);
+    ctx.beginPath(); ctx.moveTo(pTop.sx, pTop.sy); ctx.lineTo(pFoot.sx, pFoot.sy); ctx.lineTo(pBase.sx, pBase.sy); ctx.closePath();
+    ctx.fillStyle = recActive ? 'rgba(124, 58, 237, 0.34)' : dark ? 'rgba(100, 116, 139, 0.5)' : 'rgba(180, 192, 206, 0.58)';
+    ctx.strokeStyle = recActive ? PART_MAP.recovery.color : dark ? '#94a3b8' : '#64748b';
+    ctx.lineWidth = recActive ? 1.5 : 1; ctx.fill(); ctx.stroke();
+  }
+  const recC = project3D(0, -0.20, 0, w, h, scale);
+  rocket3D.hitZones.push({ id: 'recovery', x1: recC.sx - 0.44 * scale, x2: recC.sx + 0.44 * scale, y1: recC.sy - 0.12 * scale, y2: recC.sy + 0.14 * scale });
+
+  // Avionics ring & Fairing
+  drawCylinder(ctx, w, h, scale, -0.82, -0.52, 0.245, 0.245, 18, PART_MAP.avionics.color, isLit('avionics'), false, 'avionics');
+  drawCylinder(ctx, w, h, scale, -1.32, -0.82, 0.26, 0.25, 18, PART_MAP.fairing.color, isLit('fairing'), state.cutaway, 'fairing');
+  drawCylinder(ctx, w, h, scale, -1.62, -1.32, 0.14, 0.26, 18, PART_MAP.fairing.color, isLit('fairing'), state.cutaway, 'fairing');
+  drawCylinder(ctx, w, h, scale, -1.82, -1.62, 0.015, 0.14, 18, PART_MAP.fairing.color, isLit('fairing'), state.cutaway, 'fairing');
+
+  // Architectural callouts
+  [
+    { id: 'fairing', y: -1.36, label: '01 整流罩与载荷' },
+    { id: 'avionics', y: -0.67, label: '02 航电制导飞控' },
+    { id: 'recovery', y: -0.20, label: '03 栅格舵与回收' },
+    { id: 'tanks', y: 0.44, label: '04 贮箱与箭体' },
+    { id: 'engines', y: 1.42, label: '05 发动机集群' },
+    { id: 'launchpad', y: 1.74, label: '06 发射场与测控' }
+  ].forEach(co => {
+    const part = PART_MAP[co.id], lit = isLit(co.id);
+    const pA = project3D(0.28, co.y, 0, w, h, scale);
+    const lx = Math.min(w - 110, pA.sx + 26), ly = pA.sy;
+    ctx.strokeStyle = lit ? part.color : dark ? 'rgba(148, 163, 184, 0.38)' : 'rgba(100, 116, 139, 0.42)';
+    ctx.lineWidth = lit ? 1.5 : 0.9;
+    ctx.beginPath(); ctx.moveTo(pA.sx, pA.sy); ctx.lineTo(lx - 5, ly); ctx.stroke();
+    ctx.beginPath(); ctx.arc(pA.sx, pA.sy, lit ? 3.5 : 2.3, 0, Math.PI * 2);
+    ctx.fillStyle = lit ? part.color : dark ? '#94a3b8' : '#64748b'; ctx.fill();
+    ctx.font = `${lit ? '700' : '500'} 11px "Inter", "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.fillStyle = lit ? part.color : dark ? '#cbd5e1' : '#46505a';
+    ctx.textAlign = 'left';
+    ctx.fillText(co.label, lx, ly + 3.5);
+  });
+}
+
+function animateRocket() {
+  if (rocket3D.autoSpin && !rocket3D.dragging) rocket3D.targetYaw += 0.003;
+  rocket3D.yaw += (rocket3D.targetYaw - rocket3D.yaw) * 0.12;
+  rocket3D.pitch += (rocket3D.targetPitch - rocket3D.pitch) * 0.12;
+  drawRocketScene();
+  requestAnimationFrame(animateRocket);
+}
+
+function hitTestRocket(cx, cy) {
+  const rect = rocketCanvas.getBoundingClientRect();
+  const x = cx - rect.left, y = cy - rect.top;
+  for (let i = rocket3D.hitZones.length - 1; i >= 0; i--) {
+    const z = rocket3D.hitZones[i];
+    if (x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2) return { id: z.id, x, y };
+  }
+  return null;
+}
+
+let rDownX = 0, rDownY = 0;
+stageWrap.addEventListener('pointerdown', e => {
+  rocket3D.dragging = true; rocket3D.autoSpin = false;
+  rocket3D.lastX = e.clientX; rocket3D.lastY = e.clientY;
+  rDownX = e.clientX; rDownY = e.clientY;
+  stageWrap.setPointerCapture(e.pointerId);
+});
+stageWrap.addEventListener('pointermove', e => {
+  if (rocket3D.dragging) {
+    rocket3D.targetYaw += (e.clientX - rocket3D.lastX) * 0.011;
+    rocket3D.targetPitch = Math.max(-0.42, Math.min(0.45, rocket3D.targetPitch + (e.clientY - rocket3D.lastY) * 0.008));
+    rocket3D.lastX = e.clientX; rocket3D.lastY = e.clientY;
+    stageHoverTip.classList.remove('visible');
+    return;
+  }
+  const hit = hitTestRocket(e.clientX, e.clientY);
+  if (hit) {
+    rocket3D.hoveredPart = hit.id;
+    stageHoverTip.textContent = `${PART_MAP[hit.id].name} · 点击联动图谱`;
+    stageHoverTip.style.left = `${hit.x}px`;
+    stageHoverTip.style.top = `${hit.y}px`;
+    stageHoverTip.classList.add('visible');
+    stageWrap.style.cursor = 'pointer';
+  } else {
+    rocket3D.hoveredPart = null;
+    stageHoverTip.classList.remove('visible');
+    stageWrap.style.cursor = 'grab';
+  }
+});
+stageWrap.addEventListener('pointerup', e => {
+  const moved = Math.hypot(e.clientX - rDownX, e.clientY - rDownY);
+  rocket3D.dragging = false;
+  if (moved < 6) {
+    const hit = hitTestRocket(e.clientX, e.clientY);
+    if (hit) togglePart(hit.id);
+  }
+});
+stageWrap.addEventListener('pointerleave', () => {
+  rocket3D.hoveredPart = null;
+  stageHoverTip.classList.remove('visible');
+});
+
+/* =========================================================
+   SIDEBAR, TOOLBAR & DIALOGS
+   ========================================================= */
+function badgeHtml(c) {
+  const color = HUB_MAP[c.primaryHub].color;
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.badge)}</span>`;
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  $('company-dialog').showModal();
+}
+
+function openCompanyDialog(id) {
+  const c = COMPANY_MAP[id];
+  const partners = getCompanyPartners(c.id);
+  const partNames = c.parts.map(pid => PART_MAP[pid].name).join(' / ');
+  const hubNames = c.hubs.map(hid => HUB_MAP[hid].name).join(' · ');
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badgeHtml(c)}<div><h1>${esc(c.name)}</h1><small>${esc(c.en)}${c.ticker ? ' · ' + esc(c.ticker) : ''}</small></div></div>
+    <p>${esc(c.summary)}</p>
+    <table>
+      <tr><td>总部位置</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>成立年份</td><td>${c.founded ? esc(c.founded) : '—'}</td></tr>
+      <tr><td>上市代码</td><td>${c.ticker ? esc(c.ticker) : '非上市 / 独角兽或科研机构'}</td></tr>
+      <tr><td>代表型号</td><td>${esc(c.flagship)}</td></tr>
+      <tr><td>技术路线</td><td>${esc(c.route)}</td></tr>
+      <tr><td>火箭部位</td><td>${esc(partNames)}</td></tr>
+      <tr><td>技术环节</td><td>${esc(hubNames)}</td></tr>
+    </table>
+    ${partners.length ? `<section><h2>已核验合作网络 (${partners.length})</h2><ul>${partners.map(p => `<li><strong>${p.dir} ${esc(p.other.name)}</strong>（${esc(p.other.hq)}）：${esc(p.label)}</li>`).join('')}</ul></section>` : ''}
+  </article>`);
+}
+
+function openCompareDialog() {
+  if (!state.compareIds.length) return;
+  const list = state.compareIds.map(id => COMPANY_MAP[id]).filter(Boolean);
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE COMPANIES</div>
+    <h1>航天火箭企业横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badgeHtml(c)}<div><h2>${esc(c.name)}</h2><small>${esc(c.ticker || c.hq)}</small></div></div>
+        <h3>代表型号</h3><p>${esc(c.flagship)}</p>
+        <h3>技术路线</h3><p>${esc(c.route)}</p>
+        <h3>总部与成立</h3><p>${esc(c.hq)}${c.founded ? ' · ' + esc(c.founded) : ''}</p>
+        <h3>覆盖环节</h3><p>${esc(c.hubs.map(h => HUB_MAP[h].name).join('、'))}</p>
+        <h3>企业简介</h3><p>${esc(c.summary)}</p>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+function selectCompany(id) {
+  state.selectedCompany = (state.selectedCompany === id) ? null : id;
+  if (state.selectedCompany && state.selectedPart && !COMPANY_MAP[id].parts.includes(state.selectedPart)) {
+    state.selectedPart = null;
+  }
+  renderAll();
+  $('sidebar').scrollTop = 0;
+}
+
+function toggleHub(hid) {
+  state.selectedHub = (state.selectedHub === hid) ? null : hid;
+  state.selectedPart = null;
+  state.selectedCompany = null;
+  renderAll();
+}
+
+function togglePart(pid) {
+  state.selectedPart = (state.selectedPart === pid) ? null : pid;
+  state.selectedHub = null;
+  state.selectedCompany = null;
+  renderAll();
+}
+
+function toggleCompare(id) {
+  const idx = state.compareIds.indexOf(id);
+  if (idx >= 0) state.compareIds.splice(idx, 1);
+  else {
+    if (state.compareIds.length >= 3) state.compareIds.shift();
+    state.compareIds.push(id);
+  }
+  renderAll();
+}
+
+function resetAll() {
+  state.search = '';
+  state.region = 'all';
+  state.listedOnly = false;
+  state.selectedPart = null;
+  state.selectedHub = null;
+  state.selectedCompany = null;
+  state.zoom = 1;
+  state.panX = 0;
+  state.panY = 0;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  document.querySelectorAll('[data-region]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.region === 'all')));
+  applyGraphTransform();
+  renderAll();
+}
+
+function renderAll() {
+  const filtered = getFilteredCompanies();
+  const active = state.selectedCompany ? COMPANY_MAP[state.selectedCompany] : null;
+
+  $('group-list').innerHTML = HUBS.map(h =>
+    `<button class="mui-chip" type="button" data-hub="${h.id}" aria-pressed="${state.selectedHub === h.id}" style="--group-color:${h.color}"><span class="chip-dot"></span>${esc(h.name)}</button>`
+  ).join('');
+
+  $('part-pills').innerHTML = ROCKET_PARTS.map(p =>
+    `<button type="button" class="part-pill ${state.selectedPart === p.id ? 'active' : ''}" data-part="${p.id}"><span class="dot" style="background:${p.color}"></span><span>${esc(p.name)}</span></button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的航天产业连接`
+    : state.selectedPart
+      ? `${PART_MAP[state.selectedPart].name} · 相关企业`
+      : state.selectedHub
+        ? `${HUB_MAP[state.selectedHub].name} · 公司图谱`
+        : '一枚火箭，连接整个航天产业';
+  $('network-subtitle').textContent = active
+    ? `${active.flagship} · ${active.route}${active.ticker ? ' / ' + active.ticker : ''}`
+    : `${filtered.length} 家企业 · 点击节点查看型号、技术路线与合作关系`;
+
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.flagship}`
+    : state.selectedPart
+      ? `${PART_MAP[state.selectedPart].name} · ${filtered.length} 家相关企业`
+      : '点部位，看技术与公司';
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(HUB_MAP[active.primaryHub].name)}</div>`;
+  } else if (state.selectedPart) {
+    const p = PART_MAP[state.selectedPart];
+    $('selection-info').innerHTML = `<div class="eyebrow">ROCKET PART / ${esc(p.en)}</div><h2>${esc(p.name)}</h2><p>${esc(p.summary)}</p>`;
+  } else if (state.selectedHub) {
+    const h = HUB_MAP[state.selectedHub];
+    $('selection-info').innerHTML = `<div class="eyebrow">TECHNOLOGY HUB</div><h2>${esc(h.name)}</h2><p>${esc(h.desc)}</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE THE INDUSTRY</div><h2>从公司认识火箭</h2><p>点击左侧火箭解剖部位或中间图谱节点，探索全球 36 家商业与国家级航天企业及 22 条核验合作关系。</p>`;
+  }
+
+  $('topic-tabs').innerHTML = HUBS.map(h =>
+    `<button type="button" data-hub="${h.id}" aria-pressed="${state.selectedHub === h.id}">${esc(h.name)}</button>`
+  ).join('');
+
+  if (active) {
+    const partners = getCompanyPartners(active.id);
+    const inCmp = state.compareIds.includes(active.id);
+    $('company-detail').innerHTML = `<div class="company-hero">${badgeHtml(active)}<div><h2>${esc(active.name)}</h2><small>${esc(active.ticker || active.en)}</small></div></div>
+      <div class="rk-meta-row">
+        <span class="rk-meta-chip">${esc(active.hq)}</span>
+        ${active.founded ? `<span class="rk-meta-chip">成立 ${esc(active.founded)}</span>` : ''}
+        <span class="rk-meta-chip">${esc(active.route)}</span>
+      </div>
+      <div class="capabilities">${active.hubs.map(hid => `<button type="button" data-hub="${hid}">${esc(HUB_MAP[hid].name)} ↗</button>`).join('')}</div>
+      <div class="metric-box"><strong>代表型号：</strong>${esc(active.flagship)}</div>
+      <p class="company-one">${esc(active.summary)}</p>
+      <div class="company-actions">
+        <button class="mui-btn-contained" type="button" data-profile="${esc(active.id)}">公司资料 ↗</button>
+        <button class="mui-btn-outlined" type="button" data-compare="${esc(active.id)}">${inCmp ? '已加入比较 ✓' : '+ 加入比较'}</button>
+      </div>
+      ${partners.length ? `<div class="relationship-list"><h3>已核验合作关系 (${partners.length})</h3>${partners.map(p => `<div class="relation-card"><button type="button" data-company="${esc(p.other.id)}">${badgeHtml(p.other)}<strong>${p.dir} ${esc(p.other.name)}</strong><span>${esc(p.label)}</span></button></div>`).join('')}</div>` : ''}`;
+  } else {
+    $('company-detail').innerHTML = '';
+  }
+
+  $('company-list-title').textContent = active ? '筛选结果企业' : state.selectedHub ? `${HUB_MAP[state.selectedHub].name}相关企业` : '从公司认识火箭';
+  $('related-count').textContent = `${filtered.length} / ${COMPANIES.length}`;
+  $('companies').innerHTML = filtered.length
+    ? filtered.map(c => `<button class="company ${state.selectedCompany === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+        ${badgeHtml(c)}
+        <span>
+          <strong>${esc(c.name)}</strong>
+          ${c.ticker ? `<small class="ticker">${esc(c.ticker)}</small>` : ''}
+          <p>${esc(c.flagship)}</p>
+          <small>${esc(c.hq)} · ${esc(c.route)}</small>
+        </span>
+        <span class="card-arrow">↗</span>
+      </button>`).join('')
+    : '<p class="empty">未找到匹配企业，可尝试清空搜索词或点击「全部」重置筛选。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !state.compareIds.length);
+  if (state.compareIds.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${state.compareIds.length} 家</span><button id="show-compare" class="mui-btn-contained" type="button">比较业务</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+
+  updateNetworkStyles(filtered);
+}
+
+/* =========================================================
+   INIT & EVENT BINDINGS
+   ========================================================= */
+try {
+  const savedTheme = localStorage.getItem('rocket_atlas_inspira_theme');
+  applyTheme(savedTheme !== 'light');
+} catch (_) {
+  applyTheme(true);
+}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!state.isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  }
+});
+
+document.addEventListener('click', e => {
+  const hubBtn = e.target.closest('[data-hub]');
+  if (hubBtn && !hubBtn.closest('svg')) { toggleHub(hubBtn.dataset.hub); return; }
+
+  const partBtn = e.target.closest('[data-part]');
+  if (partBtn) { togglePart(partBtn.dataset.part); return; }
+
+  const regBtn = e.target.closest('[data-region]');
+  if (regBtn) {
+    state.region = regBtn.dataset.region;
+    document.querySelectorAll('[data-region]').forEach(b => b.setAttribute('aria-pressed', String(b === regBtn)));
+    renderAll();
+    return;
+  }
+
+  const layBtn = e.target.closest('button[data-layout]');
+  if (layBtn) {
+    state.layout = layBtn.dataset.layout;
+    $('workspace').dataset.layout = state.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === layBtn)));
+    setTimeout(drawRocketScene, 30);
+    return;
+  }
+
+  const cBtn = e.target.closest('[data-company]');
+  if (cBtn && !cBtn.closest('svg')) {
+    if ($('company-dialog').open) $('company-dialog').close();
+    selectCompany(cBtn.dataset.company);
+    return;
+  }
+
+  const pBtn = e.target.closest('[data-profile]');
+  if (pBtn) { openCompanyDialog(pBtn.dataset.profile); return; }
+
+  const coBtn = e.target.closest('[data-compare]');
+  if (coBtn) { toggleCompare(coBtn.dataset.compare); return; }
+
+  if (e.target.id === 'show-compare') openCompareDialog();
+  else if (e.target.id === 'clear-compare') { state.compareIds = []; renderAll(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('global-search').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+$('listed-only').addEventListener('change', e => { state.listedOnly = e.target.checked; renderAll(); });
+$('toggle-tech-links').addEventListener('change', e => { state.showTechLinks = e.target.checked; renderAll(); });
+$('toggle-direct-edges').addEventListener('change', e => { state.showDirectEdges = e.target.checked; renderAll(); });
+$('zoom-in').addEventListener('click', () => { state.zoom = Math.min(2.4, state.zoom * 1.2); applyGraphTransform(); });
+$('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.58, state.zoom / 1.2); applyGraphTransform(); });
+$('zoom-fit').addEventListener('click', () => { state.zoom = 1; state.panX = 0; state.panY = 0; applyGraphTransform(); });
+
+$('btn-rocket-whole').addEventListener('click', () => {
+  state.cutaway = false;
+  $('btn-rocket-whole').classList.add('active');
+  $('btn-rocket-cutaway').classList.remove('active');
+});
+$('btn-rocket-cutaway').addEventListener('click', () => {
+  state.cutaway = true;
+  $('btn-rocket-cutaway').classList.add('active');
+  $('btn-rocket-whole').classList.remove('active');
+});
+$('btn-rocket-reset').addEventListener('click', () => {
+  rocket3D.targetYaw = 0.42; rocket3D.targetPitch = 0.14; rocket3D.autoSpin = true;
+  state.selectedPart = null; renderAll();
+});
+$('btn-rocket-front').addEventListener('click', () => {
+  rocket3D.targetYaw = 0; rocket3D.targetPitch = 0; rocket3D.autoSpin = false;
+});
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('click', e => { if (e.target === $('company-dialog')) $('company-dialog').close(); });
+window.addEventListener('resize', drawRocketScene);
+
+buildNetworkGraph();
+renderAll();
+animateRocket();
+
+/* === Inspira UI Card Spotlight & Number Ticker === */
+document.addEventListener('pointermove', e => {
+  const card = e.target.closest('.company, .quick-hub');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+  card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+}, { passive: true });
+
+document.querySelectorAll('.inspira-ticker').forEach(el => {
+  const target = parseInt(el.dataset.target, 10);
+  if (!Number.isFinite(target)) return;
+  const start = performance.now();
+  const dur = 680;
+  function tick(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.max(1, Math.round(target * eased)));
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = String(target);
+  }
+  requestAnimationFrame(tick);
+});
+
+})();
+</script>
+</body>
+</html>
