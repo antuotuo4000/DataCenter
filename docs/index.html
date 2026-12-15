@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Anan Skill 收集库 · 3D 视差卡片</title>
+  <title>DataCenter · 股票思维导图卡片导航</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --poker-ratio: 5 / 7;
 
-      /* Light Mode Semantic Tokens (matching reference index.html) */
+      /* Light Mode Semantic Tokens */
       --page-bg: linear-gradient(155deg, #f3effa 0%, #faf6f1 52%, #eef2fb 100%);
       --glow-2: rgba(168, 138, 232, 0.16);
       --glow-3: rgba(235, 198, 152, 0.16);
@@ -24,12 +24,12 @@
       --ink-4: #928ca3;
       --surface-card: #ffffff;
       --surface-card-edge: #e2dfec;
-      --surface-glass: rgba(255, 255, 255, 0.82);
-      --surface-glass-border: rgba(255, 255, 255, 0.95);
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --surface-glass-border: rgba(255, 255, 255, 0.96);
       --surface-subtle: rgba(28, 25, 38, 0.055);
       --surface-hover: rgba(28, 25, 38, 0.09);
       --surface-thumb: rgba(255, 255, 255, 0.74);
-      --surface-pill: rgba(255, 255, 255, 0.85);
+      --surface-pill: rgba(255, 255, 255, 0.86);
       --surface-drawer: #ffffff;
       --surface-drawer-body: #fcfcfd;
       --surface-kpi: #f8f9fb;
@@ -38,7 +38,6 @@
       --surface-foot-btn: #f5f6f9;
       --surface-foot-btn-hover: #eceef4;
       --surface-compare-active: #f7f5fc;
-      --surface-badge-soft: #f4f5f8;
       --border-card: rgba(255, 255, 255, 0.96);
       --border-ring: rgba(28, 25, 38, 0.10);
       --border-hairline: rgba(28, 25, 38, 0.075);
@@ -46,7 +45,6 @@
       --border-drawer-foot: #eceef4;
       --shadow-glass: 0 10px 30px rgba(32, 24, 58, 0.065), 0 0 0 1px rgba(28, 25, 38, 0.05);
       --shadow-card: 0 18px 42px rgba(28, 21, 54, 0.14), 0 0 0 1px rgba(28, 25, 38, 0.09);
-      --shadow-card-center: 0 30px 68px rgba(24, 18, 48, 0.22), 0 4px 16px rgba(24, 18, 48, 0.10), 0 0 0 1px rgba(28, 25, 38, 0.12);
       --shadow-orbit: 0 14px 32px rgba(32, 24, 58, 0.13), 0 0 0 1px rgba(28, 25, 38, 0.08);
       --shadow-matrix: 0 12px 28px rgba(32, 24, 58, 0.09), 0 0 0 1px rgba(28, 25, 38, 0.075);
       --hollow-stroke: rgba(28, 25, 38, 0.24);
@@ -57,7 +55,7 @@
       --btn-solid-ink: #ffffff;
       --thumb-dot-idle: rgba(28, 25, 38, 0.16);
       --studio-backdrop: rgba(12, 11, 22, 0.72);
-      --studio-panel: rgba(255, 255, 255, 0.94);
+      --studio-panel: rgba(255, 255, 255, 0.95);
     }
 
     html[data-theme="dark"] {
@@ -71,7 +69,7 @@
       --ink-4: #6f6982;
       --surface-card: #171a26;
       --surface-card-edge: #272c40;
-      --surface-glass: rgba(20, 23, 35, 0.82);
+      --surface-glass: rgba(20, 23, 35, 0.84);
       --surface-glass-border: rgba(255, 255, 255, 0.11);
       --surface-subtle: rgba(255, 255, 255, 0.075);
       --surface-hover: rgba(255, 255, 255, 0.13);
@@ -85,7 +83,6 @@
       --surface-foot-btn: rgba(255, 255, 255, 0.075);
       --surface-foot-btn-hover: rgba(255, 255, 255, 0.14);
       --surface-compare-active: rgba(255, 255, 255, 0.09);
-      --surface-badge-soft: rgba(255, 255, 255, 0.085);
       --border-card: rgba(255, 255, 255, 0.14);
       --border-ring: rgba(255, 255, 255, 0.12);
       --border-hairline: rgba(255, 255, 255, 0.085);
@@ -93,7 +90,6 @@
       --border-drawer-foot: rgba(255, 255, 255, 0.085);
       --shadow-glass: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.06);
       --shadow-card: 0 22px 50px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.10);
-      --shadow-card-center: 0 34px 76px rgba(0, 0, 0, 0.68), 0 0 0 1.5px rgba(255, 255, 255, 0.20);
       --shadow-orbit: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.10);
       --shadow-matrix: 0 14px 34px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.09);
       --hollow-stroke: rgba(244, 243, 248, 0.24);
@@ -104,7 +100,7 @@
       --btn-solid-ink: #14121d;
       --thumb-dot-idle: rgba(255, 255, 255, 0.22);
       --studio-backdrop: rgba(4, 5, 12, 0.82);
-      --studio-panel: rgba(20, 23, 35, 0.94);
+      --studio-panel: rgba(20, 23, 35, 0.95);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -147,7 +143,7 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 36%, var(--glow-color, rgba(124, 58, 237, 0.22)) 0%, transparent 56%),
+        radial-gradient(circle at 50% 36%, var(--glow-color, rgba(14, 165, 233, 0.24)) 0%, transparent 56%),
         radial-gradient(circle at 82% 18%, var(--glow-2) 0%, transparent 44%),
         radial-gradient(circle at 18% 82%, var(--glow-3) 0%, transparent 48%);
       transition: background 0.55s ease;
@@ -171,7 +167,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       height: 30px;
       width: 30px;
       border-radius: 999px;
@@ -242,7 +237,7 @@
       background-color: #111623;
       background-image:
         radial-gradient(ellipse 58% 58% at 50% 48%, rgba(186, 202, 228, 0.22) 0%, rgba(92, 114, 150, 0.12) 44%, rgba(14, 19, 31, 0.92) 100%),
-        radial-gradient(ellipse 68% 56% at 50% 52%, var(--bp-tint, rgba(99, 102, 241, 0.28)) 0%, transparent 72%),
+        radial-gradient(ellipse 68% 56% at 50% 52%, var(--bp-tint, rgba(14, 165, 233, 0.28)) 0%, transparent 72%),
         linear-gradient(rgba(203, 213, 225, 0.085) 1px, transparent 1px),
         linear-gradient(90deg, rgba(203, 213, 225, 0.085) 1px, transparent 1px),
         linear-gradient(rgba(203, 213, 225, 0.14) 1px, transparent 1px),
@@ -329,7 +324,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       color: rgba(255, 255, 255, 0.92);
-      background: rgba(8, 11, 24, 0.48);
+      background: rgba(8, 11, 24, 0.50);
       border: 1px solid rgba(255, 255, 255, 0.22);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
@@ -341,7 +336,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       color: #ffffff;
-      background: rgba(8, 11, 24, 0.54);
+      background: rgba(8, 11, 24, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.24);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
@@ -502,12 +497,15 @@
       box-shadow: 0 6px 18px rgba(20, 16, 40, 0.18);
     }
     .px-ctrl-pill.is-jump-on {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
     }
     .px-ctrl-icon { font-size: 11.5px; line-height: 1; opacity: 0.92; }
+
+    @keyframes spinSoft { to { transform: rotate(360deg); } }
+    .is-spinning { display: inline-block; animation: spinSoft 0.85s linear infinite; }
 
     /* =========================================================================
        VIEW 1: 3-CARD CLOCK-DIAL 3D CAROUSEL
@@ -566,13 +564,13 @@
         calc(var(--tilt-sy, 0px)) calc(28px + var(--tilt-sx, 0px)) 64px rgba(18, 14, 42, 0.28),
         0 6px 18px rgba(18, 14, 42, 0.12),
         0 0 0 1px rgba(255, 255, 255, 0.28),
-        0 0 42px -10px var(--card-glow-strong, rgba(99, 102, 241, 0.22));
+        0 0 42px -10px var(--card-glow-strong, rgba(14, 165, 233, 0.26));
     }
     html[data-theme="dark"] .hero-card.is-center .hero-card-3d {
       box-shadow:
         calc(var(--tilt-sy, 0px)) calc(34px + var(--tilt-sx, 0px)) 76px rgba(0, 0, 0, 0.72),
         0 0 0 1px rgba(255, 255, 255, 0.18),
-        0 0 54px -10px var(--card-glow-strong, rgba(139, 92, 246, 0.38));
+        0 0 54px -10px var(--card-glow-strong, rgba(56, 189, 248, 0.38));
     }
     .hero-card.is-center.px-is-live .hero-card-3d,
     .studio-card.px-is-live .studio-card-3d {
@@ -601,7 +599,7 @@
         var(--px-angle, 128deg),
         rgba(255, 255, 255, 0.72) 0%,
         rgba(255, 255, 255, 0.08) 38%,
-        var(--card-theme-light, rgba(139, 92, 246, 0.5)) 68%,
+        var(--card-theme-light, rgba(56, 189, 248, 0.5)) 68%,
         rgba(255, 255, 255, 0.65) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -648,13 +646,13 @@
       position: relative;
       width: 100%;
       max-width: 1120px;
-      height: 600px;
+      height: 580px;
       margin: 0 auto;
       overflow: hidden;
       perspective: 1450px;
     }
-    @media (max-width: 1024px) { .orbit-stage { height: 530px; } }
-    @media (max-width: 768px) { .orbit-stage { height: 450px; } }
+    @media (max-width: 1024px) { .orbit-stage { height: 510px; } }
+    @media (max-width: 768px) { .orbit-stage { height: 430px; } }
 
     .orbit-ring {
       position: absolute;
@@ -691,8 +689,8 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 148px;
-      height: 207px;
+      width: 154px;
+      height: 215px;
       border-radius: 12px;
       cursor: pointer;
       transform-origin: center center;
@@ -729,9 +727,9 @@
         overflow: hidden; font-size: 9.5px; line-height: 1.3; color: var(--ink-2); margin-top: 2px;
       }
     }
-    @media (max-width: 1024px) { .orbit-card { width: 122px; height: 171px; border-radius: 10px; } .orbit-card-3d { padding: 5px; } }
+    @media (max-width: 1024px) { .orbit-card { width: 126px; height: 176px; border-radius: 10px; } .orbit-card-3d { padding: 5px; } }
     @media (max-width: 768px) {
-      .orbit-card { width: 90px; height: 126px; border-radius: 8px; }
+      .orbit-card { width: 96px; height: 134px; border-radius: 8px; }
       .orbit-card-3d { padding: 4px; }
       .orbit-viz { border-radius: 5px; }
       .orbit-viz .px-l3 { padding: 3px 4px 2px; }
@@ -741,7 +739,7 @@
     /* =========================================================================
        VIEW 3: MATRIX 3D FIELD GUIDE
        ========================================================================= */
-    #matrixGrid, #linksGrid { perspective: 1200px; }
+    #matrixGrid { perspective: 1200px; }
     .matrix-card {
       position: relative;
       aspect-ratio: var(--poker-ratio);
@@ -779,23 +777,23 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: linear-gradient(150deg, #271f4d 0%, #3a2d73 52%, #1d1933 100%);
+      background: linear-gradient(150deg, #0f172a 0%, #1e3a5f 52%, #131c31 100%);
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 16px 38px rgba(32, 24, 58, 0.22);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24);
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.34s var(--ease-spring), box-shadow 0.3s ease;
     }
     @media (min-width: 640px) { .matrix-complete-card { border-radius: 18px; padding: 22px 18px; } }
-    .matrix-complete-card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(32, 24, 58, 0.32); }
+    .matrix-complete-card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.34); }
 
     /* =========================================================================
        BOTTOM FILMSTRIP INDEX
        ========================================================================= */
     .thumb-card {
       flex: 0 0 auto;
-      width: 68px;
+      width: 78px;
       height: 82px;
       background: var(--surface-thumb);
       border-radius: 9px;
@@ -807,7 +805,7 @@
       cursor: pointer;
       transition: transform 0.25s var(--ease-spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
-    @media (min-width: 768px) { .thumb-card { width: 84px; height: 88px; border-radius: 10px; } }
+    @media (min-width: 768px) { .thumb-card { width: 96px; height: 88px; border-radius: 10px; } }
     .thumb-card:hover { transform: translateY(-2.5px); background: var(--surface-card); }
     .thumb-card.is-active {
       background: var(--surface-card);
@@ -825,7 +823,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 4px;
+      padding: 0 5px;
       overflow: hidden;
     }
     .thumb-swatch > span {
@@ -862,7 +860,7 @@
     .clock-ring-bg { fill: none; stroke: var(--border-ring); stroke-width: 2.2; }
     .clock-ring-fg {
       fill: none;
-      stroke: var(--clock-accent, #7c3aed);
+      stroke: var(--clock-accent, #0284c7);
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-dasharray: 56.55;
@@ -975,7 +973,7 @@
     .sub-chip.is-active { background: var(--btn-solid-bg); color: var(--btn-solid-ink); }
 
     /* =========================================================================
-       DETAIL DRAWER & STUDIO MODAL
+       DETAIL DRAWER, STUDIO MODAL & ADD MODAL
        ========================================================================= */
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 80;
@@ -985,17 +983,118 @@
     }
     .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 
+    :root {
+      --drawer-w: min(420px, 34vw);
+    }
     .detail-drawer {
       position: fixed; top: 14px; right: 14px; bottom: 14px; z-index: 90;
-      width: min(490px, calc(100vw - 28px));
+      width: var(--drawer-w);
+      min-width: 340px;
       background: var(--surface-drawer);
       border-radius: 26px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38), 0 0 0 1px var(--border-card);
       display: flex; flex-direction: column; overflow: hidden;
       transform: translate3d(calc(100% + 28px), 0, 0);
-      transition: transform 0.42s var(--ease-spring), background 0.3s ease;
+      transition: transform 0.42s var(--ease-spring), opacity 0.25s ease, background 0.3s ease;
     }
     .detail-drawer.is-open { transform: translate3d(0, 0, 0); }
+    .detail-drawer.is-collapsed { transform: translate3d(calc(100% + 28px), 0, 0); opacity: 0; pointer-events: none; }
+
+    /* PC Left Live Preview Pane (sits beside the right detail drawer) */
+    .preview-pane {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      right: calc(max(340px, var(--drawer-w)) + 28px);
+      z-index: 88;
+      background: var(--surface-drawer);
+      border-radius: 26px;
+      border: 1px solid var(--border-card);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-24px, 0, 0) scale(0.985);
+      transition: transform 0.42s var(--ease-spring), opacity 0.3s ease, right 0.38s var(--ease-spring);
+    }
+    .preview-pane.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .preview-pane.is-expanded {
+      right: 14px;
+    }
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-drawer);
+      border-bottom: 1px solid var(--border-drawer);
+      flex-shrink: 0;
+    }
+    .preview-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #0d111a;
+      overflow: hidden;
+    }
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+    .preview-img-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+      background: #0d111a;
+    }
+    .preview-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+    .preview-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(13, 17, 26, 0.84);
+      color: #e2e8f0;
+      z-index: 4;
+      transition: opacity 0.25s ease;
+    }
+    .preview-loader.is-hidden { opacity: 0; pointer-events: none; }
+    .preview-spinner {
+      width: 28px; height: 28px; border-radius: 999px;
+      border: 2.5px solid rgba(255,255,255,0.18);
+      border-top-color: #38bdf8;
+      animation: spinSoft 0.8s linear infinite;
+    }
+    @media (max-width: 959px) {
+      .preview-pane { display: none !important; }
+      .detail-drawer {
+        width: min(490px, calc(100vw - 28px));
+        min-width: 0;
+      }
+    }
     @media (max-width: 743px) {
       .detail-drawer {
         top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 88dvh;
@@ -1020,7 +1119,7 @@
     .drawer-foot-btn:hover { background: var(--surface-foot-btn-hover); }
     .drawer-foot-btn.is-active { background: var(--btn-solid-bg); color: var(--btn-solid-ink); border-color: var(--btn-solid-bg); }
 
-    /* Studio Modal */
+    /* Modal Backdrop Shared */
     .studio-modal {
       position: fixed; inset: 0; z-index: 110;
       display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -1041,7 +1140,7 @@
     .studio-canvas {
       position: relative; min-height: 470px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 28px 20px 22px;
-      background: radial-gradient(circle at 50% 44%, var(--studio-glow, rgba(124, 58, 237, 0.30)) 0%, transparent 62%),
+      background: radial-gradient(circle at 50% 44%, var(--studio-glow, rgba(14, 165, 233, 0.30)) 0%, transparent 62%),
         linear-gradient(160deg, #0b0e19 0%, #131728 55%, #090c16 100%);
       perspective: 1350px; overflow: hidden; touch-action: none; cursor: grab;
     }
@@ -1069,7 +1168,23 @@
     }
     .layer-row-btn:hover { background: var(--surface-hover); border-color: var(--ink-3); }
     .layer-row-btn.is-off { opacity: 0.46; }
-    .studio-range { width: 100%; accent-color: var(--clock-accent, #6366f1); cursor: pointer; }
+    .studio-range { width: 100%; accent-color: var(--clock-accent, #0284c7); cursor: pointer; }
+
+    /* Quick Register Modal */
+    .add-shell {
+      width: min(500px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto;
+      border-radius: 26px; padding: 22px 24px;
+      background: var(--studio-panel); border: 1px solid var(--border-ring);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.48);
+      transform: scale(0.96) translateY(10px); transition: transform 0.34s var(--ease-spring);
+    }
+    .studio-modal.is-open .add-shell { transform: scale(1) translateY(0); }
+    .form-input {
+      width: 100%; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 500;
+      background: var(--surface-kpi); color: var(--ink-1); border: 1px solid var(--border-drawer); outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .form-input:focus { border-color: var(--ink-2); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12); }
 
     /* Toast */
     .toast-pill {
@@ -1080,6 +1195,9 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.30);
       transition: opacity 0.24s ease, transform 0.28s var(--ease-spring);
       white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast-pill.is-show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -1102,16 +1220,18 @@
               <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform"
                 style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="6.5" y="7.5" width="3.2" height="9" rx="1.6" fill="currentColor" transform="rotate(-14 6.5 7.5)"/>
-                  <rect x="13.5" y="6.5" width="3.2" height="10" rx="1.6" fill="currentColor" transform="rotate(-14 13.5 6.5)"/>
+                  <circle cx="6.5" cy="12" r="2.4" fill="currentColor"/>
+                  <circle cx="17.5" cy="7" r="2.2" fill="currentColor"/>
+                  <circle cx="17.5" cy="17" r="2.2" fill="currentColor"/>
+                  <path d="M8.7 11 L15.4 7.8 M8.7 13 L15.4 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="block text-[14.5px] sm:text-[16.5px] font-extrabold tracking-tight text-[var(--ink-1)] leading-tight truncate">Anan Skill 库</span>
+              <span class="block text-[14.5px] sm:text-[16.5px] font-extrabold tracking-tight text-[var(--ink-1)] leading-tight truncate">DataCenter 导图库</span>
             </button>
-            <a href="https://github.com/stars/antuotuo4000/lists/anan" target="_blank" rel="noopener noreferrer"
+            <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs/Data" target="_blank" rel="noopener noreferrer"
               class="font-mono-num text-[9px] font-extrabold tracking-[0.06em] px-2 py-0.5 rounded-full shrink-0 text-[var(--ink-2)] hover:text-[var(--ink-1)] transition-colors"
-              style="background:var(--surface-subtle); border:1px solid var(--border-hairline);" title="打开 GitHub 原收藏列表">
-              GitHub ↗
+              style="background:var(--surface-subtle); border:1px solid var(--border-hairline);" title="打开 GitHub docs/Data 目录">
+              docs/Data ↗
             </a>
           </div>
 
@@ -1119,7 +1239,7 @@
             <div class="search-pill">
               <button id="btnFilterTrigger" type="button" class="filter-trigger-btn" aria-expanded="false" aria-controls="filterPopover">
                 <span id="filterTriggerDot" class="filter-trigger-dot"></span>
-                <span id="filterTriggerLabel" class="truncate">全部分类</span>
+                <span id="filterTriggerLabel" class="truncate">全部板块</span>
                 <svg class="filter-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m6 9 6 6 6-6"/>
                 </svg>
@@ -1128,26 +1248,26 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" class="text-[var(--ink-3)] shrink-0 ml-0.5" aria-hidden="true">
                 <circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path>
               </svg>
-              <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索仓库 / 作者 / 语言 / 描述 (按 / 聚焦)" aria-label="搜索 Skill 仓库" />
-              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">15</span>
+              <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索股票代码 / 导图名 / 文件名 (按 / 聚焦)" aria-label="搜索股票思维导图" />
+              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">3</span>
               <button id="btnClearSearch" type="button" class="hidden w-5 h-5 rounded-full items-center justify-center text-xs font-bold text-[var(--ink-2)] hover:text-[var(--ink-1)] shrink-0" style="background:var(--surface-hover);" aria-label="清空搜索">×</button>
             </div>
 
-            <div id="filterPopover" class="filter-popover" role="region" aria-label="Skill 分类与排序面板">
+            <div id="filterPopover" class="filter-popover" role="region" aria-label="板块分类与排序面板">
               <div>
                 <div class="popover-section-label">
-                  <span>Skill 领域分类</span>
-                  <span class="font-mono-num opacity-70">5 CATEGORIES</span>
+                  <span>投研板块分类</span>
+                  <span class="font-mono-num opacity-70">CATEGORIES</span>
                 </div>
-                <nav id="categoryNav" class="flex flex-wrap items-center gap-1.5" aria-label="Skill 领域分类"></nav>
+                <nav id="categoryNav" class="flex flex-wrap items-center gap-1.5" aria-label="投研板块分类"></nav>
               </div>
 
               <div class="mt-3 pt-3" style="border-top:1px solid var(--border-hairline);">
                 <div class="popover-section-label">
-                  <span>开发语言与排序</span>
-                  <span class="font-mono-num opacity-70">FILTER &amp; SORT</span>
+                  <span>文件类型与排序</span>
+                  <span class="font-mono-num opacity-70">FORMAT &amp; SORT</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5" id="langFilterNav"></div>
+                <div class="flex flex-wrap items-center gap-1.5" id="extFilterNav"></div>
                 <div class="flex flex-wrap items-center gap-1.5 mt-2" id="sortFilterNav"></div>
               </div>
 
@@ -1166,10 +1286,9 @@
               <span id="themeIcon" aria-hidden="true">☀</span>
             </button>
             <div class="view-switcher inline-flex items-center p-0.5 sm:p-1 rounded-full shrink-0" style="background:var(--surface-subtle);" role="tablist" aria-label="视图切换">
-              <button type="button" data-view="carousel" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">卡片</button>
-              <button type="button" data-view="orbit" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">全景</button>
-              <button type="button" data-view="matrix" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">图鉴</button>
-              <button type="button" data-view="links" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">外链</button>
+              <button type="button" data-view="carousel" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">卡片</button>
+              <button type="button" data-view="orbit" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">全景</button>
+              <button type="button" data-view="matrix" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">图鉴</button>
             </div>
           </div>
         </div>
@@ -1181,36 +1300,39 @@
       <!-- EMPTY STATE -->
       <section id="viewEmpty" class="hidden text-center py-20 px-4">
         <div class="hollow-num text-[58px] mb-2">00</div>
-        <h2 class="text-xl font-extrabold text-[var(--ink-1)]">未找到匹配的 Skill 仓库</h2>
-        <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1">试试切换领域分类或清空搜索关键词。</p>
-        <button id="btnResetFilters" type="button" class="mt-4 px-5 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">重置全部筛选</button>
+        <h2 class="text-xl font-extrabold text-[var(--ink-1)]">未找到匹配的股票思维导图</h2>
+        <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1">试试切换板块分类、清空搜索词，或同步 GitHub 的 docs/Data 目录。</p>
+        <div class="mt-4 flex items-center justify-center gap-2">
+          <button id="btnResetFilters" type="button" class="px-5 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">重置全部筛选</button>
+          <button id="btnEmptySync" type="button" class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background:var(--surface-pill); border:1px solid var(--border-ring); color:var(--ink-1);">同步 Data 目录</button>
+        </div>
       </section>
 
       <!-- VIEW 1: 3-CARD 3D PARALLAX CAROUSEL -->
       <section id="viewCarousel" class="w-full">
-        <div id="carouselStage" class="carousel-viewport" aria-label="Anan Skill 3D 视差卡片轮播"></div>
+        <div id="carouselStage" class="carousel-viewport" aria-label="股票思维导图 3D 视差卡片轮播"></div>
 
-        <!-- Compact 3D Parallax + Auto-Jump Control Bar -->
-        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 mt-0.5 mb-2 relative z-20" role="toolbar" aria-label="3D 视差与跳转控制栏">
-          <button id="btnAutoJump" type="button" class="px-ctrl-pill" aria-pressed="false" title="关闭时点击卡片展开详情抽屉，开启后点击卡片直接跳转 GitHub">
+        <!-- Compact Control Bar: Jump Mode + Sync + Link Mode + 3D Parallax -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 mt-0.5 mb-2 relative z-20" role="toolbar" aria-label="导航与 3D 视差控制栏">
+          <button id="btnAutoJump" type="button" class="px-ctrl-pill" aria-pressed="false" title="关闭时 PC 端点击卡片在左侧分栏预览；开启后点击卡片直接新标签页跳转">
             <span class="px-ctrl-icon" aria-hidden="true">⚡</span>
-            <span id="lblAutoJump">点击自动跳转 · 关</span>
+            <span id="lblAutoJump">点击卡片: 左侧预览</span>
           </button>
-          <button id="btnTiltMode" type="button" class="px-ctrl-pill is-on" aria-pressed="true">
-            <span class="px-ctrl-icon" aria-hidden="true">◈</span>
-            <span>3D 倾角</span>
+          <button id="btnLinkMode" type="button" class="px-ctrl-pill" title="切换卡片跳转目标：自动识别 / GitHub Pages / 本地相对路径 Data/ / GitHub 源码">
+            <span class="px-ctrl-icon" aria-hidden="true">↗</span>
+            <span id="lblLinkMode">链接: 自动识别</span>
           </button>
-          <button id="btnReelMode" type="button" class="px-ctrl-pill" aria-pressed="false">
-            <span class="px-ctrl-icon" aria-hidden="true">▷</span>
-            <span>2.5D 运镜</span>
+          <button id="btnSyncGithub" type="button" class="px-ctrl-pill" title="从 github.com/antuotuo4000/DataCenter/tree/main/docs/Data 自动拉取最新上传的文件">
+            <span id="syncIcon" class="px-ctrl-icon" aria-hidden="true">↻</span>
+            <span id="lblSyncStatus">同步 Data 目录</span>
+          </button>
+          <button id="btnOpenAdd" type="button" class="px-ctrl-pill" title="登记尚未推送到 GitHub 的本地 Data/ 文件或自定义标签">
+            <span class="px-ctrl-icon" aria-hidden="true">＋</span>
+            <span>登记导图</span>
           </button>
           <button id="btnExplodeMode" type="button" class="px-ctrl-pill" aria-pressed="false">
             <span class="px-ctrl-icon" aria-hidden="true">❖</span>
             <span>拆层透视</span>
-          </button>
-          <button id="btnHoloMode" type="button" class="px-ctrl-pill is-on" aria-pressed="true">
-            <span class="px-ctrl-icon" aria-hidden="true">✧</span>
-            <span>全息棱镜</span>
           </button>
           <button id="btnOpenStudio" type="button" class="px-ctrl-pill">
             <span class="px-ctrl-icon" aria-hidden="true">⊞</span>
@@ -1228,12 +1350,12 @@
           </button>
         </div>
 
-        <!-- Editorial Caption + Direct GitHub CTA -->
-        <div class="max-w-[720px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Editorial Caption + Direct Jump CTA -->
+        <div class="max-w-[740px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div id="carouselCaption" class="caption-anim flex items-center justify-center sm:justify-start gap-4 sm:gap-5 min-w-0 flex-1 w-full">
             <div id="captionNum" class="hollow-num text-[44px] sm:text-[54px] select-none shrink-0">01</div>
             <div class="min-w-0">
-              <div id="captionMeta" class="font-mono-num text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-[var(--ink-3)] uppercase truncate"></div>
+              <div id="captionMeta" class="font-mono-num text-[10px] sm:text-[11px] font-semibold tracking-[0.10em] text-[var(--ink-3)] uppercase truncate"></div>
               <h1 id="captionHeadline" class="text-[20px] sm:text-[26px] font-extrabold tracking-tight text-[var(--ink-1)] leading-tight mt-0.5 truncate"></h1>
               <p id="captionSub" class="text-[12px] sm:text-[13px] text-[var(--ink-2)] mt-0.5 leading-relaxed line-clamp-2"></p>
             </div>
@@ -1242,10 +1364,10 @@
             <button id="btnCaptionDetail" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold text-[var(--ink-1)] cursor-pointer transition-colors" style="background:var(--surface-pill); border:1px solid var(--border-ring);">
               详情
             </button>
-            <a id="btnCaptionVisit" href="https://github.com/stars/antuotuo4000/lists/anan" target="_blank" rel="noopener noreferrer"
+            <a id="btnCaptionVisit" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-sm transition-transform hover:scale-[1.03]"
               style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-              <span>直达 GitHub</span>
+              <span>打开导图</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -1254,11 +1376,11 @@
 
       <!-- VIEW 2: PANORAMIC 3D ORBIT -->
       <section id="viewOrbit" class="hidden w-full">
-        <div id="orbitStage" class="orbit-stage" aria-label="Skill 仓库全景环形轨道"></div>
+        <div id="orbitStage" class="orbit-stage" aria-label="股票思维导图全景环形轨道"></div>
         <div class="text-center mt-1 sm:mt-2 px-4">
-          <div id="orbitEyebrow" class="font-mono-num text-[10px] font-semibold tracking-[0.18em] text-[var(--ink-3)] uppercase">GITHUB STARS · ANTUOTUO4000 / ANAN · 15 SKILLS</div>
-          <h2 class="text-[22px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-1">全景 Skill 星轨，环形一览。</h2>
-          <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1">15 个收藏仓库顺时针公转 · 悬停触发 3D 视差倾角，点击展开详情抽屉。</p>
+          <div id="orbitEyebrow" class="font-mono-num text-[10px] font-semibold tracking-[0.18em] text-[var(--ink-3)] uppercase">DATACENTER · DOCS/DATA · MINDMAP ORBIT</div>
+          <h2 class="text-[22px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-1">投研导图星轨，环形一览。</h2>
+          <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1">自动读取 docs/Data 文件夹 · 点击任意卡片直达对应股票思维导图。</p>
           <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
             <button id="btnOrbitToggle" type="button" class="clock-pill" aria-pressed="true" aria-label="暂停或恢复全景轨道转动">
               <span class="clock-dial">
@@ -1278,37 +1400,23 @@
       <section id="viewMatrix" class="hidden w-full px-1 sm:px-0 py-1 sm:py-2">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 sm:mb-5 max-w-[1060px] mx-auto">
           <div class="text-center sm:text-left">
-            <div id="matrixEyebrow" class="font-mono-num text-[10px] font-semibold tracking-[0.16em] text-[var(--ink-3)] uppercase">3D PARALLAX MATRIX · 15 REPOSITORIES · 615.8K STARS</div>
-            <h2 class="text-[20px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-0.5">全量 Skill 图鉴，一览全貌。</h2>
+            <div id="matrixEyebrow" class="font-mono-num text-[10px] font-semibold tracking-[0.16em] text-[var(--ink-3)] uppercase">DATACENTER / DOCS / DATA · 3D CARD MATRIX</div>
+            <h2 class="text-[20px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-0.5">全部股票导图，卡片直达。</h2>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btnMatrixRank" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer" style="background:var(--surface-pill); border:1px solid var(--border-ring); color:var(--ink-1);">
-              Star 排行对比
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="btnMatrixSync" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer" style="background:var(--surface-pill); border:1px solid var(--border-ring); color:var(--ink-1);">
+              ↻ 同步最新文件
             </button>
-            <a href="https://github.com/stars/antuotuo4000/lists/anan" target="_blank" rel="noopener noreferrer"
+            <button id="btnMatrixAdd" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer" style="background:var(--surface-pill); border:1px solid var(--border-ring); color:var(--ink-1);">
+              ＋ 登记本地导图
+            </button>
+            <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs/Data" target="_blank" rel="noopener noreferrer"
               class="px-3.5 py-1.5 rounded-full text-xs font-bold" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-              原列表 ↗
+              打开 Data 目录 ↗
             </a>
           </div>
         </div>
-        <div id="matrixGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-[1060px] mx-auto"></div>
-      </section>
-
-      <!-- VIEW 4: ALLDOCS EXTERNAL LINKS 3D CARD GRID -->
-      <section id="viewLinks" class="hidden w-full px-1 sm:px-0 py-1 sm:py-2">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 sm:mb-5 max-w-[1060px] mx-auto">
-          <div class="text-center sm:text-left">
-            <div id="linksEyebrow" class="font-mono-num text-[10px] font-semibold tracking-[0.16em] text-[var(--ink-3)] uppercase">GITHUB STARS · ANTUOTUO4000 / ALLDOCS · 3 REPOSITORIES</div>
-            <h2 class="text-[20px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-0.5">外链收藏图鉴，卡片一览。</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="https://github.com/stars/antuotuo4000/lists/alldocs" target="_blank" rel="noopener noreferrer"
-              class="px-3.5 py-1.5 rounded-full text-xs font-bold" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-              AllDocs 原列表 ↗
-            </a>
-          </div>
-        </div>
-        <div id="linksGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 max-w-[1060px] mx-auto"></div>
+        <div id="matrixGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 max-w-[1060px] mx-auto"></div>
       </section>
     </main>
 
@@ -1316,27 +1424,65 @@
     <footer class="relative z-20 w-full max-w-[1160px] mx-auto px-3 sm:px-6 pb-2 sm:pb-2.5 pt-0.5">
       <div class="glass-bar rounded-[22px] px-3 sm:px-4 pt-2 pb-1 sm:pt-2.5 sm:pb-1">
         <div class="flex items-center justify-between px-0.5 sm:px-1 mb-0.5">
-          <div class="flex items-center gap-2">
-            <span class="font-mono-num text-[10px] font-bold tracking-[0.14em] text-[var(--ink-3)] uppercase">INDEX</span>
-            <span class="text-xs font-semibold text-[var(--ink-2)]">GitHub Skill 索引</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono-num text-[10px] font-bold tracking-[0.14em] text-[var(--ink-3)] uppercase shrink-0">DATA/</span>
+            <span id="footerSyncHint" class="text-xs font-semibold text-[var(--ink-2)] truncate">docs/Data 思维导图索引</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <button id="btnFilmFirst" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="第一个">«</button>
-            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 15</span>
+            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 03</span>
             <button id="btnFilmLast" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="最后一个">»</button>
           </div>
         </div>
         <div id="filmstrip" class="relative flex items-center justify-start gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pt-2 pb-3 px-1"></div>
       </div>
       <div class="flex items-center justify-between px-2 mt-1.5 font-mono-num text-[9.5px] tracking-[0.10em] text-[var(--ink-4)] uppercase gap-2">
-        <span class="truncate">ENTER 直达 GITHUB · ← → 切换 · E 拆层 · / 搜索</span>
-        <span class="shrink-0">ANTUOTUO4000 / LISTS / ANAN · 15 REPOS · ALLDOCS 3</span>
+        <span class="truncate">点击卡片左侧预览 · ← → 切换 · E 拆层 · / 搜索</span>
+        <span class="shrink-0">ANTUOTUO4000 / DATACENTER / DOCS / DATA</span>
       </div>
     </footer>
   </div>
 
-  <!-- DETAIL & RANKING DRAWER -->
+  <!-- DETAIL & INDEX DRAWER + PC LEFT LIVE PREVIEW -->
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <section id="previewPane" class="preview-pane" aria-label="PC 端左侧思维导图实时预览" aria-hidden="true">
+    <div class="preview-topbar">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-mono-num text-[10px] font-extrabold tracking-[0.08em] px-2 py-0.5 rounded-full shrink-0 text-white" style="background:linear-gradient(135deg,#0284c7,#4f46e5);">LIVE PREVIEW</span>
+        <span id="previewTitle" class="text-xs font-extrabold text-[var(--ink-1)] truncate">AI 数据中心产业图谱</span>
+        <span id="previewPath" class="font-mono-num text-[10.5px] text-[var(--ink-3)] truncate hidden xl:inline"></span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnPreviewReload" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer" style="background:var(--surface-subtle);" title="重新加载左侧预览">
+          ↻ 刷新
+        </button>
+        <button id="btnPreviewExpand" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer" style="background:var(--surface-subtle);" title="展开全宽预览或恢复双栏">
+          ⤢ 全宽
+        </button>
+        <a id="btnPreviewNewTab" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
+          <span>新标签页 ↗</span>
+        </a>
+        <button id="btnPreviewClose" type="button" aria-label="关闭预览"
+          class="w-7 h-7 rounded-full flex items-center justify-center text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer"
+          style="background:var(--surface-subtle);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <div id="previewLoader" class="preview-loader is-hidden">
+        <div class="preview-spinner"></div>
+        <div id="previewLoaderText" class="text-xs font-semibold text-slate-200">正在加载思维导图预览...</div>
+      </div>
+      <iframe id="previewIframe" class="preview-iframe" title="股票思维导图实时预览" loading="eager"></iframe>
+      <div id="previewImgWrap" class="preview-img-wrap hidden">
+        <img id="previewImg" src="" alt="思维导图图片预览" />
+      </div>
+    </div>
+  </section>
   <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
     <div id="drawerHeader" class="relative px-5 sm:px-6 pt-4 sm:pt-5 pb-4 sm:pb-5 text-white shrink-0 select-none">
       <div class="flex items-start justify-between gap-3">
@@ -1357,9 +1503,9 @@
     <div id="drawerBody" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3.5" style="background:var(--surface-drawer-body);"></div>
 
     <div class="px-4 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0" style="background:var(--surface-drawer); border-top:1px solid var(--border-drawer-foot);">
-      <button id="btnDrawerPrev" type="button" class="drawer-foot-btn">← 上一个</button>
-      <button id="btnDrawerCompare" type="button" class="drawer-foot-btn">全榜对比</button>
-      <button id="btnDrawerNext" type="button" class="drawer-foot-btn">下一个 →</button>
+      <button id="btnDrawerPrev" type="button" class="drawer-foot-btn">← 上一份</button>
+      <button id="btnDrawerCompare" type="button" class="drawer-foot-btn">目录总览</button>
+      <button id="btnDrawerNext" type="button" class="drawer-foot-btn">下一份 →</button>
     </div>
   </aside>
 
@@ -1384,7 +1530,7 @@
         <div class="space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-mono-num text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink-3)]">NANO-BANANA-PARALLAX</div>
+              <div class="font-mono-num text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink-3)]">DATACENTER 3D VIEWER</div>
               <h3 id="studioTitle" class="text-lg font-extrabold tracking-tight text-[var(--ink-1)] truncate mt-0.5">3D 视差检视台</h3>
               <p id="studioSub" class="text-[11.5px] text-[var(--ink-2)] truncate"></p>
             </div>
@@ -1424,10 +1570,10 @@
         </div>
 
         <div class="pt-3 space-y-2" style="border-top:1px solid var(--border-hairline);">
-          <a id="btnStudioVisit" href="https://github.com/stars/antuotuo4000/lists/anan" target="_blank" rel="noopener noreferrer"
+          <a id="btnStudioVisit" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
             class="block w-full text-center py-2.5 px-4 rounded-full text-xs font-bold transition-opacity hover:opacity-90 shadow-sm"
             style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-            前往该 GitHub 仓库 ↗
+            立即打开该思维导图 ↗
           </a>
           <button id="btnStudioResetLayers" type="button"
             class="w-full py-1.5 rounded-full text-[11px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer"
@@ -1436,6 +1582,62 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- QUICK REGISTER NEW MINDMAP MODAL -->
+  <div id="addModal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" aria-hidden="true">
+    <div class="add-shell">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div class="font-mono-num text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--ink-3)]">DOCS/DATA/ QUICK REGISTER</div>
+          <h3 id="addModalTitle" class="text-lg font-extrabold text-[var(--ink-1)] mt-0.5">登记新的股票思维导图</h3>
+          <p class="text-[11.5px] text-[var(--ink-2)] mt-0.5">上传到 GitHub <code class="font-mono-num">docs/Data/</code> 后会自动发现；也可先在此登记以便本地直接跳转。</p>
+        </div>
+        <button id="btnCloseAdd" type="button" aria-label="关闭登记弹窗"
+          class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer"
+          style="background:var(--surface-subtle);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addEntryForm" class="space-y-3">
+        <div>
+          <label for="inpFileName" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">Data 文件夹中的文件名 *</label>
+          <input id="inpFileName" type="text" required class="form-input font-mono-num" placeholder="例如：NVDA.html 或 Semiconductor_Mindmap.html" />
+          <div id="addUrlPreview" class="font-mono-num text-[10px] text-[var(--ink-3)] mt-1 truncate">跳转地址：https://antuotuo4000.github.io/DataCenter/Data/NVDA.html</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inpTitle" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">卡片展示名称 *</label>
+            <input id="inpTitle" type="text" required class="form-input" placeholder="例如：NVIDIA 算力思维导图" />
+          </div>
+          <div>
+            <label for="inpCategory" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">所属板块</label>
+            <select id="inpCategory" class="form-input">
+              <option value="stock">个股思维导图</option>
+              <option value="ai_infra">AI 算力与科技</option>
+              <option value="media">媒体与内容生态</option>
+              <option value="realestate">不动产与周期</option>
+              <option value="other">其他专题研究</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="inpTickers" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">关联股票代码（逗号分隔，可选）</label>
+          <input id="inpTickers" type="text" class="form-input font-mono-num" placeholder="例如：NVDA, TSM, AVGO, MU" />
+        </div>
+        <div>
+          <label for="inpSummary" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">核心逻辑 / 一句话摘要（可选）</label>
+          <textarea id="inpSummary" rows="2" class="form-input" placeholder="例如：围绕 GPU 架构迭代、CUDA 护城河与数据中心资本开支拆解核心增长逻辑。"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelAdd" type="button" class="px-4 py-2 rounded-full text-xs font-semibold text-[var(--ink-2)] cursor-pointer" style="background:var(--surface-subtle);">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-bold shadow-sm cursor-pointer" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">添加到导航卡片</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1450,476 +1652,200 @@
       );
 
       /* =======================================================================
-         1. GROUNDED GITHUB STARS DATA (antuotuo4000/lists/anan — 9 Repositories)
+         1. REPOSITORY CONFIG & CURATED METADATA
+         把新股票思维导图上传到 docs/Data/ 后，页面会自动通过 GitHub API 读取并生成跳转卡片。
+         如需为某个文件自定义中文标题、简介或关联代码，可直接在此 CURATED_META 中补充一行。
          ======================================================================= */
+      const REPO_CONFIG = {
+        owner: 'antuotuo4000',
+        repo: 'DataCenter',
+        branch: 'main',
+        dataDir: 'docs/Data',
+        pagesBase: 'https://antuotuo4000.github.io/DataCenter/Data/',
+        relativeBase: './Data/',
+        githubTreeUrl: 'https://github.com/antuotuo4000/DataCenter/tree/main/docs/Data',
+        githubBlobBase: 'https://github.com/antuotuo4000/DataCenter/blob/main/docs/Data/',
+        apiContentsUrl: 'https://api.github.com/repos/antuotuo4000/DataCenter/contents/docs/Data'
+      };
+
       const CATEGORIES = [
-        { id: 'design',   name: 'UI / 设计系统', color: '#7c3aed', light: '#a855f7' },
-        { id: 'sim3d',    name: '3D / 空间仿真', color: '#db2777', light: '#f472b6' },
-        { id: 'viz',      name: '可视化 / 图谱', color: '#0284c7', light: '#38bdf8' },
-        { id: 'ai_ui',    name: 'AI 界面与演示', color: '#d97706', light: '#fbbf24' },
-        { id: 'vertical', name: '视频 / 金融工具', color: '#059669', light: '#34d399' }
+        { id: 'ai_infra',   name: 'AI 算力与科技', color: '#0284c7', light: '#38bdf8' },
+        { id: 'media',      name: '媒体与内容生态', color: '#7c3aed', light: '#a855f7' },
+        { id: 'realestate', name: '不动产与周期',   color: '#059669', light: '#34d399' },
+        { id: 'stock',      name: '个股思维导图',   color: '#ea580c', light: '#fb923c' },
+        { id: 'other',      name: '其他专题研究',   color: '#4f46e5', light: '#818cf8' }
       ];
       const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
-      const LANG_COLORS = {
-        TypeScript: '#3178c6',
-        JavaScript: '#eab308',
-        HTML: '#e34c26',
-        Rust: '#dea584',
-        Python: '#3572a5',
-        Web: '#10b981'
-      };
-
-      const ALLDOCS_LINKS = [
-        {
-          id: 'alldocs-skill',
-          order: 1,
-          owner: 'antuotuo4000',
-          repo: 'skill',
-          fullName: 'antuotuo4000/skill',
-          shortTitle: 'Anan Skill Repo',
-          cnTagline: '个人 Skill 仓库（AllDocs 收藏）',
-          desc: 'GitHub Stars · AllDocs 收藏仓库（antuotuo4000/skill）',
-          cnSummary: '收录于 GitHub Stars「AllDocs」列表的个人 JavaScript 仓库，最近于 2026-12-14 更新。',
-          lang: 'JavaScript',
-          stars: 1,
-          forks: 0,
-          updated: '2026-12-14',
-          updatedLabel: '33 分钟前更新',
-          catId: 'design',
-          catLabel: 'AllDocs 外链',
-          theme: '#6366f1',
-          themeLight: '#818cf8',
-          glow: 'rgba(99, 102, 241, 0.25)',
-          url: 'https://github.com/antuotuo4000/skill',
-          liveUrl: '',
-          highlights: ['收录于 antuotuo4000/lists/alldocs', '主要编程语言：JavaScript', '最近更新：2026-12-14（33 分钟前）'],
-          emblem: 'skilldoc'
-        },
-        {
-          id: 'alldocs-new',
-          order: 2,
-          owner: 'antuotuo4000',
-          repo: 'new',
-          fullName: 'antuotuo4000/new',
-          shortTitle: 'Anan New Site',
-          cnTagline: '在线站点：antuotuo4000.github.io/new/',
-          desc: 'https://antuotuo4000.github.io/new/',
-          cnSummary: '收录于 GitHub Stars「AllDocs」列表的在线文档/项目站点仓库，简介中附带 GitHub Pages 直达地址。',
-          lang: 'Web',
-          stars: 1,
-          forks: 0,
-          updated: '2026-12-13',
-          updatedLabel: '2026-12-13 更新',
-          catId: 'viz',
-          catLabel: 'AllDocs 站点',
-          theme: '#0ea5e9',
-          themeLight: '#38bdf8',
-          glow: 'rgba(14, 165, 233, 0.25)',
-          url: 'https://github.com/antuotuo4000/new',
-          liveUrl: 'https://antuotuo4000.github.io/new/',
-          highlights: ['在线主页：https://antuotuo4000.github.io/new/', '收录于 antuotuo4000/lists/alldocs', '最近更新：2026-12-13'],
-          emblem: 'newportal'
-        },
-        {
-          id: 'alldocs-datacenter',
-          order: 3,
-          owner: 'antuotuo4000',
-          repo: 'DataCenter',
-          fullName: 'antuotuo4000/DataCenter',
-          shortTitle: 'DataCenter',
-          cnTagline: '个人数据中心文档与资料仓库（AllDocs 新增）',
-          desc: 'GitHub Stars · AllDocs 新增收藏仓库（antuotuo4000/DataCenter）',
-          cnSummary: '收录于 GitHub Stars「AllDocs」列表的个人 DataCenter 仓库，于 2026-12-14 更新。',
-          lang: 'Web',
-          stars: 1,
-          forks: 0,
-          updated: '2026-12-14',
-          updatedLabel: '2026-12-14 更新',
-          catId: 'viz',
-          catLabel: 'AllDocs 新增',
-          theme: '#10b981',
-          themeLight: '#34d399',
-          glow: 'rgba(16, 185, 129, 0.25)',
-          url: 'https://github.com/antuotuo4000/DataCenter',
-          liveUrl: '',
-          highlights: ['收录于 antuotuo4000/lists/alldocs', '个人数据中心资料仓库', '最近更新：2026-12-14'],
-          emblem: 'datacenter'
-        }
+      const PALETTE_CYCLE = [
+        { theme: '#0284c7', themeLight: '#38bdf8', glow: 'rgba(14, 165, 233, 0.25)' },
+        { theme: '#7c3aed', themeLight: '#a855f7', glow: 'rgba(124, 58, 237, 0.25)' },
+        { theme: '#059669', themeLight: '#34d399', glow: 'rgba(16, 185, 129, 0.25)' },
+        { theme: '#ea580c', themeLight: '#fb923c', glow: 'rgba(249, 115, 22, 0.25)' },
+        { theme: '#db2777', themeLight: '#f472b6', glow: 'rgba(236, 72, 153, 0.25)' },
+        { theme: '#4f46e5', themeLight: '#818cf8', glow: 'rgba(99, 102, 241, 0.25)' }
       ];
 
-      const ALL_SKILLS = [
-        {
-          id: 'react-three-fiber',
+      // Grounded metadata for existing verified files in docs/Data/
+      const CURATED_META = {
+        'DataCenter.html': {
           order: 1,
-          owner: 'pmndrs',
-          repo: 'react-three-fiber',
-          fullName: 'pmndrs/react-three-fiber',
-          shortTitle: 'React Three Fiber',
-          cnTagline: 'Three.js 的 React 声明式 3D 渲染器',
-          desc: '🇨🇭 A React renderer for Three.js',
-          cnSummary: '以组件化、声明式方式编写 Three.js 3D 场景，支持 Hooks 生态与高性能 WebGL 渲染，是 React 3D 交互的行业标准底座。',
-          lang: 'TypeScript',
-          stars: 34383,
-          forks: 2194,
-          updated: '2026-12-08',
-          updatedLabel: '2026-12-08 更新',
-          catId: 'sim3d',
-          theme: '#db2777',
-          themeLight: '#f472b6',
-          glow: 'rgba(236, 72, 153, 0.24)',
-          url: 'https://github.com/pmndrs/react-three-fiber',
-          highlights: ['React 声明式 Three.js 渲染管线', '与 Drei / Postprocessing 等生态无缝集成', '零额外开销，完整覆盖 Three.js 原生能力'],
-          emblem: 'r3f'
-        },
-        {
-          id: 'machine-skill',
-          order: 2,
-          owner: 'AirsupHQ',
-          repo: 'machine-skill',
-          fullName: 'AirsupHQ/machine-skill',
-          shortTitle: 'Machine Skill',
-          cnTagline: '一句话生成物理级机械 3D 仿真与演示短片',
-          desc: 'Describe any machine in one line. Claude builds a photoreal, physics based, interactive simulation of it in one HTML file, plus the film to post it. An open source Claude Code skill.',
-          cnSummary: '开源 Claude Code Skill：只需用一句话描述任意机械装置，即可在单个 HTML 文件中生成写实、基于物理引擎的可交互仿真并输出演示影片。',
-          lang: 'JavaScript',
-          stars: 879,
-          forks: 122,
-          updated: '2026-10-13',
-          updatedLabel: '2026-10-13 更新',
-          catId: 'sim3d',
-          theme: '#ea580c',
-          themeLight: '#fb923c',
-          glow: 'rgba(249, 115, 22, 0.24)',
-          url: 'https://github.com/AirsupHQ/machine-skill',
-          highlights: ['单行 Prompt 生成单文件 HTML 物理仿真', '面向 Claude Code 的开源 Agent Skill', '同时生成适合发布传播的演示短片'],
-          emblem: 'machine'
-        },
-        {
-          id: 'factory-skill',
-          order: 3,
-          owner: 'AirsupHQ',
-          repo: 'factory-skill',
-          fullName: 'AirsupHQ/factory-skill',
-          shortTitle: 'Factory Skill',
-          cnTagline: '一句话构建移轴微缩 3D 离散事件工厂仿真',
-          desc: 'Describe a factory in one line. Claude builds it as a live 3D simulation you can run. Open source agent skill: real discrete event simulation, tilt-shift miniature.',
-          cnSummary: '开源 Agent Skill：一句话描述工厂产线，即可生成实时可运行的 3D 离散事件仿真系统，自带移轴微缩模型质感。',
-          lang: 'JavaScript',
-          stars: 301,
-          forks: 50,
-          updated: '2026-10-12',
-          updatedLabel: '2026-10-12 更新',
-          catId: 'sim3d',
-          theme: '#0d9488',
-          themeLight: '#2dd4bf',
-          glow: 'rgba(20, 184, 166, 0.24)',
-          url: 'https://github.com/AirsupHQ/factory-skill',
-          highlights: ['真实离散事件仿真（Discrete Event Simulation）', '移轴微缩景观（Tilt-Shift Miniature）视觉风格', '直接可运行的实时 3D 产线沙盘'],
-          emblem: 'factory'
-        },
-        {
-          id: 'demolab',
-          order: 4,
-          owner: 'google-gemini',
-          repo: 'demolab',
-          fullName: 'google-gemini/demolab',
-          shortTitle: 'Gemini DemoLab',
-          cnTagline: 'Google Gemini 官方模型演示 Skill 与提示词库',
-          desc: 'Skills, prompts, and scripts used to build and reproduce Gemini model demos',
-          cnSummary: 'Google Gemini 官方开源仓库，收录用于构建与复现 Gemini 模型演示的 Skills、系统提示词和自动化脚本。',
-          lang: 'JavaScript',
-          stars: 7759,
-          forks: 490,
-          updated: '2026-12-08',
-          updatedLabel: '2026-12-08 更新',
-          catId: 'ai_ui',
-          theme: '#4f46e5',
-          themeLight: '#818cf8',
-          glow: 'rgba(99, 102, 241, 0.25)',
-          url: 'https://github.com/google-gemini/demolab',
-          highlights: ['Google Gemini 官方出品的演示构建工具箱', '涵盖完整 Skills、Prompts 与复现脚本', '快速搭建高质量多模态 AI Demo 的参考范本'],
-          emblem: 'gemini'
-        },
-        {
-          id: 'openui',
-          order: 5,
-          owner: 'wandb',
-          repo: 'openui',
-          fullName: 'wandb/openui',
-          shortTitle: 'OpenUI',
-          cnTagline: '用自然语言想象力实时渲染交互界面',
-          desc: "OpenUI let's you describe UI using your imagination, then see it rendered live.",
-          cnSummary: 'Weights & Biases 开源的实时 UI 生成器，通过自然语言描述你脑海中的界面，即可在浏览器中即时渲染并迭代前端代码。',
-          lang: 'TypeScript',
-          stars: 22967,
-          forks: 2089,
-          updated: '2026-11-05',
-          updatedLabel: '2026-11-05 更新',
-          catId: 'ai_ui',
-          theme: '#d97706',
-          themeLight: '#fbbf24',
-          glow: 'rgba(245, 158, 11, 0.24)',
-          url: 'https://github.com/wandb/openui',
-          highlights: ['自然语言驱动的实时界面渲染与预览', '支持多轮对话微调与前端组件代码导出', '超过 2.29 万 Star 的高人气生成式 UI 项目'],
-          emblem: 'openui'
-        },
-        {
-          id: 'diagram-design',
-          order: 6,
-          owner: 'cathrynlavery',
-          repo: 'diagram-design',
-          fullName: 'cathrynlavery/diagram-design',
-          shortTitle: 'Diagram Design',
-          cnTagline: '54 种编辑级 HTML+SVG 架构与数据图表 Skill',
-          desc: 'Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.',
-          cnSummary: '适配 Claude Code / Codex / Cursor / Copilot 等主流编码 Agent 的编辑级图表设计 Skill，覆盖 54 种图表类型，输出无杂乱阴影、拒绝粗糙 Mermaid 的自包含 HTML + SVG。',
-          lang: 'HTML',
-          stars: 82132,
-          forks: 5674,
-          updated: '2026-12-14',
-          updatedLabel: '2026-12-14 更新',
-          catId: 'viz',
+          shortTitle: 'AI 数据中心产业图谱',
+          enTitle: 'Data Center Atlas',
+          tagline: '一座 AI 算力工厂，连接整个产业',
+          summary: '覆盖芯片算力、高速光模块、网络交换与液冷电力等核心环节的 AI 数据中心全产业链交互图谱，收录 34 家核心标的。',
+          catId: 'ai_infra',
+          tickers: ['NVDA', 'AMD', 'AVGO', '000660', 'MU', 'ANET', 'MRVL', 'COHR', 'LITE', 'GLW'],
+          tickerCount: 34,
+          sizeBytes: 127214,
           theme: '#0284c7',
           themeLight: '#38bdf8',
           glow: 'rgba(14, 165, 233, 0.26)',
-          url: 'https://github.com/cathrynlavery/diagram-design',
-          highlights: ['内置 54 种专业架构图、流程图与数据图表规范', '纯自包含 HTML + SVG，拒绝廉价 Mermaid 观感', '跨 Claude Code、Cursor、Codex、Copilot 通用'],
-          emblem: 'diagram'
+          emblem: 'datacenter',
+          highlights: [
+            '文件路径：docs/Data/DataCenter.html',
+            '页面标题：Data Center Atlas · AI 数据中心产业图谱',
+            '覆盖 34 家核心标的：NVDA / AMD / AVGO / MU / ANET / COHR 等'
+          ]
         },
-        {
-          id: 'astryx',
-          order: 7,
-          owner: 'meta',
-          repo: 'astryx',
-          fullName: 'meta/astryx',
-          shortTitle: 'Meta Astryx',
-          cnTagline: 'Meta 开源的高度可定制 Agent-Ready 设计系统',
-          desc: "An open source design system that's fully customizable and agent ready",
-          cnSummary: 'Meta 开源的新一代设计系统，提供完全可定制的组件与 Design Tokens，并原生针对 AI Agent 协作与代码生成进行了结构优化。',
-          lang: 'TypeScript',
-          stars: 36277,
-          forks: 2823,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'design',
-          theme: '#2563eb',
-          themeLight: '#60a5fa',
-          glow: 'rgba(37, 99, 235, 0.25)',
-          url: 'https://github.com/meta/astryx',
-          highlights: ['Meta 开源的完整 TypeScript 设计系统', 'Agent-Ready 语义化接口，便于 AI 精准调用', '高度可定制的主题与组件 Token 体系'],
-          emblem: 'astryx'
-        },
-        {
-          id: 'taste-skill',
-          order: 8,
-          owner: 'Leonxlnx',
-          repo: 'taste-skill',
-          fullName: 'Leonxlnx/taste-skill',
-          shortTitle: 'Taste Skill',
-          cnTagline: '赋予编码 Agent 美术指导与审美品味的标杆 Skill',
-          desc: 'Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages',
-          cnSummary: '12.9 万 Star 现象级 Agent Skill：通过美术指导、参考图对齐与真实浏览器视觉检查，彻底告别千篇一律的“AI 模板风”网页。',
-          lang: 'JavaScript',
-          stars: 129327,
-          forks: 8785,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'design',
+        'MEDIA.html': {
+          order: 2,
+          shortTitle: '全球媒体娱乐产业图谱',
+          enTitle: 'Media Atlas',
+          tagline: '一座内容生态园区，连接全球媒体娱乐',
+          summary: '梳理流媒体平台、传统影视制片厂、互动游戏与科技内容巨头的全球媒体娱乐产业链交互图谱，收录 26 家核心标的。',
+          catId: 'media',
+          tickers: ['DIS', 'WBD', 'PSKY', 'CMCSA', 'NFLX', 'GOOGL', 'AMZN', 'AAPL', 'TTWO', 'RBLX'],
+          tickerCount: 26,
+          sizeBytes: 122744,
           theme: '#7c3aed',
           themeLight: '#a855f7',
-          glow: 'rgba(124, 58, 237, 0.28)',
-          url: 'https://github.com/Leonxlnx/taste-skill',
-          highlights: ['本收藏榜 Star 冠军（129,327 Stars）', '引入 Art Direction 美术指导与参考图工作流', '自带真实浏览器视觉校验，消除廉价 AI 感'],
-          emblem: 'taste'
+          glow: 'rgba(124, 58, 237, 0.26)',
+          emblem: 'media',
+          highlights: [
+            '文件路径：docs/Data/MEDIA.html',
+            '页面标题：Media Atlas · 全球媒体娱乐产业图谱',
+            '覆盖 26 家核心标的：DIS / NFLX / GOOGL / AMZN / AAPL / RBLX 等'
+          ]
         },
-        {
-          id: 'apple-design-skill',
-          order: 9,
-          owner: 'dickwu',
-          repo: 'apple-design-skill',
-          fullName: 'dickwu/apple-design-skill',
-          shortTitle: 'Apple Design Skill',
-          cnTagline: '基于 Apple HIG 的跨平台 UI/UX 设计评审 Skill',
-          desc: 'Cross-platform UI/UX design reviewer based on Apple HIG. Works with Flutter, Tauri, Electron, React Native. Compatible with Claude Code, Cursor, Codex.',
-          cnSummary: '遵循 Apple 人机界面指南（HIG）的跨平台 UI/UX 设计评审 Skill，支持 Flutter、Tauri、Electron 与 React Native，兼容 Claude Code / Cursor / Codex。',
-          lang: 'JavaScript',
-          stars: 8274,
-          forks: 616,
-          updated: '2026-12-10',
-          updatedLabel: '2026-12-10 更新',
-          catId: 'design',
+        'RealEstate.html': {
+          order: 3,
+          shortTitle: '全球房地产产业图谱',
+          enTitle: 'Real Estate Atlas',
+          tagline: '全球房地产与不动产产业链交互图谱 · 2026 财报实证版',
+          summary: '面向全球房地产开发、REITs、商业地产与不动产服务生态的交互式产业链思维导图与 2026 财报实证分析。',
+          catId: 'realestate',
+          tickers: [],
+          tickerCount: 0,
+          sizeBytes: 114681,
           theme: '#059669',
           themeLight: '#34d399',
-          glow: 'rgba(16, 185, 129, 0.24)',
-          url: 'https://github.com/dickwu/apple-design-skill',
-          highlights: ['严格对齐 Apple Human Interface Guidelines', '覆盖 Flutter / Tauri / Electron / React Native', '作为设计评审助手直接融入主流 AI IDE'],
-          emblem: 'apple'
-        },
-        {
-          id: 'filmcraft',
-          order: 10,
-          owner: 'storytold',
-          repo: 'filmcraft',
-          fullName: 'storytold/filmcraft',
-          shortTitle: 'FilmCraft',
-          cnTagline: '纯 Rust 从零打造的开源非线性视频剪辑器',
-          desc: 'FilmCraft: An open-source, nonlinear video editor written from scratch in pure Rust',
-          cnSummary: '使用纯 Rust 从零构建的高性能开源非线性视频剪辑器（NLE），主打零历史包袱、原生性能与现代多轨剪辑工作流。',
-          lang: 'Rust',
-          stars: 19921,
-          forks: 7868,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'vertical',
-          theme: '#e11d48',
-          themeLight: '#fb7185',
-          glow: 'rgba(225, 29, 72, 0.25)',
-          url: 'https://github.com/storytold/filmcraft',
-          highlights: ['纯 Rust 从零编写的开源非线性视频剪辑器', '1.99 万 Star 与 7,868 Fork 的高活跃社区', '适合视频创作与高性能媒体管线二次开发'],
-          emblem: 'filmcraft'
-        },
-        {
-          id: 'archify',
-          order: 11,
-          owner: 'tt-a1i',
-          repo: 'archify',
-          fullName: 'tt-a1i/archify',
-          shortTitle: 'Archify',
-          cnTagline: '将想法与代码库转化为交互图表、架构诊断与 PR 演练的 Skill',
-          desc: 'Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor.',
-          cnSummary: '11 万 Star 热门编码 Agent Skill：一键把创意、方案或代码库转为交互式图表或单页可视化解读，涵盖 10 种图表、架构诊断、故事短片与 PR 走查。',
-          lang: 'JavaScript',
-          stars: 110359,
-          forks: 7610,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'viz',
-          theme: '#4338ca',
-          themeLight: '#818cf8',
-          glow: 'rgba(79, 70, 229, 0.28)',
-          url: 'https://github.com/tt-a1i/archify',
-          highlights: ['收藏榜 Star 亚军（110,359 Stars）', '支持 10 种交互图表、架构诊断与 PR 演练', '适配 Claude Code / Codex / Cursor 等主流 Agent'],
-          emblem: 'archify'
-        },
-        {
-          id: 'mermaid',
-          order: 12,
-          owner: 'mermaid-js',
-          repo: 'mermaid',
-          fullName: 'mermaid-js/mermaid',
-          shortTitle: 'Mermaid',
-          cnTagline: '类 Markdown 文本语法驱动的流程图与时序图引擎',
-          desc: 'Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown',
-          cnSummary: '9.1 万 Star 图表生态基石：用类似 Markdown 的纯文本语法快速生成流程图、时序图、甘特图与架构图，被 GitHub 与主流文档平台原生集成。',
-          lang: 'TypeScript',
-          stars: 91452,
-          forks: 9606,
-          updated: '2026-12-14',
-          updatedLabel: '2026-12-14 更新',
-          catId: 'viz',
-          theme: '#ec4899',
-          themeLight: '#f472b6',
-          glow: 'rgba(236, 72, 153, 0.26)',
-          url: 'https://github.com/mermaid-js/mermaid',
-          highlights: ['91,452 Stars，文本生图领域的事实标准', 'TypeScript 构建，天然适配 Markdown 与文档工作流', '覆盖流程图、时序图、ER 图与状态机等丰富语法'],
-          emblem: 'mermaid'
-        },
-        {
-          id: 'robot-atlas',
-          order: 13,
-          owner: 'AlphaMao1',
-          repo: 'robot-atlas',
-          fullName: 'AlphaMao1/robot-atlas',
-          shortTitle: 'Robot Atlas',
-          cnTagline: '覆盖 153 家企业与 27 条技术路线的机器人产业互动图谱',
-          desc: 'Interactive robotics technical route & company lineage atlas covering 153 companies, 27 technology themes, and 350 verified links.',
-          cnSummary: '交互式机器人技术路线与企业谱系图谱，系统梳理 153 家产业链公司、27 个核心技术主题及 350 条核验外链。',
-          lang: 'JavaScript',
-          stars: 1,
-          forks: 0,
-          updated: '2026-12-02',
-          updatedLabel: '2026-12-02 更新',
-          catId: 'viz',
-          theme: '#0891b2',
-          themeLight: '#22d3ee',
-          glow: 'rgba(6, 182, 212, 0.25)',
-          url: 'https://github.com/AlphaMao1/robot-atlas',
-          highlights: ['覆盖 153 家机器人产业链核心企业谱系', '梳理 27 个细分技术主题与演化路线', '内置 350 条核验一手资料外链'],
-          emblem: 'robotatlas'
-        },
-        {
-          id: 'langalpha',
-          order: 14,
-          owner: 'ginlix-ai',
-          repo: 'LangAlpha',
-          fullName: 'ginlix-ai/LangAlpha',
-          shortTitle: 'LangAlpha',
-          cnTagline: '面向金融市场研究与交易工作流的 Claude Code',
-          desc: 'Claude Code for Financial Market',
-          cnSummary: '专为金融市场打造的开源 Python AI Agent 框架，将类似 Claude Code 的自主推理与工具编排能力引入投研分析与市场跟踪。',
-          lang: 'Python',
-          stars: 2403,
-          forks: 404,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'vertical',
-          theme: '#10b981',
-          themeLight: '#34d399',
-          glow: 'rgba(16, 185, 129, 0.25)',
-          url: 'https://github.com/ginlix-ai/LangAlpha',
-          highlights: ['定位“金融市场版 Claude Code”的开源 Agent', 'Python 技术栈，便于接入量化与投研数据源', '2,403 Stars，持续高频迭代'],
-          emblem: 'langalpha'
-        },
-        {
-          id: 'gods-eye-view',
-          order: 15,
-          owner: 'bilawalsidhu',
-          repo: 'gods-eye-view',
-          fullName: 'bilawalsidhu/gods-eye-view',
-          shortTitle: "God's Eye View",
-          cnTagline: '浏览器里的真实数据 3D 卫星地球空间情报模拟器',
-          desc: "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official site: godseyeview.ai",
-          cnSummary: '6.9 万 Star 开源空间情报 3D 地球：在浏览器中以写实 3D 地球呈现实时开源空间数据，体验间谍卫星视角的全球态势感知。',
-          lang: 'JavaScript',
-          stars: 69346,
-          forks: 13819,
-          updated: '2026-12-15',
-          updatedLabel: '2026-12-15 更新',
-          catId: 'sim3d',
-          theme: '#0ea5e9',
-          themeLight: '#38bdf8',
-          glow: 'rgba(14, 165, 233, 0.28)',
-          url: 'https://github.com/bilawalsidhu/gods-eye-view',
-          liveUrl: 'https://godseyeview.ai',
-          highlights: ['69,346 Stars · 13,819 Forks 的爆款 3D 地球项目', '接入真实开源空间情报数据的写实 3D 地球渲染', '官方体验站点：godseyeview.ai'],
-          emblem: 'godseye'
+          glow: 'rgba(16, 185, 129, 0.26)',
+          emblem: 'realestate',
+          highlights: [
+            '文件路径：docs/Data/RealEstate.html',
+            '页面标题：Real Estate Atlas · 全球房地产产业图谱',
+            '副标题：全球房地产与不动产产业链交互图谱 · 2026 财报实证版'
+          ]
         }
-      ];
+      };
+
+      const ALLOWED_EXTS = new Set(['html', 'htm', 'md', 'pdf', 'svg', 'png', 'jpg', 'jpeg', 'webp']);
 
       /* =======================================================================
-         2. HELPERS & BESPOKE 3D VECTOR EMBLEM GENERATORS (L1 + L2)
+         2. HELPERS & LINK ROUTING
          ======================================================================= */
       function esc(str) {
         return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
-      function fmtNum(n) {
-        if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-        return Number(n).toLocaleString('en-US');
+      function fmtBytes(bytes) {
+        if (!bytes || bytes <= 0) return '本地登记';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        return (bytes / 1024).toFixed(1) + ' KB';
       }
       function hexToRgba(hex, a) {
         const h = hex.replace('#', '');
         const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
         return `rgba(${r}, ${g}, ${b}, ${a})`;
       }
+      function getExt(filename) {
+        const m = String(filename).toLowerCase().match(/\.([a-z0-9]+)$/);
+        return m ? m[1] : 'html';
+      }
+      function stripExt(filename) {
+        return String(filename).replace(/\.[^.]+$/, '');
+      }
+      function hashString(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+        return Math.abs(h);
+      }
 
-      // L1: Holographic Wireframe Telemetry Keylines
-      function buildMidSvg(s) {
-        const c = s.themeLight;
-        const cSoft = hexToRgba(s.themeLight, 0.28);
+      function buildCardRecord(filename, opts = {}) {
+        const cleanName = String(filename).trim();
+        const ext = getExt(cleanName);
+        const base = stripExt(cleanName);
+        const curated = CURATED_META[cleanName];
+        const pal = curated
+          ? { theme: curated.theme, themeLight: curated.themeLight, glow: curated.glow }
+          : PALETTE_CYCLE[hashString(cleanName) % PALETTE_CYCLE.length];
+
+        const encoded = encodeURIComponent(cleanName);
+        const pagesUrl = REPO_CONFIG.pagesBase + encoded;
+        const relativeUrl = REPO_CONFIG.relativeBase + encoded;
+        const githubUrl = REPO_CONFIG.githubBlobBase + encoded;
+
+        const isTickerLike = /^[A-Z0-9.\-]{1,8}$/.test(base);
+        const inferredCat = curated ? curated.catId : (opts.catId || (isTickerLike ? 'stock' : 'other'));
+        const cat = CAT_MAP[inferredCat] || CAT_MAP.other;
+
+        const shortTitle = opts.shortTitle || (curated ? curated.shortTitle : base.replace(/[_-]+/g, ' '));
+        const enTitle = opts.enTitle || (curated ? curated.enTitle : cleanName);
+        const tagline = opts.tagline || (curated ? curated.tagline : `docs/Data/${cleanName} · 股票思维导图分析`);
+        const summary = opts.summary || (curated ? curated.summary : `存放于 DataCenter 仓库 docs/Data/${cleanName} 的股票思维导图与投研分析文件，点击卡片即可直接跳转浏览。`);
+        const tickers = Array.isArray(opts.tickers) && opts.tickers.length
+          ? opts.tickers
+          : (curated ? curated.tickers : (isTickerLike ? [base] : []));
+
+        return {
+          id: 'file-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          order: curated ? curated.order : (opts.order || 100),
+          filename: cleanName,
+          baseName: base,
+          ext: ext.toUpperCase(),
+          shortTitle,
+          enTitle,
+          tagline,
+          summary,
+          catId: cat.id,
+          tickers,
+          tickerCount: curated ? curated.tickerCount : tickers.length,
+          sizeBytes: typeof opts.sizeBytes === 'number' ? opts.sizeBytes : (curated ? curated.sizeBytes : 0),
+          source: opts.source || (curated ? 'seed' : 'github'),
+          theme: pal.theme,
+          themeLight: pal.themeLight,
+          glow: pal.glow,
+          emblem: curated ? curated.emblem : (cat.id === 'stock' ? 'mindmap' : 'atlas'),
+          pagesUrl,
+          relativeUrl,
+          githubUrl,
+          highlights: curated ? curated.highlights : [
+            `文件路径：docs/Data/${cleanName}`,
+            `GitHub Pages 直达：${pagesUrl}`,
+            opts.source === 'custom' ? '来源：本地快捷登记（可推送到 docs/Data/ 后自动同步）' : '来源：GitHub docs/Data 目录实时同步'
+          ]
+        };
+      }
+
+      /* =======================================================================
+         3. BESPOKE 3D VECTOR EMBLEMS (L1 + L2)
+         ======================================================================= */
+      function buildMidSvg(item) {
+        const c = item.themeLight;
+        const cSoft = hexToRgba(item.themeLight, 0.28);
         return `<svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="130" cy="95" r="64" stroke="${cSoft}" stroke-width="1" stroke-dasharray="4 4"/>
-          <circle cx="130" cy="95" r="44" stroke="${hexToRgba(s.themeLight, 0.18)}" stroke-width="0.9"/>
+          <circle cx="130" cy="95" r="44" stroke="${hexToRgba(item.themeLight, 0.18)}" stroke-width="0.9"/>
           <line x1="22" y1="95" x2="238" y2="95" stroke="${hexToRgba('#ffffff', 0.10)}" stroke-width="0.8"/>
           <line x1="130" y1="18" x2="130" y2="172" stroke="${hexToRgba('#ffffff', 0.10)}" stroke-width="0.8"/>
           <path d="M36 42 L48 42 L48 54 M224 42 L212 42 L212 54 M36 148 L48 148 L48 136 M224 148 L212 148 L212 136" stroke="${c}" stroke-width="1.2" opacity="0.55"/>
@@ -1929,153 +1855,47 @@
         </svg>`;
       }
 
-      // L2: Bespoke Beveled 3D Vector Emblem per Skill
-      function buildEmblemSvg(s) {
-        const gId = `grad_${s.id}`;
-        const c1 = s.themeLight;
-        const c2 = s.theme;
+      function buildEmblemSvg(item) {
+        const gId = `grad_${item.id.replace(/[^a-z0-9_]/gi, '_')}`;
+        const c1 = item.themeLight;
+        const c2 = item.theme;
         let shape = '';
-        switch (s.emblem) {
-          case 'r3f':
-            shape = `
-              <ellipse cx="130" cy="95" rx="54" ry="20" stroke="url(#${gId})" stroke-width="3.5" transform="rotate(-32 130 95)" opacity="0.9"/>
-              <ellipse cx="130" cy="95" rx="54" ry="20" stroke="url(#${gId})" stroke-width="3.5" transform="rotate(32 130 95)" opacity="0.9"/>
-              <polygon points="130,62 158,78 158,112 130,128 102,112 102,78" fill="url(#${gId})" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4"/>
-              <path d="M130 62 L130 95 L158 78 M130 95 L102 78 M130 95 L130 128" stroke="#ffffff" stroke-width="2" opacity="0.85"/>`;
-            break;
-          case 'machine':
-            shape = `
-              <circle cx="116" cy="98" r="28" fill="url(#${gId})" fill-opacity="0.24" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="10 6"/>
-              <circle cx="116" cy="98" r="11" fill="#ffffff"/>
-              <circle cx="158" cy="76" r="18" fill="url(#${gId})" fill-opacity="0.32" stroke="${c1}" stroke-width="3" stroke-dasharray="7 5"/>
-              <circle cx="158" cy="76" r="6" fill="#ffffff"/>
-              <rect x="136" y="102" width="40" height="12" rx="6" fill="url(#${gId})" stroke="#ffffff" stroke-width="2"/>`;
-            break;
-          case 'factory':
-            shape = `
-              <polygon points="130,52 178,76 130,100 82,76" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.2"/>
-              <polygon points="82,76 130,100 130,136 82,112" fill="url(#${gId})" fill-opacity="0.58" stroke="#ffffff" stroke-width="2.2"/>
-              <polygon points="178,76 130,100 130,136 178,112" fill="${c2}" fill-opacity="0.72" stroke="#ffffff" stroke-width="2.2"/>
-              <rect x="116" y="54" width="12" height="22" rx="3" fill="#ffffff" opacity="0.92"/>
-              <rect x="136" y="60" width="12" height="18" rx="3" fill="${c1}" stroke="#ffffff" stroke-width="1.6"/>`;
-            break;
-          case 'gemini':
-            shape = `
-              <path d="M130 44 C134 74 146 88 178 95 C146 102 134 116 130 146 C126 116 114 102 82 95 C114 88 126 74 130 44 Z" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.6"/>
-              <path d="M168 52 C170 62 174 66 184 68 C174 70 170 74 168 84 C166 74 162 70 152 68 C162 66 166 62 168 52 Z" fill="#ffffff" opacity="0.9"/>
-              <circle cx="94" cy="126" r="6" fill="${c1}" stroke="#ffffff" stroke-width="1.8"/>`;
-            break;
-          case 'openui':
-            shape = `
-              <rect x="78" y="58" width="104" height="74" rx="14" fill="url(#${gId})" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.6"/>
-              <line x1="78" y1="78" x2="182" y2="78" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
-              <circle cx="92" cy="68" r="3" fill="#ffffff"/><circle cx="103" cy="68" r="3" fill="${c1}"/><circle cx="114" cy="68" r="3" fill="#ffffff" opacity="0.6"/>
-              <rect x="90" y="89" width="36" height="31" rx="6" fill="url(#${gId})" stroke="#ffffff" stroke-width="1.8"/>
-              <rect x="134" y="89" width="36" height="13" rx="4" fill="#ffffff" opacity="0.9"/>
-              <rect x="134" y="108" width="26" height="12" rx="4" fill="${c1}" opacity="0.85"/>`;
-            break;
-          case 'diagram':
-            shape = `
-              <rect x="78" y="58" width="34" height="24" rx="7" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <rect x="148" y="58" width="34" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.2"/>
-              <rect x="113" y="108" width="34" height="24" rx="7" fill="#ffffff" fill-opacity="0.92" stroke="${c1}" stroke-width="2.2"/>
-              <path d="M112 70 H148 M95 82 V95 H130 V108 M165 82 V95 H130" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-            break;
-          case 'astryx':
-            shape = `
-              <g stroke="#ffffff" stroke-width="7" stroke-linecap="round">
-                <line x1="130" y1="54" x2="130" y2="136"/>
-                <line x1="94" y1="74" x2="166" y2="116"/>
-                <line x1="166" y1="74" x2="94" y2="116"/>
-              </g>
-              <circle cx="130" cy="95" r="18" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.8"/>
-              <circle cx="130" cy="95" r="6" fill="#ffffff"/>`;
-            break;
-          case 'taste':
-            shape = `
-              <polygon points="130,48 176,95 130,142 84,95" fill="url(#${gId})" fill-opacity="0.32" stroke="#ffffff" stroke-width="2.6"/>
-              <polygon points="130,64 160,95 130,126 100,95" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="130" cy="95" r="9" fill="#ffffff"/>
-              <path d="M130 48 L130 64 M176 95 L160 95 M130 142 L130 126 M84 95 L100 95" stroke="#ffffff" stroke-width="1.8" opacity="0.8"/>`;
-            break;
-          case 'skilldoc':
-            shape = `
-              <rect x="82" y="50" width="96" height="90" rx="16" fill="url(#${gId})" fill-opacity="0.24" stroke="#ffffff" stroke-width="2.5"/>
-              <path d="M102 74 H158 M102 94 H146 M102 114 H134" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-              <circle cx="156" cy="114" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>`;
-            break;
-          case 'newportal':
-            shape = `
-              <circle cx="130" cy="95" r="44" fill="url(#${gId})" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.5"/>
-              <ellipse cx="130" cy="95" rx="22" ry="44" stroke="${c1}" stroke-width="2" opacity="0.9"/>
-              <line x1="86" y1="95" x2="174" y2="95" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
-              <path d="M144 68 L166 52 M154 52 H166 V64" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-            break;
+        switch (item.emblem) {
           case 'datacenter':
             shape = `
-              <rect x="82" y="52" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.2"/>
-              <rect x="82" y="83" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.48" stroke="#ffffff" stroke-width="2.2"/>
-              <rect x="82" y="114" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.65" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="98" cy="64" r="3.2" fill="#ffffff"/><circle cx="98" cy="95" r="3.2" fill="#ffffff"/><circle cx="98" cy="126" r="3.2" fill="#ffffff"/>
-              <line x1="112" y1="64" x2="162" y2="64" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
-              <line x1="112" y1="95" x2="162" y2="95" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
-              <line x1="112" y1="126" x2="148" y2="126" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>`;
+              <rect x="82" y="50" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.2"/>
+              <rect x="82" y="83" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.50" stroke="#ffffff" stroke-width="2.2"/>
+              <rect x="82" y="116" width="96" height="24" rx="7" fill="url(#${gId})" fill-opacity="0.68" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="98" cy="62" r="3.4" fill="#ffffff"/><circle cx="98" cy="95" r="3.4" fill="#ffffff"/><circle cx="98" cy="128" r="3.4" fill="#ffffff"/>
+              <line x1="112" y1="62" x2="162" y2="62" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <line x1="112" y1="95" x2="162" y2="95" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <line x1="112" y1="128" x2="148" y2="128" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>`;
             break;
-          case 'filmcraft':
+          case 'media':
             shape = `
-              <rect x="76" y="56" width="108" height="78" rx="14" fill="url(#${gId})" fill-opacity="0.26" stroke="#ffffff" stroke-width="2.6"/>
-              <line x1="76" y1="74" x2="184" y2="74" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
-              <line x1="76" y1="116" x2="184" y2="116" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
-              <polygon points="118,83 148,95 118,107" fill="#ffffff"/>
-              <line x1="100" y1="56" x2="100" y2="74" stroke="${c1}" stroke-width="2.4"/><line x1="130" y1="56" x2="130" y2="74" stroke="${c1}" stroke-width="2.4"/><line x1="160" y1="56" x2="160" y2="74" stroke="${c1}" stroke-width="2.4"/>`;
+              <rect x="76" y="56" width="108" height="78" rx="16" fill="url(#${gId})" fill-opacity="0.28" stroke="#ffffff" stroke-width="2.6"/>
+              <polygon points="118,80 150,95 118,110" fill="#ffffff"/>
+              <circle cx="92" cy="70" r="3.5" fill="${c1}"/><circle cx="104" cy="70" r="3.5" fill="#ffffff" opacity="0.7"/>
+              <path d="M90 120 H170" stroke="${c1}" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>`;
             break;
-          case 'archify':
+          case 'realestate':
             shape = `
-              <polygon points="130,48 176,72 130,96 84,72" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.3"/>
-              <polyline points="84,95 130,119 176,95" fill="none" stroke="${c1}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="84,116 130,140 176,116" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="130" cy="72" r="7" fill="#ffffff"/>`;
+              <polygon points="130,48 176,72 130,96 84,72" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.2"/>
+              <polygon points="84,72 130,96 130,138 84,114" fill="url(#${gId})" fill-opacity="0.56" stroke="#ffffff" stroke-width="2.2"/>
+              <polygon points="176,72 130,96 130,138 176,114" fill="${c2}" fill-opacity="0.72" stroke="#ffffff" stroke-width="2.2"/>
+              <rect x="98" y="92" width="12" height="12" rx="2" fill="#ffffff" opacity="0.85"/>
+              <rect x="148" y="92" width="12" height="12" rx="2" fill="${c1}" opacity="0.9"/>`;
             break;
-          case 'mermaid':
-            shape = `
-              <path d="M84 128 C84 82 104 62 130 92 C156 62 176 82 176 128" fill="url(#${gId})" fill-opacity="0.28" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="96" cy="74" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="164" cy="74" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="130" cy="116" r="10" fill="#ffffff" stroke="${c1}" stroke-width="2.2"/>`;
-            break;
-          case 'robotatlas':
-            shape = `
-              <circle cx="130" cy="95" r="22" fill="url(#${gId})" fill-opacity="0.38" stroke="#ffffff" stroke-width="2.5"/>
-              <circle cx="130" cy="95" r="7" fill="#ffffff"/>
-              <circle cx="84" cy="64" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="176" cy="64" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="84" cy="126" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2"/>
-              <circle cx="176" cy="126" r="9" fill="url(#${gId})" stroke="#ffffff" stroke-width="2"/>
-              <path d="M92 70 L112 83 M168 70 L148 83 M92 120 L112 107 M168 120 L148 107" stroke="#ffffff" stroke-width="2" opacity="0.85"/>`;
-            break;
-          case 'langalpha':
-            shape = `
-              <rect x="78" y="54" width="104" height="82" rx="14" fill="url(#${gId})" fill-opacity="0.20" stroke="#ffffff" stroke-width="2.4"/>
-              <polyline points="92,116 114,96 132,106 164,70" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="150,70 164,70 164,84" fill="none" stroke="${c1}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="114" cy="96" r="4" fill="${c1}"/><circle cx="132" cy="106" r="4" fill="${c1}"/>`;
-            break;
-          case 'godseye':
-            shape = `
-              <circle cx="130" cy="95" r="42" fill="url(#${gId})" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4"/>
-              <ellipse cx="130" cy="95" rx="42" ry="16" stroke="${c1}" stroke-width="1.8" opacity="0.9"/>
-              <ellipse cx="130" cy="95" rx="18" ry="42" stroke="${c1}" stroke-width="1.8" opacity="0.9"/>
-              <circle cx="130" cy="95" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="130" cy="95" r="3.5" fill="#ffffff"/>
-              <circle cx="168" cy="64" r="5" fill="#ffffff"/>`;
-            break;
-          case 'apple':
+          case 'mindmap':
           default:
             shape = `
-              <rect x="86" y="51" width="88" height="88" rx="24" fill="url(#${gId})" fill-opacity="0.28" stroke="#ffffff" stroke-width="2.6"/>
-              <rect x="102" y="67" width="56" height="56" rx="15" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="130" cy="95" r="12" fill="#ffffff" fill-opacity="0.95"/>
-              <path d="M130 51 V67 M130 123 V139 M86 95 H102 M158 95 H174" stroke="#ffffff" stroke-width="1.6" opacity="0.65"/>`;
+              <circle cx="130" cy="95" r="20" fill="url(#${gId})" fill-opacity="0.45" stroke="#ffffff" stroke-width="2.6"/>
+              <circle cx="130" cy="95" r="6" fill="#ffffff"/>
+              <circle cx="80" cy="64" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="180" cy="64" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="80" cy="126" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="180" cy="126" r="10" fill="url(#${gId})" stroke="#ffffff" stroke-width="2.2"/>
+              <path d="M89 69 L112 83 M171 69 L148 83 M89 121 L112 107 M171 121 L148 107" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>`;
             break;
         }
         return `<svg class="px-logo-svg" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2090,24 +1910,77 @@
       }
 
       /* =======================================================================
-         3. APP STATE & STORAGE
+         4. STATE & STORAGE
          ======================================================================= */
-      const THEME_KEY = 'anan_skills_theme';
+      const STORAGE_KEYS = {
+        theme: 'datacenter_nav_theme',
+        linkMode: 'datacenter_nav_link_mode',
+        customItems: 'datacenter_nav_custom_items'
+      };
+
       let themePref = 'light';
+      let savedLinkMode = 'auto';
+      let customRecords = [];
       try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === 'light' || saved === 'dark') themePref = saved;
+        const t = localStorage.getItem(STORAGE_KEYS.theme);
+        if (t === 'light' || t === 'dark') themePref = t;
+        const lm = localStorage.getItem(STORAGE_KEYS.linkMode);
+        if (['auto', 'pages', 'relative', 'github'].includes(lm)) savedLinkMode = lm;
+        const rawCustom = localStorage.getItem(STORAGE_KEYS.customItems);
+        if (rawCustom) {
+          const parsed = JSON.parse(rawCustom);
+          if (Array.isArray(parsed)) customRecords = parsed;
+        }
       } catch (_) {}
 
+      const LINK_MODES = [
+        { id: 'auto',     label: '自动识别' },
+        { id: 'pages',    label: 'GitHub Pages' },
+        { id: 'relative', label: '本地 Data/' },
+        { id: 'github',   label: 'GitHub 源码' }
+      ];
+
+      function resolveJumpUrl(item) {
+        if (!item) return REPO_CONFIG.githubTreeUrl;
+        if (state.linkMode === 'pages') return item.pagesUrl;
+        if (state.linkMode === 'relative') return item.relativeUrl;
+        if (state.linkMode === 'github') return item.githubUrl;
+        // auto: local file:// uses relative ./Data/<file>, https/preview uses GitHub Pages
+        if (window.location && window.location.protocol === 'file:') return item.relativeUrl;
+        return item.pagesUrl;
+      }
+
+      function buildInitialItems() {
+        const map = new Map();
+        Object.keys(CURATED_META).forEach(fn => {
+          map.set(fn, buildCardRecord(fn, { source: 'seed' }));
+        });
+        customRecords.forEach((rec, i) => {
+          if (rec && rec.filename) {
+            map.set(rec.filename, buildCardRecord(rec.filename, {
+              ...rec,
+              order: 200 + i,
+              source: 'custom'
+            }));
+          }
+        });
+        return Array.from(map.values());
+      }
+
       const state = {
-        view: 'carousel',       // carousel | orbit | matrix
+        items: [],
+        filtered: [],
+        view: 'carousel',
         cat: 'ALL',
-        lang: 'ALL',
-        sort: 'order',          // order | stars | updated
+        ext: 'ALL',
+        sort: 'order',
         search: '',
-        filtered: [...ALL_SKILLS],
         activeIndex: 0,
-        autoJump: false,        // Default OFF: click card -> open detail drawer
+        autoJump: false,      // Default OFF on PC: click card -> left live preview + right drawer
+        previewExpanded: false,
+        linkMode: savedLinkMode,
+        syncing: false,
+        syncSummary: '已载入 3 份基础图谱',
         tiltEnabled: true,
         reelEnabled: false,
         explodeMode: false,
@@ -2120,15 +1993,14 @@
         orbitAngle: 0,
         orbitSpeed: 0.22,
         drawerOpen: false,
-        drawerMode: 'detail',   // detail | compare
-        drawerSource: 'skills', // skills | links
-        activeLinkIndex: 0,
-        compareSort: 'stars',   // stars | forks | updated
+        drawerMode: 'detail',
         studioOpen: false,
         studioMode: 'explode',
+        addOpen: false,
         depthScale: 1.15,
         studioLayers: { l0: true, l1: true, l2: true, l3: true, fx: true }
       };
+      state.items = buildInitialItems();
 
       const el = {
         ambientGlow: document.getElementById('ambientGlow'),
@@ -2143,7 +2015,7 @@
         searchCountBadge: document.getElementById('searchCountBadge'),
         btnClearSearch: document.getElementById('btnClearSearch'),
         categoryNav: document.getElementById('categoryNav'),
-        langFilterNav: document.getElementById('langFilterNav'),
+        extFilterNav: document.getElementById('extFilterNav'),
         sortFilterNav: document.getElementById('sortFilterNav'),
         popoverStatusText: document.getElementById('popoverStatusText'),
         btnPopoverReset: document.getElementById('btnPopoverReset'),
@@ -2151,14 +2023,18 @@
         viewSwitchers: document.querySelectorAll('.view-switcher'),
         viewEmpty: document.getElementById('viewEmpty'),
         btnResetFilters: document.getElementById('btnResetFilters'),
+        btnEmptySync: document.getElementById('btnEmptySync'),
         viewCarousel: document.getElementById('viewCarousel'),
         carouselStage: document.getElementById('carouselStage'),
         btnAutoJump: document.getElementById('btnAutoJump'),
         lblAutoJump: document.getElementById('lblAutoJump'),
-        btnTiltMode: document.getElementById('btnTiltMode'),
-        btnReelMode: document.getElementById('btnReelMode'),
+        btnLinkMode: document.getElementById('btnLinkMode'),
+        lblLinkMode: document.getElementById('lblLinkMode'),
+        btnSyncGithub: document.getElementById('btnSyncGithub'),
+        syncIcon: document.getElementById('syncIcon'),
+        lblSyncStatus: document.getElementById('lblSyncStatus'),
+        btnOpenAdd: document.getElementById('btnOpenAdd'),
         btnExplodeMode: document.getElementById('btnExplodeMode'),
-        btnHoloMode: document.getElementById('btnHoloMode'),
         btnOpenStudio: document.getElementById('btnOpenStudio'),
         btnClockToggle: document.getElementById('btnClockToggle'),
         clockRingFg: document.getElementById('clockRingFg'),
@@ -2173,6 +2049,7 @@
         btnCaptionVisit: document.getElementById('btnCaptionVisit'),
         viewOrbit: document.getElementById('viewOrbit'),
         orbitStage: document.getElementById('orbitStage'),
+        orbitEyebrow: document.getElementById('orbitEyebrow'),
         btnOrbitToggle: document.getElementById('btnOrbitToggle'),
         orbitRingFg: document.getElementById('orbitRingFg'),
         orbitIcon: document.getElementById('orbitIcon'),
@@ -2180,15 +2057,26 @@
         viewMatrix: document.getElementById('viewMatrix'),
         matrixGrid: document.getElementById('matrixGrid'),
         matrixEyebrow: document.getElementById('matrixEyebrow'),
-        btnMatrixRank: document.getElementById('btnMatrixRank'),
-        viewLinks: document.getElementById('viewLinks'),
-        linksGrid: document.getElementById('linksGrid'),
-        linksEyebrow: document.getElementById('linksEyebrow'),
+        btnMatrixSync: document.getElementById('btnMatrixSync'),
+        btnMatrixAdd: document.getElementById('btnMatrixAdd'),
         filmstrip: document.getElementById('filmstrip'),
         filmstripCounter: document.getElementById('filmstripCounter'),
+        footerSyncHint: document.getElementById('footerSyncHint'),
         btnFilmFirst: document.getElementById('btnFilmFirst'),
         btnFilmLast: document.getElementById('btnFilmLast'),
         drawerBackdrop: document.getElementById('drawerBackdrop'),
+        previewPane: document.getElementById('previewPane'),
+        previewTitle: document.getElementById('previewTitle'),
+        previewPath: document.getElementById('previewPath'),
+        previewLoader: document.getElementById('previewLoader'),
+        previewLoaderText: document.getElementById('previewLoaderText'),
+        previewIframe: document.getElementById('previewIframe'),
+        previewImgWrap: document.getElementById('previewImgWrap'),
+        previewImg: document.getElementById('previewImg'),
+        btnPreviewReload: document.getElementById('btnPreviewReload'),
+        btnPreviewExpand: document.getElementById('btnPreviewExpand'),
+        btnPreviewNewTab: document.getElementById('btnPreviewNewTab'),
+        btnPreviewClose: document.getElementById('btnPreviewClose'),
         detailDrawer: document.getElementById('detailDrawer'),
         drawerHeader: document.getElementById('drawerHeader'),
         drawerEyebrow: document.getElementById('drawerEyebrow'),
@@ -2213,6 +2101,16 @@
         btnStudioVisit: document.getElementById('btnStudioVisit'),
         btnStudioResetLayers: document.getElementById('btnStudioResetLayers'),
         btnCloseStudio: document.getElementById('btnCloseStudio'),
+        addModal: document.getElementById('addModal'),
+        addEntryForm: document.getElementById('addEntryForm'),
+        inpFileName: document.getElementById('inpFileName'),
+        inpTitle: document.getElementById('inpTitle'),
+        inpCategory: document.getElementById('inpCategory'),
+        inpTickers: document.getElementById('inpTickers'),
+        inpSummary: document.getElementById('inpSummary'),
+        addUrlPreview: document.getElementById('addUrlPreview'),
+        btnCloseAdd: document.getElementById('btnCloseAdd'),
+        btnCancelAdd: document.getElementById('btnCancelAdd'),
         toastPill: document.getElementById('toastPill')
       };
 
@@ -2220,7 +2118,7 @@
         themePref = t;
         document.documentElement.setAttribute('data-theme', t);
         el.themeIcon.textContent = t === 'dark' ? '☾' : '☀';
-        try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEYS.theme, t); } catch (_) {}
       }
       applyTheme(themePref);
 
@@ -2229,92 +2127,180 @@
         el.toastPill.textContent = msg;
         el.toastPill.classList.add('is-show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toastPill.classList.remove('is-show'), 2200);
+        toastTimer = setTimeout(() => el.toastPill.classList.remove('is-show'), 2400);
       }
 
-      // Direct Auto-Jump Action to GitHub Repository
-      function jumpToSkill(skill) {
-        if (!skill || !skill.url) return;
-        showToast(`⚡ 正在跳转至 ${skill.fullName} ↗`);
-        const win = window.open(skill.url, '_blank', 'noopener,noreferrer');
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+      function fallbackCopy(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(okMsg);
+        } catch (_) {
+          showToast('请手动复制链接');
+        }
+      }
+
+      function jumpToItem(item) {
+        if (!item) return;
+        const targetUrl = resolveJumpUrl(item);
+        showToast(`⚡ 正在打开 ${item.shortTitle} ↗`);
+        const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
         if (!win) {
-          // Fallback: open detail drawer with prominent native <a> link if popup blocked
-          const idx = state.filtered.findIndex(x => x.id === skill.id);
+          const idx = state.filtered.findIndex(x => x.id === item.id);
           if (idx >= 0) openDrawer(idx, 'detail');
         }
       }
 
       /* =======================================================================
-         4. FILTERING & SORTING
+         5. LIVE GITHUB DOCS/DATA DIRECTORY SYNC
+         ======================================================================= */
+      async function syncFromGithub(isManual = false) {
+        if (state.syncing) return;
+        state.syncing = true;
+        el.syncIcon.classList.add('is-spinning');
+        el.lblSyncStatus.textContent = '同步中...';
+        try {
+          const resp = await fetch(REPO_CONFIG.apiContentsUrl, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const list = await resp.json();
+          if (!Array.isArray(list)) throw new Error('Invalid directory payload');
+
+          const merged = new Map();
+          let orderIdx = 10;
+          list.forEach(entry => {
+            if (!entry || entry.type !== 'file') return;
+            if (entry.name.startsWith('.')) return;
+            const ext = getExt(entry.name);
+            if (!ALLOWED_EXTS.has(ext)) return;
+            const customMatch = customRecords.find(r => r.filename === entry.name);
+            merged.set(entry.name, buildCardRecord(entry.name, {
+              ...(customMatch || {}),
+              sizeBytes: entry.size || 0,
+              order: CURATED_META[entry.name] ? CURATED_META[entry.name].order : (orderIdx++),
+              source: 'github'
+            }));
+          });
+
+          // Preserve local custom registrations not yet pushed to GitHub
+          customRecords.forEach((rec, i) => {
+            if (rec && rec.filename && !merged.has(rec.filename)) {
+              merged.set(rec.filename, buildCardRecord(rec.filename, {
+                ...rec,
+                order: 200 + i,
+                source: 'custom'
+              }));
+            }
+          });
+
+          if (merged.size > 0) {
+            state.items = Array.from(merged.values());
+            state.syncSummary = `已同步 GitHub Data · ${state.items.length} 份`;
+            el.footerSyncHint.textContent = state.syncSummary;
+            el.lblSyncStatus.textContent = `已同步 (${state.items.length})`;
+            computeFiltered(false);
+            renderAll(false);
+            if (isManual) showToast(`✓ 已同步 docs/Data 目录，共 ${state.items.length} 份导图`);
+          } else {
+            state.syncSummary = 'GitHub Data 目录暂无文件';
+            el.lblSyncStatus.textContent = '同步 Data 目录';
+          }
+        } catch (err) {
+          state.syncSummary = `离线/限流，显示本地索引 (${state.items.length} 份)`;
+          el.footerSyncHint.textContent = state.syncSummary;
+          el.lblSyncStatus.textContent = '重新同步';
+          if (isManual) showToast('暂无法连接 GitHub API，已保留内置目录索引');
+        } finally {
+          state.syncing = false;
+          el.syncIcon.classList.remove('is-spinning');
+        }
+      }
+
+      /* =======================================================================
+         6. FILTERING & SORTING
          ======================================================================= */
       function computeFiltered(resetIdx = false) {
         const q = state.search.trim().toLowerCase();
-        let res = ALL_SKILLS.filter(s => {
-          if (state.cat !== 'ALL' && s.catId !== state.cat) return false;
-          if (state.lang !== 'ALL' && s.lang !== state.lang) return false;
+        let res = state.items.filter(item => {
+          if (state.cat !== 'ALL' && item.catId !== state.cat) return false;
+          if (state.ext !== 'ALL' && item.ext !== state.ext) return false;
           if (q) {
-            const hay = `${s.fullName} ${s.shortTitle} ${s.cnTagline} ${s.desc} ${s.cnSummary} ${s.lang} ${CAT_MAP[s.catId].name}`.toLowerCase();
+            const hay = `${item.filename} ${item.shortTitle} ${item.enTitle} ${item.tagline} ${item.summary} ${item.tickers.join(' ')} ${CAT_MAP[item.catId].name}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
 
-        if (state.sort === 'stars') res.sort((a, b) => b.stars - a.stars);
-        else if (state.sort === 'updated') res.sort((a, b) => b.updated.localeCompare(a.updated));
-        else res.sort((a, b) => a.order - b.order);
+        if (state.sort === 'name') res.sort((a, b) => a.filename.localeCompare(b.filename));
+        else if (state.sort === 'size') res.sort((a, b) => b.sizeBytes - a.sizeBytes);
+        else res.sort((a, b) => a.order - b.order || a.filename.localeCompare(b.filename));
 
         state.filtered = res;
         if (resetIdx || state.activeIndex >= res.length) state.activeIndex = 0;
         el.searchCountBadge.textContent = String(res.length);
-        const hasFilter = state.cat !== 'ALL' || state.lang !== 'ALL' || state.sort !== 'order' || Boolean(q);
+        const hasFilter = state.cat !== 'ALL' || state.ext !== 'ALL' || state.sort !== 'order' || Boolean(q);
         el.btnClearSearch.classList.toggle('hidden', !hasFilter);
         el.btnClearSearch.classList.toggle('inline-flex', hasFilter);
         el.btnPopoverReset.classList.toggle('hidden', !hasFilter);
       }
 
       /* =======================================================================
-         5. PARALLAX CARD HTML BUILDERS
+         7. PARALLAX CARD HTML BUILDERS
          ======================================================================= */
-      function buildParallaxStageHTML(s, mode, idx) {
+      function buildParallaxStageHTML(item, mode, idx) {
         const compact = mode === 'orbit' || mode === 'matrix';
         const vizClass = mode === 'orbit' ? 'orbit-viz' : (mode === 'matrix' ? 'matrix-viz' : 'card-viz');
         const numStr = String(idx + 1).padStart(2, '0');
-        const langCol = LANG_COLORS[s.lang] || '#94a3b8';
         const l0Hide = mode === 'studio' && !state.studioLayers.l0 ? 'is-hidden-layer' : '';
         const l1Hide = mode === 'studio' && !state.studioLayers.l1 ? 'is-hidden-layer' : '';
         const l2Hide = mode === 'studio' && !state.studioLayers.l2 ? 'is-hidden-layer' : '';
         const l3Hide = mode === 'studio' && !state.studioLayers.l3 ? 'is-hidden-layer' : '';
         const fxHide = mode === 'studio' && !state.studioLayers.fx ? 'is-hidden-layer' : '';
+        const rightStat = item.tickerCount > 0 ? `${item.tickerCount} 标的` : fmtBytes(item.sizeBytes);
 
         return `
           <div class="px-stage ${vizClass} ${compact ? 'px-compact' : ''} ${state.holoEnabled ? '' : 'no-holo'}"
-            style="--bp-tint:${hexToRgba(s.themeLight, 0.28)}; --card-glow-strong:${hexToRgba(s.themeLight, 0.34)};">
+            style="--bp-tint:${hexToRgba(item.themeLight, 0.28)}; --card-glow-strong:${hexToRgba(item.themeLight, 0.34)};">
             <div class="px-layer px-l0 ${l0Hide}" data-layer="l0">
               <div class="px-l0-mask">
                 <div class="px-bp-plane"></div>
                 <div class="px-l0-vignette"></div>
               </div>
-              ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#94a3b8;"></span>L0 · CAD 网格</span>' : ''}
+              ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#94a3b8;"></span>L0 · 蓝图底板</span>' : ''}
             </div>
             <div class="px-layer px-l1 ${l1Hide}" data-layer="l1">
-              ${buildMidSvg(s)}
-              ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#34d399;"></span>L1 · 矢量线框</span>' : ''}
+              ${buildMidSvg(item)}
+              ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#34d399;"></span>L1 · 轨道线框</span>' : ''}
             </div>
             <div class="px-layer px-l2 ${l2Hide}" data-layer="l2">
-              ${buildEmblemSvg(s)}
+              ${buildEmblemSvg(item)}
               ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#60a5fa;"></span>L2 · 3D 徽标</span>' : ''}
             </div>
             <div class="px-layer px-l3 ${l3Hide}" data-layer="l3">
               <div class="px-l3-bar flex items-center justify-between gap-1">
-                <span class="px-hud-pill font-mono-num">FIG. ${numStr}</span>
+                <span class="px-hud-pill font-mono-num">DATA.${numStr}</span>
                 <span class="px-hud-badge inline-flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${langCol};"></span>
-                  ${esc(s.lang)}
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${item.themeLight};"></span>
+                  ${esc(item.ext)}
                 </span>
               </div>
               <div class="px-l3-bar px-hud-foot flex items-center justify-between gap-1 font-mono-num text-[9px] sm:text-[10px] font-bold text-white/90">
-                <span class="truncate opacity-85">${esc(s.owner)}</span>
-                <span class="shrink-0">★ ${fmtNum(s.stars)}</span>
+                <span class="truncate opacity-85">${esc(item.filename)}</span>
+                <span class="shrink-0">${esc(rightStat)}</span>
               </div>
               ${!compact ? '<span class="px-layer-tag"><span class="px-tag-dot" style="background:#fbbf24;"></span>L3 · HUD 铭牌</span>' : ''}
             </div>
@@ -2327,32 +2313,34 @@
           </div>`;
       }
 
-      function buildHeroCardInnerHTML(s, idx, mode = 'hero') {
-        const cat = CAT_MAP[s.catId];
+      function buildHeroCardInnerHTML(item, idx, mode = 'hero') {
+        const cat = CAT_MAP[item.catId] || CAT_MAP.other;
         const card3dClass = mode === 'studio' ? 'studio-card-3d' : 'hero-card-3d';
+        const jumpUrl = resolveJumpUrl(item);
+        const tickerLine = item.tickers.length ? item.tickers.slice(0, 5).join(' · ') : `docs/Data/${item.filename}`;
         return `
-          <div class="${card3dClass}" style="--card-theme:${s.theme}; --card-theme-light:${s.themeLight}; --card-glow-strong:${hexToRgba(s.themeLight, 0.34)};">
+          <div class="${card3dClass}" style="--card-theme:${item.theme}; --card-theme-light:${item.themeLight}; --card-glow-strong:${hexToRgba(item.themeLight, 0.34)};">
             <div class="card-slab-depth"></div>
             <div class="card-edge-rim"></div>
-            ${buildParallaxStageHTML(s, mode, idx)}
+            ${buildParallaxStageHTML(item, mode, idx)}
             <div class="card-info-plane flex-1 flex flex-col justify-between px-1 sm:px-1.5 pt-2.5 pb-0.5 min-h-0">
               <div>
                 <div class="flex items-center justify-between gap-1.5">
                   <span class="px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-bold text-white truncate" style="background:${cat.color};">${esc(cat.name)}</span>
-                  <span class="font-mono-num text-[9.5px] sm:text-[10px] font-bold text-[var(--ink-3)] shrink-0">Fork ${fmtNum(s.forks)}</span>
+                  <span class="font-mono-num text-[9.5px] sm:text-[10px] font-bold text-[var(--ink-3)] shrink-0">${esc(fmtBytes(item.sizeBytes))}</span>
                 </div>
-                <div class="text-[16px] sm:text-[18.5px] font-extrabold text-[var(--ink-1)] tracking-tight leading-tight mt-1.5 truncate">${esc(s.shortTitle)}</div>
-                <div class="font-mono-num text-[10px] sm:text-[10.5px] font-semibold text-[var(--ink-3)] truncate mt-0.5">${esc(s.fullName)}</div>
-                <p class="card-desc-clamp text-[11px] sm:text-[11.5px] text-[var(--ink-2)] leading-snug mt-1.5">${esc(s.cnSummary)}</p>
+                <div class="text-[16px] sm:text-[18.5px] font-extrabold text-[var(--ink-1)] tracking-tight leading-tight mt-1.5 truncate">${esc(item.shortTitle)}</div>
+                <div class="font-mono-num text-[10px] sm:text-[10.5px] font-semibold text-[var(--ink-3)] truncate mt-0.5">${esc(tickerLine)}</div>
+                <p class="card-desc-clamp text-[11px] sm:text-[11.5px] text-[var(--ink-2)] leading-snug mt-1.5">${esc(item.summary)}</p>
               </div>
               <div class="pt-2 mt-1.5 flex items-center justify-between gap-1.5" style="border-top:1px solid var(--border-hairline);">
                 <button type="button" data-open-detail="${idx}" class="px-2.5 py-1 rounded-full text-[10px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)] transition-colors cursor-pointer" style="background:var(--surface-subtle);">
                   详情
                 </button>
-                <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-direct-link
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold transition-transform hover:scale-105"
+                <a href="${esc(jumpUrl)}" target="_blank" rel="noopener noreferrer" data-direct-link
+                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold transition-transform hover:scale-105"
                   style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-                  <span>GitHub</span>
+                  <span>打开导图</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -2361,7 +2349,7 @@
       }
 
       /* =======================================================================
-         6. VIEW 1: 3-CARD CLOCK-DIAL 3D CAROUSEL
+         8. VIEW 1: 3-CARD CLOCK-DIAL 3D CAROUSEL
          ======================================================================= */
       const carouselNodeMap = new Map();
       let heroCardSlots = [];
@@ -2435,7 +2423,7 @@
         }
 
         for (const [idx, node] of carouselNodeMap.entries()) {
-          if (!needed.has(idx) || node.dataset.skillId !== list[idx].id) {
+          if (!needed.has(idx) || node.dataset.itemId !== list[idx].id || node.dataset.linkMode !== state.linkMode) {
             node.remove();
             carouselNodeMap.delete(idx);
           }
@@ -2447,7 +2435,8 @@
             node = document.createElement('article');
             node.className = 'hero-card';
             node.dataset.idx = String(idx);
-            node.dataset.skillId = list[idx].id;
+            node.dataset.itemId = list[idx].id;
+            node.dataset.linkMode = state.linkMode;
             node.dataset.diff = String(diff);
             node.innerHTML = buildHeroCardInnerHTML(list[idx], idx, 'hero');
             el.carouselStage.appendChild(node);
@@ -2476,16 +2465,16 @@
       let captionTimer = 0;
       function updateCaption(animate) {
         if (!state.filtered.length) return;
-        const s = state.filtered[state.activeIndex];
-        const cat = CAT_MAP[s.catId];
-        el.ambientGlow.style.setProperty('--glow-color', s.glow);
-        document.documentElement.style.setProperty('--clock-accent', s.themeLight);
+        const item = state.filtered[state.activeIndex];
+        const cat = CAT_MAP[item.catId] || CAT_MAP.other;
+        el.ambientGlow.style.setProperty('--glow-color', item.glow);
+        document.documentElement.style.setProperty('--clock-accent', item.themeLight);
         const applyText = () => {
           el.captionNum.textContent = String(state.activeIndex + 1).padStart(2, '0');
-          el.captionMeta.textContent = `${s.fullName} · ${cat.name} · ★ ${fmtNum(s.stars)} · ${s.updatedLabel}`;
-          el.captionHeadline.textContent = s.shortTitle;
-          el.captionSub.textContent = s.cnSummary;
-          el.btnCaptionVisit.href = s.url;
+          el.captionMeta.textContent = `docs/Data/${item.filename} · ${cat.name} · ${fmtBytes(item.sizeBytes)}`;
+          el.captionHeadline.textContent = item.shortTitle;
+          el.captionSub.textContent = item.summary;
+          el.btnCaptionVisit.href = resolveJumpUrl(item);
         };
         if (!animate) { el.carouselCaption.classList.remove('is-swapping'); applyText(); return; }
         clearTimeout(captionTimer);
@@ -2494,42 +2483,45 @@
       }
 
       /* =======================================================================
-         7. VIEW 2: PANORAMIC 3D ORBIT
+         9. VIEW 2: PANORAMIC 3D ORBIT
          ======================================================================= */
-      let orbitRingEl = null, orbitCoreTickerEl = null, orbitCardNodes = [], orbitRx = 320, orbitRy = 180, orbitHoveredIdx = -1;
+      let orbitRingEl = null, orbitCoreTickerEl = null, orbitCardNodes = [], orbitRx = 300, orbitRy = 170, orbitHoveredIdx = -1;
 
       function renderOrbit() {
         const list = state.filtered;
         if (!list.length) { el.orbitStage.innerHTML = ''; orbitCardNodes = []; return; }
         const sAct = list[state.activeIndex] || list[0];
+        el.orbitEyebrow.textContent = `DATACENTER · DOCS/DATA · ${list.length} MINDMAPS`;
 
         const ringHtml = `
           <div class="orbit-ring" id="orbitRing"></div>
           <div class="orbit-core">
             <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center mb-1" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <rect x="6.5" y="7.5" width="3.2" height="9" rx="1.6" fill="currentColor" transform="rotate(-14 6.5 7.5)"/>
-                <rect x="13.5" y="6.5" width="3.2" height="10" rx="1.6" fill="currentColor" transform="rotate(-14 13.5 6.5)"/>
+                <circle cx="6.5" cy="12" r="2.4" fill="currentColor"/>
+                <circle cx="17.5" cy="7" r="2.2" fill="currentColor"/>
+                <circle cx="17.5" cy="17" r="2.2" fill="currentColor"/>
+                <path d="M8.7 11 L15.4 7.8 M8.7 13 L15.4 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="font-mono-num text-[8px] sm:text-[9.5px] font-bold tracking-[0.12em] text-[var(--ink-3)] uppercase">${list.length} SKILLS</span>
-            <span id="orbitCoreTicker" class="font-mono-num text-[10px] sm:text-[11px] font-extrabold mt-0.5 max-w-[96px] truncate px-1" style="color:${sAct.themeLight};">${esc(sAct.repo)}</span>
+            <span class="font-mono-num text-[8px] sm:text-[9.5px] font-bold tracking-[0.12em] text-[var(--ink-3)] uppercase">${list.length} DATA</span>
+            <span id="orbitCoreTicker" class="font-mono-num text-[10px] sm:text-[11px] font-extrabold mt-0.5 max-w-[96px] truncate px-1" style="color:${sAct.themeLight};">${esc(sAct.baseName)}</span>
           </div>`;
 
-        const cardsHtml = list.map((s, idx) => {
-          const cat = CAT_MAP[s.catId];
+        const cardsHtml = list.map((item, idx) => {
+          const cat = CAT_MAP[item.catId] || CAT_MAP.other;
           return `
-          <article class="orbit-card" data-orbit-idx="${idx}" style="--card-theme:${s.theme};">
+          <article class="orbit-card" data-orbit-idx="${idx}" style="--card-theme:${item.theme};">
             <div class="orbit-card-3d">
-              ${buildParallaxStageHTML(s, 'orbit', idx)}
+              ${buildParallaxStageHTML(item, 'orbit', idx)}
               <div class="orbit-body">
                 <div class="min-w-0 overflow-hidden">
                   <span class="inline-block px-1.5 py-[1px] rounded-full text-[7px] sm:text-[8px] font-bold text-white truncate max-w-full" style="background:${cat.color};">${esc(cat.name)}</span>
-                  <div class="text-[10.5px] sm:text-[12px] font-extrabold text-[var(--ink-1)] leading-tight mt-0.5 truncate">${esc(s.shortTitle)}</div>
-                  <p class="orbit-desc">${esc(s.cnTagline)}</p>
+                  <div class="text-[10.5px] sm:text-[12px] font-extrabold text-[var(--ink-1)] leading-tight mt-0.5 truncate">${esc(item.shortTitle)}</div>
+                  <p class="orbit-desc">${esc(item.tagline)}</p>
                 </div>
                 <div class="pt-1 flex items-center justify-between gap-1 shrink-0" style="border-top:1px solid var(--border-hairline);">
-                  <span class="font-mono-num text-[7.5px] sm:text-[8.5px] font-semibold text-[var(--ink-3)] truncate">★ ${fmtNum(s.stars)}</span>
+                  <span class="font-mono-num text-[7.5px] sm:text-[8.5px] font-semibold text-[var(--ink-3)] truncate">${esc(item.filename)}</span>
                   <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shrink-0 text-[8px] sm:text-[9px]" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">↗</span>
                 </div>
               </div>
@@ -2550,11 +2542,11 @@
         if (!orbitCardNodes.length) return;
         const rect = el.orbitStage.getBoundingClientRect();
         const w = rect.width || el.orbitStage.clientWidth || 960;
-        const h = rect.height || el.orbitStage.clientHeight || 560;
+        const h = rect.height || el.orbitStage.clientHeight || 540;
         const sample = orbitCardNodes[0];
-        const cardW = sample ? sample.offsetWidth : 148;
-        const cardH = sample ? sample.offsetHeight : 207;
-        const padX = window.innerWidth <= 768 ? 14 : 26;
+        const cardW = sample ? sample.offsetWidth : 154;
+        const cardH = sample ? sample.offsetHeight : 215;
+        const padX = window.innerWidth <= 768 ? 14 : 36;
         const padY = window.innerWidth <= 768 ? 16 : 24;
         orbitRx = Math.max(84, (w - cardW) / 2 - padX);
         orbitRy = Math.max(88, (h - cardH) / 2 - padY);
@@ -2576,7 +2568,7 @@
           const isHovered = idx === orbitHoveredIdx;
           const isActive = idx === state.activeIndex;
           const tilt = (isHovered || isActive) ? 0 : Math.cos(theta) * 4.2;
-          const depthScale = isHovered ? 1.15 : (isActive ? 1.08 : (0.91 + depth * 0.12));
+          const depthScale = isHovered ? 1.14 : (isActive ? 1.07 : (0.92 + depth * 0.11));
           const zPx = isHovered ? 60 : Math.round((depth - 0.5) * 90);
           const zIdx = isHovered ? 48 : Math.round(12 + depth * 18);
           node.classList.toggle('is-active', isActive);
@@ -2586,161 +2578,103 @@
       }
 
       /* =======================================================================
-         8. VIEW 3: MATRIX 3D FIELD GUIDE
+         10. VIEW 3: MATRIX 3D FIELD GUIDE
          ======================================================================= */
       function renderMatrix() {
         const list = state.filtered;
         if (!list.length) { el.matrixGrid.innerHTML = ''; return; }
-        const totalStars = list.reduce((acc, x) => acc + x.stars, 0);
-        el.matrixEyebrow.textContent = `3D PARALLAX MATRIX · ${list.length} REPOSITORIES · ${fmtNum(totalStars)} STARS`;
+        el.matrixEyebrow.textContent = `DATACENTER / DOCS / DATA · ${list.length} MINDMAPS · CLICK TO OPEN`;
 
-        const cards = list.map((s, idx) => {
-          const cat = CAT_MAP[s.catId];
+        const cards = list.map((item, idx) => {
+          const cat = CAT_MAP[item.catId] || CAT_MAP.other;
           const isAct = idx === state.activeIndex;
+          const jumpUrl = resolveJumpUrl(item);
           return `
-            <article data-matrix-idx="${idx}" class="matrix-card ${isAct ? 'is-active' : ''}" style="--card-theme:${s.theme};">
-              ${buildParallaxStageHTML(s, 'matrix', idx)}
+            <article data-matrix-idx="${idx}" class="matrix-card ${isAct ? 'is-active' : ''}" style="--card-theme:${item.theme};">
+              ${buildParallaxStageHTML(item, 'matrix', idx)}
               <div class="flex-1 flex flex-col justify-between px-1 sm:px-1.5 pt-2 pb-0.5 min-h-0 w-full">
                 <div>
                   <div class="flex items-center justify-between gap-1">
                     <span class="font-mono-num text-[9px] font-bold text-[var(--ink-3)] truncate">${String(idx + 1).padStart(2, '0')} / ${esc(cat.name)}</span>
                   </div>
-                  <div class="text-[13.5px] sm:text-[14.5px] font-extrabold text-[var(--ink-1)] leading-tight mt-1 truncate">${esc(s.shortTitle)}</div>
-                  <div class="font-mono-num text-[9.5px] font-semibold text-[var(--ink-3)] mt-0.5 truncate">${esc(s.fullName)}</div>
-                  <p class="card-desc-clamp text-[10px] text-[var(--ink-2)] leading-snug mt-1">${esc(s.cnTagline)}</p>
+                  <div class="text-[13.5px] sm:text-[15px] font-extrabold text-[var(--ink-1)] leading-tight mt-1 truncate">${esc(item.shortTitle)}</div>
+                  <div class="font-mono-num text-[9.5px] font-semibold text-[var(--ink-3)] mt-0.5 truncate">Data/${esc(item.filename)}</div>
+                  <p class="card-desc-clamp text-[10px] text-[var(--ink-2)] leading-snug mt-1">${esc(item.tagline)}</p>
                 </div>
                 <div class="pt-1.5 mt-1 flex items-center justify-between gap-1 w-full" style="border-top:1px solid var(--border-hairline);">
-                  <button type="button" data-open-detail="${idx}" class="font-mono-num text-[9px] font-semibold text-[var(--ink-3)] hover:text-[var(--ink-1)] cursor-pointer">详情</button>
-                  <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-direct-link
-                    class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[9.5px] font-bold"
+                  <button type="button" data-open-detail="${idx}" class="font-mono-num text-[9.5px] font-semibold text-[var(--ink-3)] hover:text-[var(--ink-1)] cursor-pointer">详情</button>
+                  <a href="${esc(jumpUrl)}" target="_blank" rel="noopener noreferrer" data-direct-link
+                    class="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold"
                     style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-                    <span>跳转 ↗</span>
+                    <span>打开导图 ↗</span>
                   </a>
                 </div>
               </div>
             </article>`;
         }).join('');
 
-        const sourceCard = `
-          <a href="https://github.com/stars/antuotuo4000/lists/anan" target="_blank" rel="noopener noreferrer" class="matrix-complete-card">
-            <div class="w-11 h-11 rounded-full bg-white text-[#1d1933] flex items-center justify-center shadow-lg mb-3">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        const folderCard = `
+          <a href="${REPO_CONFIG.githubTreeUrl}" target="_blank" rel="noopener noreferrer" class="matrix-complete-card">
+            <div class="w-11 h-11 rounded-full bg-white text-[#0f172a] flex items-center justify-center shadow-lg mb-3">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                <line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
               </svg>
             </div>
-            <div class="text-sm sm:text-base font-extrabold tracking-tight">GitHub 原收藏单</div>
-            <div class="font-mono-num text-[10px] text-white/70 mt-1">antuotuo4000 / anan</div>
+            <div class="text-sm sm:text-base font-extrabold tracking-tight">上传新股票导图</div>
+            <div class="font-mono-num text-[10px] text-white/75 mt-1">docs/Data/ · 自动收录</div>
             <span class="mt-3 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[10.5px] font-semibold text-white transition-colors">
-              打开 GitHub 列表 ↗
+              前往 GitHub Data 目录 ↗
             </span>
           </a>`;
 
-        el.matrixGrid.innerHTML = cards + sourceCard;
-      }
-
-      function getFilteredLinks() {
-        const q = state.search.trim().toLowerCase();
-        if (!q) return ALLDOCS_LINKS;
-        return ALLDOCS_LINKS.filter(s => `${s.fullName} ${s.shortTitle} ${s.desc} ${s.cnSummary} ${s.lang}`.toLowerCase().includes(q));
-      }
-
-      function renderLinks() {
-        const list = getFilteredLinks();
-        el.linksEyebrow.textContent = `GITHUB STARS · ANTUOTUO4000 / ALLDOCS · ${list.length} REPOSITORIES`;
-
-        const cards = list.map((s, idx) => {
-          const isAct = state.drawerSource === 'links' && idx === state.activeLinkIndex;
-          const primaryUrl = s.liveUrl || s.url;
-          const primaryLabel = s.liveUrl ? '访问站点 ↗' : 'GitHub ↗';
-          return `
-            <article data-link-idx="${idx}" class="matrix-card ${isAct ? 'is-active' : ''}" style="--card-theme:${s.theme};">
-              ${buildParallaxStageHTML(s, 'matrix', idx)}
-              <div class="flex-1 flex flex-col justify-between px-1 sm:px-1.5 pt-2 pb-0.5 min-h-0 w-full">
-                <div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="font-mono-num text-[9px] font-bold text-[var(--ink-3)] truncate">${String(idx + 1).padStart(2, '0')} / ${esc(s.catLabel)}</span>
-                    <span class="font-mono-num text-[8.5px] font-semibold text-[var(--ink-3)] shrink-0">${esc(s.updatedLabel)}</span>
-                  </div>
-                  <div class="text-[13.5px] sm:text-[15px] font-extrabold text-[var(--ink-1)] leading-tight mt-1 truncate">${esc(s.shortTitle)}</div>
-                  <div class="font-mono-num text-[9.5px] font-semibold text-[var(--ink-3)] mt-0.5 truncate">${esc(s.fullName)}</div>
-                  <p class="card-desc-clamp text-[10px] text-[var(--ink-2)] leading-snug mt-1">${esc(s.cnTagline)}</p>
-                </div>
-                <div class="pt-1.5 mt-1 flex items-center justify-between gap-1 w-full" style="border-top:1px solid var(--border-hairline);">
-                  <button type="button" data-open-link-detail="${idx}" class="font-mono-num text-[9.5px] font-semibold text-[var(--ink-3)] hover:text-[var(--ink-1)] cursor-pointer">详情</button>
-                  <div class="flex items-center gap-1">
-                    ${s.liveUrl ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-direct-link class="px-2 py-0.5 rounded-full text-[9px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)]" style="background:var(--surface-subtle);">Repo</a>` : ''}
-                    <a href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" data-direct-link
-                      class="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold"
-                      style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
-                      <span>${primaryLabel}</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>`;
-        }).join('');
-
-        const sourceCard = `
-          <a href="https://github.com/stars/antuotuo4000/lists/alldocs" target="_blank" rel="noopener noreferrer" class="matrix-complete-card">
-            <div class="w-11 h-11 rounded-full bg-white text-[#1d1933] flex items-center justify-center shadow-lg mb-3">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-            </div>
-            <div class="text-sm sm:text-base font-extrabold tracking-tight">AllDocs 原收藏单</div>
-            <div class="font-mono-num text-[10px] text-white/70 mt-1">antuotuo4000 / alldocs</div>
-            <span class="mt-3 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[10.5px] font-semibold text-white transition-colors">
-              打开 GitHub 列表 ↗
-            </span>
-          </a>`;
-
-        el.linksGrid.innerHTML = cards + sourceCard;
+        el.matrixGrid.innerHTML = cards + folderCard;
       }
 
       /* =======================================================================
-         9. HEADER FILTERS & BOTTOM FILMSTRIP
+         11. HEADER FILTERS & BOTTOM FILMSTRIP
          ======================================================================= */
       function renderHeaderFilters() {
         const cCounts = {};
-        const lCounts = {};
-        for (const s of ALL_SKILLS) {
-          cCounts[s.catId] = (cCounts[s.catId] || 0) + 1;
-          lCounts[s.lang] = (lCounts[s.lang] || 0) + 1;
+        const eCounts = {};
+        for (const item of state.items) {
+          cCounts[item.catId] = (cCounts[item.catId] || 0) + 1;
+          eCounts[item.ext] = (eCounts[item.ext] || 0) + 1;
         }
 
-        let cHtml = `<button type="button" data-cat="ALL" class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${state.cat === 'ALL' ? 'shadow-sm' : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}" style="${state.cat === 'ALL' ? 'background:var(--btn-solid-bg);color:var(--btn-solid-ink);' : ''}">全部 <span class="font-mono-num text-[10px] opacity-75">${ALL_SKILLS.length}</span></button>`;
+        let cHtml = `<button type="button" data-cat="ALL" class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${state.cat === 'ALL' ? 'shadow-sm' : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}" style="${state.cat === 'ALL' ? 'background:var(--btn-solid-bg);color:var(--btn-solid-ink);' : ''}">全部 <span class="font-mono-num text-[10px] opacity-75">${state.items.length}</span></button>`;
         for (const c of CATEGORIES) {
           const act = state.cat === c.id;
           cHtml += `<button type="button" data-cat="${c.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${act ? 'text-white shadow-sm' : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}" style="${act ? `background:${c.color};` : ''}">${c.name} <span class="font-mono-num text-[10px] opacity-75">${cCounts[c.id] || 0}</span></button>`;
         }
         el.categoryNav.innerHTML = cHtml;
 
-        const langs = ['ALL', 'JavaScript', 'TypeScript', 'HTML', 'Rust', 'Python'];
-        el.langFilterNav.innerHTML = langs.map(l => {
-          const label = l === 'ALL' ? `全部语言 ${ALL_SKILLS.length}` : `${l} ${lCounts[l] || 0}`;
-          return `<button type="button" data-lang="${l}" class="sub-chip ${state.lang === l ? 'is-active' : ''}">${label}</button>`;
+        const exts = ['ALL', ...Object.keys(eCounts).sort()];
+        el.extFilterNav.innerHTML = exts.map(x => {
+          const label = x === 'ALL' ? `全部格式 ${state.items.length}` : `${x} ${eCounts[x] || 0}`;
+          return `<button type="button" data-ext="${x}" class="sub-chip ${state.ext === x ? 'is-active' : ''}">${label}</button>`;
         }).join('');
 
         const sorts = [
-          { id: 'order', label: '收藏原顺序' },
-          { id: 'stars', label: '按 Star 降序' },
-          { id: 'updated', label: '按最近更新' }
+          { id: 'order', label: '默认顺序' },
+          { id: 'name',  label: '按文件名 A-Z' },
+          { id: 'size',  label: '按文件体积' }
         ];
         el.sortFilterNav.innerHTML = sorts.map(o => `<button type="button" data-sort="${o.id}" class="sub-chip ${state.sort === o.id ? 'is-active' : ''}">${o.label}</button>`).join('');
 
-        const hasCat = state.cat !== 'ALL' || state.lang !== 'ALL';
+        const hasCat = state.cat !== 'ALL' || state.ext !== 'ALL';
         el.btnFilterTrigger.classList.toggle('has-filter', hasCat);
         if (state.cat !== 'ALL') {
           el.filterTriggerLabel.textContent = CAT_MAP[state.cat].name;
           el.filterTriggerDot.style.background = CAT_MAP[state.cat].light;
-        } else if (state.lang !== 'ALL') {
-          el.filterTriggerLabel.textContent = state.lang;
-          el.filterTriggerDot.style.background = LANG_COLORS[state.lang] || 'var(--ink-3)';
+        } else if (state.ext !== 'ALL') {
+          el.filterTriggerLabel.textContent = state.ext;
+          el.filterTriggerDot.style.background = '#38bdf8';
         } else {
-          el.filterTriggerLabel.textContent = '全部分类';
+          el.filterTriggerLabel.textContent = '全部板块';
           el.filterTriggerDot.style.background = 'var(--ink-3)';
         }
-        el.popoverStatusText.textContent = `当前显示 ${state.filtered.length} / ${ALL_SKILLS.length} 个 Skill 仓库`;
+        el.popoverStatusText.textContent = `当前显示 ${state.filtered.length} / ${state.items.length} 份思维导图`;
       }
 
       function renderFilmstrip() {
@@ -2749,19 +2683,19 @@
         if (!n) { el.filmstrip.innerHTML = ''; el.filmstripCounter.textContent = '00 / 00'; return; }
         el.filmstripCounter.textContent = `${String(state.activeIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
 
-        el.filmstrip.innerHTML = list.map((s, idx) => {
+        el.filmstrip.innerHTML = list.map((item, idx) => {
           const act = idx === state.activeIndex;
-          const bg = `radial-gradient(circle at 50% 48%, ${hexToRgba(s.themeLight, 0.38)}, #101521 84%), linear-gradient(rgba(203,213,225,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(203,213,225,0.12) 1px, transparent 1px)`;
+          const bg = `radial-gradient(circle at 50% 48%, ${hexToRgba(item.themeLight, 0.38)}, #101521 84%), linear-gradient(rgba(203,213,225,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(203,213,225,0.12) 1px, transparent 1px)`;
           return `
             <button type="button" data-thumb-idx="${idx}" class="thumb-card ${act ? 'is-active' : ''}">
               <div class="thumb-swatch" style="background-image:${bg}; background-color:#101521; background-size:100% 100%, 8px 8px, 8px 8px;">
-                <span class="font-mono-num text-[9px] font-extrabold text-white leading-none truncate max-w-full">${esc(s.repo.replace('-skill', ''))}</span>
+                <span class="font-mono-num text-[9px] font-extrabold text-white leading-none truncate max-w-full">${esc(item.baseName)}</span>
               </div>
               <div class="w-full min-w-0 text-left px-0.5">
-                <div class="font-mono-num text-[9px] font-extrabold text-[var(--ink-1)] leading-none">★ ${fmtNum(s.stars)}</div>
-                <div class="text-[8.5px] font-semibold text-[var(--ink-3)] truncate mt-0.5">${esc(s.shortTitle)}</div>
+                <div class="font-mono-num text-[8.5px] font-extrabold text-[var(--ink-1)] leading-none truncate">${esc(item.ext)}</div>
+                <div class="text-[8.5px] font-semibold text-[var(--ink-3)] truncate mt-0.5">${esc(item.shortTitle)}</div>
               </div>
-              <div class="w-1.5 h-1.5 rounded-full mx-auto shrink-0" style="background:${act ? s.themeLight : 'var(--thumb-dot-idle)'};"></div>
+              <div class="w-1.5 h-1.5 rounded-full mx-auto shrink-0" style="background:${act ? item.themeLight : 'var(--thumb-dot-idle)'};"></div>
             </button>`;
         }).join('');
 
@@ -2783,152 +2717,135 @@
             btn.style.boxShadow = act ? '0 2px 8px rgba(0,0,0,0.16)' : 'none';
           });
         });
-        const isLinksView = state.view === 'links';
-        el.viewEmpty.classList.toggle('hidden', isLinksView || !empty);
+        el.viewEmpty.classList.toggle('hidden', !empty);
         el.viewCarousel.classList.toggle('hidden', empty || state.view !== 'carousel');
         el.viewOrbit.classList.toggle('hidden', empty || state.view !== 'orbit');
         el.viewMatrix.classList.toggle('hidden', empty || state.view !== 'matrix');
-        el.viewLinks.classList.toggle('hidden', !isLinksView);
       }
 
       function syncControlButtons() {
         el.btnAutoJump.classList.toggle('is-jump-on', state.autoJump);
         el.btnAutoJump.setAttribute('aria-pressed', state.autoJump ? 'true' : 'false');
-        el.lblAutoJump.textContent = state.autoJump ? '点击自动跳转 · 开' : '点击自动跳转 · 关';
-        el.btnTiltMode.classList.toggle('is-on', state.tiltEnabled);
-        el.btnReelMode.classList.toggle('is-on', state.reelEnabled);
+        el.lblAutoJump.textContent = state.autoJump ? '点击卡片: 直接跳转' : '点击卡片: 左侧预览';
+
+        const lmObj = LINK_MODES.find(m => m.id === state.linkMode) || LINK_MODES[0];
+        el.lblLinkMode.textContent = `链接: ${lmObj.label}`;
         el.btnExplodeMode.classList.toggle('is-on', state.explodeMode);
-        el.btnHoloMode.classList.toggle('is-on', state.holoEnabled);
       }
 
       /* =======================================================================
-         10. DETAIL & BENCHMARK DRAWER
+         12. DETAIL & DIRECTORY DRAWER
          ======================================================================= */
       function renderDrawerContent() {
-        const isLinks = state.drawerSource === 'links';
-        const srcList = isLinks ? getFilteredLinks() : state.filtered;
-        if (!srcList.length) return;
-        const idx = isLinks ? Math.min(state.activeLinkIndex, srcList.length - 1) : state.activeIndex;
-        const s = srcList[idx];
-        const cat = isLinks ? { name: s.catLabel || 'AllDocs 外链' } : CAT_MAP[s.catId];
+        if (!state.filtered.length) return;
+        const item = state.filtered[state.activeIndex];
+        const cat = CAT_MAP[item.catId] || CAT_MAP.other;
         el.btnDrawerCompare.classList.toggle('is-active', state.drawerMode === 'compare');
 
         if (state.drawerMode === 'detail') {
-          el.drawerHeader.style.background = `linear-gradient(140deg, ${s.theme} 0%, #171a26 100%)`;
-          el.drawerEyebrow.textContent = `FIG. ${String(idx + 1).padStart(2, '0')} · ${cat.name} · ${s.lang}`;
-          el.drawerTitle.textContent = s.shortTitle;
-          el.drawerSubtitle.textContent = `${s.fullName} · ${s.updatedLabel} (${s.updated})`;
+          const jumpUrl = resolveJumpUrl(item);
+          el.drawerHeader.style.background = `linear-gradient(140deg, ${item.theme} 0%, #171a26 100%)`;
+          el.drawerEyebrow.textContent = `DATA.${String(state.activeIndex + 1).padStart(2, '0')} · ${cat.name} · ${item.ext}`;
+          el.drawerTitle.textContent = item.shortTitle;
+          el.drawerSubtitle.textContent = `docs/Data/${item.filename} · ${fmtBytes(item.sizeBytes)}`;
 
-          const cloneCmd = `git clone ${s.url}.git`;
-          const liveBtnHtml = s.liveUrl ? `
-            <a href="${esc(s.liveUrl)}" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl text-[var(--ink-1)] transition-transform hover:scale-[1.01]"
-              style="background:var(--surface-section); border:1.5px solid ${s.themeLight};">
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono-num uppercase tracking-wider text-[var(--ink-3)]">LIVE SITE</div>
-                <div class="text-sm font-extrabold mt-0.5 truncate">打开在线站点</div>
-                <div class="font-mono-num text-[11px] text-[var(--ink-2)] truncate mt-0.5">${esc(s.liveUrl)}</div>
+          const tickersHtml = item.tickers.length ? `
+            <div class="drawer-section-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">关联标的</span>
+                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">${item.tickerCount || item.tickers.length} TICKERS</span>
               </div>
-              <span class="w-9 h-9 rounded-full flex items-center justify-center text-base font-bold shrink-0" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">↗</span>
-            </a>` : '';
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tickers.map(t => `<span class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-full text-[var(--ink-1)]" style="background:var(--surface-kpi); border:1px solid var(--border-drawer);">${esc(t)}</span>`).join('')}
+              </div>
+            </div>` : '';
+
+          const removeBtnHtml = item.source === 'custom' ? `
+            <button type="button" data-remove-custom="${esc(item.filename)}" class="w-full py-2 rounded-full text-xs font-semibold text-rose-500 cursor-pointer" style="background:rgba(244,63,94,0.08); border:1px solid rgba(244,63,94,0.22);">
+              移除此本地登记条目
+            </button>` : '';
+
           el.drawerBody.innerHTML = `
-            ${liveBtnHtml}
-            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
+            <a href="${esc(jumpUrl)}" target="_blank" rel="noopener noreferrer"
               class="flex items-center justify-between gap-3 p-4 rounded-2xl text-white shadow-md transition-transform hover:scale-[1.01]"
-              style="background:linear-gradient(135deg, ${s.theme} 0%, ${s.themeLight} 100%);">
+              style="background:linear-gradient(135deg, ${item.theme} 0%, ${item.themeLight} 100%);">
               <div class="min-w-0">
-                <div class="text-[10.5px] font-mono-num uppercase tracking-wider opacity-85">DIRECT REDIRECT</div>
-                <div class="text-sm sm:text-base font-extrabold mt-0.5 truncate">立即前往 GitHub 仓库</div>
-                <div class="font-mono-num text-[11px] opacity-90 truncate mt-0.5">${esc(s.url)}</div>
+                <div class="text-[10.5px] font-mono-num uppercase tracking-wider opacity-85">DIRECT JUMP</div>
+                <div class="text-sm sm:text-base font-extrabold mt-0.5 truncate">立即打开思维导图页面</div>
+                <div class="font-mono-num text-[11px] opacity-90 truncate mt-0.5">${esc(jumpUrl)}</div>
               </div>
               <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">↗</span>
             </a>
 
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="drawer-kpi-card">
-                <div class="text-[11px] text-[var(--ink-3)] font-medium">Stars</div>
-                <div class="font-mono-num text-lg sm:text-xl font-extrabold text-[var(--ink-1)] mt-1">${Number(s.stars).toLocaleString('en-US')}</div>
-              </div>
-              <div class="drawer-kpi-card">
-                <div class="text-[11px] text-[var(--ink-3)] font-medium">Forks</div>
-                <div class="font-mono-num text-lg sm:text-xl font-extrabold text-[var(--ink-1)] mt-1">${Number(s.forks).toLocaleString('en-US')}</div>
-              </div>
-              <div class="drawer-kpi-card">
-                <div class="text-[11px] text-[var(--ink-3)] font-medium">主语言</div>
-                <div class="font-mono-num text-base sm:text-lg font-extrabold text-[var(--ink-1)] mt-1 truncate">${esc(s.lang)}</div>
-              </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="${esc(item.githubUrl)}" target="_blank" rel="noopener noreferrer"
+                class="drawer-kpi-card flex items-center justify-between gap-2 hover:opacity-85 transition-opacity">
+                <div class="min-w-0">
+                  <div class="text-[10.5px] text-[var(--ink-3)] font-medium">GitHub 源码</div>
+                  <div class="font-mono-num text-xs font-extrabold text-[var(--ink-1)] mt-0.5 truncate">${esc(item.filename)}</div>
+                </div>
+                <span class="text-xs font-bold text-[var(--ink-2)] shrink-0">↗</span>
+              </a>
+              <a href="${REPO_CONFIG.githubTreeUrl}" target="_blank" rel="noopener noreferrer"
+                class="drawer-kpi-card flex items-center justify-between gap-2 hover:opacity-85 transition-opacity">
+                <div class="min-w-0">
+                  <div class="text-[10.5px] text-[var(--ink-3)] font-medium">所属文件夹</div>
+                  <div class="font-mono-num text-xs font-extrabold text-[var(--ink-1)] mt-0.5 truncate">docs/Data</div>
+                </div>
+                <span class="text-xs font-bold text-[var(--ink-2)] shrink-0">↗</span>
+              </a>
             </div>
 
             <div class="drawer-section-card">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-[13px] font-bold text-[var(--ink-1)]">项目简介</span>
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">分析简介</span>
                 <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">OVERVIEW</span>
               </div>
-              <p class="text-[12.5px] text-[var(--ink-1)] leading-relaxed">${esc(s.cnSummary)}</p>
-              <p class="text-[11.5px] text-[var(--ink-3)] leading-relaxed mt-2 pt-2" style="border-top:1px solid var(--border-hairline);">${esc(s.desc)}</p>
+              <p class="text-[12.5px] text-[var(--ink-1)] leading-relaxed">${esc(item.summary)}</p>
+              <p class="text-[11.5px] text-[var(--ink-3)] leading-relaxed mt-2 pt-2" style="border-top:1px solid var(--border-hairline);">${esc(item.tagline)}</p>
             </div>
 
-            <div class="drawer-section-card">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[13px] font-bold text-[var(--ink-1)]">核心亮点</span>
-                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">HIGHLIGHTS</span>
-              </div>
-              <ul class="space-y-2 text-[12.5px] text-[var(--ink-2)] leading-relaxed">
-                ${s.highlights.map(h => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background:${s.themeLight};"></span><span>${esc(h)}</span></li>`).join('')}
-              </ul>
-            </div>
+            ${tickersHtml}
 
-            <div class="drawer-section-card">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[13px] font-bold text-[var(--ink-1)]">快速克隆命令</span>
-                <button type="button" data-copy-cmd="${esc(cloneCmd)}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer" style="background:var(--surface-subtle); color:var(--ink-1);">复制命令</button>
+            <div class="drawer-section-card space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">跳转路径（支持复制）</span>
+                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">LINKS</span>
               </div>
-              <code class="block font-mono-num text-[11px] p-2.5 rounded-xl text-[var(--ink-2)] overflow-x-auto" style="background:var(--surface-kpi);">${esc(cloneCmd)}</code>
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl" style="background:var(--surface-kpi);">
+                <code class="font-mono-num text-[10.5px] text-[var(--ink-2)] truncate">${esc(item.pagesUrl)}</code>
+                <button type="button" data-copy-text="${esc(item.pagesUrl)}" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold shrink-0 cursor-pointer" style="background:var(--surface-subtle); color:var(--ink-1);">复制 Pages</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl" style="background:var(--surface-kpi);">
+                <code class="font-mono-num text-[10.5px] text-[var(--ink-2)] truncate">${esc(item.relativeUrl)}</code>
+                <button type="button" data-copy-text="${esc(item.relativeUrl)}" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold shrink-0 cursor-pointer" style="background:var(--surface-subtle); color:var(--ink-1);">复制相对路径</button>
+              </div>
             </div>
+            ${removeBtnHtml}
           `;
         } else {
-          el.drawerHeader.style.background = 'linear-gradient(145deg, #1d1a2c 0%, #312a4f 55%, #1c1926 100%)';
-          el.drawerEyebrow.textContent = `ANTUOTUO4000 / ANAN · ${state.filtered.length} SKILLS`;
-          el.drawerTitle.textContent = '收藏仓库排行榜';
-          el.drawerSubtitle.textContent = '按 Star、Fork 或更新时间对比 · 点击任意行快速定位';
-
-          const sortTabs = [
-            { key: 'stars', label: 'Star 数' },
-            { key: 'forks', label: 'Fork 数' },
-            { key: 'updated', label: '最近更新' }
-          ];
-          const sorted = state.filtered.map((item, idx) => ({ item, idx })).sort((a, b) => {
-            if (state.compareSort === 'forks') return b.item.forks - a.item.forks;
-            if (state.compareSort === 'updated') return b.item.updated.localeCompare(a.item.updated);
-            return b.item.stars - a.item.stars;
-          });
-          const maxVal = Math.max(1, ...sorted.map(x => state.compareSort === 'forks' ? x.item.forks : x.item.stars));
+          el.drawerHeader.style.background = 'linear-gradient(145deg, #0f172a 0%, #1e3a5f 55%, #111827 100%)';
+          el.drawerEyebrow.textContent = `DOCS/DATA · ${state.filtered.length} FILES`;
+          el.drawerTitle.textContent = 'Data 目录总览';
+          el.drawerSubtitle.textContent = '点击左侧切换卡片 · 点击右侧 ↗ 直接打开导图';
 
           el.drawerBody.innerHTML = `
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${sortTabs.map(tab => `<button type="button" data-sort-key="${tab.key}" class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer" style="${state.compareSort === tab.key ? 'background:var(--btn-solid-bg);color:var(--btn-solid-ink);' : 'background:var(--surface-foot-btn);color:var(--ink-2);'}">${tab.label}</button>`).join('')}
-            </div>
             <div class="space-y-2">
-              ${sorted.map(({ item, idx }, rank) => {
-                const val = state.compareSort === 'forks' ? item.forks : item.stars;
-                const barW = state.compareSort === 'updated' ? 100 : Math.max(4, (val / maxVal) * 100);
-                const valStr = state.compareSort === 'updated' ? item.updated : (state.compareSort === 'forks' ? fmtNum(item.forks) : `★ ${fmtNum(item.stars)}`);
+              ${state.filtered.map((it, idx) => {
                 const isAct = idx === state.activeIndex;
+                const jUrl = resolveJumpUrl(it);
                 return `
                   <div class="p-3 rounded-2xl transition-all" style="background:${isAct ? 'var(--surface-compare-active)' : 'var(--surface-section)'}; border:1px solid ${isAct ? 'var(--ink-1)' : 'var(--border-drawer)'};">
                     <div class="flex items-center justify-between gap-2">
-                      <button type="button" data-pick-skill="${idx}" class="flex items-center gap-2 min-w-0 text-left cursor-pointer flex-1">
-                        <span class="font-mono-num text-[11px] font-bold text-[var(--ink-3)] w-6">#${rank + 1}</span>
-                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-white shrink-0" style="background:${item.theme};">${esc(item.lang.slice(0, 2).toUpperCase())}</span>
-                        <span class="text-xs font-bold text-[var(--ink-1)] truncate">${esc(item.shortTitle)}</span>
+                      <button type="button" data-pick-item="${idx}" class="flex items-center gap-2 min-w-0 text-left cursor-pointer flex-1">
+                        <span class="font-mono-num text-[11px] font-bold text-[var(--ink-3)] w-6">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-white shrink-0" style="background:${it.theme};">${esc(it.ext)}</span>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-[var(--ink-1)] truncate">${esc(it.shortTitle)}</div>
+                          <div class="font-mono-num text-[10px] text-[var(--ink-3)] truncate">Data/${esc(it.filename)}</div>
+                        </div>
                       </button>
-                      <div class="flex items-center gap-2 shrink-0">
-                        <span class="font-mono-num text-xs font-extrabold text-[var(--ink-1)]">${valStr}</span>
-                        <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);" title="直达 GitHub">↗</a>
-                      </div>
-                    </div>
-                    <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background:var(--surface-track);">
-                      <div class="h-full rounded-full" style="width:${barW.toFixed(1)}%; background:${item.themeLight};"></div>
+                      <a href="${esc(jUrl)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);" title="打开导图">↗</a>
                     </div>
                   </div>`;
               }).join('')}
@@ -2937,35 +2854,83 @@
         el.drawerBody.scrollTop = 0;
       }
 
-      function openDrawer(idx, mode = 'detail', source = 'skills') {
-        state.drawerSource = source;
-        if (source === 'links') {
-          const list = getFilteredLinks();
-          if (!list.length) return;
-          state.activeLinkIndex = ((idx % list.length) + list.length) % list.length;
+      const IMAGE_EXTS = new Set(['PNG', 'JPG', 'JPEG', 'WEBP', 'SVG']);
+      let lastPreviewSrc = '';
+
+      function resolvePreviewUrl(item) {
+        if (!item) return '';
+        // github.com/blob/... sets X-Frame-Options: deny, so always embed Pages or local relative ./Data/
+        if (state.linkMode === 'relative') return item.relativeUrl;
+        if (state.linkMode === 'pages') return item.pagesUrl;
+        if (window.location && window.location.protocol === 'file:') return item.relativeUrl;
+        return item.pagesUrl;
+      }
+
+      function updatePreviewPane(forceReload = false) {
+        if (!state.drawerOpen || !state.filtered.length) return;
+        const item = state.filtered[state.activeIndex];
+        const previewUrl = resolvePreviewUrl(item);
+        const jumpUrl = resolveJumpUrl(item);
+        el.previewTitle.textContent = item.shortTitle;
+        el.previewPath.textContent = `docs/Data/${item.filename}`;
+        el.btnPreviewNewTab.href = jumpUrl;
+
+        const isDesktop = window.innerWidth >= 960;
+        el.previewPane.classList.toggle('is-open', isDesktop && state.drawerOpen);
+        el.previewPane.setAttribute('aria-hidden', isDesktop && state.drawerOpen ? 'false' : 'true');
+        el.previewPane.classList.toggle('is-expanded', state.previewExpanded);
+        el.detailDrawer.classList.toggle('is-collapsed', isDesktop && state.previewExpanded);
+        el.btnPreviewExpand.textContent = state.previewExpanded ? '⤡ 恢复分栏' : '⤢ 全宽';
+
+        if (!isDesktop) return;
+        const isImg = IMAGE_EXTS.has(item.ext);
+        if (isImg) {
+          el.previewIframe.classList.add('hidden');
+          el.previewImgWrap.classList.remove('hidden');
+          el.previewLoader.classList.add('is-hidden');
+          if (forceReload || el.previewImg.getAttribute('src') !== previewUrl) {
+            el.previewImg.src = previewUrl;
+          }
+          lastPreviewSrc = previewUrl;
         } else {
-          if (!state.filtered.length) return;
-          state.activeIndex = ((idx % state.filtered.length) + state.filtered.length) % state.filtered.length;
+          el.previewImgWrap.classList.add('hidden');
+          el.previewIframe.classList.remove('hidden');
+          if (forceReload || lastPreviewSrc !== previewUrl) {
+            el.previewLoaderText.textContent = `正在加载 ${item.shortTitle}...`;
+            el.previewLoader.classList.remove('is-hidden');
+            el.previewIframe.src = previewUrl;
+            lastPreviewSrc = previewUrl;
+          }
         }
+      }
+
+      function openDrawer(idx, mode = 'detail') {
+        if (!state.filtered.length) return;
+        state.activeIndex = ((idx % state.filtered.length) + state.filtered.length) % state.filtered.length;
         state.drawerOpen = true;
         state.drawerMode = mode;
+        state.previewExpanded = false;
         renderAll(false);
         renderDrawerContent();
         document.body.classList.add('drawer-open');
         el.drawerBackdrop.classList.add('is-open');
         el.detailDrawer.classList.add('is-open');
         el.detailDrawer.setAttribute('aria-hidden', 'false');
+        updatePreviewPane(false);
       }
       function closeDrawer() {
         state.drawerOpen = false;
+        state.previewExpanded = false;
         document.body.classList.remove('drawer-open');
         el.drawerBackdrop.classList.remove('is-open');
-        el.detailDrawer.classList.remove('is-open');
+        el.detailDrawer.classList.remove('is-open', 'is-collapsed');
         el.detailDrawer.setAttribute('aria-hidden', 'true');
+        el.previewPane.classList.remove('is-open', 'is-expanded');
+        el.previewPane.setAttribute('aria-hidden', 'true');
       }
 
       /* =======================================================================
-         11. 3D PARALLAX LAYER STUDIO MODAL
+         13. 3D LAYER STUDIO & QUICK ADD MODAL
          ======================================================================= */
       const studioTilt = { active: false, dragging: false, startX: 0, startY: 0, baseX: 0, baseY: 0, tx: 0.34, ty: -0.20, cx: 0.34, cy: -0.20, reelPhase: 0.6 };
 
@@ -2973,8 +2938,8 @@
         const rows = [
           { id: 'fx', code: 'FX', name: '全息棱镜光效', z: '+156px', dot: '#c084fc' },
           { id: 'l3', code: 'L3', name: 'HUD 铭牌与指标层', z: '+132px', dot: '#fbbf24' },
-          { id: 'l2', code: 'L2', name: '3D 倒角仓库徽标', z: '+92px', dot: '#60a5fa' },
-          { id: 'l1', code: 'L1', name: '矢量线框与辅助圆', z: '+46px', dot: '#34d399' },
+          { id: 'l2', code: 'L2', name: '3D 倒角板块徽标', z: '+92px', dot: '#60a5fa' },
+          { id: 'l1', code: 'L1', name: '轨道线框与辅助圆', z: '+46px', dot: '#34d399' },
           { id: 'l0', code: 'L0', name: '工业蓝图网格底板', z: '+12px', dot: '#94a3b8' }
         ];
         el.studioLayerList.innerHTML = rows.map(r => {
@@ -3007,12 +2972,12 @@
 
       function renderStudioCard() {
         if (!state.filtered.length) return;
-        const s = state.filtered[state.activeIndex];
-        el.studioCanvas.style.setProperty('--studio-glow', s.glow.replace(/0\.\d+\)/, '0.42)'));
-        el.studioTitle.textContent = s.shortTitle;
-        el.studioSub.textContent = `${s.fullName} · ★ ${fmtNum(s.stars)} · ${s.lang}`;
-        el.btnStudioVisit.href = s.url;
-        el.studioCardMount.innerHTML = buildHeroCardInnerHTML(s, state.activeIndex, 'studio');
+        const item = state.filtered[state.activeIndex];
+        el.studioCanvas.style.setProperty('--studio-glow', item.glow.replace(/0\.\d+\)/, '0.42)'));
+        el.studioTitle.textContent = item.shortTitle;
+        el.studioSub.textContent = `docs/Data/${item.filename} · ${fmtBytes(item.sizeBytes)}`;
+        el.btnStudioVisit.href = resolveJumpUrl(item);
+        el.studioCardMount.innerHTML = buildHeroCardInnerHTML(item, state.activeIndex, 'studio');
         el.studioDepthSlider.value = String(Math.round(state.depthScale * 100));
         el.studioDepthVal.textContent = `${Math.round(state.depthScale * 100)}%`;
         renderStudioLayerList();
@@ -3039,8 +3004,26 @@
         updateClockUi();
       }
 
+      function openAddModal() {
+        state.addOpen = true;
+        document.body.classList.add('studio-open');
+        el.addModal.classList.add('is-open');
+        el.addModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => el.inpFileName.focus(), 60);
+      }
+      function closeAddModal() {
+        state.addOpen = false;
+        document.body.classList.remove('studio-open');
+        el.addModal.classList.remove('is-open');
+        el.addModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function saveCustomRecords() {
+        try { localStorage.setItem(STORAGE_KEYS.customItems, JSON.stringify(customRecords)); } catch (_) {}
+      }
+
       /* =======================================================================
-         12. 60FPS CLOCK + PARALLAX LOOP
+         14. 60FPS CLOCK + PARALLAX LOOP
          ======================================================================= */
       const CLOCK_RING_CIRC = 2 * Math.PI * 9;
       let clockElapsed = 0, clockLastTs = 0;
@@ -3081,10 +3064,9 @@
           if (state.view === 'orbit') renderOrbit();
           if (state.view === 'matrix') renderMatrix();
         }
-        if (state.view === 'links') renderLinks();
         renderFilmstrip();
         updateClockUi();
-        if (state.drawerOpen) renderDrawerContent();
+        if (state.drawerOpen) { renderDrawerContent(); updatePreviewPane(false); }
       }
 
       function mainLoop(ts) {
@@ -3095,7 +3077,7 @@
 
         if (!document.hidden) {
           const canClock = state.autoPlay && state.view === 'carousel' && state.filtered.length > 1 &&
-            !state.drawerOpen && !state.studioOpen && !state.explodeMode && !state.clockHoverPaused && !dragActive;
+            !state.drawerOpen && !state.studioOpen && !state.addOpen && !state.explodeMode && !state.clockHoverPaused && !dragActive;
           if (canClock) {
             clockElapsed += dt;
             if (clockElapsed >= state.autoIntervalMs) {
@@ -3106,32 +3088,26 @@
             }
           }
 
-          if (state.view === 'carousel' && !state.studioOpen && state.filtered.length) {
+          if (state.view === 'carousel' && !state.studioOpen && !state.addOpen && state.filtered.length) {
             const activeNode = carouselNodeMap.get(state.activeIndex);
             if (activeNode) {
               if (dragActive) { heroTilt.tx = 0; heroTilt.ty = 0; }
-              else if (!heroTilt.hovering) {
-                if (state.reelEnabled && !prefersReducedMotion) {
-                  heroTilt.reelPhase += dt * 0.0012;
-                  heroTilt.tx = Math.sin(heroTilt.reelPhase) * 0.62;
-                  heroTilt.ty = Math.sin(heroTilt.reelPhase * 1.48 + 0.55) * 0.40;
-                } else { heroTilt.tx = 0; heroTilt.ty = 0; }
-              }
+              else if (!heroTilt.hovering) { heroTilt.tx = 0; heroTilt.ty = 0; }
               heroTilt.cx += (heroTilt.tx - heroTilt.cx) * lerp;
               heroTilt.cy += (heroTilt.ty - heroTilt.cy) * lerp;
-              const isMoving = heroTilt.hovering || state.reelEnabled || Math.abs(heroTilt.tx - heroTilt.cx) > 0.002;
+              const isMoving = heroTilt.hovering || Math.abs(heroTilt.tx - heroTilt.cx) > 0.002;
               activeNode.classList.toggle('px-is-live', isMoving && !state.explodeMode);
               applyCard3DPose(
                 activeNode,
-                (state.tiltEnabled || state.reelEnabled) ? heroTilt.cx : 0,
-                (state.tiltEnabled || state.reelEnabled) ? heroTilt.cy : 0,
+                state.tiltEnabled ? heroTilt.cx : 0,
+                state.tiltEnabled ? heroTilt.cy : 0,
                 state.explodeMode, 14, 16,
                 heroTilt.hovering && !state.explodeMode ? 1.02 : 1
               );
             }
           }
 
-          if (state.view === 'orbit' && !state.studioOpen) {
+          if (state.view === 'orbit' && !state.studioOpen && !state.addOpen) {
             const canOrbit = state.orbitAutoPlay && state.filtered.length > 1 && !state.drawerOpen && !state.orbitHoverPaused;
             if (canOrbit) {
               state.orbitAngle = (state.orbitAngle + (dt / 1000) * state.orbitSpeed) % (Math.PI * 2);
@@ -3157,19 +3133,20 @@
       }
 
       /* =======================================================================
-         13. INTERACTIONS, DRAG & AUTO-REDIRECT HANDLERS
+         15. EVENT HANDLERS
          ======================================================================= */
       el.btnThemeToggle.addEventListener('click', () => applyTheme(themePref === 'dark' ? 'light' : 'dark'));
 
       el.brandHome.addEventListener('click', () => {
-        state.cat = 'ALL'; state.lang = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
+        state.cat = 'ALL'; state.ext = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
         state.view = 'carousel'; state.explodeMode = false;
         computeFiltered(true); renderAll(false);
       });
       el.btnResetFilters.addEventListener('click', () => {
-        state.cat = 'ALL'; state.lang = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
+        state.cat = 'ALL'; state.ext = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
         computeFiltered(true); renderAll(false);
       });
+      el.btnEmptySync.addEventListener('click', () => syncFromGithub(true));
 
       // Filter popover
       let popoverOpen = false;
@@ -3183,11 +3160,11 @@
       el.searchInput.addEventListener('input', () => { state.search = el.searchInput.value; computeFiltered(true); renderAll(false); });
       el.btnClearSearch.addEventListener('click', e => {
         e.stopPropagation();
-        state.cat = 'ALL'; state.lang = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
+        state.cat = 'ALL'; state.ext = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
         computeFiltered(true); renderAll(false);
       });
       el.btnPopoverReset.addEventListener('click', () => {
-        state.cat = 'ALL'; state.lang = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
+        state.cat = 'ALL'; state.ext = 'ALL'; state.sort = 'order'; state.search = ''; el.searchInput.value = '';
         computeFiltered(true); renderAll(false);
       });
       el.btnPopoverDone.addEventListener('click', () => setPopover(false));
@@ -3198,10 +3175,10 @@
         if (!btn) return;
         state.cat = btn.dataset.cat; computeFiltered(true); renderAll(true);
       });
-      el.langFilterNav.addEventListener('click', e => {
-        const btn = e.target.closest('[data-lang]');
+      el.extFilterNav.addEventListener('click', e => {
+        const btn = e.target.closest('[data-ext]');
         if (!btn) return;
-        state.lang = btn.dataset.lang; computeFiltered(true); renderAll(true);
+        state.ext = btn.dataset.ext; computeFiltered(true); renderAll(true);
       });
       el.sortFilterNav.addEventListener('click', e => {
         const btn = e.target.closest('[data-sort]');
@@ -3219,14 +3196,41 @@
         });
       });
 
-      // 3D Control bar
+      // Control bar
       el.btnAutoJump.addEventListener('click', () => {
         state.autoJump = !state.autoJump;
         syncControlButtons();
-        showToast(state.autoJump ? '⚡ 已开启：点击卡片将自动跳转 GitHub' : '已关闭自动跳转：点击卡片先展开详情');
+        showToast(state.autoJump ? '⚡ 已切换：点击卡片直接新标签页跳转' : '已切换：PC 端点击卡片在左侧分栏预览');
       });
-      el.btnTiltMode.addEventListener('click', () => { state.tiltEnabled = !state.tiltEnabled; syncControlButtons(); });
-      el.btnReelMode.addEventListener('click', () => { state.reelEnabled = !state.reelEnabled; syncControlButtons(); });
+
+      // PC Left Preview Pane controls
+      el.previewIframe.addEventListener('load', () => {
+        el.previewLoader.classList.add('is-hidden');
+      });
+      el.btnPreviewReload.addEventListener('click', () => {
+        if (!state.filtered.length) return;
+        el.previewIframe.src = 'about:blank';
+        lastPreviewSrc = '';
+        setTimeout(() => updatePreviewPane(true), 30);
+      });
+      el.btnPreviewExpand.addEventListener('click', () => {
+        state.previewExpanded = !state.previewExpanded;
+        updatePreviewPane(false);
+      });
+      el.btnPreviewClose.addEventListener('click', closeDrawer);
+      el.btnLinkMode.addEventListener('click', () => {
+        const idx = LINK_MODES.findIndex(m => m.id === state.linkMode);
+        const next = LINK_MODES[(idx + 1) % LINK_MODES.length];
+        state.linkMode = next.id;
+        try { localStorage.setItem(STORAGE_KEYS.linkMode, state.linkMode); } catch (_) {}
+        renderAll(false);
+        showToast(`跳转模式已切换为：${next.label}`);
+      });
+      el.btnSyncGithub.addEventListener('click', () => syncFromGithub(true));
+      el.btnMatrixSync.addEventListener('click', () => syncFromGithub(true));
+      el.btnOpenAdd.addEventListener('click', openAddModal);
+      el.btnMatrixAdd.addEventListener('click', openAddModal);
+
       el.btnExplodeMode.addEventListener('click', () => {
         state.explodeMode = !state.explodeMode;
         syncControlButtons();
@@ -3234,16 +3238,55 @@
         if (activeNode) applyCard3DPose(activeNode, heroTilt.cx, heroTilt.cy, state.explodeMode, 14, 16, 1);
         updateClockUi();
       });
-      el.btnHoloMode.addEventListener('click', () => { state.holoEnabled = !state.holoEnabled; renderAll(false); });
       el.btnOpenStudio.addEventListener('click', () => openStudio(state.activeIndex, 'explode'));
       el.btnClockToggle.addEventListener('click', () => { state.autoPlay = !state.autoPlay; resetClockProgress(); });
       el.btnOrbitToggle.addEventListener('click', () => { state.orbitAutoPlay = !state.orbitAutoPlay; updateOrbitClockUi(); });
       el.btnCaptionDetail.addEventListener('click', () => openDrawer(state.activeIndex, 'detail'));
-      el.btnMatrixRank.addEventListener('click', () => openDrawer(state.activeIndex, 'compare'));
+
+      // Quick Add form
+      el.inpFileName.addEventListener('input', () => {
+        const v = el.inpFileName.value.trim() || 'NVDA.html';
+        const fn = v.includes('.') ? v : `${v}.html`;
+        el.addUrlPreview.textContent = `跳转地址：${REPO_CONFIG.pagesBase}${encodeURIComponent(fn)}（本地：./Data/${fn}）`;
+      });
+      el.btnCloseAdd.addEventListener('click', closeAddModal);
+      el.btnCancelAdd.addEventListener('click', closeAddModal);
+      el.addModal.addEventListener('click', e => { if (e.target === el.addModal) closeAddModal(); });
+      el.addEntryForm.addEventListener('submit', e => {
+        e.preventDefault();
+        let fn = el.inpFileName.value.trim();
+        const title = el.inpTitle.value.trim();
+        if (!fn || !title) return;
+        if (!fn.includes('.')) fn += '.html';
+        const tickers = el.inpTickers.value.split(/[,，\s]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+        const rec = {
+          filename: fn,
+          shortTitle: title,
+          catId: el.inpCategory.value,
+          tickers,
+          summary: el.inpSummary.value.trim()
+        };
+        customRecords = customRecords.filter(r => r.filename !== fn);
+        customRecords.push(rec);
+        saveCustomRecords();
+
+        const existingIdx = state.items.findIndex(x => x.filename === fn);
+        const built = buildCardRecord(fn, { ...rec, order: 200 + customRecords.length, source: 'custom' });
+        if (existingIdx >= 0) state.items[existingIdx] = built;
+        else state.items.push(built);
+
+        computeFiltered(false);
+        const newIdx = state.filtered.findIndex(x => x.filename === fn);
+        if (newIdx >= 0) state.activeIndex = newIdx;
+        el.addEntryForm.reset();
+        closeAddModal();
+        renderAll(true);
+        showToast(`✓ 已登记 ${fn}，点击卡片即可跳转`);
+      });
 
       // Carousel drag & tilt
       function startDrag(x, y) {
-        if (state.view !== 'carousel' || state.drawerOpen || state.studioOpen || state.filtered.length <= 1) return;
+        if (state.view !== 'carousel' || state.drawerOpen || state.studioOpen || state.addOpen || state.filtered.length <= 1) return;
         dragActive = true; dragStartX = x; dragStartY = y; dragLockedAxis = null; dragDeltaX = 0; dragStartTime = performance.now();
         el.carouselStage.classList.add('is-dragging');
       }
@@ -3282,7 +3325,7 @@
       el.carouselStage.addEventListener('mouseenter', () => { state.clockHoverPaused = true; updateClockUi(); });
       el.carouselStage.addEventListener('mouseleave', () => { state.clockHoverPaused = false; heroTilt.hovering = false; clockLastTs = performance.now(); updateClockUi(); });
       el.carouselStage.addEventListener('pointermove', e => {
-        if (!state.tiltEnabled || dragActive || state.drawerOpen || state.studioOpen) return;
+        if (!state.tiltEnabled || dragActive || state.drawerOpen || state.studioOpen || state.addOpen) return;
         const activeNode = carouselNodeMap.get(state.activeIndex);
         if (!activeNode) return;
         const rect = activeNode.getBoundingClientRect();
@@ -3303,7 +3346,7 @@
         if (!card) return;
         const idx = Number(card.dataset.idx);
         if (idx === state.activeIndex) {
-          if (state.autoJump) jumpToSkill(state.filtered[idx]);
+          if (state.autoJump) jumpToItem(state.filtered[idx]);
           else openDrawer(idx, 'detail');
         } else {
           selectIndex(idx);
@@ -3315,8 +3358,8 @@
         if (!card) return;
         orbitHoveredIdx = Number(card.dataset.orbitIdx);
         state.orbitHoverPaused = true;
-        const s = state.filtered[orbitHoveredIdx];
-        if (s && orbitCoreTickerEl) { orbitCoreTickerEl.textContent = s.repo; orbitCoreTickerEl.style.color = s.themeLight; }
+        const it = state.filtered[orbitHoveredIdx];
+        if (it && orbitCoreTickerEl) { orbitCoreTickerEl.textContent = it.baseName; orbitCoreTickerEl.style.color = it.themeLight; }
         updateOrbitPositions(); updateOrbitClockUi();
       });
       el.orbitStage.addEventListener('mouseout', e => {
@@ -3324,7 +3367,7 @@
         if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
         orbitHoveredIdx = -1; state.orbitHoverPaused = false;
         const sAct = state.filtered[state.activeIndex];
-        if (sAct && orbitCoreTickerEl) { orbitCoreTickerEl.textContent = sAct.repo; orbitCoreTickerEl.style.color = sAct.themeLight; }
+        if (sAct && orbitCoreTickerEl) { orbitCoreTickerEl.textContent = sAct.baseName; orbitCoreTickerEl.style.color = sAct.themeLight; }
         updateOrbitPositions(); updateOrbitClockUi();
       });
       el.orbitStage.addEventListener('click', e => {
@@ -3332,43 +3375,8 @@
         if (!card) return;
         const idx = Number(card.dataset.orbitIdx);
         state.activeIndex = idx;
-        if (state.autoJump) jumpToSkill(state.filtered[idx]);
-        else openDrawer(idx, 'detail', 'skills');
-      });
-
-      let activeLinkCard = null;
-      el.linksGrid.addEventListener('pointermove', e => {
-        if (!state.tiltEnabled || prefersReducedMotion || e.pointerType === 'touch') return;
-        const card = e.target.closest('.matrix-card');
-        if (activeLinkCard && activeLinkCard !== card) { activeLinkCard.classList.remove('px-is-tilting'); activeLinkCard.style.transform = ''; }
-        activeLinkCard = card;
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2));
-        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2));
-        card.classList.add('px-is-tilting');
-        card.style.transform = `translateY(-5px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg) scale(1.015)`;
-        const st = card.querySelector('.px-stage');
-        if (st) {
-          st.style.setProperty('--px-x', nx.toFixed(3));
-          st.style.setProperty('--px-y', ny.toFixed(3));
-          st.style.setProperty('--px-gx', `${(50 + nx * 38).toFixed(1)}%`);
-          st.style.setProperty('--px-gy', `${(50 + ny * 38).toFixed(1)}%`);
-        }
-      }, { passive: true });
-      el.linksGrid.addEventListener('pointerleave', () => {
-        if (activeLinkCard) { activeLinkCard.classList.remove('px-is-tilting'); activeLinkCard.style.transform = ''; activeLinkCard = null; }
-      });
-      el.linksGrid.addEventListener('click', e => {
-        if (e.target.closest('[data-direct-link]') || e.target.closest('a.matrix-complete-card')) return;
-        const detailBtn = e.target.closest('[data-open-link-detail]');
-        if (detailBtn) { e.stopPropagation(); openDrawer(Number(detailBtn.dataset.openLinkDetail), 'detail', 'links'); return; }
-        const card = e.target.closest('[data-link-idx]');
-        if (!card) return;
-        const idx = Number(card.dataset.linkIdx);
-        const list = getFilteredLinks();
-        if (state.autoJump && list[idx]) jumpToSkill(list[idx]);
-        else openDrawer(idx, 'detail', 'links');
+        if (state.autoJump) jumpToItem(state.filtered[idx]);
+        else openDrawer(idx, 'detail');
       });
 
       let activeMatrixCard = null;
@@ -3402,7 +3410,7 @@
         if (!card) return;
         const idx = Number(card.dataset.matrixIdx);
         state.activeIndex = idx;
-        if (state.autoJump) jumpToSkill(state.filtered[idx]);
+        if (state.autoJump) jumpToItem(state.filtered[idx]);
         else openDrawer(idx, 'detail');
       });
 
@@ -3417,34 +3425,26 @@
       // Drawer controls
       el.drawerBackdrop.addEventListener('click', closeDrawer);
       el.btnCloseDrawer.addEventListener('click', closeDrawer);
-      el.btnDrawerPrev.addEventListener('click', () => {
-        state.drawerMode = 'detail';
-        if (state.drawerSource === 'links') {
-          const list = getFilteredLinks();
-          if (list.length) { state.activeLinkIndex = (state.activeLinkIndex - 1 + list.length) % list.length; renderLinks(); renderDrawerContent(); }
-        } else { selectIndex(state.activeIndex - 1); renderDrawerContent(); }
-      });
-      el.btnDrawerNext.addEventListener('click', () => {
-        state.drawerMode = 'detail';
-        if (state.drawerSource === 'links') {
-          const list = getFilteredLinks();
-          if (list.length) { state.activeLinkIndex = (state.activeLinkIndex + 1) % list.length; renderLinks(); renderDrawerContent(); }
-        } else { selectIndex(state.activeIndex + 1); renderDrawerContent(); }
-      });
+      el.btnDrawerPrev.addEventListener('click', () => { state.drawerMode = 'detail'; selectIndex(state.activeIndex - 1); renderDrawerContent(); });
+      el.btnDrawerNext.addEventListener('click', () => { state.drawerMode = 'detail'; selectIndex(state.activeIndex + 1); renderDrawerContent(); });
       el.btnDrawerCompare.addEventListener('click', () => { state.drawerMode = state.drawerMode === 'compare' ? 'detail' : 'compare'; renderDrawerContent(); });
       el.drawerBody.addEventListener('click', e => {
-        const copyBtn = e.target.closest('[data-copy-cmd]');
-        if (copyBtn) {
-          const cmd = copyBtn.dataset.copyCmd;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(cmd).then(() => showToast('已复制 git clone 命令')).catch(() => showToast('请手动复制命令'));
-          } else { showToast('请手动复制命令'); }
+        const copyBtn = e.target.closest('[data-copy-text]');
+        if (copyBtn) { copyText(copyBtn.dataset.copyText, '已复制跳转路径'); return; }
+        const rmBtn = e.target.closest('[data-remove-custom]');
+        if (rmBtn) {
+          const fn = rmBtn.dataset.removeCustom;
+          customRecords = customRecords.filter(r => r.filename !== fn);
+          saveCustomRecords();
+          state.items = state.items.filter(x => !(x.filename === fn && x.source === 'custom'));
+          computeFiltered(true);
+          closeDrawer();
+          renderAll(false);
+          showToast(`已移除本地条目 ${fn}`);
           return;
         }
-        const sortBtn = e.target.closest('[data-sort-key]');
-        if (sortBtn) { state.compareSort = sortBtn.dataset.sortKey; renderDrawerContent(); return; }
-        const pick = e.target.closest('[data-pick-skill]');
-        if (pick) { state.activeIndex = Number(pick.dataset.pickSkill); state.drawerMode = 'detail'; renderAll(false); renderDrawerContent(); }
+        const pick = e.target.closest('[data-pick-item]');
+        if (pick) { state.activeIndex = Number(pick.dataset.pickItem); state.drawerMode = 'detail'; renderAll(false); renderDrawerContent(); }
       });
 
       // Studio controls
@@ -3498,22 +3498,25 @@
 
       // Keyboard shortcuts
       document.addEventListener('keydown', e => {
-        if (e.key === '/' && document.activeElement !== el.searchInput && !state.drawerOpen && !state.studioOpen) {
+        if (e.key === '/' && document.activeElement !== el.searchInput && !state.drawerOpen && !state.studioOpen && !state.addOpen) {
           e.preventDefault(); el.searchInput.focus(); return;
         }
         if (e.key === 'Escape') {
-          if (state.studioOpen) closeStudio();
+          if (state.addOpen) closeAddModal();
+          else if (state.studioOpen) closeStudio();
           else if (state.drawerOpen) closeDrawer();
           else if (popoverOpen) setPopover(false);
           return;
         }
-        if (document.activeElement === el.searchInput) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
         if (e.key === 'ArrowRight') { e.preventDefault(); selectIndex(state.activeIndex + 1); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); selectIndex(state.activeIndex - 1); }
-        else if (e.key === 'Enter' && state.filtered.length && !state.drawerOpen && !state.studioOpen) {
-          e.preventDefault(); jumpToSkill(state.filtered[state.activeIndex]);
+        else if (e.key === 'Enter' && state.filtered.length && !state.drawerOpen && !state.studioOpen && !state.addOpen) {
+          e.preventDefault();
+          if (state.autoJump) jumpToItem(state.filtered[state.activeIndex]);
+          else openDrawer(state.activeIndex, 'detail');
         }
-        else if ((e.key === 'e' || e.key === 'E') && !state.drawerOpen && !state.studioOpen && state.view === 'carousel') {
+        else if ((e.key === 'e' || e.key === 'E') && !state.drawerOpen && !state.studioOpen && !state.addOpen && state.view === 'carousel') {
           el.btnExplodeMode.click();
         }
       });
@@ -3521,12 +3524,14 @@
       window.addEventListener('resize', () => {
         applyCarouselTransforms(0, false);
         if (state.view === 'orbit') { updateOrbitGeometry(); updateOrbitPositions(); }
+        if (state.drawerOpen) updatePreviewPane(false);
       });
 
-      // Boot
+      // Boot & auto-sync live GitHub docs/Data contents
       computeFiltered(true);
       renderAll(false);
       requestAnimationFrame(mainLoop);
+      syncFromGithub(false);
     })();
   </script>
 </body>
