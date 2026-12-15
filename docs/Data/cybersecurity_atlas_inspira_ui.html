@@ -1,0 +1,3351 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cybersecurity Atlas · 网络安全产业图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS
+   Obsidian Dark & Alabaster Light · Aurora Header · Morphing Tabs ·
+   Halo Search · Border Beam · Card Spotlight · Shimmer Button · Dock
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090B;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.84);
+  --bg-card-solid: #141418;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-canvas: #09090B;
+
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(6, 182, 212, 0.44);
+
+  --accent: #06B6D4;
+  --accent-2: #3B82F6;
+  --accent-3: #8B5CF6;
+  --accent-contrast: #041116;
+  --accent-tint: rgba(6, 182, 212, 0.14);
+  --accent-tint-hover: rgba(6, 182, 212, 0.22);
+
+  --spotlight-color: rgba(6, 182, 212, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-canvas: #F4F5F8;
+
+  --fg: #09090B;
+  --fg-secondary: #52525B;
+  --fg-muted: #71717A;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(6, 182, 212, 0.38);
+
+  --accent: #0284C7;
+  --accent-2: #3B82F6;
+  --accent-3: #8B5CF6;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(6, 182, 212, 0.10);
+  --accent-tint-hover: rgba(6, 182, 212, 0.17);
+
+  --spotlight-color: rgba(6, 182, 212, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #FAFAFA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.inspira-shimmer-btn,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px -4px rgba(6, 182, 212, 0.48);
+  white-space: nowrap;
+}
+.inspira-shimmer-btn::after,
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.inspira-shimmer-btn:hover,
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(6, 182, 212, 0.58);
+  filter: brightness(1.06);
+}
+.inspira-outline-btn,
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-outline-btn:hover,
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(6, 182, 212, 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.40), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 56%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(6, 182, 212, 0.18);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(6, 182, 212, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 228px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.inspira-switch-label,
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.inspira-switch,
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.inspira-switch::after,
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inspira-switch:checked,
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+.inspira-switch:checked::after,
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 348px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+/* Floating Inspira Dock */
+.scene-toolbar {
+  position: absolute;
+  top: 54px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 172px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+/* Floating Border-Beam Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.65);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: COMPANY NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(6, 182, 212, 0.08), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.35));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.38; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (SPOTLIGHT CARDS)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 18px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 18px; line-height: 1.38; font-weight: 700; margin: 6px 0 8px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13px; line-height: 1.65; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  margin-bottom: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.initial { font-size: 13px; font-family: var(--font-sans); }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company strong { font-size: 13.5px; font-weight: 700; line-height: 1.4; display: block; color: var(--fg); }
+.company p { font-size: 12px; line-height: 1.5; margin: 3px 0; color: var(--fg-secondary); }
+.company small { font-size: 11px; line-height: 1.45; color: var(--fg-muted); display: block; }
+.company .ticker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(6, 182, 212, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge, .company-hero .initial { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); font-weight: 600; display: block; margin-top: 2px; }
+.company-one { font-size: 13px; font-weight: 400; color: var(--fg) !important; line-height: 1.68; }
+.route-copy { font-size: 12.5px; color: var(--fg-secondary); line-height: 1.68; }
+
+.metric-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--fg);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--accent); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge, .relation-card .initial { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.58; margin: 6px 0 4px; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -18px;
+  margin: 14px -18px -18px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .inspira-switch-label, .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">CYBERSECURITY ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 网络安全产业图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">安全架构</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="安全领域筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、技术" aria-label="搜索公司、股票代码、技术">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的纵深防御与零信任三维安全架构图谱">
+    <div class="pane-label">
+      <span class="pane-badge" style="white-space:nowrap">01 / CYBER DEFENSE</span>
+      <span id="configuration-label" class="pane-badge" style="white-space:nowrap">零信任纵深防御 · AI 安全运营</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整座架构</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建三维网络安全防御模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选防御架构区域，查看对应安全技术与核心公司</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / SECURITY ECOSYSTEM</div>
+      <h1 id="network-title">一座零信任防御矩阵，连接整个网安产业</h1>
+      <p id="network-subtitle">公司 × 防御层级 × 并购与平台生态连接</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="公司关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>技术环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识网络安全产业</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>CYBERSECURITY ATLAS · INSPIRA UI / 公司资料</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭资料">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED CYBERSECURITY INDUSTRY DATA
+      (7 Subsystems, 17 Topics, 27 Companies, 24 Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'network',    name:'边界与 SASE 网络', color:'#0288D1', anchor:[ 0.0, 2.2,  4.4], hotspotOffset:[  0,  94], topics:['network.ngfw','network.sase','network.waf']},
+  {id:'endpoint',   name:'终端与 XDR 防护',  color:'#00897B', anchor:[-4.6, 2.0,  1.2], hotspotOffset:[-42,  64], topics:['endpoint.edr','endpoint.ai_agent']},
+  {id:'identity',   name:'身份与零信任 IAM', color:'#7B61FF', anchor:[ 0.0, 3.0,  0.0], hotspotOffset:[-86, -24], topics:['identity.iam','identity.pam','identity.iga']},
+  {id:'cloud',      name:'云安全与 CNAPP',   color:'#D84315', anchor:[ 4.6, 2.4,  1.2], hotspotOffset:[ 48,  60], topics:['cloud.cnapp','cloud.ai_sec']},
+  {id:'data',       name:'数据安全与韧性',   color:'#C78A00', anchor:[ 0.0, 1.5, -2.8], hotspotOffset:[ 78, -76], topics:['data.dspm','data.resilience']},
+  {id:'secops',     name:'安全运营与暴露面', color:'#E91E63', anchor:[ 0.0, 6.0,  0.0], hotspotOffset:[  0, -96], topics:['secops.siem','secops.exposure']},
+  {id:'enterprise', name:'政企与工控生态',   color:'#2E7D32', anchor:[ 6.8, 1.8, -2.6], hotspotOffset:[ 36,  92], topics:['enterprise.cn','enterprise.ot','enterprise.consumer']}
+];
+
+const TOPICS = {
+  'network.ngfw': {
+    id:'network.ngfw', name:'下一代防火墙与平台化', group:'network',
+    characteristic:'企业正从碎片化点状工具转向统一安全平台（2026 年 68% CIO 推进供应商整合），以软硬件协同防火墙结合 AI 威胁检测构筑主干边界防线。',
+    labels:[
+      {text:'边界 NGFW 深度流量检测门户', point:[0.0, 2.5, 4.4]},
+      {text:'东西向微分段隔离网关', point:[-2.2, 2.0, 3.8]}
+    ]
+  },
+  'network.sase': {
+    id:'network.sase', name:'零信任网络与 SASE', group:'network',
+    characteristic:'通过云原生安全访问服务边缘（SASE/SSE）取代传统 VPN 与硬件边界，对每一次用户、设备与 AI 智能体的访问执行最小权限动态校验。',
+    labels:[
+      {text:'云端 Zero Trust Exchange 网关', point:[2.2, 2.4, 4.0]},
+      {text:'全流量加密检查隧道', point:[0.0, 1.4, 5.2]}
+    ]
+  },
+  'network.waf': {
+    id:'network.waf', name:'边缘 WAF、DDoS 与应用交付', group:'network',
+    characteristic:'依托全球分布式边缘节点抵御超大规模 DDoS 攻击、API 滥用与自动化机器人流量，保障 Web 与 AI 推理入口的高可用与低延迟。',
+    labels:[
+      {text:'分布式边缘 WAF 清洗塔', point:[-3.4, 2.6, 4.2]},
+      {text:'API 安全与 DDoS 拦截屏障', point:[3.4, 2.6, 4.2]}
+    ]
+  },
+  'endpoint.edr': {
+    id:'endpoint.edr', name:'云原生 EDR / XDR', group:'endpoint',
+    characteristic:'轻量级单探针覆盖终端、服务器与虚拟工作负载，实时采集内核级行为遥测，在毫秒级阻断勒索软件与无文件横向移动。',
+    labels:[
+      {text:'企业终端与服务器 XDR 探针群', point:[-4.8, 2.2, 1.4]},
+      {text:'内核级实时威胁遥测流', point:[-3.4, 3.8, 0.8]}
+    ]
+  },
+  'endpoint.ai_agent': {
+    id:'endpoint.ai_agent', name:'自主 AI 安全智能体', group:'endpoint',
+    characteristic:'将生成式与智能体 AI 深度嵌入终端与平台控制面，自动完成告警调查、根因溯源与自动化处置剧本，大幅压缩平均响应时间（MTTR）。',
+    labels:[
+      {text:'自主 AI 威胁猎杀引擎', point:[-4.6, 3.2, -0.4]},
+      {text:'跨端自动隔离响应链路', point:[-2.6, 2.6, 1.2]}
+    ]
+  },
+  'identity.iam': {
+    id:'identity.iam', name:'身份认证与 SSO/MFA', group:'identity',
+    characteristic:'身份已成为云时代的新边界，通过单点登录（SSO）、抗钓鱼多因素认证（MFA）与持续会话风控守护员工及客户数字身份。',
+    labels:[
+      {text:'中央身份认证校验核心柱', point:[0.0, 3.2, 0.0]},
+      {text:'零信任动态策略校验环', point:[0.0, 2.3, 0.0]}
+    ]
+  },
+  'identity.pam': {
+    id:'identity.pam', name:'特权访问与机器身份', group:'identity',
+    characteristic:'针对管理员高权限凭证、密钥、API Token 以及爆发式增长的 AI Agent 机器身份实施即时授权（JIT）与保险库托管。',
+    labels:[
+      {text:'特权凭证与机器身份保险库', point:[0.0, 4.0, 0.0]},
+      {text:'最小权限即时签发通道', point:[1.4, 3.1, 0.0]}
+    ]
+  },
+  'identity.iga': {
+    id:'identity.iga', name:'身份治理与权限管理', group:'identity',
+    characteristic:'自动化管理全生命周期权限分配、合规审计与职责分离（SoD），消除僵尸账户与过度授权带来的内网横向扩散隐患。',
+    labels:[
+      {text:'权限图谱与合规治理环', point:[-1.4, 3.0, 0.0]},
+      {text:'全生命周期身份审计总线', point:[0.0, 1.5, 0.0]}
+    ]
+  },
+  'cloud.cnapp': {
+    id:'cloud.cnapp', name:'多云工作负载与 CNAPP', group:'cloud',
+    characteristic:'融合无代理云安全态势管理（CSPM）、容器/Kubernetes 运行时防护与代码到云端漏洞关联，统一可视化 AWS、Azure、GCP 多云风险。',
+    labels:[
+      {text:'多云容器与 K8s 工作负载平台', point:[4.6, 2.5, 1.2]},
+      {text:'无代理攻击路径图谱扫描', point:[3.4, 3.6, 0.6]}
+    ]
+  },
+  'cloud.ai_sec': {
+    id:'cloud.ai_sec', name:'AI 原生与大模型安全', group:'cloud',
+    characteristic:'针对大模型训练管线、提示词注入、模型投毒与智能体工具调用建立专属护栏（AI Guardrails），保障企业安全部署 AI 应用。',
+    labels:[
+      {text:'AI 工作负载与模型护栏层', point:[4.8, 3.4, 1.6]},
+      {text:'云端 AI 安全评估探针', point:[5.4, 2.1, -0.2]}
+    ]
+  },
+  'data.dspm': {
+    id:'data.dspm', name:'数据安全态势 DSPM', group:'data',
+    characteristic:'自动发现分布于云存储、SaaS 与企业文件库中的敏感结构化/非结构化数据，实时收敛异常访问权限并防堵 AI 副驾驶越权泄密。',
+    labels:[
+      {text:'核心加密数据金库与 DSPM 扫描', point:[0.0, 1.8, -2.8]},
+      {text:'敏感数据防泄漏监控总线', point:[-1.4, 2.2, -2.4]}
+    ]
+  },
+  'data.resilience': {
+    id:'data.resilience', name:'零信任备份与勒索恢复', group:'data',
+    characteristic:'构建不可变（Immutable）空气隔离备份与勒索加密异常检测，确保遭遇极端攻击后业务系统与核心数据可干净、快速恢复。',
+    labels:[
+      {text:'不可变零信任备份矩阵', point:[1.6, 1.8, -3.0]},
+      {text:'勒索加密瞬时回滚通道', point:[0.0, 1.0, -3.6]}
+    ]
+  },
+  'secops.siem': {
+    id:'secops.siem', name:'下一代 SIEM 与 SOC', group:'secops',
+    characteristic:'汇聚终端、网络、身份与云端全量安全日志，通过高吞吐安全数据湖与 AI 自动化编排（SOAR）实现全天候威胁检测与秒级联动响应。',
+    labels:[
+      {text:'高空 SOC 安全运营指挥舰桥', point:[0.0, 6.2, 0.0]},
+      {text:'全栈遥测聚合雷达环', point:[0.0, 5.4, 0.0]}
+    ]
+  },
+  'secops.exposure': {
+    id:'secops.exposure', name:'漏洞与暴露面管理', group:'secops',
+    characteristic:'从被动漏洞扫描演进为持续威胁暴露面管理（CTEM），结合资产重要度与攻击路径优先级指导团队先修补最致命风险。',
+    labels:[
+      {text:'持续攻击面与漏洞测绘台', point:[2.0, 6.1, -0.4]},
+      {text:'风险优先级编排控制台', point:[-2.0, 6.1, -0.4]}
+    ]
+  },
+  'enterprise.cn': {
+    id:'enterprise.cn', name:'中国政企全栈网安', group:'enterprise',
+    characteristic:'围绕等保合规、信创适配、政企安全运营中心（SOC）与安全大模型落地，构建覆盖云网端数一体化的国产化综合防护体系。',
+    labels:[
+      {text:'政企综合安全运营与信创网关', point:[6.8, 2.2, -2.6]},
+      {text:'合规审计与加密传输底座', point:[5.4, 1.4, -2.8]}
+    ]
+  },
+  'enterprise.ot': {
+    id:'enterprise.ot', name:'工控 OT 与关键基建', group:'enterprise',
+    characteristic:'针对电力、制造、能源等工业控制系统（ICS/SCADA）提供无损协议解析、工业资产发现与物理隔离防护，抵御国家级定向威胁。',
+    labels:[
+      {text:'工业 OT/ICS 控制与单向网闸', point:[7.4, 2.0, -1.0]},
+      {text:'关键基础设施威胁情报中继', point:[6.4, 3.1, -2.2]}
+    ]
+  },
+  'enterprise.consumer': {
+    id:'enterprise.consumer', name:'消费级数字安全', group:'enterprise',
+    characteristic:'面向全球数亿个人与家庭用户提供终端反病毒、身份防盗监测、隐私 VPN 与防诈骗保护，构成稳定高毛利现金流底座。',
+    labels:[
+      {text:'个人终端与数字身份防护云', point:[5.8, 1.5, -3.6]},
+      {text:'隐私加密与反诈监测节点', point:[7.6, 1.6, -3.4]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'panw', name:'Palo Alto Networks', abbr:'PANW', exchange:'NASDAQ', ticker:'PANW', groupId:'network',
+    one:'全球营收规模第一的纯网安平台化巨头，覆盖网络、云、SOC 与身份安全',
+    topics:['network.ngfw','network.sase','cloud.cnapp','secops.siem','identity.pam'],
+    capabilityLabels:['Strata 防火墙与 SASE','Cortex XSIAM / SOC','CyberArk 身份整合'],
+    route:'坚定推进“平台化（Platformization）”战略整合碎片化安全预算；2026年2月以 250 亿美元完成收购 CyberArk，将身份安全打造为跨网络与云的连接中枢。',
+    metric:'FY2026 营收 114.8 亿美元（年增 24.5%），员工 21,921 人；下一代安全 ARR 同比增长 33%。',
+    hq:'美国加州圣克拉拉', products:['Strata NGFW / Prisma SASE','Cortex XSIAM','Prisma Cloud','CyberArk Identity Security']
+  },
+  {
+    id:'ftnt', name:'Fortinet 飞塔', abbr:'FTNT', exchange:'NASDAQ', ticker:'FTNT', groupId:'network',
+    one:'全球硬件防火墙出货龙头，以自研安全 ASIC 驱动高性能网络与 SASE 融合',
+    topics:['network.ngfw','network.sase','enterprise.ot'],
+    capabilityLabels:['FortiGate NGFW','Security Fabric 融合架构','自研 SPU 安全芯片'],
+    route:'依托自研安全处理器（ASIC）形成极高性价比与吞吐优势，以 FortiOS 统一操作系统贯通防火墙、SD-WAN、SASE 与工控 OT 防护。',
+    metric:'FY2025 营收 68.0 亿美元（年增 14.2%）；2026Q3 营收 20.8 亿美元（年增 20%，其中产品营收大增 37%）。',
+    hq:'美国加州桑尼维尔', products:['FortiGate 下一代防火墙','FortiSASE / FortiSD-WAN','FortiAnalyzer / FortiSIEM','FortiOT 工业安全']
+  },
+  {
+    id:'zs', name:'Zscaler', abbr:'ZS', exchange:'NASDAQ', ticker:'ZS', groupId:'network',
+    one:'云原生零信任网络与 SSE/SASE 先驱，以 Zero Trust Exchange 取代传统 VPN',
+    topics:['network.sase','data.dspm'],
+    capabilityLabels:['Zero Trust Exchange','ZIA 互联网安全访问','ZPA 私有应用零信任'],
+    route:'构建全球分布式云端零信任代理网络，直接连接用户、工作负载与 AI 智能体至目标应用而不暴露内网；2026年11月与 CrowdStrike 达成 439 亿美元合并协议。',
+    metric:'FY2026 营收 33.5 亿美元（年增 25.4%），年度经常性收入（ARR）达 37.71 亿美元（年增 25%）。',
+    hq:'美国加州圣何塞', products:['Zscaler Internet Access (ZIA)','Zscaler Private Access (ZPA)','Zero Trust Branch','AI Data Protection']
+  },
+  {
+    id:'chkp', name:'Check Point', abbr:'CHKP', exchange:'NASDAQ', ticker:'CHKP', groupId:'network',
+    one:'以色列老牌网络安全巨头，主打高预防率防火墙、云安全与邮件防护',
+    topics:['network.ngfw','cloud.cnapp'],
+    capabilityLabels:['Quantum 边界网关','Harmony 办公与邮件安全','Infinity 统一平台'],
+    route:'坚持“预防优先（Prevention-First）”架构与高现金流经营风格，通过 Infinity 平台协同网关、云原生与混合办公终端防护。',
+    metric:'FY2025 营收 27.3 亿美元（年增 6.3%），全球员工 6,825 人，长期维持高利润率。',
+    hq:'以色列特拉维夫', products:['Quantum Security Gateways','CloudGuard 多云安全','Harmony Email & Workspace']
+  },
+  {
+    id:'net', name:'Cloudflare', abbr:'NET', exchange:'NYSE', ticker:'NET', groupId:'network',
+    one:'全球超大规模边缘网络、DDoS 防护、WAF 与零信任连接云龙头',
+    topics:['network.waf','network.sase','cloud.ai_sec'],
+    capabilityLabels:['全球边缘 WAF / DDoS','Cloudflare One SASE','AI Gateway 防护'],
+    route:'借助覆盖全球的连通云边缘架构同时提供加速与安全防护，将 WAF、零信任访问与 AI 推理流量安全编排融合于同一控制平面。',
+    metric:'FY2025 营收 21.7 亿美元（年增 29.8%）；全球超 20% 互联网流量经其网络，服务 45% 财富 500 强企业。',
+    hq:'美国加州旧金山', products:['Cloudflare WAF & DDoS','Cloudflare One (Zero Trust)','Cloudflare AI Gateway']
+  },
+  {
+    id:'ntsk', name:'Netskope', abbr:'NTSK', exchange:'NASDAQ', ticker:'NTSK', groupId:'network',
+    one:'高成长云原生 SASE 与数据上下文感知安全（SSE/CASB）领军厂商',
+    topics:['network.sase','data.dspm'],
+    capabilityLabels:['Netskope One SASE','CASB 云应用防泄漏','GenAI 影子数据管控'],
+    route:'以深厚的数据防泄漏（DLP）和云应用细粒度上下文解析切入 SSE/SASE 赛道，重点解决企业使用 SaaS 与生成式 AI 时的敏感数据外泄风险。',
+    metric:'FY2026 营收 7.09 亿美元（年增 31.7%），员工 3,281 人，增速居网络与云安全厂商前列。',
+    hq:'美国加州圣克拉拉', products:['Netskope One SSE / SASE','Intelligent DLP','Next-Gen SWG & CASB']
+  },
+  {
+    id:'akam', name:'Akamai 阿卡迈', abbr:'AKAM', exchange:'NASDAQ', ticker:'AKAM', groupId:'network',
+    one:'全球分布式边缘安全、API 防护、微分段与企业级云基础设施巨头',
+    topics:['network.waf','network.sase'],
+    capabilityLabels:['App & API Protector','Guardicore 微分段','分布式边缘防御'],
+    route:'从传统 CDN 成功转型为“安全 + 云计算”双引擎，结合边缘 WAF、防爬虫与 Guardicore 东西向微分段阻断勒索软件内网蔓延。',
+    metric:'2026Q3 安全营收 6.22 亿美元（年增 9%，固定汇率 +10%）；2026 全年总营收指引 44.4–44.65 亿美元。',
+    hq:'美国马萨诸塞州剑桥', products:['Akamai App & API Protector','Akamai Guardicore Segmentation','Prolexic DDoS 清洗']
+  },
+  {
+    id:'ffiv', name:'F5', abbr:'FFIV', exchange:'NASDAQ', ticker:'FFIV', groupId:'network',
+    one:'多云应用交付（ADC）、API 安全与 AI 流量网关核心基础设施厂商',
+    topics:['network.waf','cloud.ai_sec'],
+    capabilityLabels:['BIG-IP 应用交付与安全','Distributed Cloud WAAP','AI 推理网关防护'],
+    route:'卡位企业核心应用流量入口，将传统负载均衡硬件升级为跨本地与多云的 WAAP（Web 应用与 API 保护）及 AI 流量安全网关。',
+    metric:'FY2026 Q4 营收 9.17 亿美元（年增 13%），产品营收 5.10 亿美元（年增 23%），GAAP 毛利率 82.2%。',
+    hq:'美国华盛顿州西雅图', products:['F5 BIG-IP Next','F5 Distributed Cloud WAAP','F5 AI Gateway']
+  },
+  {
+    id:'crwd', name:'CrowdStrike', abbr:'CRWD', exchange:'NASDAQ', ticker:'CRWD', groupId:'endpoint',
+    one:'云原生终端安全（EDR/XDR）绝对领军者，正向网安“智能体操作系统”演进',
+    topics:['endpoint.edr','endpoint.ai_agent','secops.siem','cloud.cnapp','identity.iam'],
+    capabilityLabels:['Falcon 单探针平台','Charlotte AI 智能体','Next-Gen SIEM'],
+    route:'凭借单一轻量级 Falcon 探针横向拓展至身份、云安全与 Next-Gen SIEM；2026年11月宣布 439 亿美元全股票收购 Zscaler，打通“终端 + 网络”统一控制面。',
+    metric:'FY2026 营收 48.1 亿美元（年增 21.7%），截至 2026年7月31日 ARR 达 58.4 亿美元（年增 25%）。',
+    hq:'美国得克萨斯州奥斯汀', products:['Falcon Endpoint & XDR','Falcon Next-Gen SIEM','Falcon Cloud & Identity','Charlotte AI']
+  },
+  {
+    id:'s', name:'SentinelOne', abbr:'S', exchange:'NYSE', ticker:'S', groupId:'endpoint',
+    one:'AI 驱动自主终端、云工作负载与安全数据湖一体化企业安全平台',
+    topics:['endpoint.edr','endpoint.ai_agent','secops.siem','cloud.cnapp'],
+    capabilityLabels:['Singularity AI 平台','Purple AI Athena','自主行为检测与回滚'],
+    route:'强调端侧自主 AI 检测与一键勒索回滚能力，结合高吞吐安全数据湖与 Purple AI 智能体降低企业 SOC 运营门槛。',
+    metric:'FY2026 营收 10.0 亿美元（年增 21.9%），全新 Purple AI Athena 平台单季附着率突破 25%。',
+    hq:'美国加州山景城', products:['Singularity Endpoint & Cloud','Purple AI Athena','Singularity AI SIEM']
+  },
+  {
+    id:'okta', name:'Okta', abbr:'OKTA', exchange:'NASDAQ', ticker:'OKTA', groupId:'identity',
+    one:'全球独立身份认证与访问管理（IAM）龙头，覆盖员工与客户双身份云',
+    topics:['identity.iam','identity.iga'],
+    capabilityLabels:['Workforce Identity Cloud','Customer Identity (Auth0)','身份威胁检测 ITDR'],
+    route:'坚持中立开放生态，预集成数千款企业 SaaS 与安全工具，从 SSO/MFA 延伸至身份治理（IGA）与身份威胁检测响应。',
+    metric:'FY2026 营收 29.2 亿美元（年增 11.8%），全球员工 6,366 人。',
+    hq:'美国加州旧金山', products:['Okta Workforce Identity','Auth0 Customer Identity','Okta Identity Governance']
+  },
+  {
+    id:'cybr', name:'CyberArk (PANW旗下)', abbr:'CYBR', exchange:'', ticker:'', groupId:'identity',
+    one:'特权访问管理（PAM）与机器身份安全全球绝对龙头，已并入 Palo Alto',
+    topics:['identity.pam','identity.iam'],
+    capabilityLabels:['特权访问管理 PAM','机器与 AI 身份安全','凭证保险库与 JIT'],
+    route:'深耕高危管理员账号、DevOps 密钥与机器凭证保护；2026年2月11日以 250 亿美元正式并入 Palo Alto Networks，成为其统一平台身份底座。',
+    metric:'2026年2月以 250 亿美元完成被 Palo Alto Networks 收购，创 Palo Alto 历史最大并购纪录。',
+    hq:'以色列佩塔提克瓦 / 美国波士顿', products:['CyberArk PAM','Machine Identity Security','Conjur Secrets Manager']
+  },
+  {
+    id:'sail', name:'SailPoint', abbr:'SAIL', exchange:'NASDAQ', ticker:'SAIL', groupId:'identity',
+    one:'企业级身份治理与权限管理（IGA）核心龙头，主打 AI 驱动最小权限治理',
+    topics:['identity.iga','identity.iam'],
+    capabilityLabels:['Identity Security Cloud','AI 权限智能推荐','合规审计与职责分离'],
+    route:'聚焦大型跨国企业复杂角色权限、非员工身份与机器账户的自动化生命周期治理，帮助客户满足 DORA、SOX 等严苛合规要求。',
+    metric:'FY2026 营收 10.7 亿美元（年增 24.4%），员工 3,229 人。',
+    hq:'美国得克萨斯州奥斯汀', products:['SailPoint Identity Security Cloud','Non-Employee Risk Management','Access Risk Management']
+  },
+  {
+    id:'wiz', name:'Wiz (Google旗下)', abbr:'WIZ', exchange:'', ticker:'', groupId:'cloud',
+    one:'无代理多云安全（CNAPP）与 AI 原生开发安全现象级龙头，已并入 Google',
+    topics:['cloud.cnapp','cloud.ai_sec'],
+    capabilityLabels:['无代理多云扫描 CNAPP','Security Graph 攻击路径','AI-SPM 原生防护'],
+    route:'首创无代理 API 级多云全量扫描与攻击路径图谱，保持跨 AWS/Azure/GCP 中立防护；2026年3月以 320 亿美元正式完成并入 Google Cloud。',
+    metric:'2026年3月11日以 320 亿美元正式完成被 Google 收购，成为云安全领域里程碑级并购。',
+    hq:'美国纽约 / 以色列特拉维夫', products:['Wiz Cloud (CNAPP)','Wiz Code & Defend','Wiz AI-SPM']
+  },
+  {
+    id:'msft', name:'Microsoft Security', abbr:'MSFT', exchange:'NASDAQ', ticker:'MSFT', groupId:'cloud',
+    one:'全球企业云与操作系统原生安全巨擘，横跨身份、终端、云与 SIEM',
+    topics:['cloud.cnapp','identity.iam','endpoint.edr','secops.siem'],
+    capabilityLabels:['Microsoft Entra 身份','Defender XDR 终端/云','Sentinel SIEM & Copilot'],
+    route:'依托 Microsoft 365 与 Azure 庞大企业底座，将 Entra 身份、Defender 终端/云防护与 Sentinel SIEM 深度绑定，提供开箱即用的平台级覆盖。',
+    metric:'全球市值领先科技巨头（约 3.58 万亿美元），其安全产品矩阵在企业身份、终端与云安全渗透率均位居前列。',
+    hq:'美国华盛顿州雷德蒙德', products:['Microsoft Defender XDR','Microsoft Sentinel','Microsoft Entra ID','Security Copilot']
+  },
+  {
+    id:'aws', name:'AWS Security', abbr:'AMZN', exchange:'NASDAQ', ticker:'AMZN', groupId:'cloud',
+    one:'全球最大公有云原生安全体系，加速布局 AI 安全服务 Continuum 与大模型防御',
+    topics:['cloud.cnapp','cloud.ai_sec','data.dspm'],
+    capabilityLabels:['AWS Continuum AI 安全','GuardDuty / Security Hub','Bedrock 安全模型生态'],
+    route:'将安全能力原生内嵌至云基础设施与 AI 推理平台，围绕云上工作负载、IAM 权限与生成式 AI 护栏提供全栈原生防护。',
+    metric:'2026年6月正式发布全新 AI 安全服务 AWS Continuum，并在 Bedrock 集成两款 OpenAI 网络安全模型。',
+    hq:'美国华盛顿州西雅图', products:['AWS Continuum','Amazon GuardDuty','AWS Security Hub','AWS KMS & Macie']
+  },
+  {
+    id:'rbrk', name:'Rubrik', abbr:'RBRK', exchange:'NYSE', ticker:'RBRK', groupId:'data',
+    one:'零信任数据安全、不可变云备份与勒索软件快速恢复高增长龙头',
+    topics:['data.resilience','data.dspm'],
+    capabilityLabels:['Zero Trust Data Security','不可变备份与勒索检测','DSPM 敏感数据发现'],
+    route:'将传统灾备升级为“数据安全 + 网络韧性”双核心，通过不可变架构、威胁猎杀与数据态势管理确保企业遭勒索后零赎金快速恢复。',
+    metric:'FY2026 营收 13.2 亿美元（年增 48.5%），为上市网安龙头中增速最快的领跑者之一。',
+    hq:'美国加州帕洛阿尔托', products:['Rubrik Security Cloud','Rubrik Ransomware Recovery','Rubrik DSPM']
+  },
+  {
+    id:'vrns', name:'Varonis Systems', abbr:'VRNS', exchange:'NASDAQ', ticker:'VRNS', groupId:'data',
+    one:'非结构化数据安全态势管理（DSPM）与自动化权限收敛专精龙头',
+    topics:['data.dspm'],
+    capabilityLabels:['自动化 DSPM 扫描','AI Copilot 权限防越权','实时数据异常行为监测'],
+    route:'深入分析企业网盘、云存储与数据库中的文件敏感度与访问权限，自动修复过度开放权限，成为企业部署 AI 助手前的关键数据安全前置层。',
+    metric:'FY2025 营收 6.235 亿美元（年增 13.2%），员工及合作团队 2,658 人，全面完成 SaaS 化转型。',
+    hq:'美国佛罗里达州迈阿密', products:['Varonis Data Security Platform','Varonis for Microsoft 365 Copilot','MDDR 托管数据响应']
+  },
+  {
+    id:'csco', name:'Cisco / Splunk', abbr:'CSCO', exchange:'NASDAQ', ticker:'CSCO', groupId:'secops',
+    one:'全球企业网络与安全运营巨擘，整合 Splunk 打造“网络 + SIEM + AI 防御”底座',
+    topics:['secops.siem','network.ngfw','cloud.ai_sec'],
+    capabilityLabels:['Splunk Enterprise SIEM','Cisco Security Cloud','AI Defense 与网络遥测'],
+    route:'依托庞大的企业交换机、路由器与防火墙装机基数，与 Splunk 数据分析及 SIEM 深度融合，提供跨网络层与应用层的端到端可见性。',
+    metric:'FY2026 总营收同比增长 12%，Q4 总营收 173 亿美元（年增 18%）；整合 Splunk 后安全业务持续放量。',
+    hq:'美国加州圣何塞', products:['Splunk Enterprise Security','Cisco Hypershield','Cisco Secure Firewall','Cisco AI Defense']
+  },
+  {
+    id:'tenb', name:'Tenable', abbr:'TENB', exchange:'NASDAQ', ticker:'TENB', groupId:'secops',
+    one:'全球漏洞管理与持续威胁暴露面管理（Exposure Management）领军厂商',
+    topics:['secops.exposure','cloud.cnapp','enterprise.ot'],
+    capabilityLabels:['Tenable One 暴露面平台','Nessus 漏洞扫描引擎','OT 与云端攻击路径'],
+    route:'从行业标准级漏洞扫描器 Nessus 进化为统一暴露面管理平台，关联 IT、云端、身份与工控 OT 资产，量化呈现最易被利用的攻击路径。',
+    metric:'FY2025 营收 9.994 亿美元（年增 11.0%），逼近 10 亿美元大关，员工 1,995 人。',
+    hq:'美国马里兰州哥伦比亚', products:['Tenable One','Tenable Nessus','Tenable Cloud & OT Security']
+  },
+  {
+    id:'rpd', name:'Rapid7', abbr:'RPD', exchange:'NASDAQ', ticker:'RPD', groupId:'secops',
+    one:'面向中大型企业的云端安全运营（SIEM/MDR）与漏洞风险管理平台',
+    topics:['secops.siem','secops.exposure'],
+    capabilityLabels:['InsightIDR 云端 SIEM','托管检测响应 MDR','InsightVM 漏洞管理'],
+    route:'以高性价比“平台 + 7×24 托管专家服务（MDR）”模式切入安全人力紧缺的中大型企业，统一风险评估与告警响应流程。',
+    metric:'FY2025 营收 8.598 亿美元（年增 1.9%），全职员工 2,613 人。',
+    hq:'美国马萨诸塞州波士顿', products:['Rapid7 Command Platform','InsightIDR / InsightVM','Managed Detection & Response']
+  },
+  {
+    id:'qlys', name:'Qualys', abbr:'QLYS', exchange:'NASDAQ', ticker:'QLYS', groupId:'secops',
+    one:'云原生漏洞管理、合规审计与风险运营中心（ROC）高利润率标杆',
+    topics:['secops.exposure','cloud.cnapp'],
+    capabilityLabels:['Enterprise TruRisk Platform','云原生单探针合规','自动化补丁编排'],
+    route:'以轻量化纯云端架构与统一传感器提供资产测绘、漏洞修复与合规审计，强调基于业务风险评分的自动化闭环处置。',
+    metric:'FY2025 营收 6.691 亿美元（年增 10.1%），员工 2,625 人，长期维持高运营利润率。',
+    hq:'美国加州福斯特城', products:['Qualys TruRisk / VMDR','Qualys TotalCloud','Qualys Policy Compliance']
+  },
+  {
+    id:'gen', name:'Gen Digital', abbr:'GEN', exchange:'NASDAQ', ticker:'GEN', groupId:'enterprise',
+    one:'全球最大消费级数字安全与个人身份防盗集团，旗下汇聚 Norton / Avast 等品牌',
+    topics:['enterprise.consumer','identity.iam'],
+    capabilityLabels:['Norton / Avast 终端安全','LifeLock 个人身份防盗','AI 反诈与隐私保护'],
+    route:'通过多品牌矩阵服务全球数亿个人与家庭用户，以高留存订阅模式结合 AI 反钓鱼、身份防盗与金融隐私保护创造强劲自由现金流。',
+    metric:'FY2026 营收 50.0 亿美元（年增 27.1%），全球团队约 3,900 人，营收规模位居纯网安上市公司前三。',
+    hq:'美国亚利桑那州坦佩', products:['Norton 360','Avast / AVG','LifeLock Identity Protection']
+  },
+  {
+    id:'dragos', name:'Dragos (工业安全)', abbr:'DRGS', exchange:'', ticker:'', groupId:'enterprise',
+    one:'全球工业控制系统（OT/ICS）网络安全与关键基础设施威胁情报领军者',
+    topics:['enterprise.ot','secops.siem'],
+    capabilityLabels:['Dragos OT 监测平台','国家级工控威胁情报','关键基础设施应急响应'],
+    route:'专注电力、油气、制造与水务等物理基础设施防护；2026 年获 Accenture 控股投资，并与 runZero、NetRise 联动强化工业资产发现与固件安全。',
+    metric:'2026 年获 Accenture 控股收购并整合工业资产发现生态，领跑全球 OT 安全赛道。',
+    hq:'美国马里兰州汉诺威', products:['Dragos Platform','OT Watch 托管监测','WorldView 工业威胁情报']
+  },
+  {
+    id:'sangfor', name:'深信服', abbr:'300454', exchange:'SZSE', ticker:'300454', groupId:'enterprise',
+    one:'中国网络安全与云计算融合龙头，深耕下一代防火墙、SASE、XDR 与安全 GPT',
+    topics:['enterprise.cn','network.ngfw','network.sase','endpoint.ai_agent'],
+    capabilityLabels:['安全 GPT 大模型','SASE 云安全与 XDR','超融合与桌面云'],
+    route:'坚持“云化 + AI 化”战略，将安全大模型深度融入 XDR、托管检测响应（MSS）与零信任 SASE，同步在政企与海外市场实现高质量盈利修复。',
+    metric:'2025 年营收 80.43 亿元（年增 6.96%），归母净利润 3.93 亿元（大增 99.52%），经营现金流净额 13.42 亿元（+65.29%）。',
+    hq:'中国广东深圳', products:['深信服安全 GPT','AF 下一代防火墙 / SASE','XDR 扩展检测响应','MSS 安全托管服务']
+  },
+  {
+    id:'qianxin', name:'奇安信', abbr:'688561', exchange:'SSE', ticker:'688561', groupId:'enterprise',
+    one:'中国政企全栈网络安全领军企业，覆盖攻防、零信任、数据安全、AI 与信创安全',
+    topics:['enterprise.cn','secops.siem','data.dspm','endpoint.edr'],
+    capabilityLabels:['政企全栈网安底座','态势感知与 SOC','AI 与信创数据安全'],
+    route:'围绕大型政企、金融、能源与关基客户构建内生安全体系，结合 QAX-GPT 安全机器人提升大规模攻防演练与安全运营中心实战效率。',
+    metric:'国内政企网安综合实力领先，2024 年营收 43.5 亿元，全面布局零信任、数据安全与 AI 安全赛道。',
+    hq:'中国北京', products:['天眼威胁检测与响应','NGSOC 态势感知','QAX-GPT 安全机器人','零信任与数据安全体系']
+  },
+  {
+    id:'venustech', name:'启明星辰', abbr:'002439', exchange:'SZSE', ticker:'002439', groupId:'enterprise',
+    one:'中国政企与运营商网安核心龙头，深耕边界安全、数据安全与城市安全运营',
+    topics:['enterprise.cn','network.ngfw','data.dspm','secops.siem'],
+    capabilityLabels:['政企与运营商协同','入侵检测与边界安全','数据安全与 SOC 运营'],
+    route:'依托深厚政企客户积淀及运营商战略协同，将传统防火墙、IDS/IPS 能力向云安全、数据要素安全与城市级安全运营中心延伸。',
+    metric:'国内纯网安上市企业第一梯队（数世咨询报告录得网安业务营收 44.77 亿元），政企与关基份额稳固。',
+    hq:'中国北京', products:['天清汉马防火墙/UTM','泰合安全管理平台 (SOC)','数据绿洲数据安全体系','九天·泰合安全大模型']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'panw',     target:'cybr',      type:'acquisition', label:'250 亿美元完成收购', detail:'2026年2月11日 Palo Alto Networks 以 250 亿美元正式完成收购 CyberArk，将特权访问与机器身份安全全面融入其统一平台。', url:'https://www.crn.com/news/channel-news/2026/the-10-biggest-merger-and-acquisition-deals-in-2026'},
+  {id:'r2',  source:'crwd',     target:'zs',        type:'acquisition', label:'439 亿美元合并协议', detail:'2026年11月23日 CrowdStrike 宣布以 439 亿美元全股票收购 Zscaler，打造横跨终端、AI 智能体与零信任网络的统一安全操作系统。', url:'https://www.crn.com/news/channel-news/2026/the-10-biggest-merger-and-acquisition-deals-in-2026'},
+  {id:'r3',  source:'wiz',      target:'aws',       type:'multicloud',  label:'多云无代理防护',     detail:'Wiz 于 2026年3月以 320 亿美元并入 Google Cloud 后，仍保持对 AWS、Azure 等竞争云平台工作负载的无代理 CNAPP 扫描与防护。', url:'https://www.channelinsider.com/channel-business/mergers-and-acquisitions/news-2026-cybersecurity-acquisitions-recap/'},
+  {id:'r4',  source:'wiz',      target:'msft',      type:'multicloud',  label:'跨云工作负载检测',   detail:'Wiz 与 Azure 多云环境深度对接，实现跨云镜像、容器与 AI 开发管线的统一攻击路径可视化。', url:'https://www.channelinsider.com/channel-business/mergers-and-acquisitions/news-2026-cybersecurity-acquisitions-recap/'},
+  {id:'r5',  source:'crwd',     target:'okta',      type:'integration', label:'零信任身份联动',     detail:'CrowdStrike Falcon 终端风险评分与 Okta 身份策略实时联动，当终端出现异常入侵迹象时自动触发 MFA 升级或会话吊销。', url:'https://programs.com/resources/largest-cybersecurity-companies/'},
+  {id:'r6',  source:'crwd',     target:'net',       type:'integration', label:'终端 + 边缘零信任',  detail:'CrowdStrike 与 Cloudflare 协同集成设备健康状态与边缘零信任网关策略，强化混合办公与分布式应用访问防护。', url:'https://qz.com/largest-cybersecurity-companies-market-value-investing-news-network'},
+  {id:'r7',  source:'zs',       target:'okta',      type:'integration', label:'SASE + IAM 生态',    detail:'Zscaler Zero Trust Exchange 与 Okta 身份云高度互补，联合构成大型企业经典“身份 + 零信任网络访问”架构组合。', url:'https://programs.com/resources/largest-cybersecurity-companies/'},
+  {id:'r8',  source:'panw',     target:'okta',      type:'integration', label:'平台身份上下文集成', detail:'Palo Alto Networks Prisma SASE 与 Cortex XSIAM 深度接入 Okta 身份日志，实现跨网络与身份的联合威胁狩猎。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r9',  source:'sail',     target:'okta',      type:'integration', label:'认证与权限治理互补', detail:'Okta 负责前端 SSO/MFA 认证，SailPoint 负责后端精细化权限治理与合规审计，共同覆盖完整企业身份生命周期。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r10', source:'sail',     target:'cybr',      type:'integration', label:'IGA + PAM 联合治理', detail:'SailPoint 身份治理与 CyberArk 特权凭证管理深度打通，实现高危管理员权限的审批、签发与回收闭环。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r11', source:'rbrk',     target:'msft',      type:'integration', label:'M365 与 Azure 韧性', detail:'Rubrik 为 Microsoft 365、Azure 与 Entra ID 提供零信任不可变备份与勒索快速恢复，并同步接入 Microsoft Sentinel。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r12', source:'rbrk',     target:'crwd',      type:'integration', label:'终端检测 + 数据恢复', detail:'Rubrik 与 CrowdStrike 联动，将终端勒索告警直接关联至数据备份快照扫描，快速定位最后一份干净恢复点。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r13', source:'vrns',     target:'msft',      type:'integration', label:'Copilot 数据防越权', detail:'Varonis 自动收敛 Microsoft 365 与 SharePoint 中过度开放的敏感文件权限，防止企业启用 AI Copilot 时发生数据越权泄露。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r14', source:'csco',     target:'panw',      type:'ecosystem',   label:'SIEM 日志生态接入',  detail:'Splunk 作为企业级 SIEM 枢纽广泛接入 Palo Alto、Fortinet 等多厂商防火墙日志，形成异构安全运营数据底座。', url:'https://www.cybersecuritydive.com/news/cisco-security-revenue-surges-agentic-ai-sharpens-cyberattacks/827896/'},
+  {id:'r15', source:'csco',     target:'ftnt',      type:'ecosystem',   label:'网络与安全协同',     detail:'两家巨头共同主导全球企业网络边界与防火墙基础设施，并在 Splunk 安全分析与多厂商 SOC 生态中广泛共存。', url:'https://www.tikr.com/blog/palo-alto-and-cloudflare-are-the-next-generation-ai-based-security-per-ted-mortonson-money-is-following'},
+  {id:'r16', source:'s',        target:'wiz',       type:'integration', label:'运行时 + 云态势联动', detail:'SentinelOne 端侧与容器运行时检测结合 Wiz 无代理云风险图谱，形成从静态配置到动态攻击拦截的云安全闭环。', url:'https://www.saasmag.com/cybersecurity-saas-premium-multiples-2026/'},
+  {id:'r17', source:'ntsk',     target:'okta',      type:'integration', label:'SSE + 身份风控联动', detail:'Netskope One SSE 结合 Okta 用户身份与设备信任上下文，动态管控云端 SaaS 与生成式 AI 敏感数据上传。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r18', source:'akam',     target:'aws',       type:'ecosystem',   label:'多云边缘与 API 防护', detail:'Akamai 边缘 WAF 与 Guardicore 微分段保护部署于 AWS 等公有云及混合云环境的关键企业应用与 API 入口。', url:'https://www.akamai.com/newsroom/press-release/akamai-reports-third-quarter-2026-financial-results'},
+  {id:'r19', source:'ffiv',     target:'aws',       type:'ecosystem',   label:'多云应用交付与安全', detail:'F5 Distributed Cloud 与 BIG-IP Next 为跨本地机房与 AWS 云端的企业应用及 AI 推理接口提供统一流量安全治理。', url:'https://www.f5.com/company/news/press-releases/earnings-q4-fy26'},
+  {id:'r20', source:'tenb',     target:'csco',      type:'integration', label:'暴露面 + SIEM 联动', detail:'Tenable 资产漏洞与攻击路径数据汇入 Splunk SIEM，帮助 SOC 团队按真实可利用风险排定修补与响应优先级。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r21', source:'dragos',   target:'ftnt',      type:'ecosystem',   label:'工控 OT 纵深协同',   detail:'Dragos 工业协议深度监测与 Fortinet 工业级防火墙协同，共同保障能源、电力与制造企业 OT/IT 边界安全。', url:'https://www.channelinsider.com/channel-business/mergers-and-acquisitions/news-2026-cybersecurity-acquisitions-recap/'},
+  {id:'r22', source:'rpd',      target:'qlys',      type:'ecosystem',   label:'漏洞与暴露面竞合',   detail:'Rapid7、Qualys 与 Tenable 共同构成全球漏洞评估与暴露面管理核心阵营，加速向风险编排与云原生托管响应演进。', url:'https://bebop.ai/companies/largest-cybersecurity-companies'},
+  {id:'r23', source:'sangfor',  target:'qianxin',   type:'ecosystem',   label:'中国网安双核心阵营', detail:'深信服与奇安信分别代表中国网安“云化/产品标准化”与“大型政企全栈实战”两大核心路径，共同推进安全大模型与信创落地。', url:'https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300454&id=12052056'},
+  {id:'r24', source:'qianxin',  target:'venustech', type:'ecosystem',   label:'政企与关基协同格局', detail:'奇安信与启明星辰深耕国内政企、运营商与关键信息基础设施市场，在城市 SOC 运营与数据安全领域构成主力格局。', url:'https://kuku.baidu.com/landing/tscp_doc/9c0db85d2b6d9b08785610331d651daa'}
+];
+
+const RELATION_COLORS = {
+  acquisition: '#E91E63',
+  multicloud:  '#D84315',
+  integration: '#06B6D4',
+  ecosystem:   '#7B61FF'
+};
+
+const PRIORITY = ['panw','crwd','ftnt','zs','net','msft','wiz','cybr','okta','csco','rbrk','sangfor','qianxin','venustech','s','sail','chkp','aws','akam','ffiv','tenb','ntsk','gen','dragos','vrns','rpd','qlys'];
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D CYBER DEFENSE ARCHITECTURE (Three.js r128)
+   ========================================================= */
+class CyberDefenseScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.rotors = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.layers = {};
+
+    this.target = new THREE.Vector3(0.8, 2.5, 0.2);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.64;
+    this.phi = 1.00;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 20.5;
+    this.desiredSpan = 20.5;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090b);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.68);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf0fbff, 0.85);
+    key.position.set(16, 28, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc8e4ff, 0.52);
+    fill.position.set(-18, 14, -14);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8c8ff, 0.30);
+    rim.position.set(0, -10, 16);
+    this.scene.add(rim);
+
+    this.buildArchitecture();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090b : 0xf4f5f8);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.64 : 0.78;
+    if (this.basePadMat) this.basePadMat.color.setHex(isDark ? 0x161b24 : 0xe3e9f0);
+    if (this.slabMat) this.slabMat.color.setHex(isDark ? 0x1e2633 : 0xd6e0ea);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x2c3a4d : 0xb8c7d8);
+    if (this.shieldShellMat) this.shieldShellMat.color.setHex(isDark ? 0x06b6d4 : 0x0284c7);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.58,
+      metalness: opts.metalness ?? 0.22,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, seg, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.88) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness: 0.38, metalness: 0.25,
+      transparent: opacity < 1, opacity,
+      emissive: new THREE.Color(color), emissiveIntensity: 0.22
+    });
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.10, speed = 0.28, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildArchitecture() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Stepped Cyber Defense Base Plinth
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.layers.base = baseGroup;
+
+    this.basePadMat = this.mat(0x161b24, {roughness: 0.84, metalness: 0.08});
+    this.slabMat = this.mat(0x1e2633, {roughness: 0.78, metalness: 0.12});
+    this.gridMat = this.mat(0x2c3a4d, {roughness: 0.85});
+
+    this.addBox(baseGroup, 17.6, 0.34, 11.4, 0.8, -0.17, 0.2, this.basePadMat);
+    this.addBox(baseGroup, 13.0, 0.26, 9.2, 0.0, 0.13, 0.4, this.slabMat);
+    for (let x = -6.0; x <= 6.0; x += 1.2) {
+      this.addBox(baseGroup, 0.03, 0.02, 8.8, x, 0.27, 0.4, this.gridMat);
+    }
+    for (let z = -3.8; z <= 4.6; z += 1.2) {
+      this.addBox(baseGroup, 12.6, 0.02, 0.03, 0.0, 0.27, z, this.gridMat);
+    }
+    // Enterprise / OT wing pad
+    this.addBox(baseGroup, 3.6, 0.24, 5.4, 7.0, 0.12, -2.1, this.mat(0x1b2b24, {roughness: 0.82}));
+
+    // 2. Outer Translucent Cyber Shield Shell (fades on "打开外层防护壳")
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.layers.shell = shellGroup;
+
+    this.shieldShellMat = this.mat(0x06b6d4, {transparent: true, opacity: 0.14, roughness: 0.18, metalness: 0.15, doubleSide: true});
+    const domeGeo = new THREE.CylinderGeometry(6.3, 6.8, 4.8, 6, 1, true);
+    const shieldWall = new THREE.Mesh(domeGeo, this.shieldShellMat);
+    shieldWall.position.set(0.0, 2.7, 0.4);
+    shellGroup.add(shieldWall);
+    const shieldCap = new THREE.Mesh(
+      new THREE.CylinderGeometry(5.6, 6.3, 0.18, 6),
+      this.mat(0x0288d1, {transparent: true, opacity: 0.18, roughness: 0.25})
+    );
+    shieldCap.position.set(0.0, 5.15, 0.4);
+    shellGroup.add(shieldCap);
+    this.shellMeshes.push(shieldWall, shieldCap);
+
+    // 3. Layer 1: Perimeter Firewall, SASE Gateways & Edge WAF Pillars
+    const perimGroup = new THREE.Group();
+    root.add(perimGroup);
+    this.layers.perimeter = perimGroup;
+
+    const fwMat = this.mat(0x0288d1, {roughness: 0.34, metalness: 0.38, emissive: 0x0288d1, emissiveIntensity: 0.18});
+    const fwFrame = this.mat(0x334155, {roughness: 0.45, metalness: 0.45});
+    // Central NGFW / SASE Inspection Arch
+    this.addBox(perimGroup, 0.52, 3.1, 0.65, -1.65, 1.82, 4.4, fwFrame);
+    this.addBox(perimGroup, 0.52, 3.1, 0.65,  1.65, 1.82, 4.4, fwFrame);
+    this.addBox(perimGroup, 3.85, 0.46, 0.72, 0.0, 3.45, 4.4, fwMat);
+    this.addBox(perimGroup, 2.75, 2.75, 0.08, 0.0, 1.82, 4.4, this.mat(0x38bdf8, {transparent: true, opacity: 0.28, emissive: 0x06b6d4, emissiveIntensity: 0.35}));
+    // Edge WAF & DDoS Scrubbing Pillars
+    for (const wx of [-3.5, 3.5]) {
+      this.addBox(perimGroup, 0.95, 2.8, 0.95, wx, 1.66, 4.2, fwFrame);
+      this.addBox(perimGroup, 1.02, 0.24, 1.02, wx, 3.08, 4.2, fwMat);
+      this.addBox(perimGroup, 0.82, 0.14, 1.0, wx, 2.15, 4.2, this.mat(0x22d3ee, {emissive: 0x06b6d4, emissiveIntensity: 0.45}));
+      this.addBox(perimGroup, 0.82, 0.14, 1.0, wx, 1.45, 4.2, this.mat(0x22d3ee, {emissive: 0x06b6d4, emissiveIntensity: 0.45}));
+    }
+    // Incoming inspected traffic paths
+    const inFlow1 = this.addTube(perimGroup, [[0.0, 1.6, 6.2], [0.0, 1.6, 4.4], [0.0, 2.2, 0.8]], 0.055, 0x06b6d4, 0.92);
+    const inFlow2 = this.addTube(perimGroup, [[-3.5, 1.8, 5.8], [-3.5, 2.0, 4.2], [-4.4, 2.0, 1.6]], 0.048, 0x38bdf8, 0.88);
+    const inFlow3 = this.addTube(perimGroup, [[ 3.5, 1.8, 5.8], [ 3.5, 2.0, 4.2], [ 4.4, 2.2, 1.6]], 0.048, 0x38bdf8, 0.88);
+    this.addPulse(perimGroup, inFlow1.curve, 0x22d3ee, 0.11, 0.34, 0.0);
+    this.addPulse(perimGroup, inFlow1.curve, 0x22d3ee, 0.11, 0.34, 0.5);
+    this.addPulse(perimGroup, inFlow2.curve, 0x38bdf8, 0.095, 0.30, 0.2);
+    this.addPulse(perimGroup, inFlow3.curve, 0x38bdf8, 0.095, 0.30, 0.65);
+
+    // 4. Layer 2: Endpoint & XDR Fleet (Left Wing)
+    const endGroup = new THREE.Group();
+    root.add(endGroup);
+    this.layers.endpoint = endGroup;
+
+    const xdrMat = this.mat(0x00897b, {roughness: 0.36, metalness: 0.35, emissive: 0x00897b, emissiveIntensity: 0.2});
+    const nodeMat = this.mat(0x334155, {roughness: 0.48, metalness: 0.35});
+    this.addBox(endGroup, 2.8, 0.16, 3.6, -4.6, 0.34, 1.1, this.mat(0x132a27, {roughness: 0.7}));
+    for (const [ex, ez, h] of [[-5.3, 2.1, 2.2],[-4.0, 2.1, 1.9],[-5.3, 0.2, 2.5],[-4.0, 0.2, 2.1]]) {
+      this.addBox(endGroup, 0.86, h, 0.92, ex, 0.42 + h / 2, ez, nodeMat);
+      this.addBox(endGroup, 0.9, 0.14, 0.96, ex, 0.42 + h, ez, xdrMat);
+      this.addBox(endGroup, 0.66, 0.1, 0.06, ex, 0.42 + h * 0.68, ez + 0.48, this.mat(0x2dd4bf, {emissive: 0x14b8a6, emissiveIntensity: 0.5}));
+    }
+    const xdrTel = this.addTube(endGroup, [[-4.6, 2.95, 1.1], [-4.6, 4.4, 1.1], [-1.6, 5.7, 0.3]], 0.045, 0x14b8a6, 0.88);
+    this.addPulse(endGroup, xdrTel.curve, 0x2dd4bf, 0.10, 0.32, 0.1);
+    this.addPulse(endGroup, xdrTel.curve, 0x2dd4bf, 0.10, 0.32, 0.6);
+
+    // 5. Layer 3: Identity & Zero-Trust Verification Core (Center Pillar)
+    const idGroup = new THREE.Group();
+    root.add(idGroup);
+    this.layers.identity = idGroup;
+
+    const iamMat = this.mat(0x7b61ff, {roughness: 0.28, metalness: 0.42, emissive: 0x7b61ff, emissiveIntensity: 0.28});
+    this.addCyl(idGroup, 1.15, 1.32, 0.42, 8, 0.0, 0.48, 0.0, this.mat(0x2d2654, {roughness: 0.5}));
+    this.addCyl(idGroup, 0.62, 0.62, 3.6, 8, 0.0, 2.48, 0.0, iamMat);
+    this.addCyl(idGroup, 0.92, 0.92, 0.22, 8, 0.0, 4.32, 0.0, this.mat(0xa78bfa, {emissive: 0x7b61ff, emissiveIntensity: 0.35}));
+    // Rotating Zero-Trust policy rings
+    for (const [ry, rr, spd] of [[1.7, 1.35, 1.1], [2.75, 1.55, -0.85], [3.75, 1.22, 1.35]]) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(rr, 0.055, 10, 36),
+        this.mat(0xa78bfa, {emissive: 0x7b61ff, emissiveIntensity: 0.45})
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(0.0, ry, 0.0);
+      idGroup.add(ring);
+      this.rotors.push({mesh: ring, axis: 'z', speed: spd});
+    }
+    // East-West Zero-Trust verification beams
+    const idLeft  = this.addTube(idGroup, [[0.0, 2.6, 0.0], [-2.3, 2.4, 0.6], [-4.0, 2.2, 1.1]], 0.04, 0x8b5cf6, 0.85);
+    const idRight = this.addTube(idGroup, [[0.0, 2.6, 0.0], [ 2.3, 2.5, 0.6], [ 4.0, 2.4, 1.1]], 0.04, 0x8b5cf6, 0.85);
+    const idBack  = this.addTube(idGroup, [[0.0, 2.2, 0.0], [ 0.0, 2.0, -1.5], [0.0, 1.8, -2.8]], 0.045, 0xa78bfa, 0.90);
+    this.addPulse(idGroup, idLeft.curve,  0xc4b5fd, 0.09, 0.36, 0.0);
+    this.addPulse(idGroup, idRight.curve, 0xc4b5fd, 0.09, 0.36, 0.35);
+    this.addPulse(idGroup, idBack.curve,  0xc4b5fd, 0.095, 0.32, 0.7);
+
+    // 6. Layer 4: Cloud & CNAPP / DevSecOps Deck (Right Wing)
+    const cloudGroup = new THREE.Group();
+    root.add(cloudGroup);
+    this.layers.cloud = cloudGroup;
+
+    const cnappMat = this.mat(0xd84315, {roughness: 0.35, metalness: 0.35, emissive: 0xd84315, emissiveIntensity: 0.2});
+    const podMat = this.mat(0x475569, {roughness: 0.45, metalness: 0.38});
+    this.addBox(cloudGroup, 2.9, 0.18, 3.6, 4.6, 0.92, 1.1, this.mat(0x3a2018, {roughness: 0.65}));
+    for (const [cx, cy, cz] of [[3.9, 1.65, 2.0],[5.2, 1.65, 2.0],[3.9, 1.65, 0.3],[5.2, 1.65, 0.3],[4.55, 2.75, 1.15]]) {
+      this.addBox(cloudGroup, 0.96, 0.86, 0.96, cx, cy, cz, podMat);
+      this.addBox(cloudGroup, 1.02, 0.12, 1.02, cx, cy + 0.46, cz, cnappMat);
+    }
+    const cloudTel = this.addTube(cloudGroup, [[4.55, 3.3, 1.15], [4.55, 4.5, 1.15], [1.6, 5.7, 0.3]], 0.045, 0xf97316, 0.88);
+    this.addPulse(cloudGroup, cloudTel.curve, 0xfb923c, 0.10, 0.30, 0.25);
+    this.addPulse(cloudGroup, cloudTel.curve, 0xfb923c, 0.10, 0.30, 0.75);
+
+    // 7. Layer 5: Data Security & AI Guardrails Vault (Rear Core)
+    const dataGroup = new THREE.Group();
+    root.add(dataGroup);
+    this.layers.data = dataGroup;
+
+    const goldMat = this.mat(0xc78a00, {roughness: 0.3, metalness: 0.55, emissive: 0xc78a00, emissiveIntensity: 0.2});
+    const vaultMat = this.mat(0x1e293b, {roughness: 0.42, metalness: 0.5});
+    this.addBox(dataGroup, 3.6, 0.22, 2.1, 0.0, 0.38, -2.8, this.mat(0x2d2410, {roughness: 0.7}));
+    for (const dx of [-1.1, 0.0, 1.1]) {
+      this.addBox(dataGroup, 0.84, 2.15, 1.25, dx, 1.56, -2.8, vaultMat);
+      this.addBox(dataGroup, 0.88, 0.16, 1.3, dx, 2.66, -2.8, goldMat);
+      this.addBox(dataGroup, 0.62, 0.1, 0.06, dx, 1.9, -2.14, this.mat(0xfbbf24, {emissive: 0xf59e0b, emissiveIntensity: 0.45}));
+      this.addBox(dataGroup, 0.62, 0.1, 0.06, dx, 1.4, -2.14, this.mat(0xfbbf24, {emissive: 0xf59e0b, emissiveIntensity: 0.45}));
+    }
+    const dataTel = this.addTube(dataGroup, [[0.0, 2.75, -2.8], [0.0, 4.4, -2.8], [0.0, 5.7, -1.0]], 0.045, 0xf59e0b, 0.88);
+    this.addPulse(dataGroup, dataTel.curve, 0xfcd34d, 0.10, 0.26, 0.4);
+
+    // 8. Layer 6: Elevated SOC / SIEM / SOAR Command Bridge (Top Level)
+    const socGroup = new THREE.Group();
+    root.add(socGroup);
+    this.layers.secops = socGroup;
+
+    const socMat = this.mat(0xe91e63, {roughness: 0.32, metalness: 0.38, emissive: 0xe91e63, emissiveIntensity: 0.24});
+    const deckMat = this.mat(0x1f2430, {roughness: 0.48, metalness: 0.38});
+    this.addCyl(socGroup, 3.25, 2.9, 0.3, 6, 0.0, 5.62, 0.0, deckMat);
+    this.addCyl(socGroup, 3.3, 3.3, 0.08, 6, 0.0, 5.8, 0.0, socMat);
+    // 3 Holographic SOC Telemetry Consoles
+    for (const [sx, sz, ry] of [[-1.5, -0.5, 0.45], [0.0, -1.1, 0], [1.5, -0.5, -0.45]]) {
+      const scr = this.addBox(socGroup, 1.32, 0.84, 0.08, sx, 6.32, sz, this.mat(0xf43f5e, {transparent: true, opacity: 0.68, emissive: 0xe91e63, emissiveIntensity: 0.45}));
+      scr.rotation.y = ry;
+    }
+    const radar = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15, 0.05, 10, 42),
+      this.mat(0xf472b6, {emissive: 0xe91e63, emissiveIntensity: 0.5})
+    );
+    radar.rotation.x = Math.PI / 2;
+    radar.position.set(0.0, 6.2, 0.0);
+    socGroup.add(radar);
+    this.rotors.push({mesh: radar, axis: 'z', speed: 0.65});
+
+    // 9. Layer 7: Enterprise, Sovereign & Industrial OT Wing (Far Right Rear)
+    const entGroup = new THREE.Group();
+    root.add(entGroup);
+    this.layers.enterprise = entGroup;
+
+    const entMat = this.mat(0x2e7d32, {roughness: 0.38, metalness: 0.34, emissive: 0x2e7d32, emissiveIntensity: 0.18});
+    const cabMat = this.mat(0x374151, {roughness: 0.52, metalness: 0.34});
+    for (const [ox, oz, oh] of [[6.4, -3.2, 2.6], [7.6, -3.2, 2.1], [7.0, -1.1, 2.3]]) {
+      this.addBox(entGroup, 0.96, oh, 1.12, ox, 0.24 + oh / 2, oz, cabMat);
+      this.addBox(entGroup, 1.0, 0.18, 1.16, ox, 0.24 + oh, oz, entMat);
+    }
+    // Air-gap Diode Link to Vault & SOC
+    const otLink = this.addTube(entGroup, [[6.4, 2.0, -2.6], [4.2, 2.0, -2.8], [1.7, 1.9, -2.8]], 0.045, 0x22c55e, 0.88);
+    this.addPulse(entGroup, otLink.curve, 0x4ade80, 0.095, 0.24, 0.15);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(16.2, 19.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.8, 2.5, 0.2);
+    this.desiredTheta = 0.64;
+    this.desiredPhi = 1.00;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.04;
+    this.desiredPhi = 1.22;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      network:    {theta: 0.16, phi: 1.08, zoom: 1.55},
+      endpoint:   {theta: -0.42, phi: 0.98, zoom: 1.75},
+      identity:   {theta: 0.48, phi: 0.94, zoom: 1.85},
+      cloud:      {theta: 0.85, phi: 0.96, zoom: 1.75},
+      data:       {theta: 0.36, phi: 0.92, zoom: 1.75},
+      secops:     {theta: 0.52, phi: 0.82, zoom: 1.55},
+      enterprise: {theta: 0.96, phi: 1.02, zoom: 1.65}
+    };
+    const p = presets[groupId] || {theta: 0.64, phi: 1.0, zoom: 1.5};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['identity','data','endpoint','cloud'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.25, 0.085, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(66, Math.min(w - 66, p.x + g.hotspotOffset[0] * (w < 460 ? 0.52 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.62 : 0.88)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const offsetY = this.state.group === 'secops' ? this.explode * 2.2 : (this.state.group === 'cloud' ? this.explode * 1.1 : 0);
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1] + offsetY, l.point[2]));
+        el.style.left = Math.max(82, Math.min(w - 82, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 124, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 42;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    if (this.layers.secops)     this.layers.secops.position.y = this.explode * 2.3;
+    if (this.layers.cloud)      this.layers.cloud.position.set(this.explode * 1.35, this.explode * 0.9, 0);
+    if (this.layers.endpoint)   this.layers.endpoint.position.set(-this.explode * 1.35, this.explode * 0.4, 0);
+    if (this.layers.perimeter)  this.layers.perimeter.position.z = this.explode * 1.65;
+    if (this.layers.data)       this.layers.data.position.z = -this.explode * 1.45;
+    if (this.layers.enterprise) this.layers.enterprise.position.x = this.explode * 1.5;
+    if (this.layers.shell)      this.layers.shell.position.y = this.explode * 1.8;
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m === this.shellMeshes[0] ? 0.14 : 0.18;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.92);
+      m.material.depthWrite = false;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const rt of this.rotors) {
+        rt.mesh.rotation[rt.axis] += dt * rt.speed * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="网络安全产业公司关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(64, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 74}" y="${y - 20}" width="148" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 家</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#06B6D4';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#06B6D4';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('cyber_atlas_inspira_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#06B6D4';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+    ${badge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      ${c.ticker ? `<small class="ticker">${esc(listing(c))}</small>` : ''}
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0, 3).map(topicName).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  return `<div class="relationship-list">
+    <h3>公司之间的连接 (${rels.length})</h3>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  return `<div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(listing(c) || c.hq)}</small>
+    </div>
+  </div>
+  <p class="company-one">${esc(c.one)}</p>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="metric-box inspira-beam-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
+  <p class="route-copy">${esc(c.route)}</p>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的产业连接`
+    : topicId
+      ? `${topicName(topicId)} · 公司图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 公司图谱`
+        : '一座零信任防御矩阵，连接整个网安产业';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 家公司 · 点击节点查看业务、并购与生态连接`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(groupById.get(active.groupId)?.name || '网安公司')}</div>`;
+  } else if (topicId) {
+    $('selection-info').innerHTML = `<div class="eyebrow">DEFENSE LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `<div class="eyebrow">SECURITY DOMAIN / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方技术细分环节，查看该防线在零信任纵深防御架构中的位置与核心厂商。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE CYBERSECURITY</div>
+      <h2>防线如何协同，厂商连接谁？</h2>
+      <p>点选左侧三维纵深防御区域，或点击图谱中的公司节点，沿网络边界、终端 XDR、身份 IAM、多云与 SOC 探索产业全景。</p>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同防线与关联公司' : topicId ? '这个环节有哪些公司' : '从公司认识网络安全产业';
+  $('related-count').textContent = `${listToShow.length} 家`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配公司，试试股票代码（如 PANW、CRWD、ZS、300454）或技术关键词（如 零信任、XDR、CNAPP、SIEM）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" class="mui-btn-contained" type="button">比较业务</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 纵深防御与遥测流控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开外层防护壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>流量速度 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '透视模式' : '护盾开启'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选防御架构区域，查看对应安全技术与核心公司';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '透视模式' : '护盾开启'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    <table>
+      <tr><td>所属防线</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市/归属</td><td>${esc(listing(c) || '非独立上市 / 已并购')}</td></tr>
+      <tr><td>总部地点</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>业务与技术路线</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品与方案</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE COMPANIES</div>
+    <h1>网络安全公司业务横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>技术路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>在防御架构中的位置</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new CyberDefenseScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+// Restore saved theme preference
+try {
+  const saved = localStorage.getItem('cyber_atlas_inspira_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+// ⌘K / Ctrl+K Search Shortcut
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

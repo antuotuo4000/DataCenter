@@ -1,0 +1,3373 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Semiconductor Atlas · 半导体全产业链图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS
+   Obsidian Dark & Alabaster Light · Aurora Header · Morphing Tabs ·
+   Halo Search · Border Beam · Card Spotlight · Shimmer Button · Dock
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090B;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.84);
+  --bg-card-solid: #141418;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-canvas: #09090B;
+
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(6, 182, 212, 0.44);
+
+  --accent: #06B6D4;
+  --accent-2: #3B82F6;
+  --accent-3: #8B5CF6;
+  --accent-contrast: #041116;
+  --accent-tint: rgba(6, 182, 212, 0.14);
+  --accent-tint-hover: rgba(6, 182, 212, 0.22);
+
+  --spotlight-color: rgba(6, 182, 212, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-canvas: #F4F5F8;
+
+  --fg: #09090B;
+  --fg-secondary: #52525B;
+  --fg-muted: #71717A;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(6, 182, 212, 0.38);
+
+  --accent: #0284C7;
+  --accent-2: #3B82F6;
+  --accent-3: #8B5CF6;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(6, 182, 212, 0.10);
+  --accent-tint-hover: rgba(6, 182, 212, 0.17);
+
+  --spotlight-color: rgba(6, 182, 212, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #FAFAFA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.inspira-shimmer-btn,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px -4px rgba(6, 182, 212, 0.48);
+  white-space: nowrap;
+}
+.inspira-shimmer-btn::after,
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.inspira-shimmer-btn:hover,
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(6, 182, 212, 0.58);
+  filter: brightness(1.06);
+}
+.inspira-outline-btn,
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-outline-btn:hover,
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(6, 182, 212, 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.40), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 56%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(6, 182, 212, 0.18);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(6, 182, 212, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 228px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.inspira-switch-label,
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.inspira-switch,
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.inspira-switch::after,
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inspira-switch:checked,
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+.inspira-switch:checked::after,
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(420px, 1.24fr) 348px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 364px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+/* Floating Inspira Dock */
+.scene-toolbar {
+  position: absolute;
+  top: 54px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 172px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+/* Floating Border-Beam Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.65);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: COMPANY NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(6, 182, 212, 0.08), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.35));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.38; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (SPOTLIGHT CARDS)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 18px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 18px; line-height: 1.38; font-weight: 700; margin: 6px 0 8px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13px; line-height: 1.65; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px; font-weight: 700; margin: 0; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  margin-bottom: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.initial { font-size: 13px; font-family: var(--font-sans); }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company strong { font-size: 13.5px; font-weight: 700; line-height: 1.4; display: block; color: var(--fg); }
+.company p { font-size: 12px; line-height: 1.5; margin: 3px 0; color: var(--fg-secondary); }
+.company small { font-size: 11px; line-height: 1.45; color: var(--fg-muted); display: block; }
+.company .ticker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(6, 182, 212, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge, .company-hero .initial { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); font-weight: 600; display: block; margin-top: 2px; }
+.company-one { font-size: 13px; font-weight: 400; color: var(--fg) !important; line-height: 1.68; }
+.route-copy { font-size: 12.5px; color: var(--fg-secondary); line-height: 1.68; }
+
+.metric-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--fg);
+  line-height: 1.6;
+}
+.metric-box strong { color: var(--accent); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge, .relation-card .initial { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px; line-height: 1.58; margin: 6px 0 4px; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -18px;
+  margin: 14px -18px -18px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .inspira-switch-label, .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="6" width="12" height="12" rx="2"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/>
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">SEMICONDUCTOR ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 半导体全产业链图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">公司全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">晶圆与芯片</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="半导体产业链筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、制程技术" aria-label="搜索公司、股票代码、制程技术">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的半导体晶圆制造与先进封装三维图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / WAFER &amp; CHIPLET</span>
+      <span id="configuration-label" class="pane-badge">2nm GAA · CoWoS 先进封装 · HBM4</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整座架构</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建三维晶圆与先进封装模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选芯片或制造区域，查看对应工艺环节与龙头公司</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / SEMICONDUCTOR ECOSYSTEM</div>
+      <h1 id="network-title">一颗先进封装芯片，串联全球半导体产业</h1>
+      <p id="network-subtitle">公司 × 工艺环节 × 设备、代工与芯片供应连接</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="公司关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>技术环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>公司关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小公司图">−</button>
+      <button id="zoom-in" type="button" aria-label="放大公司图">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从公司认识半导体产业链</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>SEMICONDUCTOR ATLAS · INSPIRA UI / 公司资料</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭资料">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED SEMICONDUCTOR INDUSTRY DATA
+      (7 Subsystems, 17 Topics, 30 Companies, 26 Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'eda_ip',       name:'EDA 与架构 IP',    color:'#7B61FF', anchor:[ 0.0, 5.6,  0.0], hotspotOffset:[  0, -96], topics:['eda.tools','eda.ip']},
+  {id:'equipment',    name:'半导体制造设备',   color:'#0288D1', anchor:[-5.4, 2.8,  0.4], hotspotOffset:[-42, -52], topics:['equip.litho','equip.etch_dep','equip.metro_test']},
+  {id:'materials',    name:'硅片与关键材料',   color:'#00897B', anchor:[-4.6, 1.0,  2.8], hotspotOffset:[-40,  86], topics:['mat.specialty','mat.wafer']},
+  {id:'foundry',      name:'晶圆代工与封装',   color:'#D84315', anchor:[ 0.0, 1.3,  2.4], hotspotOffset:[  0,  96], topics:['foundry.leading','foundry.mature']},
+  {id:'logic',        name:'逻辑芯片与 AI 算力', color:'#E91E63', anchor:[ 0.0, 2.4,  0.0], hotspotOffset:[-84, -18], topics:['logic.ai_gpu','logic.asic','logic.cpu_soc']},
+  {id:'memory',       name:'高带宽存储 HBM',   color:'#C78A00', anchor:[ 2.2, 2.6, -1.6], hotspotOffset:[ 78, -66], topics:['mem.hbm','mem.dram_nand']},
+  {id:'analog_power', name:'模拟与功率器件',   color:'#2E7D32', anchor:[ 5.6, 1.8,  1.2], hotspotOffset:[ 44,  76], topics:['ap.analog','ap.power','ap.mcu']}
+];
+
+const TOPICS = {
+  'eda.tools': {
+    id:'eda.tools', name:'全流程 EDA 与仿真', group:'eda_ip',
+    characteristic:'覆盖芯片 RTL 设计、逻辑综合、物理版图验证与 3D-IC 多物理场热力仿真，是 2nm GAA 与千亿晶体管芯片流片前不可替代的数字化底座。',
+    labels:[
+      {text:'全息 RTL / GDSII 物理版图网表', point:[0.0, 5.8, 0.0]},
+      {text:'3D-IC 热力与信号完整性仿真层', point:[1.6, 5.4, 0.8]}
+    ]
+  },
+  'eda.ip': {
+    id:'eda.ip', name:'处理器架构与接口 IP', group:'eda_ip',
+    characteristic:'通过指令集架构授权与高速 SerDes、UCIe 芯粒互连及 PCIe/HBM 控制器 IP，大幅缩短云厂商与终端巨头自研芯片周期。',
+    labels:[
+      {text:'处理器核心与 UCIe 互连 IP 模块', point:[-1.6, 5.5, -0.6]},
+      {text:'标准芯片架构指令集授权层', point:[0.0, 6.2, -1.0]}
+    ]
+  },
+  'equip.litho': {
+    id:'equip.litho', name:'EUV / DUV 光刻机', group:'equipment',
+    characteristic:'以 13.5nm 极紫外光源与精密反射镜将纳米级电路图案微缩投影至硅片光刻胶，High-NA EUV 成为 2nm 及以下节点核心壁垒。',
+    labels:[
+      {text:'EUV 极紫外光学投影柱', point:[-5.6, 3.8, 0.2]},
+      {text:'13.5nm 极紫外曝光光束', point:[-5.6, 1.8, 0.2]}
+    ]
+  },
+  'equip.etch_dep': {
+    id:'equip.etch_dep', name:'刻蚀、薄膜沉积与涂胶显影', group:'equipment',
+    characteristic:'在光刻后通过原子层沉积（ALD）、化学气相沉积（CVD）与深硅等离子刻蚀反复堆叠百层立体晶体管与 TSV 硅通孔结构。',
+    labels:[
+      {text:'等离子刻蚀与薄膜沉积腔室', point:[-4.8, 2.2, -1.8]},
+      {text:'晶圆涂胶显影传输轨道', point:[-4.4, 1.4, -0.2]}
+    ]
+  },
+  'equip.metro_test': {
+    id:'equip.metro_test', name:'良率检测与芯片测试', group:'equipment',
+    characteristic:'面向先进制程与 CoWoS/HBM 3D 封装执行纳米级缺陷光学检测、关键尺寸量测及高并发自动化测试（ATE），直接决定晶圆厂良率。',
+    labels:[
+      {text:'纳米级光学良率量测探头', point:[-3.6, 2.8, -1.4]},
+      {text:'HBM 与 AI 芯片高速 ATE 测试台', point:[-3.4, 1.6, 1.8]}
+    ]
+  },
+  'mat.specialty': {
+    id:'mat.specialty', name:'特种气体、过滤与湿化学品', group:'materials',
+    characteristic:'随着制程逼近 2nm，晶圆厂对 ppb 级超纯电子特气、微污染过滤膜与 CMP 抛光液的纯度要求呈指数级攀升。',
+    labels:[
+      {text:'超纯电子特气与微污染过滤管路', point:[-5.2, 1.2, 2.8]},
+      {text:'高纯湿化学品与光刻胶供给站', point:[-3.8, 1.0, 3.2]}
+    ]
+  },
+  'mat.wafer': {
+    id:'mat.wafer', name:'300mm 大硅片与封装基板', group:'materials',
+    characteristic:'高平整度 12 英寸单晶硅片是所有先进逻辑与存储芯片的物理载体，配合高多层 ABF 载板支撑超大尺寸 AI 芯片封装。',
+    labels:[
+      {text:'300mm 12 英寸单晶硅晶圆盘', point:[-4.6, 0.8, 2.6]},
+      {text:'高多层 ABF 封装载板基底', point:[-1.8, 0.8, 2.4]}
+    ]
+  },
+  'foundry.leading': {
+    id:'foundry.leading', name:'先进制程代工与 CoWoS', group:'foundry',
+    characteristic:'汇聚 3nm/2nm GAA 晶体管制造与 CoWoS 2.5D 硅中介层先进封装，是全球 AI 算力芯片最核心的产能与技术咽喉。',
+    labels:[
+      {text:'CoWoS 2.5D 硅中介层与微凸块', point:[0.0, 1.3, 1.6]},
+      {text:'高密度 ABF 封装基板与 BGA 焊球', point:[0.0, 0.6, 2.4]}
+    ]
+  },
+  'foundry.mature': {
+    id:'foundry.mature', name:'成熟制程与特色工艺代工', group:'foundry',
+    characteristic:'覆盖 28nm–180nm BCD、高压模拟、射频与车规级 MCU 特色工艺，支撑智能手机、工业自动化、新能源车与物联网庞大基盘。',
+    labels:[
+      {text:'12/8 英寸特色工艺晶圆阵列', point:[-1.8, 1.2, 2.2]},
+      {text:'本土化与车规级代工产能底座', point:[1.8, 1.2, 2.2]}
+    ]
+  },
+  'logic.ai_gpu': {
+    id:'logic.ai_gpu', name:'AI GPU 与加速计算', group:'logic',
+    characteristic:'采用双光罩尺寸大裸片与芯粒（Chiplet）互联架构，凭借极高浮点算力、CUDA 软件生态与高速互联主导大模型训练与推理。',
+    labels:[
+      {text:'双旗舰 2nm/3nm AI 算力裸片', point:[0.0, 2.5, 0.0]},
+      {text:'裸片间超高速硅桥互连通道', point:[0.0, 2.1, 0.6]}
+    ]
+  },
+  'logic.asic': {
+    id:'logic.asic', name:'定制 AI ASIC 与网络芯片', group:'logic',
+    characteristic:'超大规模云厂商携手芯片设计龙头打造定制 XPU 与 448G SerDes 交换芯片，2026 年定制 AI 半导体进入爆发式放量周期。',
+    labels:[
+      {text:'定制 XPU 算力与高速 SerDes 芯粒', point:[-0.9, 2.4, -0.4]},
+      {text:'I/O 互连与共封装光学接口', point:[0.9, 2.4, 0.6]}
+    ]
+  },
+  'logic.cpu_soc': {
+    id:'logic.cpu_soc', name:'通用 CPU 与端侧 SoC', group:'logic',
+    characteristic:'涵盖数据中心服务器 CPU、旗舰 2nm 手机 SoC 与 AI PC 处理器，将高能效 NPU 算力全面下沉至终端与智能座舱。',
+    labels:[
+      {text:'多核计算芯粒与端侧 NPU 引擎', point:[0.9, 2.4, -0.4]},
+      {text:'集成片上缓存与系统总线', point:[-0.9, 2.3, 0.5]}
+    ]
+  },
+  'mem.hbm': {
+    id:'mem.hbm', name:'HBM3E / HBM4 堆叠存储', group:'memory',
+    characteristic:'通过数千条微米级硅通孔（TSV）将 12 层以上 DRAM 裸片垂直堆叠并紧邻 GPU 部署，突破“内存墙”，成为 2026 年最紧缺的半导体品类。',
+    labels:[
+      {text:'12-High 垂直堆叠 HBM4 存储塔', point:[2.3, 2.8, -1.4]},
+      {text:'TSV 硅通孔超宽位宽数据总线', point:[1.4, 2.1, -0.8]}
+    ]
+  },
+  'mem.dram_nand': {
+    id:'mem.dram_nand', name:'DRAM 与企业级 NAND', group:'memory',
+    characteristic:'高容量 DDR5 内存模组与高速企业级 SSD 支撑海量数据湖与 AI 推理缓存，在 AI 需求挤占下推动整个存储行业进入超级景气周期。',
+    labels:[
+      {text:'高密度多层存储晶圆堆栈', point:[2.3, 2.6, 1.4]},
+      {text:'混合键合存储控制基础裸片', point:[2.1, 1.7, 0.0]}
+    ]
+  },
+  'ap.analog': {
+    id:'ap.analog', name:'高性能模拟与信号链', group:'analog_power',
+    characteristic:'负责真实物理世界信号采集、精密电源管理与数据中心高效率供电转换，随着 AI 服务器功耗飙升迎来显著单机价值量跃升。',
+    labels:[
+      {text:'多相精密电源管理芯片 (PMIC)', point:[5.4, 2.1, 1.4]},
+      {text:'高速精密信号链与隔离器件', point:[4.4, 1.6, 0.4]}
+    ]
+  },
+  'ap.power': {
+    id:'ap.power', name:'SiC/GaN 与数据中心电源', group:'analog_power',
+    characteristic:'碳化硅（SiC）与氮化镓（GaN）宽禁带功率半导体大幅提升 800V AI 机柜供电与新能源汽车逆变器的能效密度。',
+    labels:[
+      {text:'SiC / GaN 宽禁带功率模块', point:[6.0, 2.0, -0.4]},
+      {text:'高效率大电流供电汇流排', point:[3.6, 1.4, 0.8]}
+    ]
+  },
+  'ap.mcu': {
+    id:'ap.mcu', name:'汽车与工业 MCU', group:'analog_power',
+    characteristic:'面向智能汽车域控、工业机器人与物联网边缘节点的高可靠微控制器与安全连接芯片，具备长生命周期与高客户黏性。',
+    labels:[
+      {text:'车规级域控 MCU 与工业控制模块', point:[5.8, 1.8, 2.4]},
+      {text:'边缘安全与传感控制总线', point:[4.8, 1.2, 2.0]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'snps', name:'Synopsys 新思科技', abbr:'SNPS', exchange:'NASDAQ', ticker:'SNPS', groupId:'eda_ip',
+    one:'全球第一大芯片设计 EDA 软件、接口 IP 与系统级多物理场仿真巨头',
+    topics:['eda.tools','eda.ip'],
+    capabilityLabels:['数字芯片全流程 EDA','高速接口 IP','系统级多物理场仿真'],
+    route:'从传统芯片 EDA 全面扩展至“从硅片到系统（Silicon to Systems）”工程仿真平台，深度赋能 2nm GAA、3D-IC 先进封装与 AI 驱动芯片设计。',
+    metric:'FY2026 营收创纪录达 97.74 亿美元（年增约 39%），积压订单约 140 亿美元；FY2027 营收指引中值 111.5 亿美元。',
+    hq:'美国加州桑尼维尔', products:['Fusion Compiler / DSO.ai','高速 SerDes / UCIe IP','3DIC Compiler']
+  },
+  {
+    id:'cdns', name:'Cadence 楷登电子', abbr:'CDNS', exchange:'NASDAQ', ticker:'CDNS', groupId:'eda_ip',
+    one:'全球领先的模拟/数字 EDA、硬件仿真加速器与系统设计分析（SDA）巨头',
+    topics:['eda.tools','eda.ip'],
+    capabilityLabels:['模拟与定制 IC EDA','Palladium 硬件仿真','Millennium 系统分析'],
+    route:'凭借模拟/射频设计垄断优势与 Palladium 硬件仿真系统，同步通过 Millennium 平台与系统设计分析（SDA）高增长切入先进封装与 PCB 仿真。',
+    metric:'2026Q3 营收 16.33 亿美元，积压订单达 82 亿美元；2026 全年营收指引 63.87–64.17 亿美元（年增 21%），Non-GAAP 营业利润率逾 44%。',
+    hq:'美国加州圣何塞', products:['Virtuoso / Innovus EDA','Palladium Z3 硬件仿真','Cadence Millennium 平台']
+  },
+  {
+    id:'arm', name:'Arm Holdings', abbr:'ARM', exchange:'NASDAQ', ticker:'ARM', groupId:'eda_ip',
+    one:'全球移动、云端与 AI 边缘计算最核心的处理器指令集架构与计算子系统（CSS）授权商',
+    topics:['eda.ip','logic.cpu_soc'],
+    capabilityLabels:['Armv9 架构授权','Neoverse 云端 CSS','单季百亿颗生态出货'],
+    route:'以“前期架构授权 + 长期芯片出货版税”构建极高毛利商业模式，并向计算子系统（CSS）升级，在数据中心服务器 CPU（如 Grace/Graviton）与端侧 AI 份额持续攀升。',
+    metric:'FY2027 Q2 营收 14.4 亿美元，单季生态伙伴出货超 100 亿颗 Arm 架构芯片，市值约 1,730 亿美元。',
+    hq:'英国剑桥', products:['Armv9 架构','Neoverse 数据中心 CSS','Ethos / Mali 端侧计算 IP']
+  },
+  {
+    id:'asml', name:'ASML 阿斯麦', abbr:'ASML', exchange:'NASDAQ', ticker:'ASML', groupId:'equipment',
+    one:'全球唯一 EUV 极紫外光刻机垄断供应商，半导体微缩物理极限核心守门人',
+    topics:['equip.litho'],
+    capabilityLabels:['EUV 极紫外光刻机','High-NA EUV','浸没式 DUV 光刻'],
+    route:'掌握全球独一无二的 EUV 与 High-NA EUV 光刻系统，每一台先进逻辑与 HBM 产线扩建均离不开其光刻机与长期装机维护服务。',
+    metric:'FY2025 营收 370 亿美元（€327 亿，年增 20.8%），截至 2026Q3 过去 12 个月营收达 458 亿美元（Q3 单季 €117 亿、净利 €49.6 亿）。',
+    hq:'荷兰费尔德霍芬', products:['TWINSCAN EXE High-NA EUV','TWINSCAN NXE EUV','浸没式 ArFi DUV']
+  },
+  {
+    id:'amat', name:'Applied Materials 应用材料', abbr:'AMAT', exchange:'NASDAQ', ticker:'AMAT', groupId:'equipment',
+    one:'全球产品线最全的晶圆制造材料工程设备龙头，覆盖沉积、刻蚀与先进封装',
+    topics:['equip.etch_dep','foundry.leading'],
+    capabilityLabels:['PVD / CVD / ALD 沉积','GAA 与背面供电工艺','混合键合封装设备'],
+    route:'在 2nm GAA 晶体管、背面供电（Backside Power）与先进封装材料工程转换节点全面提升单晶圆厂设备价值量，辅以高黏性 AGS 维保服务。',
+    metric:'截至 2026Q3 过去 12 个月营收达 344 亿美元，2026 前三季度营收同比增长 35.0%。',
+    hq:'美国加州圣克拉拉', products:['Endura PVD / Centura 沉积','Sym3 刻蚀系统','Sculpta 图案整形与键合']
+  },
+  {
+    id:'lrcx', name:'Lam Research 泛林集团', abbr:'LRCX', exchange:'NASDAQ', ticker:'LRCX', groupId:'equipment',
+    one:'全球半导体刻蚀设备绝对龙头，深度受益于 3D NAND 高层堆叠、HBM TSV 与 GAA 工艺',
+    topics:['equip.etch_dep'],
+    capabilityLabels:['介质与导体刻蚀龙头','HBM TSV 深硅刻蚀','原子层沉积与清洗'],
+    route:'随着芯片向三维立体堆叠（3D NAND、HBM4 与 3D 逻辑）演进，刻蚀与选择性沉积步骤激增，泛林集团迎来极高弹性增长。',
+    metric:'截至 2026Q3 过去 12 个月营收达 261 亿美元，2026 前三季度营收同比增长 36.9%。',
+    hq:'美国加州弗里蒙特', products:['Syndion TSV 刻蚀','Kiyo / Flex 刻蚀平台','ALTUS / SABRE 沉积与电镀']
+  },
+  {
+    id:'klac', name:'KLA 科磊', abbr:'KLAC', exchange:'NASDAQ', ticker:'KLAC', groupId:'equipment',
+    one:'全球晶圆工艺控制、光学缺陷检测与纳米级量测绝对垄断龙头',
+    topics:['equip.metro_test'],
+    capabilityLabels:['晶圆光学缺陷检测','光掩模与套刻量测','行业最高设备利润率'],
+    route:'先进制程与超大尺寸 AI 芯片对良率极其敏感，哪怕一颗微米级缺陷都会报废昂贵裸片，驱动晶圆厂大幅提高工艺检测密度。',
+    metric:'截至 2026Q3 过去 12 个月营收达 145 亿美元（FY2026 Q1 单季 32.1 亿美元），毛利率与盈利能力稳居设备巨头前列。',
+    hq:'美国加州米尔皮塔斯', products:['Voyager 激光缺陷检测','Archer 套刻量测','Teron 光掩模检测']
+  },
+  {
+    id:'tel', name:'Tokyo Electron 东京电子', abbr:'8035', exchange:'TSE', ticker:'8035', groupId:'equipment',
+    one:'日本最大半导体制造设备巨头，在涂胶显影机领域拥有近垄断份额',
+    topics:['equip.etch_dep','equip.litho'],
+    capabilityLabels:['涂胶显影机 (Coater/Developer)','低温深孔刻蚀','热处理与晶圆键合'],
+    route:'与 ASML EUV 光刻机直接联机配套全球绝大多数涂胶显影系统，并在 3D NAND 低温极深孔刻蚀与晶圆键合设备持续突破。',
+    metric:'FY2026 年营收达 161.27 亿美元，全球半导体设备营收稳居第一梯队。',
+    hq:'日本东京', products:['CLEAN TRACK LITHIUS 涂胶显影','Tactras / Certas 刻蚀','先进晶圆键合系统']
+  },
+  {
+    id:'ter', name:'Teradyne 泰瑞达', abbr:'TER', exchange:'NASDAQ', ticker:'TER', groupId:'equipment',
+    one:'全球半导体自动化测试设备（ATE）双寡头之一，深度受益 AI 算力与 HBM 测试需求',
+    topics:['equip.metro_test'],
+    capabilityLabels:['UltraFLEXplus SoC 测试','HBM 与存储高速测试','晶圆级系统测试'],
+    route:'AI GPU、定制 ASIC 与 HBM4 晶体管数量和封装复杂度飙升，导致单颗芯片测试时长与高并发测试机台需求大幅增加。',
+    metric:'截至 2026Q3 过去 12 个月营收达 50 亿美元，为先进芯片量产测试核心设备商。',
+    hq:'美国马萨诸塞州北雷丁', products:['UltraFLEXplus SoC 测试机','Magnum 存储测试系统','ETS 模拟功率测试']
+  },
+  {
+    id:'naura', name:'北方华创', abbr:'002371', exchange:'SZSE', ticker:'002371', groupId:'equipment',
+    one:'中国半导体设备平台型绝对龙头，唯一跻身全球半导体设备 Top 10 的中国厂商',
+    topics:['equip.etch_dep'],
+    capabilityLabels:['刻蚀与薄膜沉积平台','炉管与清洗设备','国产替代核心底座'],
+    route:'对标应用材料打造多品类平台型设备布局，全面覆盖刻蚀、PVD/CVD/ALD 薄膜沉积、氧化扩散与清洗机台，深度服务国内晶圆厂扩产。',
+    metric:'唯一入选全球半导体设备 Top 10 的中国企业，2025 上半年以约 22 亿美元营收位居全球第七。',
+    hq:'中国北京', products:['等离子刻蚀机','PVD / CVD / ALD 薄膜沉积','立式炉管与单片清洗机']
+  },
+  {
+    id:'entg', name:'Entegris 英特格', abbr:'ENTG', exchange:'NASDAQ', ticker:'ENTG', groupId:'materials',
+    one:'全球先进制程微污染过滤、特种电子气体与高纯耗材综合材料龙头',
+    topics:['mat.specialty','mat.wafer'],
+    capabilityLabels:['超纯流体与气体过滤','先进制程 CMP 耗材','晶圆载具 FOUP'],
+    route:'作为晶圆厂的“高频消耗品”核心供应商，2nm 与 HBM 工艺步骤增加直接拉动每片晶圆的过滤膜、特气与化学抛光材料消耗量。',
+    metric:'截至 2026Q3 过去 12 个月营收达 35 亿美元，深度绑定全球一线逻辑与存储晶圆厂。',
+    hq:'美国马萨诸塞州比勒里卡', products:['微污染过滤纯化系统','高纯电子特气与沉积前驱体','300mm FOUP 晶圆传送盒']
+  },
+  {
+    id:'onto', name:'Onto Innovation', abbr:'ONTO', exchange:'NYSE', ticker:'ONTO', groupId:'materials',
+    one:'先进封装（CoWoS / HBM）三维光学检测、微凸块量测与特种封装光刻专精厂商',
+    topics:['equip.metro_test','mat.wafer'],
+    capabilityLabels:['Dragonfly 先进封装检测','HBM 微凸块 3D 量测','面板级封装光刻'],
+    route:'精准卡位 2.5D/3D 先进封装工艺控制细分高增长赛道，其 Dragonfly 平台广泛用于检测 CoWoS 中介层与 HBM 堆叠键合缺陷。',
+    metric:'截至 2026Q3 过去 12 个月营收达 13 亿美元，成为先进封装扩产潮的高弹性受益标的。',
+    hq:'美国马萨诸塞州威明顿', products:['Dragonfly G3 检测系统','Iris 薄膜量测','JetStep 先进封装光刻机']
+  },
+  {
+    id:'tsmc', name:'TSMC 台积电', abbr:'TSM', exchange:'TWSE / NYSE', ticker:'2330 / TSM', groupId:'foundry',
+    one:'全球绝对主导的纯晶圆代工与 CoWoS 先进封装霸主，承接全球绝大多数顶级 AI 芯片制造',
+    topics:['foundry.leading'],
+    capabilityLabels:['2nm / 3nm 先进制程','CoWoS / SoIC 先进封装','全球 75% 纯代工市占'],
+    route:'凭借无与伦比的先进制程良率、庞大资本开支护城河与开放创新平台（OIP），成为 NVIDIA、Apple、AMD、Broadcom 等所有无晶圆巨头的共同底座。',
+    metric:'FY2025 营收 1,224 亿美元（年增 36%，毛利率 59.9%）；2026Q3 营收 1.49 万亿新台币、净利 7,630 亿新台币，纯代工市占达 75%。',
+    hq:'中国台湾新竹', products:['N2 / N3 先进逻辑制程','CoWoS 2.5D 硅中介层','SoIC 3D 芯片堆叠']
+  },
+  {
+    id:'smic', name:'中芯国际 SMIC', abbr:'688981', exchange:'SSE / HKEX', ticker:'688981 / 0981', groupId:'foundry',
+    one:'中国大陆规模最大晶圆代工龙头，全球纯晶圆代工营收稳居第二',
+    topics:['foundry.mature'],
+    capabilityLabels:['折合 8 寸月产能超百万片','12 英寸与特色工艺','产业链在地化核心平台'],
+    route:'持续扩充 12 英寸与 8 英寸产能，深耕 BCD、模拟、存储、MCU 与显示驱动等特色工艺，承接消费电子、工业与汽车芯片本土化代工需求。',
+    metric:'2025 年营收 673.23 亿元（年增 16.5%），归母净利润 50.41 亿元（年增 36.3%），折合 8 英寸月产能达 105.9 万片，年产能利用率 93.5%。',
+    hq:'中国上海', products:['12 英寸标准逻辑与特色工艺','8 英寸 BCD / 模拟 / 功率代工','车规级芯片制造平台']
+  },
+  {
+    id:'nvda', name:'NVIDIA 英伟达', abbr:'NVDA', exchange:'NASDAQ', ticker:'NVDA', groupId:'logic',
+    one:'全球营收与市值双第一的 AI 半导体霸主，主导 GPU、CUDA 与整柜 AI 工厂架构',
+    topics:['logic.ai_gpu'],
+    capabilityLabels:['Blackwell / Vera Rubin','CUDA 全栈软件护城河','NVLink 高速互联'],
+    route:'通过一年一代芯片节奏将 GPU、自研 Arm CPU、高速网络芯片与 CUDA 软件打包为整柜级 AI 算力工厂，占据全球 AI 数据中心核心价值份额。',
+    metric:'FY2026 营收 2,159 亿美元（年增 65%，毛利率 71.1%，净利 1,201 亿美元）；2026 年 10 月财季单季营收 1,158 亿美元（数据中心占 1,076 亿美元）。',
+    hq:'美国加州圣克拉拉', products:['Blackwell / Vera Rubin GPU','Grace / Vera CPU','Spectrum-X / NVLink 芯片']
+  },
+  {
+    id:'avgo', name:'Broadcom 博通', abbr:'AVGO', exchange:'NASDAQ', ticker:'AVGO', groupId:'logic',
+    one:'超大规模云厂商定制 AI ASIC（XPU）与数据中心以太网交换芯片双龙头',
+    topics:['logic.asic'],
+    capabilityLabels:['定制 AI XPU / ASIC','Tomahawk 以太网交换芯片','448G SerDes 与光学互连'],
+    route:'深度服务顶级云厂商自研芯片项目，将尖端 SerDes、3.5D 封装集成与基础设施软件结合，成为通用 GPU 之外最具规模的 AI 芯片力量。',
+    metric:'FY2025 营收 639 亿美元（年增 24%）；FY2026 Q3 单季营收 296 亿美元，预计 2026 全年 AI 半导体营收达 560 亿美元（同比暴增 180%）。',
+    hq:'美国加州帕洛阿尔托', products:['定制 AI 加速芯片 (XPU)','Tomahawk 系列交换芯片','高速光互连与 SerDes']
+  },
+  {
+    id:'amd', name:'AMD 超微半导体', abbr:'AMD', exchange:'NASDAQ', ticker:'AMD', groupId:'logic',
+    one:'高性能服务器 CPU（EPYC）、AI GPU 加速器（Instinct）与芯粒架构领军厂商',
+    topics:['logic.ai_gpu','logic.cpu_soc'],
+    capabilityLabels:['EPYC 服务器处理器','Instinct AI 加速器','Chiplet 先进芯粒架构'],
+    route:'凭借先进 Chiplet 芯粒设计与台积电领先工艺在数据中心 CPU 持续抢占份额，并以开放 ROCm 生态加速 Instinct GPU 在超大规模云端落地。',
+    metric:'FY2025 营收 346 亿美元（年增 34%，数据中心 166 亿美元）；2026Q3 单季营收 134 亿美元、净利 24 亿美元。',
+    hq:'美国加州圣克拉拉', products:['Instinct AI 加速卡','EPYC 服务器 CPU','Ryzen AI 处理器']
+  },
+  {
+    id:'intc', name:'Intel 英特尔', abbr:'INTC', exchange:'NASDAQ', ticker:'INTC', groupId:'logic',
+    one:'x86 服务器与 PC 处理器巨头，全力推进 18A 先进节点与外部晶圆代工转型',
+    topics:['logic.cpu_soc','foundry.leading'],
+    capabilityLabels:['x86 Xeon / Core 处理器','Intel 18A 先进制程','IDM 2.0 晶圆代工'],
+    route:'保持行业最高研发强度（占营收 26.1%）攻克 RibbonFET 与背面供电 18A 节点，并在 2026 年底成功签下首个 18A 外部代工客户。',
+    metric:'FY2025 营收 529 亿美元，净亏损大幅收窄至 3 亿美元，研发投入 138 亿美元；2026年11月 CEO 陈立武宣布签下首个 18A 外部代工客户。',
+    hq:'美国加州圣克拉拉', products:['Xeon 服务器处理器','Core Ultra AI PC 芯片','Intel 18A 代工服务']
+  },
+  {
+    id:'qcom', name:'Qualcomm 高通', abbr:'QCOM', exchange:'NASDAQ', ticker:'QCOM', groupId:'logic',
+    one:'全球旗舰移动 SoC、5G 通信基带与智能汽车数字座舱芯片龙头',
+    topics:['logic.cpu_soc'],
+    capabilityLabels:['骁龙旗舰移动 SoC','5G 通信基带与专利','骁龙数字底盘与 AI PC'],
+    route:'结合 Oryon 自研 CPU 核心与高能效 Hexagon NPU，将端侧 AI 算力从旗舰智能手机全面拓展至 Windows AI PC 与智能网联汽车。',
+    metric:'FY2026 Q4 单季营收 103 亿美元，GAAP 净利润 12.5 亿美元，市值约 1,800 亿美元。',
+    hq:'美国加州圣地亚哥', products:['Snapdragon 旗舰 SoC','Snapdragon X AI PC 芯片','Snapdragon Ride 汽车芯片']
+  },
+  {
+    id:'mtk', name:'MediaTek 联发科', abbr:'2454', exchange:'TWSE', ticker:'2454', groupId:'logic',
+    one:'全球出货量领先的移动/边缘 SoC 龙头，成功跃升为云端 AI 定制 ASIC 新锐力量',
+    topics:['logic.cpu_soc','logic.asic'],
+    capabilityLabels:['天玑 2nm 旗舰 SoC','云端 AI 定制 ASIC','NVLink Fusion 生态合作'],
+    route:'依托 448G SerDes 与 3.5D 先进封装能力实现从手机向智能边缘与云端 AI 加速器的跨越，首款云端 AI ASIC 于 2026 年 9 月正式出货。',
+    metric:'2025 年营收 5,959.65 亿新台币（年增 12.3%）；2026Q3 营收 1,681 亿新台币（年增 18.3%），预计 Q4 AI 加速器贡献 25 亿美元营收。',
+    hq:'中国台湾新竹', products:['天玑 9600 Pro (2nm)','云端定制 AI 加速器 ASIC','与 NVIDIA 联合开发 N1X AI PC 芯片']
+  },
+  {
+    id:'cambricon', name:'寒武纪', abbr:'688256', exchange:'SSE', ticker:'688256', groupId:'logic',
+    one:'中国本土核心云端 AI 算力芯片设计领军企业，思元系列加速卡进入规模化盈利期',
+    topics:['logic.ai_gpu','logic.asic'],
+    capabilityLabels:['思元云端 AI 训练/推理卡','自主指令集与软件栈','国产 AI 算力核心标的'],
+    route:'深耕自主人工智能芯片架构与基础软件平台，受益于国内大模型训练与推理算力国产化需求爆发，实现业绩跨越式增长。',
+    metric:'2025 年营收 64.97 亿元（同比暴增 453.21%），归母净利润 20.59 亿元，首次实现上市以来全年盈利。',
+    hq:'中国北京', products:['思元 (MLU) 云端智能加速卡','NeuWare 基础系统软件平台']
+  },
+  {
+    id:'skh', name:'SK海力士', abbr:'000660', exchange:'KRX', ticker:'000660', groupId:'memory',
+    one:'全球 HBM 高带宽存储市占第一龙头，AI 内存超级周期最大赢家之一',
+    topics:['mem.hbm','mem.dram_nand'],
+    capabilityLabels:['HBM3E / HBM4 市占第一','MR-MUF 先进堆叠封装','AI 服务器高密度 DRAM'],
+    route:'凭借独创 MR-MUF 键合散热技术在高良率量产 HBM3E/HBM4 中持续领先，深度绑定一线 AI GPU 与定制 ASIC 客户需求。',
+    metric:'截至 2026Q3 过去 12 个月营收飙升 220.3%；Counterpoint 数据显示 2026Q3 其全球 HBM 营收市占率达 44% 稳居首位。',
+    hq:'韩国利川', products:['HBM3E / HBM4 12-High','高容量 DDR5 服务器内存','企业级 eSSD']
+  },
+  {
+    id:'samsung', name:'三星电子', abbr:'005930', exchange:'KRX', ticker:'005930', groupId:'memory',
+    one:'全球综合规模最大的存储芯片（DRAM/NAND/HBM）与先进晶圆代工 IDM 巨擘',
+    topics:['mem.hbm','mem.dram_nand','foundry.leading'],
+    capabilityLabels:['全球最大存储综合产能','HBM 市占快速回升','全球第二大纯代工'],
+    route:'拥有全球唯一同时涵盖先进逻辑代工、HBM 存储制造与先进封装的一站式垂直整合能力，2026 年在 HBM 领域实现市占显著反攻。',
+    metric:'2026Q3 全球 HBM 营收市占率同比由 23% 跃升至 35%，纯晶圆代工市占 6.4% 居全球第二，市值约 8,380 亿美元。',
+    hq:'韩国水原', products:['HBM3E / HBM4 堆叠存储','V-NAND 与 DDR5','2nm GAA 晶圆代工']
+  },
+  {
+    id:'mu', name:'Micron 美光科技', abbr:'MU', exchange:'NASDAQ', ticker:'MU', groupId:'memory',
+    one:'美国本土高能效 HBM4、DRAM 与企业级 NAND 巨头，率先量产 Vera Rubin 配套 HBM4',
+    topics:['mem.hbm','mem.dram_nand'],
+    capabilityLabels:['HBM4 36GB 12-High 量产','高能效 DRAM 制程','美国本土存储基石'],
+    route:'以领先的 1-beta / 1-gamma DRAM 工艺打造低功耗 HBM 优势，2026 年量产面向英伟达 Vera Rubin 的 36GB 12 层 HBM4 实现爆发式盈利。',
+    metric:'FY2026 Q4 单季营收达 542 亿美元、GAAP 净利 377 亿美元；2026Q3 全球 HBM 营收市占 21%，市值约 6,820 亿美元。',
+    hq:'美国爱达荷州博伊西', products:['HBM4 36GB 12-High','HBM3E 堆叠存储','数据中心 DDR5 与 NVMe SSD']
+  },
+  {
+    id:'txn', name:'Texas Instruments 德州仪器', abbr:'TXN', exchange:'NASDAQ', ticker:'TXN', groupId:'analog_power',
+    one:'全球第一大模拟芯片与嵌入式处理 IDM 龙头，自建 300mm 晶圆厂构筑极低成本壁垒',
+    topics:['ap.analog','ap.mcu'],
+    capabilityLabels:['300mm 模拟晶圆自产','AI 数据中心电源管理','数万种长尾工业料号'],
+    route:'逆周期大举扩建 300mm 模拟晶圆厂形成比 200mm 低约 40% 的裸片成本优势，数据中心与工业自动化需求复苏带来强劲盈利杠杆。',
+    metric:'2025 年营收 176.82 亿美元；最新财季营收 60.6 亿美元（年增 28%），其中数据中心业务暴增约 95%、工业增长超 40%。',
+    hq:'美国得克萨斯州达拉斯', products:['数据中心多相电源管理 IC','高精度放大器与隔离器','嵌入式 MCU / DSP']
+  },
+  {
+    id:'adi', name:'Analog Devices 亚德诺', abbr:'ADI', exchange:'NASDAQ', ticker:'ADI', groupId:'analog_power',
+    one:'全球高端精密模拟、高速数据转换器与 AI 数据中心电源信号链标杆巨头',
+    topics:['ap.analog','ap.power'],
+    capabilityLabels:['高精度数据转换器','数据中心供电与光模块模拟','67%+ 高毛利护城河'],
+    route:'专注超高技术壁垒的工业、通信、汽车电池管理（BMS）及 AI 数据中心精密电源控制芯片，凭借深厚护城河保持行业顶级毛利率。',
+    metric:'FY2026 营收创纪录达 151.8 亿美元（年增 37.7%），Q4 单季 43.7 亿美元，毛利率高达 67.4%。',
+    hq:'美国马萨诸塞州威明顿', products:['数据中心精密电源管理','电动汽车 BMS 芯片','高速 ADC / DAC 转换器']
+  },
+  {
+    id:'ifx', name:'Infineon 英飞凌', abbr:'IFX', exchange:'XETRA', ticker:'IFX', groupId:'analog_power',
+    one:'全球汽车半导体与功率半导体（IGBT / SiC / GaN）绝对龙头，深度受益 AI 机柜供电',
+    topics:['ap.power','ap.mcu'],
+    capabilityLabels:['SiC / GaN 宽禁带功率','AI 数据中心 800V 电源','汽车 AURIX 微控制器'],
+    route:'以“从电网到核心（Grid-to-Core）”全链路 SiC/GaN 功率方案切入高功耗 AI 数据中心电源，叠加新能源汽车与能源基建双轮驱动。',
+    metric:'FY2026 营收 163.53 亿欧元（约 180 亿美元），预计 FY2027 营收突破 200 亿欧元（年增超 20%）。',
+    hq:'德国诺伊比贝格', products:['CoolSiC / CoolGaN 功率器件','AI 服务器电源模块','AURIX 车规级 MCU']
+  },
+  {
+    id:'nxpi', name:'NXP 恩智浦', abbr:'NXPI', exchange:'NASDAQ', ticker:'NXPI', groupId:'analog_power',
+    one:'全球领先的汽车电子处理器、毫米波雷达与安全边缘物联网芯片巨头',
+    topics:['ap.mcu','ap.analog'],
+    capabilityLabels:['S32 汽车域控平台','工业与边缘物联网处理','NFC 与汽车安全芯片'],
+    route:'聚焦软件定义汽车（SDV）中央计算架构与工业边缘智能连接，在汽车雷达、车载网络及安全支付芯片保持稳固龙头地位。',
+    metric:'最新财季工业与物联网业务同比大增 39%，汽车芯片增长 13%，稳健受益工业与车载电子复苏。',
+    hq:'荷兰埃因霍温', products:['S32 汽车域控处理器','i.MX 工业边缘处理器','车载毫米波雷达芯片']
+  },
+  {
+    id:'stm', name:'STMicroelectronics 意法半导体', abbr:'STM', exchange:'NYSE', ticker:'STM', groupId:'analog_power',
+    one:'欧洲核心 IDM 半导体巨头，覆盖 STM32 通用微控制器、碳化硅功率与传感芯片',
+    topics:['ap.power','ap.mcu','ap.analog'],
+    capabilityLabels:['STM32 全球生态 MCU','碳化硅 SiC 功率转换','MEMS 传感器与模拟'],
+    route:'拥有庞大开发者生态的 STM32 微控制器系列及垂直整合碳化硅晶圆产线，广泛服务工业自动化、新能源电力转换与汽车电子。',
+    metric:'最新财季工业业务同比强劲反弹 40%（环比 +12%），受益通用 MCU、模拟与功率转换需求回升。',
+    hq:'瑞士日内瓦', products:['STM32 系列微控制器','SiC 碳化硅功率模块','MEMS 与光学传感器']
+  },
+  {
+    id:'mchp', name:'Microchip 微芯科技', abbr:'MCHP', exchange:'NASDAQ', ticker:'MCHP', groupId:'analog_power',
+    one:'全球工业控制、嵌入式微控制器、时钟同步与数据中心高速连接芯片核心厂商',
+    topics:['ap.mcu','ap.analog'],
+    capabilityLabels:['PIC / AVR 嵌入式 MCU','数据中心 PCIe 交换与时钟','工业高毛利长尾组合'],
+    route:'以广泛且长生命周期的嵌入式控制、模拟与高速 PCIe 存储连接芯片组合服务工业、航空航天与数据中心基础设施客户。',
+    metric:'最新财季营收 16.22 亿美元（同比增长 42.2%），工业与数据中心业务引领强势复苏。',
+    hq:'美国亚利桑那州钱德勒', products:['PIC / dsPIC 嵌入式 MCU','Flashtec 数据中心存储控制器','精密时钟与同步芯片']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'asml',    target:'tsmc',      type:'equipment', label:'EUV 光刻核心供应',   detail:'ASML 向台积电独家供应 EUV 与 High-NA EUV 光刻系统，是台积电 3nm/2nm 先进节点量产的绝对前提。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r2',  source:'asml',    target:'samsung',   type:'equipment', label:'EUV 逻辑与 DRAM',    detail:'三星电子在先进逻辑代工与前沿 DRAM/HBM 制程中大规模部署 ASML EUV 光刻机。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r3',  source:'asml',    target:'intc',      type:'equipment', label:'High-NA EUV 首发',   detail:'英特尔在 18A 与下一代先进节点研发中率先引入 ASML High-NA EUV 光刻设备推进代工转型。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r4',  source:'tel',     target:'asml',      type:'ecosystem', label:'涂胶显影联机配套',   detail:'东京电子（TEL）涂胶显影设备与 ASML EUV 光刻机直接联机协同，构成光刻工艺完整闭环。', url:'https://www.macrotrends.net/stocks/charts/TELWY/tokyo-electron/revenue'},
+  {id:'r5',  source:'amat',    target:'tsmc',      type:'equipment', label:'GAA 沉积与封装设备', detail:'应用材料为台积电提供 2nm GAA 晶体管沉积、刻蚀与先进封装关键材料工程设备。', url:'https://247wallst.com/investing/2026/11/25/why-my-analysis-points-to-nearly-40-semiconductor-equipment-growth-in-2026/'},
+  {id:'r6',  source:'lrcx',    target:'skh',       type:'equipment', label:'HBM TSV 深硅刻蚀',   detail:'泛林集团在 HBM 硅通孔（TSV）刻蚀与 3D 存储沉积领域深度服务 SK海力士等存储巨头。', url:'https://247wallst.com/investing/2026/11/25/why-my-analysis-points-to-nearly-40-semiconductor-equipment-growth-in-2026/'},
+  {id:'r7',  source:'lrcx',    target:'mu',        type:'equipment', label:'3D 存储刻蚀沉积',    detail:'泛林集团刻蚀与沉积设备支撑美光科技 HBM4 12 层堆叠与先进 DRAM 产能扩建。', url:'https://247wallst.com/investing/2026/11/25/why-my-analysis-points-to-nearly-40-semiconductor-equipment-growth-in-2026/'},
+  {id:'r8',  source:'klac',    target:'tsmc',      type:'equipment', label:'先进节点良率控制',   detail:'KLA 纳米级光学检测与套刻量测系统贯穿台积电 2nm/3nm 与 CoWoS 产线良率管控。', url:'https://tickeron.com/blogs/asml-vs-klac-vs-amat-q4-2025-earnings-recap-highlights-ai-driven-demand-11680/'},
+  {id:'r9',  source:'entg',    target:'tsmc',      type:'materials', label:'超纯过滤与特气耗材', detail:'Entegris 为台积电等前沿晶圆厂供应纳米级液体/气体过滤纯化系统与先进制程特种化学品。', url:'https://stockrow.com/ASML/metrics/revenue'},
+  {id:'r10', source:'onto',    target:'tsmc',      type:'equipment', label:'CoWoS 3D 光学检测',  detail:'Onto Innovation 的 Dragonfly 平台广泛用于台积电 CoWoS 中介层与 HBM 堆叠微凸块检测。', url:'https://stockrow.com/ASML/metrics/revenue'},
+  {id:'r11', source:'naura',   target:'smic',      type:'equipment', label:'国产设备与代工协同', detail:'北方华创作为全球设备 Top 10 中国龙头，向中芯国际等本土晶圆厂批量供应刻蚀、薄膜沉积与炉管设备。', url:'https://m.c114.com.cn/w38-1297316.html'},
+  {id:'r12', source:'snps',    target:'nvda',      type:'eda',       label:'EDA 与加速仿真协同', detail:'新思科技全流程 EDA、接口 IP 与 3D-IC 工具支持英伟达千亿晶体管 AI 芯片设计，并联合 GPU 加速计算光刻。', url:'https://investor.synopsys.com/news/news-details/2026/Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx'},
+  {id:'r13', source:'cdns',    target:'tsmc',      type:'eda',       label:'2nm 与 3DFabric 认证', detail:'Cadence EDA 与 Millennium 多物理场仿真工具获得台积电 2nm 及 3DFabric 先进封装流程深度认证。', url:'https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Reports-Third-Quarter-2026-Financial-Results/default.aspx'},
+  {id:'r14', source:'arm',     target:'nvda',      type:'eda',       label:'Grace / Vera CPU 架构', detail:'英伟达数据中心 Grace 与新一代 Vera CPU 均基于 Arm 架构定制打造，与 GPU 紧耦合部署。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r15', source:'arm',     target:'qcom',      type:'eda',       label:'移动与 AI PC 架构',  detail:'高通骁龙移动处理器与 AI PC 芯片依托 Arm 指令集生态构建庞大终端计算应用底座。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r16', source:'tsmc',    target:'nvda',      type:'foundry',   label:'先进制程与 CoWoS',   detail:'台积电独家代工英伟达 Blackwell / Vera Rubin 旗舰裸片并提供核心 CoWoS 先进封装产能。', url:'https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/'},
+  {id:'r17', source:'tsmc',    target:'avgo',      type:'foundry',   label:'定制 AI ASIC 代工',  detail:'台积电为博通及其超大规模云端客户制造先进制程定制 XPU 与高速以太网交换芯片。', url:'https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/'},
+  {id:'r18', source:'tsmc',    target:'amd',       type:'foundry',   label:'EPYC / Instinct 代工', detail:'台积电先进制程与封装支撑 AMD EPYC 服务器 CPU 与 Instinct AI 加速器持续放量。', url:'https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/'},
+  {id:'r19', source:'tsmc',    target:'mtk',       type:'foundry',   label:'2nm 天玑与云端 ASIC', detail:'台积电为联发科代工首款 2nm 天玑 9600 Pro 及 2026 年 9 月开始出货的云端 AI 加速器 ASIC。', url:'https://www.jonpeddie.com/news/mediateks-q326-financial-results/'},
+  {id:'r20', source:'nvda',    target:'mtk',       type:'ecosystem', label:'N1X 合作 + NVLink',  detail:'联发科携手英伟达推出 N1X AI PC 芯片并接入 NVLink Fusion 生态，英伟达亦参与联发科 39 亿美元可转债。', url:'https://www.jonpeddie.com/news/mediateks-q326-financial-results/'},
+  {id:'r21', source:'skh',     target:'nvda',      type:'memory',    label:'HBM3E / HBM4 核心供货', detail:'SK海力士以 44% 全球 HBM 市占率居首，是英伟达 AI 算力平台最核心的 HBM 高带宽存储伙伴。', url:'https://siliconanalysts.com/market'},
+  {id:'r22', source:'mu',      target:'nvda',      type:'memory',    label:'HBM4 36GB 12-High',  detail:'美光科技于 2026 年量产面向英伟达 Vera Rubin 平台的 HBM4 36GB 12 层堆叠存储。', url:'https://www.akka.app/post/best-chip-companies-to-know'},
+  {id:'r23', source:'samsung', target:'nvda',      type:'memory',    label:'HBM 市占回升至 35%', detail:'三星电子 2026Q3 全球 HBM 营收市占跃升至 35%，加速切入新一代 AI 数据中心高带宽存储供应。', url:'https://siliconanalysts.com/market'},
+  {id:'r24', source:'ter',     target:'tsmc',      type:'equipment', label:'AI 与 HBM 芯片测试', detail:'泰瑞达 UltraFLEXplus 与存储测试机台深度服务先进逻辑代工、封测厂与 HBM 高并发量产测试。', url:'https://stockrow.com/ASML/metrics/revenue'},
+  {id:'r25', source:'ifx',     target:'nvda',      type:'power',     label:'800V AI 机柜供电',   detail:'英飞凌 SiC/GaN 功率半导体与电源模块支撑高功耗 AI 数据中心从电网到 GPU 裸片的供电转换。', url:'https://finance.biggo.com/news/b1665bab-ad76-4f6c-9e93-1b8e2ed9cac7'},
+  {id:'r26', source:'txn',     target:'adi',       type:'ecosystem', label:'精密模拟与数据中心电源', detail:'德州仪器与亚德诺同为全球模拟芯片双雄，2026 年均受益于 AI 数据中心电源管理与工业复苏实现高增长。', url:'https://finance.biggo.com/news/b1665bab-ad76-4f6c-9e93-1b8e2ed9cac7'}
+];
+
+const RELATION_COLORS = {
+  equipment: '#0288D1',
+  foundry:   '#D84315',
+  memory:    '#C78A00',
+  eda:       '#7B61FF',
+  materials: '#00897B',
+  power:     '#2E7D32',
+  ecosystem: '#E91E63'
+};
+
+const PRIORITY = ['nvda','tsmc','asml','avgo','skh','mu','samsung','amd','intc','amat','lrcx','klac','snps','cdns','arm','mtk','qcom','txn','adi','ifx','smic','tel','naura','cambricon','nxpi','stm','ter','entg','mchp','onto'];
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D SEMICONDUCTOR WAFER & CHIPLET SCENE
+   ========================================================= */
+class SemiconductorScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.rotors = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.layers = {};
+
+    this.target = new THREE.Vector3(0.4, 2.3, 0.2);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.62;
+    this.phi = 0.98;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 20.5;
+    this.desiredSpan = 20.5;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司关系图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090b);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.68);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6fbff, 0.88);
+    key.position.set(16, 28, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc8e4ff, 0.50);
+    fill.position.set(-18, 14, -14);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xe6d4ff, 0.30);
+    rim.position.set(0, -10, 16);
+    this.scene.add(rim);
+
+    this.buildArchitecture();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090b : 0xf4f5f8);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.64 : 0.78;
+    if (this.basePadMat) this.basePadMat.color.setHex(isDark ? 0x161b24 : 0xe3e9f0);
+    if (this.slabMat) this.slabMat.color.setHex(isDark ? 0x1e2633 : 0xd6e0ea);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x2c3a4d : 0xb8c7d8);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.48,
+      metalness: opts.metalness ?? 0.32,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, seg, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.90) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness: 0.36, metalness: 0.28,
+      transparent: opacity < 1, opacity,
+      emissive: new THREE.Color(color), emissiveIntensity: 0.24
+    });
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.10, speed = 0.28, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildArchitecture() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Cleanroom Fab Base Plinth
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.layers.base = baseGroup;
+
+    this.basePadMat = this.mat(0x161b24, {roughness: 0.84, metalness: 0.08});
+    this.slabMat = this.mat(0x1e2633, {roughness: 0.78, metalness: 0.12});
+    this.gridMat = this.mat(0x2c3a4d, {roughness: 0.85});
+
+    this.addBox(baseGroup, 17.8, 0.34, 10.6, 0.4, -0.17, 0.3, this.basePadMat);
+    this.addBox(baseGroup, 16.4, 0.20, 9.4,  0.4, 0.10, 0.3, this.slabMat);
+    for (let x = -7.2; x <= 7.8; x += 1.25) {
+      this.addBox(baseGroup, 0.03, 0.02, 9.0, x, 0.21, 0.3, this.gridMat);
+    }
+    for (let z = -4.0; z <= 4.6; z += 1.25) {
+      this.addBox(baseGroup, 16.0, 0.02, 0.03, 0.4, 0.21, z, this.gridMat);
+    }
+
+    // 2. Central CoWoS 2.5D Substrate & Silicon Interposer (Foundry & Packaging)
+    const foundryGroup = new THREE.Group();
+    root.add(foundryGroup);
+    this.layers.foundry = foundryGroup;
+
+    const abfMat = this.mat(0x134e4a, {roughness: 0.52, metalness: 0.28});
+    const interposerMat = this.mat(0xd84315, {roughness: 0.36, metalness: 0.48, emissive: 0xd84315, emissiveIntensity: 0.16});
+    const solderMat = this.mat(0x94a3b8, {roughness: 0.28, metalness: 0.72});
+    // BGA solder ball array underneath
+    for (let bx = -2.6; bx <= 2.6; bx += 0.65) {
+      for (let bz = -2.2; bz <= 2.2; bz += 0.65) {
+        this.addCyl(foundryGroup, 0.12, 0.12, 0.22, 8, bx, 0.34, bz, solderMat);
+      }
+    }
+    // ABF Substrate
+    this.addBox(foundryGroup, 6.2, 0.34, 5.4, 0.0, 0.62, 0.0, abfMat);
+    this.addBox(foundryGroup, 6.3, 0.08, 5.5, 0.0, 0.80, 0.0, this.mat(0xd97706, {metalness: 0.65, roughness: 0.3}));
+    // 2.5D CoWoS Silicon Interposer
+    this.addBox(foundryGroup, 5.1, 0.26, 4.3, 0.0, 1.02, 0.0, this.mat(0x334155, {metalness: 0.55, roughness: 0.32}));
+    this.addBox(foundryGroup, 5.16, 0.07, 4.36, 0.0, 1.18, 0.0, interposerMat);
+
+    // 3. Dual Flagship Logic Chiplets (GPU / XPU / ASIC)
+    const logicGroup = new THREE.Group();
+    root.add(logicGroup);
+    this.layers.logic = logicGroup;
+
+    const dieBaseMat = this.mat(0x1e293b, {roughness: 0.32, metalness: 0.55});
+    const dieGlowMat = this.mat(0xe91e63, {roughness: 0.24, metalness: 0.45, emissive: 0xe91e63, emissiveIntensity: 0.32});
+    const dieTrimMat = this.mat(0xf472b6, {emissive: 0xe91e63, emissiveIntensity: 0.48});
+
+    for (const lx of [-0.95, 0.95]) {
+      this.addBox(logicGroup, 1.58, 0.62, 2.75, lx, 1.62, 0.0, dieBaseMat);
+      this.addBox(logicGroup, 1.62, 0.12, 2.8,  lx, 1.96, 0.0, dieGlowMat);
+      for (const gz of [-0.85, 0.0, 0.85]) {
+        this.addBox(logicGroup, 1.24, 0.06, 0.56, lx, 2.05, gz, dieTrimMat);
+      }
+    }
+    // Silicon Bridge Interconnect between dual chiplets
+    const bridgeFlow = this.addTube(logicGroup, [[-0.95, 2.1, 0.0], [0.0, 2.28, 0.0], [0.95, 2.1, 0.0]], 0.055, 0xf43f5e, 0.95);
+    this.addPulse(logicGroup, bridgeFlow.curve, 0xfda4af, 0.10, 0.55, 0.0);
+    this.addPulse(logicGroup, bridgeFlow.curve, 0xfda4af, 0.10, 0.55, 0.5);
+
+    // 4. Four 12-High HBM4 Stacked Memory Towers
+    const memGroup = new THREE.Group();
+    root.add(memGroup);
+    this.layers.memory = memGroup;
+
+    const hbmLayerMat = this.mat(0x292524, {roughness: 0.38, metalness: 0.48});
+    const hbmGoldMat  = this.mat(0xc78a00, {roughness: 0.28, metalness: 0.60, emissive: 0xf59e0b, emissiveIntensity: 0.26});
+    const hbmPositions = [[-2.15, -1.25], [-2.15, 1.25], [2.15, -1.25], [2.15, 1.25]];
+    hbmPositions.forEach(([mx, mz], idx) => {
+      for (let tier = 0; tier < 6; tier++) {
+        this.addBox(memGroup, 0.78, 0.16, 1.15, mx, 1.40 + tier * 0.22, mz, tier % 2 === 0 ? hbmLayerMat : hbmGoldMat);
+      }
+      const bus = this.addTube(memGroup, [[mx, 1.75, mz], [mx * 0.55, 1.95, mz * 0.65], [mx > 0 ? 0.95 : -0.95, 1.95, mz * 0.5]], 0.042, 0xf59e0b, 0.90);
+      this.addPulse(memGroup, bus.curve, 0xfcd34d, 0.09, 0.42, idx * 0.25);
+    });
+
+    // 5. Translucent IHS Heat-Spreader Lid (fades on "打开封装顶盖")
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.layers.shell = shellGroup;
+
+    const ihsTop = this.addBox(shellGroup, 5.7, 0.22, 4.9, 0.0, 3.05, 0.0, this.mat(0x94a3b8, {transparent: true, opacity: 0.28, metalness: 0.65, roughness: 0.22}));
+    const ihsWallF = this.addBox(shellGroup, 5.7, 1.75, 0.12, 0.0, 2.08,  2.42, this.mat(0x64748b, {transparent: true, opacity: 0.20, metalness: 0.5}));
+    const ihsWallB = this.addBox(shellGroup, 5.7, 1.75, 0.12, 0.0, 2.08, -2.42, this.mat(0x64748b, {transparent: true, opacity: 0.20, metalness: 0.5}));
+    this.shellMeshes.push(ihsTop, ihsWallF, ihsWallB);
+
+    // 6. Floating Holographic EDA & IP Circuit Blueprint (Top)
+    const edaGroup = new THREE.Group();
+    root.add(edaGroup);
+    this.layers.eda_ip = edaGroup;
+
+    const edaPlaneMat = this.mat(0x7b61ff, {transparent: true, opacity: 0.22, emissive: 0x7b61ff, emissiveIntensity: 0.35});
+    const edaLineMat  = this.mat(0xa78bfa, {emissive: 0x8b5cf6, emissiveIntensity: 0.55});
+    this.addBox(edaGroup, 5.2, 0.06, 4.2, 0.0, 5.45, 0.0, edaPlaneMat);
+    for (let x = -2.2; x <= 2.2; x += 0.88) {
+      this.addBox(edaGroup, 0.05, 0.08, 4.0, x, 5.5, 0.0, edaLineMat);
+    }
+    for (let z = -1.6; z <= 1.6; z += 0.8) {
+      this.addBox(edaGroup, 4.8, 0.08, 0.05, 0.0, 5.5, z, edaLineMat);
+    }
+    const edaRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.045, 10, 48),
+      this.mat(0xc4b5fd, {emissive: 0x7b61ff, emissiveIntensity: 0.5})
+    );
+    edaRing.rotation.x = Math.PI / 2;
+    edaRing.position.set(0.0, 5.6, 0.0);
+    edaGroup.add(edaRing);
+    this.rotors.push({mesh: edaRing, axis: 'z', speed: 0.55});
+
+    // 7. Left Bay: EUV Lithography Optical Column & Etch Chambers (Equipment)
+    const equipGroup = new THREE.Group();
+    root.add(equipGroup);
+    this.layers.equipment = equipGroup;
+
+    const euvFrame = this.mat(0x334155, {roughness: 0.42, metalness: 0.50});
+    const euvBlue  = this.mat(0x0288d1, {roughness: 0.30, metalness: 0.45, emissive: 0x0288d1, emissiveIntensity: 0.24});
+    // EUV Optical Column
+    this.addBox(equipGroup, 2.1, 0.32, 2.2, -5.6, 4.65, 0.2, euvFrame);
+    this.addCyl(equipGroup, 0.72, 0.92, 1.8, 16, -5.6, 3.6, 0.2, euvBlue);
+    this.addCyl(equipGroup, 0.48, 0.72, 0.75, 16, -5.6, 2.35, 0.2, euvFrame);
+    // EUV 13.5nm Laser Cone
+    const beam = new THREE.Mesh(
+      new THREE.ConeGeometry(0.62, 1.45, 18, 1, true),
+      this.mat(0x38bdf8, {transparent: true, opacity: 0.38, emissive: 0x06b6d4, emissiveIntensity: 0.65, doubleSide: true})
+    );
+    beam.position.set(-5.6, 1.32, 0.2);
+    equipGroup.add(beam);
+    // Etch & Metrology Chamber behind EUV
+    this.addBox(equipGroup, 2.0, 2.3, 1.9, -5.1, 1.38, -2.3, euvFrame);
+    this.addBox(equipGroup, 2.06, 0.2, 1.96, -5.1, 2.58, -2.3, euvBlue);
+    const euvPulse = this.addTube(equipGroup, [[-5.6, 4.5, 0.2], [-5.6, 2.4, 0.2], [-5.6, 0.8, 0.2]], 0.04, 0x22d3ee, 0.92);
+    this.addPulse(equipGroup, euvPulse.curve, 0x67e8f9, 0.11, 0.55, 0.0);
+    this.addPulse(equipGroup, euvPulse.curve, 0x67e8f9, 0.11, 0.55, 0.5);
+
+    // 8. Front-Left Bay: 300mm Silicon Wafer & Ultra-Pure Specialty Materials
+    const matGroup = new THREE.Group();
+    root.add(matGroup);
+    this.layers.materials = matGroup;
+
+    const waferMat = this.mat(0x00897b, {roughness: 0.22, metalness: 0.68, emissive: 0x00897b, emissiveIntensity: 0.18});
+    const waferDisc = this.addCyl(matGroup, 1.62, 1.62, 0.12, 32, -4.8, 0.56, 2.4, waferMat);
+    const waferRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.72, 0.05, 10, 42),
+      this.mat(0x2dd4bf, {emissive: 0x14b8a6, emissiveIntensity: 0.4})
+    );
+    waferRing.rotation.x = Math.PI / 2;
+    waferRing.position.set(-4.8, 0.58, 2.4);
+    matGroup.add(waferRing);
+    this.rotors.push({mesh: waferDisc, axis: 'y', speed: 0.35});
+    // Ultra-pure chemical/gas conduits feeding into wafer & fab
+    const matFlow = this.addTube(matGroup, [[-6.8, 1.2, 3.2], [-4.8, 0.85, 2.4], [-2.5, 0.95, 1.2]], 0.048, 0x14b8a6, 0.90);
+    this.addPulse(matGroup, matFlow.curve, 0x5eead4, 0.095, 0.30, 0.2);
+
+    // 9. Right Bay: Analog, PMIC, SiC/GaN Power Delivery & Automotive MCU
+    const apGroup = new THREE.Group();
+    root.add(apGroup);
+    this.layers.analog_power = apGroup;
+
+    const pwrGreen = this.mat(0x2e7d32, {roughness: 0.36, metalness: 0.38, emissive: 0x2e7d32, emissiveIntensity: 0.22});
+    const pwrBody  = this.mat(0x334155, {roughness: 0.45, metalness: 0.42});
+    this.addBox(apGroup, 3.2, 0.22, 5.2, 5.6, 0.32, 0.8, this.mat(0x162b1c, {roughness: 0.72}));
+    for (const [px, pz, ph] of [[5.2, 2.2, 1.45], [6.4, 2.2, 1.25], [5.2, 0.4, 1.85], [6.4, 0.4, 1.65], [5.8, -1.2, 1.55]]) {
+      this.addBox(apGroup, 0.92, ph, 1.05, px, 0.42 + ph / 2, pz, pwrBody);
+      this.addBox(apGroup, 0.96, 0.16, 1.09, px, 0.42 + ph, pz, pwrGreen);
+    }
+    const pwrFlow1 = this.addTube(apGroup, [[5.2, 1.3, 0.4], [3.6, 1.2, 0.4], [2.4, 1.05, 0.4]], 0.052, 0x22c55e, 0.92);
+    const pwrFlow2 = this.addTube(apGroup, [[5.2, 1.3, 2.0], [3.6, 1.1, 1.6], [2.4, 1.05, 1.2]], 0.048, 0x4ade80, 0.88);
+    this.addPulse(apGroup, pwrFlow1.curve, 0x86efac, 0.10, 0.36, 0.0);
+    this.addPulse(apGroup, pwrFlow1.curve, 0x86efac, 0.10, 0.36, 0.5);
+    this.addPulse(apGroup, pwrFlow2.curve, 0x86efac, 0.095, 0.32, 0.25);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(16.4, 19.8 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.4, 2.3, 0.2);
+    this.desiredTheta = 0.62;
+    this.desiredPhi = 0.98;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.04;
+    this.desiredPhi = 1.20;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      eda_ip:       {theta: 0.45, phi: 0.80, zoom: 1.65},
+      equipment:    {theta: -0.45, phi: 0.96, zoom: 1.65},
+      materials:    {theta: -0.35, phi: 0.92, zoom: 1.85},
+      foundry:      {theta: 0.22, phi: 1.02, zoom: 1.65},
+      logic:        {theta: 0.48, phi: 0.88, zoom: 2.05},
+      memory:       {theta: 0.78, phi: 0.90, zoom: 1.95},
+      analog_power: {theta: 0.92, phi: 0.98, zoom: 1.65}
+    };
+    const p = presets[groupId] || {theta: 0.62, phi: 0.98, zoom: 1.6};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['logic','memory','foundry'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.25, 0.085, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(66, Math.min(w - 66, p.x + g.hotspotOffset[0] * (w < 460 ? 0.52 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.62 : 0.88)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const offsetY = this.state.group === 'eda_ip' ? this.explode * 2.2 : (this.state.group === 'logic' ? this.explode * 1.15 : 0);
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1] + offsetY, l.point[2]));
+        el.style.left = Math.max(82, Math.min(w - 82, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 124, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 42;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    if (this.layers.eda_ip)       this.layers.eda_ip.position.y = this.explode * 2.3;
+    if (this.layers.shell)        this.layers.shell.position.y = this.explode * 2.1;
+    if (this.layers.logic)        this.layers.logic.position.y = this.explode * 1.15;
+    if (this.layers.memory)       this.layers.memory.position.y = this.explode * 0.85;
+    if (this.layers.equipment)    this.layers.equipment.position.x = -this.explode * 1.45;
+    if (this.layers.materials)    this.layers.materials.position.set(-this.explode * 1.1, 0, this.explode * 1.1);
+    if (this.layers.analog_power) this.layers.analog_power.position.x = this.explode * 1.5;
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m === this.shellMeshes[0] ? 0.28 : 0.20;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.92);
+      m.material.depthWrite = false;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const rt of this.rotors) {
+        rt.mesh.rotation[rt.axis] += dt * rt.speed * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="半导体全产业链公司关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(64, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 74}" y="${y - 20}" width="148" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 家</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#06B6D4';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#06B6D4';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('semi_atlas_inspira_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#06B6D4';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+    ${badge(c)}
+    <span>
+      <strong>${esc(c.name)}</strong>
+      ${c.ticker ? `<small class="ticker">${esc(listing(c))}</small>` : ''}
+      <p>${esc(c.one)}</p>
+      <small>${esc(c.topics.slice(0, 3).map(topicName).join(' · '))}</small>
+    </span>
+    <span class="card-arrow">↗</span>
+  </button>`).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  return `<div class="relationship-list">
+    <h3>公司之间的连接 (${rels.length})</h3>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  return `<div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(listing(c) || c.hq)}</small>
+    </div>
+  </div>
+  <p class="company-one">${esc(c.one)}</p>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="metric-box inspira-beam-box"><strong>核心数据：</strong>${esc(c.metric)}</div>
+  <p class="route-copy">${esc(c.route)}</p>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">公司资料 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 家公司 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的产业连接`
+    : topicId
+      ? `${topicName(topicId)} · 公司图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 公司图谱`
+        : '一颗先进封装芯片，串联全球半导体产业';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 家公司 · 点击节点查看业务与上下游连接`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = `<div class="eyebrow">COMPANY / ${esc(groupById.get(active.groupId)?.name || '半导体公司')}</div>`;
+  } else if (topicId) {
+    $('selection-info').innerHTML = `<div class="eyebrow">PROCESS / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `<div class="eyebrow">VALUE CHAIN / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分工艺环节，查看该层在芯片制造与封装架构中的物理位置及核心龙头。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">EXPLORE SEMICONDUCTORS</div>
+      <h2>从一粒沙到先进芯片，谁在主导？</h2>
+      <p>点选左侧三维晶圆与先进封装区域，或点击图谱中的公司节点，沿 EDA、光刻设备、代工封装与 AI 算力链条探索产业全景。</p>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与关联公司' : topicId ? '这个环节有哪些公司' : '从公司认识半导体产业链';
+  $('related-count').textContent = `${listToShow.length} 家`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配公司，试试股票代码（如 ASML、TSM、NVDA、688981）或技术关键词（如 EUV、HBM4、2nm、SiC）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 家</span><button id="show-compare" class="mui-btn-contained" type="button">比较业务</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 芯片剖面与信号流控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开封装顶盖</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号速度 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '透视模式' : '顶盖闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选芯片或制造区域，查看对应工艺环节与龙头公司';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '透视模式' : '顶盖闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c))}</small></div></div>
+    <p>${esc(c.one)}</p>
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c))}</td></tr>
+      <tr><td>总部地点</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>业务与技术路线</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品与方案</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE COMPANIES</div>
+    <h1>半导体公司业务横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c))}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>技术路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>在产业链中的位置</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new SemiconductorScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+// Restore saved theme preference
+try {
+  const saved = localStorage.getItem('semi_atlas_inspira_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+// ⌘K / Ctrl+K Search Shortcut
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
