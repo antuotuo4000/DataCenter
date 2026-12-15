@@ -1249,7 +1249,7 @@
                 <circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path>
               </svg>
               <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索股票代码 / 导图名 / 文件名 (按 / 聚焦)" aria-label="搜索股票思维导图" />
-              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">3</span>
+              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">13</span>
               <button id="btnClearSearch" type="button" class="hidden w-5 h-5 rounded-full items-center justify-center text-xs font-bold text-[var(--ink-2)] hover:text-[var(--ink-1)] shrink-0" style="background:var(--surface-hover);" aria-label="清空搜索">×</button>
             </div>
 
@@ -1430,7 +1430,7 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button id="btnFilmFirst" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="第一个">«</button>
-            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 03</span>
+            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 13</span>
             <button id="btnFilmLast" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="最后一个">»</button>
           </div>
         </div>
@@ -1618,8 +1618,10 @@
             <label for="inpCategory" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">所属板块</label>
             <select id="inpCategory" class="form-input">
               <option value="stock">个股思维导图</option>
-              <option value="ai_infra">AI 算力与科技</option>
-              <option value="media">媒体与内容生态</option>
+              <option value="ai_infra">AI 与硬核科技</option>
+              <option value="hard_tech">机器人与航天</option>
+              <option value="media">媒体与游戏生态</option>
+              <option value="consumer">消费与互联网零售</option>
               <option value="realestate">不动产与周期</option>
               <option value="other">其他专题研究</option>
             </select>
@@ -1669,11 +1671,13 @@
       };
 
       const CATEGORIES = [
-        { id: 'ai_infra',   name: 'AI 算力与科技', color: '#0284c7', light: '#38bdf8' },
-        { id: 'media',      name: '媒体与内容生态', color: '#7c3aed', light: '#a855f7' },
-        { id: 'realestate', name: '不动产与周期',   color: '#059669', light: '#34d399' },
-        { id: 'stock',      name: '个股思维导图',   color: '#ea580c', light: '#fb923c' },
-        { id: 'other',      name: '其他专题研究',   color: '#4f46e5', light: '#818cf8' }
+        { id: 'ai_infra',   name: 'AI 与硬核科技',   color: '#0284c7', light: '#38bdf8' },
+        { id: 'hard_tech',  name: '机器人与航天',    color: '#4f46e5', light: '#818cf8' },
+        { id: 'media',      name: '媒体与游戏生态',  color: '#7c3aed', light: '#a855f7' },
+        { id: 'consumer',   name: '消费与互联网零售', color: '#ea580c', light: '#fb923c' },
+        { id: 'realestate', name: '不动产与周期',    color: '#059669', light: '#34d399' },
+        { id: 'stock',      name: '个股思维导图',    color: '#d97706', light: '#fbbf24' },
+        { id: 'other',      name: '其他专题研究',    color: '#475569', light: '#94a3b8' }
       ];
       const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
@@ -1686,66 +1690,266 @@
         { theme: '#4f46e5', themeLight: '#818cf8', glow: 'rgba(99, 102, 241, 0.25)' }
       ];
 
-      // Grounded metadata for existing verified files in docs/Data/
+      // Grounded metadata for all 13 verified files in github.com/antuotuo4000/DataCenter/tree/main/docs/Data
       const CURATED_META = {
         'DataCenter.html': {
           order: 1,
           shortTitle: 'AI 数据中心产业图谱',
           enTitle: 'Data Center Atlas',
-          tagline: '一座 AI 算力工厂，连接整个产业',
-          summary: '覆盖芯片算力、高速光模块、网络交换与液冷电力等核心环节的 AI 数据中心全产业链交互图谱，收录 34 家核心标的。',
+          tagline: '一座 AI 算力工厂，连接整个产业 · 公司 × 技术环节 × 供应链与战略连接',
+          summary: '覆盖芯片算力、高速光模块、网络交换与液冷电力等核心环节的 AI 数据中心全产业链交互图谱，收录 35 家核心标的。',
           catId: 'ai_infra',
-          tickers: ['NVDA', 'AMD', 'AVGO', '000660', 'MU', 'ANET', 'MRVL', 'COHR', 'LITE', 'GLW'],
-          tickerCount: 34,
-          sizeBytes: 127214,
+          tickers: ['NVDA', 'AMD', 'AVGO', 'TSM', '000660', 'MU', 'ANET', 'MRVL', 'COHR', 'LITE'],
+          tickerCount: 35,
+          sizeBytes: 151992,
           theme: '#0284c7',
           themeLight: '#38bdf8',
           glow: 'rgba(14, 165, 233, 0.26)',
           emblem: 'datacenter',
           highlights: [
             '文件路径：docs/Data/DataCenter.html',
-            '页面标题：Data Center Atlas · AI 数据中心产业图谱',
-            '覆盖 34 家核心标的：NVDA / AMD / AVGO / MU / ANET / COHR 等'
+            '页面标题：Data Center Atlas · AI 数据中心产业图谱 (Inspira UI)',
+            '覆盖 35 家核心标的：NVDA / AMD / AVGO / TSM / MU / ANET / COHR 等'
+          ]
+        },
+        'AiModel.html': {
+          order: 2,
+          shortTitle: '人工智能大模型产业图谱',
+          enTitle: 'AI Model Atlas',
+          tagline: '一个大模型，连接整个 AI 产业 · 基础实验室 × 算力底座 × 人才渊源与云生态',
+          summary: '围绕基础大模型实验室、算力芯片底座、人才脉络与云生态协作关系构建的 AI 大模型产业交互图谱。',
+          catId: 'ai_infra',
+          tickers: ['GOOGL', 'META', 'PLTR', 'BABA', '1810.HK', 'NVDA', 'TSM', 'AVGO', 'MSFT', 'AMZN'],
+          tickerCount: 12,
+          sizeBytes: 128461,
+          theme: '#2563eb',
+          themeLight: '#60a5fa',
+          glow: 'rgba(37, 99, 235, 0.26)',
+          emblem: 'aimodel',
+          highlights: [
+            '文件路径：docs/Data/AiModel.html',
+            '页面标题：AI Model Atlas · 人工智能大模型产业图谱 (MUI Edition)',
+            '核心标的：GOOGL / META / PLTR / BABA / NVDA / MSFT / AMZN 等'
+          ]
+        },
+        'semiconductor_atlas_inspira_ui.html': {
+          order: 3,
+          shortTitle: '半导体全产业链图谱',
+          enTitle: 'Semiconductor Atlas',
+          tagline: '一颗先进封装芯片，串联全球半导体产业 · 公司 × 工艺环节 × 设备、代工与供应连接',
+          summary: '串联 EDA、IP 授权、光刻与刻蚀设备、晶圆代工及先进封装全工艺环节的半导体产业链交互图谱，收录 30 家核心标的。',
+          catId: 'ai_infra',
+          tickers: ['SNPS', 'CDNS', 'ARM', 'ASML', 'AMAT', 'LRCX', 'KLAC', '8035', 'TSM', 'NVDA'],
+          tickerCount: 30,
+          sizeBytes: 149138,
+          theme: '#0ea5e9',
+          themeLight: '#38bdf8',
+          glow: 'rgba(14, 165, 233, 0.26)',
+          emblem: 'semiconductor',
+          highlights: [
+            '文件路径：docs/Data/semiconductor_atlas_inspira_ui.html',
+            '页面标题：Semiconductor Atlas · 半导体全产业链图谱 (Inspira UI)',
+            '覆盖 30 家核心标的：ASML / TSM / NVDA / SNPS / AMAT / LRCX / KLAC 等'
+          ]
+        },
+        'cybersecurity_atlas_inspira_ui.html': {
+          order: 4,
+          shortTitle: '网络安全产业图谱',
+          enTitle: 'Cybersecurity Atlas',
+          tagline: '一座零信任防御矩阵，连接整个网安产业 · 公司 × 防御层级 × 并购与平台生态连接',
+          summary: '梳理零信任网络、终端安全、身份认证、云原生防御与安全平台并购整合关系的网络安全全产业链交互图谱，收录 24 家核心标的。',
+          catId: 'ai_infra',
+          tickers: ['PANW', 'FTNT', 'ZS', 'CHKP', 'NET', 'CRWD', 'S', 'OKTA', 'MSFT', 'AMZN'],
+          tickerCount: 24,
+          sizeBytes: 148128,
+          theme: '#0d9488',
+          themeLight: '#2dd4bf',
+          glow: 'rgba(13, 148, 136, 0.26)',
+          emblem: 'cybersecurity',
+          highlights: [
+            '文件路径：docs/Data/cybersecurity_atlas_inspira_ui.html',
+            '页面标题：Cybersecurity Atlas · 网络安全产业图谱 (Inspira UI)',
+            '覆盖 24 家核心标的：PANW / CRWD / FTNT / ZS / NET / OKTA 等'
+          ]
+        },
+        'telecom_atlas_inspira_ui.html': {
+          order: 5,
+          shortTitle: '全球通讯产业图谱',
+          enTitle: 'Telecom Atlas',
+          tagline: '一张空天地海通讯网，连接全球产业 · 公司 × 通讯技术环节 × 设备、芯片与运营商连接',
+          summary: '覆盖主设备商、光通信模块、光纤光缆、射频芯片与全球电信运营商的空天地海通讯产业链交互图谱，收录 27 家核心标的。',
+          catId: 'ai_infra',
+          tickers: ['ERIC', 'NOK', '000063', '005930', 'CSCO', 'CIEN', 'ANET', '300308', 'MRVL', 'QCOM'],
+          tickerCount: 27,
+          sizeBytes: 152918,
+          theme: '#0891b2',
+          themeLight: '#22d3ee',
+          glow: 'rgba(8, 145, 178, 0.26)',
+          emblem: 'telecom',
+          highlights: [
+            '文件路径：docs/Data/telecom_atlas_inspira_ui.html',
+            '页面标题：Telecom Atlas · 全球通讯产业图谱 (Inspira UI)',
+            '覆盖 27 家核心标的：ERIC / NOK / CSCO / CIEN / 300308 / QCOM 等'
+          ]
+        },
+        'RobotAtlas.html': {
+          order: 6,
+          shortTitle: '人形机器人产业图谱',
+          enTitle: 'Robot Atlas',
+          tagline: '一台机器人，连接整个产业 · 公司 × 技术 × 合作关系',
+          summary: '全景拆解人形机器人整机厂、具身智能大模型、减速器、丝杠执行器与传感器供应链的深度交互图谱，收录 53 家核心标的。',
+          catId: 'hard_tech',
+          tickers: ['NVDA', 'GOOGL', 'TSLA', '300750', 'QCOM', 'ABBN', '000333', '01810', '002050', '601689'],
+          tickerCount: 53,
+          sizeBytes: 720074,
+          theme: '#4f46e5',
+          themeLight: '#818cf8',
+          glow: 'rgba(79, 70, 229, 0.26)',
+          emblem: 'robot',
+          highlights: [
+            '文件路径：docs/Data/RobotAtlas.html',
+            '页面标题：Robot Atlas · 人形机器人产业图谱 (Inspira UI)',
+            '覆盖 53 家核心标的：TSLA / NVDA / ABBN / 002050 / 601689 / 688017 等'
+          ]
+        },
+        'Rocket.html': {
+          order: 7,
+          shortTitle: '航天火箭产业图谱',
+          enTitle: 'Rocket Atlas',
+          tagline: '一枚火箭，连接整个航天产业 · 36 家企业 × 8 大技术环节 × 22 条已核验商业合作关系',
+          summary: '拆解商业火箭发射服务、可复用推进系统、箭体材料与发射场生态的全球航天产业交互图谱，涵盖 36 家企业与 8 大技术环节。',
+          catId: 'hard_tech',
+          tickers: ['SPCX', 'RKLB', 'FLY', '7011', 'LHX', '7013', 'NOC', '300699', '600456', '600879'],
+          tickerCount: 36,
+          sizeBytes: 134589,
+          theme: '#6366f1',
+          themeLight: '#a5b4fc',
+          glow: 'rgba(99, 102, 241, 0.26)',
+          emblem: 'rocket',
+          highlights: [
+            '文件路径：docs/Data/Rocket.html',
+            '页面标题：Rocket Atlas · 航天火箭产业图谱 (Inspira UI)',
+            '覆盖 36 家企业 × 8 大技术环节：SpaceX / RKLB / LHX / NOC 等'
           ]
         },
         'MEDIA.html': {
-          order: 2,
+          order: 8,
           shortTitle: '全球媒体娱乐产业图谱',
           enTitle: 'Media Atlas',
-          tagline: '一座内容生态园区，连接全球媒体娱乐',
-          summary: '梳理流媒体平台、传统影视制片厂、互动游戏与科技内容巨头的全球媒体娱乐产业链交互图谱，收录 26 家核心标的。',
+          tagline: '一座内容生态园区，连接全球媒体娱乐 · 公司 × 业务环节 × 版权授权与渠道连接',
+          summary: '梳理流媒体平台、传统影视制片厂、互动游戏与科技内容巨头的全球媒体娱乐产业链交互图谱，收录 29 家核心标的。',
           catId: 'media',
-          tickers: ['DIS', 'WBD', 'PSKY', 'CMCSA', 'NFLX', 'GOOGL', 'AMZN', 'AAPL', 'TTWO', 'RBLX'],
-          tickerCount: 26,
-          sizeBytes: 122744,
+          tickers: ['DIS', 'SONY', 'WBD', 'PSKY', 'CMCSA', 'NFLX', 'GOOGL', 'AMZN', 'AAPL', 'RBLX'],
+          tickerCount: 29,
+          sizeBytes: 148097,
           theme: '#7c3aed',
           themeLight: '#a855f7',
           glow: 'rgba(124, 58, 237, 0.26)',
           emblem: 'media',
           highlights: [
             '文件路径：docs/Data/MEDIA.html',
-            '页面标题：Media Atlas · 全球媒体娱乐产业图谱',
-            '覆盖 26 家核心标的：DIS / NFLX / GOOGL / AMZN / AAPL / RBLX 等'
+            '页面标题：Media Atlas · 全球媒体娱乐产业图谱 (Inspira UI)',
+            '覆盖 29 家核心标的：DIS / SONY / NFLX / GOOGL / AMZN / AAPL / RBLX 等'
+          ]
+        },
+        'game_industry_atlas_inspira_ui.html': {
+          order: 9,
+          shortTitle: '全球游戏产业图谱',
+          enTitle: 'Game Industry Atlas',
+          tagline: '从芯片到电竞场馆，连接全球游戏产业 · 公司 × 产业链环节 × 投资、引擎与发行连接',
+          summary: '贯通游戏硬件芯片、主机平台、游戏引擎、3A 研发商与发行生态的全球游戏产业链交互图谱，收录 25 家核心标的。',
+          catId: 'media',
+          tickers: ['NVDA', 'AMD', 'TSM', 'SONY', '7974', 'MSFT', 'U', 'RBLX', 'TTWO', '9697'],
+          tickerCount: 25,
+          sizeBytes: 149850,
+          theme: '#9333ea',
+          themeLight: '#c084fc',
+          glow: 'rgba(147, 51, 234, 0.26)',
+          emblem: 'game',
+          highlights: [
+            '文件路径：docs/Data/game_industry_atlas_inspira_ui.html',
+            '页面标题：Game Industry Atlas · 全球游戏产业图谱 (Inspira UI)',
+            '覆盖 25 家核心标的：SONY / 7974 / MSFT / U / RBLX / TTWO / 9697 等'
+          ]
+        },
+        'internet_retail_atlas_inspira_ui.html': {
+          order: 10,
+          shortTitle: '全球互联网零售全渠道图谱',
+          enTitle: 'Internet Retail Atlas',
+          tagline: '一次触屏下单，贯通全渠道互联网零售版图 · 企业 × 零售业态 × 全渠道、前置仓与直营连接',
+          summary: '全景梳理综合电商、全渠道商超、即时零售前置仓与垂直电商生态的全球互联网零售交互图谱，收录 23 家核心标的。',
+          catId: 'consumer',
+          tickers: ['AMZN', 'JD', 'PDD', 'MELI', 'WMT', 'TGT', 'HD', '03690.HK', 'CART', 'CHWY'],
+          tickerCount: 23,
+          sizeBytes: 150337,
+          theme: '#ea580c',
+          themeLight: '#fb923c',
+          glow: 'rgba(234, 88, 12, 0.26)',
+          emblem: 'retail',
+          highlights: [
+            '文件路径：docs/Data/internet_retail_atlas_inspira_ui.html',
+            '页面标题：Internet Retail Atlas · 全球互联网零售业态与全渠道图谱 (Inspira UI)',
+            '覆盖 23 家核心标的：AMZN / JD / PDD / MELI / WMT / 03690.HK / CART 等'
+          ]
+        },
+        'FootwearAtlas.html': {
+          order: 11,
+          shortTitle: '全球鞋业产业图谱',
+          enTitle: 'Footwear Atlas',
+          tagline: '一双跑鞋，连接整个产业 · 品牌 × 核心材料 × 代工制造 × 全球零售',
+          summary: '拆解运动鞋品牌、中底发泡与化工核心材料、东南亚代工制造及全球零售渠道的鞋业产业链交互图谱，收录 24 家核心标的。',
+          catId: 'consumer',
+          tickers: ['NKE', 'ADS.DE', '2020.HK', 'DECK', 'ONON', '7936.T', 'PUM.DE', '2331.HK', 'BIRK', 'CROX'],
+          tickerCount: 24,
+          sizeBytes: 120316,
+          theme: '#db2777',
+          themeLight: '#f472b6',
+          glow: 'rgba(219, 39, 119, 0.26)',
+          emblem: 'footwear',
+          highlights: [
+            '文件路径：docs/Data/FootwearAtlas.html',
+            '页面标题：Footwear Atlas · 全球鞋业产业图谱',
+            '覆盖 24 家核心标的：NKE / ADS.DE / 2020.HK / DECK / ONON / BIRK 等'
+          ]
+        },
+        'tobacco_atlas_inspira_ui.html': {
+          order: 12,
+          shortTitle: '全球烟草与新型烟草产业图谱',
+          enTitle: 'Tobacco Atlas',
+          tagline: '从一片烟叶到无烟时代，连接全球烟草产业 · 公司 × 工艺环节 × 供应链与无烟转型连接',
+          summary: '梳理全球烟叶贸易、滤嘴与香精供应链、传统卷烟巨头及加热不燃烧与无烟转型生态的产业链交互图谱，收录 26 家核心标的。',
+          catId: 'consumer',
+          tickers: ['PM', 'BTI', 'MO', '2914.T', 'IMB.L', '06055.HK', '033780.KS', 'ITC.NS', 'UVV', 'CE'],
+          tickerCount: 26,
+          sizeBytes: 147458,
+          theme: '#b45309',
+          themeLight: '#f59e0b',
+          glow: 'rgba(180, 83, 9, 0.26)',
+          emblem: 'tobacco',
+          highlights: [
+            '文件路径：docs/Data/tobacco_atlas_inspira_ui.html',
+            '页面标题：Tobacco Atlas · 全球烟草与新型烟草产业图谱 (Inspira UI)',
+            '覆盖 26 家核心标的：PM / BTI / MO / 2914.T / IMB.L / 06055.HK 等'
           ]
         },
         'RealEstate.html': {
-          order: 3,
+          order: 13,
           shortTitle: '全球房地产产业图谱',
           enTitle: 'Real Estate Atlas',
-          tagline: '全球房地产与不动产产业链交互图谱 · 2026 财报实证版',
-          summary: '面向全球房地产开发、REITs、商业地产与不动产服务生态的交互式产业链思维导图与 2026 财报实证分析。',
+          tagline: '一座综合城市街区，连接全球不动产产业链 · 26 家核心上市公司 × 7 大业务环节 × 26 条生态与资本连接',
+          summary: '面向全球住宅开发商、物流与商业 REITs、数据中心与通讯塔地产及经纪服务生态的产业链交互图谱，收录 26 家核心标的。',
           catId: 'realestate',
-          tickers: [],
-          tickerCount: 0,
-          sizeBytes: 114681,
+          tickers: ['DHI', 'LEN', 'PHM', 'TOL', '0016', 'PLD', 'PSA', 'SPG', 'O', 'AMT'],
+          tickerCount: 26,
+          sizeBytes: 127557,
           theme: '#059669',
           themeLight: '#34d399',
           glow: 'rgba(16, 185, 129, 0.26)',
           emblem: 'realestate',
           highlights: [
             '文件路径：docs/Data/RealEstate.html',
-            '页面标题：Real Estate Atlas · 全球房地产产业图谱',
-            '副标题：全球房地产与不动产产业链交互图谱 · 2026 财报实证版'
+            '页面标题：Real Estate Atlas · 全球房地产产业图谱 (Inspira UI)',
+            '覆盖 26 家核心标的：DHI / LEN / PLD / SPG / O / AMT / EQIX / CBRE 等'
           ]
         }
       };
@@ -1878,6 +2082,75 @@
               <circle cx="92" cy="70" r="3.5" fill="${c1}"/><circle cx="104" cy="70" r="3.5" fill="#ffffff" opacity="0.7"/>
               <path d="M90 120 H170" stroke="${c1}" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>`;
             break;
+          case 'aimodel':
+            shape = `
+              <circle cx="130" cy="95" r="24" fill="url(#${gId})" fill-opacity="0.45" stroke="#ffffff" stroke-width="2.4"/>
+              <path d="M130 56 V71 M130 119 V134 M91 95 H106 M154 95 H169 M102 67 L113 78 M147 112 L158 123 M158 67 L147 78 M113 112 L102 123" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="130" cy="95" r="7" fill="#ffffff"/>
+              <circle cx="130" cy="52" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.6"/>
+              <circle cx="130" cy="138" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.6"/>
+              <circle cx="87" cy="95" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.6"/>
+              <circle cx="173" cy="95" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.6"/>`;
+            break;
+          case 'semiconductor':
+            shape = `
+              <rect x="94" y="59" width="72" height="72" rx="12" fill="url(#${gId})" fill-opacity="0.38" stroke="#ffffff" stroke-width="2.4"/>
+              <rect x="110" y="75" width="40" height="40" rx="6" fill="url(#${gId})" fill-opacity="0.72" stroke="#ffffff" stroke-width="2"/>
+              <path d="M108 46 V59 M130 46 V59 M152 46 V59 M108 131 V144 M130 131 V144 M152 131 V144 M81 73 H94 M81 95 H94 M81 117 H94 M166 73 H179 M166 95 H179 M166 117 H179" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>`;
+            break;
+          case 'cybersecurity':
+            shape = `
+              <path d="M130 46 L172 62 V96 C172 122 152 138 130 146 C108 138 88 122 88 96 V62 Z" fill="url(#${gId})" fill-opacity="0.42" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M114 96 L125 107 L148 82" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+            break;
+          case 'telecom':
+            shape = `
+              <circle cx="130" cy="95" r="9" fill="#ffffff"/>
+              <path d="M108 73 A31 31 0 0 0 108 117 M152 73 A31 31 0 0 1 152 117" stroke="${c1}" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M93 58 A52 52 0 0 0 93 132 M167 58 A52 52 0 0 1 167 132" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+              <path d="M130 104 L116 142 H144 Z" fill="url(#${gId})" fill-opacity="0.6" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>`;
+            break;
+          case 'robot':
+            shape = `
+              <rect x="92" y="62" width="76" height="58" rx="16" fill="url(#${gId})" fill-opacity="0.42" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="114" cy="90" r="7.5" fill="#ffffff"/>
+              <circle cx="146" cy="90" r="7.5" fill="${c1}" stroke="#ffffff" stroke-width="2"/>
+              <path d="M130 46 V62 M112 132 H148" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="130" cy="44" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.8"/>`;
+            break;
+          case 'rocket':
+            shape = `
+              <path d="M130 44 C146 60 152 82 152 108 L130 122 L108 108 C108 82 114 60 130 44 Z" fill="url(#${gId})" fill-opacity="0.52" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="130" cy="84" r="8" fill="#ffffff"/>
+              <path d="M108 104 L92 122 L108 118 M152 104 L168 122 L152 118" fill="${c2}" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M122 124 L130 144 L138 124" stroke="${c1}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+            break;
+          case 'game':
+            shape = `
+              <rect x="78" y="68" width="104" height="54" rx="22" fill="url(#${gId})" fill-opacity="0.42" stroke="#ffffff" stroke-width="2.5"/>
+              <path d="M104 85 V105 M94 95 H114" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="150" cy="89" r="4.5" fill="#ffffff"/>
+              <circle cx="161" cy="100" r="4.5" fill="${c1}" stroke="#ffffff" stroke-width="1.5"/>`;
+            break;
+          case 'retail':
+            shape = `
+              <path d="M90 74 H170 L162 132 H98 Z" fill="url(#${gId})" fill-opacity="0.46" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M110 74 V64 C110 53 118 47 130 47 C142 47 150 53 150 64 V74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="114" cy="94" r="3.5" fill="#ffffff"/>
+              <circle cx="146" cy="94" r="3.5" fill="#ffffff"/>`;
+            break;
+          case 'footwear':
+            shape = `
+              <path d="M78 118 H178 C184 118 186 106 174 102 L144 92 L124 68 L106 78 L98 70 L82 94 Z" fill="url(#${gId})" fill-opacity="0.50" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M80 124 H180" stroke="${c1}" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M126 84 L138 96 M114 90 L126 102" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>`;
+            break;
+          case 'tobacco':
+            shape = `
+              <path d="M88 124 C88 80 120 52 170 54 C168 102 140 132 88 124 Z" fill="url(#${gId})" fill-opacity="0.46" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M86 126 C112 104 136 82 164 58" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M118 98 H140 M132 84 V104" stroke="${c1}" stroke-width="2" stroke-linecap="round"/>`;
+            break;
           case 'realestate':
             shape = `
               <polygon points="130,48 176,72 130,96 84,72" fill="url(#${gId})" fill-opacity="0.34" stroke="#ffffff" stroke-width="2.2"/>
@@ -1980,7 +2253,7 @@
         previewExpanded: false,
         linkMode: savedLinkMode,
         syncing: false,
-        syncSummary: '已载入 3 份基础图谱',
+        syncSummary: '已载入 13 份最新图谱',
         tiltEnabled: true,
         reelEnabled: false,
         explodeMode: false,
