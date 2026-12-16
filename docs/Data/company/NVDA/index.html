@@ -1,0 +1,3838 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NVIDIA Atlas · 英伟达 AI 算力帝国与 Vera Rubin NVL72 产业链全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · NVIDIA Emerald Green + Fabric Cyan ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(118, 185, 0, 0.50);
+
+  --accent: #76B900;
+  --accent-2: #22C55E;
+  --accent-3: #BF5AF2;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(118, 185, 0, 0.16);
+  --accent-tint-hover: rgba(118, 185, 0, 0.25);
+
+  --spotlight-color: rgba(118, 185, 0, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(90, 148, 0, 0.38);
+
+  --accent: #5A9400;
+  --accent-2: #15803D;
+  --accent-3: #8944AB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(90, 148, 0, 0.10);
+  --accent-tint-hover: rgba(90, 148, 0, 0.16);
+
+  --spotlight-color: rgba(90, 148, 0, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(118, 185, 0, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(118, 185, 0, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(118, 185, 0, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(118, 185, 0, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(118, 185, 0, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(118, 185, 0, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(118, 185, 0, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(118, 185, 0, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(118, 185, 0, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(118, 185, 0, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(118, 185, 0, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(118, 185, 0, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2.5"/>
+        <rect x="8.5" y="8.5" width="7" height="7" rx="1"/>
+        <line x1="9" y1="1.5" x2="9" y2="4"/><line x1="15" y1="1.5" x2="15" y2="4"/>
+        <line x1="9" y1="20" x2="9" y2="22.5"/><line x1="15" y1="20" x2="15" y2="22.5"/>
+        <line x1="1.5" y1="9" x2="4" y2="9"/><line x1="1.5" y1="15" x2="4" y2="15"/>
+        <line x1="20" y1="9" x2="22.5" y2="9"/><line x1="20" y1="15" x2="22.5" y2="15"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">NVIDIA ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 英伟达 AI 算力与 Vera Rubin NVL72 产业链</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">硬件拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、Rubin 或 HBM4" aria-label="搜索公司、股票代码、芯片或区域">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 NVIDIA Vera Rubin NVL72 液冷机柜三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / VERA RUBIN NVL72</span>
+      <span id="configuration-label" class="pane-badge">TSMC 3nm · HBM4</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整机全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 NVIDIA Vera Rubin NVL72 全液冷机柜与 3nm 算力托盘模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选机柜算力托盘或生态热点，查看芯片代工、HBM4、液冷供电与云巨头</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一台 Vera Rubin NVL72，串联 3nm CoWoS、HBM4 与 $215.9B AI 帝国</h1>
+      <p id="network-subtitle">台积电 3nm/CoWoS × 三大 HBM4 与 ABF 载板 × 台系整机柜 ODM × 800VDC 液冷 × 全球云巨头与 2026 管理层</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>NVIDIA ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',             name:'英伟达本体与 CUDA 生态', color:'#76B900', topics:['nvda_core','rubin_cuda'],                          anchor:[ 0.00, 2.35,  0.25], hotspotOffset:[  20, -138], view:'front'},
+  {id:'silicon',          name:'晶圆代工与先进封装',     color:'#22C55E', topics:['foundry_cowos','osat_test'],                       anchor:[-0.55, 2.70,  0.32], hotspotOffset:[-115,  -78], view:'front'},
+  {id:'memory_sub',       name:'HBM4 存储与 ABF 载板',   color:'#A855F7', topics:['hbm4_memory','abf_substrates'],                    anchor:[ 0.58, 2.70,  0.32], hotspotOffset:[ 118,  -82], view:'front'},
+  {id:'server_odm',       name:'整机柜 ODM 与系统集成',   color:'#38BDF8', topics:['rack_odm','enterprise_systems'],                   anchor:[ 0.00, 1.50,  0.45], hotspotOffset:[  65,  112], view:'front'},
+  {id:'power_cool',       name:'液冷散热与 800V 供电',    color:'#F59E0B', topics:['liquid_cooling','power_800v'],                     anchor:[-0.95, 1.65, -0.35], hotspotOffset:[-118,   88], view:'rear'},
+  {id:'customers_regions',name:'核心云客户与区域市场',    color:'#F43F5E', topics:['cloud_hyperscalers','regional_revenue'],           anchor:[ 0.95, 1.95,  0.15], hotspotOffset:[ 124,   22], view:'front'},
+  {id:'leadership',       name:'2026 核心管理层与治理',   color:'#60A5FA', topics:['exec_board','ops_commercial'],                     anchor:[-0.45, 3.65,  0.15], hotspotOffset:[ -86, -152], view:'front'}
+];
+
+const TOPICS = {
+  nvda_core: {
+    id:'nvda_core', group:'core', name:'NVDA 财务与算力霸权',
+    characteristic:'FY2026 全年营收 $215.94B（同比 +65.5%）、净利润 $120.07B（净利率 55.6%）、毛利率 71.1%；Q3 FY2027 单季营收冲至 $115.8B（同比 +103%），数据中心占比高达 93%，Q4 FY27 指引 $130.0B。',
+    labels:[
+      {text:'NVDA FY26 $215.9B', point:[0.0, 2.95, 0.58]},
+      {text:'Q3 FY27 $115.8B', point:[0.0, 2.15, 0.58]}
+    ]
+  },
+  rubin_cuda: {
+    id:'rubin_cuda', group:'core', name:'Vera Rubin NVL72 与 CUDA',
+    characteristic:'2026 年秋季开启量产出货：单机柜集成 72 颗 Rubin GPU + 36 颗 Vera CPU，提供 3,600 PFLOPS FP4 推理算力与 20.7 TB HBM4；配合 Groq 3 LPX 推理解码与 CUDA/NIM 软件栈锁定全栈生态。',
+    labels:[
+      {text:'72× Rubin GPU', point:[0.0, 2.65, 0.42]},
+      {text:'NVLink 216 TB/s', point:[0.0, 2.05, 0.42]}
+    ]
+  },
+  foundry_cowos: {
+    id:'foundry_cowos', group:'silicon', name:'TSMC 3nm 晶圆与 CoWoS',
+    characteristic:'Rubin GPU 采用台积电 3nm 制程（双计算芯片 + 双 I/O 芯片 MCM 封装）与 CoWoS 先进封装；Vera CPU 同依托台积电先进节点，2026 年 Q3 已实现规模量产交付。',
+    labels:[
+      {text:'TSMC 3nm + CoWoS', point:[-0.55, 2.75, 0.35]}
+    ]
+  },
+  osat_test: {
+    id:'osat_test', group:'silicon', name:'Amkor / SPIL 封测扩产',
+    characteristic:'2026 年 11 月英伟达宣布与 Amkor（约 $30 亿美韩封测协议）、SPIL/日月光（数十亿美元台湾专产线）及 KYEC 京元电（赴美扩建测试产能）深化多年期产能锁定。',
+    labels:[
+      {text:'Amkor / SPIL 封装', point:[-0.65, 2.35, 0.25]},
+      {text:'KYEC 测试', point:[-0.65, 1.85, 0.25]}
+    ]
+  },
+  hbm4_memory: {
+    id:'hbm4_memory', group:'memory_sub', name:'HBM4 288GB 超高带宽内存',
+    characteristic:'单颗 Rubin GPU 配备 8 颗 12-Hi HBM4 堆栈（总计 288GB、19.2 TB/s 带宽，较 GB300 提升 2.4×）；SK 海力士、三星电子与美光三家 HBM4 均已于 2026 年 6 月通过英伟达认证。',
+    labels:[
+      {text:'288GB HBM4 × 72', point:[0.58, 2.75, 0.35]}
+    ]
+  },
+  abf_substrates: {
+    id:'abf_substrates', group:'memory_sub', name:'高端 ABF 封装载板',
+    characteristic:'大尺寸多芯片封装对高端 ABF 载板层数与良率要求极高，英伟达与日本揖斐电（大野工厂扩产）、台湾欣兴电子及景硕科技（桃园专产线扩产超 3.5 倍）签署长期供应协议。',
+    labels:[
+      {text:'Ibiden / Unimicron / Kinsus', point:[0.62, 2.25, 0.25]}
+    ]
+  },
+  rack_odm: {
+    id:'rack_odm', group:'server_odm', name:'台系 AI 整机柜 ODM 铁三角',
+    characteristic:'鸿海/工业富联（目标 AI 服务器市占 50%）、广达电脑与纬创资通负责 GB300 与 Vera Rubin NVL72 整机柜组装与液冷测试，三大 EMS 订单能见度已排至 2028 年。',
+    labels:[
+      {text:'48U NVL72 整机柜', point:[0.0, 1.55, 0.55]}
+    ]
+  },
+  enterprise_systems: {
+    id:'enterprise_systems', group:'server_odm', name:'企业级 AI 工厂系统集成',
+    characteristic:'戴尔科技等 OEM 巨头将 Vera Rubin NVL72 与 NVIDIA AI Enterprise 软件栈打包交付企业级与主权 AI 工厂，加速金融、制造与科研私有化部署。',
+    labels:[
+      {text:'Dell AI Factory', point:[0.45, 1.25, 0.52]}
+    ]
+  },
+  liquid_cooling: {
+    id:'liquid_cooling', group:'power_cool', name:'200kW 全液冷与 CDU 歧管',
+    characteristic:'Vera Rubin NVL72 机柜功耗达 ~200 kW 级别且全面转向单相直接液冷（支持最高 45°C 进水温度），维谛技术、台达电（2.5–3MW L2L CDU）与奇鋐科技（微通道冷板）成核心卡位者。',
+    labels:[
+      {text:'红蓝液冷歧管 (DLC)', point:[-1.08, 2.25, -0.32]},
+      {text:'微通道冷板', point:[1.08, 2.25, -0.32]}
+    ]
+  },
+  power_800v: {
+    id:'power_800v', group:'power_cool', name:'800 VDC 高压直流供电架构',
+    characteristic:'为应对兆瓦级 AI 工厂配电损耗，台达电与维谛联合英伟达推进 800 VDC 机柜列头电源（660kW 含 480kW BBU，转换效率 >98%）与 5,000A 液冷母线。',
+    labels:[
+      {text:'800 VDC 电源架 + BBU', point:[0.0, 0.68, 0.48]}
+    ]
+  },
+  cloud_hyperscalers: {
+    id:'cloud_hyperscalers', group:'customers_regions', name:'超大规模云与 Neocloud 巨头',
+    characteristic:'微软 Azure、谷歌云、甲骨文 OCI（2026 年 10 月上线 Rubin 租用）与 CoreWeave（9 月底首发上线）为核心买家，驱动英伟达供应链采购承诺飙升至 $390.0B。',
+    labels:[
+      {text:'Cloud & Neocloud 集群', point:[0.95, 2.05, 0.25]}
+    ]
+  },
+  regional_revenue: {
+    id:'regional_revenue', group:'customers_regions', name:'全球区域营收与合规版图',
+    characteristic:'FY2026 按开票地划分：美国 $149.62B（69.3%，+144%）、台湾地区 $42.35B（19.6%，约 76% 终端流向欧美）、中国大陆及香港 $19.68B（9.1%，9M FY27 降至 8.0%）。',
+    labels:[
+      {text:'US 69.3% · TW 19.6%', point:[0.95, 1.45, 0.25]}
+    ]
+  },
+  exec_board: {
+    id:'exec_board', group:'leadership', name:'核心掌舵层与董事会新治理',
+    characteristic:'2026 年 11 月经历高层风波后，创始人黄仁勋于 11 月 23 日以 $1 年薪重返 CEO 岗位；CFO Colette Kress 曾临危担任 11 天代理 CEO；Harvey C. Jones 出任公司史上首位董事会主席。',
+    labels:[
+      {text:'Jensen Huang · Colette Kress', point:[-0.45, 3.65, 0.22]}
+    ]
+  },
+  ops_commercial: {
+    id:'ops_commercial', group:'leadership', name:'供应链与全球商业双引擎',
+    characteristic:'运营 EVP Debora Shoquist 自 2007 年起掌管全球晶圆与封装命脉；前微软 26 年老将 Nick Parker 于 2026 年 8 月接棒退休的 Jay Puri 出任首席商务官，统筹全球大客户销售。',
+    labels:[
+      {text:'Debora Shoquist · Nick Parker', point:[0.45, 3.65, 0.22]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (2)
+  {id:'nvidia', abbr:'NVDA', hq:'美国', capabilityLabels:['FY26 营收 $215.9B (+65.5%)','Q3 FY27 $115.8B','毛利率 71.1%'], products:['Vera Rubin NVL72 / GB300 NVL72','CUDA / NIM / AI Enterprise 软件栈','GeForce RTX / ProViz / Drive 平台'], name:'NVIDIA 英伟达本体', groupId:'core', topics:['nvda_core','rubin_cuda'], listed:true, exchange:'NASDAQ', ticker:'NVDA', country:'美国',
+   one:'全球加速计算与 AI 基础设施绝对霸主，FY26 营收 $215.94B、Q3 FY27 单季营收冲至 $115.8B',
+   route:'以“年度一代”硬件节奏（Hopper → Blackwell → Blackwell Ultra → Vera Rubin）叠加 CUDA/NIM 全栈软件壁垒，将单卡生意升级为 48U 机柜级 AI 工厂标准。',
+   metric:'FY2026 总营收 $215.94B（+65.5%），数据中心 $193.74B（占比 89.7%），毛利率 71.1%，净利润 $120.07B，自由现金流 $96.68B；Q3 FY27 单季营收 $115.8B（+103%）。'},
+  {id:'vera_rubin_platform', abbr:'NVL72', hq:'美国', capabilityLabels:['72× Rubin GPU','3,600 PFLOPS FP4','20.7 TB HBM4'], products:['Rubin GPU (3nm, 288GB HBM4)','Vera CPU + NVLink Switch (216 TB/s)','Groq 3 LPX 低延迟推理解码机柜'], name:'Vera Rubin NVL72 平台', groupId:'core', topics:['rubin_cuda','nvda_core'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 秋季量产出货的旗舰全液冷 AI 机柜，72 颗 Rubin GPU + 36 颗 Vera CPU 协同 Groq 3 LPX',
+   route:'采用 3nm 双计算芯片 + 双 I/O 芯片 MCM 封装与 288GB HBM4，配合 216 TB/s NVLink 机柜级互联与 32.4 TB/s 网络带宽，专为 Agentic AI 与长推理工作负载打造。',
+   metric:'单机柜 FP4 推理算力 3,600 PFLOPS、20.7 TB HBM4、1,400 TB/s 总内存带宽；相比 GB300 NVL72 带宽提升 2.4×，单位 Token 成本大幅下降。'},
+
+  // 2. Silicon Foundry & OSAT (4)
+  {id:'tsmc', abbr:'TSM', hq:'中国台湾', capabilityLabels:['3nm / 5nm 晶圆代工','CoWoS 先进封装','Q3 FY27 量产出货'], products:['N3P / 5nm AI 逻辑晶圆代工','CoWoS 硅中介层先进封装'], name:'TSMC 台积电', groupId:'silicon', topics:['foundry_cowos'], listed:true, exchange:'NYSE / TWSE', ticker:'TSM / 2330.TW', country:'中国台湾',
+   one:'英伟达最核心的 3nm/5nm 晶圆代工与 CoWoS 先进封装独家主力伙伴',
+   route:'同时承接 Rubin GPU（3nm 双计算 Die + 双 I/O Die）、Vera CPU 及 NVLink Switch 晶圆制造，并提供核心 CoWoS 硅中介层先进封装，是英伟达年度迭代的生命线。',
+   metric:'2026 Q3 顺利支撑 Vera Rubin NVL72 首次规模量产出货；双方联合将供应链采购承诺推升至历史新高的 $390B 量级。'},
+  {id:'amkor', abbr:'AMKR', hq:'美国', capabilityLabels:['~$30 亿美韩协议','亚利桑那/韩国扩产','2.5D 先进封装'], products:['美国亚利桑那州先进封装产线','韩国 2.5D 封测产能'], name:'Amkor 安靠科技', groupId:'silicon', topics:['osat_test'], listed:true, exchange:'NASDAQ', ticker:'AMKR', country:'美国',
+   one:'英伟达美韩先进封装战略伙伴，签署约 $30 亿美元多年期扩产协议',
+   route:'通过英伟达预付款支持，在美国亚利桑那州与韩国同步扩建 2.5D/先进封装产线，分担台积电 CoWoS 后端产能瓶颈并强化美国本土 AI 制造韧性。',
+   metric:'2026 年 7 月及 10 月累计宣布约 $30 亿多年期合作协议，直接服务多代加速计算平台长期交付。'},
+  {id:'spil_ase', abbr:'ASX', hq:'中国台湾', capabilityLabels:['数十亿美元专产线','Turnkey 先进封装','锁产至 2029 中'], products:['Bumping 凸块与硅中介层制造','Turnkey 先进封装与测试'], name:'SPIL 矽品 (日月光投控)', groupId:'silicon', topics:['osat_test'], listed:true, exchange:'NYSE / TWSE', ticker:'ASX / 3711.TW', country:'中国台湾',
+   one:'获英伟达数十亿美元资金支持的台湾先进封装核心 OSAT 伙伴',
+   route:'提供涵盖凸块（Bumping）、硅中介层晶圆制造、组装与测试的一站式 Turnkey 先进封装产线，保障高带宽、高功耗 AI 芯片良率。',
+   metric:'2026 年 11 月官宣数十亿美元级多年期专产线扩建计划，目标至 2029 年中持续释放英伟达专属先进封装产能。'},
+  {id:'kyec', abbr:'KYEC', hq:'中国台湾', capabilityLabels:['AI GPU 最终测试','Burn-in 老化测试','赴美扩建测试线'], products:['AI GPU 最终测试 (FT)','高功耗老化测试 (Burn-in)'], name:'KYEC 京元电子', groupId:'silicon', topics:['osat_test'], listed:true, exchange:'TWSE', ticker:'2449.TW', country:'中国台湾',
+   one:'英伟达 AI GPU 最终测试与老化测试（Burn-in）主力伙伴，同步赴美扩产',
+   route:'深度介入芯片设计端到端测试流程，随英伟达扩大美国本土 AI 供应链布局，将高复杂度测试产线延伸至美国市场就近配套。',
+   metric:'2026 年 11 月入选英伟达官方供应链扩容名单，伴随 Rubin 芯片复杂度提升，单颗测试时长与价值量同步走高。'},
+
+  // 3. HBM4 Memory & ABF Substrates (6)
+  {id:'sk_hynix', abbr:'HBM4', hq:'韩国', capabilityLabels:['12-Hi 288GB HBM4','19.2 TB/s 带宽','首批通过 Rubin 认证'], products:['12-Hi 36GB HBM4 堆栈','HBM3E 内存模组'], name:'SK hynix SK海力士', groupId:'memory_sub', topics:['hbm4_memory'], listed:true, exchange:'KRX', ticker:'000660.KS', country:'韩国',
+   one:'全球 HBM 领跑者，首批通过英伟达 Rubin HBM4 认证的核心内存巨头',
+   route:'凭借 MR-MUF 封装工艺与高良率优势，稳定供应 12-Hi 36GB HBM4 堆栈，支撑单颗 Rubin GPU 288GB 容量与 19.2 TB/s 超高带宽需求。',
+   metric:'2026 年 6 月获黄仁勋确认通过 HBM4 认证；分析师估算单台 Vera Rubin NVL72 机柜内存价值高达 ~$200 万美元。'},
+  {id:'samsung_mem', abbr:'SEC', hq:'韩国', capabilityLabels:['2026.06 HBM4 认证','自研 Logic Base Die','关键产能增量'], products:['12-Hi HBM4 高带宽内存','定制逻辑底片 (Base Die)'], name:'Samsung Electronics 三星电子', groupId:'memory_sub', topics:['hbm4_memory'], listed:true, exchange:'KRX', ticker:'005930.KS', country:'韩国',
+   one:'2026 年成功跻身英伟达 Rubin HBM4 认证阵营的存储与半导体巨头',
+   route:'历经多轮良率与散热调优，于 2026 年中成功拿下英伟达 HBM4 认证，并凭借自有逻辑芯片底片（Base Die）能力提供关键产能增量。',
+   metric:'2026 年 6 月与 SK 海力士、美光共同构成英伟达 HBM4 三大认证供应商，缓解高带宽内存供应紧张。'},
+  {id:'micron', abbr:'MU', hq:'美国', capabilityLabels:['美系低功耗 HBM4','2026.06 完成认证','布局 16-Hi HBM4E'], products:['低功耗 12-Hi HBM4','下一代 16-Hi HBM4E 路线'], name:'Micron Technology 美光科技', groupId:'memory_sub', topics:['hbm4_memory'], listed:true, exchange:'NASDAQ', ticker:'MU', country:'美国',
+   one:'美国本土 HBM4 核心供应商，以低功耗优势切入 Vera Rubin 供应链',
+   route:'在 HBM3E 基础上顺利导入 12-Hi HBM4 并获英伟达认证，为美系云巨头和美国本土 AI 基础设施提供合规且高能效的内存底座。',
+   metric:'2026 年 6 月完成 Rubin HBM4 认证，同时受益于 16-Hi 384GB 下一代 Rubin Ultra HBM4E 演进路线。'},
+  {id:'ibiden', abbr:'IBDN', hq:'日本', capabilityLabels:['大野厂 ABF 扩产','超大尺寸多芯片载板','日系技术标杆'], products:['高多层大尺寸 ABF 封装载板','大野事业场专供产线'], name:'Ibiden 揖斐电', groupId:'memory_sub', topics:['abf_substrates'], listed:true, exchange:'TSE', ticker:'4062.T', country:'日本',
+   one:'全球高端 ABF 封装载板技术标杆，大野事业场扩产直供英伟达',
+   route:'专注超大尺寸、高多层数 IC 封装载板，攻克 Rubin MCM 多芯片封装的翘曲与信号完整性难题，是英伟达最长期的日系载板伙伴。',
+   metric:'2026 年 11 月确认通过大野事业场（Ohno）持续扩张高性能 ABF 载板产能，匹配 AI 基础设施长期需求。'},
+  {id:'unimicron', abbr:'UMT', hq:'中国台湾', capabilityLabels:['台系高端 ABF 主力','2026.11 官方扩产名单','精细线路工艺'], products:['高端 AI GPU ABF 载板','精细线路封装基板'], name:'Unimicron 欣兴电子', groupId:'memory_sub', topics:['abf_substrates'], listed:true, exchange:'TWSE', ticker:'3037.TW', country:'中国台湾',
+   one:'全球产能领先的 ABF 载板大厂，深度加码英伟达次世代载板技术',
+   route:'协同英伟达推进高阶 ABF 载板材料与精细线路工艺升级，成为台系载板供应主力之一。',
+   metric:'2026 年 11 月入选英伟达官方供应链承诺扩容名单，持续投入高端载板资本开支。'},
+  {id:'kinsus', abbr:'KINS', hq:'中国台湾', capabilityLabels:['桃园专属 ABF 园区','产能扩增 >3.5 倍','2028 Q3 满产'], products:['桃园 Youth 园区英伟达专供 ABF 产线','高密度多芯片载板'], name:'Kinsus 景硕科技', groupId:'memory_sub', topics:['abf_substrates'], listed:true, exchange:'TWSE', ticker:'3189.TW', country:'中国台湾',
+   one:'与英伟达签署多年期专产协议，将专属 ABF 载板产能扩大超 3.5 倍',
+   route:'依托台湾桃园 Youth 园区建设英伟达专用高端 ABF 封装载板产线，强化长期供应链多元化与交付确定性。',
+   metric:'计划 2027 下半年起逐步投产，目标 2028 Q3 实现专属 ABF 产能较当前扩张 3.5 倍以上。'},
+
+  // 4. Server ODM & Systems (4)
+  {id:'foxconn', abbr:'FII', hq:'中国台湾', capabilityLabels:['目标 50% AI 市占','2026 Q4 NVL72 出货','订单排至 2028 年'], products:['Vera Rubin NVL72 / GB300 液冷整机柜','NVLink 交换机柜与 CPO 样品'], name:'Foxconn 鸿海 / 工业富联', groupId:'server_odm', topics:['rack_odm'], listed:true, exchange:'TWSE / SSE', ticker:'2317.TW / 601138.SS', country:'中国台湾',
+   one:'全球最大 AI 整机柜组装霸主，Vera Rubin NVL72 2026 Q4 率先量产出货',
+   route:'依托亚欧美一体化制造网络，实现 GB300 与 Vera Rubin NVL72 液冷机柜及网络交换机柜并行爬坡，并提前交付 CPO 光互连样品。',
+   metric:'目标全球 AI 服务器市占率冲击 50%，2026 Q4 启动 Vera Rubin 规模出货，EMS 订单能见度直达 2028 年。'},
+  {id:'quanta', abbr:'QCI', hq:'中国台湾', capabilityLabels:['北美 CSP 主力 ODM','L10/L11 液冷整机柜','订单排至 2028 年'], products:['北美云巨头 L10/L11 液冷服务器机柜','GB300 / Rubin 整机集成'], name:'Quanta 广达电脑', groupId:'server_odm', topics:['rack_odm'], listed:true, exchange:'TWSE', ticker:'2382.TW', country:'中国台湾',
+   one:'云巨头（CSP）AI 服务器核心 ODM，深度绑定北美超大规模数据中心',
+   route:'从 GB200/GB300 平滑切入 Vera Rubin NVL72 整机柜 L10/L11 级液冷组装集成，直接服务微软、谷歌等顶级云客户。',
+   metric:'2026 下半年全面进入 Vera Rubin 量产过渡期，在手 AI 机柜订单能见度已延伸至 2028 年。'},
+  {id:'wistron', abbr:'WST', hq:'中国台湾', capabilityLabels:['GPU 基板 UBB/OAM','算力托盘主力制造','订单排至 2028 年'], products:['GPU 算力基板 (UBB / OAM)','Vera Rubin 计算托盘制造'], name:'Wistron 纬创资通', groupId:'server_odm', topics:['rack_odm'], listed:true, exchange:'TWSE', ticker:'3231.TW', country:'中国台湾',
+   one:'英伟达 GPU 基板（UBB/OAM）与计算托盘核心制造伙伴',
+   route:'在 GPU 算力基板与系统级组装领域拥有深厚工艺壁垒，与鸿海、广达共同构成台系 AI 算力制造铁三角。',
+   metric:'2026 下半年完成 Vera Rubin 产线就绪并启动量产导入，长单同样排期至 2028 年。'},
+  {id:'dell', abbr:'DELL', hq:'美国', capabilityLabels:['企业级 AI 工厂 OEM','PowerEdge 液冷集成','交钥匙部署方案'], products:['PowerEdge 液冷 AI 服务器','NVIDIA AI Factory 交钥匙集群'], name:'Dell Technologies 戴尔科技', groupId:'server_odm', topics:['enterprise_systems'], listed:true, exchange:'NYSE', ticker:'DELL', country:'美国',
+   one:'企业级 AI 工厂（NVIDIA AI Factory）头号 OEM 系统集成与分销伙伴',
+   route:'将 PowerEdge 液冷服务器与英伟达网络、存储及软件栈整合成交钥匙方案，打通企业级与主权 AI 客户最后一公里。',
+   metric:'深度承接北美及全球企业级 Blackwell Ultra 与 Vera Rubin 机柜集群部署订单。'},
+
+  // 5. Liquid Cooling & 800V Power (3)
+  {id:'vertiv', abbr:'VRT', hq:'美国', capabilityLabels:['DSX 液冷参考设计','高毛利 CDU + 配电','数字孪生仿真'], products:['Vera Rubin DSX 液冷 CDU 单元','融合配电与数字孪生仿真架构'], name:'Vertiv 维谛技术', groupId:'power_cool', topics:['liquid_cooling','power_800v'], listed:true, exchange:'NYSE', ticker:'VRT', country:'美国',
+   one:'英伟达 Vera Rubin DSX AI 工厂物理底座（供电+液冷）首席参考设计伙伴',
+   route:'提供从电网到芯片的融合供电与高可靠 CDU 液冷分配单元，且推出仿真就绪的物理基础设施数字孪生模型，直接嵌入英伟达参考架构。',
+   metric:'在 GB200/GB300 及 Vera Rubin 官方参考设计中占据核心 CDU 与配电份额，享受液冷链最高毛利环节。'},
+  {id:'delta', abbr:'DLTA', hq:'中国台湾', capabilityLabels:['800 VDC 660kW 电源','2.5–3MW 液冷 CDU','5,000A 液冷母线'], products:['800 VDC 660kW 列头电源 + 480kW BBU','2.5–3MW L2L 液冷 CDU 与微通道冷板'], name:'Delta Electronics 台达电', groupId:'power_cool', topics:['power_800v','liquid_cooling'], listed:true, exchange:'TWSE', ticker:'2308.TW', country:'中国台湾',
+   one:'800 VDC 高压直流电源与 2.5–3MW 液冷 CDU 双向领跑者',
+   route:'2026 年推出面向 Vera Rubin NVL72 的 800 VDC 列头电源（660kW 含 480kW BBU，效率 >98%）、5,000A 液冷母线、2.5–3MW 液对液 CDU 及微通道冷板。',
+   metric:'实现从固态变压器（SST）到 54V/12V 芯片级供电与微通道冷板全链覆盖，显著降低兆瓦级 AI 机房 PUE。'},
+  {id:'avc', abbr:'AVC', hq:'中国台湾', capabilityLabels:['AVL/RVL 冷板认证','微通道零泄漏散热','200kW 强制液冷'], products:['微通道液冷冷板 (Cold Plate)','高公差散热模组与快接头'], name:'AVC 奇鋐科技', groupId:'power_cool', topics:['liquid_cooling'], listed:true, exchange:'TWSE', ticker:'3017.TW', country:'中国台湾',
+   one:'英伟达液冷冷板（Cold Plate）与散热模组核心 AVL 认证供应商',
+   route:'面对 Rubin 世代更严苛的液冷接口公差与零泄漏高压流道要求，凭借规模化精密焊接与量产交付记录稳居一线冷板阵营。',
+   metric:'受益于 Vera Rubin NVL72 强制全液冷化（~200kW 级机柜），冷板与快接头单机柜价值量大幅跃升。'},
+
+  // 6. Cloud Customers & Regional Markets (5)
+  {id:'region_us', abbr:'US', hq:'美国', capabilityLabels:['FY26 $149.62B (+144%)','占比 69.3%','近两年贡献 76% 增量'], products:['北美四大云厂商 AI 工厂资本开支','主权 AI 与企业级算力集群'], name:'美国市场 (United States)', groupId:'customers_regions', topics:['regional_revenue'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'英伟达绝对核心增长引擎，FY2026 营收 $149.62B（同比飙升 +144.2%）',
+   route:'受北美四大超大规模云厂商与主权 AI 资本开支拉动，过去两年英伟达新增营收中约 76% 来自美国总部客户。',
+   metric:'FY2026 占比高达 69.29%（FY25 为 46.94%）；9M FY2027 占比维持 67.0% 高位。'},
+  {id:'region_tw', abbr:'TW', hq:'中国台湾', capabilityLabels:['FY26 $42.35B (+106%)','占比 19.6%','~76% 终端流向欧美'], products:['台系 ODM 整机采购与集成中心','面向欧美终端客户的算力出口'], name:'台湾地区 (Taiwan)', groupId:'customers_regions', topics:['regional_revenue'], listed:false, exchange:'', ticker:'', country:'中国台湾',
+   one:'全球 AI 服务器制造枢纽，FY2026 开票营收 $42.35B（同比 +105.8%）',
+   route:'作为鸿海、广达、纬创等顶级 ODM 采购与整机集成中心，英伟达披露约 76% 台湾数据中心订单的最终硬件流向美国与欧洲云客户。',
+   metric:'FY2026 占比 19.61%，较 FY25 的 $20.57B 实现翻倍以上增长。'},
+  {id:'region_cn', abbr:'CN', hq:'中国', capabilityLabels:['FY26 $19.68B (9.1%)','9M FY27 降至 8.0%','Q4 指引 0 计算假设'], products:['合规特供芯片与边缘计算业务','游戏与专业可视化市场'], name:'中国市场 (China incl. HK)', groupId:'customers_regions', topics:['regional_revenue'], listed:false, exchange:'', ticker:'', country:'中国',
+   one:'受出口管制影响占比回落，FY2026 营收 $19.68B（占比 9.1%）',
+   route:'Q4 FY2027 官方指引已明确假设“不含任何中国数据中心计算营收”，但 Q3 FY27 单季中国（含香港）仍贡献 $11.1B（9.5%）。',
+   metric:'FY2026 占比 9.11%（+15.0%），9M FY27 降至 8.0%，远低于 FY24 的 20.2%。'},
+  {id:'msft_goog', abbr:'CSP', hq:'美国', capabilityLabels:['超大规模云头号买家','单柜估算 ~$7.8M','前沿大模型集群'], products:['Azure / Google Cloud 超大规模 AI 集群','GB300 与 Vera Rubin 并行部署'], name:'Microsoft & Google Cloud', groupId:'customers_regions', topics:['cloud_hyperscalers'], listed:true, exchange:'NASDAQ', ticker:'MSFT / GOOGL', country:'美国',
+   one:'全球超大规模 AI 基础设施头号买家，首批大规模部署 Vera Rubin 集群',
+   route:'微软 Azure 与谷歌云在持续扩建 Blackwell Ultra 集群的同时，已率先锁定 Vera Rubin NVL72 液冷机柜以支撑下一代前沿大模型训练与推理。',
+   metric:'摩根士丹利估算超大规模云商采购单台 Vera Rubin NVL72 机柜成本约 $7.8M（几乎为 GB300 NVL72 $4.0M 的两倍）。'},
+  {id:'orcl_crwv', abbr:'CLOUD', hq:'美国', capabilityLabels:['CoreWeave 9.30 首发','Oracle 10.27 上线','4.8× GB200 吞吐'], products:['CoreWeave 云端 Rubin 算力租赁','Oracle OCI 大规模推理集群'], name:'Oracle OCI & CoreWeave', groupId:'customers_regions', topics:['cloud_hyperscalers'], listed:true, exchange:'NYSE / NASDAQ', ticker:'ORCL / CRWV', country:'美国',
+   one:'Vera Rubin NVL72 全球最早开放云端算力租用的先锋云与 Neocloud 伙伴',
+   route:'CoreWeave（2026 年 9 月 30 日起）与甲骨文 OCI（10 月 27 日起）成为最早向客户交付可租用 Vera Rubin 集群的云平台，抢占 Agentic AI 推理先发红利。',
+   metric:'首批客户基准测试显示 Vera Rubin 吞吐量较 GB200 提升达 4.8×，显著拉动 Neocloud 扩产周期。'},
+
+  // 7. 2026 Leadership & Governance (5)
+  {id:'jensen_huang', abbr:'CEO', hq:'美国', capabilityLabels:['创始人兼 CEO','2026.11.23 回归','$1 年薪'], products:['全栈加速计算与年度硬件路线图','Vera Rubin + Groq 3 推理战略'], name:'Jensen Huang (黄仁勋)', groupId:'leadership', topics:['exec_board'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'英伟达联合创始人、总裁兼 CEO，2026 年 11 月风波后以 $1 年薪重返掌舵',
+   route:'1993 年创立英伟达并确立 CUDA 与全栈 AI 工厂路线；2026 年 11 月 12 日因内控与个人风波辞职，11 月 23 日应董事会与产业诉求回归，放弃 $1.89 亿未归属股票并接受 $1 年薪。',
+   metric:'推动 2026 年 Vera Rubin 全面量产与 Groq 3 LPU 战略整合，同时面临董事会强化的内控与接班治理审视。'},
+  {id:'colette_kress', abbr:'CFO', hq:'美国', capabilityLabels:['EVP & CFO','曾任 11 天代理 CEO','掌管 $227B 回购授权'], products:['全球财务战略与资本配置','$390B 供应链承诺与回购管理'], name:'Colette Kress', groupId:'leadership', topics:['exec_board'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'英伟达执行副总裁兼首席财务官，2026 年 11 月临危出任 11 天代理 CEO',
+   route:'2013 年起执掌英伟达财务大权，曾任职微软与思科；在 2026 年 11 月 12 日至 23 日平稳度过 CEO 过渡期并主导 Q3 FY27 创纪录财报发布。',
+   metric:'主导管理 $227.3B 剩余回购授权与 $390B 供应链承诺，2026 年 12 月获董事会授予留任与过渡激励。'},
+  {id:'harvey_jones', abbr:'CHAIR', hq:'美国', capabilityLabels:['史上首位董事会主席','前 Synopsys CEO','强化独立治理内控'], products:['董事会独立治理与内控监督','高管长期接班制度建设'], name:'Harvey C. Jones', groupId:'leadership', topics:['exec_board'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 11 月出任英伟达史上首位董事会主席，强化公司独立治理架构',
+   route:'拥有逾 30 年半导体与科技创业及投资履历，曾任 Synopsys CEO 及执行董事长，自英伟达早期即担任董事。',
+   metric:'2026 年 11 月起履新首任独立董事会主席，牵头推动财务内控整改与长期高管接班机制建设。'},
+  {id:'debora_shoquist', abbr:'OPS', hq:'美国', capabilityLabels:['EVP 全球运营','统筹 350+ 合作工厂','多年期产能锁单'], products:['全球 350+ 合作工厂产能扩张','晶圆/封测/载板多年期供应协议'], name:'Debora Shoquist', groupId:'leadership', topics:['ops_commercial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'英伟达全球运营执行副总裁，自 2007 年起掌管芯片制造与供应链命脉',
+   route:'每季度高频奔赴台湾、韩国、日本、越南与美国拜访核心晶圆与封测厂，直言“我们需要晶圆就像需要空气一样”，统筹逾 350 家合作工厂产能扩张。',
+   metric:'2026 年 11 月牵头落地 Amkor、SPIL、Ibiden、Unimicron、Kinsus 与 KYEC 多年期产能扩容协议。'},
+  {id:'nick_parker', abbr:'CCO', hq:'美国', capabilityLabels:['CCO 首席商务官','前微软 26 年老将','2026.08 接棒 Jay Puri'], products:['全球超大规模云客户商业交付','企业级与渠道生态销售体系'], name:'Nick Parker', groupId:'leadership', topics:['ops_commercial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 8 月从微软加盟并出任首席商务官，接棒退休老将 Jay Puri 统筹全球销售',
+   route:'在微软深耕 26 年并主导全球 OEM 与生态合作，现全面负责英伟达全球超大规模云客户、企业级与生态伙伴商业化落地。',
+   metric:'2026 年 8 月上任即承接单季破千亿美元的数据中心大客户交付与 Vera Rubin 全球商业导入重任。'}
+];
+
+const RELATIONS = [
+  {id:'r01', source:'nvidia', target:'vera_rubin_platform', type:'生态核心', label:'定义 72 GPU 全液冷机柜架构', detail:'将 Rubin GPU、Vera CPU、NVLink Switch 与 CUDA/NIM 软件栈整合为 48U 机柜级 AI 工厂标准。'},
+  {id:'r02', source:'tsmc', target:'nvidia', type:'晶圆与封装', label:'3nm 制程 + CoWoS 独家主力', detail:'台积电负责 Rubin 3nm 双计算/双 I/O Die 晶圆代工与 CoWoS 先进封装，Q3 FY27 已量产交付。'},
+  {id:'r03', source:'tsmc', target:'vera_rubin_platform', type:'晶圆与封装', label:'支撑 72 颗 Rubin + 36 颗 Vera', detail:'单台 NVL72 机柜高度依赖台积电 3nm/5nm 先进节点与 CoWoS 硅中介层产能供给。'},
+  {id:'r04', source:'amkor', target:'nvidia', type:'晶圆与封装', label:'~$30 亿美韩先进封装协议', detail:'英伟达预付款支持 Amkor 在亚利桑那与韩国扩建先进封装产能，补强美国本土制造。'},
+  {id:'r05', source:'spil_ase', target:'nvidia', type:'晶圆与封装', label:'数十亿美元台湾封测专产线', detail:'SPIL 扩建 Bumping、中介层与组装测试一站式产线，锁定至 2029 年中专属产能。'},
+  {id:'r06', source:'kyec', target:'nvidia', type:'晶圆与封装', label:'高阶 AI 芯片测试并赴美扩产', detail:'京元电深度协同芯片测试流程，并将测试服务延伸至美国本土配套英伟达制造链。'},
+  {id:'r07', source:'sk_hynix', target:'vera_rubin_platform', type:'HBM4 与载板', label:'主力供应 12-Hi HBM4 堆栈', detail:'首批通过 Rubin HBM4 认证，支撑单 GPU 288GB 容量与 19.2 TB/s 内存带宽。'},
+  {id:'r08', source:'samsung_mem', target:'vera_rubin_platform', type:'HBM4 与载板', label:'2026 年中通过 HBM4 认证', detail:'跻身英伟达三大 HBM4 认证供应商之列，提供关键产能冗余与底片工艺支持。'},
+  {id:'r09', source:'micron', target:'vera_rubin_platform', type:'HBM4 与载板', label:'美系低功耗 HBM4 认证供应', detail:'2026 年 6 月完成 HBM4 认证，服务高能效数据中心与下一代 16-Hi HBM4E 演进。'},
+  {id:'r10', source:'ibiden', target:'tsmc', type:'HBM4 与载板', label:'大野厂高端 ABF 载板配套', detail:'揖斐电向台积电 CoWoS 封装环节供应高多层大尺寸 ABF 载板，大野厂持续扩产。'},
+  {id:'r11', source:'unimicron', target:'tsmc', type:'HBM4 与载板', label:'台系高端 ABF 载板主力', detail:'欣兴电子加码高端载板资本开支，协同承接 Blackwell Ultra 与 Rubin 封装需求。'},
+  {id:'r12', source:'kinsus', target:'nvidia', type:'HBM4 与载板', label:'专属 ABF 载板产能扩增 3.5×+', detail:'景硕在桃园 Youth 园区为英伟达建设专属 ABF 产线，目标 2028 Q3 释放逾 3.5 倍产能。'},
+  {id:'r13', source:'foxconn', target:'vera_rubin_platform', type:'整机与系统', label:'2026 Q4 率先量产 NVL72 机柜', detail:'鸿海/工业富联冲刺 50% AI 服务器市占率，并同步交付 CPO 光互连样品，订单排至 2028 年。'},
+  {id:'r14', source:'quanta', target:'vera_rubin_platform', type:'整机与系统', label:'云巨头 NVL72 整机柜 ODM', detail:'广达深度绑定北美 CSP，承担 GB300 与 Vera Rubin 液冷机柜大规模 L10/L11 集成。'},
+  {id:'r15', source:'wistron', target:'vera_rubin_platform', type:'整机与系统', label:'GPU 基板与算力托盘主力制造', detail:'纬创负责核心算力基板与系统集成，与鸿海、广达组成台系 AI 制造铁三角。'},
+  {id:'r16', source:'dell', target:'nvidia', type:'整机与系统', label:'企业级 AI 工厂交钥匙集成', detail:'戴尔将液冷机柜与 NVIDIA AI Enterprise 软件打包交付企业与主权 AI 客户。'},
+  {id:'r17', source:'vertiv', target:'vera_rubin_platform', type:'液冷与供电', label:'Vera Rubin DSX 液冷供电参考架构', detail:'维谛提供高可靠 CDU 液冷分配单元与融合配电数字孪生模型，卡位高毛利物理底座。'},
+  {id:'r18', source:'delta', target:'vera_rubin_platform', type:'液冷与供电', label:'800 VDC 660kW 电源 + 3MW CDU', detail:'台达电提供 800 VDC 列头电源（>98% 效率）、5,000A 液冷母线、L2L CDU 及微通道冷板。'},
+  {id:'r19', source:'avc', target:'foxconn', type:'液冷与供电', label:'高公差微通道冷板直供机柜厂', detail:'奇鋐科技进入英伟达严苛 AVL 液冷名单，向整机柜 ODM 稳定供应零泄漏冷板模组。'},
+  {id:'r20', source:'nvidia', target:'region_us', type:'市场与客户', label:'$149.62B · 占比 69.3% (+144%)', detail:'北美超大规模云厂商资本开支驱动美国市场贡献英伟达近七成营收。'},
+  {id:'r21', source:'nvidia', target:'region_tw', type:'市场与客户', label:'$42.35B · 占比 19.6% (+106%)', detail:'台湾 ODM 采购枢纽翻倍增长，约 76% 终端算力流向美国与欧洲数据中心。'},
+  {id:'r22', source:'nvidia', target:'region_cn', type:'市场与客户', label:'$19.68B · 占比 9.1% (合规受限)', detail:'FY26 占比 9.1%，9M FY27 降至 8.0%；Q4 FY27 指引不再计入中国数据中心计算营收。'},
+  {id:'r23', source:'msft_goog', target:'nvidia', type:'市场与客户', label:'超大规模云头号 Rubin 买家', detail:'微软 Azure 与谷歌云大规模采购单台 ~$7.8M 的 Vera Rubin NVL72 机柜集群。'},
+  {id:'r24', source:'orcl_crwv', target:'vera_rubin_platform', type:'市场与客户', label:'全球首批上线 Rubin 云端租用', detail:'CoreWeave（9 月 30 日）与甲骨文 OCI（10 月 27 日）率先向客户开放 Vera Rubin 算力租用。'},
+  {id:'r25', source:'quanta', target:'msft_goog', type:'整机与系统', label:'向北美云巨头直供液冷整机柜', detail:'广达将组装与液冷测试完成的 NVL72 机柜直接交付微软、谷歌数据中心。'},
+  {id:'r26', source:'jensen_huang', target:'nvidia', type:'核心治理', label:'创始人兼 CEO · $1 年薪回归', detail:'2026 年 11 月经历辞职风波后于 11 月 23 日重返 CEO 岗位，继续主导 AI 算力路线图。'},
+  {id:'r27', source:'colette_kress', target:'nvidia', type:'核心治理', label:'EVP & CFO · 曾任 11 天代理 CEO', detail:'执掌千亿级现金流、$227.3B 回购授权与 $390B 供应链承诺，稳住过渡期资本市场信心。'},
+  {id:'r28', source:'harvey_jones', target:'nvidia', type:'核心治理', label:'史上首位独立董事会主席', detail:'2026 年 11 月履新，主导加强财务内控治理与长期高管接班制度建设。'},
+  {id:'r29', source:'debora_shoquist', target:'tsmc', type:'核心治理', label:'统筹全球 350+ 工厂产能扩张', detail:'主导与台积电、Amkor、SPIL、景硕等伙伴的多年期晶圆、封测与载板产能锁定。'},
+  {id:'r30', source:'nick_parker', target:'msft_goog', type:'核心治理', label:'CCO 统筹全球云与企业大客户', detail:'2026 年 8 月自微软加盟接棒 Jay Puri，全面推进全球 CSP 与企业 AI 工厂商业交付。'}
+];
+
+const RELATION_COLORS = {
+  '生态核心':   '#76B900',
+  '晶圆与封装': '#22C55E',
+  'HBM4 与载板':'#A855F7',
+  '整机与系统': '#38BDF8',
+  '液冷与供电': '#F59E0B',
+  '市场与客户': '#F43F5E',
+  '核心治理':   '#60A5FA'
+};
+
+const PRIORITY = [
+  'nvidia','vera_rubin_platform',
+  'tsmc','amkor','spil_ase','kyec',
+  'sk_hynix','samsung_mem','micron','ibiden','unimicron','kinsus',
+  'foxconn','quanta','wistron','dell',
+  'vertiv','delta','avc',
+  'region_us','region_tw','region_cn','msft_goog','orcl_crwv',
+  'jensen_huang','colette_kress','harvey_jones','debora_shoquist','nick_parker'
+];
+
+const ENTITY_META = {
+  nvidia: {
+    tag:'NASDAQ: NVDA · FY26 $215.9B',
+    stats:[
+      {label:'FY26 营收', value:'$215.94B', sub:'同比 +65.5%'},
+      {label:'Q3 FY27 营收', value:'$115.8B', sub:'同比 +103% · DC 93%'},
+      {label:'FY26 净利润', value:'$120.07B', sub:'净利率 55.6%'},
+      {label:'毛利率', value:'71.1%', sub:'Q3 FY27 升至 74.8%'}
+    ]
+  },
+  vera_rubin_platform: {
+    tag:'72× Rubin · 3,600 PFLOPS',
+    stats:[
+      {label:'FP4 推理算力', value:'3,600 PF', sub:'单卡 50 PFLOPS'},
+      {label:'机柜 HBM4', value:'20.7 TB', sub:'带宽 1,400 TB/s'},
+      {label:'NVLink 带宽', value:'216 TB/s', sub:'单卡 3.0 TB/s'},
+      {label:'机柜估算价', value:'~$7.8M', sub:'摩根士丹利估算'}
+    ]
+  },
+  tsmc: {
+    tag:'NYSE: TSM · 3nm + CoWoS',
+    stats:[
+      {label:'核心工艺', value:'3nm / 5nm', sub:'Rubin + Vera 量产'},
+      {label:'先进封装', value:'CoWoS', sub:'双计算+双 I/O MCM'},
+      {label:'量产节点', value:'Q3 FY27', sub:'2026 秋季已出货'},
+      {label:'供应链承诺', value:'$390.0B', sub:'英伟达总承诺(Oct 26)'}
+    ]
+  },
+  amkor: {
+    tag:'NASDAQ: AMKR · ~$3B 协议',
+    stats:[
+      {label:'协议规模', value:'~$3.0B', sub:'2026 年 7/10 月官宣'},
+      {label:'扩产基地', value:'美 / 韩', sub:'亚利桑那 + 韩国'},
+      {label:'合作模式', value:'预付款', sub:'锁定多年期封装产能'},
+      {label:'核心角色', value:'先进封装', sub:'补强非台系封装韧性'}
+    ]
+  },
+  spil_ase: {
+    tag:'NYSE: ASX · 数十亿美元专产',
+    stats:[
+      {label:'合作规模', value:'数十亿美元', sub:'英伟达资金支持'},
+      {label:'交付周期', value:'至 2029 中', sub:'专属先进封装产线'},
+      {label:'覆盖工序', value:'Turnkey', sub:'凸块/中介层/封测'},
+      {label:'基地位置', value:'中国台湾', sub:'紧邻台积电晶圆集群'}
+    ]
+  },
+  kyec: {
+    tag:'TWSE: 2449 · 测试赴美扩产',
+    stats:[
+      {label:'核心环节', value:'最终测试', sub:'Burn-in & FT 测试'},
+      {label:'地域扩张', value:'赴美扩产', sub:'贴近美国本土供应链'},
+      {label:'绑定深度', value:'设计协同', sub:'直连英伟达芯片团队'},
+      {label:'官方认证', value:'2026.11', sub:'入选扩容核心名单'}
+    ]
+  },
+  sk_hynix: {
+    tag:'KRX: 000660 · HBM4 领跑',
+    stats:[
+      {label:'单卡容量', value:'288 GB', sub:'8×36GB 12-Hi HBM4'},
+      {label:'单卡带宽', value:'19.2 TB/s', sub:'较 GB300 提升 2.4×'},
+      {label:'认证节点', value:'2026.06', sub:'首批通过 Rubin 认证'},
+      {label:'单柜内存值', value:'~$2.0M', sub:'同比飙升 +435%'}
+    ]
+  },
+  samsung_mem: {
+    tag:'KRX: 005930 · HBM4 认证',
+    stats:[
+      {label:'认证状态', value:'已通过', sub:'2026.06 黄仁勋确认'},
+      {label:'产品规格', value:'12-Hi HBM4', sub:'288GB 体系主力之一'},
+      {label:'独特优势', value:'自研底片', sub:'Logic Base Die 能力'},
+      {label:'战略意义', value:'产能增量', sub:'缓解 HBM4 供给瓶颈'}
+    ]
+  },
+  micron: {
+    tag:'NASDAQ: MU · 美系 HBM4',
+    stats:[
+      {label:'认证状态', value:'已通过', sub:'2026.06 三大认证之一'},
+      {label:'核心卖点', value:'低功耗', sub:'优化 200kW 机柜能耗'},
+      {label:'演进路线', value:'16-Hi 384GB', sub:'布局 2027 Rubin Ultra'},
+      {label:'地域优势', value:'美系合规', sub:'契合美系云厂安全需求'}
+    ]
+  },
+  ibiden: {
+    tag:'TSE: 4062 · ABF 技术标杆',
+    stats:[
+      {label:'核心产品', value:'高阶 ABF', sub:'大尺寸多芯片载板'},
+      {label:'扩产基地', value:'大野事业场', sub:'日本 Ohno 厂扩容'},
+      {label:'技术壁垒', value:'抗翘曲', sub:'高多层良率领先'},
+      {label:'合作关系', value:'长期直供', sub:'深度绑定 CoWoS 生态'}
+    ]
+  },
+  unimicron: {
+    tag:'TWSE: 3037 · 台系载板巨头',
+    stats:[
+      {label:'核心产品', value:'高端 ABF', sub:'AI GPU 载板主力'},
+      {label:'产能定位', value:'全球前列', sub:'承接大规模放量'},
+      {label:'官方背书', value:'2026.11', sub:'入选英伟达扩产清单'},
+      {label:'研发方向', value:'精细线路', sub:'适配 MCM 超大封装'}
+    ]
+  },
+  kinsus: {
+    tag:'TWSE: 3189 · 产能扩增 3.5×+',
+    stats:[
+      {label:'扩产幅度', value:'>3.5×', sub:'英伟达专属 ABF 产能'},
+      {label:'新建基地', value:'桃园 Youth', sub:'台湾桃园专用园区'},
+      {label:'投产节奏', value:'2027 H2', sub:'2028 Q3 满产目标'},
+      {label:'合作性质', value:'多年期专供', sub:'强化载板供应冗余'}
+    ]
+  },
+  foxconn: {
+    tag:'TWSE: 2317 · 目标 50% 市占',
+    stats:[
+      {label:'市占目标', value:'50%', sub:'全球 AI 服务器龙头'},
+      {label:'量产节点', value:'2026 Q4', sub:'Vera Rubin 率先出货'},
+      {label:'订单能见度', value:'至 2028 年', sub:'GB300+Rubin 并行'},
+      {label:'前沿布局', value:'CPO 样品', sub:'2026 上半年已交付'}
+    ]
+  },
+  quanta: {
+    tag:'TWSE: 2382 · 云巨头主力 ODM',
+    stats:[
+      {label:'客户结构', value:'北美 CSP', sub:'微软/谷歌核心伙伴'},
+      {label:'集成深度', value:'L10 / L11', sub:'整机柜液冷交付'},
+      {label:'切换节奏', value:'2026 H2', sub:'进入 Rubin 量产期'},
+      {label:'订单排期', value:'至 2028 年', sub:'长单产能满载'}
+    ]
+  },
+  wistron: {
+    tag:'TWSE: 3231 · GPU 基板霸主',
+    stats:[
+      {label:'核心卡位', value:'GPU 基板', sub:'UBB/OAM 制造壁垒'},
+      {label:'产线状态', value:'已就绪', sub:'2026 H2 导入 Rubin'},
+      {label:'订单排期', value:'至 2028 年', sub:'台系三强之一'},
+      {label:'利润结构', value:'高附加值', sub:'算力板卡毛利稳健'}
+    ]
+  },
+  dell: {
+    tag:'NYSE: DELL · 企业 AI 工厂',
+    stats:[
+      {label:'核心定位', value:'企业级 OEM', sub:'NVIDIA AI Factory'},
+      {label:'交付形态', value:'交钥匙机柜', sub:'硬件 + AI Enterprise'},
+      {label:'目标客户', value:'企业 / 主权', sub:'金融/制造/科研集群'},
+      {label:'液冷能力', value:'PowerEdge', sub:'全面支持 NVL72'}
+    ]
+  },
+  vertiv: {
+    tag:'NYSE: VRT · DSX 液冷参考设计',
+    stats:[
+      {label:'核心卡位', value:'CDU + 配电', sub:'液冷链最高毛利环节'},
+      {label:'合作层级', value:'参考设计', sub:'Vera Rubin DSX 底座'},
+      {label:'创新工具', value:'仿真模型', sub:'数字孪生预部署'},
+      {label:'散热需求', value:'~200 kW', sub:'单机柜强制全液冷'}
+    ]
+  },
+  delta: {
+    tag:'TWSE: 2308 · 800VDC + 3MW CDU',
+    stats:[
+      {label:'列头电源', value:'660 kW', sub:'800 VDC + 480kW BBU'},
+      {label:'转换效率', value:'>98%', sub:'5,000A 液冷母线'},
+      {label:'液冷 CDU', value:'2.5–3 MW', sub:'L2L 零停机热插拔'},
+      {label:'芯片散热', value:'微通道冷板', sub:'直供 NVL72 算力托盘'}
+    ]
+  },
+  avc: {
+    tag:'TWSE: 3017 · AVL 冷板主力',
+    stats:[
+      {label:'核心产品', value:'液冷冷板', sub:'微通道高密散热'},
+      {label:'认证门槛', value:'AVL / RVL', sub:'严苛公差与零泄漏'},
+      {label:'进水温度', value:'最高 45°C', sub:'支持自然冷却降 PUE'},
+      {label:'成长弹性', value:'强制液冷', sub:'Rubin 世代渗透率 100%'}
+    ]
+  },
+  region_us: {
+    tag:'FY26 $149.62B · 占比 69.3%',
+    stats:[
+      {label:'FY26 营收', value:'$149.62B', sub:'同比 +144.2%'},
+      {label:'营收占比', value:'69.29%', sub:'9M FY27 为 67.0%'},
+      {label:'增量贡献', value:'~76%', sub:'近两年增长核心引擎'},
+      {label:'需求驱动', value:'四大云商', sub:'AI 工厂资本开支潮'}
+    ]
+  },
+  region_tw: {
+    tag:'FY26 $42.35B · 占比 19.6%',
+    stats:[
+      {label:'FY26 营收', value:'$42.35B', sub:'同比 +105.8%'},
+      {label:'营收占比', value:'19.61%', sub:'第二大开票区域'},
+      {label:'终端流向', value:'~76% 欧美', sub:'台系 ODM 集成出口'},
+      {label:'产业地位', value:'制造枢纽', sub:'鸿海/广达/纬创集群'}
+    ]
+  },
+  region_cn: {
+    tag:'FY26 $19.68B · 占比 9.1%',
+    stats:[
+      {label:'FY26 营收', value:'$19.68B', sub:'同比 +15.0%'},
+      {label:'FY26 占比', value:'9.11%', sub:'较 FY24 的 20.2% 回落'},
+      {label:'Q3 FY27', value:'$11.1B', sub:'单季占比 9.5%'},
+      {label:'Q4 指引', value:'0 计算假设', sub:'指引不含中国 DC 计算'}
+    ]
+  },
+  msft_goog: {
+    tag:'MSFT / GOOGL · 超大规模云',
+    stats:[
+      {label:'采购体量', value:'头号买家', sub:'主导北美 AI 资本开支'},
+      {label:'机柜单价', value:'~$7.8M', sub:'Rubin NVL72 估算价'},
+      {label:'部署方向', value:'训练+推理', sub:'前沿大模型与 Agent'},
+      {label:'硬件迭代', value:'并行部署', sub:'GB300 过渡至 Rubin'}
+    ]
+  },
+  orcl_crwv: {
+    tag:'ORCL / CRWV · 首发云租用',
+    stats:[
+      {label:'CoreWeave', value:'2026.09.30', sub:'全球首发 Rubin 租用'},
+      {label:'Oracle OCI', value:'2026.10.27', sub:'率先上线 Rubin 集群'},
+      {label:'吞吐表现', value:'4.8× GB200', sub:'首批客户实测数据'},
+      {label:'商业模式', value:'算力租赁', sub:'加速推理集群商业化'}
+    ]
+  },
+  jensen_huang: {
+    tag:'创始人兼 CEO · $1 年薪',
+    stats:[
+      {label:'职务身份', value:'CEO / 创始人', sub:'1993 年创立英伟达'},
+      {label:'2026 动态', value:'11.23 回归', sub:'辞职 11 天后重返掌舵'},
+      {label:'薪酬调整', value:'$1 年薪', sub:'放弃 $1.89 亿未归属股'},
+      {label:'技术战略', value:'推理转折点', sub:'Rubin + Groq 3 LPU'}
+    ]
+  },
+  colette_kress: {
+    tag:'EVP & CFO · 曾任代理 CEO',
+    stats:[
+      {label:'职务身份', value:'EVP & CFO', sub:'2013 年执掌财务至今'},
+      {label:'关键担当', value:'11 天代理 CEO', sub:'2026.11.12–11.23'},
+      {label:'回购弹药', value:'$227.3B', sub:'剩余股票回购授权'},
+      {label:'现金储备', value:'$53.5B', sub:'另持 $114B+ 股权投资'}
+    ]
+  },
+  harvey_jones: {
+    tag:'首任董事会主席 · 2026.11',
+    stats:[
+      {label:'职务身份', value:'董事会主席', sub:'英伟达史上首位'},
+      {label:'产业背景', value:'Synopsys', sub:'前 CEO 及执行董事长'},
+      {label:'核心使命', value:'内控与治理', sub:'强化独立监督架构'},
+      {label:'长期议题', value:'接班机制', sub:'完善高管梯队规划'}
+    ]
+  },
+  debora_shoquist: {
+    tag:'EVP 运营 · 掌控全球供应链',
+    stats:[
+      {label:'职务身份', value:'EVP Operations', sub:'2007 年起执掌供应链'},
+      {label:'合作网络', value:'350+ 工厂', sub:'横跨全球 30+ 国家'},
+      {label:'核心名言', value:'晶圆如空气', sub:'每季度亲赴亚美巡厂'},
+      {label:'2026 战绩', value:'多年期锁产', sub:'Amkor/SPIL/Kinsus 扩产'}
+    ]
+  },
+  nick_parker: {
+    tag:'首席商务官 · 前微软 26 年老将',
+    stats:[
+      {label:'职务身份', value:'CCO 商务官', sub:'2026.08 接棒 Jay Puri'},
+      {label:'履历背景', value:'微软 26 年', sub:'全球生态与 OEM 老将'},
+      {label:'核心职责', value:'全球大客户', sub:'统筹 CSP 与企业销售'},
+      {label:'考核目标', value:'千亿单季', sub:'冲刺 Q4 $130B 指引'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class NvidiaHardwareScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧英伟达 AI 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧英伟达 AI 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildRubinRack();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildRubinRack() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with NVIDIA Emerald Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x11151b, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x1f2833, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.88, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x76b900, transparent: true, opacity: 0.52})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    // Proportions of NVIDIA Vera Rubin NVL72 48U Liquid-Cooled Rack
+    const Y = 2.18;
+    const W = 2.04, H = 4.10, D = 1.12;
+
+    this.titaniumMat = this.mat(0x28303b, {roughness: 0.34, metalness: 0.72});
+    const frontDoorMat = this.mat(0x0b121c, {transparent: true, opacity: 0.78, roughness: 0.16, metalness: 0.25, emissive: 0x0d2612, emissiveIntensity: 0.40});
+    const rearDoorMat  = this.mat(0x161d28, {transparent: true, opacity: 0.82, roughness: 0.30, metalness: 0.40});
+    const trayChassis  = this.mat(0x1c2532, {roughness: 0.45, metalness: 0.45});
+    const nvGreen      = this.mat(0x76b900, {emissive: 0x76b900, emissiveIntensity: 0.78, roughness: 0.22});
+    const siliconMint  = this.mat(0x22c55e, {emissive: 0x22c55e, emissiveIntensity: 0.65, roughness: 0.24});
+    const hbmViolet    = this.mat(0xa855f7, {emissive: 0xa855f7, emissiveIntensity: 0.62, roughness: 0.24});
+    const switchCyan   = this.mat(0x38bdf8, {emissive: 0x38bdf8, emissiveIntensity: 0.65, roughness: 0.24});
+    const powerAmber   = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.60, roughness: 0.26});
+    const coldPipeMat  = this.mat(0x0ea5e9, {emissive: 0x0ea5e9, emissiveIntensity: 0.48, roughness: 0.25, metalness: 0.65});
+    const warmPipeMat  = this.mat(0xf43f5e, {emissive: 0xf43f5e, emissiveIntensity: 0.48, roughness: 0.25, metalness: 0.65});
+
+    // 2. 48U Rack Outer Frame (center)
+    const frameGroup = new THREE.Group();
+    root.add(frameGroup);
+    // Top & bottom plates
+    this.addBox(frameGroup, W, 0.12, D, 0, Y + H/2, 0, this.titaniumMat);
+    this.addBox(frameGroup, W, 0.14, D, 0, Y - H/2, 0, this.titaniumMat);
+    // 4 Corner Posts
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        this.addBox(frameGroup, 0.10, H, 0.10, sx * (W/2 - 0.05), Y, sz * (D/2 - 0.05), this.titaniumMat);
+      }
+      // NVIDIA signature green LED trim strips along front corners
+      this.addBox(frameGroup, 0.025, H - 0.30, 0.025, sx * (W/2 + 0.01), Y, D/2 - 0.02, nvGreen);
+    }
+
+    // 3. Front Perforated Glass Door & Status Bezel (Explodes +1.28Z, fades on X-ray)
+    const displayGroup = new THREE.Group();
+    root.add(displayGroup);
+    this.explodeLayers.push({group: displayGroup, dz: 1.28});
+    const frontDoor = this.addBox(displayGroup, W - 0.16, H - 0.20, 0.045, 0, Y, D/2 + 0.02, frontDoorMat);
+    const brandBar  = this.addBox(displayGroup, 1.38, 0.12, 0.025, 0, Y + H/2 - 0.26, D/2 + 0.055, nvGreen);
+    const grille1   = this.addBox(displayGroup, 1.56, 1.15, 0.02, 0, Y + 0.85, D/2 + 0.05, this.mat(0x22c55e, {transparent: true, opacity: 0.24, emissive: 0x22c55e, emissiveIntensity: 0.2}));
+    const grille2   = this.addBox(displayGroup, 1.56, 0.56, 0.02, 0, Y - 0.05, D/2 + 0.05, this.mat(0x38bdf8, {transparent: true, opacity: 0.26, emissive: 0x38bdf8, emissiveIntensity: 0.2}));
+    const grille3   = this.addBox(displayGroup, 1.56, 1.10, 0.02, 0, Y - 1.02, D/2 + 0.05, this.mat(0xa855f7, {transparent: true, opacity: 0.22, emissive: 0xa855f7, emissiveIntensity: 0.2}));
+    this.shellMeshes.push(frontDoor, brandBar, grille1, grille2, grille3);
+
+    // 4. Internal Compute Trays (Rubin GPU + HBM4 + Vera CPU), NVLink Switches & 800V Power Shelf (Explodes +0.48Z)
+    const logicGroup = new THREE.Group();
+    root.add(logicGroup);
+    this.explodeLayers.push({group: logicGroup, dz: 0.48});
+
+    // Upper Compute Bank (4 visual multi-blade tiers representing 18 upper trays)
+    for (let i = 0; i < 4; i++) {
+      const ty = Y + 1.52 - i * 0.34;
+      this.addBox(logicGroup, W - 0.28, 0.20, D - 0.22, 0, ty, 0, trayChassis);
+      // 2× Rubin GPU 3nm Compute Dies (left & center-left)
+      this.addBox(logicGroup, 0.38, 0.08, 0.40, -0.44, ty + 0.11, 0.14, siliconMint);
+      this.addBox(logicGroup, 0.38, 0.08, 0.40,  0.04, ty + 0.11, 0.14, nvGreen);
+      // HBM4 288GB Memory Stacks (right side of tray)
+      this.addBox(logicGroup, 0.34, 0.09, 0.42,  0.54, ty + 0.11, 0.12, hbmViolet);
+      // Front LED indicator bar
+      this.addBox(logicGroup, 1.48, 0.03, 0.03, 0, ty, D/2 - 0.10, nvGreen);
+    }
+
+    // Center NVLink Switch Trays (216 TB/s Copper Backplane Spine)
+    for (let i = 0; i < 2; i++) {
+      const sy = Y + 0.08 - i * 0.28;
+      this.addBox(logicGroup, W - 0.26, 0.18, D - 0.20, 0, sy, 0, this.mat(0x11253c, {roughness: 0.38, metalness: 0.5}));
+      this.addBox(logicGroup, 1.58, 0.05, 0.04, 0, sy, D/2 - 0.09, switchCyan);
+      this.addBox(logicGroup, 0.90, 0.07, 0.36, 0, sy + 0.10, 0.12, switchCyan);
+    }
+
+    // Lower Compute Bank (3 visual multi-blade tiers representing 18 lower trays)
+    for (let i = 0; i < 3; i++) {
+      const ty = Y - 0.56 - i * 0.34;
+      this.addBox(logicGroup, W - 0.28, 0.20, D - 0.22, 0, ty, 0, trayChassis);
+      this.addBox(logicGroup, 0.38, 0.08, 0.40, -0.44, ty + 0.11, 0.14, siliconMint);
+      this.addBox(logicGroup, 0.38, 0.08, 0.40,  0.04, ty + 0.11, 0.14, nvGreen);
+      this.addBox(logicGroup, 0.34, 0.09, 0.42,  0.54, ty + 0.11, 0.12, hbmViolet);
+      this.addBox(logicGroup, 1.48, 0.03, 0.03, 0, ty, D/2 - 0.10, nvGreen);
+    }
+
+    // Bottom 800 VDC Power Shelf + BBU (Delta / Vertiv)
+    const py = Y - 1.66;
+    this.addBox(logicGroup, W - 0.24, 0.38, D - 0.18, 0, py, 0, this.mat(0x2a1f12, {roughness: 0.42, metalness: 0.48}));
+    for (const px of [-0.56, 0, 0.56]) {
+      this.addBox(logicGroup, 0.44, 0.24, 0.06, px, py, D/2 - 0.08, powerAmber);
+    }
+
+    // 5. Rear NVLink Cartridge Spine & Dual Liquid Cooling Manifolds (Explodes -1.05Z)
+    const rearGroup = new THREE.Group();
+    root.add(rearGroup);
+    this.explodeLayers.push({group: rearGroup, dz: -1.05});
+    const backPanel = this.addBox(rearGroup, W - 0.16, H - 0.20, 0.05, 0, Y, -D/2 - 0.02, rearDoorMat);
+    this.shellMeshes.push(backPanel);
+    // Vertical NVLink High-Speed Copper Backplane Spine
+    this.addBox(rearGroup, 0.56, H - 0.55, 0.10, 0, Y + 0.12, -D/2 + 0.08, this.mat(0x1e293b, {metalness: 0.72, roughness: 0.28}));
+    this.addBox(rearGroup, 0.14, H - 0.65, 0.12, 0, Y + 0.12, -D/2 + 0.09, switchCyan);
+    // Chilled Supply Manifold (left, cyan) & Warm Return Manifold (right, crimson)
+    this.addCyl(rearGroup, 0.075, 0.075, H - 0.36, -0.78, Y, -D/2 - 0.08, coldPipeMat, 0, 0);
+    this.addCyl(rearGroup, 0.075, 0.075, H - 0.36,  0.78, Y, -D/2 - 0.08, warmPipeMat, 0, 0);
+    // Quick-disconnect (UQD) branch fittings
+    for (let i = -3; i <= 3; i++) {
+      const fy = Y + i * 0.48;
+      this.addBox(rearGroup, 0.16, 0.05, 0.08, -0.66, fy, -D/2 - 0.06, coldPipeMat);
+      this.addBox(rearGroup, 0.16, 0.05, 0.08,  0.66, fy, -D/2 - 0.06, warmPipeMat);
+    }
+
+    // 6. Orbital AI Fabric Halos & Telemetry Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.26, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x76b900, transparent: true, opacity: 0.44})
+    );
+    halo1.position.set(0, Y, 0);
+    halo1.rotation.x = Math.PI / 2.25;
+    halo1.rotation.y = 0.24;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.98, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.34})
+    );
+    halo2.position.set(0, Y - 0.18, 0);
+    halo2.rotation.x = Math.PI / 1.82;
+    halo2.rotation.y = -0.26;
+    flowGroup.add(halo2);
+
+    const fabricPath = this.addTube(flowGroup, [[-0.55, Y + 1.15, 0.55], [0.58, Y + 1.15, 0.55], [0.95, Y - 0.10, 0.45], [0.0, Y - 1.55, 0.52]], 0.018, 0x76b900, 0.72);
+    const coolPath   = this.addTube(flowGroup, [[-0.82, Y - 1.55, -0.62], [-0.82, Y + 1.55, -0.62], [0.82, Y + 1.55, -0.62], [0.82, Y - 1.55, -0.62]], 0.018, 0x38bdf8, 0.68);
+    this.addPulse(flowGroup, fabricPath.curve, 0x76b900, 0.062, 0.34, 0.0);
+    this.addPulse(flowGroup, fabricPath.curve, 0xa855f7, 0.056, 0.34, 0.5);
+    this.addPulse(flowGroup, coolPath.curve,   0x38bdf8, 0.058, 0.28, 0.15);
+    this.addPulse(flowGroup, coolPath.curve,   0xf43f5e, 0.058, 0.28, 0.65);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:              {theta: 0.35, phi: 1.12, zoom: 1.24},
+      silicon:           {theta: 0.22, phi: 1.16, zoom: 1.62},
+      memory_sub:        {theta: -0.26, phi: 1.16, zoom: 1.62},
+      server_odm:        {theta: 0.68, phi: 1.06, zoom: 1.38},
+      power_cool:        {theta: 2.62, phi: 1.08, zoom: 1.50},
+      customers_regions: {theta: 0.52, phi: 1.08, zoom: 1.30},
+      leadership:        {theta: -0.48, phi: 1.08, zoom: 1.30}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['silicon','memory_sub'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="英伟达 AI 生态与供应链关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#76B900';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#76B900';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('nvidia_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#76B900';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '晶圆与封装' || r.type === 'HBM4 与载板') return r.source === cid ? '芯片/存储供应 →' : '← 核心半导体供应';
+    if (r.type === '整机与系统' || r.type === '液冷与供电') return r.source === cid ? '机柜/液冷配套 →' : '← 物理底座与组装';
+    if (r.type === '市场与客户') return r.source === cid ? '算力交付/采购 →' : '← 核心营收与云买家';
+    if (r.type === '生态核心') return r.source === cid ? '架构定义 →' : '← 旗舰平台';
+    return '高管与治理';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'silicon',           matches:['silicon','memory_sub','server_odm'], label:'第 1/4 步 · 3nm 算力与 HBM4 制造链', desc:'台积电 3nm/CoWoS + Amkor/SPIL + 三大 HBM4 + 鸿海/广达'},
+  {gid:'power_cool',        matches:['power_cool'],                        label:'第 2/4 步 · 200kW 全液冷与 800VDC',  desc:'维谛 DSX 参考架构 · 台达 660kW 电源/3MW CDU · 奇鋐冷板'},
+  {gid:'customers_regions', matches:['customers_regions','core'],          label:'第 3/4 步 · 全球市场与超大规模云',   desc:'美国 69.3% · 台湾 19.6% · 微软/谷歌/甲骨文/CoreWeave'},
+  {gid:'leadership',        matches:['leadership'],                        label:'第 4/4 步 · 2026 管理层与新治理',    desc:'黄仁勋回归 × Colette Kress × 首任董事长 Harvey Jones'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '英伟达 AI 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一台 Vera Rubin NVL72，串联 3nm CoWoS、HBM4 与 $215.9B AI 帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看 3nm 代工、HBM4、液冷供电、云巨头或管理层`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D Vera Rubin NVL72 液冷机柜模型中定位对应模块，并查看核心合作方与财务指标。</p>`;
+  } else {
+    const reportHref = 'NVDA.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2026 &amp; Q3 FY27 核心财报速览</div>
+      <h2>一图看懂英伟达算力帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">FY26 全年营收</span><span class="kpi-val">$215.9<small>B</small></span><span class="kpi-sub">同比 +65.5% 历史新高</span></div>
+        <div class="kpi-item"><span class="kpi-label">FY26 全年净利润</span><span class="kpi-val">$120.1<small>B</small></span><span class="kpi-sub">净利率 55.6% · EPS $4.90</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 FY27 单季营收</span><span class="kpi-val">$115.8<small>B</small></span><span class="kpi-sub">同比 +103% · DC 占 93%</span></div>
+        <div class="kpi-item"><span class="kpi-label">毛利率 / FCF</span><span class="kpi-val">71.1<small>%</small></span><span class="kpi-sub">FY26 FCF $96.7B · Q3 74.8%</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 NVIDIA (NVDA) FY2026 财报页">
+        <div class="mix-header">
+          <strong>钱从哪来？FY26 营收结构</strong>
+          <span>合计 $215.9B<em class="mix-report-cue">财报 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:89.7%;background:#76B900" title="Data Center 89.7%"></div>
+          <div class="mix-seg" style="width:7.4%;background:#38BDF8" title="Gaming 7.4%"></div>
+          <div class="mix-seg" style="width:1.5%;background:#A855F7" title="ProViz 1.5%"></div>
+          <div class="mix-seg" style="width:1.4%;background:#F59E0B" title="Auto & OEM 1.4%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#76B900"></i>数据中心</span><span class="mix-legend-val">$193.7B (90%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>Gaming</span><span class="mix-legend-val">$16.0B (7%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>ProViz</span><span class="mix-legend-val">$3.2B (1.5%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>Auto/OEM</span><span class="mix-legend-val">$3.0B (1.4%)</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解英伟达帝国 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="silicon" style="--p-color:#22C55E">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>算力制造链 · 谁来造？</strong><span>台积电 3nm/CoWoS + Amkor/SPIL + 三大 HBM4 + 鸿海/广达</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="power_cool" style="--p-color:#F59E0B">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>物理底座 · 怎么供电散热？</strong><span>200kW 全液冷机柜 + 维谛/台达 800VDC + 奇鋐微通道冷板</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="customers_regions" style="--p-color:#F43F5E">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>云巨头与市场 · 卖给谁？</strong><span>美国 69% · 台湾 20% · 微软/谷歌/甲骨文/CoreWeave 抢购</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="leadership" style="--p-color:#60A5FA">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>2026 管理层与治理 · 谁掌舵？</strong><span>黄仁勋回归 × Colette Kress × 首任董事长 Harvey Jones</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 NVDA、TSM、MU、VRT、2317.TW）或关键词（如 Rubin、HBM4、液冷、黄仁勋）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选机柜算力托盘或生态热点，查看芯片代工、HBM4、液冷供电与云巨头';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在英伟达 AI 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>英伟达 AI 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new NvidiaHardwareScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('nvidia_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
