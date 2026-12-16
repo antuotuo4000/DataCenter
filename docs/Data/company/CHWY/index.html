@@ -1,0 +1,5245 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chewy Atlas · NYSE: CHWY Chewy Vet Care 宠物医院、84.7% Autoship 与宠物医疗生态图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · Meta Infinity Blue + AI Violet ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(217, 119, 87, 0.50);
+
+  --accent: #2563EB;
+  --accent-2: #10B981;
+  --accent-3: #F59E0B;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 87, 0.16);
+  --accent-tint-hover: rgba(217, 119, 87, 0.25);
+
+  --spotlight-color: rgba(217, 119, 87, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(194, 89, 59, 0.38);
+
+  --accent: #1C49C2;
+  --accent-2: #059669;
+  --accent-3: #D97706;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(194, 89, 59, 0.10);
+  --accent-tint-hover: rgba(194, 89, 59, 0.16);
+
+  --spotlight-color: rgba(194, 89, 59, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(217, 119, 87, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(217, 119, 87, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(217, 119, 87, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(217, 119, 87, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(217, 119, 87, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(217, 119, 87, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 192px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #1E3A8A);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(217, 119, 87, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(217, 119, 87, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(217, 119, 87, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(217, 119, 87, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  main > * { min-width: 0; max-width: 100%; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+  .mix-header { flex-wrap: wrap; gap: 4px; }
+  .mix-legend { grid-template-columns: 1fr; gap: 6px; }
+  .mix-legend-left, .mix-legend-val { white-space: normal; }
+  .kpi-item { min-width: 0; }
+  .pillar-row { min-width: 0; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">CHEWY ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · Chewy Vet Care 宠物医院、84.7% Autoship 与 $1.25B 回购生态</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找宠物医院、Modern Animal、Autoship 或代码" aria-label="搜索 Chewy 宠物医院、Autoship 订阅与宠物医疗供应链节点">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 Chewy Vet Care 宠物医院与自动履约三维图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / CHEWY · VET CARE</span>
+      <span id="configuration-label" class="pane-badge">NYSE: CHWY · ~$10.4B</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">医院全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">门诊正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 Chewy Vet Care 宠物医院、Rx 药房与 Autoship 蓝箱履约模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选 Chewy 宠物医院或生态热点，查看 Modern Animal 并购、84.7% Autoship 与 $1.25B 回购</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一座 Chewy Vet Care 宠物医院，串联 $3.38B 季营收、84.7% Autoship 订阅与 $1.25B 回购飞轮</h1>
+      <p id="network-subtitle">Chewy Vet Care + Modern Animal ($399.8M) × 84.7% Autoship × 30.1% 毛利率 × $217.4M FCF</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>CHEWY ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {
+    "id": "core",
+    "name": "Chewy 集团中枢",
+    "color": "#2563EB",
+    "anchor": [
+      0,
+      1.45,
+      0
+    ],
+    "hotspotOffset": [
+      -135,
+      -110
+    ],
+    "topics": [
+      "chwy_strategy",
+      "chwy_leadership"
+    ]
+  },
+  {
+    "id": "vet_care",
+    "name": "Chewy 宠物医院",
+    "color": "#10B981",
+    "anchor": [
+      0,
+      0.72,
+      0.25
+    ],
+    "hotspotOffset": [
+      -15,
+      -125
+    ],
+    "topics": [
+      "chewy_vet_clinics",
+      "modern_animal_acq"
+    ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "Rx 宠物药房与保健",
+    "color": "#06B6D4",
+    "anchor": [
+      1.72,
+      0.65,
+      0.15
+    ],
+    "hotspotOffset": [
+      150,
+      -75
+    ],
+    "topics": [
+      "chewy_pharmacy",
+      "smartpak_equine"
+    ]
+  },
+  {
+    "id": "autoship",
+    "name": "84.7% Autoship 订阅",
+    "color": "#38BDF8",
+    "anchor": [
+      -1.72,
+      0.52,
+      0.25
+    ],
+    "hotspotOffset": [
+      -155,
+      50
+    ],
+    "topics": [
+      "autoship_flywheel",
+      "chewy_plus_ads"
+    ]
+  },
+  {
+    "id": "fulfillment",
+    "name": "智能履约与供应链",
+    "color": "#F59E0B",
+    "anchor": [
+      -0.85,
+      0.25,
+      -0.55
+    ],
+    "hotspotOffset": [
+      -145,
+      -25
+    ],
+    "topics": [
+      "automated_fcs",
+      "pet_suppliers"
+    ]
+  },
+  {
+    "id": "peers",
+    "name": "宠物零售与医疗对标",
+    "color": "#A855F7",
+    "anchor": [
+      1.15,
+      0.28,
+      -0.55
+    ],
+    "hotspotOffset": [
+      145,
+      65
+    ],
+    "topics": [
+      "retail_vet_peers",
+      "vet_pharma_ecosystem"
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Q3 业绩与 $1.25B 回购",
+    "color": "#F43F5E",
+    "anchor": [
+      0,
+      -0.05,
+      1.05
+    ],
+    "hotspotOffset": [
+      20,
+      125
+    ],
+    "topics": [
+      "q3_2026_beat",
+      "fcf_buyback"
+    ]
+  }
+];
+
+const TOPICS = {
+  "chwy_strategy": {
+    "name": "全生命周期宠物生态",
+    "groupId": "core",
+    "title": "Chewy：从“宠物食品电商”进化为“医疗 + 订阅 + 广告”高毛利平台",
+    "summary": "Q3 2026 净营收 $3.38B (+8.3% YoY)，活跃客户增长 +3.5%、NSPAC 增长 +2.2%，毛利率升至 30.1%。",
+    "labels": [
+      {
+        "text": "Chewy 集团中枢",
+        "point": [
+          0,
+          1.45,
+          0.15
+        ]
+      },
+      {
+        "text": "毛利率 30.1% (+30bps)",
+        "point": [
+          0.65,
+          1.05,
+          0.35
+        ]
+      }
+    ]
+  },
+  "chwy_leadership": {
+    "name": "Sumit Singh 与新任 CFO",
+    "groupId": "core",
+    "title": "CEO Sumit Singh 掌舵 8 年 + 新 CFO Christopher Deppe 于 2026 年 2 月履新",
+    "summary": "前亚马逊高管 Sumit Singh 主导自动化履约与高毛利医疗转型，2026 年迎新任 CFO 强化资本配置与 $1.25B 回购。",
+    "labels": [
+      {
+        "text": "CEO Sumit Singh",
+        "point": [
+          -0.35,
+          1.25,
+          0.25
+        ]
+      },
+      {
+        "text": "CFO Chris Deppe (2026.02)",
+        "point": [
+          0.45,
+          1.15,
+          -0.25
+        ]
+      }
+    ]
+  },
+  "chewy_vet_clinics": {
+    "name": "Chewy Vet Care 实体诊所",
+    "groupId": "vet_care",
+    "title": "Chewy Vet Care (CVC)：向 ~60 家线下宠物医院迈进，打通“到院+线上”闭环",
+    "summary": "线下诊所不仅贡献高客单医疗服务，更直接将新养宠家庭转化为 Chewy 长期 Rx 处方药与 Autoship 食品订阅用户。",
+    "labels": [
+      {
+        "text": "Chewy Vet Care 宠物医院",
+        "point": [
+          0,
+          1.02,
+          0.35
+        ]
+      },
+      {
+        "text": "医疗十字标徽 & 诊室",
+        "point": [
+          -0.45,
+          0.72,
+          0.55
+        ]
+      }
+    ]
+  },
+  "modern_animal_acq": {
+    "name": "$399.8M 收购 Modern Animal",
+    "groupId": "vet_care",
+    "title": "2026 年 5 月 21 日完成 $399.8M 收购 Modern Animal，加速诊所网络扩张",
+    "summary": "成为美国极少数直接拥有并自营线下宠物医院网络的大型零售商，与 Tractor Supply 并肩领跑零售+兽医一体化浪潮。",
+    "labels": [
+      {
+        "text": "Modern Animal ($399.8M)",
+        "point": [
+          0.55,
+          0.65,
+          0.45
+        ]
+      },
+      {
+        "text": "全美冲刺 ~60 家诊所",
+        "point": [
+          -0.55,
+          0.38,
+          0.55
+        ]
+      }
+    ]
+  },
+  "chewy_pharmacy": {
+    "name": "Chewy Pharmacy 处方药",
+    "groupId": "pharmacy",
+    "title": "全美领先的线上宠物药房与定制复方药房 (Compounding)",
+    "summary": "与实体宠物医院深度协同，宠物慢性病与驱虫处方药拥有显著高于传统猫粮狗粮的毛利率与极高留存率。",
+    "labels": [
+      {
+        "text": "Chewy Rx 处方药房",
+        "point": [
+          1.72,
+          0.95,
+          0.15
+        ]
+      },
+      {
+        "text": "高毛利定制复方药",
+        "point": [
+          1.45,
+          0.45,
+          0.35
+        ]
+      }
+    ]
+  },
+  "smartpak_equine": {
+    "name": "SmartPak 营养补充剂",
+    "groupId": "pharmacy",
+    "title": "并购 SmartPak 切入马匹与高端宠物定制营养补充剂赛道",
+    "summary": "Q3 2026 营收 +8.3% 中包含 SmartPak 与 Modern Animal 并表贡献（剔除后内生增长 +6.4%），拓宽非传统品类护城河。",
+    "labels": [
+      {
+        "text": "SmartPak 定制营养",
+        "point": [
+          1.65,
+          0.55,
+          -0.15
+        ]
+      }
+    ]
+  },
+  "autoship_flywheel": {
+    "name": "84.7% Autoship 订阅底座",
+    "groupId": "autoship",
+    "title": "Q3 Autoship 客户销售大增 +9.4%，占总营收高达 84.7%（去年同期 83.9%）",
+    "summary": "类似 SaaS 的可预测消费流：宠物主设定周期自动补货，大幅降低获客摊销并提升仓库排产精确度。",
+    "labels": [
+      {
+        "text": "84.7% Autoship 蓝箱",
+        "point": [
+          -1.72,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "text": "同比 +9.4% 稳定复购",
+        "point": [
+          -1.25,
+          0.42,
+          0.25
+        ]
+      }
+    ]
+  },
+  "chewy_plus_ads": {
+    "name": "Chewy+ 会员与赞助广告",
+    "groupId": "autoship",
+    "title": "重启 Chewy+ 付费会员体系 + 高毛利站内赞助广告 (Sponsored Ads)",
+    "summary": "品牌商竞价站内搜索广告位与 Chewy+ 会员免邮/返现权益双轮驱动，直接推高毛利率至 30.1%。",
+    "labels": [
+      {
+        "text": "Chewy+ 会员 & 站内广告",
+        "point": [
+          -1.55,
+          0.32,
+          0.45
+        ]
+      }
+    ]
+  },
+  "automated_fcs": {
+    "name": "自动化履约中心网络",
+    "groupId": "fulfillment",
+    "title": "高自动化物流中心实现全美次日/隔日达，压降单箱履约成本",
+    "summary": "重磅猫砂与大袋粮对物流极具挑战，Chewy 通过机器人分拣与区域仓直发将履约费率转化为竞争壁垒。",
+    "labels": [
+      {
+        "text": "自动化机器人履约仓",
+        "point": [
+          -0.85,
+          0.35,
+          -0.55
+        ]
+      },
+      {
+        "text": "降本增效支撑 EBITDA",
+        "point": [
+          -1.15,
+          0.25,
+          -0.75
+        ]
+      }
+    ]
+  },
+  "pet_suppliers": {
+    "name": "头部宠物食品与鲜粮伙伴",
+    "groupId": "fulfillment",
+    "title": "Mars Petcare、Nestlé Purina、Freshpet (FRPT) 与自有品牌矩阵",
+    "summary": "汇聚全球主流宠粮巨头与高毛利鲜粮，同时发力自有高毛利品牌（American Journey / Frisco）优化商品结构。",
+    "labels": [
+      {
+        "text": "Mars / Purina / FRPT",
+        "point": [
+          -0.55,
+          0.28,
+          -0.85
+        ]
+      }
+    ]
+  },
+  "retail_vet_peers": {
+    "name": "零售与兽医赛道竞争",
+    "groupId": "peers",
+    "title": "对比 Tractor Supply (Allivet/VIP Petcare)、Petco (WOOF) 与 Walmart",
+    "summary": "2026 年只有 Chewy（买 Modern Animal）和 Tractor Supply（买 Allivet + VIP Petcare）真正全资收购了兽医医疗资产。",
+    "labels": [
+      {
+        "text": "TSCO / WOOF / WMT 对标",
+        "point": [
+          1.15,
+          0.38,
+          -0.55
+        ]
+      }
+    ]
+  },
+  "vet_pharma_ecosystem": {
+    "name": "IDEXX 与 Zoetis 医疗上游",
+    "groupId": "peers",
+    "title": "IDEXX (体外诊断) 与 Zoetis (宠物疫苗/创新药) 赋能 Chewy 诊所与药房",
+    "summary": "Chewy Vet Care 与 Chewy Pharmacy 下游直接承接 Zoetis 驱虫/止痒单抗等高复购处方药需求。",
+    "labels": [
+      {
+        "text": "IDXX / ZTS 兽药诊断链",
+        "point": [
+          1.35,
+          0.25,
+          -0.75
+        ]
+      }
+    ]
+  },
+  "q3_2026_beat": {
+    "name": "Q3 2026 业绩超预期",
+    "groupId": "finance",
+    "title": "12 月 9 日财报引爆股价：营收 $3.38B (+8.3%)，Adj. EBITDA 率升至 6.8%",
+    "summary": "GAAP 净利润 $77.4M（EPS $0.19），调整后净利润 $155.9M（EPS $0.39），GAAP 营业利润同比大增 +66.6%。",
+    "labels": [
+      {
+        "text": "Q3 营收 $3.38B (+8.3%)",
+        "point": [
+          0,
+          0.12,
+          1.35
+        ]
+      },
+      {
+        "text": "EBITDA $229.8M (6.8%)",
+        "point": [
+          0.65,
+          0.15,
+          1.05
+        ]
+      }
+    ]
+  },
+  "fcf_buyback": {
+    "name": "$217.4M FCF 与 $1.25B 回购",
+    "groupId": "finance",
+    "title": "Q3 自由现金流 $217.4M (+23.7%)，董事会于 12 月 8 日追加 $1.25B 回购授权",
+    "summary": "账面现金 $610.7M、9M 经营现金流 $492.0M，叠加 $1.25B 新回购弹药，推动 12 月 9 日股价单日飙升 +24.89%。",
+    "labels": [
+      {
+        "text": "FCF $217.4M (+23.7%)",
+        "point": [
+          -0.55,
+          0.15,
+          1.05
+        ]
+      },
+      {
+        "text": "追加 $1.25B 回购授权",
+        "point": [
+          0.35,
+          0.12,
+          1.35
+        ]
+      }
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    "id": "chewy_hq",
+    "name": "Chewy, Inc. (CHWY 集团)",
+    "groupId": "core",
+    "topics": [
+      "chwy_strategy",
+      "chwy_leadership"
+    ],
+    "abbr": "CH",
+    "hq": "Plantation, FL, 美国",
+    "capabilityLabels": [
+      "全美宠物电商龙头",
+      "NYSE: CHWY"
+    ],
+    "products": [
+      "Autoship 订阅",
+      "Chewy Vet Care",
+      "Chewy Pharmacy",
+      "赞助广告"
+    ],
+    "listed": true,
+    "exchange": "NYSE",
+    "ticker": "CHWY",
+    "country": "美国",
+    "one": "美国最大的纯在线宠物零售与健康生态平台，市值约 $10.4B，Q3 2026 营收 $3.38B (+8.3%)。",
+    "route": "以 84.7% Autoship 高粘性订阅为底座，向线下宠物医院与高毛利处方药延伸。",
+    "metric": "市值 ~$10.4B | Q3 营收 $3.38B"
+  },
+  {
+    "id": "sumit_singh",
+    "name": "Sumit Singh (CEO)",
+    "groupId": "core",
+    "topics": [
+      "chwy_leadership"
+    ],
+    "abbr": "SS",
+    "hq": "Plantation, FL, 美国",
+    "capabilityLabels": [
+      "2018 年执掌至今",
+      "前亚马逊履约高管"
+    ],
+    "products": [
+      "自动化履约",
+      "医疗生态转型",
+      "盈利扩张"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "2017 年加入并自 2018 年 3 月起担任 CEO，主导 Chewy 上市、盈利反转与 Chewy Vet Care 扩张。",
+    "route": "把亚马逊式供应链效率注入宠物垂直生态，推动 Q3 Adjusted EBITDA 率升至 6.8%。",
+    "metric": "任期 8 年+ | 盈利持续扩张"
+  },
+  {
+    "id": "chris_deppe",
+    "name": "Christopher S. Deppe (CFO)",
+    "groupId": "core",
+    "topics": [
+      "chwy_leadership"
+    ],
+    "abbr": "CD",
+    "hq": "Plantation, FL, 美国",
+    "capabilityLabels": [
+      "2026.02 履新",
+      "资本配置"
+    ],
+    "products": [
+      "利润率提升",
+      "$1.25B 回购规划"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "2026 年 2 月出任 Chewy 首席财务官，协同 Sumit Singh 推进高自由现金流转化与股东回报。",
+    "route": "平衡 Modern Animal $399.8M 并购支出与 $1.25B 股票回购授权。",
+    "metric": "9M 经营现金流 $492.0M"
+  },
+  {
+    "id": "bc_petsmart",
+    "name": "BC Partners / PetSmart 历史渊源",
+    "groupId": "core",
+    "topics": [
+      "chwy_strategy"
+    ],
+    "abbr": "BC",
+    "hq": "伦敦 / Phoenix",
+    "capabilityLabels": [
+      "双层股权",
+      "B 类股控股"
+    ],
+    "products": [
+      "历史拆分关联",
+      "机构控股结构"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国/英国",
+    "one": "PetSmart 曾于 2017 年收购 Chewy 后分拆上市；BC Partners 关联实体仍持有大量 B 类投票权股份。",
+    "route": "2024–2026 年间 Chewy 通过持续回购逐步消化大股东减持压力、优化股本结构。",
+    "metric": "回购持续减少流通股"
+  },
+  {
+    "id": "chewy_vet_care",
+    "name": "Chewy Vet Care (自营宠物医院)",
+    "groupId": "vet_care",
+    "topics": [
+      "chewy_vet_clinics"
+    ],
+    "abbr": "CV",
+    "hq": "全美多州扩展中",
+    "capabilityLabels": [
+      "线下实体诊所",
+      "冲刺 ~60 家"
+    ],
+    "products": [
+      "日常体检",
+      "外科手术",
+      "牙科护理",
+      "急诊转诊"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Chewy 自建线下兽医诊所品牌，旨在打造“线上+线下”一体化宠物健康入口，正朝约 60 家门店规模推进。",
+    "route": "获客成本远低于纯广告买量，到院看诊后直接绑定 Chewy Rx 药房与日常食品复购。",
+    "metric": "全美拓展朝 ~60 家诊所迈进"
+  },
+  {
+    "id": "modern_animal",
+    "name": "Modern Animal ($399.8M 收购)",
+    "groupId": "vet_care",
+    "topics": [
+      "modern_animal_acq",
+      "chewy_vet_clinics"
+    ],
+    "abbr": "MA",
+    "hq": "Los Angeles, CA, 美国",
+    "capabilityLabels": [
+      "2026.05.21 交割",
+      "$399.8M 对价"
+    ],
+    "products": [
+      "会员制宠物诊所",
+      "24/7 视频问诊",
+      "极简数字化体验"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Chewy 于 2026 年 5 月 21 日斥资 $399.8M 全资收购的网红会员制宠物医院品牌，覆盖加州与德州高端客群。",
+    "route": "将 Modern Animal 的现代化诊所软件与会员体系融入 Chewy Vet Care 加速扩张。",
+    "metric": "收购对价 $399.8M (2026.05)"
+  },
+  {
+    "id": "connect_with_vet",
+    "name": "Connect with a Vet (远程问诊)",
+    "groupId": "vet_care",
+    "topics": [
+      "chewy_vet_clinics"
+    ],
+    "abbr": "CW",
+    "hq": "全美在线兽医平台",
+    "capabilityLabels": [
+      "Autoship 免费权益",
+      "线上分流"
+    ],
+    "products": [
+      "实时图文/视频问诊",
+      "用药咨询",
+      "线下导流"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "面向 Autoship 订阅客户的免费在线持证兽医咨询服务，解决日常养宠高频焦虑问题。",
+    "route": "轻问诊直接推荐处方药或导流至 Chewy Vet Care 线下实体诊所。",
+    "metric": "高粘性订阅留存利器"
+  },
+  {
+    "id": "vet_ltv_flywheel",
+    "name": "“医院+药房+订阅” LTV 飞轮",
+    "groupId": "vet_care",
+    "topics": [
+      "modern_animal_acq"
+    ],
+    "abbr": "LV",
+    "hq": "客户生命周期中枢",
+    "capabilityLabels": [
+      "拉升 NSPAC +2.2%",
+      "高毛利转化"
+    ],
+    "products": [
+      "诊所获客",
+      "处方药留存",
+      "全生命周期服务"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "宠物医疗客单价高且刚需，接通医院后单客年消费额 (NSPAC) 与客户留存年限显著跃升。",
+    "route": "推动 Q3 活跃客户数增长 +3.5%、NSPAC 增长 +2.2%。",
+    "metric": "活跃客户 +3.5% | NSPAC +2.2%"
+  },
+  {
+    "id": "chewy_pharmacy_rx",
+    "name": "Chewy Pharmacy (处方药房)",
+    "groupId": "pharmacy",
+    "topics": [
+      "chewy_pharmacy"
+    ],
+    "abbr": "RX",
+    "hq": "全美认证药房网",
+    "capabilityLabels": [
+      "高毛利支柱",
+      "一键核验处方"
+    ],
+    "products": [
+      "驱虫药",
+      "关节/心脏处方药",
+      "处方粮"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "全美领先的线上宠物处方药房，直接对接全国数万家兽医诊所自动核验处方并送药上门。",
+    "route": "处方药毛利率远高于普通主粮，是 Q3 集团毛利率升至 30.1% 的核心推手。",
+    "metric": "支撑毛利率升至 30.1%"
+  },
+  {
+    "id": "compounding_lab",
+    "name": "定制复方配药中心 (Compounding)",
+    "groupId": "pharmacy",
+    "topics": [
+      "chewy_pharmacy"
+    ],
+    "abbr": "CP",
+    "hq": "美国专业配药实验室",
+    "capabilityLabels": [
+      "精准剂量定制",
+      "适口性风味"
+    ],
+    "products": [
+      "咀嚼片",
+      "透皮凝胶",
+      "定制口服液"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "针对挑食猫犬或特殊体重宠物的定制化复方药房，如将苦味药片制成鸡肉风味咀嚼剂或耳涂凝胶。",
+    "route": "技术与资质壁垒极高，几乎不存在纯价格战，毛利率领先全站。",
+    "metric": "高壁垒独家医疗能力"
+  },
+  {
+    "id": "smartpak_equine",
+    "name": "SmartPak (马匹与高端营养)",
+    "groupId": "pharmacy",
+    "topics": [
+      "smartpak_equine"
+    ],
+    "abbr": "SP",
+    "hq": "Plymouth, MA, 美国",
+    "capabilityLabels": [
+      "2025–26 并购整合",
+      "定制营养包"
+    ],
+    "products": [
+      "SmartPaks 每日分装",
+      "马匹关节保健",
+      "犬猫保健品"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "2026 年与 Modern Animal 共同贡献增量营收的战略并购，主打按日分装的马匹及宠物营养补充剂。",
+    "route": "完美契合 Chewy 周期性订阅基因，进一步丰富高毛利非粮品类。",
+    "metric": "与 MA 共献 ~1.9pp 营收增量"
+  },
+  {
+    "id": "pet_health_insurance",
+    "name": "CarePlus 宠物健康保险生态",
+    "groupId": "pharmacy",
+    "topics": [
+      "chewy_pharmacy",
+      "smartpak_equine"
+    ],
+    "abbr": "CI",
+    "hq": "Trupanion / Lemonade 合作",
+    "capabilityLabels": [
+      "直付报销打通",
+      "降低医疗门槛"
+    ],
+    "products": [
+      "CarePlus 保险计划",
+      "药房直付理赔"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "联合 Trupanion (TRUP) 等保险伙伴推出 CarePlus，覆盖 Chewy Vet Care 诊所与线上药房直付。",
+    "route": "缓解高额兽医账单压力，鼓励宠物主在 Chewy 生态内高频消费医疗服务。",
+    "metric": "完善宠物医疗支付闭环"
+  },
+  {
+    "id": "autoship_engine",
+    "name": "84.7% Autoship 自动订阅飞轮",
+    "groupId": "autoship",
+    "topics": [
+      "autoship_flywheel"
+    ],
+    "abbr": "AS",
+    "hq": "全美订阅中枢",
+    "capabilityLabels": [
+      "占比 84.7% 新高",
+      "Q3 同比 +9.4%"
+    ],
+    "products": [
+      "周期自动补货",
+      "一键调期/加购",
+      "首单折扣"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Q3 2026 Autoship 客户销售额同比增长 +9.4%，占集团总净营收比例高达 84.7%（去年同期 83.9%）。",
+    "route": "把一次性电商流量沉淀为类 SaaS 高可预测性现金流，显著平滑宏观波动。",
+    "metric": "营收占比 84.7% (+9.4% YoY)"
+  },
+  {
+    "id": "chewy_plus_member",
+    "name": "Chewy+ 付费会员体系",
+    "groupId": "autoship",
+    "topics": [
+      "chewy_plus_ads"
+    ],
+    "abbr": "CP",
+    "hq": "全美重启升级",
+    "capabilityLabels": [
+      "会员生态升级",
+      "跨品类粘性"
+    ],
+    "products": [
+      "无限次免邮",
+      "消费返现",
+      "专属兽医/门店权益"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "2026 年全面重启升级的付费会员项目，将免邮、积分返现与 Chewy Vet Care 诊所权益打通。",
+    "route": "提高高价值客群的排他性忠诚度，进一步拉升单客年消费额 (NSPAC)。",
+    "metric": "持续提升跨品类渗透"
+  },
+  {
+    "id": "sponsored_ads_biz",
+    "name": "Chewy Sponsored Ads (站内广告)",
+    "groupId": "autoship",
+    "topics": [
+      "chewy_plus_ads"
+    ],
+    "abbr": "SA",
+    "hq": "高毛利零售媒体",
+    "capabilityLabels": [
+      "超高毛利业务",
+      "品牌竞价投放"
+    ],
+    "products": [
+      "搜索关键词广告",
+      "首页展示位",
+      "闭环归因"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "向数千家宠粮与用品品牌开放站内搜索与展示广告位，毛利率高达 70%–80%+。",
+    "route": "在不增加仓储物流负担的前提下，直接驱动集团毛利率与 EBITDA 利润率扩张。",
+    "metric": "毛利率扩张关键引擎"
+  },
+  {
+    "id": "private_label_brands",
+    "name": "自有品牌 (Frisco / American Journey)",
+    "groupId": "autoship",
+    "topics": [
+      "autoship_flywheel"
+    ],
+    "abbr": "PL",
+    "hq": "全美独家供给",
+    "capabilityLabels": [
+      "独家高毛利",
+      "差异化选品"
+    ],
+    "products": [
+      "American Journey 宠粮",
+      "Frisco 用品猫砂",
+      "Tylee's 鲜粮"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "依托海量消费大数据开发高性价比自有品牌，在猫砂、玩具与中高端宠粮中占据可观份额。",
+    "route": "自有品牌毛利率显著高于第三方分销品牌，增强价格带竞争力。",
+    "metric": "优化全站商品毛利结构"
+  },
+  {
+    "id": "automated_fc_network",
+    "name": "全美自动化履约中心 (FC)",
+    "groupId": "fulfillment",
+    "topics": [
+      "automated_fcs"
+    ],
+    "abbr": "FC",
+    "hq": "全美十余座大型枢纽",
+    "capabilityLabels": [
+      "高自动化分拣",
+      "1–2 日达覆盖"
+    ],
+    "products": [
+      "机器人货到人",
+      "自动封箱贴标",
+      "温控药房仓"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "针对重货（猫砂/大袋粮）持续升级高自动化履约中心，显著压降单均人工与物流分拣成本。",
+    "route": "84.7% Autoship 可提前 2–4 周锁定需求，让仓库排产效率远超传统综合电商。",
+    "metric": "物流杠杆驱动 EBITDA +100bps"
+  },
+  {
+    "id": "mars_purina_brands",
+    "name": "Mars Petcare & Nestlé Purina",
+    "groupId": "fulfillment",
+    "topics": [
+      "pet_suppliers"
+    ],
+    "abbr": "MP",
+    "hq": "全球宠粮双寡头",
+    "capabilityLabels": [
+      "核心上游供货",
+      "皇家/冠能/希尔思"
+    ],
+    "products": [
+      "Royal Canin",
+      "Purina Pro Plan",
+      "Hill's"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国/瑞士",
+    "one": "全球宠物食品绝对巨头（含高露洁旗下 Hill's 处方粮），是 Chewy 线上货架与处方粮核心供应商。",
+    "route": "同时也是 Chewy 站内 Sponsored Ads 最大广告主群体，形成供应链+广告双绑定。",
+    "metric": "核心主粮与处方粮基石"
+  },
+  {
+    "id": "freshpet_partner",
+    "name": "Freshpet (高端冷藏鲜粮)",
+    "groupId": "fulfillment",
+    "topics": [
+      "pet_suppliers"
+    ],
+    "abbr": "FR",
+    "hq": "Bedminster, NJ, 美国",
+    "capabilityLabels": [
+      "冷链鲜粮龙头",
+      "NASDAQ: FRPT"
+    ],
+    "products": [
+      "鲜肉冷藏粮",
+      "冷链订阅配送"
+    ],
+    "listed": true,
+    "exchange": "NASDAQ",
+    "ticker": "FRPT",
+    "country": "美国",
+    "one": "北美宠物冷藏鲜粮领军品牌，代表宠物食品“拟人化、健康化”消费升级趋势。",
+    "route": "与 Chewy 冷链履约能力协同，切入高客单价年轻养宠人群。",
+    "metric": "宠物消费升级代表"
+  },
+  {
+    "id": "customer_wow_service",
+    "name": "24/7 温情客服与手绘宠物肖像",
+    "groupId": "fulfillment",
+    "topics": [
+      "automated_fcs"
+    ],
+    "abbr": "CS",
+    "hq": "佛罗里达/德州客服中心",
+    "capabilityLabels": [
+      "传奇口碑护城河",
+      "高复购情感连接"
+    ],
+    "products": [
+      "秒级接通人工",
+      "宠物逝世赠花安慰",
+      "手绘肖像卡片"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "行业独树一帜的情感化客服文化（如宠物离世后无条件退款并寄送鲜花），造就极高净推荐值 (NPS)。",
+    "route": "用温度弥补纯线上缺失，将普通消费者转化为终身忠实粉丝。",
+    "metric": "极高客户留存与口碑"
+  },
+  {
+    "id": "tractor_supply_tsco",
+    "name": "Tractor Supply (TSCO / Allivet)",
+    "groupId": "peers",
+    "topics": [
+      "retail_vet_peers"
+    ],
+    "abbr": "TS",
+    "hq": "Brentwood, TN, 美国",
+    "capabilityLabels": [
+      "另一自营兽医买主",
+      "NASDAQ: TSCO"
+    ],
+    "products": [
+      "Allivet 药房",
+      "VIP Petcare ($133.8M)"
+    ],
+    "listed": true,
+    "exchange": "NASDAQ",
+    "ticker": "TSCO",
+    "country": "美国",
+    "one": "2024 年收购线上药房 Allivet、2026 年 5 月斥资 $133.8M 收购 VIP Petcare，成为 Chewy 最直接的医疗生态竞品。",
+    "route": "主打乡村与郊区宠物/农场主客群，与 Chewy 形成城乡错位竞争。",
+    "metric": "2026.05 收购 VIP Petcare"
+  },
+  {
+    "id": "petco_woof",
+    "name": "Petco Health & Wellness (实体连锁)",
+    "groupId": "peers",
+    "topics": [
+      "retail_vet_peers"
+    ],
+    "abbr": "WF",
+    "hq": "San Diego, CA, 美国",
+    "capabilityLabels": [
+      "~300 家店内医院",
+      "NASDAQ: WOOF"
+    ],
+    "products": [
+      "实体门店",
+      "Vetco 诊所",
+      "美容洗护"
+    ],
+    "listed": true,
+    "exchange": "NASDAQ",
+    "ticker": "WOOF",
+    "country": "美国",
+    "one": "拥有约 300 家店内宠物医院的传统全渠道宠物连锁，但受限于高租金与债务负担。",
+    "route": "对比之下，Chewy 以轻店面高坪效数字化诊所+84.7% 线上订阅实现更优利润率。",
+    "metric": "约 300 家店内医院对照"
+  },
+  {
+    "id": "walmart_amazon_pet",
+    "name": "Amazon & Walmart 综合巨头",
+    "groupId": "peers",
+    "topics": [
+      "retail_vet_peers"
+    ],
+    "abbr": "AM",
+    "hq": "Seattle / Bentonville, 美国",
+    "capabilityLabels": [
+      "综合电商对照",
+      "WMT / AMZN"
+    ],
+    "products": [
+      "Walmart Pet Rx",
+      "Pet Services",
+      "Amazon 宠粮"
+    ],
+    "listed": true,
+    "exchange": "NYSE",
+    "ticker": "WMT",
+    "country": "美国",
+    "one": "沃尔玛通过门店 Pet Services 与 Pet Rx 切入大众市场，亚马逊则以通用快递争夺标品粮。",
+    "route": "Chewy 凭借专业兽医问诊、复杂处方药配制与情感客服守住垂直护城河。",
+    "metric": "垂直专业度构筑防御壁垒"
+  },
+  {
+    "id": "idexx_labs",
+    "name": "IDEXX Laboratories (宠物诊断)",
+    "groupId": "peers",
+    "topics": [
+      "vet_pharma_ecosystem"
+    ],
+    "abbr": "IX",
+    "hq": "Westbrook, ME, 美国",
+    "capabilityLabels": [
+      "兽医诊断绝对龙头",
+      "NASDAQ: IDXX"
+    ],
+    "products": [
+      "院内血检仪",
+      "参考实验室",
+      "诊所云软件"
+    ],
+    "listed": true,
+    "exchange": "NASDAQ",
+    "ticker": "IDXX",
+    "country": "美国",
+    "one": "全球宠物医疗体外诊断与兽医 SaaS 软件龙头，是 Chewy Vet Care 等线下医院的核心设备与检测伙伴。",
+    "route": "线下诊所数量扩张直接拉动 IDEXX 检测试剂耗材高频使用。",
+    "metric": "宠物医疗基础设施龙头"
+  },
+  {
+    "id": "zoetis_zts",
+    "name": "Zoetis (硕腾 · 宠物创新药)",
+    "groupId": "peers",
+    "topics": [
+      "vet_pharma_ecosystem"
+    ],
+    "abbr": "ZT",
+    "hq": "Parsippany, NJ, 美国",
+    "capabilityLabels": [
+      "全球动保医药第一",
+      "NYSE: ZTS"
+    ],
+    "products": [
+      "Simparica Trio",
+      "Apoquel",
+      "Librela"
+    ],
+    "listed": true,
+    "exchange": "NYSE",
+    "ticker": "ZTS",
+    "country": "美国",
+    "one": "全球最大动物保健制药商，旗下驱虫药 Simparica Trio 与皮肤病药 Apoquel 是 Chewy 药房最畅销处方单品。",
+    "route": "宠物老龄化带动慢性病创新药普及，Chewy Pharmacy 充当核心终端分发渠道。",
+    "metric": "动保药房核心上游龙头"
+  },
+  {
+    "id": "q3_2026_chwy",
+    "name": "Q3 FY2026 业绩 ($3.38B / +8.3%)",
+    "groupId": "finance",
+    "topics": [
+      "q3_2026_beat"
+    ],
+    "abbr": "Q3",
+    "hq": "2026 年 12 月 9 日发布",
+    "capabilityLabels": [
+      "业绩超预期",
+      "GAAP 营利 +66.6%"
+    ],
+    "products": [
+      "营收 $3.38B",
+      "Adj. EBITDA $229.8M",
+      "Adj. EPS $0.39"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Q3 净营收 $3.38B (+8.3% / 内生 +6.4%)，毛利率 30.1%，Adj. EBITDA 率跳升至 6.8% (+100 bps)。",
+    "route": "财报发布当日（12 月 9 日）股价暴涨 +24.89%，市场重估其盈利拐点。",
+    "metric": "Adj. EPS $0.39 | 股价单日 +24.9%"
+  },
+  {
+    "id": "active_cust_nspac",
+    "name": "活跃客户 (+3.5%) & NSPAC (+2.2%)",
+    "groupId": "finance",
+    "topics": [
+      "q3_2026_beat"
+    ],
+    "abbr": "AC",
+    "hq": "截至 2026 年 11 月 1 日",
+    "capabilityLabels": [
+      "量价齐升",
+      "并购+内生共振"
+    ],
+    "products": [
+      "活跃客户 +3.5%",
+      "单客营收 +2.2%",
+      "Autoship +9.4%"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Q3 实现活跃客户 (+3.5%) 与单客年消费额 (+2.2%) 同步正增长，打破前两年净增放缓担忧。",
+    "route": "随 2024–2025 新获客留存表现追平历史优质批次，长期复利重启。",
+    "metric": "客户 +3.5% | NSPAC +2.2%"
+  },
+  {
+    "id": "fcf_cash_generation",
+    "name": "自由现金流 $217.4M (+23.7%)",
+    "groupId": "finance",
+    "topics": [
+      "fcf_buyback"
+    ],
+    "abbr": "FC",
+    "hq": "Q3 FY2026 现金流",
+    "capabilityLabels": [
+      "高现金转化",
+      "9M OCF $492M"
+    ],
+    "products": [
+      "Q3 FCF $217.4M",
+      "账面现金 $610.7M",
+      "轻量资本开支"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "Q3 单季自由现金流大增 +23.7% 至 $217.4M，前九月经营现金流达 $492.0M。",
+    "route": "充沛内生现金流足以同时覆盖诊所并购扩张与大规模股票回购。",
+    "metric": "Q3 FCF $217.4M (+23.7%)"
+  },
+  {
+    "id": "buyback_125b",
+    "name": "$1.25B 新增股票回购授权",
+    "groupId": "finance",
+    "topics": [
+      "fcf_buyback"
+    ],
+    "abbr": "BB",
+    "hq": "2026 年 12 月 8 日董事会批准",
+    "capabilityLabels": [
+      "强力股东回报",
+      "占市值 ~12%"
+    ],
+    "products": [
+      "$1.25B 回购额度",
+      "抵消 SBC 稀释"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "美国",
+    "one": "2026 年 12 月 8 日董事会新批 $1.25B 股票回购授权，相当于当前 ~$10.4B 市值的约 12%。",
+    "route": "积极对冲股权激励（Q3 SBC $77.5M）带来的股本稀释，增厚每股收益。",
+    "metric": "新增 $1.25B 回购授权"
+  }
+];
+
+const RELATION_COLORS = {
+  "医疗与药房": "#10B981",
+  "订阅与广告": "#38BDF8",
+  "履约与供应": "#F59E0B",
+  "行业对标": "#A855F7",
+  "业绩与回购": "#F43F5E"
+};
+
+const RELATIONS = [
+  {
+    "id": "r1",
+    "source": "chewy_hq",
+    "target": "sumit_singh",
+    "type": "业绩与回购",
+    "label": "8 年战略掌舵",
+    "detail": "CEO Sumit Singh 主导从纯电商向自动化+宠物医疗生态转型。"
+  },
+  {
+    "id": "r2",
+    "source": "sumit_singh",
+    "target": "chris_deppe",
+    "type": "业绩与回购",
+    "label": "财务资本协同",
+    "detail": "2026 年 2 月新任 CFO Christopher Deppe 强化现金流与回购纪律。"
+  },
+  {
+    "id": "r3",
+    "source": "bc_petsmart",
+    "target": "chewy_hq",
+    "type": "业绩与回购",
+    "label": "股权结构演进",
+    "detail": "B 类股控股结构下，Chewy 通过回购持续优化流通股本。"
+  },
+  {
+    "id": "r4",
+    "source": "chewy_hq",
+    "target": "chewy_vet_care",
+    "type": "医疗与药房",
+    "label": "自建宠物医院",
+    "detail": "Chewy Vet Care 实体诊所全美扩展，目标迈向 ~60 家规模。"
+  },
+  {
+    "id": "r5",
+    "source": "modern_animal",
+    "target": "chewy_vet_care",
+    "type": "医疗与药房",
+    "label": "$399.8M 并购加速",
+    "detail": "2026 年 5 月全资收购 Modern Animal，直接扩容线下高端诊所网。"
+  },
+  {
+    "id": "r6",
+    "source": "connect_with_vet",
+    "target": "chewy_vet_care",
+    "type": "医疗与药房",
+    "label": "线上问诊导流",
+    "detail": "免费线上兽医咨询为实体医院与线上药房精准输送高意向客流。"
+  },
+  {
+    "id": "r7",
+    "source": "chewy_vet_care",
+    "target": "vet_ltv_flywheel",
+    "type": "医疗与药房",
+    "label": "拉升 NSPAC +2.2%",
+    "detail": "“看病+配药+主粮订阅”大幅拉长宠物主生命周期消费总值。"
+  },
+  {
+    "id": "r8",
+    "source": "chewy_vet_care",
+    "target": "chewy_pharmacy_rx",
+    "type": "医疗与药房",
+    "label": "处方无缝流转",
+    "detail": "医院开具处方直接对接 Chewy Pharmacy 送药上门，锁住复购。"
+  },
+  {
+    "id": "r9",
+    "source": "chewy_pharmacy_rx",
+    "target": "compounding_lab",
+    "type": "医疗与药房",
+    "label": "定制复方壁垒",
+    "detail": "专业定制复方药房提供咀嚼片与透皮剂，赚取全站最高毛利。"
+  },
+  {
+    "id": "r10",
+    "source": "chewy_pharmacy_rx",
+    "target": "smartpak_equine",
+    "type": "医疗与药房",
+    "label": "拓展马匹与营养",
+    "detail": "SmartPak 定制营养补充剂与 Modern Animal 共同贡献营收增量。"
+  },
+  {
+    "id": "r11",
+    "source": "pet_health_insurance",
+    "target": "chewy_vet_care",
+    "type": "医疗与药房",
+    "label": "CarePlus 保险直付",
+    "detail": "宠物健康保险降低单次诊疗支付阻力，提升诊所转化率。"
+  },
+  {
+    "id": "r12",
+    "source": "chewy_hq",
+    "target": "autoship_engine",
+    "type": "订阅与广告",
+    "label": "84.7% 订阅底座",
+    "detail": "Autoship Q3 销售额 +9.4%，贡献高达 84.7% 的高确定性营收。"
+  },
+  {
+    "id": "r13",
+    "source": "autoship_engine",
+    "target": "chewy_plus_member",
+    "type": "订阅与广告",
+    "label": "Chewy+ 会员升级",
+    "detail": "重启 Chewy+ 付费会员，进一步锁定高净值多宠家庭。"
+  },
+  {
+    "id": "r14",
+    "source": "chewy_hq",
+    "target": "sponsored_ads_biz",
+    "type": "订阅与广告",
+    "label": "高毛利站内广告",
+    "detail": "Sponsored Ads 零售媒体业务直接助推毛利率升至 30.1%。"
+  },
+  {
+    "id": "r15",
+    "source": "autoship_engine",
+    "target": "private_label_brands",
+    "type": "订阅与广告",
+    "label": "自有品牌渗透",
+    "detail": "Frisco 与 American Journey 依托订阅大数据实现高毛利替代。"
+  },
+  {
+    "id": "r16",
+    "source": "autoship_engine",
+    "target": "automated_fc_network",
+    "type": "履约与供应",
+    "label": "可预测履约排产",
+    "detail": "84.7% 订阅订单提前锁定发货，最大化自动化仓库分拣效率。"
+  },
+  {
+    "id": "r17",
+    "source": "mars_purina_brands",
+    "target": "autoship_engine",
+    "type": "履约与供应",
+    "label": "主粮+广告双绑定",
+    "detail": "Mars 与 Purina 既是核心货源，也是站内广告主力投放方。"
+  },
+  {
+    "id": "r18",
+    "source": "freshpet_partner",
+    "target": "automated_fc_network",
+    "type": "履约与供应",
+    "label": "冷链鲜粮协同",
+    "detail": "Cold-chain 配送助力 Freshpet 高端鲜粮切入年轻养宠家庭。"
+  },
+  {
+    "id": "r19",
+    "source": "customer_wow_service",
+    "target": "autoship_engine",
+    "type": "履约与供应",
+    "label": "情感护城河留存",
+    "detail": "24/7 暖心客服与手绘宠物肖像维系行业顶尖客户留存率。"
+  },
+  {
+    "id": "r20",
+    "source": "chewy_vet_care",
+    "target": "tractor_supply_tsco",
+    "type": "行业对标",
+    "label": "零售兽医双雄",
+    "detail": "全美唯二全资收购兽医业务的零售商（TSCO 买下 VIP Petcare）。"
+  },
+  {
+    "id": "r21",
+    "source": "chewy_vet_care",
+    "target": "petco_woof",
+    "type": "行业对标",
+    "label": "轻量 vs 传统实体",
+    "detail": "对比 Petco ~300 家重资产门店医院，Chewy 线上+诊所效率更高。"
+  },
+  {
+    "id": "r22",
+    "source": "chewy_hq",
+    "target": "walmart_amazon_pet",
+    "type": "行业对标",
+    "label": "垂直专业防御",
+    "detail": "以复杂处方药、在线兽医与暖心服务抵御亚马逊与沃尔玛。"
+  },
+  {
+    "id": "r23",
+    "source": "idexx_labs",
+    "target": "chewy_vet_care",
+    "type": "医疗与药房",
+    "label": "院内诊断设备",
+    "detail": "IDEXX 为线下宠物医院提供血液检测仪与临床诊断软件支持。"
+  },
+  {
+    "id": "r24",
+    "source": "zoetis_zts",
+    "target": "chewy_pharmacy_rx",
+    "type": "医疗与药房",
+    "label": "动保爆款处方药",
+    "detail": "Zoetis 的 Simparica Trio 与 Apoquel 为 Chewy 药房核心畅销药。"
+  },
+  {
+    "id": "r25",
+    "source": "autoship_engine",
+    "target": "q3_2026_chwy",
+    "type": "业绩与回购",
+    "label": "支撑 $3.38B 营收",
+    "detail": "84.7% 订阅 + 医疗药房放量驱动 Q3 营收 +8.3% 及 EBITDA 率 6.8%。"
+  },
+  {
+    "id": "r26",
+    "source": "q3_2026_chwy",
+    "target": "active_cust_nspac",
+    "type": "业绩与回购",
+    "label": "客户与客单双增",
+    "detail": "Q3 活跃客户 +3.5%、NSPAC +2.2%，重回高质量量价齐升。"
+  },
+  {
+    "id": "r27",
+    "source": "q3_2026_chwy",
+    "target": "fcf_cash_generation",
+    "type": "业绩与回购",
+    "label": "FCF 大增 +23.7%",
+    "detail": "单季自由现金流 $217.4M，前九月经营现金流达 $492.0M。"
+  },
+  {
+    "id": "r28",
+    "source": "fcf_cash_generation",
+    "target": "buyback_125b",
+    "type": "业绩与回购",
+    "label": "$1.25B 新回购弹药",
+    "detail": "充沛现金流支撑 12 月 8 日批准 $1.25B 回购，引爆 12 月 9 日大涨 +24.9%。"
+  },
+  {
+    "id": "r29",
+    "source": "sponsored_ads_biz",
+    "target": "q3_2026_chwy",
+    "type": "业绩与回购",
+    "label": "拉升毛利率 30.1%",
+    "detail": "高毛利广告与处方药结构优化推动毛利率同比提升 +30 bps。"
+  },
+  {
+    "id": "r30",
+    "source": "automated_fc_network",
+    "target": "fcf_cash_generation",
+    "type": "业绩与回购",
+    "label": "释放现金转化",
+    "detail": "自动化仓配压降单位履约费用，推动 GAAP 营业利润大增 +66.6%。"
+  }
+];
+
+const PRIORITY = ["chewy_hq", "sumit_singh", "chris_deppe", "bc_petsmart", "chewy_vet_care", "modern_animal", "connect_with_vet", "vet_ltv_flywheel", "chewy_pharmacy_rx", "compounding_lab", "smartpak_equine", "pet_health_insurance", "autoship_engine", "chewy_plus_member", "sponsored_ads_biz", "private_label_brands", "automated_fc_network", "mars_purina_brands", "freshpet_partner", "customer_wow_service", "tractor_supply_tsco", "petco_woof", "walmart_amazon_pet", "idexx_labs", "zoetis_zts", "q3_2026_chwy", "active_cust_nspac", "fcf_cash_generation", "buyback_125b"];
+
+const ENTITY_META = {
+  "chewy_hq": {
+    "tag": "宠物生态龙头",
+    "stats": [
+      {
+        "label": "最新市值",
+        "value": "~$10.4B",
+        "sub": "股价 ~$26.72"
+      },
+      {
+        "label": "Q3 净营收",
+        "value": "$3.38B",
+        "sub": "同比 +8.3%"
+      },
+      {
+        "label": "Autoship 占比",
+        "value": "84.7%",
+        "sub": "毛利率 30.1%"
+      }
+    ]
+  },
+  "sumit_singh": {
+    "tag": "8 年 CEO",
+    "stats": [
+      {
+        "label": "出任时间",
+        "value": "2018.03",
+        "sub": "前亚马逊高管"
+      },
+      {
+        "label": "核心战略",
+        "value": "医疗+订阅",
+        "sub": "生态升级"
+      },
+      {
+        "label": "Q3 EBITDA 率",
+        "value": "6.8%",
+        "sub": "同比 +100bps"
+      }
+    ]
+  },
+  "chris_deppe": {
+    "tag": "新任 CFO",
+    "stats": [
+      {
+        "label": "履新时间",
+        "value": "2026.02",
+        "sub": "财务掌舵"
+      },
+      {
+        "label": "9M 经营现金流",
+        "value": "$492.0M",
+        "sub": "现金 $610.7M"
+      },
+      {
+        "label": "回购授权",
+        "value": "$1.25B",
+        "sub": "2026.12 新增"
+      }
+    ]
+  },
+  "bc_petsmart": {
+    "tag": "股权结构",
+    "stats": [
+      {
+        "label": "控制结构",
+        "value": "AB 双层股",
+        "sub": "B 类高投票权"
+      },
+      {
+        "label": "股本变化",
+        "value": "持续缩减",
+        "sub": "A 类股减少"
+      },
+      {
+        "label": "资本动作",
+        "value": "积极回购",
+        "sub": "消化大股东"
+      }
+    ]
+  },
+  "chewy_vet_care": {
+    "tag": "自营宠物医院",
+    "stats": [
+      {
+        "label": "网络目标",
+        "value": "~60 家",
+        "sub": "全美诊所拓展"
+      },
+      {
+        "label": "战略作用",
+        "value": "线下入口",
+        "sub": "导流药房订阅"
+      },
+      {
+        "label": "服务范围",
+        "value": "全科+外科",
+        "sub": "一体化护理"
+      }
+    ]
+  },
+  "modern_animal": {
+    "tag": "重磅并购",
+    "stats": [
+      {
+        "label": "交割日期",
+        "value": "2026.05.21",
+        "sub": "全资收购"
+      },
+      {
+        "label": "收购对价",
+        "value": "$399.8M",
+        "sub": "含会员诊所网"
+      },
+      {
+        "label": "区域强项",
+        "value": "加州/德州",
+        "sub": "高端养宠客群"
+      }
+    ]
+  },
+  "connect_with_vet": {
+    "tag": "远程医疗",
+    "stats": [
+      {
+        "label": "用户门槛",
+        "value": "Autoship 免费",
+        "sub": "高粘性权益"
+      },
+      {
+        "label": "服务形式",
+        "value": "24/7 问诊",
+        "sub": "持证兽医"
+      },
+      {
+        "label": "转化路径",
+        "value": "导流处方/医院",
+        "sub": "生态闭环"
+      }
+    ]
+  },
+  "vet_ltv_flywheel": {
+    "tag": "LTV 飞轮",
+    "stats": [
+      {
+        "label": "活跃客户",
+        "value": "+3.5%",
+        "sub": "Q3 同比恢复"
+      },
+      {
+        "label": "NSPAC",
+        "value": "+2.2%",
+        "sub": "单客消费增长"
+      },
+      {
+        "label": "商业本质",
+        "value": "高毛利延展",
+        "sub": "医疗锁死留存"
+      }
+    ]
+  },
+  "chewy_pharmacy_rx": {
+    "tag": "线上药房",
+    "stats": [
+      {
+        "label": "商业角色",
+        "value": "毛利引擎",
+        "sub": "显著高于主粮"
+      },
+      {
+        "label": "处方流转",
+        "value": "自动核验",
+        "sub": "对接全美诊所"
+      },
+      {
+        "label": "复购属性",
+        "value": "慢病+驱虫",
+        "sub": "极强刚需"
+      }
+    ]
+  },
+  "compounding_lab": {
+    "tag": "复方配药",
+    "stats": [
+      {
+        "label": "核心能力",
+        "value": "定制剂型",
+        "sub": "咀嚼片/凝胶"
+      },
+      {
+        "label": "竞争壁垒",
+        "value": "高资质",
+        "sub": "几乎无价格战"
+      },
+      {
+        "label": "毛利贡献",
+        "value": "全站最高",
+        "sub": "助推 30.1%"
+      }
+    ]
+  },
+  "smartpak_equine": {
+    "tag": "马匹营养",
+    "stats": [
+      {
+        "label": "整合节点",
+        "value": "2025–2026",
+        "sub": "战略并购"
+      },
+      {
+        "label": "主力产品",
+        "value": "每日营养包",
+        "sub": "马匹+宠物"
+      },
+      {
+        "label": "Q3 贡献",
+        "value": "协同增收",
+        "sub": "内生外并进"
+      }
+    ]
+  },
+  "pet_health_insurance": {
+    "tag": "宠物医保",
+    "stats": [
+      {
+        "label": "核心产品",
+        "value": "CarePlus",
+        "sub": "联合 TRUP 等"
+      },
+      {
+        "label": "理赔体验",
+        "value": "诊所直付",
+        "sub": "降低看病门槛"
+      },
+      {
+        "label": "生态价值",
+        "value": "提升医疗频次",
+        "sub": "闭环支付"
+      }
+    ]
+  },
+  "autoship_engine": {
+    "tag": "订阅印钞机",
+    "stats": [
+      {
+        "label": "营收占比",
+        "value": "84.7%",
+        "sub": "同比 +80bps"
+      },
+      {
+        "label": "Q3 增速",
+        "value": "+9.4%",
+        "sub": "跑赢大盘"
+      },
+      {
+        "label": "估值属性",
+        "value": "类 SaaS",
+        "sub": "高可预测性"
+      }
+    ]
+  },
+  "chewy_plus_member": {
+    "tag": "付费会员",
+    "stats": [
+      {
+        "label": "项目状态",
+        "value": "2026 重启",
+        "sub": "全面升级"
+      },
+      {
+        "label": "核心权益",
+        "value": "免邮+返现",
+        "sub": "打通诊所权益"
+      },
+      {
+        "label": "战略目标",
+        "value": "锁死高频",
+        "sub": "拉升客单"
+      }
+    ]
+  },
+  "sponsored_ads_biz": {
+    "tag": "站内广告",
+    "stats": [
+      {
+        "label": "商业属性",
+        "value": "零售媒体",
+        "sub": "70%+ 高毛利"
+      },
+      {
+        "label": "广告主",
+        "value": "Mars/Purina",
+        "sub": "站内竞价"
+      },
+      {
+        "label": "利润影响",
+        "value": "直接增厚",
+        "sub": "零物流负担"
+      }
+    ]
+  },
+  "private_label_brands": {
+    "tag": "自有品牌",
+    "stats": [
+      {
+        "label": "代表品牌",
+        "value": "Frisco 等",
+        "sub": "American Journey"
+      },
+      {
+        "label": "品类覆盖",
+        "value": "主粮/猫砂/鲜粮",
+        "sub": "独家供给"
+      },
+      {
+        "label": "毛利优势",
+        "value": "高于分销",
+        "sub": "优化产品结构"
+      }
+    ]
+  },
+  "automated_fc_network": {
+    "tag": "自动化仓配",
+    "stats": [
+      {
+        "label": "核心技术",
+        "value": "机器人分拣",
+        "sub": "针对重货优化"
+      },
+      {
+        "label": "履约时效",
+        "value": "1–2 日达",
+        "sub": "全美覆盖"
+      },
+      {
+        "label": "利润杠杆",
+        "value": "营利 +66.6%",
+        "sub": "压降履约费率"
+      }
+    ]
+  },
+  "mars_purina_brands": {
+    "tag": "宠粮双寡头",
+    "stats": [
+      {
+        "label": "代表品牌",
+        "value": "皇家/冠能",
+        "sub": "Hill's 处方粮"
+      },
+      {
+        "label": "双重角色",
+        "value": "货源+广告主",
+        "sub": "深度绑定"
+      },
+      {
+        "label": "消费刚性",
+        "value": "高频复购",
+        "sub": "Autoship 主力"
+      }
+    ]
+  },
+  "freshpet_partner": {
+    "tag": "冷链鲜粮",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NASDAQ: FRPT",
+        "sub": "鲜粮龙头"
+      },
+      {
+        "label": "产品形态",
+        "value": "冷藏鲜肉粮",
+        "sub": "拟人化升级"
+      },
+      {
+        "label": "物流匹配",
+        "value": "Chewy 冷链",
+        "sub": "高客单增量"
+      }
+    ]
+  },
+  "customer_wow_service": {
+    "tag": "暖心护城河",
+    "stats": [
+      {
+        "label": "服务机制",
+        "value": "24/7 人工",
+        "sub": "秒级响应"
+      },
+      {
+        "label": "情感口碑",
+        "value": "手绘肖像",
+        "sub": "赠花慰问文化"
+      },
+      {
+        "label": "商业回报",
+        "value": "极高 NPS",
+        "sub": "低流失率"
+      }
+    ]
+  },
+  "tractor_supply_tsco": {
+    "tag": "兽医竞品",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NASDAQ: TSCO",
+        "sub": "农村/郊区龙头"
+      },
+      {
+        "label": "医疗并购",
+        "value": "Allivet+VIP",
+        "sub": "$133.8M 收购"
+      },
+      {
+        "label": "格局定位",
+        "value": "唯二自营买主",
+        "sub": "与 CHWY 错位"
+      }
+    ]
+  },
+  "petco_woof": {
+    "tag": "传统连锁",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NASDAQ: WOOF",
+        "sub": "实体零售"
+      },
+      {
+        "label": "医院规模",
+        "value": "~300 家",
+        "sub": "店内诊所"
+      },
+      {
+        "label": "对比劣势",
+        "value": "高租金/债务",
+        "sub": "利润率承压"
+      }
+    ]
+  },
+  "walmart_amazon_pet": {
+    "tag": "综合巨头",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "WMT / AMZN",
+        "sub": "大众零售"
+      },
+      {
+        "label": "布局方式",
+        "value": "Pet Rx/服务",
+        "sub": "标品价格战"
+      },
+      {
+        "label": "CHWY 防御",
+        "value": "医疗+复方",
+        "sub": "专业壁垒"
+      }
+    ]
+  },
+  "idexx_labs": {
+    "tag": "诊断龙头",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NASDAQ: IDXX",
+        "sub": "兽医诊断"
+      },
+      {
+        "label": "核心产品",
+        "value": "血检/SaaS",
+        "sub": "诊所刚需设备"
+      },
+      {
+        "label": "产业联动",
+        "value": "诊所扩容",
+        "sub": "拉动耗材需求"
+      }
+    ]
+  },
+  "zoetis_zts": {
+    "tag": "动保医药",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NYSE: ZTS",
+        "sub": "全球动保第一"
+      },
+      {
+        "label": "爆款单品",
+        "value": "Simparica Trio",
+        "sub": "Apoquel 等"
+      },
+      {
+        "label": "渠道关系",
+        "value": "Chewy Rx",
+        "sub": "核心线上分发"
+      }
+    ]
+  },
+  "q3_2026_chwy": {
+    "tag": "Q3 井喷",
+    "stats": [
+      {
+        "label": "Q3 净营收",
+        "value": "$3.38B",
+        "sub": "内生 +6.4%"
+      },
+      {
+        "label": "Adj. EBITDA",
+        "value": "$229.8M",
+        "sub": "利润率 6.8%"
+      },
+      {
+        "label": "Adj. EPS",
+        "value": "$0.39",
+        "sub": "GAAP $0.19"
+      }
+    ]
+  },
+  "active_cust_nspac": {
+    "tag": "量价齐升",
+    "stats": [
+      {
+        "label": "活跃客户",
+        "value": "+3.5%",
+        "sub": "同比稳健增长"
+      },
+      {
+        "label": "NSPAC",
+        "value": "+2.2%",
+        "sub": "单客消费提升"
+      },
+      {
+        "label": "新客批次",
+        "value": "留存追平历史",
+        "sub": "健康复利"
+      }
+    ]
+  },
+  "fcf_cash_generation": {
+    "tag": "现金印钞",
+    "stats": [
+      {
+        "label": "Q3 FCF",
+        "value": "$217.4M",
+        "sub": "同比 +23.7%"
+      },
+      {
+        "label": "9M 经营现金",
+        "value": "$492.0M",
+        "sub": "现金 $610.7M"
+      },
+      {
+        "label": "净利率",
+        "value": "2.3%",
+        "sub": "同比 +40bps"
+      }
+    ]
+  },
+  "buyback_125b": {
+    "tag": "巨额回购",
+    "stats": [
+      {
+        "label": "新增授权",
+        "value": "$1.25B",
+        "sub": "2026.12.08 批准"
+      },
+      {
+        "label": "市值占比",
+        "value": "~12%",
+        "sub": "强力支撑股价"
+      },
+      {
+        "label": "市场反应",
+        "value": "+24.89%",
+        "sub": "12/9 单日暴涨"
+      }
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class MetaGlassesScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧 Meta 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧 Meta 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildChewyVetClinic();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildChewyVetClinic() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+    this.focusLayer = new THREE.Group();
+    this.scene.add(this.focusLayer);
+
+    // 1. Illuminated Plinth (Chewy Royal Blue + Vet Care Mint Dual Rings)
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x0b101d, {roughness: 0.78, metalness: 0.22});
+    this.gridMat = this.mat(0x1f2b42, {roughness: 0.9});
+    this.addBox(baseGroup, 6.2, 0.16, 5.2, 0, -0.08, 0, this.plinthMat);
+    for (let x = -2.4; x <= 2.41; x += 0.6) {
+      this.addBox(baseGroup, 0.012, 0.006, 4.4, x, 0.005, 0, this.gridMat);
+    }
+    for (let z = -2.0; z <= 2.01; z += 0.5) {
+      this.addBox(baseGroup, 5.4, 0.006, 0.012, 0, 0.005, z, this.gridMat);
+    }
+    const padRingOuter = new THREE.Mesh(
+      new THREE.TorusGeometry(2.26, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x2563eb, transparent: true, opacity: 0.74})
+    );
+    padRingOuter.rotation.x = Math.PI / 2;
+    padRingOuter.position.y = 0.02;
+    baseGroup.add(padRingOuter);
+
+    const padRingInner = new THREE.Mesh(
+      new THREE.TorusGeometry(1.56, 0.014, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.48})
+    );
+    padRingInner.rotation.x = Math.PI / 2;
+    padRingInner.position.y = 0.018;
+    baseGroup.add(padRingInner);
+
+    // 2. Centerpiece: Chewy Vet Care Pet Hospital (Chewy 宠物医院)
+    const clinicGroup = new THREE.Group();
+    clinicGroup.position.set(0, 0.08, 0.12);
+    root.add(clinicGroup);
+
+    const wallMat = this.mat(0xf8fafc, {roughness: 0.45, metalness: 0.05});
+    const chewyBlueMat = this.mat(0x1c49c2, {roughness: 0.30, metalness: 0.25, emissive: 0x1d4ed8, emissiveIntensity: 0.18});
+    const mintMat = this.mat(0x10b981, {roughness: 0.25, metalness: 0.30, emissive: 0x059669, emissiveIntensity: 0.32});
+    const woodMat = this.mat(0xb45309, {roughness: 0.65, metalness: 0.05});
+    const roofMat = this.mat(0x1e293b, {roughness: 0.42, metalness: 0.35});
+    const glassGlowMat = this.mat(0xfef08a, {roughness: 0.15, metalness: 0.15, emissive: 0xf59e0b, emissiveIntensity: 0.42});
+    const lawnMat = this.mat(0x059669, {roughness: 0.85, metalness: 0.02});
+
+    // Clinic Plaza & Green Pet Lawn
+    this.addBox(clinicGroup, 2.25, 0.05, 1.65, 0, 0.025, 0, roofMat);
+    this.addBox(clinicGroup, 0.72, 0.06, 0.45, -0.68, 0.03, 0.56, lawnMat);
+
+    // Main Modern Pet Hospital Building
+    this.addBox(clinicGroup, 1.96, 0.86, 1.08, 0, 0.48, -0.08, wallMat);
+    // Chewy Royal Blue Architectural Fascia Canopy
+    this.addBox(clinicGroup, 2.08, 0.16, 1.24, 0, 0.96, -0.02, chewyBlueMat);
+    // Warm Wood Reception Entry Vestibule
+    this.addBox(clinicGroup, 0.62, 0.62, 0.28, 0, 0.36, 0.48, woodMat);
+    this.addBox(clinicGroup, 0.46, 0.52, 0.04, 0, 0.32, 0.625, glassGlowMat);
+
+    // Panoramic Exam Room Storefront Windows (Left & Right Bays)
+    this.addBox(clinicGroup, 0.54, 0.46, 0.03, -0.62, 0.48, 0.465, glassGlowMat);
+    this.addBox(clinicGroup, 0.54, 0.46, 0.03, 0.62, 0.48, 0.465, glassGlowMat);
+
+    // Rooftop Glowing Vet Care Medical Cross Sign
+    this.addBox(clinicGroup, 0.52, 0.52, 0.12, 0, 1.32, 0.32, roofMat);
+    this.addBox(clinicGroup, 0.32, 0.10, 0.14, 0, 1.32, 0.33, mintMat);
+    this.addBox(clinicGroup, 0.10, 0.32, 0.14, 0, 1.32, 0.33, mintMat);
+
+    // Cute Stylized Puppy Silhouette on Front Lawn
+    const dogBody = this.addBox(clinicGroup, 0.18, 0.10, 0.10, -0.68, 0.12, 0.56, woodMat);
+    dogBody.rotation.y = 0.35;
+    this.addBox(clinicGroup, 0.08, 0.09, 0.08, -0.60, 0.19, 0.59, woodMat);
+
+    // 3. Right Wing: Chewy Rx Pharmacy & Compounding Lab (x = +1.72)
+    const rxGroup = new THREE.Group();
+    rxGroup.position.set(1.72, 0.08, 0.15);
+    root.add(rxGroup);
+
+    const cyanMat = this.mat(0x06b6d4, {roughness: 0.25, metalness: 0.45, emissive: 0x0891b2, emissiveIntensity: 0.28});
+    this.addBox(rxGroup, 0.82, 0.62, 0.72, 0, 0.31, 0, wallMat);
+    this.addBox(rxGroup, 0.86, 0.10, 0.76, 0, 0.66, 0, mintMat);
+    // Glowing Rx Pill Bottle Landmark on Roof
+    this.addCyl(rxGroup, 0.16, 0.16, 0.34, 0, 0.88, 0, cyanMat);
+    this.addCyl(rxGroup, 0.18, 0.18, 0.08, 0, 1.07, 0, wallMat);
+
+    // 4. Left Wing: Iconic Chewy Royal Blue Autoship Delivery Box & Automated Hub (x = -1.72)
+    const boxGroup = new THREE.Group();
+    boxGroup.position.set(-1.72, 0.08, 0.25);
+    boxGroup.rotation.y = 0.25;
+    root.add(boxGroup);
+
+    // Chewy Blue Box
+    this.addBox(boxGroup, 0.84, 0.62, 0.76, 0, 0.31, 0, chewyBlueMat);
+    // Crisp White Packing Tape & Label Strip
+    this.addBox(boxGroup, 0.86, 0.08, 0.14, 0, 0.625, 0, wallMat);
+    this.addBox(boxGroup, 0.34, 0.22, 0.02, 0, 0.36, 0.385, wallMat);
+
+    // 5. Data-flow Tubes & Orbiting Pulses (Autoship -> Vet Care -> Rx Pharmacy)
+    const t1 = this.addTube(root, [[-1.30, 0.36, 0.22], [-0.95, 0.54, 0.20], [-0.55, 0.42, 0.15]], 0.018, 0x38bdf8, 0.78);
+    this.addPulse(root, t1.curve, 0x38bdf8, 0.045, 0.34, 0.0);
+    this.addPulse(root, t1.curve, 0x38bdf8, 0.040, 0.34, 0.5);
+
+    const t2 = this.addTube(root, [[0.65, 0.42, 0.16], [1.05, 0.56, 0.20], [1.40, 0.40, 0.16]], 0.018, 0x10b981, 0.78);
+    this.addPulse(root, t2.curve, 0x10b981, 0.045, 0.30, 0.2);
+    this.addPulse(root, t2.curve, 0x10b981, 0.040, 0.30, 0.7);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:        {theta: 0.34, phi: 1.12, zoom: 1.24},
+      vet_care:    {theta: 0.08, phi: 1.16, zoom: 1.48},
+      pharmacy:    {theta: 0.64, phi: 1.12, zoom: 1.48},
+      autoship:    {theta: -0.64, phi: 1.10, zoom: 1.50},
+      fulfillment: {theta: -2.48, phi: 1.08, zoom: 1.42},
+      peers:       {theta: 2.48, phi: 1.08, zoom: 1.42},
+      finance:     {theta: 0.14, phi: 1.18, zoom: 1.34}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['vet_care','pharmacy'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.max(0, Math.min(0.05, (now - this.lastTime) / 1000));
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      if (item.dy) item.group.position.y = this.explode * item.dy;
+      if (item.dz) item.group.position.z = this.explode * item.dz;
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (((this.phase * p.speed + p.offset) % 1) + 1) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="Meta AI 智能穿戴、社交广告飞轮与超大规模 AI 算力全栈生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#0668E1';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D97757';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('meta_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D97757';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '医疗与药房') return r.source === cid ? '医疗闭环协同 →' : '← 医疗生态支撑';
+    if (r.type === '订阅与广告') return r.source === cid ? '订阅广告驱动 →' : '← 平台流量底座';
+    if (r.type === '履约与供应') return r.source === cid ? '履约与供货 →' : '← 供应链支撑';
+    if (r.type === '行业对标') return r.source === cid ? '赛道竞合对标 →' : '← 行业参照';
+    return '业绩与回购';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'vet_care',    matches:['vet_care','core'],       label:'第 1/4 步 · Chewy Vet Care 宠物医院', desc:'$399.8M 收购 Modern Animal + 冲刺 ~60 家实体诊所'},
+  {gid:'pharmacy',    matches:['pharmacy','peers'],      label:'第 2/4 步 · Rx 处方药与高毛利医疗',  desc:'线上处方+定制复方药房 + SmartPak 协同'},
+  {gid:'autoship',    matches:['autoship','fulfillment'],label:'第 3/4 步 · 84.7% Autoship 订阅飞轮', desc:'订阅同比 +9.4% + Chewy+ 会员 + 站内赞助广告'},
+  {gid:'finance',     matches:['finance'],               label:'第 4/4 步 · $3.38B 营收与 $1.25B 回购',desc:'EBITDA 率 6.8% + FCF $217.4M + 股价大涨 +24.9%'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || 'Chewy 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一座 Chewy Vet Care 宠物医院，串联 $3.38B 季营收、84.7% Autoship 订阅与 $1.25B 回购飞轮';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看宠物医院、Rx 药房、Autoship 订阅或财报`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D Chewy Vet Care 宠物医院与履约模型中定位对应层，并查看核心指标。</p>`;
+  } else {
+    const reportHref = 'CHWY.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">Q3 FY2026 业绩与宠物医疗生态速览</div>
+      <h2>一图看懂 Chewy (CHWY)</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">NYSE: CHWY</span><span class="kpi-val">~$10.4<small>B</small></span><span class="kpi-sub">股价 ~$26.72 · 12/9 +24.9%</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 营收</span><span class="kpi-val">$3.38<small>B</small></span><span class="kpi-sub">+8.3% YoY · 毛利率 30.1%</span></div>
+        <div class="kpi-item"><span class="kpi-label">Autoship 占比</span><span class="kpi-val">84.7<small>%</small></span><span class="kpi-sub">同比 +9.4% · 活跃客 +3.5%</span></div>
+        <div class="kpi-item"><span class="kpi-label">Adj. EBITDA</span><span class="kpi-val">$229.8<small>M</small></span><span class="kpi-sub">利润率 6.8% · FCF $217.4M</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 Chewy (CHWY) Q3 财报与宠物医院详情">
+        <div class="mix-header">
+          <strong>Q3 FY2026 营收结构 · $3.38B</strong>
+          <span>新增回购 $1.25B<em class="mix-report-cue">CHWY ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:84.7%;background:#2563EB" title="Autoship 订阅客户营收 84.7% (+9.4%)"></div>
+          <div class="mix-seg" style="width:15.3%;background:#10B981" title="Non-Autoship 非订阅与医疗/单次购买 15.3%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#2563EB"></i>Autoship 订阅</span><span class="mix-legend-val">84.7% (+9.4%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#10B981"></i>宠物医院 / Rx</span><span class="mix-legend-val">~60 家 + MA 并购</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>活跃客户 / NSPAC</span><span class="mix-legend-val">+3.5% / +2.2%</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F43F5E"></i>Q3 FCF / 回购</span><span class="mix-legend-val">$217.4M / $1.25B</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解 Chewy 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="vet_care" style="--p-color:#10B981">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>Chewy 宠物医院 · 为何重金自营？</strong><span>$399.8M 收购 Modern Animal + 冲刺 ~60 家诊所</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="pharmacy" style="--p-color:#06B6D4">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>Rx 宠物药房 · 如何拉升毛利率？</strong><span>高毛利处方+定制复方药 + SmartPak 协同</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="autoship" style="--p-color:#38BDF8">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>84.7% Autoship · 类 SaaS 飞轮多稳？</strong><span>订阅 +9.4% + Chewy+ 会员 + 站内赞助广告</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="finance" style="--p-color:#F43F5E">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>利润与回购 · $1.25B 回购底气？</strong><span>EBITDA 率 6.8% + FCF +23.7% + 现金 $610.7M</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 CHWY、TSCO、IDXX、ZTS）或关键词（如 宠物医院、Autoship、Rx）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选 Chewy 宠物医院或生态热点，查看 Modern Animal 并购、84.7% Autoship 与 $1.25B 回购';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.groupId || t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 Meta 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>Meta 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new MetaGlassesScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('meta_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

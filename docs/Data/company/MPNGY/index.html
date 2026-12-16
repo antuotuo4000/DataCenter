@@ -1,0 +1,5328 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meituan Atlas · HKEX: 3690 美团即时配送枢纽、90万+低空无人机、Keeta 出海与 Q3 扭亏图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · Meta Infinity Blue + AI Violet ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(217, 119, 87, 0.50);
+
+  --accent: #FFD100;
+  --accent-2: #38BDF8;
+  --accent-3: #10B981;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 87, 0.16);
+  --accent-tint-hover: rgba(217, 119, 87, 0.25);
+
+  --spotlight-color: rgba(217, 119, 87, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(194, 89, 59, 0.38);
+
+  --accent: #D97706;
+  --accent-2: #0284C7;
+  --accent-3: #059669;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(194, 89, 59, 0.10);
+  --accent-tint-hover: rgba(194, 89, 59, 0.16);
+
+  --spotlight-color: rgba(194, 89, 59, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(217, 119, 87, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(217, 119, 87, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(217, 119, 87, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(217, 119, 87, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(217, 119, 87, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(217, 119, 87, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 192px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #D97706);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(217, 119, 87, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(217, 119, 87, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(217, 119, 87, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(217, 119, 87, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  main > * { min-width: 0; max-width: 100%; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+  .mix-header { flex-wrap: wrap; gap: 4px; }
+  .mix-legend { grid-template-columns: 1fr; gap: 6px; }
+  .mix-legend-left, .mix-legend-val { white-space: normal; }
+  .kpi-item { min-width: 0; }
+  .pillar-row { min-width: 0; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">MEITUAN ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 即时零售枢纽、90万+单无人机、Keeta 出海与 Q3 净利转正 RMB 1.85B</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找美团外卖、闪购、无人机、Keeta 或 3690" aria-label="搜索美团即时配送、无人机低空物流、Keeta 与 Q3 财报节点">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的美团即时配送枢纽、无人机机场与闪电仓三维图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / MEITUAN · DELIVERY HUB</span>
+      <span id="configuration-label" class="pane-badge">HKEX: 3690 · ~HK$442.5B</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">枢纽全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">调度正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建美团即时配送枢纽、M-Drone 4L 无人机机场与闪电仓模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选美团配送枢纽或生态热点，查看 Q3 扭亏 RMB 1.85B、90万+无人机订单与补贴退潮</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一座美团即时履约枢纽，串联 RMB 115.56B 季营收、90万+低空无人机与补贴战后利润反转</h1>
+      <p id="network-subtitle">Q3 营收 +21.6% × 核心本地商业 RMB 78.28B × 新业务 +32.9% × Adj. EBITDA ¥4.58B (vs 去年 -¥14.84B)</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>MEITUAN ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {
+    "id": "core",
+    "name": "美团集团中枢",
+    "color": "#FFD100",
+    "anchor": [
+      0,
+      1.5,
+      0
+    ],
+    "hotspotOffset": [
+      -135,
+      -110
+    ],
+    "topics": [
+      "meituan_strategy",
+      "meituan_leadership"
+    ]
+  },
+  {
+    "id": "delivery",
+    "name": "餐饮外卖与超脑",
+    "color": "#F59E0B",
+    "anchor": [
+      0,
+      0.8,
+      0.25
+    ],
+    "hotspotOffset": [
+      -15,
+      -125
+    ],
+    "topics": [
+      "post_subsidy_war",
+      "kitchen_satellite"
+    ]
+  },
+  {
+    "id": "instore_flash",
+    "name": "闪购与到店酒旅",
+    "color": "#10B981",
+    "anchor": [
+      1.72,
+      0.62,
+      0.15
+    ],
+    "hotspotOffset": [
+      150,
+      -75
+    ],
+    "topics": [
+      "instashopping_boom",
+      "instore_hotel_margin"
+    ]
+  },
+  {
+    "id": "drones_tech",
+    "name": "无人机低空物流",
+    "color": "#38BDF8",
+    "anchor": [
+      -1.72,
+      0.62,
+      0.2
+    ],
+    "hotspotOffset": [
+      -155,
+      50
+    ],
+    "topics": [
+      "drone_900k_scale",
+      "drone_cost_230"
+    ]
+  },
+  {
+    "id": "new_biz",
+    "name": "新业务与 Keeta",
+    "color": "#A855F7",
+    "anchor": [
+      -0.85,
+      0.25,
+      -0.55
+    ],
+    "hotspotOffset": [
+      -145,
+      -25
+    ],
+    "topics": [
+      "keeta_roi_pivot",
+      "new_biz_37b"
+    ]
+  },
+  {
+    "id": "peers",
+    "name": "外卖三强与本地生活",
+    "color": "#EC4899",
+    "anchor": [
+      1.15,
+      0.28,
+      -0.55
+    ],
+    "hotspotOffset": [
+      145,
+      65
+    ],
+    "topics": [
+      "three_way_war",
+      "douyin_global_peers"
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Q3 扭亏与估值",
+    "color": "#F43F5E",
+    "anchor": [
+      0,
+      -0.05,
+      1.05
+    ],
+    "hotspotOffset": [
+      20,
+      125
+    ],
+    "topics": [
+      "q3_profit_swing",
+      "valuation_3690"
+    ]
+  }
+];
+
+const TOPICS = {
+  "meituan_strategy": {
+    "name": "零售+科技双轮战略",
+    "groupId": "core",
+    "title": "美团：穿越 2025 补贴大战，以“地面即时配送 + 低空无人机 + 出海”重塑利润引擎",
+    "summary": "Q3 2026 总营收 RMB 115.56B (+21.6% YoY)，销售费用大降约 20%，推动经调整净利润成功转正至 RMB 1.85B。",
+    "labels": [
+      {
+        "text": "美团即时履约中枢",
+        "point": [
+          0,
+          1.5,
+          0.15
+        ]
+      },
+      {
+        "text": "Q3 营收 ¥115.56B (+21.6%)",
+        "point": [
+          0.65,
+          1.1,
+          0.35
+        ]
+      }
+    ]
+  },
+  "meituan_leadership": {
+    "name": "王兴与王莆中核心班底",
+    "groupId": "core",
+    "title": "王兴掌舵“零售+科技”长期愿景 + 王莆中统领核心本地商业打赢补贴防守战",
+    "summary": "王兴九年重注低空无人机终于迎来 90 万+单商业化爆发；核心本地商业整合到店与到家后协同效率显著提升。",
+    "labels": [
+      {
+        "text": "创始人 / CEO 王兴",
+        "point": [
+          -0.35,
+          1.25,
+          0.25
+        ]
+      },
+      {
+        "text": "核心本地商业 王莆中",
+        "point": [
+          0.45,
+          1.15,
+          -0.25
+        ]
+      }
+    ]
+  },
+  "post_subsidy_war": {
+    "name": "补贴退潮与单均盈利",
+    "groupId": "delivery",
+    "title": "2026 补贴大战降温：美团销售费用骤降 ~20%，外卖单均经济模型（UE）持续修复",
+    "summary": "经历 2025 年阿里（淘宝闪购）与京东外卖的百亿补贴冲击后，行业逐步回归理性，美团稳住核心份额并修复利润率。",
+    "labels": [
+      {
+        "text": "超脑实时调度中心",
+        "point": [
+          0,
+          0.98,
+          0.35
+        ]
+      },
+      {
+        "text": "营销费用大降 ~20%",
+        "point": [
+          -0.45,
+          0.72,
+          0.55
+        ]
+      }
+    ]
+  },
+  "kitchen_satellite": {
+    "name": "拼好饭与“大后厨”战略",
+    "groupId": "delivery",
+    "title": "战火转向上游：拼好饭下沉刚需 + 品牌卫星店深入餐饮“大后厨”供应链",
+    "summary": "2026 年末美团、阿里、京东纷纷将重心从补贴拉新转向改造餐饮供给端，提升标准化出餐与骑手取餐效率。",
+    "labels": [
+      {
+        "text": "拼好饭 & 品牌卫星店",
+        "point": [
+          0.55,
+          0.65,
+          0.45
+        ]
+      },
+      {
+        "text": "百万级骑手履约网",
+        "point": [
+          -0.55,
+          0.38,
+          0.55
+        ]
+      }
+    ]
+  },
+  "instashopping_boom": {
+    "name": "美团闪购与闪电仓",
+    "groupId": "instore_flash",
+    "title": "美团闪购：30 分钟“万物到家”加速替代传统远场电商，闪电仓渗透数码/美妆/百货",
+    "summary": "高客单非餐品类持续放量，配合小象超市前置仓与美团买药 24h 履约，成为核心本地商业重要增量。",
+    "labels": [
+      {
+        "text": "闪电仓 & 小象超市",
+        "point": [
+          1.72,
+          0.98,
+          0.15
+        ]
+      },
+      {
+        "text": "30 分钟万物到家",
+        "point": [
+          1.72,
+          0.55,
+          0.48
+        ]
+      }
+    ]
+  },
+  "instore_hotel_margin": {
+    "name": "到店酒旅利润压舱石",
+    "groupId": "instore_flash",
+    "title": "到店餐饮、综合服务与高星酒旅持续贡献高经营利润，对冲外卖补贴波动",
+    "summary": "核心本地商业 Q3 贡献 RMB 78.28B 营收；到店业务与抖音本地生活形成稳态双寡头竞争格局。",
+    "labels": [
+      {
+        "text": "到店酒旅高毛利盘",
+        "point": [
+          1.55,
+          0.52,
+          -0.35
+        ]
+      },
+      {
+        "text": "核心本地商业 ¥78.28B",
+        "point": [
+          1.25,
+          0.28,
+          0.35
+        ]
+      }
+    ]
+  },
+  "drone_900k_scale": {
+    "name": "90万+单全球第二",
+    "groupId": "drones_tech",
+    "title": "九年磨一剑：美团无人机商业化订单突破 90 万单，跃居全球第二（仅次于 Zipline）",
+    "summary": "在阿里收缩无人机试点的背景下，美团依托深圳/一线城市常态化航线与夜间配送许可，抢占城市低空物流十年增量。",
+    "labels": [
+      {
+        "text": "M-Drone 4L 无人机机场",
+        "point": [
+          -1.72,
+          0.95,
+          0.25
+        ]
+      },
+      {
+        "text": "90 万+ 订单全球第二",
+        "point": [
+          -1.72,
+          0.45,
+          0.65
+        ]
+      }
+    ]
+  },
+  "drone_cost_230": {
+    "name": "单均成本降至 ¥2.3",
+    "groupId": "drones_tech",
+    "title": "M-Drone 4L 载重 4.5kg/航程 20km + M-DaaS 3 调度：单均运营成本压降至 ~RMB 2.3",
+    "summary": "对比同场景人工骑手 RMB 6–8 配送成本，无人机不仅成本腰斩，更将 3–5 公里配送时间从 30–45 分钟压缩至 15 分钟。",
+    "labels": [
+      {
+        "text": "单均成本 ~¥2.3 (vs 骑手 ¥6-8)",
+        "point": [
+          -1.62,
+          0.65,
+          -0.35
+        ]
+      },
+      {
+        "text": "15 分钟 3-5km 极速达",
+        "point": [
+          -1.35,
+          0.32,
+          0.45
+        ]
+      }
+    ]
+  },
+  "keeta_roi_pivot": {
+    "name": "Keeta 全球出海转向 ROI",
+    "groupId": "new_biz",
+    "title": "Keeta 立足香港、拓展中东与拉美，2026 年末明确从激进扩张转向 ROI 纪律",
+    "summary": "管理层指引 Keeta 运营优化与明年 AI 资本开支回落，有望持续收窄新业务亏损并释放集团自由现金流。",
+    "labels": [
+      {
+        "text": "Keeta 国际外卖出海",
+        "point": [
+          -0.85,
+          0.42,
+          -0.55
+        ]
+      },
+      {
+        "text": "全面转向 ROI 考核",
+        "point": [
+          -0.35,
+          0.25,
+          -0.75
+        ]
+      }
+    ]
+  },
+  "new_biz_37b": {
+    "name": "新业务营收 +32.9% 至 37.3B",
+    "groupId": "new_biz",
+    "title": "新业务 Q3 营收大增 32.9% 至 RMB 37.27B（占总营收 32.3%），增速领跑集团",
+    "summary": "由小象超市、快驴餐饮供应链、Keeta 海外外卖及无人机协同拉动，规模效应正快速摊薄固定成本。",
+    "labels": [
+      {
+        "text": "新业务 ¥37.27B (+32.9%)",
+        "point": [
+          -0.85,
+          0.28,
+          -0.15
+        ]
+      },
+      {
+        "text": "小象超市 & 快驴 B2B",
+        "point": [
+          -1.15,
+          0.48,
+          -0.45
+        ]
+      }
+    ]
+  },
+  "three_way_war": {
+    "name": "后外卖大战三强格局",
+    "groupId": "peers",
+    "title": "2025 外卖大战复盘：淘宝闪购 (44.5%) vs 美团 (44.1%) vs 京东 (11.4%)",
+    "summary": "2025 年补贴混战一度腰斩美团利润，但 2026 年补贴退潮后美团率先实现 Q3 利润反转，验证极致履约壁垒。",
+    "labels": [
+      {
+        "text": "淘宝闪购 / 京东外卖",
+        "point": [
+          1.15,
+          0.55,
+          -0.55
+        ]
+      },
+      {
+        "text": "美团极速履约守住基本盘",
+        "point": [
+          1.35,
+          0.25,
+          -0.15
+        ]
+      }
+    ]
+  },
+  "douyin_global_peers": {
+    "name": "抖音本地生活 & 海外对手",
+    "groupId": "peers",
+    "title": "国内到店直面抖音内容核销，海外 Keeta 对垒 Uber Eats / Deliveroo / iFood",
+    "summary": "美团以“货架式精准搜索+确定性履约”与抖音兴趣种草形成稳态制衡，并在海外复制中国即时配送效率。",
+    "labels": [
+      {
+        "text": "抖音本地生活 / Uber Eats",
+        "point": [
+          0.95,
+          0.35,
+          -0.75
+        ]
+      },
+      {
+        "text": "确定性履约护城河",
+        "point": [
+          0.55,
+          0.25,
+          -0.55
+        ]
+      }
+    ]
+  },
+  "q3_profit_swing": {
+    "name": "Q3 Adj. EBITDA 暴增扭亏",
+    "groupId": "finance",
+    "title": "业绩大反转：Q3 Adj. EBITDA 达 RMB 4.58B（去年同期 -14.84B），经调整净利 ¥1.85B",
+    "summary": "总营收 RMB 115.56B (+21.6%)，经调整净利润与净利润双双转正，证明无需恶性补贴仍可保持 20%+ 营收增速。",
+    "labels": [
+      {
+        "text": "Adj. 净利转正 ¥1.85B",
+        "point": [
+          -0.35,
+          0.15,
+          0.95
+        ]
+      },
+      {
+        "text": "EBITDA +4.58B vs 去年 -14.84B",
+        "point": [
+          0.45,
+          0.18,
+          0.95
+        ]
+      }
+    ]
+  },
+  "valuation_3690": {
+    "name": "HK$71.70 与 11.7x 估值修复",
+    "groupId": "finance",
+    "title": "股价 HK$71.70（市值 ~HK$442.5B / $55.5B），正常化 P/E ~11.7x，P/S 仅 ~1.02x",
+    "summary": "Q3 业绩后股价单日大涨逾 6%；后续核心看点在于 Q4 外卖 UE 持续改善、Keeta 减亏及 AI 季度费用（~¥2B）收敛。",
+    "labels": [
+      {
+        "text": "HK$71.70 · P/S 仅 1.02x",
+        "point": [
+          0,
+          0.08,
+          1.15
+        ]
+      },
+      {
+        "text": "Q3 财报后大涨 +6%",
+        "point": [
+          0.55,
+          0.28,
+          0.85
+        ]
+      }
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    "id": "meituan_hq",
+    "name": "美团 (Meituan · HKEX: 3690)",
+    "groupId": "core",
+    "topics": [
+      "meituan_strategy",
+      "meituan_leadership"
+    ],
+    "abbr": "3690",
+    "hq": "Beijing, China",
+    "capabilityLabels": [
+      "中国本地生活龙头",
+      "HKEX: 3690"
+    ],
+    "products": [
+      "美团外卖",
+      "美团闪购",
+      "到店酒旅",
+      "Keeta & 无人机"
+    ],
+    "listed": true,
+    "exchange": "HKEX",
+    "ticker": "3690",
+    "country": "中国",
+    "one": "中国领先的“零售+科技”生活服务平台，2026 Q3 营收 RMB 115.56B (+21.6%)，市值约 HK$442.5B ($55.5B)。",
+    "route": "2026 Q3 走出 2025 外卖补贴大战阴霾，实现净利润与经调整净利（RMB 1.85B）双双转正。",
+    "metric": "市值 ~HK$442.5B | Q3 营收 ¥115.56B"
+  },
+  {
+    "id": "wang_xing",
+    "name": "王兴 & 穆荣均 (创始人 / 联席实控人)",
+    "groupId": "core",
+    "topics": [
+      "meituan_leadership",
+      "drone_900k_scale"
+    ],
+    "abbr": "王兴",
+    "hq": "Beijing, China",
+    "capabilityLabels": [
+      "不同投票权受益人",
+      "9 年长跑无人机"
+    ],
+    "products": [
+      "“零售+科技”战略",
+      "低空无人机重注",
+      "全球化 Keeta"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "美团创始人兼 CEO 王兴历经九年“无边界”投入，在 2026 年收获低空无人机 90 万+单商业化硕果。",
+    "route": "在 2026 年补贴战降温后，明确推动 Keeta 转向 ROI 导向并优化明年 AI 资本开支。",
+    "metric": "9 年坚持无人机 | 转向 ROI 纪律"
+  },
+  {
+    "id": "wang_puzhong",
+    "name": "王莆中 (核心本地商业 CEO)",
+    "groupId": "core",
+    "topics": [
+      "meituan_leadership",
+      "post_subsidy_war"
+    ],
+    "abbr": "王莆",
+    "hq": "Beijing, China",
+    "capabilityLabels": [
+      "统领到家+到店",
+      "打赢防守反击战"
+    ],
+    "products": [
+      "外卖与闪购协同",
+      "拼好饭下沉",
+      "品牌卫星店"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "自美团整合核心本地商业板块后，王莆中统筹外卖、闪购与到店酒旅协同，在 2025–2026 补贴大战中守住基本盘。",
+    "route": "推动营销费用收敛 20% 的同时维持生态粘性，使 Q3 核心本地商业营收稳居 RMB 78.28B。",
+    "metric": "统领 ¥78.28B 核心本地商业"
+  },
+  {
+    "id": "food_delivery",
+    "name": "美团外卖核心基本盘",
+    "groupId": "delivery",
+    "topics": [
+      "post_subsidy_war"
+    ],
+    "abbr": "外卖",
+    "hq": "China Nationwide",
+    "capabilityLabels": [
+      "高确定性履约",
+      "UE 持续修复"
+    ],
+    "products": [
+      "正餐即时配送",
+      "神抢手爆品",
+      "企事业单位团餐"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "美团流量与现金流压舱石；经历 2025 补贴大战一度被阿里分流后，2026 年随补贴退潮重新修复单均盈利。",
+    "route": "依靠全行业最深厚的商户供给与 30 分钟准时达心智，维持高客单用户留存。",
+    "metric": "补贴退潮 | 单均经济模型持续修复"
+  },
+  {
+    "id": "super_brain",
+    "name": "“超脑”实时智能调度系统",
+    "groupId": "delivery",
+    "topics": [
+      "post_subsidy_war",
+      "drone_cost_230"
+    ],
+    "abbr": "超脑",
+    "hq": "Meituan Tech Core",
+    "capabilityLabels": [
+      "亿级路径规划",
+      "毫秒级动态派单"
+    ],
+    "products": [
+      "骑手多单合派算法",
+      "ETA 精准预估",
+      "天气/路况动态调价"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "每日处理数千万笔即时配送订单的调度大脑，通过动态合单与路径优化把人工配送边际成本压到极致。",
+    "route": "与低空无人机 M-DaaS 3 调度系统协同，实现“天网+地网”混合最优派单。",
+    "metric": "天网+地网融合调度核心"
+  },
+  {
+    "id": "pinhaofan_sat",
+    "name": "拼好饭 & 品牌卫星店 (“大后厨”)",
+    "groupId": "delivery",
+    "topics": [
+      "kitchen_satellite"
+    ],
+    "abbr": "拼饭",
+    "hq": "China Industrial Kitchen",
+    "capabilityLabels": [
+      "极致性价比刚需",
+      "深入餐饮供应链"
+    ],
+    "products": [
+      "拼好饭爆品拼单",
+      "品牌纯外卖卫星店",
+      "标准化中央厨房"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "以“拼好饭”承接下沉市场高性价比刚需，同时联合头部餐饮品牌开设“纯外卖卫星店”降低门店租金。",
+    "route": "外卖大战后，美团、阿里、京东不约而同切入餐饮“大后厨”改造，锁定长期优质供给。",
+    "metric": "下沉刚需 + 餐饮大后厨改造"
+  },
+  {
+    "id": "rider_network",
+    "name": "千万级骑手地网运力生态",
+    "groupId": "delivery",
+    "topics": [
+      "post_subsidy_war"
+    ],
+    "abbr": "骑手",
+    "hq": "2,800+ 县市",
+    "capabilityLabels": [
+      "地面履约基本盘",
+      "专送/众包弹性调度"
+    ],
+    "products": [
+      "美团专送运力",
+      "美团众包",
+      "骑手社保与权益保障"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "遍布全国数千个县市的庞大骑手地网，是美团抵御纯电商平台跨界进攻最深厚的物理护城河。",
+    "route": "同场景人工配送成本约 RMB 6–8/单，未来正与低空无人机形成“长距离干线无人机+末梢骑手”接驳。",
+    "metric": "地面基本盘 | 人机协同接驳"
+  },
+  {
+    "id": "meituan_instashop",
+    "name": "美团闪购 & 闪电仓 (万物到家)",
+    "groupId": "instore_flash",
+    "topics": [
+      "instashopping_boom"
+    ],
+    "abbr": "闪购",
+    "hq": "China Nationwide",
+    "capabilityLabels": [
+      "30 分钟万物到家",
+      "非餐高客单引擎"
+    ],
+    "products": [
+      "3C 数码/美妆闪购",
+      "24h 便利店闪电仓",
+      "母婴/宠物即时达"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "将外卖骑手与前置“闪电仓”结合，实现手机数码、日百美妆 30 分钟送达，直接切入传统电商腹地。",
+    "route": "高客单非餐订单显著提升骑手单均毛利与平台广告货币化率。",
+    "metric": "即时零售高速引擎 | 替代远场电商"
+  },
+  {
+    "id": "instore_dining",
+    "name": "到店餐饮与综合生活服务",
+    "groupId": "instore_flash",
+    "topics": [
+      "instore_hotel_margin"
+    ],
+    "abbr": "到店",
+    "hq": "大众点评 & 美团 App",
+    "capabilityLabels": [
+      "高经营利润率支柱",
+      "特价团购+直播"
+    ],
+    "products": [
+      "大众点评必吃榜",
+      "神券节/特价团购",
+      "丽人/休闲娱乐核销"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "依托大众点评真实评价体系与到店团购核销，是核心本地商业板块中利润率最丰厚的“现金奶牛”。",
+    "route": "通过特价团购与神券联动有效抵御抖音本地生活分流，维持稳健核销率。",
+    "metric": "核心本地商业高毛利压舱石"
+  },
+  {
+    "id": "hotel_travel",
+    "name": "美团酒旅 (高星酒店 & 民宿)",
+    "groupId": "instore_flash",
+    "topics": [
+      "instore_hotel_margin"
+    ],
+    "abbr": "酒旅",
+    "hq": "China & Outbound",
+    "capabilityLabels": [
+      "高星突破 + 本地流量",
+      "餐饮+住宿交叉变现"
+    ],
+    "products": [
+      "高星酒店套餐",
+      "本地周边游/门票",
+      "黑钻会员权益"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "把高频外卖与到店吃喝用户低成本转化为本地及异地酒店预订客户，持续提升高星酒店占比。",
+    "route": "在商旅与本地周末微度假场景中，与携程形成差异化互补竞争。",
+    "metric": "高频带低频交叉变现"
+  },
+  {
+    "id": "xiaoxiang_super",
+    "name": "小象超市 (原美团买菜)",
+    "groupId": "instore_flash",
+    "topics": [
+      "instashopping_boom",
+      "new_biz_37b"
+    ],
+    "abbr": "小象",
+    "hq": "一线及新一线城市",
+    "capabilityLabels": [
+      "自营前置仓龙头",
+      "新业务核心驱动"
+    ],
+    "products": [
+      "30 分钟生鲜日百",
+      "象大厨自有品牌",
+      "冷链前置仓网"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "自营前置仓即时超市，2026 年在核心一二线城市持续扩仓与提升自有品牌占比，带动新业务营收 +32.9%。",
+    "route": "凭借高密度站点与精细化损耗控制，在一线生鲜即时零售市场建立品质心智。",
+    "metric": "拉动新业务 +32.9% 核心引擎"
+  },
+  {
+    "id": "meituan_medicine",
+    "name": "美团买药 (24h 即时健康)",
+    "groupId": "instore_flash",
+    "topics": [
+      "instashopping_boom"
+    ],
+    "abbr": "买药",
+    "hq": "China Nationwide",
+    "capabilityLabels": [
+      "24 小时急用送药",
+      "在线问诊+医保联动"
+    ],
+    "products": [
+      "OTC 急用药配送",
+      "在线图文问诊",
+      "家庭常备健康器械"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "精准切中夜间及突发用药刚需，连接全国数十万家线下药房，实现平均 30 分钟送药上门。",
+    "route": "高毛利与强刚需属性使其成为美团闪购生态中最具粘性的垂直品类之一。",
+    "metric": "24h 急药刚需 | 高粘性高毛利"
+  },
+  {
+    "id": "meituan_drones",
+    "name": "美团无人机 (商业化破 90 万单)",
+    "groupId": "drones_tech",
+    "topics": [
+      "drone_900k_scale"
+    ],
+    "abbr": "无人",
+    "hq": "Shenzhen / Shanghai / Beijing",
+    "capabilityLabels": [
+      "累计 90 万+ 订单",
+      "全球第二大低空物流"
+    ],
+    "products": [
+      "深圳/北上商圈航线",
+      "景区与高校即时达",
+      "夜间低空配送许可"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "2026 年 5 月披露美团无人机商业化订单已突破 90 万单，稳居全球第二（仅次于美国 Zipline 的 200 万单）。",
+    "route": "获批夜间配送许可后，单站点夜间峰值达 423 单（白天 303 单），成为未来十年城市低空增量战场。",
+    "metric": "90 万+ 订单 | 全球第二"
+  },
+  {
+    "id": "mdrone_4l",
+    "name": "M-Drone 4L & M-DaaS 3 调度云",
+    "groupId": "drones_tech",
+    "topics": [
+      "drone_cost_230"
+    ],
+    "abbr": "4L机",
+    "hq": "Meituan Drone R&D",
+    "capabilityLabels": [
+      "单均成本 ~¥2.3",
+      "15 分钟 3-5km 极速达"
+    ],
+    "products": [
+      "M-Drone 4L (4.5kg/20km)",
+      "M-DaaS 3 (100ms 调度)",
+      "全天候智能起降机场"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "第四代轻量化 M-Drone 4L 载重 4.5kg、航程 20km，配合 100 毫秒响应的 M-DaaS 3 云端调度系统。",
+    "route": "无人机单均综合成本已压降至约 RMB 2.3（年降 40%–50%），大幅低于人工骑手的 RMB 6–8。",
+    "metric": "成本 ~¥2.3/单 | 15 分钟送达"
+  },
+  {
+    "id": "auto_delivery",
+    "name": "自动配送车 & 无人微仓",
+    "groupId": "drones_tech",
+    "topics": [
+      "drone_900k_scale"
+    ],
+    "abbr": "无人车",
+    "hq": "Beijing / Shenzhen",
+    "capabilityLabels": [
+      "园区/公开道路L4",
+      "大件商超接驳"
+    ],
+    "products": [
+      "魔袋无人配送车",
+      "智能取餐柜",
+      "商超生鲜大件配送"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "承担大学校园、封闭园区及小象超市大重量生鲜订单的自动化地面配送，与无人机形成空地互补。",
+    "route": "缓解高峰期极端天气运力短缺，提升校园及大型社区末梢交付稳定性。",
+    "metric": "空地协同 | 大件商超补位"
+  },
+  {
+    "id": "ai_opex_model",
+    "name": "美团大模型 & AI 智能运营",
+    "groupId": "drones_tech",
+    "topics": [
+      "drone_cost_230",
+      "valuation_3690"
+    ],
+    "abbr": "AI",
+    "hq": "Meituan AI Lab",
+    "capabilityLabels": [
+      "季度 AI 费用 ~¥2B",
+      "明年 CapEx 望回落"
+    ],
+    "products": [
+      "商户智能客服/营销",
+      "骑手语音交互助手",
+      "低空视觉避障算法"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "将 AI 大模型深度嵌入商户端菜单优化、外卖智能搜索与无人机空域感知，目前季度 AI OpEx 约 RMB 2B。",
+    "route": "管理层在 Q3 业绩会表示明年 AI 资本开支可能有所回落，聚焦已验证 ROI 的核心场景。",
+    "metric": "AI 赋能调度 | 明年 CapEx 望降"
+  },
+  {
+    "id": "new_biz_37b",
+    "name": "新业务板块 (Q3 ¥37.27B, +32.9%)",
+    "groupId": "new_biz",
+    "topics": [
+      "new_biz_37b"
+    ],
+    "abbr": "新业",
+    "hq": "Meituan New Initiatives",
+    "capabilityLabels": [
+      "占总营收 32.3%",
+      "同比大增 +32.9%"
+    ],
+    "products": [
+      "小象超市",
+      "Keeta 海外",
+      "快驴进货 B2B"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国 / 全球",
+    "one": "Q3 2026 新业务收入同比飙升 32.9% 至 RMB 37.27B，成为美团增速最快的营收增长极。",
+    "route": "随着前置仓密度提升与 Keeta 转向精细化运营，新业务正成为集团未来利润接力棒。",
+    "metric": "Q3 营收 ¥37.27B (+32.9%)"
+  },
+  {
+    "id": "keeta_overseas",
+    "name": "Keeta (香港 / 中东 / 拉美出海)",
+    "groupId": "new_biz",
+    "topics": [
+      "keeta_roi_pivot"
+    ],
+    "abbr": "Keeta",
+    "hq": "HK / Saudi Arabia / Brazil",
+    "capabilityLabels": [
+      "全球化第二曲线",
+      "转向 ROI 纪律"
+    ],
+    "products": [
+      "香港第一大外卖",
+      "沙特利雅得/海湾市场",
+      "拉美/巴西拓展"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "海外",
+    "one": "凭借在香港快速登顶的经验，Keeta 2025–2026 年进军沙特等中东及拉美市场，将中国超脑调度输出全球。",
+    "route": "2026 年 Q3 管理层明确 Keeta 正从早期补贴扩城转向 ROI（投资回报率）主导，严控海外烧钱。",
+    "metric": "香港/中东/拉美 | 转向 ROI 考核"
+  },
+  {
+    "id": "kuailv_b2b",
+    "name": "快驴进货 (餐饮 B2B 供应链)",
+    "groupId": "new_biz",
+    "topics": [
+      "new_biz_37b",
+      "kitchen_satellite"
+    ],
+    "abbr": "快驴",
+    "hq": "China Nationwide",
+    "capabilityLabels": [
+      "百万餐饮商户后勤",
+      "食材/包材一站采"
+    ],
+    "products": [
+      "米面粮油直采",
+      "外卖环保餐盒",
+      "半成品预制菜"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "服务美团平台百万中小餐饮商家的 B2B 食材与包材供应链平台，天然绑定外卖商户复购。",
+    "route": "在外卖大战转向“大后厨”供应链竞争的背景下，快驴的源头集采议价权价值凸显。",
+    "metric": "餐饮 B2B 底座 | 绑定商户生态"
+  },
+  {
+    "id": "power_bike_biz",
+    "name": "美团单车 & 充电宝线下入口",
+    "groupId": "new_biz",
+    "topics": [
+      "new_biz_37b"
+    ],
+    "abbr": "单车",
+    "hq": "China Nationwide",
+    "capabilityLabels": [
+      "高频线下获客",
+      "已实现现金流自洽"
+    ],
+    "products": [
+      "美团共享单车/电单车",
+      "美团共享充电宝",
+      "骑行月卡引流"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "作为高频低客单的线下流量入口，美团单车与充电宝持续为美团 App 输送极低成本的日活与支付习惯。",
+    "route": "折旧周期优化与精细化运维后，已摆脱早期无底洞烧钱阶段，成为稳定流量抓手。",
+    "metric": "高频线下引流 | 运营现金流稳健"
+  },
+  {
+    "id": "baba_eleme",
+    "name": "阿里巴巴 (淘宝闪购 / 饿了么)",
+    "groupId": "peers",
+    "topics": [
+      "three_way_war"
+    ],
+    "abbr": "BABA",
+    "hq": "Hangzhou / Shanghai",
+    "capabilityLabels": [
+      "NYSE: BABA",
+      "手淘+饿了么协同"
+    ],
+    "products": [
+      "淘宝闪购 (Flash Buy)",
+      "饿了么即时配送",
+      "高德本地生活"
+    ],
+    "listed": true,
+    "exchange": "NYSE",
+    "ticker": "BABA",
+    "country": "中国",
+    "one": "2025 年阿里将饿了么深度接入淘宝 App 推出“淘宝闪购”，一度推动份额升至 ~44.5%，成为美团最强对手。",
+    "route": "阿里凭借电商与云利润输血外卖，但在低空无人机领域选择战略收缩，美团则趁势建立 90 万单壁垒。",
+    "metric": "淘宝闪购整合 | 放弃无人机竞逐"
+  },
+  {
+    "id": "jd_takeaway",
+    "name": "京东外卖 (JD Takeaway)",
+    "groupId": "peers",
+    "topics": [
+      "three_way_war"
+    ],
+    "abbr": "JD",
+    "hq": "Beijing, China",
+    "capabilityLabels": [
+      "NASDAQ: JD",
+      "百亿补贴切入 ~11%"
+    ],
+    "products": [
+      "京东秒送 / 外卖",
+      "自营全职骑手",
+      "品质堂食餐厅"
+    ],
+    "listed": true,
+    "exchange": "NASDAQ",
+    "ticker": "JD",
+    "country": "中国",
+    "one": "2025 年斥重金以全职骑手与免佣策略强攻外卖市场，抢下约 10%–11.4% 份额后于 2026 年转向聚焦餐饮供应链。",
+    "route": "证明重资产切入高频餐饮外卖的边际成本高企，美团借 2026 补贴退潮迅速修复利润。",
+    "metric": "抢占 ~11% 份额 | 转向餐饮大后厨"
+  },
+  {
+    "id": "douyin_local",
+    "name": "抖音本地生活 (ByteDance)",
+    "groupId": "peers",
+    "topics": [
+      "douyin_global_peers"
+    ],
+    "abbr": "抖音",
+    "hq": "Beijing / Shanghai",
+    "capabilityLabels": [
+      "短视频/直播核销",
+      "到店强竞争者"
+    ],
+    "products": [
+      "抖音团购券",
+      "达人探店直播",
+      "酒旅预售套餐"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "中国",
+    "one": "在到店餐饮与酒旅板块与美团展开激烈竞争，擅长通过短视频内容激发冲动消费与品牌造节。",
+    "route": "美团则依靠“主动搜索刚需 + 高核销率”与抖音形成“人找店 vs 店找人”双寡头平衡。",
+    "metric": "到店双寡头 | 核销率美团占优"
+  },
+  {
+    "id": "didi_uber",
+    "name": "Uber Eats / Deliveroo / iFood (出海对标)",
+    "groupId": "peers",
+    "topics": [
+      "douyin_global_peers",
+      "keeta_roi_pivot"
+    ],
+    "abbr": "UBER",
+    "hq": "Global Food Delivery",
+    "capabilityLabels": [
+      "海外成熟外卖平台",
+      "Keeta 直接竞逐"
+    ],
+    "products": [
+      "Uber Eats (欧美/拉美)",
+      "HungerStation (沙特)",
+      "iFood (巴西)"
+    ],
+    "listed": true,
+    "exchange": "NYSE",
+    "ticker": "UBER",
+    "country": "美国 / 全球",
+    "one": "Keeta 在中东（对垒 Jahez/HungerStation）与拉美（对垒 iFood/Uber）面临本土巨头阻击，海外配送人力成本远高于国内。",
+    "route": "Keeta 正将重心从烧钱补贴转向精细化单均盈利（ROI），避免无限拉长海外亏损周期。",
+    "metric": "海外本土巨头阻击 | Keeta 严控 ROI"
+  },
+  {
+    "id": "q3_rev_115b",
+    "name": "Q3 2026 总营收 RMB 115.56B (+21.6%)",
+    "groupId": "finance",
+    "topics": [
+      "q3_profit_swing"
+    ],
+    "abbr": "115B",
+    "hq": "Q3 Ended Sep 30, 2026",
+    "capabilityLabels": [
+      "同比大增 +21.6%",
+      "营销费用大降 ~20%"
+    ],
+    "products": [
+      "核心本地商业 ¥78.28B",
+      "新业务 ¥37.27B (+32.9%)"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "财报指标",
+    "one": "Q3 2026 总营收达 RMB 115.56B (+21.6% YoY)，证明退回补贴战并没有牺牲集团的 20%+ 营收高增长。",
+    "route": "销售与营销费用同比下降约 20%，营收增长与费用收敛形成强烈剪刀差。",
+    "metric": "Q3 营收 ¥115.56B (+21.6%)"
+  },
+  {
+    "id": "clc_78b",
+    "name": "核心本地商业 RMB 78.28B (占 67.7%)",
+    "groupId": "finance",
+    "topics": [
+      "q3_profit_swing",
+      "instore_hotel_margin"
+    ],
+    "abbr": "78B",
+    "hq": "Core Local Commerce",
+    "capabilityLabels": [
+      "占总营收 67.7%",
+      "外卖 UE 持续改善"
+    ],
+    "products": [
+      "餐饮外卖",
+      "美团闪购",
+      "到店餐饮与酒旅"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "财报指标",
+    "one": "核心本地商业 Q3 贡献 RMB 78.28B 营收，在外卖补贴退坡后经营利润率显著修复。",
+    "route": "闪购高客单放量与到店酒旅稳健盈利，持续为集团整体造血。",
+    "metric": "核心本地商业 ¥78.28B (67.7%)"
+  },
+  {
+    "id": "profit_turnaround",
+    "name": "经调整净利润转正 RMB 1.85B",
+    "groupId": "finance",
+    "topics": [
+      "q3_profit_swing"
+    ],
+    "abbr": "1.85B",
+    "hq": "Q3 2026 Turnaround",
+    "capabilityLabels": [
+      "净利/经调整双转正",
+      "走出补贴泥潭"
+    ],
+    "products": [
+      "Non-IFRS 净利 ¥1.85B",
+      "IFRS 净利润转正"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "财报指标",
+    "one": "2026 Q3 美团经调整净利润达 RMB 1.85B，IFRS 净利润亦同步扭亏为盈，彻底扭转去年补贴大战亏损局面。",
+    "route": "业绩公布后市场视其为“补贴战拐点确认”，而非一次性盈利超预期。",
+    "metric": "Adj. 净利 ¥1.85B | 双双转正"
+  },
+  {
+    "id": "ebitda_swing",
+    "name": "Adj. EBITDA RMB 4.58B (vs -14.84B)",
+    "groupId": "finance",
+    "topics": [
+      "q3_profit_swing"
+    ],
+    "abbr": "4.58B",
+    "hq": "EBITDA YoY Swing",
+    "capabilityLabels": [
+      "同比巨幅改善 +19.4B",
+      "经营现金流回血"
+    ],
+    "products": [
+      "Q3 2026 +RMB 4.58B",
+      "Q3 2025 -RMB 14.84B"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "财报指标",
+    "one": "Q3 经调整 EBITDA 录得正 RMB 4.58B，较去年同期 RMB -14.84B 亏损大幅改善超 RMB 194 亿。",
+    "route": "若 Q4 外卖单均利润率持续提升且明年 AI CapEx 回落，盈利弹性将进一步释放。",
+    "metric": "Adj. EBITDA +¥4.58B (大幅反转)"
+  },
+  {
+    "id": "valuation_3690",
+    "name": "股价 HK$71.70 (P/E 11.7x · P/S 1.02x)",
+    "groupId": "finance",
+    "topics": [
+      "valuation_3690"
+    ],
+    "abbr": "估值",
+    "hq": "HKEX: 3690 (Dec 2026)",
+    "capabilityLabels": [
+      "52周 HK$61.1–108.0",
+      "Q3 后单日大涨 +6%"
+    ],
+    "products": [
+      "市值 HK$442.5B ($55.5B)",
+      "归一化 P/E ~11.7x",
+      "P/S 仅 ~1.02x"
+    ],
+    "listed": false,
+    "exchange": "",
+    "ticker": "",
+    "country": "市场估值",
+    "one": "截至 2026 年 12 月中旬股价 HK$71.70，市销率（P/S）仅约 1.02x、归一化市盈率 ~11.7x，估值处于历史低位。",
+    "route": "多头押注外卖 UE 修复与 Keeta 减亏；空头则警惕订单量波动或季度 AI 费用（~¥2B）居高不下。",
+    "metric": "HK$71.70 | P/E 11.7x | P/S 1.02x"
+  }
+];
+
+const RELATION_COLORS = {
+  "外卖与超脑": "#F59E0B",
+  "闪购与到店": "#10B981",
+  "低空无人机": "#38BDF8",
+  "出海与新业务": "#A855F7",
+  "业绩与反转": "#F43F5E",
+  "行业对标": "#EC4899"
+};
+
+const RELATIONS = [
+  {
+    "id": "r1",
+    "source": "meituan_hq",
+    "target": "wang_xing",
+    "type": "低空无人机",
+    "label": "9 年重注低空",
+    "detail": "王兴坚持 9 年投入无人机，2026 年迎来 90 万+单商业化爆发。"
+  },
+  {
+    "id": "r2",
+    "source": "meituan_hq",
+    "target": "wang_puzhong",
+    "type": "外卖与超脑",
+    "label": "统筹本地商业",
+    "detail": "王莆中统领到家与到店协同，稳住 RMB 78.28B 核心本地商业盘。"
+  },
+  {
+    "id": "r3",
+    "source": "meituan_hq",
+    "target": "food_delivery",
+    "type": "外卖与超脑",
+    "label": "高频现金牛底座",
+    "detail": "餐饮外卖提供极高日活，随补贴退潮单均盈利持续修复。"
+  },
+  {
+    "id": "r4",
+    "source": "food_delivery",
+    "target": "super_brain",
+    "type": "外卖与超脑",
+    "label": "毫秒级智能派单",
+    "detail": "超脑系统处理数千万笔即时订单，持续压降履约边际成本。"
+  },
+  {
+    "id": "r5",
+    "source": "food_delivery",
+    "target": "pinhaofan_sat",
+    "type": "外卖与超脑",
+    "label": "下沉+大后厨改造",
+    "detail": "拼好饭承接刚需，品牌卫星店深入餐饮上游降本增效。"
+  },
+  {
+    "id": "r6",
+    "source": "super_brain",
+    "target": "rider_network",
+    "type": "外卖与超脑",
+    "label": "地网骑手协同",
+    "detail": "数百万骑手构成遍布 2,800+ 县市的物理履约护城河。"
+  },
+  {
+    "id": "r7",
+    "source": "meituan_hq",
+    "target": "meituan_instashop",
+    "type": "闪购与到店",
+    "label": "30 分钟万物到家",
+    "detail": "美团闪购与闪电仓切入数码/美妆/百货等高客单即时零售。"
+  },
+  {
+    "id": "r8",
+    "source": "meituan_hq",
+    "target": "instore_dining",
+    "type": "闪购与到店",
+    "label": "到店高毛利支柱",
+    "detail": "大众点评与团购核销贡献稳健高毛利，对冲补贴波动。"
+  },
+  {
+    "id": "r9",
+    "source": "instore_dining",
+    "target": "hotel_travel",
+    "type": "闪购与到店",
+    "label": "高频带低频转化",
+    "detail": "吃喝玩乐高频流量低成本转化为高星酒店与周边游订单。"
+  },
+  {
+    "id": "r10",
+    "source": "meituan_instashop",
+    "target": "xiaoxiang_super",
+    "type": "闪购与到店",
+    "label": "自营前置仓生鲜",
+    "detail": "小象超市强化一二线生鲜品质，助推新业务大增 32.9%。"
+  },
+  {
+    "id": "r11",
+    "source": "meituan_instashop",
+    "target": "meituan_medicine",
+    "type": "闪购与到店",
+    "label": "24h 急药刚需",
+    "detail": "美团买药连接全国药房，平均 30 分钟解决突发用药需求。"
+  },
+  {
+    "id": "r12",
+    "source": "meituan_hq",
+    "target": "meituan_drones",
+    "type": "低空无人机",
+    "label": "90万+单全球第二",
+    "detail": "美团无人机商业化订单破 90 万单，开辟未来十年低空战场。"
+  },
+  {
+    "id": "r13",
+    "source": "meituan_drones",
+    "target": "mdrone_4l",
+    "type": "低空无人机",
+    "label": "单均成本 ¥2.3",
+    "detail": "M-Drone 4L 与 M-DaaS 3 把同场景成本压至骑手的约三分之一。"
+  },
+  {
+    "id": "r14",
+    "source": "meituan_drones",
+    "target": "auto_delivery",
+    "type": "低空无人机",
+    "label": "空地无人协同",
+    "detail": "无人机+无人配送车互补覆盖商圈、校园与大件商超场景。"
+  },
+  {
+    "id": "r15",
+    "source": "super_brain",
+    "target": "ai_opex_model",
+    "type": "低空无人机",
+    "label": "AI 赋能调度",
+    "detail": "季度 AI OpEx 约 RMB 2B，明年 CapEx 指引有望回落。"
+  },
+  {
+    "id": "r16",
+    "source": "meituan_hq",
+    "target": "new_biz_37b",
+    "type": "出海与新业务",
+    "label": "新业务 +32.9%",
+    "detail": "新业务 Q3 营收达 RMB 37.27B，成为集团最快增长板块。"
+  },
+  {
+    "id": "r17",
+    "source": "new_biz_37b",
+    "target": "keeta_overseas",
+    "type": "出海与新业务",
+    "label": "Keeta 转向 ROI",
+    "detail": "香港登顶后拓展中东与拉美，2026 年末明确转向 ROI 考核。"
+  },
+  {
+    "id": "r18",
+    "source": "pinhaofan_sat",
+    "target": "kuailv_b2b",
+    "type": "出海与新业务",
+    "label": "B2B 供应链协同",
+    "detail": "快驴进货直供百万餐饮商户食材，夯实“大后厨”生态。"
+  },
+  {
+    "id": "r19",
+    "source": "meituan_hq",
+    "target": "power_bike_biz",
+    "type": "出海与新业务",
+    "label": "高频线下入口",
+    "detail": "单车与充电宝为美团 App 持续输送低成本线下日活流量。"
+  },
+  {
+    "id": "r20",
+    "source": "food_delivery",
+    "target": "baba_eleme",
+    "type": "行业对标",
+    "label": "淘宝闪购正面交锋",
+    "detail": "2025 淘宝闪购一度夺走份额，2026 美团守住基本盘并率先扭亏。"
+  },
+  {
+    "id": "r21",
+    "source": "food_delivery",
+    "target": "jd_takeaway",
+    "type": "行业对标",
+    "label": "京东外卖百亿战",
+    "detail": "京东抢下 ~11% 份额后三强均转向理性，焦点转向上游供应链。"
+  },
+  {
+    "id": "r22",
+    "source": "instore_dining",
+    "target": "douyin_local",
+    "type": "行业对标",
+    "label": "到店双寡头竞合",
+    "detail": "美团“搜索刚需+高核销”与抖音“内容种草”形成稳态平衡。"
+  },
+  {
+    "id": "r23",
+    "source": "keeta_overseas",
+    "target": "didi_uber",
+    "type": "行业对标",
+    "label": "海外本土巨头竞逐",
+    "detail": "Keeta 在中东与拉美直面 Uber Eats / iFood 等本土强敌。"
+  },
+  {
+    "id": "r24",
+    "source": "meituan_hq",
+    "target": "q3_rev_115b",
+    "type": "业绩与反转",
+    "label": "Q3 营收 +21.6%",
+    "detail": "营销费用降 20% 仍实现 RMB 115.56B 高增长，验证内生需求。"
+  },
+  {
+    "id": "r25",
+    "source": "wang_puzhong",
+    "target": "clc_78b",
+    "type": "业绩与反转",
+    "label": "核心商业 ¥78.28B",
+    "detail": "核心本地商业占营收 67.7%，UE 修复驱动利润大幅反弹。"
+  },
+  {
+    "id": "r26",
+    "source": "q3_rev_115b",
+    "target": "profit_turnaround",
+    "type": "业绩与反转",
+    "label": "净利双双转正",
+    "detail": "Q3 经调整净利达 RMB 1.85B，正式走出 2025 补贴大战泥潭。"
+  },
+  {
+    "id": "r27",
+    "source": "profit_turnaround",
+    "target": "ebitda_swing",
+    "type": "业绩与反转",
+    "label": "EBITDA 反转 194亿",
+    "detail": "Adj. EBITDA 从去年 -14.84B 飙升至 +4.58B。"
+  },
+  {
+    "id": "r28",
+    "source": "ebitda_swing",
+    "target": "valuation_3690",
+    "type": "业绩与反转",
+    "label": "P/S 1.02x 估值修复",
+    "detail": "HK$71.70 对应 P/E ~11.7x，Q3 财报后单日反弹逾 6%。"
+  },
+  {
+    "id": "r29",
+    "source": "xiaoxiang_super",
+    "target": "new_biz_37b",
+    "type": "出海与新业务",
+    "label": "前置仓增长支柱",
+    "detail": "小象超市高密度扩仓是新业务 +32.9% 的主力推手之一。"
+  },
+  {
+    "id": "r30",
+    "source": "mdrone_4l",
+    "target": "rider_network",
+    "type": "低空无人机",
+    "label": "成本降至 1/3",
+    "detail": "¥2.3 无人机成本配合骑手末梢接驳，重塑城市配送经济学。"
+  }
+];
+
+const PRIORITY = [
+  "meituan_hq",
+  "food_delivery",
+  "meituan_instashop",
+  "meituan_drones",
+  "keeta_overseas",
+  "q3_rev_115b",
+  "clc_78b",
+  "profit_turnaround",
+  "ebitda_swing",
+  "valuation_3690",
+  "mdrone_4l",
+  "new_biz_37b",
+  "instore_dining",
+  "xiaoxiang_super",
+  "pinhaofan_sat",
+  "super_brain",
+  "wang_xing",
+  "wang_puzhong",
+  "rider_network",
+  "hotel_travel",
+  "meituan_medicine",
+  "auto_delivery",
+  "ai_opex_model",
+  "kuailv_b2b",
+  "power_bike_biz",
+  "baba_eleme",
+  "jd_takeaway",
+  "douyin_local",
+  "didi_uber"
+];
+
+const ENTITY_META = {
+  "meituan_hq": {
+    "tag": "本地生活龙头",
+    "stats": [
+      {
+        "label": "最新市值",
+        "value": "~HK$442.5B",
+        "sub": "HK$71.70 · $55.5B"
+      },
+      {
+        "label": "Q3 2026 营收",
+        "value": "¥115.56B",
+        "sub": "同比 +21.6% · 营销降20%"
+      },
+      {
+        "label": "经调整净利",
+        "value": "¥1.85B",
+        "sub": "EBITDA +¥4.58B 扭亏"
+      }
+    ]
+  },
+  "wang_xing": {
+    "tag": "创始人 / CEO",
+    "stats": [
+      {
+        "label": "核心愿景",
+        "value": "零售+科技",
+        "sub": "坚持 9 年低空无人机"
+      },
+      {
+        "label": "无人机成果",
+        "value": "90万+单",
+        "sub": "商业化规模全球第二"
+      },
+      {
+        "label": "2026 转向",
+        "value": "严控 ROI",
+        "sub": "Keeta 重视投资回报"
+      }
+    ]
+  },
+  "wang_puzhong": {
+    "tag": "核心商业统帅",
+    "stats": [
+      {
+        "label": "分管板块",
+        "value": "核心商业",
+        "sub": "到家+到店深度协同"
+      },
+      {
+        "label": "Q3 板块营收",
+        "value": "¥78.28B",
+        "sub": "占集团总营收 67.7%"
+      },
+      {
+        "label": "竞争战果",
+        "value": "守住基本盘",
+        "sub": "补贴战后迅速修复 UE"
+      }
+    ]
+  },
+  "food_delivery": {
+    "tag": "核心现金牛",
+    "stats": [
+      {
+        "label": "行业份额",
+        "value": "~44.1%",
+        "sub": "与淘宝闪购双强领跑"
+      },
+      {
+        "label": "费用变化",
+        "value": "-20% S&M",
+        "sub": "2026 补贴大战显著降温"
+      },
+      {
+        "label": "盈利趋势",
+        "value": "UE 修复",
+        "sub": "单均利润率逐季回升"
+      }
+    ]
+  },
+  "super_brain": {
+    "tag": "调度大脑",
+    "stats": [
+      {
+        "label": "系统角色",
+        "value": "超脑系统",
+        "sub": "实时动态合单路由"
+      },
+      {
+        "label": "协同升级",
+        "value": "M-DaaS 3",
+        "sub": "100ms 低空无人机调度"
+      },
+      {
+        "label": "行业壁垒",
+        "value": "极难复制",
+        "sub": "亿级时空数据积累"
+      }
+    ]
+  },
+  "pinhaofan_sat": {
+    "tag": "供给侧改革",
+    "stats": [
+      {
+        "label": "下沉抓手",
+        "value": "拼好饭",
+        "sub": "承接高频低价刚需"
+      },
+      {
+        "label": "商户降本",
+        "value": "卫星店",
+        "sub": "纯外卖店免高额堂食租"
+      },
+      {
+        "label": "新战场",
+        "value": "大后厨",
+        "sub": "三强共建标准化供给"
+      }
+    ]
+  },
+  "rider_network": {
+    "tag": "地面运力网",
+    "stats": [
+      {
+        "label": "覆盖范围",
+        "value": "2,800+ 城",
+        "sub": "全国县域深度覆盖"
+      },
+      {
+        "label": "单均成本",
+        "value": "¥6–8/单",
+        "sub": "受楼层/红绿灯制约"
+      },
+      {
+        "label": "未来模式",
+        "value": "人机协同",
+        "sub": "无人机干线+骑手末梢"
+      }
+    ]
+  },
+  "meituan_instashop": {
+    "tag": "即时零售引擎",
+    "stats": [
+      {
+        "label": "履约时效",
+        "value": "30 分钟",
+        "sub": "万物到家替代远场电商"
+      },
+      {
+        "label": "供给模式",
+        "value": "闪电仓",
+        "sub": "24h 便利店/3C/美妆仓"
+      },
+      {
+        "label": "财务贡献",
+        "value": "高客单",
+        "sub": "提升单均履约毛利"
+      }
+    ]
+  },
+  "instore_dining": {
+    "tag": "利润压舱石",
+    "stats": [
+      {
+        "label": "核心平台",
+        "value": "大众点评",
+        "sub": "真实评价+团购核销"
+      },
+      {
+        "label": "竞争格局",
+        "value": "双寡头",
+        "sub": "与抖音本地生活制衡"
+      },
+      {
+        "label": "商业特征",
+        "value": "高毛利",
+        "sub": "核销率显著优于纯内容"
+      }
+    ]
+  },
+  "hotel_travel": {
+    "tag": "交叉变现",
+    "stats": [
+      {
+        "label": "流量逻辑",
+        "value": "高频带低频",
+        "sub": "外卖吃喝转化住店"
+      },
+      {
+        "label": "升级方向",
+        "value": "高星酒店",
+        "sub": "拓展高净值商旅与度假"
+      },
+      {
+        "label": "盈利水平",
+        "value": "稳健丰厚",
+        "sub": "核心商业重要利润源"
+      }
+    ]
+  },
+  "xiaoxiang_super": {
+    "tag": "自营前置仓",
+    "stats": [
+      {
+        "label": "城市布局",
+        "value": "一二线",
+        "sub": "高密度冷链前置仓"
+      },
+      {
+        "label": "履约速度",
+        "value": "30 分钟",
+        "sub": "生鲜日百+象大厨自营"
+      },
+      {
+        "label": "板块拉动",
+        "value": "+32.9%",
+        "sub": "助推新业务高速增长"
+      }
+    ]
+  },
+  "meituan_medicine": {
+    "tag": "24h 健康刚需",
+    "stats": [
+      {
+        "label": "服务时间",
+        "value": "全天 24h",
+        "sub": "夜间急用送药核心入口"
+      },
+      {
+        "label": "履约时效",
+        "value": "~30 分钟",
+        "sub": "连接数十万线下药房"
+      },
+      {
+        "label": "用户粘性",
+        "value": "强刚需",
+        "sub": "问诊+购药闭环高复购"
+      }
+    ]
+  },
+  "meituan_drones": {
+    "tag": "低空全球第二",
+    "stats": [
+      {
+        "label": "商业化订单",
+        "value": "90 万+单",
+        "sub": "全球仅次于 Zipline"
+      },
+      {
+        "label": "单站峰值",
+        "value": "423 单",
+        "sub": "夜间开通后运力大增"
+      },
+      {
+        "label": "竞争格局",
+        "value": "一家独大",
+        "sub": "阿里已战略收缩无人机"
+      }
+    ]
+  },
+  "mdrone_4l": {
+    "tag": "降本黑科技",
+    "stats": [
+      {
+        "label": "单均成本",
+        "value": "~¥2.3",
+        "sub": "年降 40%–50% (骑手1/3)"
+      },
+      {
+        "label": "飞行性能",
+        "value": "4.5kg/20km",
+        "sub": "M-Drone 4L 全天候飞行"
+      },
+      {
+        "label": "配送时效",
+        "value": "15 分钟",
+        "sub": "3-5km 较骑手提速 1 倍"
+      }
+    ]
+  },
+  "auto_delivery": {
+    "tag": "地面无人车",
+    "stats": [
+      {
+        "label": "适用场景",
+        "value": "校园/园区",
+        "sub": "承担大重量商超订单"
+      },
+      {
+        "label": "协同模式",
+        "value": "空地一体",
+        "sub": "补充无人机载重限制"
+      },
+      {
+        "label": "运力价值",
+        "value": "高峰补位",
+        "sub": "应对极端天气短缺"
+      }
+    ]
+  },
+  "ai_opex_model": {
+    "tag": "AI 智能运营",
+    "stats": [
+      {
+        "label": "季度 AI OpEx",
+        "value": "~¥2.0B",
+        "sub": "大模型与调度算法投入"
+      },
+      {
+        "label": "明年 CapEx",
+        "value": "有望回落",
+        "sub": "管理层 Q3 业绩会指引"
+      },
+      {
+        "label": "应用场景",
+        "value": "全链路",
+        "sub": "商户营销/骑手/避障"
+      }
+    ]
+  },
+  "new_biz_37b": {
+    "tag": "增速第一板块",
+    "stats": [
+      {
+        "label": "Q3 营收",
+        "value": "¥37.27B",
+        "sub": "同比飙升 +32.9%"
+      },
+      {
+        "label": "占总营收比",
+        "value": "32.3%",
+        "sub": "小象/Keeta/快驴驱动"
+      },
+      {
+        "label": "减亏趋势",
+        "value": "规模摊薄",
+        "sub": "转向 ROI 考核控亏"
+      }
+    ]
+  },
+  "keeta_overseas": {
+    "tag": "海外第二曲线",
+    "stats": [
+      {
+        "label": "重点市场",
+        "value": "港/沙/巴西",
+        "sub": "输出中国即时配送效率"
+      },
+      {
+        "label": "战略拐点",
+        "value": "转向 ROI",
+        "sub": "从烧钱扩城转向盈利"
+      },
+      {
+        "label": "长期挑战",
+        "value": "高人力费",
+        "sub": "需本土化单均模型跑通"
+      }
+    ]
+  },
+  "kuailv_b2b": {
+    "tag": "餐饮供应链",
+    "stats": [
+      {
+        "label": "服务对象",
+        "value": "百万商户",
+        "sub": "米面粮油与包材直采"
+      },
+      {
+        "label": "战略协同",
+        "value": "大后厨",
+        "sub": "绑定外卖商户上游采购"
+      },
+      {
+        "label": "规模效应",
+        "value": "集采降本",
+        "sub": "助推餐饮标准化出餐"
+      }
+    ]
+  },
+  "power_bike_biz": {
+    "tag": "线下引流入口",
+    "stats": [
+      {
+        "label": "业务矩阵",
+        "value": "单车/充电",
+        "sub": "高频刚需线下触点"
+      },
+      {
+        "label": "财务状态",
+        "value": "现金自洽",
+        "sub": "精细化运营摆脱烧钱"
+      },
+      {
+        "label": "流量价值",
+        "value": "低成本日活",
+        "sub": "反哺美团 App 主站"
+      }
+    ]
+  },
+  "baba_eleme": {
+    "tag": "最强补贴对手",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NYSE: BABA",
+        "sub": "淘宝闪购+饿了么"
+      },
+      {
+        "label": "峰值份额",
+        "value": "~44.5%",
+        "sub": "手淘巨量流量入口赋能"
+      },
+      {
+        "label": "战略差异",
+        "value": "重AI轻低空",
+        "sub": "阿里已退出无人机竞争"
+      }
+    ]
+  },
+  "jd_takeaway": {
+    "tag": "跨界搅局者",
+    "stats": [
+      {
+        "label": "股票代码",
+        "value": "NASDAQ: JD",
+        "sub": "全职骑手+免佣切入"
+      },
+      {
+        "label": "市场份额",
+        "value": "~11.4%",
+        "sub": "重金投入后趋于平稳"
+      },
+      {
+        "label": "最新动向",
+        "value": "转攻后厨",
+        "sub": "聚焦餐饮供应链合作"
+      }
+    ]
+  },
+  "douyin_local": {
+    "tag": "到店内容对手",
+    "stats": [
+      {
+        "label": "流量模式",
+        "value": "探店直播",
+        "sub": "短视频兴趣激发消费"
+      },
+      {
+        "label": "核心短板",
+        "value": "核销率低",
+        "sub": "冲动下单退款率偏高"
+      },
+      {
+        "label": "竞争状态",
+        "value": "双寡头",
+        "sub": "与美团错位长期共存"
+      }
+    ]
+  },
+  "didi_uber": {
+    "tag": "全球出海对标",
+    "stats": [
+      {
+        "label": "对标阵营",
+        "value": "Uber/iFood",
+        "sub": "欧美拉美成熟配送平台"
+      },
+      {
+        "label": "中东对手",
+        "value": "Jahez/HS",
+        "sub": "Keeta 沙特正面竞争"
+      },
+      {
+        "label": "核心差异",
+        "value": "算法密度",
+        "sub": "输出中国超脑调度效率"
+      }
+    ]
+  },
+  "q3_rev_115b": {
+    "tag": "Q3 营收高增",
+    "stats": [
+      {
+        "label": "Q3 营收",
+        "value": "¥115.56B",
+        "sub": "同比大增 +21.6%"
+      },
+      {
+        "label": "营销费用",
+        "value": "下降 ~20%",
+        "sub": "证明退回补贴不伤增长"
+      },
+      {
+        "label": "板块构成",
+        "value": "双轮驱动",
+        "sub": "核心78.3B + 新业务37.3B"
+      }
+    ]
+  },
+  "clc_78b": {
+    "tag": "核心基本盘",
+    "stats": [
+      {
+        "label": "Q3 营收",
+        "value": "¥78.28B",
+        "sub": "占总营收 67.7%"
+      },
+      {
+        "label": "包含业务",
+        "value": "外卖/闪购",
+        "sub": "叠加高毛利到店酒旅"
+      },
+      {
+        "label": "利润修复",
+        "value": "UE 改善",
+        "sub": "Q4 望继续环比提升"
+      }
+    ]
+  },
+  "profit_turnaround": {
+    "tag": "Q3 扭亏拐点",
+    "stats": [
+      {
+        "label": "Adj. 净利润",
+        "value": "¥1.85B",
+        "sub": "IFRS 净利同步转正"
+      },
+      {
+        "label": "行业意义",
+        "value": "补贴战降温",
+        "sub": "非一次性盈利超预期"
+      },
+      {
+        "label": "市场反应",
+        "value": "大涨 +6%",
+        "sub": "验证核心本地商业韧性"
+      }
+    ]
+  },
+  "ebitda_swing": {
+    "tag": "EBITDA 反转",
+    "stats": [
+      {
+        "label": "Q3 2026",
+        "value": "+¥4.58B",
+        "sub": "经调整 EBITDA 转正"
+      },
+      {
+        "label": "Q3 2025",
+        "value": "-¥14.84B",
+        "sub": "去年补贴战巨额亏损"
+      },
+      {
+        "label": "同比改善",
+        "value": "+¥19.42B",
+        "sub": "盈利弹性剧烈释放"
+      }
+    ]
+  },
+  "valuation_3690": {
+    "tag": "低位估值锚",
+    "stats": [
+      {
+        "label": "当前股价",
+        "value": "HK$71.70",
+        "sub": "52周 HK$61.05–108.00"
+      },
+      {
+        "label": "估值倍数",
+        "value": "P/E 11.7x",
+        "sub": "P/S 仅 ~1.02x (历史低位)"
+      },
+      {
+        "label": "核心看点",
+        "value": "Q4 UE修复",
+        "sub": "及明年 AI CapEx 回落"
+      }
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class MetaGlassesScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧 Meta 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧 Meta 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildMeituanHub();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildMeituanHub() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+    this.focusLayer = new THREE.Group();
+    this.scene.add(this.focusLayer);
+
+    // 0. Illuminated Plinth & Dual Rings (Meituan Yellow + Drone Sky Cyan)
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x0b101d, {roughness: 0.78, metalness: 0.22});
+    this.gridMat = this.mat(0x1f2b42, {roughness: 0.9});
+    this.addBox(baseGroup, 6.2, 0.16, 5.2, 0, -0.08, 0, this.plinthMat);
+    for (let x = -2.4; x <= 2.41; x += 0.6) {
+      this.addBox(baseGroup, 0.012, 0.006, 4.4, x, 0.005, 0, this.gridMat);
+    }
+    for (let z = -2.0; z <= 2.01; z += 0.5) {
+      this.addBox(baseGroup, 5.4, 0.006, 0.012, 0, 0.005, z, this.gridMat);
+    }
+    const padRingOuter = new THREE.Mesh(
+      new THREE.TorusGeometry(2.26, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xffd100, transparent: true, opacity: 0.78})
+    );
+    padRingOuter.rotation.x = Math.PI / 2;
+    padRingOuter.position.y = 0.02;
+    baseGroup.add(padRingOuter);
+    const padRingInner = new THREE.Mesh(
+      new THREE.TorusGeometry(1.56, 0.014, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.52})
+    );
+    padRingInner.rotation.x = Math.PI / 2;
+    padRingInner.position.y = 0.018;
+    baseGroup.add(padRingInner);
+
+    // Materials
+    const mtYellowMat = this.mat(0xffd100, {roughness: 0.28, metalness: 0.25, emissive: 0xca8a04, emissiveIntensity: 0.22});
+    const skyCyanMat = this.mat(0x38bdf8, {roughness: 0.22, metalness: 0.48, emissive: 0x0284c7, emissiveIntensity: 0.35});
+    const flashGreenMat = this.mat(0x10b981, {roughness: 0.32, metalness: 0.22, emissive: 0x047857, emissiveIntensity: 0.20});
+    const keetaPurpleMat = this.mat(0xa855f7, {roughness: 0.32, metalness: 0.25, emissive: 0x7e22ce, emissiveIntensity: 0.22});
+    const darkMat = this.mat(0x0f172a, {roughness: 0.50, metalness: 0.55});
+    const deckMat = this.mat(0x1e293b, {roughness: 0.65, metalness: 0.35});
+    const wallMat = this.mat(0xf8fafc, {roughness: 0.40, metalness: 0.12});
+    const glassGlowMat = this.mat(0xfef9c3, {roughness: 0.12, metalness: 0.20, emissive: 0xfde047, emissiveIntensity: 0.42});
+
+    // 1. Base Delivery Campus Deck
+    this.addBox(root, 4.9, 0.14, 2.55, 0, 0, 0, deckMat);
+    this.addBox(root, 4.96, 0.04, 2.61, 0, -0.05, 0, mtYellowMat);
+
+    // 2. Center Hero: Meituan Super-Brain Dispatch Center & Kangaroo Delivery Hub
+    const centerGroup = new THREE.Group();
+    centerGroup.position.set(0, 0.08, 0.10);
+    root.add(centerGroup);
+
+    // Main Obsidian & Meituan Yellow Dispatch Pavilion
+    this.addBox(centerGroup, 1.92, 0.86, 1.04, 0, 0.43, 0, darkMat);
+    this.addBox(centerGroup, 2.06, 0.12, 1.16, 0, 0.90, 0.04, mtYellowMat);
+    // Glowing Order-Routing Screens on Facade
+    this.addBox(centerGroup, 0.60, 0.48, 0.04, -0.56, 0.46, 0.525, glassGlowMat);
+    this.addBox(centerGroup, 0.60, 0.48, 0.04, 0.56, 0.46, 0.525, glassGlowMat);
+    // Central Dispatch Beacon & Stylized Kangaroo-Ear Crest
+    this.addBox(centerGroup, 0.56, 0.36, 0.24, 0, 1.14, 0.04, mtYellowMat);
+    const earL = this.addBox(centerGroup, 0.10, 0.24, 0.08, -0.14, 1.42, 0.04, mtYellowMat);
+    earL.rotation.z = 0.22;
+    const earR = this.addBox(centerGroup, 0.10, 0.24, 0.08, 0.14, 1.42, 0.04, mtYellowMat);
+    earR.rotation.z = -0.22;
+
+    // Front Rider Dispatch Bay + Stylized Yellow Delivery Scooters/Boxes
+    this.addBox(centerGroup, 0.24, 0.18, 0.22, -0.45, 0.12, 0.72, mtYellowMat);
+    this.addBox(centerGroup, 0.24, 0.18, 0.22, 0.00, 0.12, 0.74, mtYellowMat);
+    this.addBox(centerGroup, 0.24, 0.18, 0.22, 0.45, 0.12, 0.72, mtYellowMat);
+
+    // 3. Left Wing: Meituan Low-Altitude Drone Port & M-Drone 4L (x = -1.72)
+    const droneGroup = new THREE.Group();
+    droneGroup.position.set(-1.72, 0.08, 0.20);
+    droneGroup.rotation.y = 0.20;
+    root.add(droneGroup);
+
+    // Elevated Drone Landing Pad Tower
+    this.addBox(droneGroup, 0.88, 0.62, 0.76, 0, 0.31, 0, darkMat);
+    this.addCyl(droneGroup, 0.44, 0.48, 0.10, 0, 0.66, 0, skyCyanMat);
+    // Hovering M-Drone 4L Quad-Rotor + Yellow Delivery Pod
+    this.addBox(droneGroup, 0.36, 0.06, 0.36, 0, 0.98, 0, wallMat);
+    this.addBox(droneGroup, 0.22, 0.16, 0.22, 0, 0.85, 0, mtYellowMat);
+    this.addCyl(droneGroup, 0.14, 0.14, 0.02, -0.22, 1.02, 0.22, skyCyanMat);
+    this.addCyl(droneGroup, 0.14, 0.14, 0.02, 0.22, 1.02, 0.22, skyCyanMat);
+    this.addCyl(droneGroup, 0.14, 0.14, 0.02, -0.22, 1.02, -0.22, skyCyanMat);
+    this.addCyl(droneGroup, 0.14, 0.14, 0.02, 0.22, 1.02, -0.22, skyCyanMat);
+
+    // 4. Right Wing: Instashopping Dark Store + Xiaoxiang Supermarket & Keeta Hub (x = +1.72)
+    const flashGroup = new THREE.Group();
+    flashGroup.position.set(1.72, 0.08, 0.15);
+    flashGroup.rotation.y = -0.18;
+    root.add(flashGroup);
+
+    this.addBox(flashGroup, 0.88, 0.62, 0.76, 0, 0.31, 0, wallMat);
+    this.addBox(flashGroup, 0.94, 0.12, 0.82, 0, 0.68, 0, flashGreenMat);
+    // Keeta Overseas Beacon & Instashopping Parcel Crates
+    this.addBox(flashGroup, 0.36, 0.28, 0.36, 0, 0.88, 0, keetaPurpleMat);
+    this.addBox(flashGroup, 0.22, 0.18, 0.22, -0.20, 0.10, 0.48, mtYellowMat);
+    this.addBox(flashGroup, 0.22, 0.18, 0.22, 0.18, 0.10, 0.48, flashGreenMat);
+
+    // 5. Data-flow Tubes & Orbiting Order Pulses (Drone Port <-> Dispatch Hub <-> Instashopping/Keeta)
+    const t1 = this.addTube(root, [[-1.30, 0.48, 0.22], [-0.95, 0.68, 0.20], [-0.55, 0.50, 0.15]], 0.018, 0x38bdf8, 0.82);
+    this.addPulse(root, t1.curve, 0x38bdf8, 0.045, 0.34, 0.0);
+    this.addPulse(root, t1.curve, 0xffd100, 0.040, 0.34, 0.5);
+
+    const t2 = this.addTube(root, [[0.65, 0.50, 0.16], [1.05, 0.66, 0.20], [1.40, 0.46, 0.16]], 0.018, 0x10b981, 0.82);
+    this.addPulse(root, t2.curve, 0x10b981, 0.045, 0.30, 0.2);
+    this.addPulse(root, t2.curve, 0xa855f7, 0.040, 0.30, 0.7);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:          {theta: 0.34, phi: 1.12, zoom: 1.24},
+      delivery:      {theta: 0.08, phi: 1.14, zoom: 1.44},
+      instore_flash: {theta: 0.64, phi: 1.12, zoom: 1.48},
+      drones_tech:   {theta: -0.64, phi: 1.10, zoom: 1.50},
+      new_biz:       {theta: -2.48, phi: 1.08, zoom: 1.42},
+      peers:         {theta: 2.48, phi: 1.08, zoom: 1.42},
+      finance:       {theta: 0.14, phi: 1.18, zoom: 1.34}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['delivery','drones_tech'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.max(0, Math.min(0.05, (now - this.lastTime) / 1000));
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      if (item.dy) item.group.position.y = this.explode * item.dy;
+      if (item.dz) item.group.position.z = this.explode * item.dz;
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (((this.phase * p.speed + p.offset) % 1) + 1) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="Meta AI 智能穿戴、社交广告飞轮与超大规模 AI 算力全栈生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#0668E1';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D97757';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('meta_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D97757';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '外卖与超脑') return r.source === cid ? '即时履约驱动 →' : '← 超脑运力底座';
+    if (r.type === '闪购与到店') return r.source === cid ? '零售与到店协同 →' : '← 本地流量底座';
+    if (r.type === '低空无人机') return r.source === cid ? '低空科技赋能 →' : '← 调度与制造支撑';
+    if (r.type === '出海与新业务') return r.source === cid ? '新业务扩张 →' : '← 供应链支撑';
+    if (r.type === '行业对标') return r.source === cid ? '赛道竞合对标 →' : '← 行业参照';
+    return '业绩扭亏与估值';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'delivery',      matches:['delivery','core'],       label:'第 1/4 步 · 外卖补贴退潮与超脑',  desc:'营销费用降 ~20%，拼好饭与卫星店深入餐饮大后厨'},
+  {gid:'instore_flash', matches:['instore_flash','peers'], label:'第 2/4 步 · 闪购 30 分钟万物到家',desc:'闪电仓+小象超市放量，到店酒旅稳固利润压舱石'},
+  {gid:'drones_tech',   matches:['drones_tech','new_biz'], label:'第 3/4 步 · 90 万+单无人机 & Keeta',desc:'M-Drone 4L 成本压降至 ¥2.3，Keeta 全面转向 ROI'},
+  {gid:'finance',       matches:['finance'],               label:'第 4/4 步 · Q3 扭亏与 11.7x 估值', desc:'Adj. 净利 ¥1.85B，EBITDA +¥4.58B 较去年反转 194 亿'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '美团生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一座美团即时履约枢纽，串联 RMB 115.56B 季营收、90万+低空无人机与补贴战后利润反转';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看外卖超脑、美团闪购、低空无人机、Keeta 或财报`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D 美团即时配送枢纽与低空无人机模型中定位对应层，并查看核心指标。</p>`;
+  } else {
+    const reportHref = 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf';
+    $('selection-info').innerHTML = `<div class="eyebrow">Q3 2026 业绩扭亏与即时履约速览</div>
+      <h2>一图看懂美团 (3690.HK)</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">HKEX: 3690</span><span class="kpi-val">~442.5<small>B</small></span><span class="kpi-sub">HK$71.7 · P/E ~11.7x</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 营收</span><span class="kpi-val">¥115.6<small>B</small></span><span class="kpi-sub">+21.6% · 营销降 ~20%</span></div>
+        <div class="kpi-item"><span class="kpi-label">经调整净利</span><span class="kpi-val">¥1.85<small>B</small></span><span class="kpi-sub">EBITDA +¥4.58B (转正)</span></div>
+        <div class="kpi-item"><span class="kpi-label">无人机订单</span><span class="kpi-val">90<small>万+</small></span><span class="kpi-sub">全球第二 · 单均 ~¥2.3</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看美团 (3690.HK) 官方公告与年报">
+        <div class="mix-header">
+          <strong>Q3 2026 营收结构 · RMB 115.56B</strong>
+          <span>新业务 +32.9%<em class="mix-report-cue">3690 IR ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:67.7%;background:#FFD100" title="核心本地商业 RMB 78.28B (67.7%)"></div>
+          <div class="mix-seg" style="width:32.3%;background:#A855F7" title="新业务 RMB 37.27B (32.3%, +32.9% YoY)"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#FFD100"></i>核心本地商业</span><span class="mix-legend-val">¥78.28B (67.7%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>新业务 (小象/Keeta)</span><span class="mix-legend-val">¥37.27B (+32.9%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>低空无人机成本</span><span class="mix-legend-val">~¥2.3/单 (vs 骑手 ¥6-8)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F43F5E"></i>Adj. EBITDA 反转</span><span class="mix-legend-val">+¥4.58B (vs -¥14.84B)</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解美团 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="delivery" style="--p-color:#F59E0B">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>外卖补贴退潮 · 营销降 20% 仍增 21%？</strong><span>拼好饭+卫星店重塑大后厨，UE 持续修复</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="instore_flash" style="--p-color:#10B981">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>闪购与到店 · 如何对抗淘宝闪购与抖音？</strong><span>闪电仓 30 分钟万物到家 + 高毛利到店酒旅</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="drones_tech" style="--p-color:#38BDF8">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>低空无人机 · 90 万单与 ¥2.3 成本壁垒？</strong><span>M-Drone 4L 全球第二 + Keeta 出海转向 ROI</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="finance" style="--p-color:#F43F5E">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>Q3 扭亏拐点 · P/S 1.02x 估值修复空间？</strong><span>EBITDA 同比改善 194 亿 + 明年 AI CapEx 望降</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 3690、BABA、JD）或关键词（如 外卖、闪购、无人机、Keeta）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选美团配送枢纽或生态热点，查看 Q3 扭亏 RMB 1.85B、90万+无人机订单与补贴退潮';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.groupId || t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 Meta 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>Meta 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new MetaGlassesScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('meta_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

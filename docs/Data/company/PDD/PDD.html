@@ -1,0 +1,4160 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PDD ATLAS · 拼多多与Temu全球供应链3D全景图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+ INSPIRA UI DESIGN SYSTEM TOKENS — GOOGLE / ALPHABET FULL ECOSYSTEM EDITION
+ Obsidian Dark & Alabaster Light · Google Core Blue (#4285F4) + Gemini Violet + Google Green
+ ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+ --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+ --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+ --bg: #09090C;
+ --bg-elevated: #111216;
+ --bg-card: rgba(20, 22, 28, 0.86);
+ --bg-card-solid: #14161D;
+ --bg-subtle: rgba(255, 255, 255, 0.045);
+ --bg-glass: rgba(12, 13, 18, 0.82);
+ --bg-canvas: #09090C;
+
+ --fg: #F5F5F7;
+ --fg-secondary: #C7C7CC;
+ --fg-muted: #8E8E93;
+
+ --border: rgba(255, 255, 255, 0.09);
+ --border-strong: rgba(255, 255, 255, 0.16);
+ --border-glow: rgba(66, 133, 244, 0.52);
+
+ --accent: #4285F4;
+ --accent-2: #34A853;
+ --accent-3: #A855F7;
+ --accent-contrast: #FFFFFF;
+ --accent-tint: rgba(66, 133, 244, 0.15);
+ --accent-tint-hover: rgba(66, 133, 244, 0.24);
+
+ --spotlight-color: rgba(66, 133, 244, 0.16);
+ --grid-dot: rgba(255, 255, 255, 0.075);
+ --grid-line: rgba(255, 255, 255, 0.04);
+ --svg-stroke-bg: #09090C;
+
+ --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+ --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+ --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+ --radius-sm: 8px;
+ --radius-md: 12px;
+ --radius-lg: 16px;
+ --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+ --bg: #F5F5F7;
+ --bg-elevated: #FFFFFF;
+ --bg-card: rgba(255, 255, 255, 0.92);
+ --bg-card-solid: #FFFFFF;
+ --bg-subtle: rgba(9, 9, 11, 0.038);
+ --bg-glass: rgba(255, 255, 255, 0.84);
+ --bg-canvas: #EEF1F6;
+
+ --fg: #1D1D1F;
+ --fg-secondary: #515154;
+ --fg-muted: #6E6E73;
+
+ --border: rgba(9, 9, 11, 0.09);
+ --border-strong: rgba(9, 9, 11, 0.17);
+ --border-glow: rgba(26, 115, 232, 0.38);
+
+ --accent: #E02E24;
+ --accent-2: #1E8E3E;
+ --accent-3: #8944AB;
+ --accent-contrast: #FFFFFF;
+ --accent-tint: rgba(26, 115, 232, 0.09);
+ --accent-tint-hover: rgba(26, 115, 232, 0.15);
+
+ --spotlight-color: rgba(26, 115, 232, 0.11);
+ --grid-dot: rgba(9, 9, 11, 0.09);
+ --grid-line: rgba(9, 9, 11, 0.045);
+ --svg-stroke-bg: #F5F5F7;
+
+ --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+ --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+ --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: var(--font-sans);
+ font-size: 14px;
+ line-height: 1.5;
+ color: var(--fg);
+ background: var(--bg);
+ -webkit-font-smoothing: antialiased;
+ font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+ cursor: pointer;
+ background: transparent;
+ border: 0;
+ border-radius: var(--radius-sm);
+ padding: 6px 12px;
+ font-size: 13px;
+ font-weight: 500;
+ line-height: 1.4;
+ transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+ transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+ outline: 2px solid var(--accent);
+ outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+ INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+ ========================================================================= */
+@keyframes inspira-aurora {
+ 0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+ 50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+ 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+ 0% { background-position: 0% 50%; }
+ 100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+ 0% { transform: translateX(-140%) skewX(-20deg); }
+ 100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+ from { stroke-dashoffset: 28; }
+ to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+ 0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+ 100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+ position: relative;
+ overflow: hidden;
+ isolation: isolate;
+}
+.inspira-beam-box::before {
+ content: "";
+ position: absolute;
+ inset: -1px;
+ border-radius: inherit;
+ padding: 1.25px;
+ background: conic-gradient(
+ from 0deg at 50% 50%,
+ transparent 0deg,
+ transparent 245deg,
+ #34A853 285deg,
+ #4285F4 322deg,
+ #FBBC05 344deg,
+ #EA4335 356deg,
+ transparent 360deg
+ );
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ pointer-events: none;
+ opacity: 0.78;
+ z-index: 1;
+}
+
+.spotlight-card {
+ position: relative;
+ overflow: hidden;
+}
+.spotlight-card::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ background: radial-gradient(
+ 240px circle at var(--mx, -200px) var(--my, -200px),
+ var(--spotlight-color),
+ transparent 68%
+ );
+ opacity: 0;
+ transition: opacity 220ms ease;
+ pointer-events: none;
+ z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+ position: relative;
+ overflow: hidden;
+ background: linear-gradient(135deg, var(--accent) 0%, #174EA6 100%);
+ color: var(--accent-contrast);
+ font-size: 12.5px;
+ font-weight: 700;
+ padding: 7px 14px;
+ border-radius: var(--radius-md);
+ border: 1px solid rgba(255, 255, 255, 0.22);
+ box-shadow: 0 4px 16px -4px rgba(66, 133, 244, 0.50);
+ white-space: nowrap;
+}
+.mui-btn-contained::after {
+ content: "";
+ position: absolute;
+ top: 0; bottom: 0; left: 0;
+ width: 45%;
+ background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+ transform: translateX(-140%) skewX(-20deg);
+ animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+ pointer-events: none;
+}
+.mui-btn-contained:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 8px 22px -4px rgba(66, 133, 244, 0.62);
+ filter: brightness(1.06);
+}
+.mui-btn-outlined {
+ border: 1px solid var(--border-strong);
+ background: var(--bg-subtle);
+ color: var(--fg);
+ font-size: 12.5px;
+ font-weight: 600;
+ padding: 6px 12px;
+ border-radius: var(--radius-md);
+ white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+ border-color: var(--border-glow);
+ background: var(--accent-tint);
+ color: var(--accent);
+}
+
+/* =========================================================================
+ AURORA HEADER BAR + MORPHING TABS
+ ========================================================================= */
+.inspira-header {
+ height: 60px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 14px;
+ padding: 0 20px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(18px) saturate(160%);
+ -webkit-backdrop-filter: blur(18px) saturate(160%);
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 20;
+ overflow: hidden;
+}
+.inspira-header::before {
+ content: "";
+ position: absolute;
+ inset: -60% -10%;
+ background:
+ radial-gradient(ellipse 34% 120% at 14% 50%, rgba(66, 133, 244, 0.22), transparent 70%),
+ radial-gradient(ellipse 30% 110% at 50% 20%, rgba(52, 168, 83, 0.16), transparent 70%),
+ radial-gradient(ellipse 30% 110% at 86% 60%, rgba(168, 85, 247, 0.16), transparent 70%);
+ animation: inspira-aurora 16s ease-in-out infinite;
+ pointer-events: none;
+ z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+ display: inline-flex;
+ align-items: center;
+ gap: 11px;
+ padding: 4px 8px 4px 2px;
+ border-radius: var(--radius-md);
+ white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+ width: 32px;
+ height: 32px;
+ border-radius: 10px;
+ background: linear-gradient(135deg, #E02E24 0%, #FB7701 58%, #F59E0B 100%);
+ display: grid;
+ place-items: center;
+ color: #FFFFFF;
+ box-shadow: 0 0 20px rgba(66, 133, 244, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+ flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+ font-size: 14px;
+ font-weight: 800;
+ letter-spacing: 0.06em;
+ background: linear-gradient(110deg, var(--fg) 20%, #4285F4 44%, #34A853 58%, #A855F7 70%, var(--fg) 85%);
+ background-size: 200% auto;
+ -webkit-background-clip: text;
+ background-clip: text;
+ color: transparent;
+ animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+ font-size: 11px;
+ font-weight: 600;
+ padding: 2px 9px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent);
+ border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ gap: 2px;
+ padding: 4px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+ position: absolute;
+ top: 4px; bottom: 4px; left: 4px;
+ width: 84px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-elevated);
+ border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-sm), 0 0 12px rgba(66, 133, 244, 0.24);
+ transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+ pointer-events: none;
+ z-index: 0;
+}
+.morph-tabs button {
+ position: relative;
+ z-index: 1;
+ padding: 5px 14px;
+ font-size: 12.5px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+ white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+ font-family: var(--font-mono);
+ font-size: 11.5px;
+ font-variant-numeric: tabular-nums;
+ color: var(--fg-secondary);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ white-space: nowrap;
+}
+.inspira-icon-btn {
+ width: 34px;
+ height: 34px;
+ padding: 0;
+ display: inline-grid;
+ place-items: center;
+ border-radius: var(--radius-md);
+ border: 1px solid var(--border);
+ background: var(--bg-subtle);
+ color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+ border-color: var(--border-glow);
+ color: var(--accent);
+ background: var(--accent-tint);
+ transform: translateY(-1px);
+}
+
+/* =========================================================================
+ FILTER TOOLBAR (4 PILLARS + SUB-FILTERS + HALO SEARCH + SWITCH)
+ ========================================================================= */
+.inspira-toolbar {
+ min-height: 52px;
+ padding: 8px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ background: var(--bg-elevated);
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 15;
+}
+#group-list {
+ display: flex;
+ gap: 6px;
+ flex-wrap: wrap;
+ align-items: center;
+}
+.mui-chip,
+#group-list button {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ font-size: 12px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+ border-color: var(--border-strong);
+ color: var(--fg);
+ background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+ width: 7px;
+ height: 7px;
+ border-radius: 50%;
+ background: var(--group-color, var(--accent));
+ box-shadow: 0 0 8px var(--group-color, var(--accent));
+ flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+ background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+ border-color: var(--group-color, var(--accent));
+ color: var(--fg);
+ font-weight: 600;
+ box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+ position: relative;
+ display: flex;
+ align-items: center;
+ border-radius: var(--radius-md);
+ padding: 1px;
+ background: var(--border);
+ transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+ background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+ box-shadow: 0 0 20px -4px rgba(66, 133, 244, 0.55);
+}
+.halo-search-inner {
+ position: relative;
+ display: flex;
+ align-items: center;
+ width: 100%;
+ border-radius: calc(var(--radius-md) - 1px);
+ background: var(--bg-elevated);
+}
+.halo-search svg {
+ position: absolute;
+ left: 10px;
+ width: 14px;
+ height: 14px;
+ color: var(--fg-muted);
+ pointer-events: none;
+ transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+ width: 228px;
+ height: 32px;
+ padding: 0 42px 0 31px;
+ border: 0;
+ border-radius: inherit;
+ background: transparent;
+ font-size: 12.5px;
+ color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+ position: absolute;
+ right: 7px;
+ font-family: var(--font-mono);
+ font-size: 10px;
+ font-weight: 600;
+ padding: 1px 5px;
+ border-radius: 5px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-muted);
+ pointer-events: none;
+}
+
+.mui-switch-label {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ font-size: 12px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ cursor: pointer;
+ white-space: nowrap;
+ user-select: none;
+}
+.mui-switch {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 32px;
+ height: 18px;
+ border-radius: 99px;
+ background: var(--border-strong);
+ position: relative;
+ cursor: pointer;
+ margin: 0;
+ transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+ content: "";
+ position: absolute;
+ top: 2px; left: 2px;
+ width: 14px; height: 14px;
+ border-radius: 50%;
+ background: #fff;
+ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+ transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+ background: var(--accent);
+ box-shadow: 0 0 12px rgba(66, 133, 244, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+ MAIN 3-PANE WORKSPACE
+ ========================================================================= */
+main {
+ height: calc(100dvh - 112px);
+ min-height: 520px;
+ display: grid;
+ grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+ overflow: hidden;
+ background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+ PANE 1: 3D STAGE (GOOGLE TPU v7 IRONWOOD 64-CHIP LIQUID-COOLED RACK)
+ ========================================================================= */
+#stage {
+ position: relative;
+ min-width: 0;
+ background: var(--bg-canvas);
+ overflow: hidden;
+ border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ letter-spacing: 0.10em;
+ color: var(--accent);
+ text-transform: uppercase;
+}
+#stage > .pane-label {
+ position: absolute;
+ top: 14px; left: 14px; right: 14px;
+ z-index: 3;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ pointer-events: none;
+}
+.pane-badge {
+ white-space: nowrap;
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+ font-family: var(--font-sans);
+ font-size: 11.5px;
+ font-weight: 500;
+ letter-spacing: 0;
+ text-transform: none;
+ color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+ position: absolute;
+ top: 50px; left: 14px;
+ z-index: 3;
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+ padding: 5px 11px;
+ font-size: 12px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+ background: var(--accent-tint);
+ color: var(--accent);
+ transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+ position: absolute;
+ bottom: 10px; left: 14px; right: 14px;
+ font-size: 11px;
+ color: var(--fg-muted);
+ display: flex;
+ justify-content: space-between;
+ gap: 10px;
+ pointer-events: none;
+ z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+ position: absolute;
+ transform: translate(-50%, -50%);
+ pointer-events: auto;
+ background: var(--bg-glass);
+ backdrop-filter: blur(10px);
+ -webkit-backdrop-filter: blur(10px);
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-pill);
+ font-size: 11.5px;
+ font-weight: 600;
+ padding: 4px 11px;
+ white-space: nowrap;
+ color: var(--fg);
+ box-shadow: var(--shadow-md);
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+}
+.hotspot::before {
+ content: "";
+ width: 7px; height: 7px;
+ border-radius: 50%;
+ background: var(--hs-color, var(--accent));
+ box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+ border-color: var(--hs-color, var(--accent));
+ transform: translate(-50%, -50%) scale(1.06);
+ box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ border-color: transparent;
+ box-shadow: 0 6px 20px rgba(66, 133, 244, 0.48);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+ position: absolute;
+ transform: translate(-50%, -100%);
+ background: var(--bg-glass);
+ backdrop-filter: blur(10px);
+ padding: 5px 10px;
+ border: 1px solid var(--border-glow);
+ border-radius: var(--radius-sm);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--fg);
+ max-width: 196px;
+ text-align: center;
+ line-height: 1.4;
+ box-shadow: var(--shadow-md);
+}
+.part-label::after {
+ content: "";
+ position: absolute;
+ bottom: -10px; left: 50%;
+ height: 10px; width: 1.5px;
+ background: var(--accent);
+}
+#scene-loading {
+ position: absolute;
+ top: 50%; left: 50%;
+ transform: translate(-50%, -50%);
+ padding: 12px 18px;
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ font-size: 13px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ box-shadow: var(--shadow-md);
+ z-index: 4;
+}
+#scene-error {
+ position: absolute;
+ bottom: 56px; left: 14px; right: 14px;
+ background: var(--bg-card-solid);
+ border: 1px solid #EF4444;
+ border-radius: var(--radius-md);
+ padding: 12px 14px;
+ font-size: 13px;
+ color: var(--fg);
+ z-index: 10;
+}
+
+#scene-controls {
+ position: absolute;
+ bottom: 34px; left: 14px; right: 14px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 12px 14px;
+ box-shadow: var(--shadow-lg);
+ z-index: 3;
+}
+.control-title {
+ font-size: 12.5px;
+ font-weight: 700;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 8px;
+ color: var(--fg);
+}
+.control-title span {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ color: var(--accent);
+ font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ font-size: 12px;
+ font-weight: 500;
+ white-space: nowrap;
+ color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 110px;
+ height: 4px;
+ background: var(--border-strong);
+ border-radius: 99px;
+ cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 15px; height: 15px;
+ border-radius: 50%;
+ background: var(--accent);
+ border: 2px solid var(--bg-elevated);
+ box-shadow: 0 0 10px rgba(66, 133, 244, 0.7);
+}
+#play {
+ min-width: 72px;
+ height: 30px;
+ padding: 0 12px;
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ font-size: 12px;
+ font-weight: 700;
+ border-radius: var(--radius-sm);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+}
+.playback select {
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-sm);
+ background: var(--bg-elevated);
+ padding: 4px 8px;
+ font-size: 12px;
+ color: var(--fg);
+}
+#readouts {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ color: var(--accent);
+ margin-left: auto;
+}
+
+/* =========================================================================
+ PANE 2: ECOSYSTEM NETWORK
+ ========================================================================= */
+#network-panel {
+ position: relative;
+ min-width: 0;
+ overflow: hidden;
+ background-color: var(--bg);
+ background-image:
+ linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+ linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+ radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+ background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(66, 133, 244, 0.09), transparent 65%);
+ z-index: 0;
+}
+.network-heading {
+ position: absolute;
+ top: 16px; left: 20px; right: 20px;
+ pointer-events: none;
+ z-index: 2;
+}
+.network-heading h1 {
+ font-size: 19px;
+ line-height: 1.35;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ margin: 4px 0 2px;
+ color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.92; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+ fill: var(--accent-tint);
+ stroke: var(--accent);
+ stroke-width: 2;
+ filter: drop-shadow(0 0 10px rgba(66, 133, 244, 0.38));
+}
+.node-abbr {
+ font: 700 10px var(--font-mono);
+ text-anchor: middle;
+ letter-spacing: 0.02em;
+ fill: var(--fg);
+ pointer-events: none;
+}
+.node-name {
+ font: 500 12px var(--font-sans);
+ text-anchor: middle;
+ fill: var(--fg);
+ opacity: 0.88;
+ paint-order: stroke;
+ stroke: var(--svg-stroke-bg);
+ stroke-width: 4px;
+ stroke-linejoin: round;
+ pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); opacity: 1; }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.22; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+ stroke-width: 2.5;
+ opacity: 0.96;
+ stroke-dasharray: 6 4;
+ animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+ font: 600 11px var(--font-sans);
+ text-anchor: middle;
+ paint-order: stroke;
+ stroke: var(--svg-stroke-bg);
+ stroke-width: 4.5px;
+ stroke-linejoin: round;
+ pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+ position: absolute;
+ bottom: 12px; left: 12px;
+ max-width: calc(100% - 148px);
+ overflow-x: auto;
+ scrollbar-width: none;
+ white-space: nowrap;
+ display: inline-flex;
+ gap: 7px;
+ align-items: center;
+ padding: 5px 9px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ font-size: 11px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ box-shadow: var(--shadow-sm);
+ z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+ content: "";
+ width: 7px; height: 7px;
+ background: var(--accent-2);
+ box-shadow: 0 0 8px var(--accent-2);
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 5px;
+}
+
+.network-tools {
+ position: absolute;
+ right: 16px; bottom: 12px;
+ display: inline-flex;
+ align-items: center;
+ gap: 3px;
+ padding: 3px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ box-shadow: var(--shadow-md);
+ z-index: 2;
+}
+.network-tools button {
+ padding: 5px 11px;
+ font-size: 12px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+ position: absolute;
+ z-index: 6;
+ left: 18px; right: 18px; bottom: 56px;
+ padding: 16px 18px;
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-glow);
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-lg);
+ font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+ display: inline-block;
+ margin-top: 6px;
+ font-size: 11px;
+ font-weight: 700;
+ padding: 2px 9px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent);
+ border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+ float: right;
+ width: 28px; height: 28px;
+ padding: 0;
+ display: inline-grid;
+ place-items: center;
+ border-radius: var(--radius-sm);
+ color: var(--fg-muted);
+ font-size: 17px;
+ line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+ PANE 3: INSPECTOR SIDEBAR
+ ========================================================================= */
+#sidebar {
+ overflow-y: auto;
+ padding: 20px 20px 26px;
+ border-left: 1px solid var(--border);
+ background: var(--bg-elevated);
+ position: relative;
+}
+.eyebrow {
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ letter-spacing: 0.09em;
+ color: var(--accent);
+ text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+ font-size: 11.5px;
+ font-weight: 500;
+ padding: 4px 10px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+ border-color: var(--border-glow);
+ background: var(--accent-tint);
+ color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ border-color: transparent;
+ font-weight: 700;
+}
+
+.section-heading {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-top: 1px solid var(--border);
+ padding-top: 14px;
+ margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-muted);
+}
+
+.company {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ text-align: left;
+ padding: 12px 13px;
+ margin-bottom: 8px;
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+ width: 36px; height: 36px;
+ border-radius: 10px;
+ border: 1px solid var(--border-strong);
+ background: var(--bg-subtle);
+ color: var(--fg);
+ display: grid;
+ place-items: center;
+ flex-shrink: 0;
+ font: 700 10px var(--font-mono);
+ letter-spacing: 0.02em;
+ position: relative;
+ overflow: hidden;
+}
+.badge::after {
+ content: "";
+ position: absolute;
+ left: 0; right: 0; bottom: 0;
+ height: 3px;
+ background: var(--badge-color, var(--accent));
+ box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+}
+.company strong {
+ font-size: 13.5px;
+ font-weight: 700;
+ line-height: 1.4;
+ display: block;
+ color: var(--fg);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+.company-kpi-pill {
+ flex-shrink: 0;
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ padding: 2px 7px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent-2);
+ border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+ font-size: 12.5px !important;
+ line-height: 1.5 !important;
+ margin: 4px 0 0 !important;
+ color: var(--fg-secondary);
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+ background: var(--accent-tint);
+ border-color: var(--accent);
+ box-shadow: 0 0 18px -6px rgba(66, 133, 244, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.analogy-box {
+ background: rgba(52, 168, 83, 0.08);
+ border: 1px solid rgba(52, 168, 83, 0.28);
+ border-radius: var(--radius-md);
+ padding: 11px 13px;
+ margin: 10px 0 12px;
+ font-size: 13.5px;
+ color: var(--fg);
+ line-height: 1.68;
+}
+.analogy-box strong { color: var(--accent-2); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+ padding: 10px;
+ margin-bottom: 8px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+ margin-left: auto;
+ font-size: 10.5px;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border);
+ color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+ position: sticky;
+ bottom: -26px;
+ margin: 14px -20px -26px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border-top: 1px solid var(--border-glow);
+ box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+ padding: 12px 20px;
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ font-size: 12.5px;
+ z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+ ANIMATED MODAL DIALOG
+ ========================================================================= */
+dialog {
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-lg);
+ background: var(--bg-card-solid);
+ color: var(--fg);
+ width: min(920px, calc(100% - 32px));
+ max-height: calc(100dvh - 44px);
+ padding: 0;
+ box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+ position: sticky;
+ top: 0;
+ background: var(--bg-glass);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ border-bottom: 1px solid var(--border);
+ padding: 13px 22px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-family: var(--font-mono);
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: 0.08em;
+ color: var(--accent);
+ z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+ width: 100%;
+ border-collapse: collapse;
+ font-size: 13.5px;
+ margin-top: 14px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+ min-width: 0;
+ border-top: 0;
+ margin-top: 0;
+ padding: 16px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--accent);
+ margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+ COMPREHENSION & CLARITY UPGRADES
+ ========================================================================= */
+.zone-panel {
+ fill: var(--bg-subtle);
+ stroke: var(--border);
+ stroke-width: 1.2;
+ stroke-dasharray: 4 3;
+ rx: 18;
+ transition: fill 180ms, stroke 180ms;
+}
+.zone-panel.active {
+ fill: color-mix(in srgb, var(--zone-color, var(--accent)) 8%, transparent);
+ stroke: color-mix(in srgb, var(--zone-color, var(--accent)) 55%, transparent);
+ stroke-dasharray: none;
+}
+.zone-tag {
+ font: 600 10px var(--font-mono);
+ fill: var(--fg-muted);
+ letter-spacing: 0.06em;
+ pointer-events: none;
+}
+.company-node.core-node .node-card {
+ stroke: var(--accent);
+ stroke-width: 2;
+ filter: drop-shadow(0 0 12px rgba(66, 133, 244, 0.35));
+}
+.company-node.core-node .node-name { font-weight: 700; fill: var(--fg); }
+
+.legend-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--fg-secondary); }
+.legend-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.scene-toolbar button[aria-pressed="true"] {
+ background: var(--accent);
+ color: var(--accent-contrast);
+ box-shadow: 0 2px 10px rgba(66, 133, 244, 0.4);
+}
+.stage-color-key {
+ position: absolute;
+ left: 14px;
+ bottom: 36px;
+ z-index: 2;
+ display: inline-flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ padding: 5px 10px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ font-size: 10.5px;
+ color: var(--fg-secondary);
+ pointer-events: none;
+ transition: opacity 200ms ease;
+}
+.stage-color-key.shifted { bottom: 158px; }
+.stage-color-key span { display: inline-flex; align-items: center; gap: 4px; }
+.stage-color-key i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+
+.kpi-strip {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 9px;
+ margin: 12px 0 14px;
+}
+.kpi-item {
+ padding: 11px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+ font-family: var(--font-mono);
+ font-size: 18px;
+ font-weight: 700;
+ color: var(--fg);
+ letter-spacing: -0.02em;
+ line-height: 1.25;
+ font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+/* Clickable Revenue Mix Card */
+.mix-card {
+ display: block;
+ padding: 12px 13px;
+ margin: 0 0 14px;
+ border-radius: var(--radius-md);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: inherit;
+ text-decoration: none;
+}
+.mix-card-link {
+ cursor: pointer;
+ transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+ box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+ text-decoration: none;
+ border-color: var(--border-glow);
+ background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+ transform: translateY(-1px);
+ box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+ display: inline-flex;
+ align-items: center;
+ font-style: normal;
+ font-family: var(--font-sans);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--accent);
+ margin-left: 5px;
+ transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 8px;
+ margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+ display: flex;
+ height: 10px;
+ border-radius: 99px;
+ overflow: hidden;
+ gap: 2px;
+ margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 5px 10px;
+ font-size: 11.5px;
+ color: var(--fg-secondary);
+}
+.mix-legend-item {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 4px; }
+.pillar-row {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ text-align: left;
+ padding: 10px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+}
+.pillar-row:hover {
+ border-color: var(--p-color, var(--accent));
+ background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+ transform: translateY(-1px);
+}
+.pillar-num {
+ width: 28px;
+ height: 28px;
+ border-radius: 8px;
+ display: grid;
+ place-items: center;
+ flex-shrink: 0;
+ font-family: var(--font-mono);
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--p-color, var(--accent));
+ background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+ border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ padding: 8px 10px;
+ margin: 0 0 12px;
+ border-radius: var(--radius-md);
+ background: var(--accent-tint);
+ border: 1px solid var(--border-glow);
+ font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+ padding: 4px 9px;
+ font-size: 11.5px;
+ font-weight: 600;
+ border-radius: var(--radius-sm);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-strong);
+ color: var(--fg);
+ white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.back-overview-btn {
+ padding: 3px 9px;
+ font-size: 11.5px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-secondary);
+}
+.back-overview-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
+.stat-card {
+ padding: 10px 11px;
+ border-radius: var(--radius-md);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+ display: block;
+ font-family: var(--font-mono);
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--fg);
+ margin: 3px 0 1px;
+ line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section { margin: 14px 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.detail-section-label {
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--fg-muted);
+ letter-spacing: 0.04em;
+ margin-bottom: 7px;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+}
+.logic-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+.logic-bullets li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.65; color: var(--fg-secondary); }
+.logic-bullets li::before {
+ content: "";
+ position: absolute;
+ left: 0;
+ top: 9px;
+ width: 5px;
+ height: 5px;
+ border-radius: 50%;
+ background: var(--accent);
+}
+.rel-dir-tag {
+ font-size: 10px;
+ font-weight: 700;
+ padding: 1px 6px;
+ border-radius: 4px;
+ margin-right: 4px;
+ background: var(--accent-tint);
+ color: var(--accent-2);
+}
+
+/* =========================================================================
+ RESPONSIVE BREAKPOINTS
+ ========================================================================= */
+@media (min-width: 981px) {
+ body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+ .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+ main { flex: 1; height: auto; }
+}
+.mobile-bottom-nav { display: none; }
+.mobile-toast { display: none; }
+
+@media (max-width: 980px) {
+ html, body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+ .inspira-header { flex-shrink: 0; height: auto; min-height: 52px; padding: 8px 14px; gap: 8px; }
+ .inspira-brand-pill, #inventory, #view-tabs { display: none !important; }
+ .header-right { display: flex !important; gap: 6px; margin-left: auto; }
+ #btn-primer-modal { padding: 5px 10px; font-size: 12px; }
+ .inspira-icon-btn { width: 32px; height: 32px; }
+
+ .inspira-toolbar { flex-shrink: 0; min-height: 0; padding: 8px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
+ #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding: 1px 0; }
+ #group-list::-webkit-scrollbar { display: none; }
+ .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 6px 11px; min-height: 32px; }
+ .search-tools { width: 100%; gap: 7px; }
+ .halo-search { flex: 1; min-width: 0; }
+ .halo-search input[type="search"] { width: 100%; height: 36px; padding-right: 10px; font-size: 14px; }
+ .inspira-kbd { display: none; }
+ .mui-switch-label { gap: 5px; font-size: 12px; }
+ #clear-filters { padding: 6px 11px; min-height: 36px; font-size: 12px; }
+
+ main { flex: 1; min-height: 0; height: auto; display: block !important; position: relative; overflow: hidden; }
+ main #stage, main #network-panel, main #sidebar { display: none !important; width: 100%; height: 100%; border: 0; }
+ main[data-mobile-tab="overview"] #sidebar { display: block !important; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 26px; }
+ main[data-mobile-tab="network"] #network-panel { display: block !important; }
+ main[data-mobile-tab="stage"] #stage { display: block !important; }
+
+ #stage > .pane-label { top: 10px; left: 10px; right: 10px; }
+ #configuration-label { display: none; }
+ .scene-toolbar { top: 44px; left: 10px; max-width: calc(100% - 20px); overflow-x: auto; scrollbar-width: none; gap: 3px; padding: 3px; }
+ .scene-toolbar::-webkit-scrollbar { display: none; }
+ .scene-toolbar button { flex-shrink: 0; padding: 6px 11px; min-height: 32px; font-size: 12px; }
+ .hotspot { font-size: 10.5px; padding: 4px 8px; gap: 5px; }
+ .part-label { font-size: 10.5px; padding: 4px 8px; max-width: 156px; }
+ .stage-color-key { left: 10px; right: 10px; bottom: 32px; justify-content: center; font-size: 10px; gap: 6px; padding: 4px 8px; }
+ .stage-color-key.shifted { bottom: 152px; }
+ #scene-controls { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; border-radius: var(--radius-md); }
+ #scene-footer { bottom: 8px; left: 10px; right: 10px; font-size: 10.5px; }
+ #scene-footer > span:last-child { display: none; }
+ #scene-caption { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+ .network-heading { top: 10px; left: 12px; right: 12px; }
+ .network-heading h1 { font-size: 15.5px; line-height: 1.3; margin: 2px 0; }
+ .network-heading p { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ #network-host { inset: 66px 0 56px; }
+ .network-legend { left: 10px; right: 112px; bottom: 10px; padding: 5px 10px; gap: 8px; overflow-x: auto; white-space: nowrap; }
+ .network-tools { right: 10px; bottom: 10px; padding: 2px; }
+ .network-tools button { padding: 6px 9px; min-height: 30px; font-size: 12px; }
+ #relation-popover { left: 10px; right: 10px; bottom: 54px; padding: 13px 14px; max-height: 44%; overflow-y: auto; }
+
+ .mobile-bottom-nav {
+ flex-shrink: 0;
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 6px;
+ padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+ background: var(--bg-glass);
+ backdrop-filter: blur(18px) saturate(160%);
+ -webkit-backdrop-filter: blur(18px) saturate(160%);
+ border-top: 1px solid var(--border);
+ z-index: 25;
+ }
+ .mobile-bottom-nav button {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 2px;
+ padding: 6px 4px;
+ min-height: 44px;
+ border-radius: var(--radius-md);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--fg-secondary);
+ position: relative;
+ }
+ .mobile-bottom-nav button svg { width: 17px; height: 17px; }
+ .mobile-bottom-nav button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); box-shadow: inset 0 0 0 1px var(--border-glow); }
+ .mobile-nav-dot {
+ position: absolute;
+ top: 5px;
+ right: calc(50% - 16px);
+ width: 6px; height: 6px;
+ border-radius: 50%;
+ background: var(--accent-2);
+ box-shadow: 0 0 6px var(--accent-2);
+ display: none;
+ }
+ .mobile-bottom-nav button.has-badge .mobile-nav-dot { display: block; }
+
+ .mobile-toast {
+ position: fixed;
+ left: 12px; right: 12px;
+ bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+ z-index: 30;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ padding: 10px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-glow);
+ box-shadow: var(--shadow-lg);
+ font-size: 12.5px;
+ color: var(--fg);
+ }
+ .mobile-toast-text { min-width: 0; flex: 1; }
+ .mobile-toast-text strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .mobile-toast-text span { display: block; font-size: 11px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+ dialog { width: 100%; max-width: 100%; max-height: 86dvh; margin: auto 0 0 0; border-radius: 18px 18px 0 0; border-bottom: 0; }
+ .dialog-top { padding: 12px 16px; }
+ #dialog-content { padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+ .profile h1 { font-size: 19px; }
+ .profile td:first-child { width: 88px; }
+ #compare-bar { bottom: -26px; margin: 14px -14px -26px; padding: 10px 14px; }
+}
+</style>
+</head>
+<body>
+<header class="inspira-header">
+ <button id="home" class="inspira-brand" type="button">
+ <span class="inspira-brand-orb" aria-hidden="true">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="4" y="3" width="16" height="6" rx="1.5"/>
+ <rect x="4" y="15" width="16" height="6" rx="1.5"/>
+ <line x1="8" y1="9" x2="8" y2="15"/>
+ <line x1="16" y1="9" x2="16" y2="15"/>
+ <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+ </svg>
+ </span>
+ <span class="inspira-brand-text">
+ <span class="inspira-brand-title">PDD ATLAS</span>
+ <span class="inspira-brand-pill">全球供应链帝国：产业带直连 × Temu半托管 × 千亿新拼姆 × 双联席CEO</span>
+ </span>
+ </button>
+
+ <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+ <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+ <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+ <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+ <button type="button" data-layout="facility" aria-pressed="false">3D 硬件拆解</button>
+ </nav>
+
+ <div class="header-right">
+ <span id="inventory"></span>
+ <button id="btn-primer-modal" class="mui-btn-outlined" type="button">3分钟速览</button>
+ <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+ <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+ </svg>
+ <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="12" r="5"/>
+ <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+ <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+ <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+ <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+ </svg>
+ </button>
+ </div>
+</header>
+
+<div class="inspira-toolbar">
+ <div id="group-list" role="toolbar" aria-label="四大维度与生态环节筛选"></div>
+ <div class="search-tools">
+ <div class="halo-search"><div class="halo-search-inner">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+ </svg>
+ <input id="global-search" type="search" placeholder="搜Temu、新拼姆、极兔、陈磊或段永平" aria-label="搜索供应商、全球市场、AI壁垒或管理层">
+ <span class="inspira-kbd">⌘K</span>
+ </div></div>
+ <label class="mui-switch-label">
+ <input id="listed-only" class="mui-switch" type="checkbox">
+ <span>仅看上市公司</span>
+ </label>
+ <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+ </div>
+</div>
+
+<main id="workspace" data-layout="linked" data-mobile-tab="overview">
+ <section id="stage" aria-label="可旋转的拼多多与 Temu 全球智能履约与算法分发中枢三维拆解图谱">
+ <div class="pane-label">
+ <span class="pane-badge">01 / PDD · TEMU 履约中枢</span>
+ <span id="configuration-label" class="pane-badge">70+国 · 4,554亿现金</span>
+ </div>
+ <svg id="hotspot-lines" aria-hidden="true"></svg>
+ <div id="hotspots"></div>
+ <div class="scene-toolbar">
+ <button id="back" type="button">中枢全景</button>
+ <button id="quick-xray" type="button" aria-pressed="false">透视</button>
+ <button id="quick-explode" type="button" aria-pressed="false">一键拆解</button>
+ <button id="reset" type="button">复位视角</button>
+ <button id="front" type="button">正面</button>
+ </div>
+ <div id="stage-color-key" class="stage-color-key hidden" aria-hidden="true">
+ <span><i style="background:#E02E24"></i>C2M 产业带直连</span>
+ <span><i style="background:#FB7701"></i>Temu 37国本地仓</span>
+ <span><i style="background:#F59E0B"></i>分布式推荐算法</span>
+ <span><i style="background:#10B981"></i>农地云拼与冷链</span>
+ </div>
+ <div id="part-labels"></div>
+ <div id="scene-loading" role="status">正在构建拼多多 C2M 产业带、Temu 全球本地仓与智能履约分发中枢…</div>
+ <div id="scene-error" class="hidden" role="alert"></div>
+ <div id="scene-controls" class="inspira-beam-box hidden"></div>
+ <div id="scene-footer">
+ <span id="scene-caption">点选履约中枢模块或五大支柱热点，一键拆解产业带、跨境仓网、四大壁垒与双联席CEO</span>
+ <span>拖动旋转 · 滚轮缩放</span>
+ </div>
+ </section>
+
+ <section id="network-panel">
+ <div id="network-glow" aria-hidden="true"></div>
+ <div class="network-heading">
+ <div class="pane-label">02 / GLOBAL C2M &amp; FULFILLMENT NETWORK</div>
+ <h1 id="network-title">手握 ¥4,554 亿现金弹药，以千亿供应链重构中国产业带与 Temu 全球本地仓</h1>
+ <p id="network-subtitle">产业带与农研供给 × 极兔/三通一达与37国本地仓 × 四大壁垒 × 欧美亚市场与价值资本 × 双联席CEO</p>
+ </div>
+ <div id="network-host"></div>
+ <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="生态连接详情"></div>
+ <div class="network-legend">
+ <label><input id="technology-edges" type="checkbox" checked>维度归属</label>
+ <label><input id="relation-edges" type="checkbox" checked>生态连线</label>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#E02E24"></i>供给</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#10B981"></i>壁垒</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#F59E0B"></i>市场</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#8B5CF6"></i>人才</span>
+ <span class="legend-dot">上市</span>
+ </div>
+ <div class="network-tools">
+ <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+ <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+ <button id="zoom-fit" type="button">全景</button>
+ </div>
+ </section>
+
+ <aside id="sidebar">
+ <div id="selection-info"></div>
+ <div id="topic-tabs"></div>
+ <div id="company-detail"></div>
+ <div class="section-heading">
+ <h2 id="company-list-title">从四大维度读懂拼多多全球供应链护城河</h2>
+ <span id="related-count"></span>
+ </div>
+ <div id="companies"></div>
+ <div id="compare-bar" class="hidden"></div>
+ </aside>
+
+</main>
+
+<div id="mobile-toast" class="mobile-toast hidden" role="status" aria-live="polite">
+ <div class="mobile-toast-text">
+ <strong id="mobile-toast-title"></strong>
+ <span id="mobile-toast-sub"></span>
+ </div>
+ <button id="mobile-toast-go" class="mui-btn-contained" type="button">看详情 →</button>
+</div>
+
+<nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="移动端视图切换">
+ <button type="button" data-mobile-tab="overview" aria-pressed="true">
+ <span class="mobile-nav-dot" aria-hidden="true"></span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+ <span>概览与节点</span>
+ </button>
+ <button type="button" data-mobile-tab="network" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.2" y2="16.8"/><line x1="12" y1="7.5" x2="17.8" y2="16.8"/></svg>
+ <span>生态图谱</span>
+ </button>
+ <button type="button" data-mobile-tab="stage" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+ <span>3D 拆解</span>
+ </button>
+</nav>
+
+<dialog id="company-dialog">
+ <div class="dialog-top">
+ <span>GOOGLE ATLAS · TPU供应链 / 全球市场 / AI护城河 / 核心团队深度档案</span>
+ <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+ </div>
+ <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+ 1. GROUNDED GOOGLE / ALPHABET 4-PILLAR DATA (FY2025 & Q3 2026)
+ ========================================================= */
+const GROUPS = [
+  {
+    id:'suppliers_semi',
+    pillar:'01 供给底座 · 产业带与新拼姆',
+    name:'产业带与农研供给',
+    color:'#E02E24',
+    anchor:[-0.45, 2.75, 0.25],
+    hotspotOffset:[-102, -48],
+    topics:['sup.industrial_belts','sup.agri_governance']
+  },
+  {
+    id:'suppliers_sys',
+    pillar:'01 履约底座 · 快递本地仓与云支付',
+    name:'跨境履约与云支付',
+    color:'#FB7701',
+    anchor:[-0.20, 1.35, -0.20],
+    hotspotOffset:[-98, 86],
+    topics:['sup.logistics_local','sup.cloud_payment']
+  },
+  {
+    id:'tech_moats',
+    pillar:'03 四大电商与现金壁垒',
+    name:'四大核心护城河',
+    color:'#10B981',
+    anchor:[ 0.05, 3.35, 0.35],
+    hotspotOffset:[ 0, -125],
+    topics:['moat.cash_efficiency','moat.social_subsidy','moat.xinpinmu_support','moat.temu_local']
+  },
+  {
+    id:'customers',
+    pillar:'02 全球市场与长线资本',
+    name:'全球市场与价值资本',
+    color:'#F59E0B',
+    anchor:[ 1.15, 2.95, 0.05],
+    hotspotOffset:[ 112, -64],
+    topics:['cust.domestic_temu','cust.global_capital']
+  },
+  {
+    id:'talent_org',
+    pillar:'04 双联席CEO与本分组织',
+    name:'双联席CEO与本分',
+    color:'#8B5CF6',
+    anchor:[ 1.15, 1.45, -0.15],
+    hotspotOffset:[ 96, 84],
+    topics:['talent.co_ceos','talent.founder_culture']
+  }
+];
+
+const TOPICS = {
+  // 1. Supply & Industrial Belts
+  'sup.industrial_belts': {
+    id:'sup.industrial_belts', name:'「新拼姆」千亿供应链 × 中国制造业产业带从白牌走向自有品牌', group:'suppliers_semi',
+    characteristic:'2026年3月拼多多在上海落地专项公司「新拼姆」（首期注资150亿元，三年计划投入1,000亿元），整合拼多多与Temu供应链资源，联手山东临沂户外、浙江桐庐等产业带工厂，从“帮商家卖货”全面升级为“帮产业做产品与孵化全球自营品牌”。',
+    labels:[
+      {text:'新拼姆：3年千亿孵化全球自营品牌', point:[-0.28, 2.65, 0.30]},
+      {text:'百亿补贴 + 国补叠加品牌供给', point:[0.28, 2.65, 0.30]}
+    ]
+  },
+  'sup.agri_governance': {
+    id:'sup.agri_governance', name:'农地云拼原产地直采 × 雄安5,000人商家治理与申诉优赔中心', group:'suppliers_semi',
+    characteristic:'深耕农产品“最初一公里”直连全国产区，并终结“无脑仅退款”；2026年9月雄安新区传统产业数据处理与高质量发展综合服务中心员工规模突破5,000人，「申诉优赔」单日补偿商家超千万元，全面托底合规经营。',
+    labels:[
+      {text:'雄安5,000人中心 · 单日优赔超千万', point:[0.35, 2.05, 0.30]},
+      {text:'农地云拼 + 偏远乡村包邮进村', point:[-0.25, 1.05, 0.28]}
+    ]
+  },
+  // 2. Logistics, Local Warehouse & Cloud/Payment
+  'sup.logistics_local': {
+    id:'sup.logistics_local', name:'极兔/三通一达国内履约 × Temu 37国本地仓绕开欧美关税', group:'suppliers_sys',
+    characteristic:'国内联合极兔速递与三通一达推进“包邮进村”打通偏远村镇增量；海外面对美国取消800美元小额免税及欧盟2026年7月/11月起征收€3固定关税+€2处理费，Temu加速将履约从中国直邮切换至37国海外本地仓与半托管模式。',
+    labels:[
+      {text:'Temu 37国本地仓 · 绕开€3+€2关税', point:[0.0, 3.62, 0.35]},
+      {text:'极兔 + 三通一达 · 包邮进村履约网', point:[0.0, 2.95, 0.42]}
+    ]
+  },
+  'sup.cloud_payment': {
+    id:'sup.cloud_payment', name:'微信社交支付底座 × 腾讯云与分布式 AI 推荐算力集群', group:'suppliers_sys',
+    characteristic:'依托微信生态与微信支付天然低获客成本入口，叠加腾讯云与自研高并发分布式推荐算法集群（Q3 2026研发费用同比大增19%至51亿元），实现“货找人”千人千面精准分发与高转化效率。',
+    labels:[
+      {text:'Q3 研发 ¥51亿 (+19%) · 分布式推荐', point:[0.88, 1.55, 0.15]},
+      {text:'微信社交裂变 + 微信支付低成本闭环', point:[-0.88, 1.55, 0.15]}
+    ]
+  },
+  // 3. Four Core Moats
+  'moat.cash_efficiency': {
+    id:'moat.cash_efficiency', name:'壁垒①：¥4,554亿现金储备与极致组织人效', group:'tech_moats',
+    characteristic:'截至2026年9月30日，现金、现金等价物及短期投资高达4,554亿元（679亿美元，另加1,157亿元其他非流动金融资产），超单季营收4倍；Q3经营现金流达430亿元，Non-GAAP经营利润率高达30.1%。',
+    labels:[{text:'¥4,554亿现金 · 30.1% 经营利润率', point:[0.0, 3.10, 0.55]}]
+  },
+  'moat.social_subsidy': {
+    id:'moat.social_subsidy', name:'壁垒②：百亿补贴心智与「货找人」单品爆款飞轮', group:'tech_moats',
+    characteristic:'摒弃传统货架搜索比价的冗长链路，用分布式算法把全网需求精准归集到少量高质价比爆款单品（SKU），Q3在线营销服务收入逆势大增12%至598亿元，在营销费用同比砍掉50亿元的同时稳住用户心智。',
+    labels:[{text:'Q3 在线营销 ¥598亿 (+12% YoY)', point:[0.0, 2.35, 0.55]}]
+  },
+  'moat.xinpinmu_support': {
+    id:'moat.xinpinmu_support', name:'壁垒③：「千亿扶持」惠商生态与「新拼姆」品牌化跃迁', group:'tech_moats',
+    characteristic:'2025年4月启动三年千亿级惠商「千亿扶持」，2026年3月再砸千亿落地「新拼姆」重仓上游产品定义、品控标准与品牌孵化，主动把短期利润表让渡给十年维度的供应链资产负债表。',
+    labels:[{text:'千亿扶持 + 新拼姆千亿品牌重仓', point:[0.0, 1.65, 0.55]}]
+  },
+  'moat.temu_local': {
+    id:'moat.temu_local', name:'壁垒④：全球第二大电商流量池（Temu）向本地化升级', group:'tech_moats',
+    characteristic:'Temu业务覆盖全球70余国，曾以13.4亿月访问量稳居全球电商网站第二；虽在2026年Q3受欧美关税切换拖累交易服务收入同比降12%至485亿元，但正成为「新拼姆」自营品牌全球冷启动的独家超级试验场。',
+    labels:[{text:'Temu 70+国流量池 · 37国本地化', point:[0.0, 0.95, 0.55]}]
+  },
+  // 4. Global Markets & Value Capital
+  'cust.domestic_temu': {
+    id:'cust.domestic_temu', name:'中国主站包邮进村 × Temu 欧洲（40% GMV）与北美本地仓转型', group:'customers',
+    characteristic:'国内靠“百亿补贴+国补+包邮进村”稳守基本盘；海外欧洲已成长为Temu核心增长极（占全球GMV约40%），与北美同步从“空运直邮”全面切换为“海外本地仓+本地卖家”模式以穿越关税周期。',
+    labels:[{text:'欧洲占Temu ~40% · 北美切本地仓', point:[0.95, 2.75, 0.20]}]
+  },
+  'cust.global_capital': {
+    id:'cust.global_capital', name:'估值裂谷与长线资金逆势加仓：段永平 H&H 与高瓴 HHLR', group:'customers',
+    characteristic:'因市场担忧短期增速放缓与千亿供应链投入，拼多多剔除账面现金后核心业务动态市盈率一度低至约4倍；但段永平旗下H&H在2026年Q3连续第三季增持至12.69%仓位，高瓴HHLR同步加仓博弈非对称重估。',
+    labels:[{text:'段永平H&H持仓升至12.69% · 高瓴加仓', point:[0.95, 1.95, 0.20]}]
+  },
+  // 5. Leadership & Culture
+  'talent.co_ceos': {
+    id:'talent.co_ceos', name:'陈磊 × 赵佳臻双联席董事长/CEO + 刘珺财务掌舵', group:'talent_org',
+    characteristic:'陈磊统筹技术架构、合规与全球化转型，赵佳臻提出“刀刃向内再造拼多多”死磕十年期供应链投资，财务副总裁刘珺稳守4,554亿元现金储备与30%经营利润率。',
+    labels:[{text:'陈磊 × 赵佳臻双联席CEO · 刘珺守现金', point:[0.85, 1.25, 0.15]}]
+  },
+  'talent.founder_culture': {
+    id:'talent.founder_culture', name:'黄峥「本分」文化基因与「Costco + 迪士尼」长期愿景', group:'talent_org',
+    characteristic:'创始人黄峥奠定的“本分”与“少即是多”极简组织文化深入骨髓：不迎合华尔街按季计分，宁愿主动在报表上“示弱”，把全年千亿级利润投进十年期农研科技与全球供应链底座。',
+    labels:[{text:'黄峥“本分”基因 · 十年供应链定力', point:[0.85, 0.72, 0.15]}]
+  }
+};
+
+const COMPANIES = [
+  // Core Anchor Entity
+  {
+    id:'pdd', name:'PDD Holdings 拼多多集团（全球 C2M 供应链与性价比电商巨头）', abbr:'PDD', exchange:'NASDAQ', ticker:'PDD', groupId:'tech_moats',
+    one:'以极简“货找人”算法与农工产业带直连起家，手握 ¥4,554 亿现金重仓「千亿扶持 + 新拼姆」迈向全球自营品牌零售实体',
+    analogy:'好比把“中国最庞大的工厂与农田”直接焊在“全球数亿消费者的手机屏”上——省掉一切中间商，2026年更拿出整整一年的千亿利润，要把流量平台再造为全球版“Costco + 迪士尼”。',
+    topics:['moat.cash_efficiency','moat.social_subsidy','moat.xinpinmu_support','moat.temu_local'],
+    capabilityLabels:['Q3 2026 营收 ¥1,083亿','归母净利 ¥295亿 · 营利+24.5%','现金 ¥4,554亿 · 研发+19%'],
+    route:'2026年主动步入“十年期供应链深度转型”：国内以千亿扶持与包邮进村稳守现金牛（Q3营销费降17%而广告收入涨12%），海外Temu顶住欧美关税切换37国本地仓，上海新拼姆三年千亿孵化自有品牌。',
+    metric:'Q3 2026 营收 ¥1,083亿（$16.2B，持平），在线营销 ¥598亿（+12%）、交易服务 ¥485亿（-12%），经营利润 ¥312亿（+24.5%），归母净利 ¥295亿；FY25 全年营收 ¥4,318亿、Non-GAAP净利 ¥1,073亿。',
+    hq:'爱尔兰都柏林 / 中国上海', products:['拼多多主站（百亿补贴/多多买菜）','Temu 全球电商（70+国）','新拼姆千亿供应链品牌引擎']
+  },
+
+  // 01 Supply - Industrial Belts & Agri (5)
+  {
+    id:'xinpinmu', name:'新拼姆（上海千亿级全球自营品牌与供应链孵化引擎）', abbr:'新拼姆', exchange:'核心子公司', ticker:'', groupId:'suppliers_semi',
+    one:'2026年3月落户上海的战略级重资产实体，首期现金注资150亿元、三年累计投入1,000亿元打通“拼多多+Temu”全球品牌化',
+    analogy:'如果京东用十年烧出“货怎么送到家”的物流壁垒，新拼姆就是砸千亿改造“货怎么被设计制造出来并拿到品牌溢价”的价值链路。',
+    topics:['sup.industrial_belts'],
+    capabilityLabels:['2026.03 上海落地 · 首期注资150亿','3年累计投入 1,000亿元','拼多多+Temu 双端冷启动分发'],
+    route:'切入上游产品定义、品控标准、协同制造与全球履约，依托Temu全球第二大电商流量池完成自有品牌冷启动，推动拼多多从“低价白牌聚集地”跃迁为高附加值全球零售实体。',
+    metric:'直接驱动2026年研发与履约投入上行（Q3研发¥51亿 +19%），成为管理层口中“未来十年核心战略重点”的最大载体。',
+    hq:'中国上海', products:['全球自营品牌矩阵孵化','协同制造与品控标准体系']
+  },
+  {
+    id:'industrial-belts', name:'中国制造业产业带矩阵（临沂户外/浙江桐庐/珠三角工厂）', abbr:'产业带', exchange:'核心供给群', ticker:'', groupId:'suppliers_semi',
+    one:'覆盖全国数百个细分制造集群，在拼多多消费数据反哺与「千亿扶持」下从纯代工升级为需求驱动的自有品牌工厂',
+    analogy:'以前只会帮国外大牌贴牌挣几块钱加工费的“隐形工厂”，现在直接看拼多多的消费趋势数据研发新品，自己当老板赚品牌钱。',
+    topics:['sup.industrial_belts'],
+    capabilityLabels:['山东临沂户外年销增10倍+','核心零部件自产率达90%+','C2M 需求反向定义生产'],
+    route:'借助平台消费洞察与流量扶持，山东临沂户外产业带等标杆商家引入新产线并推出自有品牌，浙江桐庐桂花引入真空低温微波干燥技术大幅延长花期附加值，实现从卖货到造产品的跨越。',
+    metric:'典型转型产业带商家年销量实现10倍以上跃升，农林工具等品类依托包邮进村订单量增长超30%。',
+    hq:'浙江 / 山东 / 广东 / 福建', products:['C2M 源头直供日用百货','高质价比国产新锐品牌']
+  },
+  {
+    id:'agri-origins', name:'中国农产品原产地直采（农地云拼与农业科技）', abbr:'农地云拼', exchange:'核心基本盘', ticker:'', groupId:'suppliers_semi',
+    one:'拼多多起家之本与最深护城河：直连全国农产区与千家万户餐桌，将非标生鲜转化为高复购标准化爆品',
+    analogy:'把分散在偏远县村的果农、菜农用拼团算法聚成“云端大订单”，跳过五层批发商，让农民多赚钱、城里人吃得起新鲜水果。',
+    topics:['sup.agri_governance'],
+    capabilityLabels:['全国农产区原产地直发','“包邮进村”打通双向流通','百香果等村镇单季数万单'],
+    route:'持续投入“农地云拼”与冷链物流下沉，2026年“包邮进村”不仅把生鲜送出大山，更把家电、农资与农具低成本送入偏远村镇，激活广袤县域双向消费增量。',
+    metric:'作为全平台最高频的流量与复购入口，持续为高客单价家电数码与日用百货输送高粘性活跃买家。',
+    hq:'云南 / 陕西 / 广西 / 山东产区', products:['原产地时令水果与生鲜','县域农资农具直供通道']
+  },
+  {
+    id:'brand-subsidy', name:'百亿补贴品牌矩阵（苹果/家电国补与头部大牌）', abbr:'百亿补贴', exchange:'核心货盘', ticker:'', groupId:'suppliers_semi',
+    one:'彻底撕掉“低端”标签的核心引擎：2026年百亿补贴全面叠加国家消费品以旧换新补贴（国补），贯穿全年高频促销',
+    analogy:'把一二线城市中产最爱的 iPhone、海尔空调和雅诗兰黛直接打到全网底价，用硬核正品大牌拉高全站客单价。',
+    topics:['sup.industrial_belts'],
+    capabilityLabels:['百亿补贴 + 2026国补双重叠加','全年常态化低价心智','高客单价一二线用户抓手'],
+    route:'通过正品险与直降补贴打破大牌传统渠道价盘，成为苹果等 3C 数码及大家电全网核心出货通道之一，大幅拉升平台高价值人群留存与广告变现效率。',
+    metric:'支撑2026年Q3在线营销服务收入在行业激烈竞争下依然实现 +12% 稳健增长至 ¥598 亿元。',
+    hq:'全球头部3C/家电/美妆品牌', products:['3C数码与家电国补专场','美妆/母婴/名酒正品直降']
+  },
+  {
+    id:'xiongan-hub', name:'雄安产业数据与生态治理中心（5,000人商家护航中枢）', abbr:'雄安中心', exchange:'治理基建', ticker:'', groupId:'suppliers_semi',
+    one:'2026年拼多多生态纠偏与高质量治理的实体重镇：员工规模突破5,000人，终结“无脑仅退款”并落地「申诉优赔」',
+    analogy:'专门给数百万合规商家撑腰的“大型仲裁院与数据参谋部”——每天自掏腰包超千万元补偿遭遇恶意羊毛党的良心卖家。',
+    topics:['sup.agri_governance'],
+    capabilityLabels:['2026.09 规模突破 5,000人','「申诉优赔」单日赔付超千万','全年推出 180+ 项治理举措'],
+    route:'在雄安新区落地传统产业数据处理服务中心与高质量发展综合服务中心，承担商家申诉审核、食品安全标识治理与产业数据分析，同步下调商家保证金门槛并全面落实税务合规。',
+    metric:'2026年以来已推出180余项治理举措（Q3单季30余项），显著改善商家满意度与平台长期供给稳定性。',
+    hq:'中国河北雄安新区', products:['商家申诉优赔与风控审核','传统产业大数据监测服务']
+  },
+
+  // 02 Logistics, Local Warehouse & Cloud/Payment (5)
+  {
+    id:'jt-express', name:'极兔速递 J&T Express（拼多多系最紧密全球快递伙伴）', abbr:'1519.HK', exchange:'HKEX', ticker:'1519.HK', groupId:'suppliers_sys',
+    one:'与拼多多深度同频成长的全球化快递巨头，横跨中国高性价比件、东南亚第一快递网与中东拉美跨境履约',
+    analogy:'拼多多最默契的“铁血物流兄弟”：国内帮拼多多把偏远件成本打到极致，海外还能顺着东南亚和拉美帮 Temu 送货上门。',
+    topics:['sup.logistics_local'],
+    capabilityLabels:['国内高性价比包裹主力','东南亚市占第一 · 拉美扩张','深度契合拼多多/Temu件量'],
+    route:'依托高密度网点与自动化分拣中心承接拼多多海量高性价比订单，并在东南亚、中东及拉美等新兴市场构筑本土尾程派送网络，成为中国电商出海的天然物流搭档。',
+    metric:'港股上市（1519.HK），与拼多多国内包邮进村及海外新兴市场扩张形成高度正向规模飞轮。',
+    hq:'上海 / 印尼雅加达', products:['中国全境高性价比快递','东南亚/拉美/中东本土履约']
+  },
+  {
+    id:'zto-tongda', name:'中通 / 圆通 / 韵达（三通一达国内亿级包裹与包邮进村底座）', abbr:'ZTO', exchange:'NYSE / HKEX', ticker:'ZTO / 2057.HK', groupId:'suppliers_sys',
+    one:'中国快递行业绝对运力基石，以全球最低单票履约成本托起拼多多每日亿级包裹与偏远乡村“包邮进村”',
+    analogy:'没有三通一达把跨省快递做到两三块钱一单的奇迹，就没有拼多多 9.9 元包邮还能把货送到新疆西藏村口的商业模式。',
+    topics:['sup.logistics_local'],
+    capabilityLabels:['全球最低单票快递成本','中通领跑中国件量份额','支撑“包邮进村”下沉履约'],
+    route:'通过干线集运中转、县乡共配与平台中转费减免政策深度联动，2026年将新疆、西藏、青海等偏远地区二段运费大幅压降，把曾经的物流盲区变成产业带商家的纯新增市场。',
+    metric:'中通快递（ZTO）长期稳居中国快递件量榜首，拼多多是三通一达全网最核心的包裹件量来源。',
+    hq:'中国上海 / 杭州', products:['全国亿级日均包裹干线','西部偏远地区集运包邮网络']
+  },
+  {
+    id:'temu-local-wh', name:'Temu 37国海外本地仓与半托管履约网络', abbr:'海外本地仓', exchange:'全球基建', ticker:'', groupId:'suppliers_sys',
+    one:'2026年Temu穿越欧美关税风暴的生死转型工程：覆盖37个国家，将跨境空运直邮重构为“本地库存 + 本地尾程配送”',
+    analogy:'以前是一个个小包裹坐飞机从广州直飞纽约和巴黎蹭免税；现在直接整柜海运提前囤进波兰、德国和美国本地仓，既躲关税又2天送达！',
+    topics:['sup.logistics_local'],
+    capabilityLabels:['本地卖家项目覆盖 37 国','绕开欧盟 €3+€2 跨境小包税','联手 DHL / USPS / UPS 尾程'],
+    route:'2025年美国取消$800小额免税、2026年7月欧盟征收€3/品目关税及11月加征€2处理费后，Temu迅速将大件与高复购商品前移至欧美本地仓，本地卖家自主定价履约、平台提供流量曝光。',
+    metric:'波兰等欧盟境内本地仓商品较跨境直邮每单直接省下最高 €10 关税与处理费，成为2026下半年核心破局点。',
+    hq:'美欧多国本地仓网（37国）', products:['Temu Local Seller 本地仓体系','欧美本土尾程极速配送']
+  },
+  {
+    id:'tencent-wechat', name:'腾讯微信生态与微信支付（社交裂变入口与低成本支付底座）', abbr:'0700.HK', exchange:'HKEX', ticker:'0700.HK', groupId:'suppliers_sys',
+    one:'拼多多最重要战略股东与超级流量/支付基石，微信13亿+用户社交关系链与小程序成就了拼多多极低获客成本',
+    analogy:'别人花几百块买一个新用户，拼多多靠微信群里的一句“帮我砍一刀/一起拼单”和一键微信支付，把获客成本压到全行业最低。',
+    topics:['sup.cloud_payment'],
+    capabilityLabels:['战略股东 · 微信生态深度协同','微信支付无缝闭环转化','极低边际获客成本优势'],
+    route:'通过微信小程序、朋友圈/社群分享卡片与微信支付免密闭环，持续为拼多多主站、多多买菜及百亿补贴提供高频自然流量，助力2026年Q3在销售费用大降17%的情况下依然稳住核心广告增长。',
+    metric:'腾讯既是拼多多早期核心战略股东，亦在社交入口、支付通道与底层云服务三大维度长期共生。',
+    hq:'中国深圳', products:['微信生态与小程序流量入口','微信支付高并发清结算通道']
+  },
+  {
+    id:'cloud-ai-infra', name:'腾讯云与分布式 AI 推荐算力集群', abbr:'云与算法', exchange:'技术底座', ticker:'', groupId:'suppliers_sys',
+    one:'支撑数亿用户千人千面“货找人”推荐、大促峰值并发与跨国数据合规的混合云与自研算法底座',
+    analogy:'拼多多没有传统货架，用户的首页就是一台24小时高速运转的超级推荐大脑，猜中你下一秒最想买什么，下单就只需点两下。',
+    topics:['sup.cloud_payment'],
+    capabilityLabels:['Q3 2026 研发 ¥51亿 (+19%)','FY25 全年研发 ¥165亿 (+30%)','高并发大促与跨国合规云'],
+    route:'依托腾讯云及海外多云基础设施承载弹性峰值算力，同时连续多年大幅加码自研研发投入（FY25 +30%、Q3 2026 +19%），用于分布式推荐算法、多语言跨境翻译与供应链智能定价预测。',
+    metric:'2026年Q3单季研发投入达 ¥51 亿元（$7.55亿），带宽、服务器与算法工程师薪酬为核心增长项。',
+    hq:'上海 / 深圳 / 都柏林', products:['分布式“货找人”推荐引擎','跨境多云合规与智能定价系统']
+  },
+
+  // 03 Four Core Moats (4)
+  {
+    id:'moat-cash-eff', name:'壁垒①：¥4,554亿超级现金库与极致组织人效', abbr:'4554亿现金', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'账上躺着超 4,554 亿元现金及短期投资（另加 1,157 亿长投），用不到友商零头的员工规模赚出全年千亿级净利润',
+    analogy:'别人打价格战要借钱输血，拼多多账上现金比自己四个季度的总营收加起来还多——这场十年期供应链耐力赛，它最有底气等得起！',
+    topics:['moat.cash_efficiency'],
+    capabilityLabels:['现金及短投 ¥4,554亿 ($679亿)','Q3 Non-GAAP 营利率 30.1%','Q3 经营现金流 ¥430亿'],
+    route:'极简扁平组织架构与高频复用技术中台造就了全球互联网罕见的超高人均创收与人均创利；充沛的现金储备让管理层敢于无惧短期股价波动，逆周期重仓三年千亿供应链。',
+    metric:'截至 2026.09.30 现金及短投 ¥4,554亿（较2025年末再增 ¥331亿），Q3 经营利润 ¥312亿（同比 +24.5%）。',
+    hq:'集团核心财务壁垒', products:['¥4,554亿无负债压力现金池','全球顶级互联网人均产效']
+  },
+  {
+    id:'moat-social-sub', name:'壁垒②：百亿补贴心智与「货找人」单品爆款飞轮', abbr:'算法心智', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'用单品信息流推荐把流量高度集中给全网最优价商家，形成“极低价→高复购→更高商家竞价广告 ROI”的自我强化飞轮',
+    analogy:'在传统电商你要翻十页比价，在拼多多算法直接把全网最便宜的那一款推到你眼前——买家省心，卖家卖爆，平台广告费水涨船高。',
+    topics:['moat.social_subsidy'],
+    capabilityLabels:['Q3 在线营销 ¥598亿 (+12%)','Q3 营销费用反降 17% (-¥50亿)','百亿补贴+国补心智稳固'],
+    route:'即便在2026年Q3主动砍掉50亿元销售费用、并叠加商家减免政策，在线营销服务收入仍逆势大增12%至598亿元，证明主站货币化效率与用户低价心智具备极强韧性。',
+    metric:'Q3 2026 在线营销服务占总营收回升至 55.2%（¥598亿），销售费用率大幅压降至 23.3%。',
+    hq:'拼多多主站核心壁垒', products:['单品爆款信息流算法','百亿补贴国民级心智入口']
+  },
+  {
+    id:'moat-xinpinmu', name:'壁垒③：「千亿扶持」惠商生态与「新拼姆」品牌化跃迁', abbr:'千亿重仓', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'左手“千亿扶持”让利商家、终结无脑仅退款并推行包邮进村，右手“新拼姆”砸千亿孵化全球自有品牌，重塑十年壁垒',
+    analogy:'把利润表上的短期确定性，主动搬进十年尺度的资产负债表——一旦跑通“供应链孵化品牌 + 全球流量分发”，就是中国版 Costco。',
+    topics:['moat.xinpinmu_support'],
+    capabilityLabels:['三年千亿惠商「千亿扶持」','三年千亿品牌「新拼姆」','终结仅退款 · 治理全面升级'],
+    route:'从“纯粹的流量收租平台”向“深度嵌入制造研发与全球品牌孵化的供应链实体”进化，虽然短期拉低利润增速，却从根源上筑牢了竞争对手难以抄袭的产业纵深。',
+    metric:'2025年4月启动千亿扶持、2026年3月注资150亿启动新拼姆、9月雄安治理中心破5,000人，战略执行极度坚决。',
+    hq:'供应链长期护城河', products:['千亿级惠商减免与产业升级','新拼姆全球自有品牌孵化']
+  },
+  {
+    id:'moat-temu-global', name:'壁垒④：Temu 全球第二大电商流量池与本地化破局', abbr:'TEMU-70国', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'不到四年横扫全球 70 余国，以 13.4 亿月访问量稳居全球电商网站第二，正经历从“直邮奇迹”向“37国本地仓”的成人礼',
+    analogy:'Temu 已经是仅次于亚马逊的全球第二大线上卖场；2026年虽然撞上欧美关税高墙，但只要扛过本地仓切换，它就是新拼姆品牌出海的现成高速公路。',
+    topics:['moat.temu_local'],
+    capabilityLabels:['覆盖全球 70+ 国家与地区','37国启动本地卖家半托管','月访问量 13.4亿 居全球第二'],
+    route:'面对美国取消免税与欧盟€3+€2关税冲击，Temu主动收缩高关税跨境直邮占比（导致Q3交易服务收入-12%至485亿元），全力转向海外本地仓、本土合规审核与高客单价品类。',
+    metric:'欧洲GMV占比已达约40%且用户规模逼近亚马逊欧洲，本地化转型深度将决定下一阶段弹性爆发。',
+    hq:'Temu 全球出海业务', products:['Temu 全托管 + 半托管双引擎','全球70国跨境消费流量池']
+  },
+
+  // 04 Global Markets & Value Capital (5)
+  {
+    id:'market-china', name:'中国主站与下沉县乡市场（百亿补贴 × 包邮进村）', abbr:'中国主站', exchange:'压舱石市场', ticker:'', groupId:'customers',
+    one:'拼多多最稳固的千亿利润压舱石：一二线靠“百亿补贴+国补”抢中产，广袤乡村靠“包邮进村”挖纯新增量',
+    analogy:'从上海白领抢新款手机，到新疆青海村镇网购农林工具和百香果，中国主站横跨全消费层级，稳稳托起全集团现金流。',
+    topics:['cust.domestic_temu'],
+    capabilityLabels:['主站广告 Q3 逆势 +12%','“包邮进村”覆盖偏远县乡','多多买菜高频生鲜锁客'],
+    route:'在国补贯穿2026全年、电商存量竞争白热化背景下，拼多多通过砍掉低效营销投放、优化商家治理与发力偏远村镇履约，守住了最高盈利质量的中国电商基本盘。',
+    metric:'中国主站贡献绝大部分在线营销收入（Q3 ¥598亿）与核心正向经营现金流。',
+    hq:'中国全境（一二线至偏远村镇）', products:['拼多多 App 主站与百亿补贴','多多买菜次日达社区生鲜']
+  },
+  {
+    id:'market-europe', name:'Temu 欧洲主战场（贡献 ~40% 全球 GMV · 关税大考）', abbr:'欧洲市场', exchange:'海外第一极', ticker:'', groupId:'customers',
+    one:'Temu 增速最快、占比最高（~40% GMV）的核心海外市场，2026年正加速以波兰/德国本地仓化解欧盟新关税冲击',
+    analogy:'欧洲消费者对高性价比的狂热曾让 Temu 用户直逼亚马逊；如今欧盟竖起 €3+€2 关税门槛，谁先把货囤进欧盟本地仓谁就能吃下全场。',
+    topics:['cust.domestic_temu'],
+    capabilityLabels:['占 Temu 全球 GMV 约 40%','2026.07/11 欧盟 €3+€2 新税','波兰/德国本地仓加速替代'],
+    route:'2026年7月欧盟征收€3固定关税、11月叠加€2处理费，Q3成为首个完整计费冲击季（德法直邮短暂承压）；Temu已提交DSA合规行动计划并加速招募欧洲本土卖家与本地仓入驻。',
+    metric:'欧洲2026年局部阶段GMV增速仍超60%，是美国政策逆风下Temu全球化最重要的弹性压舱石。',
+    hq:'英国 / 德国 / 法国 / 波兰', products:['Temu EU 本地卖家中心','欧盟 DSA 合规与14天退款承诺']
+  },
+  {
+    id:'market-us', name:'Temu 北美市场（$800免税终结后的本地化重塑）', abbr:'北美市场', exchange:'海外主力', ticker:'', groupId:'customers',
+    one:'Temu 爆发起点与最大单一消费国，在2025年美国取消800美元小额免税后，2026年全面重塑为美国本地仓履约经济模型',
+    analogy:'告别“中国空运直发免税红利”，全面改成大货海运进美国仓再由本地发货——阵痛难免，但客单价更高、物流更快、合规更稳。',
+    topics:['cust.domestic_temu'],
+    capabilityLabels:['关闭低效直邮切本地仓','高客单价大件家居占比升','本土合规与第三方质检'],
+    route:'主动调整美国站投放节奏（助力集团Q3销售费用同比大降50亿元），将重心转向美国本土有现货库存的半托管卖家及未来新拼姆出海自营品牌，重算单均UE模型。',
+    metric:'北美模式切换是2026年Q3交易服务收入同比回落12%的主因，但也换来了集团整体利润率大幅反弹。',
+    hq:'美国 / 加拿大', products:['Temu US 半托管本地仓','高质价比家居/户外大件']
+  },
+  {
+    id:'market-emerging', name:'日韩 / 拉美 / 东南亚与澳洲（70+国多元化增量）', abbr:'新兴70国', exchange:'全球增量', ticker:'', groupId:'customers',
+    one:'覆盖日本、韩国、澳洲、拉美及东南亚超70个国家，通过多区域广撒网有效对冲单一地缘关税波动',
+    analogy:'把鸡蛋分散放进全球70多个篮子里——欧美筑起关税墙时，日本、拉美和澳洲的高增长继续给 Temu 输血。',
+    topics:['cust.domestic_temu'],
+    capabilityLabels:['业务已覆盖全球 70+ 国','日韩高客单 + 拉美高增速','分散单一地缘关税风险'],
+    route:'因地制宜接入日本、澳洲、墨西哥、巴西及东南亚本地物流与支付体系，延续极致性价比与游戏化互动裂变打法，持续扩大全球独立访客底盘。',
+    metric:'与欧美共同撑起 Temu 3.66 亿+ 全球月度独立访客的超级出海版图。',
+    hq:'日本 / 澳洲 / 巴西 / 墨西哥', products:['Temu 亚太与拉美多语种站点','本土化支付与尾程合作']
+  },
+  {
+    id:'value-investors', name:'长线价值资本阵营（段永平 H&H · 高瓴 HHLR 逆势重仓）', abbr:'价值资本', exchange:'核心股东', ticker:'', groupId:'customers',
+    one:'当短线资金因“千亿投入与营收放缓”将拼多多砸至剔除现金约4倍PE时，顶级长期价值投资者连续三季逆势大幅加仓',
+    analogy:'华尔街盯着下季度的利润表犹豫不决，而段永平用真金白银投票：账上4,554亿现金托底、4倍核心PE买中国最强供应链，赔率极度不对称！',
+    topics:['cust.global_capital'],
+    capabilityLabels:['段永平 H&H Q3 增持 297万股','H&H 持仓占比升至 12.69%','高瓴 HHLR 同期逆势加仓'],
+    route:'2026年Q3，段永平旗下H&H连续第三个季度增持拼多多（持仓占比由9.99%跃升至12.69%，同期大幅减持英伟达），高瓴HHLR同步加仓，与短线博弈资金形成鲜明对比。',
+    metric:'动态估值一度处于历史底部10%分位、剔除现金后核心业务PE仅约4倍，安全边际与品牌化重估期权并存。',
+    hq:'全球顶级长线投资机构', products:['长线产业资本定价锚','非对称价值重估共识']
+  },
+
+  // 05 Leadership & Culture (5)
+  {
+    id:'chen-lei', name:'陈磊 Lei Chen（联席董事长兼联席 CEO · 技术与全球化掌舵）', abbr:'陈磊', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'拼多多创始元老与前 CTO，现兼任联席董事长、联席 CEO 与总法律顾问，掌舵全球业务合规、算法底座与组织深度转型',
+    analogy:'出身计算机科学家的冷静掌舵人：在欧美关税与监管风暴最猛烈时，第一时间把“合规”和“长期转型”刻进全公司最高优先级。',
+    topics:['talent.co_ceos'],
+    capabilityLabels:['联席董事长兼联席 CEO','统筹 Temu 全球合规转型','直言进入“组织深度转型期”'],
+    route:'2026年Q3财报会上定调：“本季度标志着业务、内部流程和组织深度转型的开始”，冷静应对美国免税取消与欧盟关税新政，主导全球履约本地化与长期合规架构建设。',
+    metric:'清华大学本科、威斯康星大学计算机博士，2020年接棒CEO以来带领拼多多完成营收体量跨越式扩张。',
+    hq:'上海 / 都柏林', products:['全球业务与合规顶层架构','分布式技术与算法战略']
+  },
+  {
+    id:'zhao-jiazhen', name:'赵佳臻 Jiazhen Zhao（联席董事长兼联席 CEO · 供应链总司令）', abbr:'赵佳臻', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'拼多多创始核心干将、“花名冬枣”，2023年晋升联席CEO、现任联席董事长兼联席CEO，亲手操盘千亿供应链与再造拼多多',
+    analogy:'从泥土里打出来的供应链狠人——当年带队拿下多多买菜第一战，如今喊出“刀刃向内再造拼多多”，死磕十年期千亿产业带升级。',
+    topics:['talent.co_ceos'],
+    capabilityLabels:['联席董事长兼联席 CEO','定调“未来十年重仓供应链”','主导“千亿扶持”与新拼姆'],
+    route:'2026年明确提出“供应链投资将是未来十年的核心战略重点”及“刀刃向内再造拼多多”，亲自推动终结无脑仅退款、雄安5,000人治理中心落地以及上海新拼姆千亿品牌孵化。',
+    metric:'从农业供应链与多多买菜一线成长起来的实战派统帅，与陈磊形成“技术全球化 + 供应链深耕”完美双核。',
+    hq:'中国上海', products:['千亿扶持与产业带升级','新拼姆与生态高质量发展']
+  },
+  {
+    id:'liu-jun', name:'刘珺 Jun Liu（财务副总裁 · ¥4,554亿超级现金库大管家）', abbr:'刘珺', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'拼多多财务掌门人（VP of Finance），在千亿级战略投入周期中稳健守护 4,554 亿元现金储备与 30% 经营利润率',
+    analogy:'既敢批出千亿预算支持产业带和新拼姆，又能把销售费用精准收紧 50 亿元稳住利润的“铁腕财务大管家”。',
+    topics:['talent.co_ceos'],
+    capabilityLabels:['财务副总裁 (VP of Finance)','稳守 ¥4,554亿现金与短投','平衡战略重仓与 30% 营利率'],
+    route:'在2026年各季财报中持续向市场传递长期主义纪律：明确公司处于“战略投资期”，优先扶持商家与产业生态，同时在Q3实现销售费用同比降17%、经营利润逆势大涨24.5%的惊艳掌控力。',
+    metric:'掌管总资产 ¥6,880 亿元、净现金及金融资产超 5,700 亿元的超级资产负债表。',
+    hq:'中国上海', products:['集团资本配置与财务纪律','千亿战略投入预算风控']
+  },
+  {
+    id:'colin-huang', name:'黄峥 Colin Huang（创始人 · “本分”文化与 Costco+迪士尼奠基人）', abbr:'黄峥', exchange:'创始人', ticker:'', groupId:'talent_org',
+    one:'2015年创立拼多多，2021年卸任董事长投身食品与生命科学基础研究，但其“本分”价值观与极简组织基因仍是公司灵魂',
+    analogy:'退居幕后却写好了拼多多未来十年的底层代码：不看短期季度脸色，把利润砸回供应链，静待时间开花。',
+    topics:['talent.founder_culture'],
+    capabilityLabels:['2015年创立拼多多','奠定“本分”与极简组织基因','提出“Costco + 迪士尼”愿景'],
+    route:'早年提出“Costco（极致性价比好货）+ 迪士尼（娱乐化购物体验）”终极蓝图；2026年拼多多砸千亿通过新拼姆孵化全球自营品牌，正是其最初零售理想走向现实的关键一跃。',
+    metric:'培养出陈磊、赵佳臻等稳定接班梯队，实现了中国互联网极为罕见的平滑创始人交棒。',
+    hq:'中国上海 / 科研公益领域', products:['“本分”企业文化与顶层价值观','农业与食品科技长期愿景']
+  },
+  {
+    id:'duoduo-agri-team', name:'多多买菜与农研科技团队（高频生鲜履约与农业数字化先锋）', abbr:'多多买菜', exchange:'核心业务线', ticker:'', groupId:'talent_org',
+    one:'打赢中国社区团购终极之战的铁军，依托全国网格仓次日达网络与多多农研科技大赛，持续提升农产品流通效率',
+    analogy:'把拼多多的线上流量和线下千城万镇的冷链网格仓打通，既卖新鲜蔬菜稳住高频打开率，又把最懂供应链的实战干将输送到全集团。',
+    topics:['talent.founder_culture'],
+    capabilityLabels:['中国社区生鲜履约绝对龙头','次日达全国网格仓网络','多多农研科技大赛赋能产区'],
+    route:'通过极致的网格仓密度、本地直采与低损耗履约，将社区生鲜做成高频低成本的日活护城河，并与主站“包邮进村”形成城乡双向履约协同。',
+    metric:'不仅贡献稳定高频活跃用户，更成为拼多多锤炼供应链管理人才（如赵佳臻与新拼姆骨干）的“黄埔军校”。',
+    hq:'全国千城网格仓网络', products:['多多买菜次日达生鲜网络','多多农研科技与智慧农业']
+  }
+];
+
+const RELATIONS = [
+  // Supply -> PDD
+  {id:'r1', source:'xinpinmu', target:'pdd', type:'supplier', label:'三年千亿孵化全球自营品牌引擎', detail:'2026年3月落户上海，首期现金注资150亿，整合拼多多与Temu供应链推动从流量平台向自有品牌零售实体跃迁。', url:'https://www.pddholdings.com'},
+  {id:'r2', source:'industrial-belts', target:'pdd', type:'supplier', label:'C2M 源头工厂直供与自有品牌升级', detail:'山东临沂户外、浙江桐庐等产业带借助平台消费数据反向研发新品，部分商家年销大增10倍以上。', url:'https://www.pddholdings.com'},
+  {id:'r3', source:'agri-origins', target:'pdd', type:'supplier', label:'农地云拼原产地直连与高频复购', detail:'直连全国农产品产区，消除多层批发加价，叠加“包邮进村”打通城乡农产品与农资双向大循环。', url:'https://www.pddholdings.com'},
+  {id:'r4', source:'brand-subsidy', target:'pdd', type:'supplier', label:'百亿补贴 + 2026国补拉升中产客单', detail:'苹果、家电与美妆头部品牌通过百亿补贴叠加国家以旧换新补贴直降，撑起一二线高价值消费。', url:'https://www.pddholdings.com'},
+  {id:'r5', source:'xiongan-hub', target:'pdd', type:'supplier', label:'5,000人治理中枢 · 单日优赔超千万', detail:'2026年9月雄安中心突破5,000人，终结无脑仅退款并落地180余项治理举措，全面托底良性商家生态。', url:'https://www.pddholdings.com'},
+  {id:'r6', source:'jt-express', target:'pdd', type:'supplier', label:'国内高性价比快递与新兴市场协同', detail:'极兔速递（1519.HK）与拼多多深度同频，承接国内海量高性价比件并在东南亚与拉美支撑出海履约。', url:'https://www.jtexpress.com'},
+  {id:'r7', source:'zto-tongda', target:'pdd', type:'supplier', label:'亿级包裹最低成本底座与包邮进村', detail:'中通（ZTO）等三通一达依托全网集运与平台中转费减免，实现偏远村镇与西部包邮普惠履约。', url:'https://www.zto.com'},
+  {id:'r8', source:'temu-local-wh', target:'pdd', type:'supplier', label:'37国海外本地仓绕开欧美关税墙', detail:'面对美国取消$800免税与欧盟€3+€2关税，Temu加速把货前移至美欧本地仓与半托管模式。', url:'https://www.temu.com'},
+  {id:'r9', source:'tencent-wechat', target:'pdd', type:'supplier', label:'微信社交裂变入口与免密支付闭环', detail:'战略股东腾讯提供微信生态流量与微信支付底座，成就拼多多极低获客成本与高转化闭环。', url:'https://www.tencent.com'},
+  {id:'r10', source:'cloud-ai-infra', target:'pdd', type:'supplier', label:'Q3 研发 ¥51亿 (+19%) 驱动分布式推荐', detail:'腾讯云与自研高并发算法集群支撑“货找人”精准分发、大促峰值算力与跨国合规运营。', url:'https://investor.pddholdings.com'},
+
+  // Four Moats -> PDD
+  {id:'r11', source:'moat-cash-eff', target:'pdd', type:'moat', label:'壁垒①：¥4,554亿现金 · 30.1% 营利率', detail:'现金及短投超单季营收4倍，Q3经营利润大涨24.5%至312亿元，提供十年期供应链投入的绝对底气。', url:'https://investor.pddholdings.com'},
+  {id:'r12', source:'moat-social-sub', target:'pdd', type:'moat', label:'壁垒②：广告逆势 +12% · 营销费降 17%', detail:'Q3营销费用大砍50亿元而在线营销收入反增12%至598亿元，验证用户低价心智与单品算法极强粘性。', url:'https://investor.pddholdings.com'},
+  {id:'r13', source:'moat-xinpinmu', target:'pdd', type:'moat', label:'壁垒③：千亿扶持 + 新拼姆品牌化跃迁', detail:'主动将短期利润表转化为十年供应链壁垒，从流量收租升级为“产品定义+品控+全球品牌孵化”引擎。', url:'https://www.pddholdings.com'},
+  {id:'r14', source:'moat-temu-global', target:'pdd', type:'moat', label:'壁垒④：全球第二大流量池（70+国）', detail:'Temu以13.4亿月访问量成为仅次于亚马逊的全球电商卖场，正成为新拼姆自营品牌出海的现成试验场。', url:'https://www.temu.com'},
+
+  // PDD -> Global Markets & Capital
+  {id:'r15', source:'pdd', target:'market-china', type:'customer', label:'利润压舱石：一二线国补 + 乡村包邮', detail:'中国主站稳守高盈利基本盘，一边靠百亿补贴+国补抢中产，一边靠包邮进村开拓偏远县乡增量。', url:'https://www.pddholdings.com'},
+  {id:'r16', source:'pdd', target:'market-europe', type:'customer', label:'海外第一极：占 Temu 全球 GMV ~40%', detail:'欧洲用户直逼亚马逊欧洲，面对2026年欧盟€3+€2新关税，正全面加速波兰/德国本地仓切换。', url:'https://www.temu.com'},
+  {id:'r17', source:'pdd', target:'market-us', type:'customer', label:'北美重塑：告别直邮免税切美国本地仓', detail:'美国取消$800免税后Temu主动优化投放并切换本地库存+半托管，重算高客单价单均盈利模型。', url:'https://www.temu.com'},
+  {id:'r18', source:'pdd', target:'market-emerging', type:'customer', label:'70+国广撒网：日韩高客单 + 拉美高增', detail:'日本、韩国、澳洲、拉美与东南亚多点开花，有效分散欧美单一地缘关税政策风险。', url:'https://www.temu.com'},
+  {id:'r19', source:'pdd', target:'value-investors', type:'customer', label:'段永平 H&H 持仓升至 12.69% · 高瓴加仓', detail:'剔除现金核心业务仅约4倍PE的估值裂谷，吸引段永平连续三季大举加仓与高瓴HHLR同步增持。', url:'https://investor.pddholdings.com'},
+
+  // Talent -> PDD & Moats
+  {id:'r20', source:'chen-lei', target:'moat-temu-global', type:'talent', label:'联席CEO统筹全球合规与组织深度转型', detail:'陈磊直面欧美监管与关税周期，带领Temu推进本地化履约并开启公司内部流程与组织深度升级。', url:'https://investor.pddholdings.com'},
+  {id:'r21', source:'zhao-jiazhen', target:'moat-xinpinmu', type:'talent', label:'联席CEO喊出“刀刃向内”死磕十年供应链', detail:'赵佳臻定调供应链为未来十年核心战略，亲抓千亿扶持、雄安治理中心与新拼姆品牌孵化。', url:'https://investor.pddholdings.com'},
+  {id:'r22', source:'liu-jun', target:'moat-cash-eff', type:'talent', label:'财务副总裁稳守 ¥4,554亿现金与高营利率', detail:'刘珺精准平衡千亿战略投入与费用纪律，助力Q3销售费用大降17%、经营利润逆势跳涨24.5%。', url:'https://investor.pddholdings.com'},
+  {id:'r23', source:'colin-huang', target:'pdd', type:'talent', label:'创始人奠定“本分”基因与十年零售愿景', detail:'黄峥留下的“本分”文化与“Costco+迪士尼”终极愿景，正在新拼姆与全球供应链重仓中落地成型。', url:'https://www.pddholdings.com'},
+  {id:'r24', source:'duoduo-agri-team', target:'moat-social-sub', type:'talent', label:'社区生鲜次日达网格仓锁死高频日活', detail:'多多买菜稳居国内社区团购龙头，以高频生鲜反哺主站活跃度并持续为集团输送供应链实战铁军。', url:'https://www.pddholdings.com'}
+];
+
+const RELATION_COLORS = {
+  supplier: '#E02E24',
+  moat: '#10B981',
+  customer: '#F59E0B',
+  talent: '#8B5CF6'
+};
+
+const PRIORITY = [
+  'pdd',
+  'xinpinmu','industrial-belts','temu-local-wh','jt-express','tencent-wechat',
+  'moat-cash-eff','moat-social-sub','moat-xinpinmu','moat-temu-global',
+  'market-china','market-europe','market-us','market-emerging','value-investors',
+  'chen-lei','zhao-jiazhen','liu-jun','colin-huang','duoduo-agri-team',
+  'agri-origins','brand-subsidy','xiongan-hub','zto-tongda','cloud-ai-infra'
+];
+
+const ENTITY_META = {
+  'pdd': {
+    tag: '现金 ¥4,554亿',
+    stats: [
+      {label:'Q3 2026 单季营收', value:'¥1,083亿', sub:'$16.2B · FY25 全年 ¥4,318亿'},
+      {label:'Q3 经营利润', value:'¥312亿', sub:'+24.5% YoY · Non-GAAP ¥326亿'},
+      {label:'Q3 归母净利润', value:'¥295亿', sub:'Non-GAAP ¥310亿 · 韧性超预期'},
+      {label:'现金及短期投资', value:'¥4,554亿', sub:'$679亿 · 另加 ¥1,157亿长投'}
+    ]
+  },
+  'xinpinmu': {
+    tag: '3年千亿品牌',
+    stats: [
+      {label:'首期现金注资', value:'¥150亿', sub:'2026年3月落户上海'},
+      {label:'三年总投入规划', value:'¥1,000亿', sub:'整合拼多多+Temu孵化自营品牌'}
+    ]
+  },
+  'industrial-belts': {
+    tag: 'C2M 工厂升级',
+    stats: [
+      {label:'标杆增长', value:'年销 10x+', sub:'山东临沂户外等产业带品牌化'},
+      {label:'自产率跃升', value:'90%+', sub:'需求反向定义产线升级'}
+    ]
+  },
+  'agri-origins': {
+    tag: '农地云拼',
+    stats: [
+      {label:'核心链路', value:'产地直采', sub:'跳过多层批发商普惠供需'},
+      {label:'下沉增量', value:'包邮进村', sub:'农林工具等品类订单增 30%+'}
+    ]
+  },
+  'brand-subsidy': {
+    tag: '百补 + 国补',
+    stats: [
+      {label:'2026 升级', value:'叠加国补', sub:'全年常态化正品直降补贴'},
+      {label:'广告拉动', value:'+12% YoY', sub:'支撑 Q3 营销收入达 ¥598亿'}
+    ]
+  },
+  'xiongan-hub': {
+    tag: '5,000人治理',
+    stats: [
+      {label:'团队规模', value:'5,000人+', sub:'2026年9月雄安新区突破'},
+      {label:'申诉优赔', value:'日赔千万+', sub:'全年推出 180+ 项治理举措'}
+    ]
+  },
+  'jt-express': {
+    tag: '1519.HK',
+    stats: [
+      {label:'国内协同', value:'高性价比件', sub:'深度绑定拼多多件量规模'},
+      {label:'出海优势', value:'东南亚第一', sub:'同步拓展中东与拉美尾程'}
+    ]
+  },
+  'zto-tongda': {
+    tag: 'ZTO 亿级件',
+    stats: [
+      {label:'核心壁垒', value:'极致单票成本', sub:'托起 9.9元包邮与偏远集运'},
+      {label:'2026 深化', value:'包邮进村', sub:'打通新疆西藏等西部履约'}
+    ]
+  },
+  'temu-local-wh': {
+    tag: '37国本地仓',
+    stats: [
+      {label:'覆盖范围', value:'37 个国家', sub:'本地卖家半托管模式扩张'},
+      {label:'关税对冲', value:'省 €10/单', sub:'绕开欧盟 €3关税 + €2处理费'}
+    ]
+  },
+  'tencent-wechat': {
+    tag: '0700.HK 股东',
+    stats: [
+      {label:'生态协同', value:'社交+支付', sub:'微信生态与免密支付闭环'},
+      {label:'费用优势', value:'营销费 -17%', sub:'Q3 销售费用降至 ¥253亿'}
+    ]
+  },
+  'cloud-ai-infra': {
+    tag: 'Q3 研发 ¥51亿',
+    stats: [
+      {label:'Q3 研发投入', value:'¥51亿', sub:'同比 +19% · FY25 ¥165亿 (+30%)'},
+      {label:'核心能力', value:'货找人算法', sub:'分布式推荐与跨国合规云'}
+    ]
+  },
+  'moat-cash-eff': {
+    tag: '4倍季收现金',
+    stats: [
+      {label:'现金及短投', value:'¥4,554亿', sub:'较 2025 年末再增 ¥331亿'},
+      {label:'盈利质量', value:'30.1% 营利率', sub:'Q3 经营现金流 ¥430亿'}
+    ]
+  },
+  'moat-social-sub': {
+    tag: '广告 +12%',
+    stats: [
+      {label:'在线营销收入', value:'¥598亿', sub:'占总营收 55.2% (+12% YoY)'},
+      {label:'投放效率', value:'费用 -¥50亿', sub:'减投营销仍稳守主站增长'}
+    ]
+  },
+  'moat-xinpinmu': {
+    tag: '双千亿投入',
+    stats: [
+      {label:'惠商生态', value:'千亿扶持', sub:'三年让利商家与产业带'},
+      {label:'品牌引擎', value:'千亿新拼姆', sub:'三年孵化全球自营零售品牌'}
+    ]
+  },
+  'moat-temu-global': {
+    tag: '全球第2卖场',
+    stats: [
+      {label:'全球版图', value:'70+ 国家', sub:'月访问量 13.4亿 仅次亚马逊'},
+      {label:'Q3 交易服务', value:'¥485亿', sub:'-12% YoY · 正处本地仓切换期'}
+    ]
+  },
+  'market-china': {
+    tag: '盈利压舱石',
+    stats: [
+      {label:'增长双核', value:'国补+进村', sub:'一二线大牌与县乡双向渗透'},
+      {label:'核心变现', value:'¥598亿/季', sub:'在线营销收入稳健双位数增长'}
+    ]
+  },
+  'market-europe': {
+    tag: 'Temu 40% GMV',
+    stats: [
+      {label:'全球占比', value:'~40% GMV', sub:'Temu 增速最快核心海外区'},
+      {label:'合规转型', value:'欧盟本地仓', sub:'应对 2026 €3关税 + €2处理费'}
+    ]
+  },
+  'market-us': {
+    tag: '切美国本地仓',
+    stats: [
+      {label:'政策挑战', value:'免税取消', sub:'2025年 $800小额免税终结'},
+      {label:'战略应对', value:'半托管本地化', sub:'提升客单价重塑单均盈利'}
+    ]
+  },
+  'market-emerging': {
+    tag: '70+国分散',
+    stats: [
+      {label:'覆盖广度', value:'70+ 国家', sub:'日韩/澳洲/拉美/东南亚齐发'},
+      {label:'战略价值', value:'对冲关税', sub:'降低对单一欧美市场依赖'}
+    ]
+  },
+  'value-investors': {
+    tag: '段永平 12.69%',
+    stats: [
+      {label:'段永平 H&H', value:'12.69% 仓位', sub:'Q3 增持 297万股 · 连续3季加仓'},
+      {label:'估值裂谷', value:'~4x 核心PE', sub:'剔除现金后处历史极低分位'}
+    ]
+  },
+  'chen-lei': {
+    tag: '联席董事长/CEO',
+    stats: [
+      {label:'核心职责', value:'全球化与合规', sub:'兼总法律顾问 · 护航Temu转型'},
+      {label:'背景履历', value:'清华/CS博士', sub:'创始 CTO 掌舵技术与组织升级'}
+    ]
+  },
+  'zhao-jiazhen': {
+    tag: '联席董事长/CEO',
+    stats: [
+      {label:'核心职责', value:'十年供应链', sub:'主抓千亿扶持与新拼姆引擎'},
+      {label:'管理定调', value:'刀刃向内', sub:'推动从流量平台再造为零售实体'}
+    ]
+  },
+  'liu-jun': {
+    tag: '财务副总裁',
+    stats: [
+      {label:'现金储备', value:'¥4,554亿', sub:'总资产 ¥6,880亿零债务包袱'},
+      {label:'费用把控', value:'营利 +24.5%', sub:'战略投资期仍守住 30% 营利率'}
+    ]
+  },
+  'colin-huang': {
+    tag: '创始人',
+    stats: [
+      {label:'文化基因', value:'本分文化', sub:'长期主义与极简高效组织'},
+      {label:'终极愿景', value:'Costco+迪士尼', sub:'新拼姆推动品牌化愿景落地'}
+    ]
+  },
+  'duoduo-agri-team': {
+    tag: '生鲜次日达',
+    stats: [
+      {label:'履约模式', value:'千城网格仓', sub:'国内社区生鲜绝对龙头'},
+      {label:'人才摇篮', value:'供应链铁军', sub:'持续为集团输送实战骨干'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+ 2. INTERACTIVE 3D GOOGLE TPU v7 IRONWOOD LIQUID-COOLED RACK (Three.js r128)
+ ========================================================= */
+class GoogleIronwoodRackScene {
+ constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+ this.stage = stage;
+ this.onState = onState;
+ this.onSelectGroup = onSelectGroup;
+ this.onError = onError;
+ this.state = {
+ topic: null,
+ group: null,
+ playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+ speed: 1,
+ interior: false,
+ separation: 0,
+ focusedGroups: []
+ };
+ this.phase = 0;
+ this.explode = 0;
+ this.interiorBlend = 0;
+ this.suspended = false;
+ this.labels = [];
+ this.pulses = [];
+ this.focusRings = [];
+ this.shellMeshes = [];
+ this.explodeLayers = [];
+
+ this.target = new THREE.Vector3(0.0, 2.30, 0.0);
+ this.desiredTarget = this.target.clone();
+ this.theta = 0.56;
+ this.phi = 1.12;
+ this.desiredTheta = this.theta;
+ this.desiredPhi = this.phi;
+ this.zoom = 1.0;
+ this.desiredZoom = 1.0;
+ this.span = 9.4;
+ this.desiredSpan = 9.4;
+ this.dragging = false;
+ this.lastPtr = null;
+
+ if (typeof THREE === 'undefined') {
+ this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧谷歌四维图谱与筛选功能。');
+ return;
+ }
+ try {
+ this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+ } catch (e) {
+ this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧谷歌四维图谱与筛选功能。');
+ return;
+ }
+
+ this.renderer.setClearColor(0x09090c);
+ this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+ this.stage.prepend(this.renderer.domElement);
+
+ this.scene = new THREE.Scene();
+ this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+ this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+ this.scene.add(this.ambientLight);
+ const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+ key.position.set(14, 22, 18);
+ this.scene.add(key);
+ const fill = new THREE.DirectionalLight(0xb8f5d0, 0.54);
+ fill.position.set(-16, 12, -10);
+ this.scene.add(fill);
+ const rim = new THREE.DirectionalLight(0xd8b4fe, 0.36);
+ rim.position.set(8, -6, -14);
+ this.scene.add(rim);
+
+ this.buildRack();
+ this.bindPointer();
+ this.resize();
+ new ResizeObserver(() => this.resize()).observe(this.stage);
+
+ this.lastTime = performance.now();
+ this.tick = this.tick.bind(this);
+ this.raf = requestAnimationFrame(this.tick);
+ onReady?.();
+ this.emit();
+ }
+
+ setTheme(isDark) {
+ if (!this.renderer) return;
+ this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+ if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.72 : 0.86;
+ if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+ if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+ if (this.rackFrameMat) this.rackFrameMat.color.setHex(isDark ? 0x3b4252 : 0x64748b);
+ if (this.doorGlassMat) this.doorGlassMat.color.setHex(isDark ? 0x0d1526 : 0x1e2c44);
+ }
+
+ mat(color, opts = {}) {
+ return new THREE.MeshStandardMaterial({
+ color,
+ roughness: opts.roughness ?? 0.40,
+ metalness: opts.metalness ?? 0.38,
+ transparent: !!opts.transparent,
+ opacity: opts.opacity ?? 1,
+ emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+ emissiveIntensity: opts.emissiveIntensity ?? 0,
+ side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+ });
+ }
+
+ addBox(parent, w, h, d, x, y, z, mat) {
+ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+ m.position.set(x, y, z);
+ parent.add(m);
+ return m;
+ }
+
+ addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+ const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 24), mat);
+ m.position.set(x, y, z);
+ m.rotation.x = rotX;
+ m.rotation.z = rotZ;
+ parent.add(m);
+ return m;
+ }
+
+ addTube(parent, pts, radius, color, opacity = 0.85) {
+ const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+ const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+ const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+ const m = new THREE.Mesh(geo, mat);
+ parent.add(m);
+ return {mesh: m, curve};
+ }
+
+ addPulse(parent, curve, color, radius = 0.065, speed = 0.30, offset = 0) {
+ const m = new THREE.Mesh(
+ new THREE.SphereGeometry(radius, 10, 8),
+ new THREE.MeshBasicMaterial({color})
+ );
+ parent.add(m);
+ this.pulses.push({mesh: m, curve, speed, offset});
+ return m;
+ }
+
+ buildRack() {
+ const root = new THREE.Group();
+ this.scene.add(root);
+
+ // 1. Data Center Floor Plinth
+ const baseGroup = new THREE.Group();
+ root.add(baseGroup);
+ this.plinthMat = this.mat(0x13161e, {roughness: 0.82, metalness: 0.12});
+ this.gridMat = this.mat(0x222836, {roughness: 0.9});
+ this.addBox(baseGroup, 6.8, 0.22, 6.8, 0, -0.11, 0, this.plinthMat);
+ for (let x = -2.8; x <= 2.8; x += 0.7) {
+ this.addBox(baseGroup, 0.018, 0.015, 6.4, x, 0.01, 0, this.gridMat);
+ }
+ for (let z = -2.8; z <= 2.8; z += 0.7) {
+ this.addBox(baseGroup, 6.4, 0.015, 0.018, 0, 0.01, z, this.gridMat);
+ }
+ const plinthRing = new THREE.Mesh(
+ new THREE.TorusGeometry(1.85, 0.025, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x4285f4, transparent: true, opacity: 0.45})
+ );
+ plinthRing.position.set(0, 0.04, 0);
+ plinthRing.rotation.x = Math.PI / 2;
+ baseGroup.add(plinthRing);
+
+ // Materials
+ this.rackFrameMat = this.mat(0x3b4252, {roughness: 0.32, metalness: 0.78});
+ this.doorGlassMat = this.mat(0x0d1526, {transparent: true, opacity: 0.62, roughness: 0.14, metalness: 0.25});
+ const tpuBlue = this.mat(0xe02e24, {emissive: 0xe02e24, emissiveIntensity: 0.88, roughness: 0.20});
+ const hbmViolet = this.mat(0xfb7701, {emissive: 0xfb7701, emissiveIntensity: 0.72, roughness: 0.25});
+ const ocsYellow = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.68, roughness: 0.22});
+ const googleGreen = this.mat(0x10b981, {emissive: 0x10b981, emissiveIntensity: 0.58, roughness: 0.25});
+ const coolantBlue = this.mat(0x00c7e6, {metalness: 0.65, roughness: 0.22});
+ const coolantRed = this.mat(0xea4335, {metalness: 0.65, roughness: 0.22});
+ const copperMat = this.mat(0xc87d4b, {metalness: 0.84, roughness: 0.22});
+ const trayMat = this.mat(0x161c28, {metalness: 0.45, roughness: 0.38});
+
+ const RW = 1.72, RH = 3.92, RD = 1.48;
+ const RY = 2.12;
+
+ // 2. Rack Structural Frame & Vertical Liquid Cooling Manifolds
+ const frameGroup = new THREE.Group();
+ root.add(frameGroup);
+ [[-RW/2, -RD/2], [RW/2, -RD/2], [-RW/2, RD/2], [RW/2, RD/2]].forEach(([cx, cz]) => {
+ this.addBox(frameGroup, 0.09, RH, 0.09, cx, RY, cz, this.rackFrameMat);
+ });
+ this.addBox(frameGroup, RW + 0.09, 0.10, RD + 0.09, 0, RY + RH/2, 0, this.rackFrameMat);
+ this.addBox(frameGroup, RW + 0.09, 0.12, RD + 0.09, 0, RY - RH/2, 0, this.rackFrameMat);
+ // Left/Right Vertical Coolant Supply (Blue) & Return (Red) Manifolds
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, RW/2 + 0.11, RY, 0.22, coolantBlue);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, RW/2 + 0.11, RY, -0.22, coolantRed);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, -RW/2 - 0.11, RY, 0.22, coolantBlue);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, -RW/2 - 0.11, RY, -0.22, coolantRed);
+
+ // 3. Front & Rear Transparent Rack Doors (Fade on X-Ray, Explode +Z / -Z)
+ const frontDoorGroup = new THREE.Group();
+ root.add(frontDoorGroup);
+ this.explodeLayers.push({group: frontDoorGroup, dx: 0, dz: 1.45});
+ const frontDoor = this.addBox(frontDoorGroup, RW - 0.08, RH - 0.16, 0.04, 0, RY, RD/2 + 0.03, this.doorGlassMat);
+ this.shellMeshes.push(frontDoor);
+ // Google 4-Color Status Strip on Rack Top Front
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, -0.54, RY + RH/2 - 0.14, RD/2 + 0.06, tpuBlue);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, -0.18, RY + RH/2 - 0.14, RD/2 + 0.06, coolantRed);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, 0.18, RY + RH/2 - 0.14, RD/2 + 0.06, ocsYellow);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, 0.54, RY + RH/2 - 0.14, RD/2 + 0.06, googleGreen);
+
+ const rearDoorGroup = new THREE.Group();
+ root.add(rearDoorGroup);
+ this.explodeLayers.push({group: rearDoorGroup, dx: 0, dz: -1.35});
+ const rearDoor = this.addBox(rearDoorGroup, RW - 0.08, RH - 0.16, 0.04, 0, RY, -RD/2 - 0.03, this.doorGlassMat);
+ this.shellMeshes.push(rearDoor);
+
+ // 4. Top OCS (Optical Circuit Switch) & Jupiter Fabric Shelf (Explodes +0.85Z)
+ const ocsGroup = new THREE.Group();
+ root.add(ocsGroup);
+ this.explodeLayers.push({group: ocsGroup, dx: 0, dz: 0.85});
+ this.addBox(ocsGroup, RW - 0.18, 0.38, RD - 0.20, 0, RY + 1.54, 0, trayMat);
+ for (let i = -2; i <= 2; i++) {
+ this.addBox(ocsGroup, 0.18, 0.16, 0.12, i * 0.28, RY + 1.54, RD/2 - 0.08, ocsYellow);
+ }
+
+ // 5. Four Stacked Ironwood TPU v7 Liquid-Cooled Compute Trays (Staggered Explode!)
+ const trayYs = [RY + 0.96, RY + 0.36, RY - 0.24, RY - 0.84];
+ trayYs.forEach((ty, idx) => {
+ const tg = new THREE.Group();
+ root.add(tg);
+ const dir = idx % 2 === 0 ? 1 : -1;
+ this.explodeLayers.push({group: tg, dx: dir * 0.42, dz: dir * (0.65 + idx * 0.12)});
+ this.addBox(tg, RW - 0.18, 0.32, RD - 0.22, 0, ty, 0, trayMat);
+ // 4 Dual-Chip TPU v7 Packages + HBM3E + Copper Cold Plates per Tray
+ [[-0.42, 0.24], [0.42, 0.24], [-0.42, -0.24], [0.42, -0.24]].forEach(([px, pz]) => {
+ this.addBox(tg, 0.34, 0.08, 0.30, px, ty + 0.18, pz, tpuBlue);
+ this.addBox(tg, 0.12, 0.09, 0.26, px + 0.22, ty + 0.18, pz, hbmViolet);
+ this.addBox(tg, 0.30, 0.035, 0.24, px, ty + 0.23, pz, copperMat);
+ });
+ // Front OSFP Optical Transceiver Cages
+ for (let c = -2; c <= 2; c++) {
+ this.addBox(tg, 0.12, 0.12, 0.08, c * 0.26, ty, RD/2 - 0.09, googleGreen);
+ }
+ });
+
+ // 6. Bottom Axion Arm Host & ORv3 Power Shelf (Explodes -0.75Z)
+ const powerGroup = new THREE.Group();
+ root.add(powerGroup);
+ this.explodeLayers.push({group: powerGroup, dx: 0, dz: -0.75});
+ this.addBox(powerGroup, RW - 0.18, 0.42, RD - 0.20, 0, RY - 1.48, 0, this.mat(0x1f2430, {metalness: 0.6}));
+ this.addBox(powerGroup, 0.48, 0.12, 0.44, -0.35, RY - 1.24, 0.08, googleGreen);
+ this.addBox(powerGroup, 0.48, 0.12, 0.44, 0.35, RY - 1.24, 0.08, copperMat);
+
+ // 7. Superpod Optical Interconnect Halos & Animated Light Pulses
+ const flowGroup = new THREE.Group();
+ root.add(flowGroup);
+ const halo1 = new THREE.Mesh(
+ new THREE.TorusGeometry(2.20, 0.022, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x4285f4, transparent: true, opacity: 0.44})
+ );
+ halo1.position.set(0, RY + 0.35, 0);
+ halo1.rotation.x = Math.PI / 2.25;
+ halo1.rotation.y = 0.22;
+ flowGroup.add(halo1);
+
+ const halo2 = new THREE.Mesh(
+ new THREE.TorusGeometry(1.92, 0.018, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x34a853, transparent: true, opacity: 0.38})
+ );
+ halo2.position.set(0, RY - 0.25, 0);
+ halo2.rotation.x = Math.PI / 1.85;
+ halo2.rotation.y = -0.25;
+ flowGroup.add(halo2);
+
+ const ocsLoop = this.addTube(flowGroup, [[-0.55, RY + 1.54, 0.75], [0.0, RY + 2.38, 0.0], [0.55, RY + 1.54, -0.65]], 0.022, 0xfbbc05, 0.75);
+ const iciLoop = this.addTube(flowGroup, [[-0.95, RY + 0.96, 0.45], [-1.35, RY + 0.10, 0.25], [-0.95, RY - 0.84, 0.45]], 0.022, 0x4285f4, 0.72);
+ const cloudLoop = this.addTube(flowGroup, [[0.95, RY - 0.84, 0.35], [1.45, RY + 0.30, 0.20], [0.85, RY + 1.45, 0.35]], 0.020, 0xa855f7, 0.70);
+
+ this.addPulse(flowGroup, ocsLoop.curve, 0xfbbc05, 0.070, 0.36, 0.0);
+ this.addPulse(flowGroup, iciLoop.curve, 0x4285f4, 0.068, 0.34, 0.25);
+ this.addPulse(flowGroup, iciLoop.curve, 0x34a853, 0.062, 0.34, 0.75);
+ this.addPulse(flowGroup, cloudLoop.curve, 0xa855f7, 0.065, 0.32, 0.50);
+
+ this.focusLayer = new THREE.Group();
+ root.add(this.focusLayer);
+ }
+
+ bindPointer() {
+ const dom = this.renderer.domElement;
+ this.ptrs = new Map();
+ this.pinchDist = 0;
+ dom.addEventListener('pointerdown', e => {
+ if (e.button !== 0 && e.pointerType === 'mouse') return;
+ this.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+ if (this.ptrs.size === 1) {
+ this.dragging = true;
+ this.lastPtr = {x: e.clientX, y: e.clientY};
+ } else if (this.ptrs.size === 2) {
+ this.dragging = false;
+ const [a, b] = [...this.ptrs.values()];
+ this.pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+ }
+ dom.setPointerCapture(e.pointerId);
+ });
+ dom.addEventListener('pointermove', e => {
+ if (this.ptrs.has(e.pointerId)) {
+ this.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+ }
+ if (this.ptrs.size === 2) {
+ const [a, b] = [...this.ptrs.values()];
+ const dist = Math.hypot(a.x - b.x, a.y - b.y);
+ if (this.pinchDist > 10 && dist > 10) {
+ this.desiredZoom = Math.max(0.55, Math.min(3.5, this.desiredZoom * (dist / this.pinchDist)));
+ }
+ this.pinchDist = dist;
+ return;
+ }
+ if (!this.dragging || !this.lastPtr) return;
+ const dx = e.clientX - this.lastPtr.x;
+ const dy = e.clientY - this.lastPtr.y;
+ this.lastPtr = {x: e.clientX, y: e.clientY};
+ this.desiredTheta -= dx * 0.0075;
+ this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+ });
+ const end = e => {
+ this.ptrs.delete(e.pointerId);
+ if (this.ptrs.size < 2) this.pinchDist = 0;
+ if (this.ptrs.size === 1) {
+ const [rem] = [...this.ptrs.values()];
+ this.dragging = true;
+ this.lastPtr = {x: rem.x, y: rem.y};
+ } else {
+ this.dragging = false;
+ this.lastPtr = null;
+ }
+ if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+ };
+ dom.addEventListener('pointerup', end);
+ dom.addEventListener('pointercancel', end);
+ dom.addEventListener('wheel', e => {
+ e.preventDefault();
+ const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+ this.desiredZoom = Math.max(0.55, Math.min(3.5, this.desiredZoom * f));
+ }, {passive: false});
+ }
+
+ overviewSpan() {
+ const asp = Math.max(0.45, this.aspect || 0.75);
+ return Math.max(8.2, 9.4 / asp);
+ }
+
+ resize() {
+ if (!this.renderer) return;
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ if (!w || !h) return;
+ this.renderer.setSize(w, h, false);
+ this.aspect = w / h;
+ if (!this.state.group) {
+ this.desiredSpan = this.overviewSpan();
+ if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+ }
+ this.updateCameraFrustum();
+ }
+
+ updateCameraFrustum() {
+ if (!this.camera || !this.aspect) return;
+ const halfH = this.span / 2;
+ const halfW = halfH * this.aspect;
+ this.camera.left = -halfW;
+ this.camera.right = halfW;
+ this.camera.top = halfH;
+ this.camera.bottom = -halfH;
+ this.camera.zoom = this.zoom;
+ this.camera.updateProjectionMatrix();
+ }
+
+ overview() {
+ this.state.topic = null;
+ this.state.group = null;
+ this.labels = [];
+ this.desiredTarget.set(0.0, 2.30, 0.0);
+ this.desiredTheta = 0.56;
+ this.desiredPhi = 1.12;
+ this.desiredZoom = 1.0;
+ this.desiredSpan = this.overviewSpan();
+ this.emit();
+ }
+
+ reset() {
+ if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+ else this.overview();
+ }
+
+ front() {
+ this.desiredTheta = 0.02;
+ this.desiredPhi = 1.40;
+ }
+
+ focusGroup(groupId, topicObj = null) {
+ const g = groupById.get(groupId);
+ if (!g) return;
+ this.state.group = groupId;
+ this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+ this.labels = this.state.topic?.labels || [];
+ const [ax, ay, az] = g.anchor;
+ this.desiredTarget.set(ax, ay, az);
+ const presets = {
+ suppliers_semi: {theta: 0.42, phi: 1.02, zoom: 1.60},
+ suppliers_sys: {theta: -0.72, phi: 1.08, zoom: 1.45},
+ tech_moats: {theta: 0.50, phi: 0.96, zoom: 1.48},
+ customers: {theta: 0.65, phi: 1.02, zoom: 1.38},
+ talent_org: {theta: -0.55, phi: 1.08, zoom: 1.38}
+ };
+ const p = presets[groupId] || {theta: 0.56, phi: 1.12, zoom: 1.45};
+ this.desiredTheta = p.theta;
+ this.desiredPhi = p.phi;
+ this.desiredZoom = p.zoom;
+ if (['suppliers_semi','suppliers_sys','tech_moats'].includes(groupId)) this.state.interior = true;
+ this.emit();
+ }
+
+ focusCompanyGroups(groupIds = []) {
+ this.state.focusedGroups = [...new Set(groupIds)];
+ while (this.focusLayer.children.length) {
+ const ch = this.focusLayer.children[0];
+ ch.geometry?.dispose();
+ ch.material?.dispose();
+ this.focusLayer.remove(ch);
+ }
+ this.focusRings = [];
+ for (const gid of this.state.focusedGroups) {
+ const g = groupById.get(gid);
+ if (!g) continue;
+ const ring = new THREE.Mesh(
+ new THREE.TorusGeometry(0.76, 0.05, 12, 48),
+ new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+ );
+ ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+ ring.renderOrder = 30;
+ this.focusLayer.add(ring);
+ this.focusRings.push(ring);
+ }
+ this.emit();
+ }
+
+ setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+ setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+ togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+ setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+ emit() { this.onState?.({...this.state}); }
+
+ projectToScreen(vec3) {
+ const v = vec3.clone().project(this.camera);
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+ }
+
+ updateOverlays() {
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ if (!w || !h) return;
+
+ const hotspotsEl = $('hotspots');
+ const linesEl = $('hotspot-lines');
+ const showHotspots = !this.state.group;
+ hotspotsEl.classList.toggle('hidden', !showHotspots);
+ linesEl.classList.toggle('hidden', !showHotspots);
+
+ if (showHotspots) {
+ let lineSvg = '';
+ if (!hotspotsEl.children.length) {
+ hotspotsEl.innerHTML = GROUPS.map(g =>
+ `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+ ).join('');
+ }
+ GROUPS.forEach((g, i) => {
+ const btn = hotspotsEl.children[i];
+ if (!btn) return;
+ const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+ const tx = Math.max(72, Math.min(w - 72, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+ const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.92)));
+ btn.style.left = tx + 'px';
+ btn.style.top = ty + 'px';
+ btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+ lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+ });
+ linesEl.innerHTML = lineSvg;
+ }
+
+ const labelsEl = $('part-labels');
+ if (this.labels.length && this.state.group) {
+ if (labelsEl.children.length !== this.labels.length) {
+ labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+ }
+ this.labels.forEach((l, i) => {
+ const el = labelsEl.children[i];
+ if (!el) return;
+ const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+ el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+ el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+ });
+ } else if (labelsEl.children.length) {
+ labelsEl.innerHTML = '';
+ }
+ }
+
+ tick(now) {
+ this.raf = requestAnimationFrame(this.tick);
+ if (this.suspended) return;
+ const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+ this.lastTime = now;
+
+ const k = 1 - Math.exp(-dt * 7.5);
+ this.target.lerp(this.desiredTarget, k);
+ this.theta += (this.desiredTheta - this.theta) * k;
+ this.phi += (this.desiredPhi - this.phi) * k;
+ this.zoom += (this.desiredZoom - this.zoom) * k;
+ this.span += (this.desiredSpan - this.span) * k;
+
+ const r = 34;
+ this.camera.position.set(
+ this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+ this.target.y + r * Math.cos(this.phi),
+ this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+ );
+ this.camera.lookAt(this.target);
+ this.updateCameraFrustum();
+
+ const sk = 1 - Math.exp(-dt * 8);
+ this.explode += (this.state.separation - this.explode) * sk;
+ this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+ for (const item of this.explodeLayers) {
+ item.group.position.x = this.explode * (item.dx || 0);
+ item.group.position.z = this.explode * (item.dz || 0);
+ }
+
+ for (const m of this.shellMeshes) {
+ m.material.opacity = 0.62 * (1 - this.interiorBlend * 0.88);
+ m.material.depthWrite = this.interiorBlend < 0.4;
+ }
+
+ if (this.state.playing) {
+ this.phase += dt * this.state.speed;
+ for (const p of this.pulses) {
+ const t = (this.phase * p.speed + p.offset) % 1;
+ p.mesh.position.copy(p.curve.getPointAt(t));
+ }
+ }
+ for (const ring of this.focusRings) {
+ const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+ ring.scale.set(pulse, pulse, 1);
+ }
+
+ this.renderer.render(this.scene, this.camera);
+ this.updateOverlays();
+ }
+}
+
+/* =========================================================
+ 3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+ ========================================================= */
+function shortName(name, width) {
+ const clean = name.split('（')[0];
+ let result = '', units = 0;
+ const maxUnits = Math.max(6, (width - 6) / 6.2);
+ for (const ch of clean) {
+ units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+ if (units > maxUnits) return result + '…';
+ result += ch;
+ }
+ return result;
+}
+
+function partition(items, box, result) {
+ if (items.length === 1) {
+ result.set(items[0].id, box);
+ return;
+ }
+ const total = items.reduce((s, x) => s + x.weight, 0);
+ let sum = 0, split = 1, best = Infinity;
+ for (let i = 1; i < items.length; i++) {
+ sum += items[i - 1].weight;
+ const diff = Math.abs(total / 2 - sum);
+ if (diff < best) { best = diff; split = i; }
+ }
+ const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+ const gap = 22;
+ if (box.w >= box.h) {
+ const w = (box.w - gap) * frac;
+ partition(items.slice(0, split), {...box, w}, result);
+ partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+ } else {
+ const h = (box.h - gap) * frac;
+ partition(items.slice(0, split), {...box, h}, result);
+ partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+ }
+}
+
+class CompanyGraph {
+ constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+ Object.assign(this, {
+ host, companies, relations, onCompany, onGroup, onRelation,
+ selection: null, visibleIds: null, focusTopics: [], groupId: null,
+ scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+ });
+ this.points = new Map();
+ this.centers = new Map();
+ this.boxes = new Map();
+ this.layout();
+
+ host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="谷歌 TPU 供应链、全球市场、四大 AI 护城河与核心团队全维图谱" style="touch-action:none">
+ <defs>
+ <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+ <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+ </marker>
+ </defs>
+ <g class="graph-world"></g>
+ </svg>`;
+ this.svg = host.querySelector('svg');
+ this.world = host.querySelector('.graph-world');
+
+ this.svg.addEventListener('click', e => {
+ if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+ const c = e.target.closest('[data-network-company]');
+ const g = e.target.closest('[data-network-group]');
+ const r = e.target.closest('[data-network-relation]');
+ if (c) this.onCompany?.(c.dataset.networkCompany);
+ else if (g) this.onGroup?.(g.dataset.networkGroup);
+ else if (r) this.onRelation?.(r.dataset.networkRelation);
+ });
+
+ const toggleEdgeLabel = (e, show) => {
+ const edge = e.target.closest('[data-network-relation]');
+ if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+ const lbl = edge.querySelector('.relation-label');
+ if (lbl) lbl.style.opacity = show ? '1' : '0';
+ };
+ this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+ this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+ this.svg.addEventListener('pointerdown', e => {
+ if (e.button !== 0 || this.down) return;
+ this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+ this.dragged = false;
+ });
+ this.svg.addEventListener('pointermove', e => {
+ if (!this.down || this.down.id !== e.pointerId) return;
+ const dx = e.clientX - this.down.x;
+ const dy = e.clientY - this.down.y;
+ if (!this.dragged && Math.hypot(dx, dy) > 5) {
+ this.dragged = true;
+ this.svg.setPointerCapture(e.pointerId);
+ this.svg.style.cursor = 'grabbing';
+ }
+ if (this.dragged) {
+ const m = this.svg.getScreenCTM();
+ if (!m) return;
+ const inv = m.inverse();
+ const o = new DOMPoint(0, 0).matrixTransform(inv);
+ const d = new DOMPoint(dx, dy).matrixTransform(inv);
+ this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+ this.transform();
+ }
+ });
+ const end = e => {
+ if (!this.down || this.down.id !== e.pointerId) return;
+ if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+ this.down = null;
+ this.svg.style.cursor = '';
+ if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+ };
+ this.svg.addEventListener('pointerup', end);
+ this.svg.addEventListener('pointercancel', end);
+ this.svg.addEventListener('wheel', e => {
+ e.preventDefault();
+ this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+ }, {passive: false});
+
+ this.render();
+ }
+
+ layout() {
+ const lists = new Map(GROUPS.map(g => [
+ g.id,
+ this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+ const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+ return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+ })
+ ]));
+ const boxes = new Map();
+ partition(
+ GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+ {x: 28, y: 20, w: 1174, h: 870},
+ boxes
+ );
+ this.boxes = boxes;
+ for (const g of GROUPS) {
+ const box = boxes.get(g.id);
+ const list = lists.get(g.id);
+ this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+ if (!list.length) continue;
+ const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+ let cols = 1, bestScore = -Infinity;
+ for (let c = 1; c <= list.length; c++) {
+ const rows = Math.ceil(list.length / c);
+ const val = Math.min(area.w / c / 84, area.h / rows / 82);
+ if (val > bestScore) { bestScore = val; cols = c; }
+ }
+ const rows = Math.ceil(list.length / cols);
+ const dx = area.w / cols;
+ const dy = area.h / rows;
+ list.forEach((c, i) => {
+ const row = Math.floor(i / cols);
+ const rowCount = Math.min(cols, list.length - row * cols);
+ const offset = (cols - rowCount) * dx / 2;
+ this.points.set(c.id, {
+ x: area.x + dx * (i % cols + 0.5) + offset,
+ y: area.y + dy * (row + 0.5) - 4,
+ labelWidth: Math.max(76, dx - 8),
+ c
+ });
+ });
+ }
+ }
+
+ setState({selected, visibleIds, topicIds, groupId} = {}) {
+ const prevKey = this.filterKey;
+ const hadFiltered = !!this.filteredPoints;
+ this.selection = selected || null;
+ this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+ this.focusTopics = topicIds || [];
+ this.groupId = groupId || null;
+ this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+ this.filteredPoints = null;
+ this.filteredCenters = null;
+
+ if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+ const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+ const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+ this.filteredPoints = new Map(shown.map((p, i) => {
+ const row = Math.floor(i / cols);
+ const rowCount = Math.min(cols, shown.length - row * cols);
+ return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 150, y: 465 + row * 108, labelWidth: 138}];
+ }));
+ const hubs = this.displayedGroups();
+ const hubCols = Math.min(5, hubs.length);
+ this.filteredCenters = new Map(hubs.map((g, i) => {
+ const row = Math.floor(i / hubCols);
+ const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+ return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 195, 265 + row * 85]];
+ }));
+ }
+
+ if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+ this.scale = 1;
+ this.pan = {x: 0, y: 0};
+ if (this.filteredPoints) this.fitFiltered();
+ }
+ this.render();
+ }
+
+ groupCount(g) {
+ return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+ }
+
+ displayedGroups() {
+ return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+ }
+
+ drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+ centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+ fitFiltered() {
+ const bounds = [];
+ for (const orig of this.points.values()) {
+ if (this.visibleIds.has(orig.c.id)) {
+ const p = this.drawPoint(orig);
+ bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+ }
+ }
+ for (const g of this.displayedGroups()) {
+ const [x, y] = this.centerFor(g.id);
+ bounds.push([x - 84, y - 28, x + 84, y + 28]);
+ }
+ if (!bounds.length) return;
+ const left = Math.min(...bounds.map(b => b[0]));
+ const top = Math.min(...bounds.map(b => b[1]));
+ const right = Math.max(...bounds.map(b => b[2]));
+ const bottom = Math.max(...bounds.map(b => b[3]));
+ this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+ this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+ }
+
+ relatedIds() {
+ const ids = new Set();
+ if (this.selection) {
+ ids.add(this.selection);
+ for (const r of this.relations) {
+ if (r.source === this.selection || r.target === this.selection) {
+ ids.add(r.source);
+ ids.add(r.target);
+ }
+ }
+ }
+ return ids;
+ }
+
+ zoom(factor) {
+ this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+ this.transform();
+ }
+
+ reset() {
+ this.scale = 1;
+ this.pan = {x: 0, y: 0};
+ this.transform();
+ }
+
+ transform() {
+ this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+ }
+
+ render() {
+ const neighbors = this.relatedIds();
+ const sel = byId.get(this.selection);
+ const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+ const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+ const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+ const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+ let zones = '';
+ if (!this.filteredPoints) {
+ for (const g of this.displayedGroups()) {
+ const box = this.boxes.get(g.id);
+ if (!box) continue;
+ const zActive = this.groupId === g.id || selGroups.has(g.id);
+ zones += `<g style="--zone-color:${g.color}">
+ <rect class="zone-panel ${zActive ? 'active' : ''}" x="${(box.x - 4).toFixed(1)}" y="${(box.y - 6).toFixed(1)}" width="${(box.w + 8).toFixed(1)}" height="${(box.h + 8).toFixed(1)}" rx="18"/>
+ <text class="zone-tag" x="${(box.x + 12).toFixed(1)}" y="${(box.y + 12).toFixed(1)}">${esc(g.pillar)}</text>
+ </g>`;
+ }
+ }
+
+ let hubs = '';
+ for (const g of this.displayedGroups()) {
+ const [x, y] = this.centerFor(g.id);
+ const count = this.groupCount(g);
+ const active = this.groupId === g.id || selGroups.has(g.id);
+ hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+ <rect x="${x - 84}" y="${y - 20}" width="168" height="40" rx="20" fill="${g.color}"/>
+ <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+ <text class="hub-count" x="${x}" y="${y + 13}">${count} 核心节点</text>
+ </g>`;
+ }
+
+ let techLinks = '';
+ for (const orig of this.points.values()) {
+ const p = this.drawPoint(orig);
+ if (!isVisible(p.c)) continue;
+ const active = p.c.id === this.selection;
+ const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+ for (const g of links) {
+ const [x, y] = this.centerFor(g.id);
+ const hi = active || !!this.visibleIds;
+ techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+ }
+ }
+
+ let directLinks = '';
+ for (const r of this.relations) {
+ const oa = this.points.get(r.source), ob = this.points.get(r.target);
+ const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+ if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+ const active = r.source === this.selection || r.target === this.selection;
+ const color = RELATION_COLORS[r.type] || '#E02E24';
+ const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+ const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+ const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+ const bend = Math.min(48, len * 0.13);
+ const mx = (ax + bx) / 2 - dy / len * bend;
+ const my = (ay + by) / 2 + dx / len * bend;
+ const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+ const lx = (ax + 2 * mx + bx) / 4;
+ const ly = (ay + 2 * my + by) / 4;
+ directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+ <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+ <path class="edge-hit" d="${path}"/>
+ <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+ </g>`;
+ }
+
+ let nodes = '';
+ const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+ .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+ for (const p of ordered) {
+ const c = p.c;
+ if (!isVisible(c)) continue;
+ const active = c.id === this.selection;
+ const neighbor = neighbors.has(c.id);
+ const dim = !isRelevant(c);
+ const color = groupById.get(c.groupId)?.color || '#E02E24';
+ const isCore = c.id === 'pdd';
+ nodes += `<g class="company-node ${isCore ? 'core-node' : ''} ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+ <title>${esc(c.name + ' · ' + c.one)}</title>
+ <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+ <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+ <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+ <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+ ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+ <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+ </g>`;
+ }
+
+ this.world.innerHTML = `<g class="zone-layer">${zones}</g>
+ <g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+ <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+ ${hubs}
+ <g>${nodes}</g>`;
+ this.transform();
+ }
+}
+
+/* =========================================================
+ 4. APP STATE & SYNCHRONIZED UI CONTROLLER
+ ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+ isDark = Boolean(dark);
+ document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+ $('theme-icon-moon').classList.toggle('hidden', isDark);
+ $('theme-icon-sun').classList.toggle('hidden', !isDark);
+ scene?.setTheme(isDark);
+ try { localStorage.setItem('pdd_atlas_full_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+ const color = groupById.get(c.groupId)?.color || '#E02E24';
+ return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+ let list = COMPANIES;
+ if (topicId) {
+ list = list.filter(c => c.topics.includes(topicId));
+ } else if (groupId) {
+ const g = groupById.get(groupId);
+ list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+ }
+ if (listedOnly) list = list.filter(c => c.ticker);
+ if (query) {
+ list = list.filter(c => [
+ c.name, c.abbr, c.one, c.analogy, c.ticker, c.exchange, c.route, c.metric,
+ ...(c.capabilityLabels || []), ...(c.products || []),
+ ...c.topics.map(topicName)
+ ].join(' ').toLowerCase().includes(query));
+ }
+ return list;
+}
+
+function companyCards(list) {
+ return list.map(c => {
+ const meta = ENTITY_META[c.id];
+ const shortTitle = c.name.split('（')[0];
+ const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+ return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+ ${badge(c)}
+ <span>
+ <span class="company-head">
+ <strong>${esc(shortTitle)}</strong>
+ ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+ </span>
+ <p>${esc(c.one)}</p>
+ </span>
+ <span class="card-arrow">↗</span>
+ </button>`;
+ }).join('');
+}
+
+function relationDetails(c) {
+ const rels = relationsFor(c.id);
+ if (!rels.length) return '';
+ const dirLabel = (r, cid) => {
+ if (r.type === 'supplier') return r.source === cid ? '供货给 →' : '← 上游供应';
+ if (r.type === 'customer') return r.source === cid ? '卖向 →' : '← 核心来源';
+ if (r.type === 'moat') return '护城河支撑';
+ return '组织与领导';
+ };
+ return `<div class="relationship-list">
+ <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+ ${rels.map(r => {
+ const other = byId.get(r.source === c.id ? r.target : r.source);
+ return `<div class="relation-card spotlight-card">
+ <button type="button" data-company="${esc(other.id)}">
+ ${badge(other)}
+ <strong>${esc(other.name.split('（')[0])}</strong>
+ <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+ </button>
+ <p>${esc(r.detail)}</p>
+ ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">官方/公开资料 ↗</a>` : ''}
+ </div>`;
+ }).join('')}
+ </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'suppliers_semi', label:'第 1/4 步 · 谁支撑拼多多千亿供应链', desc:'新拼姆千亿引擎、产业带工厂、农地云拼与雄安 5,000 人中心'},
+  {gid:'customers', label:'第 2/4 步 · 欧美关税下货卖给谁', desc:'中国主站包邮进村、Temu 欧洲 40% GMV 与段永平逆势重仓'},
+  {gid:'tech_moats', label:'第 3/4 步 · 为什么现金多到能打十年战', desc:'¥4,554亿现金库 + 广告逆势 +12% + 双千亿供应链投入'},
+  {gid:'talent_org', label:'第 4/4 步 · 双联席 CEO 如何再造拼多多', desc:'陈磊 × 赵佳臻双核掌舵、刘珺守现金与黄峥“本分”基因'}
+];
+
+function guideBarHTML(currentGid) {
+ const idx = GUIDE_STEPS.findIndex(st => st.gid === currentGid || (currentGid === 'suppliers_sys' && st.gid === 'suppliers_semi'));
+ if (idx < 0) return '';
+ const cur = GUIDE_STEPS[idx];
+ const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+ return `<div class="guide-bar">
+ <div class="guide-bar-info">
+ <strong>${esc(cur.label)}</strong>
+ <span>${esc(cur.desc)}</span>
+ </div>
+ <div class="guide-actions">
+ <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+ <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+ </div>
+ </div>`;
+}
+
+function splitSentences(text) {
+ return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+ const stats = ENTITY_META[c.id]?.stats || [];
+ if (!stats.length) return '';
+ return `<div class="stat-grid">
+ ${stats.map(st => `<div class="stat-card">
+ <span>${esc(st.label)}</span>
+ <strong>${esc(st.value)}</strong>
+ <small>${esc(st.sub)}</small>
+ </div>`).join('')}
+ </div>`;
+}
+
+function companyDetailHTML(c) {
+ const g = groupById.get(c.groupId);
+ const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+ return `<div class="detail-back-row">
+ <span class="eyebrow">${esc(g?.pillar || 'PDD ATLAS')}</span>
+ <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+ </div>
+ <div class="company-hero">
+ ${badge(c)}
+ <div>
+ <h2>${esc(c.name.split('（')[0])}</h2>
+ <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+ </div>
+ </div>
+ ${statsGridHTML(c)}
+ ${c.analogy ? `<div class="analogy-box"><strong>💡 白话秒懂：</strong>${esc(c.analogy)}</div>` : ''}
+ <div class="detail-section">
+ <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+ <ul class="logic-bullets">
+ <li>${esc(c.one)}</li>
+ ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+ </ul>
+ </div>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+ <div class="company-actions">
+ <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+ <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+ </div>
+ ${relationDetails(c)}`;
+}
+
+function updateUI() {
+ const list = visibleCompanies();
+ const active = byId.get(selected);
+
+ $('inventory').textContent = `4 大支柱 · ${COMPANIES.length} 核心节点 · ${RELATIONS.length} 强连接`;
+ $('group-list').innerHTML = GROUPS.map(g =>
+ `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+ ).join('');
+
+ $('network-title').textContent = active
+ ? `${active.name.split('（')[0]}的生态连接`
+ : topicId
+ ? `${topicName(topicId)} · 全维图谱`
+ : groupId
+ ? `${groupById.get(groupId).name} · 全维图谱`
+ : '手握 ¥4,554 亿现金弹药，以千亿供应链重构中国产业带与 Temu 全球本地仓';
+
+ $('network-subtitle').textContent = active
+ ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+ : `${list.length} 个核心节点 · 点击任意节点查看通俗比喻、Q3 2026 财务指标与上下游绑定`;
+
+ let ids = list.map(c => c.id);
+ if (active && !query && !listedOnly) {
+ ids = [...new Set([...ids, ...peersOf(active.id)])];
+ }
+ graph?.setState({
+ selected,
+ visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+ topicIds: active?.topics || (topicId ? [topicId] : []),
+ groupId
+ });
+
+ if (active) {
+ $('selection-info').innerHTML = '';
+ } else if (topicId) {
+ $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+ <div class="eyebrow">${esc(groupById.get(groupId)?.pillar || '')}</div>
+ <h2>${esc(topicName(topicId))}</h2>
+ <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+ } else if (groupId) {
+ const g = groupById.get(groupId);
+ $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+ <div class="eyebrow">${esc(g.pillar)}</div>
+ <h2>${esc(g.name)}</h2>
+ <p>点选下方细分主题，左侧 3D 履约中枢会同步透视对应链路模块，下方列出该环节核心生态节点与指标。</p>`;
+ } else {
+ const reportHref = `${byId.get('pdd')?.ticker || 'PDD'}.html`;
+  $('selection-info').innerHTML = `<div class="eyebrow">Q3 2026 核心财报速览 (2026.11)</div>
+  <h2>一图看懂拼多多怎么赚钱</h2>
+  <div class="kpi-strip">
+  <div class="kpi-item"><span class="kpi-label">Q3 2026 单季营收</span><span class="kpi-val">1,083<small>亿元</small></span><span class="kpi-sub">同比持平 · FY25全年 4,318亿</span></div>
+  <div class="kpi-item"><span class="kpi-label">Q3 归母净利润</span><span class="kpi-val">295<small>亿元</small></span><span class="kpi-sub">经营利润 312亿 (+24.5%)</span></div>
+  <div class="kpi-item"><span class="kpi-label">现金及短期投资</span><span class="kpi-val">4,554<small>亿元</small></span><span class="kpi-sub">$679亿 · 抵 4 倍单季营收</span></div>
+  <div class="kpi-item"><span class="kpi-label">Q3 研发投入</span><span class="kpi-val">51<small>亿元</small></span><span class="kpi-sub">同比 +19% · 重仓千亿新拼姆</span></div>
+  </div>
+  <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 PDD Holdings (PDD) 财报页">
+  <div class="mix-header">
+  <strong>钱从哪来？Q3 26 营收结构</strong>
+  <span>合计 ¥1,083亿<em class="mix-report-cue">财报 ↗</em></span>
+  </div>
+  <div class="mix-bar">
+  <div class="mix-seg" style="width:55.2%;background:#E02E24" title="在线营销服务及其他 55.2%"></div>
+  <div class="mix-seg" style="width:44.8%;background:#FB7701" title="交易服务收入 44.8%"></div>
+  </div>
+  <div class="mix-legend">
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#E02E24"></i>在线营销</span><span class="mix-legend-val">¥598亿 (55%)</span></div>
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#FB7701"></i>交易服务</span><span class="mix-legend-val">¥485亿 (45%)</span></div>
+  </div>
+  </a>
+  <div class="detail-section-label">🧭 按顺序拆解拼多多 4 大支柱</div>
+  <div class="pillar-list">
+  <button type="button" class="pillar-row spotlight-card" data-group="suppliers_semi" style="--p-color:#E02E24">
+  <span class="pillar-num">01</span>
+  <span class="pillar-row-body"><strong>供应链与履约 · 货从哪来？</strong><span>新拼姆千亿引擎 + 产业带 + 极兔/37国本地仓</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="customers" style="--p-color:#F59E0B">
+  <span class="pillar-num">02</span>
+  <span class="pillar-row-body"><strong>全球市场 · 卖给谁？</strong><span>国内包邮进村 · 欧洲 40% GMV · 段永平加仓</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="tech_moats" style="--p-color:#10B981">
+  <span class="pillar-num">03</span>
+  <span class="pillar-row-body"><strong>四大护城河 · 凭什么打十年战？</strong><span>¥4,554亿现金 + 广告+12% + 双千亿投入</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="talent_org" style="--p-color:#8B5CF6">
+  <span class="pillar-num">04</span>
+  <span class="pillar-row-body"><strong>双联席 CEO · 谁来掌舵？</strong><span>陈磊 × 赵佳臻 · 刘珺守现金 · 黄峥本分基因</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  </div>`;
+  }
+
+const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+ $('topic-tabs').innerHTML = tabTopics.map(t =>
+ `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+ ).join('');
+
+ $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+ let listToShow;
+ if (active) {
+ const pSet = peersOf(selected);
+ listToShow = list
+ .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+ .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+ } else {
+ listToShow = [...list];
+ if (!topicId && !groupId && !query) {
+ listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+ }
+ }
+
+ $('company-list-title').textContent = active ? '同维度与直接关联节点' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+ $('related-count').textContent = `${listToShow.length} 节点`;
+ $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试搜索“博通”、“台积电”、“TPU”、“Gemini”、“Waymo”、“哈萨比斯”或股票代码（GOOGL、AVGO、TSM、CLS）。</p>';
+
+ $('compare-bar').classList.toggle('hidden', !compare.length);
+ if (compare.length) {
+ $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+ }
+}
+
+function renderSceneControls(s) {
+ const host = $('scene-controls');
+ host.classList.toggle('hidden', !s.group);
+ if (!s.group) return;
+ const g = groupById.get(s.group);
+ const t = s.topic;
+ host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与机柜拆解控制</span></div>
+ <div class="structure-controls">
+ <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视机柜玻璃门</span></label>
+ <label>托盘分层拆解 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+ </div>
+ <div class="playback">
+ <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+ <label>光脉冲流速 <select id="speed">
+ <option value="0.4">慢速</option>
+ <option value="1">常速</option>
+ <option value="2">快速</option>
+ </select></label>
+ <span id="readouts">${s.interior ? '机柜透视' : '机柜闭合'} · 拆解 ${Math.round(s.separation * 100)}%</span>
+ </div>`;
+ $('speed').value = String(s.speed);
+ $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+ $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+ $('play').addEventListener('click', () => scene?.togglePlay());
+ $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+ const active = byId.get(selected);
+ $('scene-caption').textContent = active
+ ? `${active.name.split('（')[0]} · ${active.capabilityLabels.join(' · ')}`
+ : s.topic
+ ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+ : '点选履约中枢模块或五大支柱热点，一键拆解产业带、跨境仓网、四大壁垒与双联席CEO';
+
+ const qx = $('quick-xray');
+ const qe = $('quick-explode');
+ const ck = $('stage-color-key');
+ if (qx) qx.setAttribute('aria-pressed', String(!!s.interior));
+ if (qe) qe.setAttribute('aria-pressed', String(s.separation > 0.1));
+ if (ck) {
+ ck.classList.toggle('hidden', !(s.interior || s.separation > 0.1));
+ ck.classList.toggle('shifted', !!s.group);
+ }
+
+ const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+ if (sig !== lastControlSig) {
+ lastControlSig = sig;
+ renderSceneControls(s);
+ } else if ($('readouts')) {
+ $('readouts').textContent = `${s.interior ? '机柜透视' : '机柜闭合'} · 拆解 ${Math.round(s.separation * 100)}%`;
+ }
+}
+
+function chooseGroup(gid, tid = null) {
+ const g = groupById.get(gid);
+ if (!g) return;
+ selected = null;
+ groupId = gid;
+ topicId = tid || g.topics[0];
+ $('relation-popover').classList.add('hidden');
+ scene?.focusCompanyGroups([]);
+ scene?.focusGroup(gid, TOPICS[topicId]);
+ updateUI();
+ showMobileToast(g.name, TOPICS[topicId]?.name || '点击右侧查看该维度详情');
+}
+
+function chooseTopic(tid) {
+ const t = TOPICS[tid];
+ if (!t) return;
+ chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+ const c = byId.get(id);
+ if (!c) return;
+ query = '';
+ $('global-search').value = '';
+ selected = id;
+ topicId = null;
+ groupId = null;
+ $('relation-popover').classList.add('hidden');
+ scene?.overview();
+ scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+ updateUI();
+ $('sidebar').scrollTop = 0;
+ showMobileToast(c.name.split('（')[0], c.one);
+}
+
+const isMobileView = () => window.matchMedia('(max-width: 980px)').matches;
+let mobileToastTimer = null;
+
+function setMobileTab(tab) {
+ $('workspace').dataset.mobileTab = tab;
+ document.querySelectorAll('#mobile-bottom-nav button[data-mobile-tab]').forEach(b => {
+ b.setAttribute('aria-pressed', String(b.dataset.mobileTab === tab));
+ if (tab === 'overview') b.classList.remove('has-badge');
+ });
+ if (tab === 'overview') hideMobileToast();
+ if (tab === 'stage') setTimeout(() => scene?.resize(), 40);
+}
+
+function showMobileToast(title, sub) {
+ if (!isMobileView() || $('workspace').dataset.mobileTab === 'overview') return;
+ $('mobile-toast-title').textContent = title;
+ $('mobile-toast-sub').textContent = sub;
+ $('mobile-toast').classList.remove('hidden');
+ const ovBtn = document.querySelector('#mobile-bottom-nav button[data-mobile-tab="overview"]');
+ if (ovBtn) ovBtn.classList.add('has-badge');
+ clearTimeout(mobileToastTimer);
+ mobileToastTimer = setTimeout(hideMobileToast, 5500);
+}
+
+function hideMobileToast() {
+ $('mobile-toast')?.classList.add('hidden');
+ clearTimeout(mobileToastTimer);
+}
+
+function resetAll() {
+ selected = null;
+ hideMobileToast();
+ topicId = null;
+ groupId = null;
+ query = '';
+ listedOnly = false;
+ $('global-search').value = '';
+ $('listed-only').checked = false;
+ $('relation-popover').classList.add('hidden');
+ scene?.setSeparation(0);
+ scene?.setInterior(false);
+ scene?.focusCompanyGroups([]);
+ scene?.overview();
+ graph?.reset();
+ updateUI();
+}
+
+function openRelationPopover(rid) {
+ const r = RELATIONS.find(x => x.id === rid);
+ if (!r) return;
+ const src = byId.get(r.source), tgt = byId.get(r.target);
+ const pop = $('relation-popover');
+ pop.classList.remove('hidden');
+ pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+ <b>${esc(src.name.split('（')[0])} → ${esc(tgt.name.split('（')[0])}</b><br>
+ <strong>${esc(r.label)}</strong>
+ <p>${esc(r.detail)}</p>
+ ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+ $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+ $('dialog-content').innerHTML = html;
+ if (scene) scene.suspended = true;
+ $('company-dialog').showModal();
+}
+
+function openPrimerModal() {
+  showDialog(`<article class="profile">
+  <div class="eyebrow">EXECUTIVE PRIMER · 3 分钟读懂拼多多与 Temu 全球供应链帝国 (FY25 &amp; Q3 2026)</div>
+  <h1>为什么手握 ¥4,554 亿现金的拼多多，宁愿短期“示弱”也要砸千亿再造供应链？</h1>
+  <p>2026 年的拼多多正站在从“极致轻资产流量平台”迈向“全球自有品牌供应链实体”的历史分水岭，核心底座由四大支柱构成：</p>
+  <section>
+  <h2>01 供给与履约底座（新拼姆千亿引擎 × 37国本地仓 × 雄安5,000人治理）</h2>
+  <p>2026年3月拼多多在上海注资150亿元成立<strong>「新拼姆」</strong>，计划三年累计投入<strong>1,000亿元</strong>整合拼多多与Temu供应链，联手山东临沂户外、浙江桐庐等产业带工厂孵化全球自营品牌；同时在雄安新区建成超<strong>5,000人</strong>产业数据与治理中心，终结“无脑仅退款”并每日赔付商家超千万元。履约端则联手<strong>极兔</strong>、<strong>中通/三通一达</strong>推进国内“包邮进村”，海外在<strong>37国</strong>加速切换本地仓以对冲美国取消$800免税与欧盟€3+€2新关税。</p>
+  </section>
+  <section>
+  <h2>02 财务韧性与现金弹药（Q3 2026 营收 ¥1,083亿 · 现金 ¥4,554亿）</h2>
+  <p>FY2025拼多多全年营收达<strong>¥4,318亿元</strong>、Non-GAAP净利润<strong>¥1,073亿元</strong>；2026年Q3受Temu直邮切本地仓影响，总营收<strong>¥1,083亿元</strong>同比持平（在线营销<strong>¥598亿 +12%</strong>，交易服务<strong>¥485亿 -12%</strong>），但通过精准压降销售费用17%（减少50亿元），经营利润逆势飙升<strong>24.5%</strong>至<strong>¥312亿元</strong>，归母净利润<strong>¥295亿元</strong>超市场预期。截至9月末现金及短期投资高达<strong>¥4,554亿元（$679亿）</strong>，另加¥1,157亿元长投，单季研发大增19%至¥51亿元。</p>
+  </section>
+  <section>
+  <h2>03 四大核心护城河与估值裂谷</h2>
+  <ul>
+  <li><strong>¥4,554亿现金池与极简人效</strong>：现金储备超单季营收4倍、Non-GAAP营利率达30.1%，让公司拥有按十年尺度投入的绝对底气；</li>
+  <li><strong>百亿补贴 + 货找人算法</strong>：2026年全面叠加国补，减少50亿营销投放仍实现广告收入+12%增长，验证极强心智；</li>
+  <li><strong>双千亿供应链重仓</strong>：「千亿扶持」惠商生态 + 「新拼姆」品牌孵化，瞄准“Costco + 迪士尼”长期零售形态；</li>
+  <li><strong>长线价值资本逆势重仓</strong>：在剔除现金核心业务仅约4倍PE的估值底部，<strong>段永平 H&amp;H</strong> 连续三季加仓至 <strong>12.69%</strong> 仓位，<strong>高瓴 HHLR</strong> 同步增持。</li>
+  </ul>
+  </section>
+  <section>
+  <h2>04 双联席 CEO 掌舵与“本分”组织</h2>
+  <p>联席董事长兼联席CEO<strong>陈磊</strong>统筹全球化合规与组织深度转型，联席董事长兼联席CEO<strong>赵佳臻</strong>喊出“刀刃向内再造拼多多”亲抓十年期供应链战略，财务副总裁<strong>刘珺</strong>稳守超4,500亿现金纪律，共同延续创始人<strong>黄峥</strong>奠定的“本分”长期主义基因。</p>
+  </section>
+  </article>`);
+}
+
+function openProfile(id) {
+ const c = byId.get(id);
+ if (!c) return;
+ const g = groupById.get(c.groupId);
+ showDialog(`<article class="profile">
+ <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(g?.pillar || '')}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small></div></div>
+ <p>${esc(c.one)}</p>
+ ${statsGridHTML(c)}
+ ${c.analogy ? `<div class="analogy-box"><strong>💡 白话秒懂：</strong>${esc(c.analogy)}</div>` : ''}
+ <table>
+ <tr><td>所属支柱</td><td>${esc(g?.pillar || '')}（${esc(g?.name || '')}）</td></tr>
+ <tr><td>上市/属性</td><td>${esc(listing(c) || '核心 AI 壁垒 / 区域市场 / 管理层')}</td></tr>
+ <tr><td>归属定位</td><td>${esc(c.hq)}</td></tr>
+ <tr><td>核心指标</td><td>${esc(c.metric)}</td></tr>
+ </table>
+ <section>
+ <h2>商业逻辑与护城河拆解</h2>
+ <p>${esc(c.route)}</p>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+ </section>
+ <section>
+ <h2>代表产品、技术模块或核心职责</h2>
+ <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+ </section>
+ ${relationDetails(c)}
+ </article>`);
+}
+
+function openCompare() {
+ const list = compare.map(id => byId.get(id)).filter(Boolean);
+ if (!list.length) return;
+ showDialog(`<article class="profile">
+ <div class="eyebrow">COMPARE ENTITIES</div>
+ <h1>谷歌生态核心节点横向对比</h1>
+ <div class="comparison">
+ ${list.map(c => `<section>
+ <div class="company-hero">${badge(c)}<div><h2>${esc(c.name.split('（')[0])}</h2><small>${esc(groupById.get(c.groupId)?.pillar || '')}</small></div></div>
+ <h3>一句话定位</h3>
+ <p>${esc(c.one)}</p>
+ <h3>通俗理解</h3>
+ <p>${esc(c.analogy || c.route)}</p>
+ <h3>核心指标与价值</h3>
+ <p>${esc(c.metric)}</p>
+ <h3>关联环节</h3>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+ </section>`).join('')}
+ </div>
+ </article>`);
+}
+
+/* =========================================================
+ 5. INITIALIZATION & EVENT BINDING
+ ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+ companies: COMPANIES,
+ relations: RELATIONS,
+ onCompany: selectCompany,
+ onGroup: gid => chooseGroup(gid),
+ onRelation: openRelationPopover
+});
+
+scene = new GoogleIronwoodRackScene($('stage'), {
+ onState: onSceneState,
+ onSelectGroup: gid => chooseGroup(gid),
+ onError: msg => {
+ $('scene-loading').classList.add('hidden');
+ $('scene-error').textContent = msg;
+ $('scene-error').classList.remove('hidden');
+ },
+ onReady: () => {
+ $('scene-loading').classList.add('hidden');
+ }
+});
+
+try {
+ const saved = localStorage.getItem('pdd_atlas_full_theme');
+ if (saved === 'light') applyTheme(false);
+ else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+$('btn-primer-modal').addEventListener('click', openPrimerModal);
+
+document.addEventListener('keydown', e => {
+ if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+ e.preventDefault();
+ $('global-search').focus();
+ $('global-search').select();
+ } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+ $('global-search').blur();
+ }
+});
+
+document.addEventListener('click', e => {
+ if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+ const hs = e.target.closest('[data-hotspot-group]');
+ if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+ const g = e.target.closest('[data-group]');
+ if (g) { chooseGroup(g.dataset.group); return; }
+
+ const t = e.target.closest('[data-topic]');
+ if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+ const c = e.target.closest('[data-company]');
+ if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+ const mt = e.target.closest('button[data-mobile-tab]');
+ if (mt) { setMobileTab(mt.dataset.mobileTab); return; }
+
+ if (e.target.id === 'mobile-toast-go') { setMobileTab('overview'); return; }
+
+ const l = e.target.closest('button[data-layout]');
+ if (l) {
+ $('workspace').dataset.layout = l.dataset.layout;
+ document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+ setTimeout(() => scene?.resize(), 30);
+ return;
+ }
+
+ const p = e.target.closest('[data-profile]');
+ if (p) { openProfile(p.dataset.profile); return; }
+
+ const co = e.target.closest('[data-compare]');
+ if (co) {
+ const id = co.dataset.compare;
+ if (compare.includes(id)) compare = compare.filter(x => x !== id);
+ else compare = [...compare.slice(-2), id];
+ updateUI();
+ return;
+ }
+
+ if (e.target.id === 'show-compare') openCompare();
+ else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+ selected = null; topicId = null; groupId = null;
+ scene?.focusCompanyGroups([]);
+ scene?.overview();
+ updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+$('quick-xray').addEventListener('click', () => {
+ if (!scene) return;
+ scene.setInterior(!scene.state.interior);
+});
+$('quick-explode').addEventListener('click', () => {
+ if (!scene) return;
+ const next = scene.state.separation > 0.1 ? 0 : 0.85;
+ scene.setSeparation(next);
+ if (next > 0 && !scene.state.interior) scene.setInterior(true);
+});
+
+$('global-search').addEventListener('input', e => {
+ query = e.target.value.trim().toLowerCase();
+ updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+ listedOnly = e.target.checked;
+ updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+ graph.showTechnology = e.target.checked;
+ graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+ graph.showRelations = e.target.checked;
+ graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+ if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+function updateMorphIndicator() {
+ const nav = document.getElementById('view-tabs');
+ const ind = document.getElementById('morph-indicator');
+ const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+ if (!nav || !ind || !activeBtn) return;
+ const navRect = nav.getBoundingClientRect();
+ const btnRect = activeBtn.getBoundingClientRect();
+ ind.style.width = btnRect.width + 'px';
+ ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+ const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+ if (card) {
+ if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+ const r = card.getBoundingClientRect();
+ card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+ card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+ }
+ const net = e.target.closest('#network-panel');
+ if (net) {
+ const r = net.getBoundingClientRect();
+ const glow = document.getElementById('network-glow');
+ if (glow) {
+ glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+ glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+ }
+ }
+});
+document.addEventListener('click', function(e) {
+ if (e.target.closest('button[data-layout]')) {
+ requestAnimationFrame(updateMorphIndicator);
+ }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
