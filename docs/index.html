@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DataCenter — 产业与公司研究图谱导航</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.82);
+      --surface-subtle: #f0f0f3;
+      --surface-hover: #fafafa;
+      --ink: #1d1d1f;
+      --ink-2: #6e6e73;
+      --ink-3: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06);
+      --glass-bg: rgba(251, 251, 253, 0.78);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --segmented-bg: rgba(118, 118, 128, 0.12);
+      --segmented-active: #ffffff;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-elevated: rgba(28, 28, 30, 0.86);
+      --surface-subtle: #2c2c2e;
+      --surface-hover: #252528;
+      --ink: #f5f5f7;
+      --ink-2: #a1a1a6;
+      --ink-3: #7c7c82;
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.72), 0 4px 20px rgba(0, 0, 0, 0.45);
+      --glass-bg: rgba(22, 22, 24, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --segmented-bg: rgba(118, 118, 128, 0.24);
+      --segmented-active: #3a3a3c;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.47;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      transition: background-color 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 56px;
+      }
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Frosted Glass Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 56px;
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1d1d1f 0%, #3a3a3c 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    [data-theme="dark"] .brand-icon {
+      background: linear-gradient(145deg, #f5f5f7 0%, #c7c7cc 100%);
+      color: #1d1d1f;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 500;
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    /* Apple Segmented Control */
+    .segmented {
+      display: none;
+      align-items: center;
+      background: var(--segmented-bg);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .segmented {
+        display: inline-flex;
+      }
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.22s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--segmented-active);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .seg-count {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.72;
+    }
+
+    /* Topbar Right Actions */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-trigger-label {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .search-trigger-label {
+        display: inline;
+      }
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .kbd {
+        display: inline-block;
+      }
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+    }
+
+    /* Compact Above-the-fold Bento Command Bar */
+    .bento-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .bento-strip {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple);
+    }
+
+    .bento-hub {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(0, 113, 227, 0.08) 0%, transparent 52%),
+        var(--surface);
+    }
+
+    [data-theme="dark"] .bento-hub {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(41, 151, 255, 0.14) 0%, transparent 55%),
+        var(--surface);
+    }
+
+    .bento-hub-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bento-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .bento-heading {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .bento-desc {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .hub-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .bento-metrics {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    /* Quick Dock Card (Recent / Curated) */
+    .bento-dock {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dock-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-hint {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .dock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dock-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      transition: all 0.2s var(--ease-apple);
+      min-width: 0;
+    }
+
+    .dock-pill:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .dock-pill-main {
+      min-width: 0;
+    }
+
+    .dock-pill-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-pill-sub {
+      font-size: 11px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-pill-arrow {
+      color: var(--ink-3);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-apple), color 0.2s;
+    }
+
+    .dock-pill:hover .dock-pill-arrow {
+      transform: translateX(2px);
+      color: var(--accent);
+    }
+
+    /* Inline Filter Bar */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-block {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+    }
+
+    .section-count {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+
+    .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .view-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .apple-select {
+      height: 32px;
+      padding: 0 28px 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+
+    .mini-seg {
+      display: inline-flex;
+      background: var(--segmented-bg);
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .mini-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-apple);
+    }
+
+    .mini-seg-btn.active {
+      background: var(--segmented-active);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Industry Cards Grid */
+    .industry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .industry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .industry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .squircle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-apple);
+    }
+
+    .card-icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .card-icon-btn.starred {
+      color: #ff9f0a;
+    }
+
+    .card-link-area {
+      display: block;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.28;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .ticker-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      transition: all 0.18s var(--ease-apple);
+    }
+
+    .ticker-chip:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .open-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.22s var(--ease-apple);
+    }
+
+    .card:hover .open-circle {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    /* Company Cards Grid */
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .company-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 860px) {
+      .company-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1140px) {
+      .company-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .company-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple);
+    }
+
+    .company-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticker-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ticker-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .ticker-code {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .company-cn {
+      font-size: 13px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .company-en {
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .company-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sector-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .variant-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s var(--ease-apple);
+    }
+
+    .variant-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Compact Directory Table View */
+    .company-list-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .company-row {
+      display: grid;
+      grid-template-columns: 88px minmax(140px, 1.4fr) minmax(110px, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.16s ease;
+    }
+
+    .company-row:last-child {
+      border-bottom: none;
+    }
+
+    .company-row:hover {
+      background: var(--surface-hover);
+    }
+
+    @media (max-width: 640px) {
+      .company-row {
+        grid-template-columns: 72px 1fr auto;
+      }
+      .company-row .row-sector {
+        display: none;
+      }
+    }
+
+    .row-ticker {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .row-names {
+      min-width: 0;
+    }
+
+    .row-cn {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .row-en {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--ink-2);
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    /* Modals: Spotlight & Quick Look & Settings */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 24px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .spotlight-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface-elevated);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.22s var(--ease-apple);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .spotlight-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spotlight-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .spotlight-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .spotlight-results {
+      max-height: 56vh;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .spot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .spot-item:hover,
+    .spot-item.selected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .spot-item:hover .spot-sub,
+    .spot-item.selected .spot-sub,
+    .spot-item:hover .spot-tag,
+    .spot-item.selected .spot-tag {
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .spot-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .spot-badge {
+      min-width: 56px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .spot-item.selected .spot-badge,
+    .spot-item:hover .spot-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .spot-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spot-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .spot-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    .spotlight-footer {
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    /* Quick Look Sheet */
+    .sheet-overlay {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      animation: modalIn 0.22s var(--ease-apple);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-subtitle {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .sheet-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sheet-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .path-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .entry-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .entry-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .entry-file {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      word-break: break-all;
+    }
+
+    /* Settings Popover */
+    .settings-wrap {
+      position: relative;
+    }
+
+    .popover {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 290px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px;
+      display: none;
+      z-index: 55;
+    }
+
+    .popover.open {
+      display: block;
+      animation: modalIn 0.18s var(--ease-apple);
+    }
+
+    .pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .pop-row + .pop-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .pop-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pop-desc {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .pop-row > div:first-child {
+      min-width: 0;
+    }
+
+    .pop-switch {
+      display: inline-flex;
+      flex-shrink: 0;
+      background: var(--segmented-bg);
+      padding: 2px;
+      border-radius: 8px;
+    }
+
+    .pop-switch button {
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pop-switch button.active {
+      background: var(--segmented-active);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--glass-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .mobile-tabs {
+        display: none;
+      }
+    }
+
+    .mob-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mob-tab.active {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      background: rgba(29, 29, 31, 0.92);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-apple);
+    }
+
+    [data-theme="dark"] .toast {
+      background: rgba(245, 245, 247, 0.94);
+      color: #1d1d1f;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 24px;
+      padding: 20px 0 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Single-Line Frosted Glass Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandResetBtn" aria-label="返回 DataCenter 首页">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.8"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">DataCenter</span>
+          <span class="brand-sub">Research Atlas</span>
+        </span>
+      </button>
+
+      <nav class="segmented" aria-label="主视图切换">
+        <button type="button" class="seg-btn active" data-tab="all">全部 <span class="seg-count">45</span></button>
+        <button type="button" class="seg-btn" data-tab="industry">行业图谱 <span class="seg-count">13</span></button>
+        <button type="button" class="seg-btn" data-tab="company">公司研究 <span class="seg-count">32</span></button>
+        <button type="button" class="seg-btn" data-tab="favorites">收藏 <span class="seg-count" id="favCountDesktop">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="search-trigger" id="openSpotlightBtn" aria-label="全局搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-trigger-label">搜索代码或行业</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <div class="settings-wrap">
+          <button type="button" class="icon-btn" id="settingsBtn" title="跳转与路径设置" aria-label="跳转与路径设置">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <div class="popover" id="settingsPopover" role="dialog" aria-label="跳转设置">
+            <div class="pop-row">
+              <div>
+                <div class="pop-title">路径模式</div>
+                <div class="pop-desc" id="linkModeDesc">默认直连 GitHub Pages 线上地址</div>
+              </div>
+              <div class="pop-switch">
+                <button type="button" data-link-mode="relative" id="modeRelativeBtn">相对</button>
+                <button type="button" data-link-mode="pages" id="modePagesBtn">线上</button>
+              </div>
+            </div>
+            <div class="pop-row">
+              <div>
+                <div class="pop-title">打开方式</div>
+                <div class="pop-desc">点击卡片时的跳转行为</div>
+              </div>
+              <div class="pop-switch">
+                <button type="button" data-open-target="_blank" id="targetBlankBtn">新标签</button>
+                <button type="button" data-open-target="_self" id="targetSelfBtn">当前页</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="切换浅色 / 深色外观" aria-label="切换主题">
+          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/antuotuo4000/DataCenter/tree/main" target="_blank" rel="noopener noreferrer" title="打开 GitHub 仓库" aria-label="GitHub 仓库">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Bento Strip -->
+    <section class="bento-strip" aria-label="总览与快速直达">
+      <div class="bento-card bento-hub">
+        <div class="bento-hub-top">
+          <div>
+            <div class="bento-eyebrow">antuotuo4000 / DataCenter</div>
+            <h1 class="bento-heading">全球产业与公司研究图谱</h1>
+            <p class="bento-desc">部署于 <code style="font-family:var(--font-mono);font-size:12px;">docs/</code> 根目录的统一索引，一键直达行业全景与 32 家核心公司深度图谱。</p>
+          </div>
+          <div class="hub-actions">
+            <a id="dataHubLink" class="btn-primary" href="https://antuotuo4000.github.io/DataCenter/Data/index.html" target="_blank" rel="noopener noreferrer">
+              进入 Data 综合入口
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            <button type="button" class="btn-secondary" id="openSpotlightBtn2">
+              Spotlight 检索
+            </button>
+          </div>
+        </div>
+        <div class="bento-metrics">
+          <div class="metric">
+            <span class="metric-val">13</span>
+            <span class="metric-label">行业全景图谱</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">32</span>
+            <span class="metric-label">公司深度档案</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">5</span>
+            <span class="metric-label">扩展专题版本</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val" id="routeBadgeText">./Data/</span>
+            <span class="metric-label">当前跳转基准</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-dock">
+        <div class="dock-header">
+          <span class="dock-title" id="dockHeading">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            精选直达
+          </span>
+          <span class="dock-hint" id="dockSubHint">点击卡片自动记录最近访问</span>
+        </div>
+        <div class="dock-grid" id="quickDockGrid"></div>
+      </div>
+    </section>
+
+    <!-- Favorites Section (visible when tab === 'favorites') -->
+    <section class="section-block hidden" id="favoritesSection" aria-label="我的收藏">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">我的收藏</h2>
+          <span class="section-count" id="favoritesSectionCount">0 项</span>
+        </div>
+      </div>
+      <div class="company-grid" id="favoritesGrid"></div>
+      <div class="empty-state hidden" id="favoritesEmpty">
+        <div class="empty-title">还没有收藏任何图谱</div>
+        <p style="font-size:13.5px;">点击任意行业或公司卡片右上角的星标，即可固定到这里方便快速跳转。</p>
+      </div>
+    </section>
+
+    <!-- Industry Atlases Section -->
+    <section class="section-block" id="industrySection" aria-label="行业图谱">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">行业全景图谱</h2>
+          <span class="section-count" id="industryCountLabel">13 份图谱</span>
+        </div>
+        <div class="pill-scroll" id="industryFilterPills" role="tablist" aria-label="行业分类筛选"></div>
+      </div>
+      <div class="industry-grid" id="industryGrid"></div>
+    </section>
+
+    <!-- Company Atlases Section -->
+    <section class="section-block" id="companySection" aria-label="公司研究图谱">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">公司深度研究</h2>
+          <span class="section-count" id="companyCountLabel">32 家公司</span>
+        </div>
+        <div class="view-controls">
+          <select class="apple-select" id="companySortSelect" aria-label="公司排序方式">
+            <option value="alpha">按代码 A–Z</option>
+            <option value="variants">含扩展专题优先</option>
+            <option value="sector">按赛道分组</option>
+          </select>
+          <div class="mini-seg" role="group" aria-label="视图切换">
+            <button type="button" class="mini-seg-btn active" id="viewGridBtn" title="卡片视图" aria-label="卡片视图">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+            </button>
+            <button type="button" class="mini-seg-btn" id="viewListBtn" title="紧凑列表视图" aria-label="紧凑列表视图">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="pill-scroll" id="companyFilterPills" role="tablist" aria-label="公司赛道筛选"></div>
+      </div>
+
+      <div class="company-grid" id="companyGrid"></div>
+      <div class="company-list-wrap hidden" id="companyListWrap"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div>DataCenter Navigation · 设计用于部署在 <code style="font-family:var(--font-mono);">docs/index.html</code></div>
+      <div class="footer-links">
+        <a id="footerHubLink" href="https://antuotuo4000.github.io/DataCenter/Data/index.html" target="_blank" rel="noopener noreferrer">Data/index.html</a>
+        <a href="https://antuotuo4000.github.io/DataCenter/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+        <a href="https://github.com/antuotuo4000/DataCenter/tree/main" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Sticky Bottom Tab Bar -->
+  <nav class="mobile-tabs" aria-label="移动端导航">
+    <button type="button" class="mob-tab active" data-tab="all">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      <span>全部</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="industry">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>行业</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="company">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path></svg>
+      <span>公司</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="favorites">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span>收藏</span>
+    </button>
+    <button type="button" class="mob-tab" id="mobSearchTab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <span>搜索</span>
+    </button>
+  </nav>
+
+  <!-- Spotlight Search Modal -->
+  <div class="overlay" id="spotlightOverlay" role="dialog" aria-modal="true" aria-label="Spotlight 搜索">
+    <div class="spotlight-box">
+      <div class="spotlight-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="spotlight-input" id="spotlightInput" placeholder="输入股票代码、公司中文名、行业或文件名..." autocomplete="off">
+        <button type="button" class="icon-btn" id="closeSpotlightBtn" aria-label="关闭搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="spotlight-results" id="spotlightResults"></div>
+      <div class="spotlight-footer">
+        <span>↑ ↓ 选择 · Enter 直接跳转 · Esc 关闭</span>
+        <span id="spotlightCount">0 项匹配</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple Quick Look Sheet -->
+  <div class="overlay sheet-overlay" id="sheetOverlay" role="dialog" aria-modal="true" aria-label="图谱详情">
+    <div class="sheet-box" id="sheetContent"></div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    const PAGES_BASE = 'https://antuotuo4000.github.io/DataCenter/';
+
+    const INDUSTRIES = [
+      {
+        id: 'ind-aimodel',
+        title: 'AI 大模型产业',
+        en: 'AI Foundation Models',
+        category: 'AI与算力',
+        path: 'Data/Industry/AiModel.html',
+        gradient: 'linear-gradient(135deg, #0071e3, #5856d6)',
+        icon: 'sparkles',
+        related: ['ANT', 'GOOGL', 'META', 'NVDA']
+      },
+      {
+        id: 'ind-datacenter',
+        title: '数据中心与算力基建',
+        en: 'Data Center Infrastructure',
+        category: 'AI与算力',
+        path: 'Data/Industry/DataCenter.html',
+        gradient: 'linear-gradient(135deg, #2563eb, #06b6d4)',
+        icon: 'server',
+        related: ['NVDA', 'ORCL', 'AVGO', 'MRVL']
+      },
+      {
+        id: 'ind-semi',
+        title: '半导体全产业链',
+        en: 'Semiconductor Atlas',
+        category: 'AI与算力',
+        path: 'Data/Industry/semiconductor_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+        icon: 'cpu',
+        related: ['TSM', 'NVDA', 'ARM', 'MU', 'SNPS']
+      },
+      {
+        id: 'ind-robot',
+        title: '人形机器人与具身智能',
+        en: 'Robotics Atlas',
+        category: '硬科技与航天',
+        path: 'Data/Industry/RobotAtlas.html',
+        gradient: 'linear-gradient(135deg, #0ea5e9, #10b981)',
+        icon: 'bot',
+        related: ['TSLA', 'NVDA']
+      },
+      {
+        id: 'ind-rocket',
+        title: '商业航天与运载火箭',
+        en: 'Space & Rockets',
+        category: '硬科技与航天',
+        path: 'Data/Industry/Rocket.html',
+        gradient: 'linear-gradient(135deg, #1d1d1f, #52525b)',
+        icon: 'rocket',
+        related: ['SPCX', 'RKLB']
+      },
+      {
+        id: 'ind-cyber',
+        title: '网络安全产业',
+        en: 'Cybersecurity Atlas',
+        category: '网络与通信',
+        path: 'Data/Industry/cybersecurity_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #059669, #0d9488)',
+        icon: 'shield',
+        related: ['GOOGL', 'AMZN', 'ORCL']
+      },
+      {
+        id: 'ind-telecom',
+        title: '通信与网络基建',
+        en: 'Telecom Atlas',
+        category: '网络与通信',
+        path: 'Data/Industry/telecom_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #0284c7, #3b82f6)',
+        icon: 'radio',
+        related: ['AVGO', 'MRVL', 'SPCX']
+      },
+      {
+        id: 'ind-retail',
+        title: '互联网零售与电商',
+        en: 'Internet Retail Atlas',
+        category: '互联网与消费',
+        path: 'Data/Industry/internet_retail_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #f97316, #ea580c)',
+        icon: 'bag',
+        related: ['AMZN', 'PDD', 'MPNGY', 'CHWY']
+      },
+      {
+        id: 'ind-footwear',
+        title: '全球鞋履与运动消费',
+        en: 'Footwear Atlas',
+        category: '互联网与消费',
+        path: 'Data/Industry/FootwearAtlas.html',
+        gradient: 'linear-gradient(135deg, #ec4899, #f43f5e)',
+        icon: 'footprints',
+        related: ['ONON', 'BIRK']
+      },
+      {
+        id: 'ind-gaming',
+        title: '全球游戏产业',
+        en: 'Gaming Industry Atlas',
+        category: '娱乐与传媒',
+        path: 'Data/Industry/game_industry_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+        icon: 'gamepad',
+        related: ['NTDOY', 'RBLX', 'TCEHY']
+      },
+      {
+        id: 'ind-media',
+        title: '全球流媒体与传媒',
+        en: 'Media & Streaming',
+        category: '娱乐与传媒',
+        path: 'Data/Industry/MEDIA.html',
+        gradient: 'linear-gradient(135deg, #e11d48, #be123c)',
+        icon: 'film',
+        related: ['NFLX', 'META', 'AAPL']
+      },
+      {
+        id: 'ind-realestate',
+        title: '美国房地产与住宅建筑',
+        en: 'Real Estate Atlas',
+        category: '地产与传统',
+        path: 'Data/Industry/RealEstate.html',
+        gradient: 'linear-gradient(135deg, #d97706, #b45309)',
+        icon: 'home',
+        related: ['LEN']
+      },
+      {
+        id: 'ind-tobacco',
+        title: '烟草与新型尼古丁',
+        en: 'Tobacco Atlas',
+        category: '地产与传统',
+        path: 'Data/Industry/tobacco_atlas_inspira_ui.html',
+        gradient: 'linear-gradient(135deg, #64748b, #334155)',
+        icon: 'leaf',
+        related: ['MO']
+      }
+    ];
+
+    const COMPANIES = [
+      {
+        ticker: 'AAPL', cn: '苹果', en: 'Apple Inc.', sector: '科技巨头与云', color: '#1d1d1f',
+        path: 'Data/company/AAPL/index.html',
+        extras: [{ label: '独立版全维图谱 (AAPL.html)', path: 'Data/company/AAPL/AAPL.html' }]
+      },
+      {
+        ticker: 'AMZN', cn: '亚马逊', en: 'Amazon.com', sector: '科技巨头与云', color: '#ff9500',
+        path: 'Data/company/AMZN/index.html', extras: []
+      },
+      {
+        ticker: 'ANT', cn: 'Anthropic', en: 'Anthropic AI', sector: 'AI与半导体', color: '#c27852',
+        path: 'Data/company/ANT/index.html', extras: []
+      },
+      {
+        ticker: 'ARM', cn: 'Arm', en: 'Arm Holdings', sector: 'AI与半导体', color: '#0091bd',
+        path: 'Data/company/ARM/index.html', extras: []
+      },
+      {
+        ticker: 'AVGO', cn: '博通', en: 'Broadcom Inc.', sector: 'AI与半导体', color: '#cc092f',
+        path: 'Data/company/AVGO/index.html', extras: []
+      },
+      {
+        ticker: 'BIRK', cn: '勃肯', en: 'Birkenstock', sector: '消费与电商', color: '#8d6e63',
+        path: 'Data/company/BIRK/index.html',
+        extras: [{
+          label: '百年软木鞋床与 DTC 全维图谱',
+          path: 'Data/company/BIRK/Birkenstock_Atlas___NYSE__BIRK_百年软木鞋床_德国自有制造与全球_DTC_扩张全维图谱__Inspira_UI_.html'
+        }]
+      },
+      {
+        ticker: 'CBRS', cn: 'Cerebras', en: 'Cerebras Systems', sector: 'AI与半导体', color: '#5856d6',
+        path: 'Data/company/CBRS/index.html', extras: []
+      },
+      {
+        ticker: 'CHWY', cn: 'Chewy', en: 'Chewy Inc.', sector: '消费与电商', color: '#1c49c2',
+        path: 'Data/company/CHWY/index.html', extras: []
+      },
+      {
+        ticker: 'GOOGL', cn: '谷歌', en: 'Alphabet Inc.', sector: '科技巨头与云', color: '#4285f4',
+        path: 'Data/company/GOOGL/index.html',
+        extras: [{
+          label: 'Alphabet AI & TPU v7 专题版',
+          path: 'Data/company/GOOGL/google_atlas_alphabet_ai_tpu_v7_inspira_ui.html'
+        }]
+      },
+      {
+        ticker: 'LEN', cn: '莱纳建筑', en: 'Lennar Corp.', sector: '地产与传统', color: '#005eb8',
+        path: 'Data/company/LEN/index.html', extras: []
+      },
+      {
+        ticker: 'META', cn: 'Meta', en: 'Meta Platforms', sector: '科技巨头与云', color: '#0668e1',
+        path: 'Data/company/META/index.html', extras: []
+      },
+      {
+        ticker: 'MO', cn: '奥驰亚', en: 'Altria Group', sector: '地产与传统', color: '#475569',
+        path: 'Data/company/MO/index.html', extras: []
+      },
+      {
+        ticker: 'MPNGY', cn: '美团', en: 'Meituan ADR', sector: '消费与电商', color: '#eab308',
+        path: 'Data/company/MPNGY/index.html', extras: []
+      },
+      {
+        ticker: 'MRVL', cn: '迈威尔科技', en: 'Marvell Technology', sector: 'AI与半导体', color: '#be123c',
+        path: 'Data/company/MRVL/index.html', extras: []
+      },
+      {
+        ticker: 'MU', cn: '美光科技', en: 'Micron Technology', sector: 'AI与半导体', color: '#0284c7',
+        path: 'Data/company/MU/index.html', extras: []
+      },
+      {
+        ticker: 'NFLX', cn: '奈飞', en: 'Netflix Inc.', sector: '娱乐与游戏', color: '#e50914',
+        path: 'Data/company/NFLX/index.html', extras: []
+      },
+      {
+        ticker: 'NTDOY', cn: '任天堂', en: 'Nintendo ADR', sector: '娱乐与游戏', color: '#e60012',
+        path: 'Data/company/NTDOY/index.html',
+        extras: [{
+          label: 'Nintendo Switch 2 专题图谱',
+          path: 'Data/company/NTDOY/nintendo_atlas_switch_2_inspira_ui.html'
+        }]
+      },
+      {
+        ticker: 'NVDA', cn: '英伟达', en: 'NVIDIA Corp.', sector: 'AI与半导体', color: '#76b900',
+        path: 'Data/company/NVDA/index.html', extras: []
+      },
+      {
+        ticker: 'ONON', cn: '昂跑', en: 'On Holding AG', sector: '消费与电商', color: '#334155',
+        path: 'Data/company/ONON/index.html', extras: []
+      },
+      {
+        ticker: 'ORCL', cn: '甲骨文', en: 'Oracle Corp.', sector: '科技巨头与云', color: '#c74634',
+        path: 'Data/company/ORCL/index.html', extras: []
+      },
+      {
+        ticker: 'PDD', cn: '拼多多', en: 'PDD Holdings', sector: '消费与电商', color: '#e02e24',
+        path: 'Data/company/PDD/index.html',
+        extras: [{ label: '独立版图谱 (PDD.html)', path: 'Data/company/PDD/PDD.html' }]
+      },
+      {
+        ticker: 'PMRTY', cn: '泡泡玛特', en: 'Pop Mart ADR', sector: '消费与电商', color: '#ec4899',
+        path: 'Data/company/PMRTY/index.html', extras: []
+      },
+      {
+        ticker: 'RBLX', cn: '罗布乐思', en: 'Roblox Corp.', sector: '娱乐与游戏', color: '#27272a',
+        path: 'Data/company/RBLX/index.html', extras: []
+      },
+      {
+        ticker: 'RKLB', cn: '火箭实验室', en: 'Rocket Lab', sector: '太空与硬科技', color: '#0f172a',
+        path: 'Data/company/RKLB/index.html', extras: []
+      },
+      {
+        ticker: 'SNDK', cn: '闪迪', en: 'SanDisk Corp.', sector: 'AI与半导体', color: '#dc2626',
+        path: 'Data/company/SNDK/index.html', extras: []
+      },
+      {
+        ticker: 'SNPS', cn: '新思科技', en: 'Synopsys Inc.', sector: 'AI与半导体', color: '#6d28d9',
+        path: 'Data/company/SNPS/index.html', extras: []
+      },
+      {
+        ticker: 'SPCX', cn: 'SpaceX', en: 'Space Exploration Tech', sector: '太空与硬科技', color: '#18181b',
+        path: 'Data/company/SPCX/index.html', extras: []
+      },
+      {
+        ticker: 'TCEHY', cn: '腾讯控股', en: 'Tencent ADR', sector: '娱乐与游戏', color: '#07c160',
+        path: 'Data/company/TCEHY/index.html', extras: []
+      },
+      {
+        ticker: 'TSLA', cn: '特斯拉', en: 'Tesla Inc.', sector: '太空与硬科技', color: '#cc0000',
+        path: 'Data/company/TSLA/index.html', extras: []
+      },
+      {
+        ticker: 'TSM', cn: '台积电', en: 'TSMC', sector: 'AI与半导体', color: '#b91c1c',
+        path: 'Data/company/TSM/index.html', extras: []
+      },
+      {
+        ticker: 'TXN', cn: '德州仪器', en: 'Texas Instruments', sector: 'AI与半导体', color: '#991b1b',
+        path: 'Data/company/TXN/index.html', extras: []
+      },
+      {
+        ticker: 'WDC', cn: '西部数据', en: 'Western Digital', sector: 'AI与半导体', color: '#2563eb',
+        path: 'Data/company/WDC/index.html', extras: []
+      }
+    ];
+
+    const INDUSTRY_CATEGORIES = ['全部行业', 'AI与算力', '硬科技与航天', '网络与通信', '互联网与消费', '娱乐与传媒', '地产与传统'];
+    const COMPANY_SECTORS = ['全部公司', 'AI与半导体', '科技巨头与云', '消费与电商', '娱乐与游戏', '太空与硬科技', '地产与传统'];
+
+    const ICONS = {
+      sparkles: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"></path></svg>',
+      server: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect><line x1="6" y1="6.5" x2="6.01" y2="6.5"></line><line x1="6" y1="17.5" x2="6.01" y2="17.5"></line></svg>',
+      cpu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"></path></svg>',
+      bot: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"></rect><path d="M12 2v6M8 14h.01M16 14h.01"></path></svg>',
+      rocket: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>',
+      shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+      radio: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>',
+      bag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
+      footprints: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path></svg>',
+      gamepad: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line><rect x="2" y="6" width="20" height="12" rx="4"></rect></svg>',
+      film: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M10 9l5 3-5 3V9z"></path></svg>',
+      home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
+      leaf: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>'
+    };
+
+    function detectDefaultLinkMode() {
+      return 'pages';
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        /* ignore storage errors in restricted contexts */
+      }
+    }
+
+    const state = {
+      tab: 'all',
+      industryCategory: '全部行业',
+      companySector: '全部公司',
+      companySort: 'alpha',
+      companyView: 'grid',
+      theme: readStorage('dc_theme', 'light'),
+      linkMode: readStorage('dc_link_mode', detectDefaultLinkMode()),
+      openTarget: readStorage('dc_open_target', '_blank'),
+      favorites: readStorage('dc_favorites', []),
+      recents: readStorage('dc_recents', []),
+      spotlightIndex: 0,
+      spotlightMatches: []
+    };
+
+    function resolveUrl(relPath) {
+      const encoded = relPath.split('/').map(seg => encodeURIComponent(seg)).join('/');
+      return state.linkMode === 'relative' ? ('./' + encoded) : (PAGES_BASE + encoded);
+    }
+
+    function getAllItems() {
+      const indItems = INDUSTRIES.map(i => ({
+        uid: i.id,
+        kind: 'industry',
+        code: '行业',
+        title: i.title,
+        subtitle: i.en,
+        category: i.category,
+        path: i.path,
+        extras: [],
+        related: i.related,
+        color: '#0071e3'
+      }));
+      const compItems = COMPANIES.map(c => ({
+        uid: 'comp-' + c.ticker,
+        kind: 'company',
+        code: c.ticker,
+        title: c.cn,
+        subtitle: c.en,
+        category: c.sector,
+        path: c.path,
+        extras: c.extras,
+        related: [],
+        color: c.color
+      }));
+      return [...indItems, ...compItems];
+    }
+
+    function findItemByUid(uid) {
+      return getAllItems().find(x => x.uid === uid) || null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制链接')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制链接');
+      } catch (e) {
+        showToast('请手动复制路径');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function recordRecent(uid) {
+      state.recents = [uid, ...state.recents.filter(x => x !== uid)].slice(0, 4);
+      writeStorage('dc_recents', state.recents);
+      renderQuickDock();
+    }
+
+    function toggleFavorite(uid) {
+      if (state.favorites.includes(uid)) {
+        state.favorites = state.favorites.filter(x => x !== uid);
+        showToast('已取消收藏');
+      } else {
+        state.favorites = [uid, ...state.favorites];
+        showToast('已加入收藏');
+      }
+      writeStorage('dc_favorites', state.favorites);
+      renderAll();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIconSun').classList.toggle('hidden', state.theme === 'dark');
+      document.getElementById('themeIconMoon').classList.toggle('hidden', state.theme !== 'dark');
+    }
+
+    function syncRouteLinks() {
+      const hubHref = resolveUrl('Data/index.html');
+      const hubBtn = document.getElementById('dataHubLink');
+      const footerHub = document.getElementById('footerHubLink');
+      hubBtn.setAttribute('href', hubHref);
+      hubBtn.setAttribute('target', state.openTarget);
+      footerHub.setAttribute('href', hubHref);
+      footerHub.setAttribute('target', state.openTarget);
+
+      document.getElementById('routeBadgeText').textContent = state.linkMode === 'relative' ? './Data/' : 'Pages';
+      document.getElementById('linkModeDesc').textContent = state.linkMode === 'relative'
+        ? '使用 docs/ 本地相对路径'
+        : '默认直连 GitHub Pages 线上地址';
+
+      document.getElementById('modeRelativeBtn').classList.toggle('active', state.linkMode === 'relative');
+      document.getElementById('modePagesBtn').classList.toggle('active', state.linkMode === 'pages');
+      document.getElementById('targetBlankBtn').classList.toggle('active', state.openTarget === '_blank');
+      document.getElementById('targetSelfBtn').classList.toggle('active', state.openTarget === '_self');
+    }
+
+    function renderQuickDock() {
+      const dockGrid = document.getElementById('quickDockGrid');
+      const dockHeading = document.getElementById('dockHeading');
+      const dockSubHint = document.getElementById('dockSubHint');
+
+      let uids = state.recents.filter(uid => findItemByUid(uid));
+      if (uids.length > 0) {
+        dockHeading.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 最近访问';
+        dockSubHint.textContent = '继续上次的研究';
+      } else {
+        uids = ['ind-aimodel', 'ind-semi', 'comp-NVDA', 'comp-AAPL'];
+        dockHeading.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> 精选直达';
+        dockSubHint.textContent = '高频研究入口';
+      }
+
+      dockGrid.innerHTML = uids.map(uid => {
+        const item = findItemByUid(uid);
+        if (!item) return '';
+        const label = item.kind === 'company' ? `${item.code} · ${item.title}` : item.title;
+        return `
+          <a class="dock-pill" href="${resolveUrl(item.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${item.uid}">
+            <div class="dock-pill-main">
+              <div class="dock-pill-name">${label}</div>
+              <div class="dock-pill-sub">${item.category}</div>
+            </div>
+            <svg class="dock-pill-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderIndustryFilters() {
+      const wrap = document.getElementById('industryFilterPills');
+      wrap.innerHTML = INDUSTRY_CATEGORIES.map(cat => `
+        <button type="button" class="filter-pill ${state.industryCategory === cat ? 'active' : ''}" data-ind-cat="${cat}">${cat}</button>
+      `).join('');
+    }
+
+    function renderIndustryGrid() {
+      const grid = document.getElementById('industryGrid');
+      const list = state.industryCategory === '全部行业'
+        ? INDUSTRIES
+        : INDUSTRIES.filter(i => i.category === state.industryCategory);
+
+      document.getElementById('industryCountLabel').textContent = `${list.length} 份图谱`;
+
+      grid.innerHTML = list.map(ind => {
+        const isFav = state.favorites.includes(ind.id);
+        const relChips = ind.related.map(t => {
+          const comp = COMPANIES.find(c => c.ticker === t);
+          if (!comp) return '';
+          return `<a class="ticker-chip" href="${resolveUrl(comp.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="comp-${comp.ticker}" title="跳转到 ${comp.cn}">${t}</a>`;
+        }).join('');
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="squircle" style="background:${ind.gradient};">${ICONS[ind.icon] || ICONS.sparkles}</div>
+              <div class="card-actions">
+                <button type="button" class="card-icon-btn ${isFav ? 'starred' : ''}" data-fav-uid="${ind.id}" title="收藏" aria-label="收藏 ${ind.title}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </button>
+                <button type="button" class="card-icon-btn" data-sheet-uid="${ind.id}" title="查看路径与详情" aria-label="${ind.title} 详情">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </button>
+              </div>
+            </div>
+
+            <a class="card-link-area" href="${resolveUrl(ind.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${ind.id}">
+              <div class="card-kicker">${ind.category}</div>
+              <div class="card-title">${ind.title}</div>
+              <div class="card-sub">${ind.en}</div>
+            </a>
+
+            <div class="card-footer">
+              <div class="related-chips">${relChips}</div>
+              <a class="open-circle" href="${resolveUrl(ind.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${ind.id}" aria-label="打开 ${ind.title}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCompanyFilters() {
+      const wrap = document.getElementById('companyFilterPills');
+      wrap.innerHTML = COMPANY_SECTORS.map(sec => {
+        const count = sec === '全部公司' ? COMPANIES.length : COMPANIES.filter(c => c.sector === sec).length;
+        return `<button type="button" class="filter-pill ${state.companySector === sec ? 'active' : ''}" data-comp-sec="${sec}">${sec} · ${count}</button>`;
+      }).join('');
+    }
+
+    function getFilteredCompanies() {
+      let list = state.companySector === '全部公司'
+        ? [...COMPANIES]
+        : COMPANIES.filter(c => c.sector === state.companySector);
+
+      if (state.companySort === 'alpha') {
+        list.sort((a, b) => a.ticker.localeCompare(b.ticker));
+      } else if (state.companySort === 'variants') {
+        list.sort((a, b) => (b.extras.length - a.extras.length) || a.ticker.localeCompare(b.ticker));
+      } else if (state.companySort === 'sector') {
+        list.sort((a, b) => a.sector.localeCompare(b.sector, 'zh-CN') || a.ticker.localeCompare(b.ticker));
+      }
+      return list;
+    }
+
+    function renderCompanySection() {
+      const list = getFilteredCompanies();
+      document.getElementById('companyCountLabel').textContent = `${list.length} 家公司`;
+
+      const gridEl = document.getElementById('companyGrid');
+      const listWrap = document.getElementById('companyListWrap');
+      document.getElementById('viewGridBtn').classList.toggle('active', state.companyView === 'grid');
+      document.getElementById('viewListBtn').classList.toggle('active', state.companyView === 'list');
+
+      if (state.companyView === 'grid') {
+        gridEl.classList.remove('hidden');
+        listWrap.classList.add('hidden');
+        gridEl.innerHTML = list.map(comp => buildCompanyCardHTML(comp)).join('');
+      } else {
+        gridEl.classList.add('hidden');
+        listWrap.classList.remove('hidden');
+        listWrap.innerHTML = list.map(comp => {
+          const uid = 'comp-' + comp.ticker;
+          const isFav = state.favorites.includes(uid);
+          const extraBtn = comp.extras.length > 0
+            ? `<button type="button" class="variant-pill" data-sheet-uid="${uid}">+${comp.extras.length} 专题</button>`
+            : '';
+          return `
+            <div class="company-row">
+              <a class="row-ticker" href="${resolveUrl(comp.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}">${comp.ticker}</a>
+              <a class="row-names" href="${resolveUrl(comp.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}">
+                <div class="row-cn">${comp.cn}</div>
+                <div class="row-en">${comp.en}</div>
+              </a>
+              <div class="row-sector"><span class="sector-tag">${comp.sector}</span></div>
+              <div class="row-actions">
+                ${extraBtn}
+                <button type="button" class="card-icon-btn ${isFav ? 'starred' : ''}" data-fav-uid="${uid}" aria-label="收藏 ${comp.cn}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </button>
+                <button type="button" class="card-icon-btn" data-sheet-uid="${uid}" aria-label="${comp.cn} 详情">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function buildCompanyCardHTML(comp) {
+      const uid = 'comp-' + comp.ticker;
+      const isFav = state.favorites.includes(uid);
+      const badgeText = comp.ticker.slice(0, 4);
+      const extraBtn = comp.extras.length > 0
+        ? `<button type="button" class="variant-pill" data-sheet-uid="${uid}" title="查看该公司的扩展专题页">+${comp.extras.length} 专题</button>`
+        : `<a class="open-circle" href="${resolveUrl(comp.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}" aria-label="打开 ${comp.cn}">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+           </a>`;
+
+      return `
+        <article class="company-card">
+          <div class="ticker-row">
+            <a class="ticker-badge-wrap" href="${resolveUrl(comp.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}">
+              <div class="ticker-monogram" style="background:${comp.color};">${badgeText}</div>
+              <div style="min-width:0;">
+                <div class="ticker-code">${comp.ticker}</div>
+                <div class="company-cn">${comp.cn}</div>
+                <div class="company-en">${comp.en}</div>
+              </div>
+            </a>
+            <div class="card-actions">
+              <button type="button" class="card-icon-btn ${isFav ? 'starred' : ''}" data-fav-uid="${uid}" title="收藏" aria-label="收藏 ${comp.cn}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </button>
+              <button type="button" class="card-icon-btn" data-sheet-uid="${uid}" title="详情与路径" aria-label="${comp.cn} 详情">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="company-foot">
+            <span class="sector-tag">${comp.sector}</span>
+            ${extraBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFavorites() {
+      const favCount = state.favorites.length;
+      document.getElementById('favCountDesktop').textContent = favCount;
+      document.getElementById('favoritesSectionCount').textContent = `${favCount} 项`;
+
+      const grid = document.getElementById('favoritesGrid');
+      const empty = document.getElementById('favoritesEmpty');
+
+      if (favCount === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = state.favorites.map(uid => {
+        const item = findItemByUid(uid);
+        if (!item) return '';
+        if (item.kind === 'company') {
+          const comp = COMPANIES.find(c => 'comp-' + c.ticker === uid);
+          return comp ? buildCompanyCardHTML(comp) : '';
+        }
+        const ind = INDUSTRIES.find(i => i.id === uid);
+        if (!ind) return '';
+        return `
+          <article class="company-card">
+            <div class="ticker-row">
+              <a class="ticker-badge-wrap" href="${resolveUrl(ind.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${ind.id}">
+                <div class="squircle" style="width:36px;height:36px;border-radius:10px;background:${ind.gradient};">${ICONS[ind.icon] || ICONS.sparkles}</div>
+                <div style="min-width:0;">
+                  <div class="company-cn" style="font-weight:600;color:var(--ink);font-size:14.5px;">${ind.title}</div>
+                  <div class="company-en">${ind.en}</div>
+                </div>
+              </a>
+              <button type="button" class="card-icon-btn starred" data-fav-uid="${ind.id}" aria-label="取消收藏">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </button>
+            </div>
+            <div class="company-foot">
+              <span class="sector-tag">行业 · ${ind.category}</span>
+              <a class="open-circle" href="${resolveUrl(ind.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${ind.id}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function syncTabVisibility() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === state.tab);
+      });
+      document.getElementById('industrySection').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'industry');
+      document.getElementById('companySection').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'company');
+      document.getElementById('favoritesSection').classList.toggle('hidden', state.tab !== 'favorites');
+    }
+
+    /* Quick Look Sheet */
+    function openSheet(uid) {
+      const item = findItemByUid(uid);
+      if (!item) return;
+      const isFav = state.favorites.includes(uid);
+      const mainUrl = resolveUrl(item.path);
+      const relStr = './' + item.path;
+
+      const entries = [
+        { label: item.kind === 'industry' ? '行业全景图谱主入口' : `${item.code} 标准研究主入口 (index.html)`, path: item.path },
+        ...item.extras
+      ];
+
+      const entriesHtml = entries.map(e => `
+        <a class="entry-link" href="${resolveUrl(e.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}">
+          <div style="min-width:0;">
+            <div class="entry-name">${e.label}</div>
+            <div class="entry-file">./${e.path}</div>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+      `).join('');
+
+      document.getElementById('sheetContent').innerHTML = `
+        <div class="sheet-head">
+          <div>
+            <div class="bento-eyebrow">${item.kind === 'industry' ? '行业全景图谱' : item.code + ' · 公司深度研究'}</div>
+            <div class="sheet-title">${item.title}</div>
+            <div class="sheet-subtitle">${item.subtitle} · ${item.category}</div>
+          </div>
+          <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="关闭弹窗">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div class="sheet-section">
+          <div class="sheet-label">可用页面入口 (${entries.length})</div>
+          <div class="entry-list">${entriesHtml}</div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="sheet-label">docs/ 相对路径</div>
+          <div class="path-code">
+            <span>${relStr}</span>
+            <button type="button" class="btn-secondary" style="height:28px;padding:0 10px;font-size:11.5px;" id="copyPathBtn">复制</button>
+          </div>
+        </div>
+
+        <div class="sheet-section" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <button type="button" class="btn-secondary" id="sheetFavBtn">${isFav ? '已收藏 ★' : '加入收藏 ☆'}</button>
+          <a class="btn-primary" href="${mainUrl}" target="${state.openTarget}" rel="noopener noreferrer" data-track-uid="${uid}">立即打开图谱</a>
+        </div>
+      `;
+
+      document.getElementById('sheetOverlay').classList.add('open');
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('copyPathBtn').addEventListener('click', () => copyText(relStr));
+      document.getElementById('sheetFavBtn').addEventListener('click', () => {
+        toggleFavorite(uid);
+        openSheet(uid);
+      });
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetOverlay').classList.remove('open');
+    }
+
+    /* Spotlight Search */
+    function openSpotlight() {
+      const overlay = document.getElementById('spotlightOverlay');
+      const input = document.getElementById('spotlightInput');
+      overlay.classList.add('open');
+      input.value = '';
+      state.spotlightIndex = 0;
+      renderSpotlightResults('');
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeSpotlight() {
+      document.getElementById('spotlightOverlay').classList.remove('open');
+    }
+
+    function renderSpotlightResults(query) {
+      const q = query.trim().toLowerCase();
+      const all = [
+        { uid: 'hub-main', kind: 'hub', code: 'HUB', title: 'DataCenter 综合数据门户', subtitle: 'Data/index.html', category: '总入口', path: 'Data/index.html' },
+        ...getAllItems()
+      ];
+
+      const matches = q === ''
+        ? all.slice(0, 12)
+        : all.filter(item => {
+            const hay = `${item.code} ${item.title} ${item.subtitle} ${item.category} ${item.path}`.toLowerCase();
+            return hay.includes(q);
+          });
+
+      state.spotlightMatches = matches;
+      if (state.spotlightIndex >= matches.length) state.spotlightIndex = 0;
+
+      document.getElementById('spotlightCount').textContent = `${matches.length} 项匹配`;
+      const container = document.getElementById('spotlightResults');
+
+      if (matches.length === 0) {
+        container.innerHTML = '<div style="padding:28px;text-align:center;color:var(--ink-2);font-size:13.5px;">未找到匹配的行业或公司图谱</div>';
+        return;
+      }
+
+      container.innerHTML = matches.map((m, idx) => `
+        <a class="spot-item ${idx === state.spotlightIndex ? 'selected' : ''}" href="${resolveUrl(m.path)}" target="${state.openTarget}" rel="noopener noreferrer" data-spot-idx="${idx}" data-track-uid="${m.uid}">
+          <div class="spot-left">
+            <span class="spot-badge">${m.code}</span>
+            <div style="min-width:0;">
+              <div class="spot-name">${m.title}</div>
+              <div class="spot-sub">${m.subtitle}</div>
+            </div>
+          </div>
+          <span class="spot-tag">${m.category}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      syncRouteLinks();
+      syncTabVisibility();
+      renderQuickDock();
+      renderIndustryFilters();
+      renderIndustryGrid();
+      renderCompanyFilters();
+      renderCompanySection();
+      renderFavorites();
+    }
+
+    /* Event Wiring */
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) {
+        state.tab = tabBtn.getAttribute('data-tab');
+        syncTabVisibility();
+        return;
+      }
+
+      const indCatBtn = e.target.closest('[data-ind-cat]');
+      if (indCatBtn) {
+        state.industryCategory = indCatBtn.getAttribute('data-ind-cat');
+        renderIndustryFilters();
+        renderIndustryGrid();
+        return;
+      }
+
+      const compSecBtn = e.target.closest('[data-comp-sec]');
+      if (compSecBtn) {
+        state.companySector = compSecBtn.getAttribute('data-comp-sec');
+        renderCompanyFilters();
+        renderCompanySection();
+        return;
+      }
+
+      const favBtn = e.target.closest('[data-fav-uid]');
+      if (favBtn) {
+        e.preventDefault();
+        toggleFavorite(favBtn.getAttribute('data-fav-uid'));
+        return;
+      }
+
+      const sheetBtn = e.target.closest('[data-sheet-uid]');
+      if (sheetBtn) {
+        e.preventDefault();
+        openSheet(sheetBtn.getAttribute('data-sheet-uid'));
+        return;
+      }
+
+      const trackLink = e.target.closest('[data-track-uid]');
+      if (trackLink) {
+        const uid = trackLink.getAttribute('data-track-uid');
+        if (uid && uid !== 'hub-main') recordRecent(uid);
+        if (trackLink.classList.contains('spot-item')) closeSpotlight();
+        return;
+      }
+
+      const linkModeBtn = e.target.closest('[data-link-mode]');
+      if (linkModeBtn) {
+        state.linkMode = linkModeBtn.getAttribute('data-link-mode');
+        writeStorage('dc_link_mode', state.linkMode);
+        renderAll();
+        showToast(state.linkMode === 'relative' ? '已切换为相对路径 (./Data/...)' : '已切换为线上 GitHub Pages 地址');
+        return;
+      }
+
+      const targetBtn = e.target.closest('[data-open-target]');
+      if (targetBtn) {
+        state.openTarget = targetBtn.getAttribute('data-open-target');
+        writeStorage('dc_open_target', state.openTarget);
+        renderAll();
+        showToast(state.openTarget === '_blank' ? '已设为新标签页打开' : '已设为当前页跳转');
+        return;
+      }
+
+      const pop = document.getElementById('settingsPopover');
+      if (pop.classList.contains('open') && !e.target.closest('.settings-wrap')) {
+        pop.classList.remove('open');
+      }
+    });
+
+    document.getElementById('brandResetBtn').addEventListener('click', () => {
+      state.tab = 'all';
+      state.industryCategory = '全部行业';
+      state.companySector = '全部公司';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      writeStorage('dc_theme', state.theme);
+      applyTheme();
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('settingsPopover').classList.toggle('open');
+    });
+
+    document.getElementById('companySortSelect').addEventListener('change', (e) => {
+      state.companySort = e.target.value;
+      renderCompanySection();
+    });
+
+    document.getElementById('viewGridBtn').addEventListener('click', () => {
+      state.companyView = 'grid';
+      renderCompanySection();
+    });
+
+    document.getElementById('viewListBtn').addEventListener('click', () => {
+      state.companyView = 'list';
+      renderCompanySection();
+    });
+
+    document.getElementById('openSpotlightBtn').addEventListener('click', openSpotlight);
+    document.getElementById('openSpotlightBtn2').addEventListener('click', openSpotlight);
+    document.getElementById('mobSearchTab').addEventListener('click', openSpotlight);
+    document.getElementById('closeSpotlightBtn').addEventListener('click', closeSpotlight);
+
+    document.getElementById('spotlightOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'spotlightOverlay') closeSpotlight();
+    });
+
+    document.getElementById('sheetOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'sheetOverlay') closeSheet();
+    });
+
+    document.getElementById('spotlightInput').addEventListener('input', (e) => {
+      state.spotlightIndex = 0;
+      renderSpotlightResults(e.target.value);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSpotlight();
+        return;
+      }
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        openSpotlight();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeSpotlight();
+        closeSheet();
+        document.getElementById('settingsPopover').classList.remove('open');
+        return;
+      }
+
+      const spotOpen = document.getElementById('spotlightOverlay').classList.contains('open');
+      if (spotOpen && state.spotlightMatches.length > 0) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.spotlightIndex = (state.spotlightIndex + 1) % state.spotlightMatches.length;
+          renderSpotlightResults(document.getElementById('spotlightInput').value);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.spotlightIndex = (state.spotlightIndex - 1 + state.spotlightMatches.length) % state.spotlightMatches.length;
+          renderSpotlightResults(document.getElementById('spotlightInput').value);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = state.spotlightMatches[state.spotlightIndex];
+          if (chosen) {
+            if (chosen.uid !== 'hub-main') recordRecent(chosen.uid);
+            window.open(resolveUrl(chosen.path), state.openTarget, 'noopener,noreferrer');
+            closeSpotlight();
+          }
+        }
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
