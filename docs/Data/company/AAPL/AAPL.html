@@ -4309,58 +4309,6 @@
       padding-top: 2px;
     }
 
-    /* === Floating Liquid Glass Language Switcher (ZH / EN) === */
-    .lang-switcher {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top, 16px));
-      right: 20px;
-      z-index: 1200;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(28, 28, 30, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .lang-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: rgba(235, 235, 245, 0.68);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-      line-height: 1;
-      min-width: 38px;
-    }
-    .lang-btn:hover {
-      color: #ffffff;
-    }
-    .lang-btn.is-active {
-      background: #0a84ff;
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(10, 132, 255, 0.42);
-    }
-    @media (max-width: 720px) {
-      .lang-switcher {
-        top: max(12px, env(safe-area-inset-top, 12px));
-        right: 14px;
-      }
-      .lang-btn {
-        padding: 6px 10px;
-        font-size: 11.5px;
-      }
-    }
-
     /* === Entity Drawer Peer Benchmark Cards (2 Counterparts) === */
     .ed-peer-stack {
       display: flex;
@@ -4580,10 +4528,6 @@
   </style>
 </head>
 <body>
-  <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language switcher / 中英文切换">
-    <button class="lang-btn is-active" type="button" data-lang="zh" aria-pressed="true">中</button>
-    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-  </div>
   <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
   <!-- =======================================================================
@@ -5103,9 +5047,23 @@
 (function () {
   'use strict';
 
-  var STORAGE_LANG = 'aapl_report_lang_v1';
-  var currentLang = 'zh';
-  try { var __sl = localStorage.getItem(STORAGE_LANG); if (__sl === 'en' || __sl === 'zh') currentLang = __sl; } catch (e) {}
+  function detectSystemLang() {
+    var langs = [];
+    if (typeof navigator !== 'undefined') {
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        langs = navigator.languages;
+      } else if (navigator.language || navigator.userLanguage) {
+        langs = [navigator.language || navigator.userLanguage];
+      }
+    }
+    for (var i = 0; i < langs.length; i++) {
+      var code = String(langs[i] || '').toLowerCase();
+      if (code.indexOf('zh') === 0) return 'zh';
+      if (code.indexOf('en') === 0) return 'en';
+    }
+    return langs.length === 0 ? 'zh' : 'en';
+  }
+  var currentLang = detectSystemLang();
   function isEn() { return currentLang === 'en'; }
   function t(zh, en) { return currentLang === 'en' ? en : zh; }
   var EN_CORE = {"ANNUAL_NOTES_EN": {"2017": {"tag": "iPhone 7 Plus Stabilization & Original AirPods Launch · FY17 Rev $229.2B", "hl": "In FY2017, Apple returned to growth behind the dual-camera iPhone 7 Plus, generating $229.23B in revenue, 38.47% gross margin, and $48.35B in net income as Services neared $30B ahead of the 10th-anniversary pricing reset."}, "2018": {"tag": "iPhone X $999 Reset & TCJA Buyback Surge · First $1T Company", "hl": "In FY2018, the 10th-anniversary iPhone X permanently lifted smartphone pricing anchors; combined with U.S. TCJA tax reform, revenue rose +15.9% to $265.60B, annual buybacks jumped to $72.74B, and Apple became the first $1T U.S. public company."}, "2019": {"tag": "China Headwinds & Services Re-Rating · Services GM First Disclosed at 63.7%", "hl": "In FY2019, trade tensions and longer upgrade cycles trimmed revenue by 2.0%, but Apple retired unit disclosures to report Products vs. Services margins separately—Services reached $46.29B and Wearables surged +41%, completing the ecosystem re-rating."}, "2020": {"tag": "Pandemic-Resilient +5.5% Growth · 4-for-1 Split & Apple Silicon Announced", "hl": "In FY2020, remote work and learning drove surging Mac and iPad demand alongside disciplined iPhone 11 pricing, lifting revenue to $274.52B and FCF to $73.37B as Apple unveiled Apple Silicon and crossed $2T in market cap."}, "2021": {"tag": "5G iPhone 12 Supercycle + M1 Breakout · Annual Revenue +33.3%", "hl": "FY2021 delivered a historic supercycle: revenue jumped $91B in a single year to $365.82B (+33.3%), consolidated gross margin expanded +355 bps to 41.78%, and both operating income and OCF topped $100B for the first time."}, "2022": {"tag": "M1 Pro/Max Lifts Mac Past $40B · Net Income Nears $100B & First $3T Touch", "hl": "In FY2022, Apple grew another +7.8% off a high base to $394.33B, with Mac surpassing $40.18B, Services reaching $78.13B, gross margin hitting 43.31%, annual FCF breaking $111.44B, and market cap touching $3T intraday."}, "2023": {"tag": "Macro Consolidation & Margin Expansion · 44.1% GM & 1B Paid Subscriptions", "hl": "Facing Zhengzhou supply disruptions and FX headwinds in FY2023, revenue dipped 2.8%, yet Services crossed $85.2B with over 1B paid subscriptions and gross margin expanded +82 bps to 44.13%, proving earnings resilience."}, "2024": {"tag": "46.2% Gross Margin · Record $110B Buyback & One-Time EU Tax Charge", "hl": "In FY2024, revenue returned to growth at $391.04B while Services neared $100B ($96.17B), lifting gross margin to 46.21%. Despite a one-time $10.25B EU tax charge in Q4, full-year FCF reached $108.81B and buybacks totaled $94.95B."}, "2025": {"tag": "First $416B Revenue Year · Services Tops $100B & Net Income Clears $112B", "hl": "In FY2025, Apple crossed $400B in annual revenue for the first time ($416.16B, +6.4%), Services broke the $100B milestone at $109.16B (26.2% mix), gross margin hit 46.91%, and GAAP net income exceeded $100B at $112.01B."}, "2026": {"tag": "iPhone 17 Four $100B+ Quarters · First 50% GM in Q3 & $478.8B Record Year", "hl": "FY2026 marked a historic peak: the iPhone 17 supercycle, foldable iPhone Duo, and rebuilt Siri AI under new CEO John Ternus drove four consecutive $100B+ quarters ($478.83B, +15.1%), a +28.0% Greater China rebound, 48.79% GM, and record $136.06B FCF."}}, "SUBSCORES_EN": [{"dim": "Profitability", "name": "FY26 Consolidated Gross Margin", "val": "48.79% (+1,032 bps)", "g": "A"}, {"dim": "Profitability", "name": "FY26 Operating Margin", "val": "33.01% (+625 bps)", "g": "A"}, {"dim": "Ecosystem", "name": "Services Revenue & Gross Margin", "val": "$123.3B · 76.0%", "g": "A"}, {"dim": "Cash Quality", "name": "10Y FCF / Net Income Conversion", "val": "105.4% ($895.8B)", "g": "A"}, {"dim": "CapEx Discipline", "name": "FY26 CapEx / Revenue Ratio", "val": "1.89% ($9.04B)", "g": "A"}, {"dim": "Shareholder Return", "name": "10Y Diluted Share Count Reduction", "val": "-31.3% (EPS 3.90×)", "g": "A"}, {"dim": "R&D Intensity", "name": "Q4 FY26 R&D / Revenue Ratio", "val": "10.25% ($11.73B/Q)", "g": "B"}, {"dim": "Regional Exposure", "name": "FY26 Greater China Revenue Share", "val": "17.2% ($82.4B, +28%)", "g": "B"}, {"dim": "Regulatory & Tax", "name": "Antitrust Take-Rate & Tariff Risk", "val": "EU Tax & Tariff Volatility", "g": "C"}], "PILLARS_EN": [{"k": "01 · Services Flywheel", "t": "40 Quarters of Zero-Decline Software Engine", "m": "$29.98B → $123.30B (4.11×)", "body": "<strong>01 · Services Flywheel:</strong> Across all 40 consecutive quarters from FY17 to FY26, Services never posted a YoY decline. Quarterly revenue rose from $7.17B in Q1 FY17 to $31.57B in Q4 FY26 (+340%) at 75%–76% gross margins, contributing ~40% of FY26 gross profit dollars."}, {"k": "02 · Silicon & Pricing Power", "t": "Mix Shift & In-House Chips Push GM Past 50%", "m": "38.47% → 48.79% (+1,032 bps)", "body": "<strong>02 · Silicon & Pricing Power:</strong> Starting with iPhone X's $999 tier and the 2020 Mac transition to Apple Silicon (M1–M4), combined with iPhone Pro/Duo mix upgrades, hardware gross margin expanded from ~34% to ~39%, lifting consolidated GM by +1,032 bps to 48.79%."}, {"k": "03 · Capital Allocation Machine", "t": "102.2% of FCF Returned & 31.3% Share Reduction", "m": "$915.26B Cumulative Buybacks + Dividends", "body": "<strong>03 · Capital Allocation Machine:</strong> Post-2018 TCJA tax reform unlocked offshore cash repatriation. Over FY17–FY26, Apple deployed $769.87B in buybacks and $145.39B in dividends—totaling $915.26B (102.2% of 10Y FCF of $895.77B)—retiring 31.3% of diluted shares."}, {"k": "04 · 2.5B+ Active Installed Base", "t": "From Consumer Hardware to Utility-Like Cash Compounder", "m": "1.3B (2018) → >2.5B (2026)", "body": "<strong>04 · 2.5B+ Active Installed Base:</strong> Active devices nearly doubled from 1.3B in 2018 to over 2.5B in 2026, cementing a closed-loop moat of hardware upgrades → multi-device lock-in → recurring Services subscriptions → on-device Siri AI."}], "ERAS_EN": [{"id": "era1", "qJump": "FY18Q1", "badge": "ERA 01 · FY17–FY19", "title": "Pricing Reset & Ecosystem Re-Rating", "desc": "iPhone X broke the $999 anchor as Apple hit $1T; unit disclosures ended and Services gross margin was first revealed at 62.8%.", "foot": "Key Quarter: FY18Q1 →"}, {"id": "era2", "qJump": "FY21Q1", "badge": "ERA 02 · FY20–FY22", "title": "5G Supercycle & M1 Silicon Revolution", "desc": "Remote work + 5G iPhone 12 + in-house M1 converged; FY21Q1 broke $100B in a single quarter ($111.4B) and market cap touched $3T.", "foot": "Key Quarter: FY21Q1 →"}, {"id": "era3", "qJump": "FY24Q2", "badge": "ERA 03 · FY23–FY25", "title": "Margin Expansion & $100B Services", "desc": "Gross margin climbed to 47% through macro headwinds; Apple authorized a record $110B buyback and FY25 Services topped $109.2B.", "foot": "Key Quarter: FY24Q2 →"}, {"id": "era4", "qJump": "FY26Q3", "badge": "ERA 04 · FY26", "title": "50% Gross Margin & Ternus AI Era", "desc": "iPhone 17 drove four $100B+ quarters ($478.8B); Q3 gross margin cleared 50.06% as new CEO John Ternus took the helm.", "foot": "Key Quarter: FY26Q3 →"}], "WB_BANDS_EN": [{"key": "business", "title": "I. Business Model (1–9)", "cls": "band-business"}, {"key": "management", "title": "II. Management & Governance (10–18)", "cls": "band-management"}, {"key": "financials", "title": "III. Financial Strength (19–24)", "cls": "band-financials"}], "WB_AAPL_NOTES_EN": {"5": "iOS hardware-software integration plus high-margin recurring Services create the deepest consumer switching-cost moat globally.", "13": "Over $769.8B in share repurchases across 10 years (-31.3% diluted share count) substantially compounded intrinsic value per share.", "17": "Zero large high-premium M&A deals over the past 3 years, sticking strictly to small tuck-in core technology acquisitions.", "18": "Executive RSUs tie to relative TSR and share price performance; monitor ongoing weighting toward capital-return metrics."}, "PEERS_FY25_EN": {"MSFT": {"name": "Microsoft", "fy": "FY25 (Ended 2025-06-30)"}, "GOOGL": {"name": "Alphabet", "fy": "FY25 (Ended 2025-12-31)"}, "META": {"name": "Meta Platforms", "fy": "FY25 (Ended 2025-12-31)"}}, "SANKEY_METRIC_DEFS_EN": {"op_inc": {"label": "Operating Income", "short": "Op. Income", "peerLabel": "Operating Margin Comparison (% Rev)", "desc": "Core operating profit retained after operating expenses, stripping out one-time tax noise."}, "gm": {"label": "Gross Profit", "short": "Gross Profit", "peerLabel": "Consolidated Gross Margin (% Rev)", "desc": "Core gross profit pool after deducting direct cost of sales from total revenue."}, "ni": {"label": "Net Income", "short": "Net Income", "peerLabel": "Net Margin Comparison (% Rev)", "desc": "GAAP net income reflecting bottom-line earnings retained for shareholders."}, "rd": {"label": "R&D Expense", "short": "R&D", "peerLabel": "R&D Intensity (% Rev)", "desc": "Sustained investment in Apple Silicon, on-device AI, and next-generation form factors."}, "sga": {"label": "SG&A Expense", "short": "SG&A", "peerLabel": "SG&A Ratio (% Rev)", "desc": "Retail, marketing, and administrative overhead (lower ratio signals stronger operating leverage)."}, "opex": {"label": "Total Operating Expenses (OpEx)", "short": "Total OpEx", "peerLabel": "OpEx Ratio (% Rev)", "desc": "Combined R&D and SG&A spend, measuring expense discipline and operating leverage."}, "cos": {"label": "Cost of Sales (COGS)", "short": "COGS", "peerLabel": "Cost of Sales Ratio (% Rev)", "desc": "Direct costs for hardware BOM, foundry silicon, assembly, and Services infrastructure."}, "tax": {"label": "Tax & Other Net Items", "short": "Tax & Other", "peerLabel": "Tax & Other (% Rev)", "desc": "Bridge between operating income and net income, including income tax provisions and other income/expense."}, "rev": {"label": "Total Revenue", "short": "Revenue", "peerLabel": "Annual Revenue Scale ($B)", "desc": "Consolidated revenue across all five Apple product and Services lines."}, "iphone": {"label": "iPhone Revenue", "short": "iPhone", "peerLabel": "Peer Operating Margin Benchmark (% Rev)", "desc": "Flagship hardware foundation where Pro mix and upgrade cycles drive top-line elasticity."}, "svc": {"label": "Services Revenue", "short": "Services", "peerLabel": "Peer Gross Margin Benchmark (% Rev)", "desc": "75%+ gross-margin recurring revenue engine with zero YoY declines across 40 quarters."}, "mac": {"label": "Mac Revenue", "short": "Mac", "peerLabel": "Peer Operating Margin Benchmark (% Rev)", "desc": "In-house Apple Silicon M1–M4 lifted both performance leadership and hardware gross margins."}, "wear": {"label": "Wearables, Home & Accessories", "short": "Wearables", "peerLabel": "Peer Operating Margin Benchmark (% Rev)", "desc": "Apple Watch and AirPods tighten ecosystem lock-in and cross-device retention."}, "ipad": {"label": "iPad Revenue", "short": "iPad", "peerLabel": "Peer Operating Margin Benchmark (% Rev)", "desc": "M4 iPad Pro and productivity positioning anchor tablet category profitability."}}, "QUARTERS_EN": {"FY17Q1": {"tag": "Record iPhone 7 Plus Debut · 14-Week Holiday Quarter", "hl": "Dual-camera iPhone 7/7 Plus drove 78.29M units and record $78.35B revenue; original AirPods launched a new category as Services grew +18% YoY past $7B/quarter."}, "FY17Q2": {"tag": "Capital Return Expanded to $300B · China Pressure", "hl": "Revenue stabilized at +4.6% YoY despite a 14% Greater China dip; Services (+18%) and Other Products (+31%, Watch/AirPods) led growth as the Board expanded capital returns to $300B."}, "FY17Q3": {"tag": "iPad Returns to Growth · Pre-iPhone X Pause", "hl": "Ahead of the 10th-anniversary OLED iPhone X, iPhone volume stayed muted while iPad Pro sparked a tablet rebound; Services hit $7.27B (Fortune 100 scale) with 38.5% GM."}, "FY17Q4": {"tag": "Greater China Back to Double-Digit Growth · FY17 $229.2B", "hl": "iPhone 8/8 Plus and Watch Series 3 launched as Greater China jumped +12% YoY; Services reached $8.50B (incl. $640M favorable adjustment) and FY17 revenue returned to growth at $229.23B."}, "FY18Q1": {"tag": "iPhone X $999 Reset · 1.3B Active Devices", "hl": "The 10th-anniversary iPhone X broke the $999 barrier, pushing iPhone revenue to $61.10B on higher ASP; post-TCJA tax reform, Apple announced its net-cash-neutral roadmap."}, "FY18Q2": {"tag": "TCJA Tailwind & $100B Buyback Surge · EPS +30%", "hl": "iPhone X topped weekly charts while Greater China and Japan grew 20%+; TCJA lowered effective tax rate to ~14.5%, enabling $22.8B quarterly buybacks, a new $100B authorization, and a 16% dividend hike."}, "FY18Q3": {"tag": "Services Tops $10B/Q · First $1T Market Cap", "hl": "Fourth straight quarter of double-digit growth (+17%); Services crossed $10B/quarter under ASC 606 while EPS jumped 40% on buybacks and lower taxes, sending Apple past $1T market cap."}, "FY18Q4": {"tag": "Unit Disclosures Retired · Record $72.7B FY18 Buybacks", "hl": "iPhone XS/XS Max drove +20% revenue and +41% EPS; FY18 hit $265.60B revenue and $72.74B buybacks. Apple retired unit sales disclosures to separate Products vs. Services margins, shifting valuation to ecosystem ARPU."}, "FY19Q1": {"tag": "China -27% Guidance Cut · Services GM Disclosed at 62.8%", "hl": "Trade friction, strong USD, and fewer carrier subsidies drove a 27% Greater China drop and rare guidance cut (iPhone -15%); yet Services GM debuted at 62.8%, Wearables surged +33%, and active devices topped 1.4B."}, "FY19Q2": {"tag": "Services +16% Offsets Hardware Trough · Fastest iPad Growth in 6Y", "hl": "iPhone fell 17% while China's decline narrowed to 22% on VAT cuts and trade-ins; iPad Pro drove +22% iPad growth, Services GM climbed to 63.8%, and the Board added $75B in buybacks."}, "FY19Q3": {"tag": "iPhone Below 50% Mix (First Since 2012) · Growth Returns", "hl": "Total revenue edged back to +1% YoY as iPhone's share dipped under 50% (48.3%) for the first time in 7 years; AirPods and Watch propelled Wearables +48% as non-iPhone segments took the baton."}, "FY19Q4": {"tag": "iPhone 11 $699 Pricing Hit · Apple TV+ Debuts", "hl": "iPhone 11's sharper $699 pricing reignited upgrades alongside AirPods Pro and Apple TV+; Services hit $12.51B (+18%) and Wearables +54%, positioning the ecosystem flywheel despite a 2% FY19 dip to $260.17B."}, "FY20Q1": {"tag": "Pre-COVID $91.8B Record · Wearables Tops $10B", "hl": "iPhone 11 fueled a +9% holiday record of $91.82B; Wearables surpassed $10.01B in a single quarter (+37%, overtaking Mac) and active devices crossed 1.5B."}, "FY20Q2": {"tag": "Positive Growth Through Lockdowns · Guidance Suspended", "hl": "Despite factory shutdowns and global Apple Store closures, revenue grew +0.5% to $58.31B; Services surged +17% to $13.35B, underscoring defensive resilience as Apple paused formal revenue guidance."}, "FY20Q3": {"tag": "WFH Fuels Mac/iPad · 4-for-1 Split & Apple Silicon", "hl": "Remote work and learning drove Mac (+22%) and iPad (+31%) alongside the $399 iPhone SE, lifting revenue +11%; WWDC20 unveiled Apple Silicon for Mac and a 4-for-1 stock split."}, "FY20Q4": {"tag": "Record Q4 Despite iPhone 12 Delay · Market Cap Tops $2T", "hl": "5G iPhone 12's October shift pulled Q4 iPhone down 21% and China down 29%, but Mac (+29% past $9B), iPad (+46%), and Services (+16%) offset it; FY20 FCF hit $73.37B as market cap crossed $2T."}, "FY21Q1": {"tag": "First-Ever $100B Quarter · 5G iPhone 12 + M1 Debut", "hl": "Historic milestone: revenue jumped 21% past $100B ($111.44B) for the first time! The 5G iPhone 12 supercycle sparked +57% China growth, M1 Macs surged, and net income reached a record $28.76B."}, "FY21Q2": {"tag": "Revenue Surges +54% · Gross Margin Steps Up to 42.5%", "hl": "Broad-based surge: iPhone +66%, Mac +70%, iPad +79%, Services +27%, China +87%, lifting revenue +54% to $89.58B; mix shift and in-house silicon expanded gross margin +415 bps to 42.5%."}, "FY21Q3": {"tag": "Q3 Jumps +36% · Services GM Approaches 70%", "hl": "Seasonal trough defied: revenue climbed +36% to $81.43B with iPhone +50%, Services +33% at 69.8% GM, operating income +84%, and net income +93%."}, "FY21Q4": {"tag": "FY21 Revenue +33% to $365.8B · OCF Tops $100B", "hl": "Even with ~$6B in silicon supply constraints, Q4 grew +29%; full-year FY21 added $91B to reach $365.82B (+33%), with operating income ($108.95B) and OCF ($104.04B) both clearing $100B."}, "FY22Q1": {"tag": "M1 Pro/Max + iPhone 13 · First $3T Market Cap Touch", "hl": "Up another +11% on a tough comp to a record $123.95B; M1 Pro/Max MacBook Pro lifted Mac past $10B/Q ($10.85B, +25%), Services GM hit 72.4%, OCF reached $46.97B, and market cap touched $3T intraday."}, "FY22Q2": {"tag": "Back-to-Back $10B Mac Quarters · GM Hits 43.75%", "hl": "Mac Studio and M1 lineup kept Mac above $10B (+15%) as Americas grew +19% and GM climbed to 43.75%; Apple added $90B in buybacks and raised the dividend to $0.23 while flagging Shanghai lockdown supply risks."}, "FY22Q3": {"tag": "Strong USD & Supply Constraints · Record Installed Base", "hl": "Aggressive Fed hikes and Shanghai lockdowns weighed on Mac (-10%), slowing revenue growth to +1.9% ($82.96B) and trimming operating income 4.4%, while iPhone (+3%) and Services (+12%) stayed resilient."}, "FY22Q4": {"tag": "Record $11.5B M2 Mac Quarter · FY22 Net Income Nears $100B", "hl": "Pent-up demand and M2 MacBook Air propelled Mac +25% to an all-time quarterly high of $11.51B; FY22 hit $394.33B revenue (+8%), $99.80B net income, and $111.44B FCF."}, "FY23Q1": {"tag": "Zhengzhou Disruption Causes First Dip in 3.5Y · 2B Active Devices", "hl": "Zhengzhou iPhone 14 Pro factory disruptions and ~8pp FX headwinds drove a -5.5% YoY dip despite a 14-week calendar; yet Services crossed $20B/Q and active devices surpassed 2B."}, "FY23Q2": {"tag": "Record March-Quarter iPhone · First India Retail Stores", "hl": "Mac (-31%) and iPad digested post-COVID highs, but deferred iPhone demand set a March-quarter record ($51.33B) and lifted GM to 44.26%; Apple opened its first two India stores as Rest of APAC jumped +15%."}, "FY23Q3": {"tag": "Vision Pro Unveiled at WWDC23 · 1B Paid Subscriptions", "hl": "Revenue edged down 1.4%, but Services accelerated to +8.2% as paid subscriptions topped 1B; 44.52% GM lifted EPS +5% as WWDC23 debuted Apple Vision Pro."}, "FY23Q4": {"tag": "Gross Margin Breaks 45% · Services Accelerates to +16%", "hl": "A fourth slight revenue dip (-0.7%) masked surging profitability: titanium iPhone 15 Pro mix and +16% Services ($22.31B) pushed quarterly GM past 45% (45.17%) and EPS up +13%."}, "FY24Q1": {"tag": "4-Quarter Slide Ends · 2.2B Active Devices · 45.9% GM", "hl": "With one fewer week than prior year, revenue still grew +2.1% and EPS hit a record $2.18 (+16%); Services GM reached 72.8% and consolidated GM approached 46% despite a 13% China dip."}, "FY24Q2": {"tag": "Record $110B U.S. Buyback Authorization · 74.6% Services GM", "hl": "Revenue fell 4.3% against a high base, but consolidated GM jumped to 46.58% (Services GM 74.6%) and March-quarter EPS hit a record; Apple unveiled the largest buyback in U.S. corporate history ($110B)."}, "FY24Q3": {"tag": "Apple Intelligence at WWDC24 · M4 iPad Pro Surges +24%", "hl": "WWDC24 introduced on-device/Private Cloud Compute Apple Intelligence; M4 iPad Pro and M2 iPad Air drove iPad +24%, Services rose +14% past $24.2B, and quarterly R&D crossed $8.0B."}, "FY24Q4": {"tag": "$10.2B One-Time EU Tax Charge · Core EPS $1.64 (+12%)", "hl": "iPhone 16 and Watch S10 lifted Q4 revenue +6.1% to a record $94.93B and operating income to $29.59B (+10%); a one-time $10.25B EU tax charge reduced GAAP EPS to $0.97 ($1.64 ex-charge, +12%). FY24 buybacks hit $94.95B."}, "FY25Q1": {"tag": "Record 46.9% GM · Services Crosses $100B Run-Rate", "hl": "M4 Mac (+16%) and iPad (+15%) led hardware while Services jumped +14% to $26.34B (crossing $100B annualized); GM reached 46.88% with record operating income ($42.83B) and net income ($36.33B), despite China -11%."}, "FY25Q2": {"tag": "iPhone 16e Debut · GM Breaks 47% · $100B New Buyback", "hl": "iPhone 16e supported +5.1% growth across segments with Japan +17%, iPad +15%, and Services +12% (75.7% GM); consolidated GM cleared 47% (47.05%) alongside a new $100B buyback authorization."}, "FY25Q3": {"tag": "Growth Accelerates to +9.6% · Greater China Turns Positive", "hl": "iPhone (+13%), Mac (+15%), and Services (+13%) drove Apple's fastest quarterly growth since 2021 (+9.6%); Greater China ended a 7-quarter slide at +4.4% YoY aided by subsidies and 618 promotions."}, "FY25Q4": {"tag": "First $100B September Quarter · FY25 Tops $416B", "hl": "September's iPhone 17 debut ignited a massive upgrade wave, marking Apple's first-ever $100B Q4 ($102.47B, +7.9%); FY25 hit $416.16B (+6.4%) and Services crossed $100B ($109.16B)."}, "FY26Q1": {"tag": "Record $143.8B Quarter · Op. Income >$50B · 2.5B Devices", "hl": "iPhone 17 sparked the strongest upgrade cycle in a decade: iPhone surged +23% to $85.27B, China jumped +38%, Services topped $30B/Q, operating income cleared $50B ($50.85B, 35.4% margin), FCF hit $51.55B, and active devices passed 2.5B."}, "FY26Q2": {"tag": "First $100B March Quarter · 49.3% GM · MacBook Neo", "hl": "Off-peak blowout: revenue surged +16.6% to $111.18B (first $100B Q2) behind iPhone 17e, M4 iPad Air, and MacBook Neo; China jumped +28%, R&D rose +34% to $11.42B for AI, and GM reached 49.27%."}, "FY26Q3": {"tag": "First 50%+ Gross Margin · Rebuilt Siri AI · Cook's Final Quarter", "hl": "Historic breakthrough: consolidated GM hit 50.06% (incl. ~2pp tariff refund benefit) with +16.4% revenue (first $100B Q3); Mac jumped +29% past $10B and WWDC26 unveiled rebuilt Siri AI in Tim Cook's farewell CEO quarter."}, "FY26Q4": {"tag": "New CEO John Ternus Debut · Foldable iPhone Duo · FY26 $478.8B", "hl": "John Ternus's inaugural earnings as CEO introduced the foldable iPhone Duo, iPhone 18 Pro, and touchscreen Mac; four straight $100B+ quarters lifted FY26 to $478.83B (+15.1%), $158.06B OpInc, $132.18B NI, and record $136.06B FCF."}}};
@@ -9722,19 +9680,9 @@
     });
   }
 
-  function syncLangButtons() {
-    document.querySelectorAll('#langSwitcher .lang-btn').forEach(function (btn) {
-      var act = btn.getAttribute('data-lang') === currentLang;
-      btn.classList.toggle('is-active', act);
-      btn.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
-  }
-
   function setLanguage(lang) {
     if (lang !== 'zh' && lang !== 'en') return;
     currentLang = lang;
-    try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) {}
-    syncLangButtons();
     applyStaticI18n();
     updateStripCardsLanguage();
     renderHero();
@@ -9757,24 +9705,17 @@
   }
   window.__setLanguage = setLanguage;
 
-  var langSw = document.getElementById('langSwitcher');
-  if (langSw) {
-    langSw.addEventListener('click', function (e) {
-      var btn = e.target.closest('.lang-btn');
-      if (!btn) return;
-      var nextLang = btn.getAttribute('data-lang');
-      if (nextLang && nextLang !== currentLang) {
-        setLanguage(nextLang);
-        toast(nextLang === 'en' ? 'Switched to English' : '已切换为中文');
-      }
-    });
-  }
+  window.addEventListener('languagechange', function () {
+    var nextLang = detectSystemLang();
+    if (nextLang !== currentLang) {
+      setLanguage(nextLang);
+    }
+  });
 
   // Initial Render
   bindEntityDrawerEvents();
   renderExecLeadership();
   renderBusinessStrip();
-  syncLangButtons();
   applyStaticI18n();
   updateStripCardsLanguage();
   renderMatrix();
