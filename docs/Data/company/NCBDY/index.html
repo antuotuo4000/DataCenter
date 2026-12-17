@@ -1,0 +1,3826 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BANDAI NAMCO Atlas · 万代南梦宫 IP 内容业务与全维生态图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — BANDAI NAMCO IP CONTENT EDITION
+   Obsidian Dark & Alabaster Light · Bandai Sunset Orange + Gundam Cyan +
+   Anime Violet · Aurora Header · Morphing Tabs · Halo Search · Border Beam
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(255, 87, 34, 0.52);
+
+  --accent: #FF5722;
+  --accent-2: #FF8A3D;
+  --accent-3: #A855F7;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(255, 87, 34, 0.16);
+  --accent-tint-hover: rgba(255, 87, 34, 0.26);
+
+  --spotlight-color: rgba(255, 87, 34, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(230, 74, 25, 0.40);
+
+  --accent: #E64A19;
+  --accent-2: #D84315;
+  --accent-3: #7E22CE;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(230, 74, 25, 0.10);
+  --accent-tint-hover: rgba(230, 74, 25, 0.16);
+
+  --spotlight-color: rgba(230, 74, 25, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #C62828 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(255, 87, 34, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(255, 87, 34, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(255, 87, 34, 0.22), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #D81B60 0%, #FF5722 55%, #FFB300 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 87, 34, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(255, 87, 34, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(255, 87, 34, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 87, 34, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IP AXIS & 4-TIER CONTENT BUSINESS MATRIX)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #C62828);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(255, 87, 34, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(255, 87, 34, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #C62828);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(255, 87, 34, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(255, 87, 34, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #C62828);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(255, 87, 34, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile th, .profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+.profile th { background: var(--bg-subtle); color: var(--fg-muted); font-weight: 600; font-size: 12px; }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { min-width: 120px; color: var(--fg); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+        <line x1="12" y1="22" x2="12" y2="15.5"/>
+        <polyline points="22 8.5 12 15.5 2 8.5"/>
+        <polyline points="2 15.5 12 8.5 22 15.5"/>
+        <line x1="12" y1="2" x2="12" y2="8.5"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">BANDAI NAMCO ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 万代南梦宫 IP 内容业务与全维生态图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">内容拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找业务、股票代码、高达、艾尔登或索尼" aria-label="搜索公司、股票代码、IP 或业务环节">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的万代南梦宫 IP 轴心与四大内容业务矩阵三维模型">
+    <div class="pane-label">
+      <span class="pane-badge">01 / IP AXIS CONTENT MATRIX</span>
+      <span id="configuration-label" class="pane-badge">600+ IPs · 4 内容支柱</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">矩阵全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建万代南梦宫 IP 轴心与四大内容业务立体矩阵…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选内容业务层级或生态热点，查看玩具模型、数字游戏、影像音乐与全球 IP 联盟</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / IP ECOSYSTEM &amp; CONTENT VALUE CHAIN</div>
+      <h1 id="network-title">一套 IP 轴战略，串联高达 ¥250B+、玩具模型、3A 游戏与 ¥1.35T 内容帝国</h1>
+      <p id="network-subtitle">玩具模型 8 连冠 × 数字游戏与 FromSoftware × 日升动画与索尼联盟 × 线下 Cross Store × 2026 管理层</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>业务归属</label>
+      <label><input id="relation-edges" type="checkbox" checked>生态协作</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>BANDAI NAMCO ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED BANDAI NAMCO FY2026 & H1 FY2027 ECOSYSTEM DATA
+      (7 Groups, 14 Topics, 24 Entities, 28 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',          name:'控股本体与 IP 轴心',   color:'#FF5722', topics:['bnhd_core','ip_axis_cw360'],       anchor:[ 0.00, 2.25,  0.22], hotspotOffset:[  22, -142], view:'front'},
+  {id:'toys_hobby',    name:'玩具模型与静冈制造',   color:'#F59E0B', topics:['gunpla_collectibles','tcg_toys'],  anchor:[-0.68, 1.52,  0.34], hotspotOffset:[-118,   52], view:'front'},
+  {id:'digital_games', name:'数字游戏与内容发行',   color:'#38BDF8', topics:['console_3a','network_games'],      anchor:[ 0.64, 2.52,  0.34], hotspotOffset:[ 118,  -56], view:'front'},
+  {id:'visual_music',  name:'影像动画与音乐现场',   color:'#A855F7', topics:['anime_filmworks','music_live'],    anchor:[-0.58, 3.45,  0.25], hotspotOffset:[-112, -108], view:'front'},
+  {id:'amusement',     name:'线下娱乐与实体触点',   color:'#22C55E', topics:['cross_store_gasha','arcade_ops'],  anchor:[ 0.00, 0.62,  0.48], hotspotOffset:[  68,  118], view:'front'},
+  {id:'ip_global',     name:'旗舰 IP 与全球联盟',   color:'#F43F5E', topics:['mega_ips','sony_global_regions'],  anchor:[ 0.96, 1.88,  0.12], hotspotOffset:[ 122,   32], view:'front'},
+  {id:'leadership',    name:'2026 核心管理层治理',  color:'#60A5FA', topics:['exec_leadership','unit_heads'],    anchor:[ 0.45, 3.68,  0.15], hotspotOffset:[  94, -146], view:'front'}
+];
+
+const TOPICS = {
+  bnhd_core: {
+    id:'bnhd_core', group:'core', name:'7832.T 财务与零负债底座',
+    characteristic:'FY2026（截至 2026/3/31）合并营收 ¥1,348.2B（+8.6%）、营业利润 ¥189.5B、归母净利润 ¥140.6B、ROE 17.0%，全口径创历史新高；H1 FY27 营收再飙至 ¥728.5B（+13.1%）、营业利润 ¥134.3B（+27.3%）。',
+    labels:[
+      {text:'FY26 营收 ¥1,348.2B', point:[0.0, 2.85, 0.55]},
+      {text:'H1 FY27 营业利润 ¥134.3B', point:[0.0, 2.05, 0.55]}
+    ]
+  },
+  ip_axis_cw360: {
+    id:'ip_axis_cw360', group:'core', name:'IP 轴战略与 CW360 生态',
+    characteristic:'集团每年运作 600+ IP，围绕“IP × 业务 × 区域”三轴与新设 CW360 部门，将动画热度实时转化为模型、卡牌、游戏与线下体验的 360° 粉丝闭环。',
+    labels:[
+      {text:'600+ 年度运营 IP', point:[0.0, 2.45, 0.45]},
+      {text:'IP × Business × Area', point:[0.0, 1.75, 0.45]}
+    ]
+  },
+  gunpla_collectibles: {
+    id:'gunpla_collectibles', group:'toys_hobby', name:'高达 Gunpla 与成人收藏模玩',
+    characteristic:'玩具与模型事业 FY26 营收 ¥673.9B、利润 ¥126.9B（连续 8 年新高），H1 FY27 利润同比暴增 55.4% 至 ¥101.1B；高达模型累计出货达 8.41 亿盒，静冈新厂 BHCPDII 强化产能护城河。',
+    labels:[
+      {text:'Gunpla 累计 8.41 亿盒', point:[-0.68, 1.65, 0.42]},
+      {text:'静冈 BHCPDII 新工厂', point:[-0.68, 1.15, 0.42]}
+    ]
+  },
+  tcg_toys: {
+    id:'tcg_toys', group:'toys_hobby', name:'全球集换式卡牌与拓麻歌子',
+    characteristic:'《航海王卡牌》3 周年全球出货破 500 万套并覆盖 50+ 国家；《高达卡牌》同步登陆 54 个国家和地区；《Tamagotchi Paradise》引爆全球潮流玩具复购。',
+    labels:[
+      {text:'GUNDAM TCG 54 国上线', point:[0.48, 1.55, 0.42]}
+    ]
+  },
+  console_3a: {
+    id:'console_3a', group:'digital_games', name:'主机 3A 大作与全球发行',
+    characteristic:'数字业务 FY26 营收 ¥476.5B、营业利润 ¥56.6B；与 FromSoftware 联合发行的《艾尔登法环：黑夜君临》出货破 500 万套，DLC《黄金树幽影》破 1,000 万套，《龙珠 电光炸裂！ZERO》达 540 万套。',
+    labels:[
+      {text:'Elden Ring Nightreign 500万+', point:[0.62, 2.65, 0.45]}
+    ]
+  },
+  network_games: {
+    id:'network_games', group:'digital_games', name:'长线手游与网络内容',
+    characteristic:'优化研发管线后，《SD 高达 G 世代 永恒》成为 FY26 现象级爆款，叠加《龙珠》《航海王》主力手游长线运营，大幅平滑主机大作周期波动。',
+    labels:[
+      {text:'SD 高达 G 世代 永恒', point:[-0.45, 2.55, 0.45]}
+    ]
+  },
+  anime_filmworks: {
+    id:'anime_filmworks', group:'visual_music', name:'日升动画与高达剧场版引擎',
+    characteristic:'影像与音乐事业 FY26 营收 ¥95.5B（+5.3%）、利润 ¥12.1B；《机动战士高达 GQuuuuuuX》与《闪光的哈萨维 喀耳刻的魔女》热映，强力拉动全球流媒体、授权及周边联动。',
+    labels:[
+      {text:'高达 GQuuuuuuX & 哈萨维', point:[-0.55, 3.55, 0.35]}
+    ]
+  },
+  music_live: {
+    id:'music_live', group:'visual_music', name:'音乐版权、Live 演出与外授权',
+    characteristic:'《Love Live!》系列通过剧场版、音乐发行与大型 Live 演唱会维持高黏性粉丝经济，同时加速《一拳超人》等成熟 IP 的全球流媒体分发与跨界外授权（Out-licensing）。',
+    labels:[
+      {text:'Love Live! & 全球授权', point:[0.45, 3.45, 0.35]}
+    ]
+  },
+  cross_store_gasha: {
+    id:'cross_store_gasha', group:'amusement', name:'Cross Store 与扭蛋百货触点',
+    characteristic:'线下娱乐 FY26 营收 ¥152.7B（+8.0%）、利润 ¥10.1B（+19.8%），连续 4 年创历史新高；Bandai Namco Cross Store、扭蛋百货及 THE★JOJO WORLD 打造高坪效 IP 体验场。',
+    labels:[
+      {text:'日本既存店同比 107.0%', point:[0.0, 0.72, 0.55]}
+    ]
+  },
+  arcade_ops: {
+    id:'arcade_ops', group:'amusement', name:'大型街机与体验型设施',
+    characteristic:'《机动战士高达 EXTREME VS. 2 Infinite Boost》等大型机台销售强劲，并与玩具模型业务联动举办官方快闪与体验活动，沉淀粉丝高频消费习惯。',
+    labels:[
+      {text:'Gundam EXVS2 大型机台', point:[-0.55, 0.52, 0.48]}
+    ]
+  },
+  mega_ips: {
+    id:'mega_ips', group:'ip_global', name:'三大千亿级超级 IP 矩阵',
+    characteristic:'《机动战士高达》FY26 集团总营收同比大增约 ¥100B、史上首次突破 ¥250.0B；《龙珠》FY25 创 ¥190.6B 纪录；《航海王》稳居 ¥140B 级别，构成全球罕见的常青 IP 护城河。',
+    labels:[
+      {text:'高达 FY26 >¥250B', point:[0.95, 2.15, 0.25]}
+    ]
+  },
+  sony_global_regions: {
+    id:'sony_global_regions', group:'ip_global', name:'索尼战略入股与 50% 海外目标',
+    characteristic:'2025 年 7 月与索尼集团签署战略业务联盟（索尼收购约 2.5% 股份），共拓全球动漫粉丝经济；FY26 日本营收 ¥973.5B、美洲 ¥122.3B，中期计划冲刺海外终端占比 50%+。',
+    labels:[
+      {text:'Sony 战略联盟 (~2.5%)', point:[0.95, 1.48, 0.25]}
+    ]
+  },
+  exec_leadership: {
+    id:'exec_leadership', group:'leadership', name:'浅古有寿新掌舵班子与 CW360',
+    characteristic:'社长兼 CEO 浅古有寿（Yuji Asako）率领新管理层：副社长桃井信彦统筹集团战略与 CW360、CFO 辻隆掌管财务规划、CIO/CISO/CSO 藤田典子推进数字化与可持续发展。',
+    labels:[
+      {text:'浅古有寿 · 桃井信彦 · 辻隆', point:[0.45, 3.68, 0.25]}
+    ]
+  },
+  unit_heads: {
+    id:'unit_heads', group:'leadership', name:'核心内容事业公司操盘手',
+    characteristic:'以万代南梦宫娱乐（BNE）社长宇田川南欧为代表的各事业公司社长实行“ALL BANDAI NAMCO”协同机制，把控 3A 游戏研发质量与跨事业 IP 联动节奏。',
+    labels:[
+      {text:'宇田川南欧 (BNE 社长)', point:[-0.45, 3.68, 0.25]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (2)
+  {id:'bnhd', abbr:'BNHD', hq:'日本东京', capabilityLabels:['FY26 ¥1,348.2B (+8.6%)','营业利润 ¥189.5B','ROE 17.0% · 0 负债'], products:['玩具模型 / 数字游戏 / 影像音乐 / 线下娱乐四大支柱','年运营 600+ 全球顶级 IP 组合','总派息率 51.0% 与稳健资本配置'], name:'万代南梦宫控股 (BNHD)', groupId:'core', topics:['bnhd_core','ip_axis_cw360'], listed:true, exchange:'TSE', ticker:'7832.T', country:'日本',
+   one:'全球顶级综合 IP 娱乐巨头，FY26 营收 ¥1,348.2B、营业利润 ¥189.5B 全口径创历史新高',
+   route:'依托“IP 轴战略”将同一超级 IP 在动画、游戏、拼装模型、卡牌、扭蛋与线下体验店之间反复变现，形成抗周期的高现金流飞轮，D/E 比率为 0.00x。',
+   metric:'FY26 营收 ¥1,348.2B（+8.6%）、归母净利 ¥140.6B、ROE 17.0%；H1 FY27 营收 ¥728.5B（+13.1%）、营业利润 ¥134.3B（+27.3%）；市值约 ¥4.69 万亿。'},
+  {id:'ip_axis', abbr:'CW360', hq:'日本东京', capabilityLabels:['600+ 年度运营 IP','IP × 业务 × 区域','CW360 360°粉丝连接'], products:['ALL BANDAI NAMCO 区域协同机制','CW360 跨界联盟与粉丝社区平台','中期目标：营收 ¥1.45T / 利润 ¥200B'], name:'IP 轴战略与 CW360 体系', groupId:'core', topics:['ip_axis_cw360','bnhd_core'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'集团核心商业操作系统：通过 CW360 部门与三轴模型，把单点爆款升级为常青生态',
+   route:'短周期敏捷变现的玩具模型与长周期爆发的 3A 游戏、动画剧场版互为缓冲，并通过海外“地产地销”与本土 IP 商业化加速突破 50% 海外终端占比。',
+   metric:'2026 财年为新中期经营计划元年，四大事业部全部超额完成年初目标，中期计划剑指 ¥1,450B 营收与 ¥200B 营业利润。'},
+
+  // 2. Toys & Hobby (3)
+  {id:'bandai_spirits', abbr:'SPIRIT', hq:'日本静冈/东京', capabilityLabels:['Gunpla 8.41 亿盒','高龄向收藏模玩','一番赏 & S.H.F'], products:['高达拼装模型 Gunpla (Real 6.48亿 + SD 1.93亿)','TAMASHII NATIONS (S.H. Figuarts 2,342万件)','一番赏 (Ichiban Kuji) 与景品手办'], name:'BANDAI SPIRITS 模玩事业', groupId:'toys_hobby', topics:['gunpla_collectibles'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'集团利润核心引擎，专攻成人向高达模型、高端手办与一番赏，带动玩具事业 8 连冠',
+   route:'精准卡位高客单价、高复购的成年粉丝群体（High-Target），借助多色成型模具与精密工艺构筑极深制造护城河。',
+   metric:'截至 2026 年 3 月高达模型累计出货达 8.4117 亿盒，S.H. Figuarts 累计 2,342 万件；助力玩具事业 FY26 利润达 ¥126.9B，H1 FY27 利润同比暴增 55.4%。'},
+  {id:'bandai_toys', abbr:'BANDAI', hq:'日本东京', capabilityLabels:['航海王卡牌 500万+','高达卡牌 54 国','Tamagotchi 全球翻红'], products:['ONE PIECE CARD GAME & GUNDAM CARD GAME','Tamagotchi Paradise 潮流电子宠物','食玩 (Charapaki 2.26亿) / 扭蛋 / 假面骑士腰带'], name:'万代玩具与卡牌事业', groupId:'toys_hobby', topics:['tcg_toys','gunpla_collectibles'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'集换式卡牌（TCG）、扭蛋、食玩与拓麻歌子全品类齐发，打通全年龄段高频消费',
+   route:'通过全球同步发售 TCG 卡牌、打造 Tamagotchi 跨代际潮流 IP 及海量 IP 授权零食/日用品，实现“不依赖单一单品”的均衡增长。',
+   metric:'航海王卡牌 3 周年全球出货破 500 万套（覆盖 50+ 国），高达卡牌登陆 54 国/地区；奥特曼软胶累计 1.15 亿件，假面骑士腰带 1,828 万件。'},
+  {id:'bhcpdii', abbr:'BHCPD', hq:'日本静冈', capabilityLabels:['静冈新模型工厂','多色注塑核心产能','光伏绿色智造'], products:['BANDAI HOBBY CENTER 新工厂 (BHCPDII)','多色成型精密注塑产线','面向粉丝开放的工厂参观体验'], name:'静冈模型新工厂 (BHCPDII)', groupId:'toys_hobby', topics:['gunpla_collectibles'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫位于静冈市的新一代高达模型智造中心，破解全球 Gunpla 产能瓶颈',
+   route:'采用太阳能光伏与高效节能设计，将核心塑料模型产能留在日本静冈本土以严守模具机密与精度，同时打造可参观的粉丝朝圣地。',
+   metric:'直接承接高达 50 周年周期与全球模型需求爆发，并配套塑料回收等环保倡议，巩固玩具事业 ¥673.9B 盘面。'},
+
+  // 3. Digital Games (3)
+  {id:'bne', abbr:'BNE', hq:'日本东京', capabilityLabels:['FY26 营收 ¥476.5B','营业利润 ¥56.6B','研发管线结构优化'], products:['ELDEN RING NIGHTREIGN / 铁拳 / 数码宝贝物语','SD 高达 G 世代 永恒 / 龙珠电光炸裂 ZERO','全球主机 + PC Steam + 移动网络发行网络'], name:'万代南梦宫娱乐 (BNE)', groupId:'digital_games', topics:['console_3a','network_games'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'数字内容业务核心主体，FY26 营收 ¥476.5B、营业利润 ¥56.6B，重塑精品游戏组合',
+   route:'经历严格立项审查与开发流程改革后，平衡“3A 主机/PC 买断大作”与“常青 IP 长线手游”，显著提升盈利稳定性与单作回报率。',
+   metric:'FY26 数字分部占集团营收 33.2%；《艾尔登法环：黑夜君临》《数码宝贝物语 时空异客》与《SD 高达 G 世代 永恒》多点开花。'},
+  {id:'fromsoftware', abbr:'FROM', hq:'日本东京', capabilityLabels:['黑夜君临 500 万套','黄金树幽影 1,000万+','角川集团旗下'], products:['ELDEN RING NIGHTREIGN (2025.05 发售)','ELDEN RING: SHADOW OF THE ERDTREE DLC','PS5 / Xbox / Steam 全球联合发行'], name:'FromSoftware (角川集团)', groupId:'digital_games', topics:['console_3a'], listed:true, exchange:'TSE (母公司角川)', ticker:'9468.T', country:'日本',
+   one:'万代南梦宫最重要的 3A 联合研发伙伴，缔造现象级全球动作 RPG 商业神话',
+   route:'由 FromSoftware 主导顶级暗黑奇幻研发，万代南梦宫娱乐负责海外及全球全平台发行与营销，实现口碑与商业双丰收。',
+   metric:'2025 年 5 月发售的合作衍生作《黑夜君临》两个月全球出货破 500 万套，大型 DLC《黄金树幽影》累计出货突破 1,000 万套。'},
+  {id:'gundam_eternal', abbr:'NET', hq:'日本东京', capabilityLabels:['SD 高达永恒爆款','全球 600 万+下载','高毛利长线现金流'], products:['SD Gundam G Generation ETERNAL','DRAGON BALL GEKISHIN SQUADRA','主力 IP 周年庆长线运营'], name:'网络内容与长线手游矩阵', groupId:'digital_games', topics:['network_games'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'FY26 数字业务利润跃升的“压舱石”，《SD 高达 G 世代 永恒》全年贡献强劲流水',
+   route:'将经典主机战棋与格斗 IP 转化为全球同服的移动/跨端服务型游戏，借由动画热播与周年庆活动拉高留存与付费转化。',
+   metric:'《SD 高达 G 世代 永恒》上线即迅速突破 600 万次下载，成为 FY26 推动高达系列突破 ¥250B 里程碑的关键数字引擎。'},
+
+  // 4. Visual & Music (3)
+  {id:'bn_filmworks', abbr:'BNFW', hq:'日本东京', capabilityLabels:['原日升 Sunrise','FY26 分部 ¥95.5B','高达剧场版核心'], products:['机动战士高达 GQuuuuuuX (TV/剧场)','机动战士高达 闪光的哈萨维 喀耳刻的魔女','一拳超人等全球流媒体分发与 IP 授权'], name:'万代南梦宫影像制作 (日升)', groupId:'visual_music', topics:['anime_filmworks'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'手握高达原创版权的动画制作旗舰，以院线与全球流媒体点燃集团全品类消费',
+   route:'作为 IP 轴战略的“上游内容点火器”，通过高规格动画新作不断吸引年轻一代新粉丝（New Fans），并将热度传导至模型与游戏。',
+   metric:'带动影像与音乐分部 FY26 营收 ¥95.5B（+5.3%）、利润 ¥12.1B（+3.4%）；《GQuuuuuuX》与《哈萨维》新作票房与授权双丰收。'},
+  {id:'bn_music_live', abbr:'BNML', hq:'日本东京', capabilityLabels:['Love Live! 生态','Lantis 音乐厂牌','全球 Live 巡演'], products:['Love Live! 剧场版、专辑与大型 Live 演出','动漫原声带与声优偶像经纪','海外音乐节与跨界 IP 授权'], name:'万代南梦宫音乐现场', groupId:'visual_music', topics:['music_live'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'串联动漫音乐厂牌 Lantis 与大型沉浸式 Live 演出的情感变现引擎',
+   route:'通过高频次演唱会、声优偶像企划与音乐流媒体发行，深化核心二次元粉丝的情感连接并拉长 IP 生命周期。',
+   metric:'FY26 下半年大型 Live 活动与剧场版联动营收显著增长，同步拓展 2022 年起全面发力的海内外外授权业务。'},
+  {id:'toei_shueisha', abbr:'TOEI', hq:'日本东京', capabilityLabels:['龙珠/航海王版权方','东映动画 4816.T','深度 IP 商业化联盟'], products:['《龙珠》系列动画与全球版权合作','《航海王》动画、剧场版与全品类商品化','《假面骑士》《光之美少女》特摄/动画授权'], name:'东映动画 & 集英社联盟', groupId:'visual_music', topics:['anime_filmworks','mega_ips'], listed:true, exchange:'TSE (东映动画)', ticker:'4816.T', country:'日本',
+   one:'万代南梦宫核心外部版权基石伙伴，共同孵化《龙珠》《航海王》两大千亿级超级 IP',
+   route:'集英社漫画原作 × 东映动画影视化 × 万代南梦宫全品类游戏/卡牌/手办商业化，构成日本动漫产业最稳固的黄金铁三角。',
+   metric:'双方深度绑定的《龙珠》与《航海王》合计为万代南梦宫每年贡献超过 ¥300B 级别的集团商品与服务营收。'},
+
+  // 5. Amusement (2)
+  {id:'bn_amusement', abbr:'BNA', hq:'日本东京', capabilityLabels:['FY26 ¥152.7B (+8%)','利润 ¥10.1B (+19.8%)','连续 4 年历史新高'], products:['日本及海外大型娱乐设施运营','机动战士高达 EXVS2 Infinite Boost 机台','大阪世博会 2025 参展与大型 IP 活动'], name:'万代南梦宫游乐 (BNA)', groupId:'amusement', topics:['arcade_ops','cross_store_gasha'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'线下娱乐与大型街机主力军，FY26 营收 ¥152.7B、利润大增 19.8% 实现 4 连冠',
+   route:'摆脱传统纯街机厅模式，全面转向“集团自有 IP 世界观 + 零售 + 互动体验”的高附加值复合空间，提升单店坪效。',
+   metric:'FY26 日本既存店同店销售额达 107.0%（同比 +7.0%），营业利润跃升至 ¥10.1B，成为集团线下获客核心入口。'},
+  {id:'cross_store', abbr:'CROSS', hq:'日本/欧美/亚洲', capabilityLabels:['Cross Store 官方店','Gashapon 扭蛋百货','THE★JOJO WORLD'], products:['Bandai Namco Cross Store 综合体验旗舰店','Gashapon Department Store 扭蛋专门店','THE★JOJO WORLD 等限定 IP 体验馆'], name:'Cross Store 与扭蛋百货', groupId:'amusement', topics:['cross_store_gasha'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'将玩具模型、卡牌对战、扭蛋与餐饮互动融为一体的全球直营 IP 线下触点网络',
+   route:'通过直营官店直接触达终端粉丝并沉淀消费习惯，不仅销售高毛利限定商品，更成为欧美与亚洲市场培育新 IP 粉丝的桥头堡。',
+   metric:'在日、美、英及亚洲核心商圈快速复制，FY27 预计日本既存设施销售额仍将维持 +4% 以上稳健增长。'},
+
+  // 6. Flagship IPs & Global Alliance (6)
+  {id:'ip_gundam', abbr:'GUNDAM', hq:'全球', capabilityLabels:['FY26 突破 ¥250B','同比暴增 ~¥100B','模型 8.41 亿盒'], products:['Gunpla 拼装模型（玩具分部单 IP 破 ¥100B）','GQuuuuuuX / 哈萨维剧场版 / SD 高达手游','GUNDAM CARD GAME（54 国上线）'], name:'机动战士高达 (Gundam)', groupId:'ip_global', topics:['mega_ips'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'万代南梦宫无可争议的第一大自有王牌 IP，FY26 集团总营收史上首次突破 ¥250.0B',
+   route:'借由动画新作《GQuuuuuuX》、手游《SD 高达永恒》、54 国卡牌与静冈新厂模型扩产形成共振，正全速迈向高达 50 周年超级周期。',
+   metric:'FY26 集团销售额同比大增约 ¥100B 突破 ¥250B，其中玩具模型分部单 IP 营收突破 ¥100B，历史上累计出货模型 8.41 亿盒。'},
+  {id:'ip_dragonball', abbr:'DBZ', hq:'全球', capabilityLabels:['FY25 创 ¥190.6B','电光炸裂 ZERO 540万','全球欧美拉美霸主'], products:['Dragon Ball: Sparking! ZERO (540万套)','Dragon Ball Gekishin Squadra & 经典手游','S.H. Figuarts / 一番赏 / 龙珠集换卡牌'], name:'龙珠 (Dragon Ball)', groupId:'ip_global', topics:['mega_ips'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'欧美及拉美市场号召力最强的日漫常青树，FY25 创下 ¥190.6B 历史级单年营收',
+   route:'以高爆发力主机格斗大作叠加长线手游与全球收藏手办矩阵，持续收割跨越两代人的全球核心受众。',
+   metric:'《龙珠 电光炸裂！ZERO》创下系列最快销售纪录（全球 540 万套），FY26 保持高基数下的稳健长尾变现。'},
+  {id:'ip_onepiece', abbr:'OP', hq:'全球', capabilityLabels:['¥140B 级支柱 IP','TCG 破 500 万套','覆盖 50+ 国家'], products:['ONE PIECE CARD GAME (50+ 国热销)','航海王手办、景品与一番赏','航海王主机与移动网络游戏'], name:'航海王 (ONE PIECE)', groupId:'ip_global', topics:['mega_ips'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'集换式卡牌出海最成功的超级 IP，稳居集团 ¥140B 级核心创收支柱',
+   route:'凭借《航海王卡牌》在欧美与亚洲市场的破圈效应，叠加动画与真人剧长尾流量，实现卡牌+手办+游戏高频联动。',
+   metric:'航海王卡牌 3 周年全球累计出货突破 500 万套并进入 50 多个国家，成为玩具模型分部增速最快的细分赛道之一。'},
+  {id:'sony_alliance', abbr:'SONY', hq:'日本东京', capabilityLabels:['2025.07 战略联盟','入股约 2.5%','共拓全球动漫生态'], products:['动漫与漫画全球粉丝参与度共建','娱乐技术与创作者支持联合开发','海外流媒体 (Crunchyroll) 与 IP 协同投资'], name:'索尼集团战略联盟 (Sony)', groupId:'ip_global', topics:['sony_global_regions'], listed:true, exchange:'TSE / NYSE', ticker:'6758.T / SONY', country:'日本',
+   one:'2025 年 7 月与万代南梦宫缔结资本+业务双层战略联盟，索尼收购约 2.5% 股份',
+   route:'结合万代南梦宫的超级 IP 与模玩/线下变现能力，以及索尼的全球影视、音乐、PlayStation 与动漫分发网络，强强联合做大全球二次元盘子。',
+   metric:'2025 年 7 月 24 日官宣签约并完成约 2.5% 股权投资，重点聚焦全球动漫粉丝体验、创作者技术平台与联合投资。'},
+  {id:'region_jp', abbr:'JP', hq:'日本', capabilityLabels:['FY26 ¥973.5B','FY27 预测 ¥1,051.5B','稳健现金牛大本营'], products:['日本本土模型、一番赏、扭蛋与食玩消费','国内 Cross Store 既存店 +7.0% 增长','核心 IP 首发与粉丝文化策源地'], name:'日本本土市场 (Japan)', groupId:'ip_global', topics:['sony_global_regions'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫最稳固的利润与 IP 孵化大本营，FY26 营收达 ¥973.48B',
+   route:'依托高频新品节奏、便利店一番赏网络与旅游入境消费（Inbound）红利，日本本土持续保持高盈利质量与用户黏性。',
+   metric:'FY26 日本区域销售额 ¥973,483M，FY27 财年官方预测进一步冲破万亿日元大关至 ¥1,051.5B。'},
+  {id:'region_overseas', abbr:'GLOBAL', hq:'美洲 / 欧洲 / 亚洲', capabilityLabels:['美洲 FY26 ¥122.3B','FY27 美洲 ¥156.5B','中期目标海外 50%+'], products:['北美 TCG / Gunpla / 3A 游戏与关税应对','欧洲动漫流媒体、手办与 Cross Store 扩张','亚洲与大中华区本土化 IP 与电商渠道'], name:'欧美亚全球市场 (Overseas)', groupId:'ip_global', topics:['sony_global_regions'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'集团中期增长最大引擎，美洲 FY27 预测跳增至 ¥156.5B，中期剑指海外占比 50%+',
+   route:'应对美国关税波动并灵活调配供应链（H1 FY27 北美获关税退税），同时通过“地产地销”与海外直营官方店加速渗透欧美亚主流市场。',
+   metric:'美洲区域 FY26 营收 ¥122.25B，FY27 预测大增至 ¥156.5B；中期计划明确锚定海外终端营收占比 50% 以上。'},
+
+  // 7. 2026 Core Leadership (5)
+  {id:'yuji_asako', abbr:'CEO', hq:'日本东京', capabilityLabels:['代表取缔役社长 CEO','主推 IP×业务×区域','2026 创全口径新高'], products:['“Fun for All into the Future” 集团使命','新中期经营计划 (¥1.45T / ¥200B 目标)','索尼战略联盟与全球化治理'], name:'浅古有寿 (Yuji Asako)', groupId:'leadership', topics:['exec_leadership'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫控股代表取缔役社长兼 CEO，带领集团在中期计划元年创下历史最高业绩',
+   route:'将集团使命“Connect with Fans”落地为“IP × 业务 × 区域”三轴组合策略，以短周期玩具模型为抓手驱动全球粉丝共创与长期增长。',
+   metric:'任内交付 FY26 营收 ¥1,348.2B、营业利润 ¥189.5B 与高达 ¥250B+ 里程碑，推动总派息率达 51.0% 并注销 500 万股库藏股。'},
+  {id:'nobuhiko_momoi', abbr:'EVP', hq:'日本东京', capabilityLabels:['代表取缔役副社长','统筹集团战略 CW360','新增长支柱开拓'], products:['CW360 360° 粉丝生态全面落地','跨行业战略合作与新业务并购','全集团中长期增长战略规划'], name:'桃井信彦 (Nobuhiko Momoi)', groupId:'leadership', topics:['exec_leadership'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫控股副社长兼董事，分管集团核心战略与全新 CW360 生态部门',
+   route:'主导 CW360 部门全面运作，打破集团内部事业部壁垒并拓展与外部科技、文娱巨头的广泛战略联盟，培育集团新增长支柱。',
+   metric:'2026 财年推动 CW360 进入全面运营期，加速万代南梦宫从传统玩具游戏商向全球全方位 IP 粉丝生态平台升级。'},
+  {id:'takashi_tsuji', abbr:'CFO', hq:'日本东京', capabilityLabels:['董事兼 CFO','企业规划本部长','ROE 17% & 0 负债'], products:['零有息负债资产负债表管理','51.0% 总派息率与资本配置政策','海外外授权 (Out-licensing) 盈利赋能'], name:'辻隆 (Takashi Tsuji)', groupId:'leadership', topics:['exec_leadership'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫控股董事兼首席财务官（CFO），兼任企业规划本部长',
+   route:'严守财务纪律与高资本效率，在维持 0.00x 资产负债率与超 ¥935B 净资产的厚实家底同时，持续加码产能、游戏研发与股东回报。',
+   metric:'主导集团 ROE 达 17.0%、权益比率达 72.3%，并推动高毛利外授权业务自 2022 年发力以来持续兑现显著利润。'},
+  {id:'noriko_fujita', abbr:'CIO', hq:'日本东京', capabilityLabels:['CIO / CISO / CSO','集团行政本部长','Business Arc 社长'], products:['集团 IT 基础设施与信息安全防御','ESG / 环保塑料与脱碳治理','全球人才培养与组织赋能'], name:'藤田典子 (Noriko Fujita)', groupId:'leadership', topics:['exec_leadership'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫控股董事，身兼 CIO、CISO、CSO 及 Business Arc 社长四重核心职能',
+   route:'统管集团数字化底座、信息安全合规、ESG 脱碳（如静冈光伏工厂与环保塑料）及全球人力资源组织韧性建设。',
+   metric:'在新管理体制下全面承接集团治理、网络安全防护与可持续发展重任，为千亿级全球运营夯实中后台底座。'},
+  {id:'nao_udagawa', abbr:'BNE', hq:'日本东京', capabilityLabels:['BNE 社长兼 CEO','掌管 ¥476.5B 数字盘','主机+手游双轮驱动'], products:['《艾尔登法环：黑夜君临》全球发行','《SD 高达 G 世代 永恒》爆款操盘','精品化游戏开发体制改革'], name:'宇田川南欧 (Nao Udagawa)', groupId:'leadership', topics:['unit_heads'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'万代南梦宫娱乐（BNE）代表取缔役社长兼 CEO，掌管集团数字游戏核心引擎',
+   route:'大刀阔斧重构游戏立项与研发质控体系，聚焦高质量 3A 合作发行与核心 IP 长线网络内容，实现数字业务利润结构性修复。',
+   metric:'率领 BNE 在 FY26 录得 ¥476.5B 营收与 ¥56.6B 营业利润，成功打响《黑夜君临》与《SD 高达永恒》双爆款战役。'}
+];
+
+const RELATIONS = [
+  {id:'r01', source:'bnhd', target:'ip_axis', type:'核心战略', label:'以 600+ IP 为核心驱动三轴协同', detail:'控股公司通过 IP × 业务 × 区域三轴及 CW360 平台，统筹四大内容业务实现跨媒介复利变现。'},
+  {id:'r02', source:'bnhd', target:'bandai_spirits', type:'玩具模型', label:'集团第一大利润与现金牛支柱', detail:'玩具与模型事业 FY26 贡献 ¥673.9B 营收与 ¥126.9B 利润，连续 8 年创历史新高。'},
+  {id:'r03', source:'bnhd', target:'bandai_toys', type:'玩具模型', label:'全年龄段卡牌/扭蛋/食玩矩阵', detail:'万代玩具事业通过 TCG、Tamagotchi 与扭蛋全品类齐发，实现不依赖单一产品的稳健增长。'},
+  {id:'r04', source:'bhcpdii', target:'bandai_spirits', type:'玩具模型', label:'静冈新工厂保障 Gunpla 产能', detail:'BHCPDII 太阳能环保新厂强化多色注塑产能，支撑高达模型突破 8.41 亿盒累计出货。'},
+  {id:'r05', source:'bnhd', target:'bne', type:'数字游戏', label:'FY26 营收 ¥476.5B（占 33.2%）', detail:'万代南梦宫娱乐作为数字核心主体，通过开发体制改革重建主机+手游稳健盈利底座。'},
+  {id:'r06', source:'fromsoftware', target:'bne', type:'数字游戏', label:'联合发行艾尔登法环超级 IP', detail:'《艾尔登法环：黑夜君临》出货破 500 万套，DLC《黄金树幽影》累计出货突破 1,000 万套。'},
+  {id:'r07', source:'gundam_eternal', target:'bne', type:'数字游戏', label:'长线爆款手游平滑周期波动', detail:'《SD 高达 G 世代 永恒》迅速突破 600 万下载，全年贡献强劲高毛利网络内容流水。'},
+  {id:'r08', source:'bnhd', target:'bn_filmworks', type:'影像音乐', label:'上游动画内容点火器 (¥95.5B)', detail:'原日升动画通过高达新作剧场版与 TV 动画不断拓新粉丝，点燃下游模玩与游戏消费。'},
+  {id:'r09', source:'bn_filmworks', target:'bn_music_live', type:'影像音乐', label:'动画 + 音乐 + Live 情感闭环', detail:'《Love Live!》等企划将剧场版动画、Lantis 音乐发行与大型现场演唱会深度打通。'},
+  {id:'r10', source:'toei_shueisha', target:'bnhd', type:'影像音乐', label:'龙珠/航海王黄金版权铁三角', detail:'集英社原作、东映动画制作与万代南梦宫全品类商品化深度绑定，年创收超 ¥300B 级别。'},
+  {id:'r11', source:'bnhd', target:'bn_amusement', type:'线下娱乐', label:'FY26 ¥152.7B · 连续 4 年新高', detail:'线下娱乐营业利润大增 19.8% 至 ¥10.1B，日本既存设施同店销售额达 107.0%。'},
+  {id:'r12', source:'bn_amusement', target:'cross_store', type:'线下娱乐', label:'直营官店沉淀全球 IP 粉丝', detail:'通过 Cross Store、扭蛋百货与 THE★JOJO WORLD 打造高坪效“IP 体验 + 零售”复合空间。'},
+  {id:'r13', source:'bandai_toys', target:'cross_store', type:'玩具模型', label:'扭蛋/卡牌/模玩直供官方门店', detail:'玩具事业与线下娱乐事业深度协同，通过官店体验活动与卡牌赛事拉升复购黏性。'},
+  {id:'r14', source:'ip_gundam', target:'bandai_spirits', type:'旗舰 IP', label:'单 IP 玩具营收破 ¥100B', detail:'高达系列 FY26 集团总营收史上首破 ¥250B，其中玩具模型事业单 IP 贡献超 ¥100B。'},
+  {id:'r15', source:'ip_gundam', target:'bn_filmworks', type:'旗舰 IP', label:'GQuuuuuuX 与哈萨维热映破圈', detail:'动画新作强力引爆全球高达热潮，同步拉动流媒体分发、票房与全球授权收入。'},
+  {id:'r16', source:'ip_gundam', target:'gundam_eternal', type:'旗舰 IP', label:'SD 高达永恒与 54 国卡牌共振', detail:'手游爆款叠加 GUNDAM CARD GAME 登陆 54 国，形成跨媒介增长飞轮。'},
+  {id:'r17', source:'ip_dragonball', target:'bne', type:'旗舰 IP', label:'电光炸裂 ZERO 创 540 万套纪录', detail:'《龙珠》FY25 创下 ¥190.6B 历史级营收，主机大作与长线手游稳固欧美拉美基本盘。'},
+  {id:'r18', source:'ip_onepiece', target:'bandai_toys', type:'旗舰 IP', label:'航海王 TCG 全球破 500 万套', detail:'ONE PIECE CARD GAME 3 周年覆盖 50+ 国家，引领集换式卡牌高速出海。'},
+  {id:'r19', source:'sony_alliance', target:'bnhd', type:'全球联盟', label:'2025.07 战略联盟 + 入股 ~2.5%', detail:'索尼收购约 2.5% 股份，双方联合拓展全球动漫粉丝参与度、创作者技术与联合投资。'},
+  {id:'r20', source:'sony_alliance', target:'bn_filmworks', type:'全球联盟', label:'动漫全球分发与体验协同', detail:'结合索尼全球影视/动漫平台与万代南梦宫顶级 IP 内容库，加速全球二次元渗透。'},
+  {id:'r21', source:'bnhd', target:'region_jp', type:'全球联盟', label:'日本大本营 ¥973.5B 现金牛', detail:'FY26 日本市场销售额 ¥973.5B，FY27 预测进一步跨越万亿日元至 ¥1,051.5B。'},
+  {id:'r22', source:'bnhd', target:'region_overseas', type:'全球联盟', label:'美洲 ¥122.3B · 中期海外 50%+', detail:'美洲 FY27 预测跳增至 ¥156.5B，通过“地产地销”与海外直营店冲刺 50%+ 海外终端占比。'},
+  {id:'r23', source:'yuji_asako', target:'bnhd', type:'核心治理', label:'CEO 引领中期计划元年创纪录', detail:'浅古有寿以“IP × 业务 × 区域”三轴策略带领集团交出全口径历史最高财报。'},
+  {id:'r24', source:'nobuhiko_momoi', target:'ip_axis', type:'核心治理', label:'副社长统筹集团战略与 CW360', detail:'桃井信彦主导 CW360 全面运营，打通 360° 粉丝生态与跨界战略联盟。'},
+  {id:'r25', source:'takashi_tsuji', target:'bnhd', type:'核心治理', label:'CFO 守稳 0 负债与 17% ROE', detail:'辻隆掌管财务规划与 51.0% 总派息率回报政策，并赋能海外高毛利外授权增长。'},
+  {id:'r26', source:'noriko_fujita', target:'bhcpdii', type:'核心治理', label:'CIO/CSO 推进数智安全与环保', detail:'藤田典子统筹 IT 安全、脱碳环保塑料及全球组织韧性，护航静冈光伏智造等 ESG 项目。'},
+  {id:'r27', source:'nao_udagawa', target:'bne', type:'核心治理', label:'BNE 社长重塑精品游戏组合', detail:'宇田川南欧主导数字业务研发改革，推动《黑夜君临》与《SD 高达永恒》双线爆发。'},
+  {id:'r28', source:'toei_shueisha', target:'ip_onepiece', type:'旗舰 IP', label:'原作/动画与商业化长期共生', detail:'共同维护《航海王》《龙珠》等常青 IP 的世界观品质与全球跨品类生命周期。'}
+];
+
+const RELATION_COLORS = {
+  '核心战略': '#FF5722',
+  '玩具模型': '#F59E0B',
+  '数字游戏': '#38BDF8',
+  '影像音乐': '#A855F7',
+  '线下娱乐': '#22C55E',
+  '旗舰 IP':  '#F43F5E',
+  '全球联盟': '#EC4899',
+  '核心治理': '#60A5FA'
+};
+
+const PRIORITY = [
+  'bnhd','ip_axis',
+  'bandai_spirits','bandai_toys','bhcpdii',
+  'bne','fromsoftware','gundam_eternal',
+  'bn_filmworks','bn_music_live','toei_shueisha',
+  'bn_amusement','cross_store',
+  'ip_gundam','ip_dragonball','ip_onepiece','sony_alliance','region_jp','region_overseas',
+  'yuji_asako','nobuhiko_momoi','takashi_tsuji','noriko_fujita','nao_udagawa'
+];
+
+const ENTITY_META = {
+  bnhd: {
+    tag:'TSE: 7832 · FY26 ¥1,348.2B',
+    stats:[
+      {label:'FY26 合并营收', value:'¥1,348.2B', sub:'同比 +8.6% 历史新高'},
+      {label:'FY26 营业利润', value:'¥189.5B', sub:'OPM 14.1% · 净利 ¥140.6B'},
+      {label:'H1 FY27 营收', value:'¥728.5B', sub:'同比 +13.1% · OP +27.3%'},
+      {label:'ROE / 负债率', value:'17.0%', sub:'D/E 0.00x · 派息率 51%'}
+    ]
+  },
+  ip_axis: {
+    tag:'600+ IP · CW360 生态',
+    stats:[
+      {label:'年度运营 IP', value:'600+', sub:'多品类跨媒介联动'},
+      {label:'中期营收目标', value:'¥1,450B', sub:'中期经营计划核心锚点'},
+      {label:'中期利润目标', value:'¥200.0B', sub:'全事业盈利质量提升'},
+      {label:'海外占比目标', value:'≥50%', sub:'终端销售区域结构升级'}
+    ]
+  },
+  bandai_spirits: {
+    tag:'Gunpla 8.41 亿盒 · 8 连冠',
+    stats:[
+      {label:'分部 FY26 营收', value:'¥673.9B', sub:'玩具模型连续 8 年新高'},
+      {label:'分部 FY26 利润', value:'¥126.9B', sub:'H1 FY27 利润 +55.4%'},
+      {label:'Gunpla 累计', value:'8.41 亿盒', sub:'Real 6.48亿 + SD 1.93亿'},
+      {label:'S.H.F 累计', value:'2,342 万', sub:'高龄向收藏模玩标杆'}
+    ]
+  },
+  bandai_toys: {
+    tag:'TCG 54 国 · Tamagotchi',
+    stats:[
+      {label:'航海王卡牌', value:'500 万+套', sub:'3 周年覆盖 50+ 国家'},
+      {label:'高达卡牌', value:'54 国/地区', sub:'全球同步发力 TCG'},
+      {label:'奥特曼软胶', value:'1.15 亿件', sub:'1983–2026 累计出货'},
+      {label:'潮流电子宠', value:'Tamagotchi', sub:'Paradise 全球再度爆红'}
+    ]
+  },
+  bhcpdii: {
+    tag:'静冈 BHCPDII · 绿色智造',
+    stats:[
+      {label:'工厂选址', value:'日本静冈', sub:'Bandai Hobby Center 新厂'},
+      {label:'核心工艺', value:'多色注塑', sub:'全球独家精密模具壁垒'},
+      {label:'绿色能源', value:'光伏节能', sub:'践行环保塑料减碳目标'},
+      {label:'产能定位', value:'扩产保供', sub:'迎战高达 50 周年需求'}
+    ]
+  },
+  bne: {
+    tag:'FY26 ¥476.5B · OP ¥56.6B',
+    stats:[
+      {label:'FY26 营收', value:'¥476.5B', sub:'占集团营收 33.2%'},
+      {label:'FY26 营业利润', value:'¥56.6B', sub:'营业利润率 11.9%'},
+      {label:'主力主机作', value:'黑夜君临', sub:'及数码宝贝时空异客'},
+      {label:'网络爆款', value:'SD 高达永恒', sub:'强化经常性长线收益'}
+    ]
+  },
+  fromsoftware: {
+    tag:'TSE: 9468 (角川) · 3A 盟友',
+    stats:[
+      {label:'黑夜君临出货', value:'500 万套', sub:'2025.05 发售两月达成'},
+      {label:'黄金树幽影', value:'1,000 万+', sub:'大型 DLC 历史级销量'},
+      {label:'合作分工', value:'联合发行', sub:'From 研发 × BNE 全球发行'},
+      {label:'覆盖平台', value:'全平台', sub:'PS5 / Xbox / Steam'}
+    ]
+  },
+  gundam_eternal: {
+    tag:'SD 高达永恒 · 600 万+下载',
+    stats:[
+      {label:'核心爆款', value:'G 世代永恒', sub:'FY26 网络内容头号引擎'},
+      {label:'下载量', value:'600 万+', sub:'上线即引爆高达粉丝圈'},
+      {label:'龙珠新作', value:'Gekishin', sub:'强化多 IP 手游梯队'},
+      {label:'战略价值', value:'现金流稳压', sub:'平滑主机大作发售周期'}
+    ]
+  },
+  bn_filmworks: {
+    tag:'原日升 Sunrise · ¥95.5B',
+    stats:[
+      {label:'分部 FY26 营收', value:'¥95.5B', sub:'同比 +5.3%'},
+      {label:'分部 FY26 利润', value:'¥12.1B', sub:'同比 +3.4% · OPM 12.7%'},
+      {label:'TV/剧场爆款', value:'GQuuuuuuX', sub:'拓宽高达年轻粉丝群'},
+      {label:'2026 新片', value:'哈萨维续作', sub:'喀耳刻的魔女 1 月热映'}
+    ]
+  },
+  bn_music_live: {
+    tag:'Love Live! · 全球 Live',
+    stats:[
+      {label:'代表企划', value:'Love Live!', sub:'剧场版+音乐+演唱会联动'},
+      {label:'增长新引擎', value:'外授权', sub:'2022 起全面发力见效'},
+      {label:'流媒体分发', value:'全球化', sub:'高达/一拳超人长尾变现'},
+      {label:'变现特征', value:'高粉丝黏性', sub:'强化 360° 情感链接'}
+    ]
+  },
+  toei_shueisha: {
+    tag:'TSE: 4816 · 核心版权盟友',
+    stats:[
+      {label:'核心合作 IP', value:'龙珠/航海王', sub:'日本动漫顶级双璧'},
+      {label:'协同体量', value:'¥300B+ 级', sub:'合计拉动集团巨额销售'},
+      {label:'合作模式', value:'深度共生', sub:'漫画×动画×全品类衍生'},
+      {label:'长青特摄', value:'假面骑士', sub:'腰带累计 1,828 万件'}
+    ]
+  },
+  bn_amusement: {
+    tag:'FY26 ¥152.7B · 4 连冠',
+    stats:[
+      {label:'FY26 营收', value:'¥152.7B', sub:'同比 +8.0% 连续 4 年新高'},
+      {label:'FY26 利润', value:'¥10.1B', sub:'同比大增 +19.8%'},
+      {label:'日本同店', value:'107.0%', sub:'FY27 预计再增 +4%'},
+      {label:'核心机台', value:'高达 EXVS2', sub:'Infinite Boost 热销'}
+    ]
+  },
+  cross_store: {
+    tag:'Cross Store · 扭蛋百货',
+    stats:[
+      {label:'主力业态', value:'综合旗舰店', sub:'零售 + 体验 + 对战'},
+      {label:'特色主题', value:'JOJO WORLD', sub:'高沉浸官方 IP 体验馆'},
+      {label:'扭蛋专卖', value:'扭蛋百货', sub:'高坪效高频脉冲消费'},
+      {label:'协同效应', value:'全集团导流', sub:'联动玩具模型实体销售'}
+    ]
+  },
+  ip_gundam: {
+    tag:'FY26 >¥250B · 第一王牌',
+    stats:[
+      {label:'FY26 总营收', value:'>¥250.0B', sub:'史上首次突破 2,500 亿日元'},
+      {label:'年度增量', value:'+~¥100B', sub:'同比实现跨越式爆发'},
+      {label:'模型分部', value:'>¥100B', sub:'单 IP 支撑玩具基本盘'},
+      {label:'长远催化', value:'50 周年', sub:'静冈新厂+全球卡牌发力'}
+    ]
+  },
+  ip_dragonball: {
+    tag:'FY25 ¥190.6B · 全球顶流',
+    stats:[
+      {label:'FY25 纪录', value:'¥190.6B', sub:'较 FY24 ¥140.6B 飙升'},
+      {label:'电光炸裂 ZERO', value:'540 万套', sub:'系列最快销售主机游戏'},
+      {label:'核心市场', value:'欧美 / 拉美', sub:'全球认知度最高的日漫之一'},
+      {label:'衍生矩阵', value:'全品类', sub:'手办/一番赏/卡牌/手游'}
+    ]
+  },
+  ip_onepiece: {
+    tag:'¥140B 级 · TCG 出海标杆',
+    stats:[
+      {label:'集团体量', value:'~¥140B 级', sub:'稳居集团前三超级 IP'},
+      {label:'TCG 出货', value:'500 万+套', sub:'3 周年跻身全球主流卡牌'},
+      {label:'全球覆盖', value:'50+ 国家', sub:'欧美亚市场全面开花'},
+      {label:'变现组合', value:'卡牌+手办', sub:'高频复购拉高利润率'}
+    ]
+  },
+  sony_alliance: {
+    tag:'TSE: 6758 · 战略入股 ~2.5%',
+    stats:[
+      {label:'签约时间', value:'2025.07.24', sub:'资本+业务双层战略联盟'},
+      {label:'股权绑定', value:'~2.5%', sub:'索尼收购万代南梦宫股份'},
+      {label:'核心方向', value:'动漫粉丝', sub:'强化全球二次元体验'},
+      {label:'技术协同', value:'创作者平台', sub:'联合开发娱乐技术与投资'}
+    ]
+  },
+  region_jp: {
+    tag:'FY26 ¥973.5B · 现金牛大本营',
+    stats:[
+      {label:'FY26 营收', value:'¥973.5B', sub:'集团核心利润策源地'},
+      {label:'FY27 预测', value:'¥1,051.5B', sub:'预计突破 1 万亿日元'},
+      {label:'线下增速', value:'+7.0%', sub:'日本既存设施同店强劲'},
+      {label:'增长红利', value:'入境+成人向', sub:'游客消费与高龄收藏共振'}
+    ]
+  },
+  region_overseas: {
+    tag:'美洲 ¥122.3B · 中期 50%+',
+    stats:[
+      {label:'美洲 FY26', value:'¥122.3B', sub:'FY27 预测增至 ¥156.5B'},
+      {label:'中期目标', value:'海外 ≥50%', sub:'按终端销售区域口径'},
+      {label:'关税应对', value:'敏捷调配', sub:'H1 FY27 北美获关税退税'},
+      {label:'本土化策略', value:'地产地销', sub:'加码海外本土 IP 商业化'}
+    ]
+  },
+  yuji_asako: {
+    tag:'社长兼 CEO · 三轴掌舵人',
+    stats:[
+      {label:'职务身份', value:'社长兼 CEO', sub:'Bandai Namco Holdings'},
+      {label:'战略框架', value:'三轴组合', sub:'IP × Business × Area'},
+      {label:'业绩交付', value:'全口径新高', sub:'FY26 营收/利润双破纪录'},
+      {label:'长期愿景', value:'Connect Fans', sub:'以“热爱”连接全球粉丝'}
+    ]
+  },
+  nobuhiko_momoi: {
+    tag:'副社长 · 统筹 CW360 战略',
+    stats:[
+      {label:'职务身份', value:'代表副社长', sub:'分管集团战略'},
+      {label:'核心抓手', value:'CW360 部门', sub:'2026 进入全面运营期'},
+      {label:'战略重点', value:'新支柱开拓', sub:'拓展跨行业合作与联盟'},
+      {label:'协同使命', value:'打破壁垒', sub:'放大全集团 360° IP 价值'}
+    ]
+  },
+  takashi_tsuji: {
+    tag:'董事兼 CFO · 资本效率大师',
+    stats:[
+      {label:'职务身份', value:'董事 & CFO', sub:'兼任企业规划本部长'},
+      {label:'ROE 表现', value:'17.0%', sub:'权益比率 72.3% · 0 负债'},
+      {label:'股东回报', value:'51.0% 派息', sub:'全年 ¥73/股 + 注销 500万股'},
+      {label:'盈利抓手', value:'外授权发力', sub:'推动海内外高毛利授权'}
+    ]
+  },
+  noriko_fujita: {
+    tag:'CIO / CISO / CSO · 数智治理',
+    stats:[
+      {label:'职务身份', value:'董事 & 三大官', sub:'CIO / CISO / CSO'},
+      {label:'兼任职务', value:'行政本部长', sub:'兼 Business Arc 社长'},
+      {label:'核心职责', value:'安全与 ESG', sub:'网络合规与脱碳塑料治理'},
+      {label:'组织底座', value:'全球人才', sub:'支撑海外业务高速扩张'}
+    ]
+  },
+  nao_udagawa: {
+    tag:'BNE 社长 · ¥476.5B 游戏引擎',
+    stats:[
+      {label:'职务身份', value:'BNE 社长', sub:'Bandai Namco Entertainment'},
+      {label:'分部体量', value:'¥476.5B', sub:'FY26 营业利润 ¥56.6B'},
+      {label:'改革成果', value:'精品化管线', sub:'优化立项与开发质量'},
+      {label:'爆款矩阵', value:'双轮驱动', sub:'黑夜君临 + SD 高达永恒'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IP AXIS & 4-TIER CONTENT BUSINESS MATRIX
+      (Three.js r128 — BandaiContentScene)
+   ========================================================= */
+class BandaiContentScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.rotors = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.22, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.56;
+    this.phi = 1.10;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.5;
+    this.desiredSpan = 7.5;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧万代南梦宫 IP 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧万代南梦宫 IP 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfff7ed, 0.98);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x7dd3fc, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.42);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildContentMatrix();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.72 : 0.86;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13151c : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x242836 : 0xc2ccd9);
+    if (this.frameMat) this.frameMat.color.setHex(isDark ? 0x2d3340 : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.36,
+      metalness: opts.metalness ?? 0.36,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0, seg = 28) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.82) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.28, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.058, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 12, 10),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildContentMatrix() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with Bandai Namco Sunset Orange Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x13151c, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x242836, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.98, 0.026, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xff5722, transparent: true, opacity: 0.56})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    // Core Materials
+    this.frameMat   = this.mat(0x2d3340, {roughness: 0.34, metalness: 0.72});
+    const glassMat  = this.mat(0x121622, {transparent: true, opacity: 0.38, roughness: 0.12, metalness: 0.25, emissive: 0x3b130a, emissiveIntensity: 0.28});
+    const ipOrange  = this.mat(0xff5722, {emissive: 0xff5722, emissiveIntensity: 0.82, roughness: 0.20});
+    const hobbyGold = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.66, roughness: 0.24});
+    const gameCyan  = this.mat(0x38bdf8, {emissive: 0x38bdf8, emissiveIntensity: 0.68, roughness: 0.22});
+    const animePurp = this.mat(0xa855f7, {emissive: 0xa855f7, emissiveIntensity: 0.72, roughness: 0.22});
+    const amuseGrn  = this.mat(0x22c55e, {emissive: 0x22c55e, emissiveIntensity: 0.65, roughness: 0.24});
+    const ipCrimson = this.mat(0xf43f5e, {emissive: 0xf43f5e, emissiveIntensity: 0.68, roughness: 0.22});
+    const deckDark  = this.mat(0x1b2230, {roughness: 0.44, metalness: 0.50});
+
+    // 2. Central Vertical IP Axis Core Pillar (IP 轴心晶体柱 — spans all 4 business tiers)
+    const coreGroup = new THREE.Group();
+    root.add(coreGroup);
+    this.addCyl(coreGroup, 0.24, 0.24, 3.72, 0, 2.08, 0, ipOrange, 0, 0, 6);
+    const coreCrystal = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.42, 0),
+      this.mat(0xff8a3d, {emissive: 0xff5722, emissiveIntensity: 0.92, roughness: 0.18, metalness: 0.3})
+    );
+    coreCrystal.position.set(0, 2.25, 0);
+    coreGroup.add(coreCrystal);
+    this.rotors.push({mesh: coreCrystal, axis: 'y', rate: 0.9});
+
+    // 4 Corner Structural Pillars & Translucent Showcase Shell (Fades on X-ray)
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.explodeLayers.push({group: shellGroup, dx: 0, dy: 0, dz: 1.05});
+    const frontGlass = this.addBox(shellGroup, 2.18, 3.66, 0.04, 0, 2.12, 1.08, glassMat);
+    const backGlass  = this.addBox(shellGroup, 2.18, 3.66, 0.04, 0, 2.12, -1.08, glassMat);
+    const topBeacon  = this.addBox(shellGroup, 1.56, 0.08, 0.05, 0, 3.84, 1.11, ipOrange);
+    this.shellMeshes.push(frontGlass, backGlass, topBeacon);
+
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        this.addBox(coreGroup, 0.06, 3.75, 0.06, sx * 1.12, 2.10, sz * 1.04, this.frameMat);
+      }
+    }
+
+    // 3. TIER 1 (Base, y=0.58): Amusement & Cross Store Pavilion (Explodes dy -0.35)
+    const tierAmuse = new THREE.Group();
+    root.add(tierAmuse);
+    this.explodeLayers.push({group: tierAmuse, dx: 0, dy: -0.36, dz: 0.18});
+    this.addBox(tierAmuse, 2.16, 0.22, 1.94, 0, 0.56, 0, deckDark);
+    this.addBox(tierAmuse, 2.20, 0.04, 1.98, 0, 0.68, 0, amuseGrn);
+    // Miniature Cross Store Arcade Cabinets & Gashapon Bank
+    for (const ax of [-0.72, -0.34, 0.34, 0.72]) {
+      this.addBox(tierAmuse, 0.24, 0.34, 0.28, ax, 0.84, 0.62, this.mat(0x162b22, {roughness: 0.4, metalness: 0.4}));
+      this.addBox(tierAmuse, 0.18, 0.14, 0.03, ax, 0.90, 0.77, amuseGrn);
+    }
+    this.addBox(tierAmuse, 0.54, 0.28, 0.42, 0, 0.82, -0.58, amuseGrn);
+
+    // 4. TIER 2 (Lower-Mid, y=1.52): Toys & Hobby — Gunpla Mecha Frame + Gashapon + TCG (Explodes dx -0.45, dz +0.35)
+    const tierHobby = new THREE.Group();
+    root.add(tierHobby);
+    this.explodeLayers.push({group: tierHobby, dx: -0.42, dy: -0.10, dz: 0.36});
+    this.addBox(tierHobby, 2.10, 0.18, 1.88, 0, 1.48, 0, deckDark);
+    this.addBox(tierHobby, 2.14, 0.04, 1.92, 0, 1.58, 0, hobbyGold);
+    // Left: Gunpla Runner Grid & Mecha Shoulder Armor Silhouette
+    this.addBox(tierHobby, 0.62, 0.05, 0.62, -0.62, 1.66, 0.28, hobbyGold);
+    this.addBox(tierHobby, 0.22, 0.36, 0.22, -0.62, 1.84, 0.28, ipOrange);
+    this.addBox(tierHobby, 0.46, 0.10, 0.14, -0.62, 1.96, 0.28, gameCyan);
+    // Right: Gashapon Capsule Spheres & Trading Card Stacks
+    for (let i = 0; i < 3; i++) {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), i === 1 ? ipCrimson : hobbyGold);
+      cap.position.set(0.46 + (i - 1) * 0.26, 1.72, 0.42);
+      tierHobby.add(cap);
+    }
+    this.addBox(tierHobby, 0.42, 0.22, 0.30, 0.56, 1.70, -0.32, ipOrange);
+
+    // 5. TIER 3 (Upper-Mid, y=2.50): Digital Games — 3A Console Core & Network Content (Explodes dx +0.45, dz +0.35)
+    const tierDigital = new THREE.Group();
+    root.add(tierDigital);
+    this.explodeLayers.push({group: tierDigital, dx: 0.42, dy: 0.14, dz: 0.36});
+    this.addBox(tierDigital, 2.04, 0.18, 1.82, 0, 2.46, 0, deckDark);
+    this.addBox(tierDigital, 2.08, 0.04, 1.86, 0, 2.56, 0, gameCyan);
+    // 3A Game Server Blades & Holographic Console Ring
+    for (const gx of [-0.62, 0.62]) {
+      this.addBox(tierDigital, 0.44, 0.28, 0.56, gx, 2.72, 0.18, this.mat(0x0f2538, {roughness: 0.34, metalness: 0.55}));
+      this.addBox(tierDigital, 0.36, 0.05, 0.04, gx, 2.78, 0.47, gameCyan);
+      this.addBox(tierDigital, 0.36, 0.05, 0.04, gx, 2.66, 0.47, ipOrange);
+    }
+    const gameRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.48, 0.032, 10, 36),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.82})
+    );
+    gameRing.position.set(0, 2.78, 0);
+    gameRing.rotation.x = Math.PI / 2;
+    tierDigital.add(gameRing);
+    this.rotors.push({mesh: gameRing, axis: 'z', rate: 0.65});
+
+    // 6. TIER 4 (Top, y=3.42): Visual & Music — Film Reel + Sound Equalizer (Explodes dy +0.48)
+    const tierVisual = new THREE.Group();
+    root.add(tierVisual);
+    this.explodeLayers.push({group: tierVisual, dx: 0, dy: 0.48, dz: 0.18});
+    this.addBox(tierVisual, 1.92, 0.16, 1.72, 0, 3.38, 0, deckDark);
+    this.addBox(tierVisual, 1.96, 0.04, 1.76, 0, 3.47, 0, animePurp);
+    // Rotating Anime Film Reel Disc (left)
+    const reel = this.addCyl(tierVisual, 0.38, 0.38, 0.08, -0.48, 3.68, 0.18, animePurp, Math.PI / 2, 0, 24);
+    this.rotors.push({mesh: reel, axis: 'z', rate: 1.1});
+    // Music Live Equalizer Bars (right)
+    const eqHeights = [0.22, 0.42, 0.30, 0.50, 0.26];
+    eqHeights.forEach((eh, idx) => {
+      this.addBox(tierVisual, 0.08, eh, 0.12, 0.28 + idx * 0.14, 3.48 + eh / 2, 0.22, idx % 2 === 0 ? animePurp : ipCrimson);
+    });
+
+    // 7. Global IP Propagation Orbital Halos & Revenue Telemetry Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const orbit1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.28, 0.020, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xff5722, transparent: true, opacity: 0.48})
+    );
+    orbit1.position.set(0, 2.22, 0);
+    orbit1.rotation.x = Math.PI / 2.28;
+    orbit1.rotation.y = 0.25;
+    flowGroup.add(orbit1);
+
+    const orbit2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.04, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.36})
+    );
+    orbit2.position.set(0, 2.02, 0);
+    orbit2.rotation.x = Math.PI / 1.80;
+    orbit2.rotation.y = -0.28;
+    flowGroup.add(orbit2);
+
+    // Content Flywheel Path: Visual (Top) -> Digital -> Toys & Hobby -> Amusement -> Back to IP Core
+    const flywheelPath = this.addTube(flowGroup, [
+      [-0.55, 3.58, 0.58],
+      [ 0.68, 2.66, 0.58],
+      [-0.68, 1.66, 0.58],
+      [ 0.52, 0.72, 0.58],
+      [ 0.00, 2.25, 0.42]
+    ], 0.018, 0xff5722, 0.70);
+    const globalPath = this.addTube(flowGroup, [
+      [-1.18, 1.45, -0.58],
+      [-1.18, 3.25, -0.58],
+      [ 1.18, 3.25, -0.58],
+      [ 1.18, 1.45, -0.58]
+    ], 0.016, 0xa855f7, 0.62);
+
+    this.addPulse(flowGroup, flywheelPath.curve, 0xff5722, 0.064, 0.32, 0.0);
+    this.addPulse(flowGroup, flywheelPath.curve, 0x38bdf8, 0.058, 0.32, 0.33);
+    this.addPulse(flowGroup, flywheelPath.curve, 0xf59e0b, 0.058, 0.32, 0.66);
+    this.addPulse(flowGroup, globalPath.curve,   0xa855f7, 0.058, 0.26, 0.20);
+    this.addPulse(flowGroup, globalPath.curve,   0x22c55e, 0.058, 0.26, 0.70);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.22, 0.0);
+    this.desiredTheta = 0.56;
+    this.desiredPhi = 1.10;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.38;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.45, ay, az);
+    const presets = {
+      core:          {theta: 0.36, phi: 1.10, zoom: 1.26},
+      toys_hobby:    {theta: 0.28, phi: 1.14, zoom: 1.56},
+      digital_games: {theta: -0.28, phi: 1.14, zoom: 1.56},
+      visual_music:  {theta: 0.44, phi: 1.02, zoom: 1.54},
+      amusement:     {theta: 0.62, phi: 1.04, zoom: 1.46},
+      ip_global:     {theta: -0.52, phi: 1.08, zoom: 1.32},
+      leadership:    {theta: -0.44, phi: 1.04, zoom: 1.32}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.10, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['toys_hobby','digital_games','visual_music'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.x = this.explode * (item.dx || 0);
+      item.group.position.y = this.explode * (item.dy || 0);
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.5 ? 0.92 : 0.38;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.88);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const rot of this.rotors) {
+        rot.mesh.rotation[rot.axis] += dt * this.state.speed * rot.rate;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="万代南梦宫 IP 内容生态关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#FF5722';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#FF5722';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('bandai_namco_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#FF5722';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '玩具模型' || r.type === '数字游戏') return r.source === cid ? '内容/产能输出 →' : '← 核心内容供给';
+    if (r.type === '影像音乐' || r.type === '线下娱乐') return r.source === cid ? 'IP 赋能/体验 →' : '← 影视与线下触点';
+    if (r.type === '旗舰 IP' || r.type === '全球联盟') return r.source === cid ? 'IP/战略加持 →' : '← 全球化与超级 IP';
+    if (r.type === '核心战略') return r.source === cid ? '三轴协同 →' : '← 集团中枢';
+    return '高管与治理';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'toys_hobby',    matches:['toys_hobby'],                  label:'第 1/4 步 · 玩具模型与静冈制造', desc:'FY26 ¥673.9B (8连冠) · Gunpla 8.41亿盒 · TCG 54国'},
+  {gid:'digital_games', matches:['digital_games','visual_music'],label:'第 2/4 步 · 数字游戏与影像音乐', desc:'黑夜君临 500万套 · SD高达永恒 · 日升 GQuuuuuuX'},
+  {gid:'ip_global',     matches:['ip_global','amusement','core'],label:'第 3/4 步 · 超级 IP 与全球联盟', desc:'高达 >¥250B · 索尼战略入股 ~2.5% · Cross Store'},
+  {gid:'leadership',    matches:['leadership'],                  label:'第 4/4 步 · 2026 核心管理层',    desc:'浅古有寿 CEO × 桃井信彦 CW360 × 辻隆 CFO'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '万代南梦宫生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一套 IP 轴战略，串联高达 ¥250B+、玩具模型、3A 游戏与 ¥1.35T 内容帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看玩具模型、数字游戏、影像音乐、超级 IP 或 2026 管理层`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D IP 内容矩阵中定位对应层级，并查看核心事业体、超级 IP 与财务指标。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2026 &amp; H1 FY27 核心财报速览</div>
+      <h2>一图看懂万代南梦宫内容帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">FY26 合并营收</span><span class="kpi-val">¥1,348<small>B</small></span><span class="kpi-sub">同比 +8.6% 历史新高</span></div>
+        <div class="kpi-item"><span class="kpi-label">FY26 营业利润</span><span class="kpi-val">¥189.5<small>B</small></span><span class="kpi-sub">净利 ¥140.6B · ROE 17%</span></div>
+        <div class="kpi-item"><span class="kpi-label">H1 FY27 营收</span><span class="kpi-val">¥728.5<small>B</small></span><span class="kpi-sub">同比 +13.1% · OP +27.3%</span></div>
+        <div class="kpi-item"><span class="kpi-label">高达 FY26 营收</span><span class="kpi-val">&gt;¥250<small>B</small></span><span class="kpi-sub">同比 +¥100B 首破纪录</span></div>
+      </div>
+      <button type="button" class="mix-card mix-card-link spotlight-card" data-open-report="1" aria-label="展开万代南梦宫 FY2026 & H1 FY27 财务全景表">
+        <div class="mix-header">
+          <strong>钱从哪来？FY26 四大内容营收结构</strong>
+          <span>合并 ¥1,348.2B<em class="mix-report-cue">财报详情 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:47.9%;background:#F59E0B" title="玩具与模型 47.9%"></div>
+          <div class="mix-seg" style="width:33.2%;background:#38BDF8" title="数字游戏 33.2%"></div>
+          <div class="mix-seg" style="width:10.6%;background:#22C55E" title="线下娱乐 10.6%"></div>
+          <div class="mix-seg" style="width:6.6%;background:#A855F7" title="影像与音乐 6.6%"></div>
+          <div class="mix-seg" style="width:1.7%;background:#8E8E93" title="其他 1.7%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>玩具与模型</span><span class="mix-legend-val">¥673.9B (48%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>数字游戏</span><span class="mix-legend-val">¥476.5B (33%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#22C55E"></i>线下娱乐</span><span class="mix-legend-val">¥152.7B (11%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>影像音乐</span><span class="mix-legend-val">¥95.5B (6.6%)</span></div>
+        </div>
+      </button>
+      <div class="detail-section-label">🧭 按顺序拆解万代南梦宫 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="toys_hobby" style="--p-color:#F59E0B">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>玩具模型 · 怎么实体化变现？</strong><span>高达 8.41 亿盒 + 静冈新厂 BHCPDII + 航海王/高达全球 TCG</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="digital_games" style="--p-color:#38BDF8">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>数字与影像 · 怎么点燃内容热度？</strong><span>FromSoftware 黑夜君临 + SD 高达永恒 + 日升 GQuuuuuuX</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="ip_global" style="--p-color:#F43F5E">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>超级 IP 与联盟 · 卖给全球谁？</strong><span>高达 >¥250B · 龙珠/航海王 · 索尼战略入股 ~2.5%</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="leadership" style="--p-color:#60A5FA">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>2026 管理层与治理 · 谁掌舵？</strong><span>浅古有寿 CEO × 桃井信彦 CW360 × 辻隆 CFO × 藤田典子</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 7832.T、6758.T、9468.T、4816.T）或关键词（如 高达、艾尔登、索尼、浅古有寿）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与分层展开控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视展柜外壳</span></label>
+      <label>内容分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>飞轮流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '矩阵闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选内容业务层级或生态热点，查看玩具模型、数字游戏、影像音乐与全球 IP 联盟';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '矩阵闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openFinancialReport() {
+  showDialog(`<article class="profile">
+    <div class="eyebrow">FINANCIAL OVERVIEW · TSE: 7832</div>
+    <h1>万代南梦宫控股 FY2026 &amp; H1 FY2027 财务全景</h1>
+    <p>FY2026（截至 2026 年 3 月 31 日）作为新中期经营计划元年，集团合并营收与全部利润指标均创历史新高；截至 2026 年 9 月 30 日的 H1 FY2027 延续高景气，营业利润同比大增 27.3%。</p>
+    <div class="stat-grid">
+      <div class="stat-card"><span>FY26 合并营收</span><strong>¥1,348.2B</strong><small>同比 +8.6% (FY25 ¥1,241.5B)</small></div>
+      <div class="stat-card"><span>FY26 营业利润 / 净利</span><strong>¥189.5B / ¥140.6B</strong><small>OPM 14.1% · ROE 17.0%</small></div>
+      <div class="stat-card"><span>H1 FY27 营收 / 利润</span><strong>¥728.5B / ¥134.3B</strong><small>营收 +13.1% · 营业利润 +27.3%</small></div>
+      <div class="stat-card"><span>财务健康度与回报</span><strong>D/E 0.00x</strong><small>派息率 51.0% · 权益比率 72.3%</small></div>
+    </div>
+    <section>
+      <h2>FY2026 四大内容业务板块明细（分部口径）</h2>
+      <table>
+        <thead><tr><th>业务板块</th><th>FY26 营收</th><th>FY26 营业利润</th><th>利润率 / 亮点</th></tr></thead>
+        <tbody>
+          <tr><td>玩具与模型 (Toys &amp; Hobby)</td><td>¥673.9B</td><td>¥126.9B</td><td>18.8% · 连续 8 年新高；H1 FY27 利润 ¥101.1B (+55.4%)</td></tr>
+          <tr><td>数字业务 (Digital)</td><td>¥476.5B</td><td>¥56.6B</td><td>11.9% · 黑夜君临 500 万套 + SD 高达永恒爆款</td></tr>
+          <tr><td>线下娱乐 (Amusement)</td><td>¥152.7B</td><td>¥10.1B</td><td>6.6% · 连续 4 年新高；日本既存店同店 107.0%</td></tr>
+          <tr><td>影像与音乐 (Visual &amp; Music)</td><td>¥95.5B</td><td>¥12.1B</td><td>12.7% · 高达 GQuuuuuuX &amp; 哈萨维剧场版热映</td></tr>
+          <tr><td>其他及集团抵销</td><td>-¥50.6B</td><td>-¥16.4B</td><td>含其他事业 ¥38.9B 及内部抵销 -¥89.5B</td></tr>
+          <tr><td>合并合计 (Consolidated)</td><td>¥1,348.2B</td><td>¥189.5B</td><td>经常利润 ¥201.9B · 归母净利 ¥140.6B</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>中期经营计划核心财务锚点</h2>
+      <ul>
+        <li><strong>规模与盈利目标</strong>：合并营收 ¥1,450.0B、合并营业利润 ¥200.0B。</li>
+        <li><strong>全球化目标</strong>：按终端销售区域口径，海外营收占比提升至 50% 以上（日本 FY27 预测 ¥1,051.5B，美洲 FY27 预测跳增至 ¥156.5B）。</li>
+        <li><strong>股东回报</strong>：FY26 全年分红 ¥73/股，叠加库藏股回购实现 51.0% 总派息率，并于 2026 年 4 月底注销 500 万股库藏股。</li>
+      </ul>
+    </section>
+  </article>`);
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '集团核心事业体 / 超级 IP / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在万代南梦宫 IP 内容生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表 IP、产品线或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>万代南梦宫生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new BandaiContentScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('bandai_namco_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+  if (e.target.closest('[data-open-report]')) { openFinancialReport(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

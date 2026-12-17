@@ -1,0 +1,3632 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>COREWEAVE ATLAS · CoreWeave (CRWV) $132.5B 算力帝国与 $47.5B 债务杠杆全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — COREWEAVE ELECTRIC INDIGO & VERA RUBIN EDITION
+   Obsidian Dark & Alabaster Light · Electric Indigo + Vera Rubin Emerald + Power Cyan + Debt Rose ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #080A10;
+  --bg-elevated: #10141E;
+  --bg-card: rgba(18, 23, 35, 0.88);
+  --bg-card-solid: #131824;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(10, 14, 24, 0.84);
+  --bg-canvas: #080A10;
+
+  --fg: #F5F7FA;
+  --fg-secondary: #C5CBD8;
+  --fg-muted: #8B95A8;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(99, 102, 241, 0.54);
+
+  --accent: #6366F1;
+  --accent-2: #10B981;
+  --accent-3: #06B6D4;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(99, 102, 241, 0.16);
+  --accent-tint-hover: rgba(99, 102, 241, 0.25);
+
+  --spotlight-color: rgba(99, 102, 241, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #080A10;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F4F6FA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 14, 26, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-canvas: #EBF0F7;
+
+  --fg: #141923;
+  --fg-secondary: #485163;
+  --fg-muted: #687387;
+
+  --border: rgba(9, 14, 26, 0.09);
+  --border-strong: rgba(9, 14, 26, 0.17);
+  --border-glow: rgba(0, 111, 207, 0.38);
+
+  --accent: #4F46E5;
+  --accent-2: #059669;
+  --accent-3: #059669;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(0, 111, 207, 0.10);
+  --accent-tint-hover: rgba(0, 111, 207, 0.16);
+
+  --spotlight-color: rgba(0, 111, 207, 0.12);
+  --grid-dot: rgba(9, 14, 26, 0.09);
+  --grid-line: rgba(9, 14, 26, 0.045);
+  --svg-stroke-bg: #F4F6FA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 14, 26, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 14, 26, 0.10), 0 1px 2px rgba(9, 14, 26, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 14, 26, 0.18), 0 2px 6px rgba(9, 14, 26, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(99, 102, 241, 0.50);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(38, 153, 251, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(0, 111, 207, 0.22), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #004E9A 0%, #006FCF 52%, #38BDF8 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(38, 153, 251, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.40);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(38, 153, 251, 0.25);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(38, 153, 251, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 240px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(38, 153, 251, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (COREWEAVE VERA RUBIN AI CLOUD CORE CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(38, 153, 251, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(38, 153, 251, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(38, 153, 251, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(38, 153, 251, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-3); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-3);
+  box-shadow: 0 0 8px var(--accent-3);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(38, 153, 251, 0.45);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-3); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 8px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-3); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile th, .profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+.profile th { background: var(--bg-subtle); color: var(--fg); font-weight: 700; font-size: 12px; }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 150px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+        <rect x="9" y="9" width="6" height="6"/>
+        <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+        <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+        <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+        <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">COREWEAVE ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · CRWV 算力帝国：$132.5B 订单与 $47.5B 债务杠杆</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">引擎拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找 Vera Rubin、OpenAI、Meta、DDTL 或 Intrator" aria-label="搜索产品、客户、债务工具或管理层">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 CoreWeave Vera Rubin 算力核心三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / AI CLOUD CORE</span>
+      <span id="configuration-label" class="pane-badge">Q3 $3.66B · 积压 $132.5B</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">全景视角</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 CoreWeave“Vera Rubin 算力核 × $47.5B 融资架构”三维模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选算力核层级或生态热点，查看 Vera Rubin、Meta/OpenAI 大单、4.6GW 电力与 $47.5B 债务</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / PURPOSE-BUILT AI CLOUD &amp; GPU FINANCING NETWORK</div>
+      <h1 id="network-title">$132.5B 订单狂飙与 $47.5B 杠杆博弈：透视最大独立 AI 云 CoreWeave</h1>
+      <p id="network-subtitle">Q3 营收 $3.66B (+168%) × 首发 Vera Rubin NVL72 × 4.6GW 签约电力 × 2027 年 $11B 到期债墙</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="生态连接详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态板块</label>
+      <label><input id="relation-edges" type="checkbox" checked>业务连接</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>COREWEAVE ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+/* =========================================================
+   1. GROUNDED COREWEAVE, INC. (NASDAQ: CRWV) DATA
+      FY2025 Audited + Q3 2026 (Nov 10, 2026) + Dec 2026 Events
+      (7 Groups, 14 Topics, 26 Entities, 28 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'crwv_core',     name:'集团本体与财务引擎',     color:'#6366F1', topics:['crwv_hypergrowth','forge_platform'],    anchor:[ 0.00, 2.20,  0.42], hotspotOffset:[  16, -138], view:'front'},
+  {id:'gpu_tech',      name:'NVDA 集群与技术护城河',  color:'#10B981', topics:['vera_rubin_gb300','platinum_ecosystem'],anchor:[-0.78, 2.52,  0.34], hotspotOffset:[-118,  -78], view:'front'},
+  {id:'mega_clients',  name:'超级大客户与生态绑定',   color:'#06B6D4', topics:['hyperscaler_labs','nvidia_enterprise'], anchor:[ 0.78, 2.52,  0.34], hotspotOffset:[ 118,  -76], view:'front'},
+  {id:'power_dc',      name:'4.6GW 电力与机房底座',   color:'#F59E0B', topics:['power_scaling','landlord_campuses'],    anchor:[ 0.00, 1.38,  0.46], hotspotOffset:[  68,  112], view:'front'},
+  {id:'debt_capital',  name:'$47.5B 债务墙与融资',    color:'#F43F5E', topics:['gpu_debt_stack','maturity_ndq100'],     anchor:[-0.88, 1.65, -0.35], hotspotOffset:[-118,   74], view:'rear'},
+  {id:'rivals_market', name:'Neocloud 与云巨头竞争',  color:'#A855F7', topics:['neocloud_peers','big3_clouds'],         anchor:[ 0.88, 1.75,  0.18], hotspotOffset:[ 118,   28], view:'front'},
+  {id:'leadership',    name:'2026 创始核心与高管',    color:'#38BDF8', topics:['founders_trio','finance_legal'],        anchor:[ 0.00, 3.60,  0.15], hotspotOffset:[ -74, -148], view:'front'}
+];
+
+const TOPICS = {
+  crwv_hypergrowth: {
+    id:'crwv_hypergrowth', group:'crwv_core', name:'$132.5B 积压订单与 168% 爆发增速',
+    characteristic:'FY2025 营收 $5.13B（+168%）；Q3 2026 营收 $3.66B（+168.2%）、调后 EBITDA $2.26B（61.6% 利润率）、调后营利 $379M，但受 $846M 净利息拖累 GAAP 净亏 $709M；上调 FY26 营收指引至 $13.0–$13.3B。',
+    labels:[
+      {text:'Q3 $3.66B (+168%) · 积压 $132.5B', point:[0.0, 2.65, 0.56]},
+      {text:'FY26E $13.0–$13.3B · CapEx $38B', point:[0.0, 1.90, 0.56]}
+    ]
+  },
+  forge_platform: {
+    id:'forge_platform', group:'crwv_core', name:'CoreWeave Forge 软件栈与预付款飞轮',
+    characteristic:'98% 营收来自不可取消的承诺制算力合同（预计未来 3 个月收回约 $9B 客户预付款）；Q3 2026 发布 CoreWeave Forge 全栈 AI 开发环境，打通训练、推理、评估与 Agent 开发工作流。',
+    labels:[
+      {text:'98% 锁量合同 · $9B 预付款', point:[0.0, 2.25, 0.48]}
+    ]
+  },
+  vera_rubin_gb300: {
+    id:'vera_rubin_gb300', group:'gpu_tech', name:'全球首发 Vera Rubin NVL72 与 GB300 纪录',
+    characteristic:'率先上线多机柜 NVIDIA Vera Rubin NVL72 生产集群（为 Cognition 实现较 GB200 高 4.8× 的 Token 吞吐量），并凭 GB300 NVL72 刷新 MLPerf Inference v6.1 云端最高吞吐纪录，支持 NVIDIA Vera CPU。',
+    labels:[
+      {text:'Vera Rubin 4.8x 吞吐 · GB300 纪录', point:[-0.75, 2.75, 0.42]}
+    ]
+  },
+  platinum_ecosystem: {
+    id:'platinum_ecosystem', group:'gpu_tech', name:'蝉联 3 次白金 ClusterMAX™ 与伙伴生态',
+    characteristic:'全球唯一连续三次斩获 SemiAnalysis Platinum ClusterMAX™ 白金评级的 AI 云厂商；推出 Physical AI 现场工程团队与 CoreWeave Partner Network（集成 Grafana、CrowdStrike、VAST Data 与 Solidigm）。',
+    labels:[
+      {text:'3 连白金 ClusterMAX™ · 伙伴生态', point:[-0.75, 2.25, 0.42]}
+    ]
+  },
+  hyperscaler_labs: {
+    id:'hyperscaler_labs', group:'mega_clients', name:'Meta $35B+、OpenAI $22.4B 与微软去集中化',
+    characteristic:'微软曾占 2025 营收 67%，Q2 26 降至 36%（OpenAI 26%、Meta 10%），Q3 前两大客户降至 30% 与 24%；手握 Meta 两笔合计 ~$35.2B（含 Vera Rubin）与 OpenAI 高达 $22.4B 超长周期大单。',
+    labels:[
+      {text:'Meta $35B+ · OpenAI $22.4B', point:[0.78, 2.75, 0.42]}
+    ]
+  },
+  nvidia_enterprise: {
+    id:'nvidia_enterprise', group:'mega_clients', name:'NVIDIA $6.3B 兜底/$2B 入股与军工/AI 原生',
+    characteristic:'NVIDIA 不仅签下 $6.3B 初始订单并承诺兜底至 2032 年 4 月的剩余闲置算力，更于 2026 年 1 月斥资 $2.0B 入股；Jane Street 4 月入股 $1.0B；拓展 DARPA、Leidos、Canva、Wayve 与 Perplexity。',
+    labels:[
+      {text:'NVDA 兜底至 2032 + $2B 入股', point:[0.78, 2.25, 0.42]}
+    ]
+  },
+  power_scaling: {
+    id:'power_scaling', group:'power_dc', name:'上线电力翻倍至 1.7GW+ 与 4.6GW 签约池',
+    characteristic:'2026 年前 9 个月上线电力翻倍至超 1.7 GW（2026 年底冲刺 >1.85 GW）；总签约电力突破 4.6 GW（自 2024 末增长超 3 倍），其中国际签约电力超 1.3 GW（覆盖印度、印尼与西班牙）。',
+    labels:[
+      {text:'上线 1.7GW+ · 签约 4.6GW+', point:[0.42, 1.48, 0.52]}
+    ]
+  },
+  landlord_campuses: {
+    id:'landlord_campuses', group:'power_dc', name:'Core Scientific / Applied Digital / Galaxy 三大基地',
+    characteristic:'2025 年 10 月 Core Scientific 股东否决全股票收购案后，CoreWeave 继续轻资产租赁模式：Denton（Core Scientific）、Polaris Forge 1（Applied Digital）与 Helios（Galaxy）三大园区合计 1.2 GW、租金约 $11B。',
+    labels:[
+      {text:'三大租用基地 1.2GW · 租金 $11B', point:[-0.42, 1.32, 0.52]}
+    ]
+  },
+  gpu_debt_stack: {
+    id:'gpu_debt_stack', group:'debt_capital', name:'$47.5B 债务结构：DDTL GPU 贷 + 可转债 + 高息债',
+    characteristic:'截至 2026 年 9 月 30 日总债务本金 $47.5B（$42.2B 有追索权/$5.4B 无追索权）：GPU 抵押贷款 DDTL $17.6B（7%–15%，12 月再签 $4.35B 新贷）、可转债 $10.8B、高息无担保债 $10.0B（8.5%–9.75%）及 OEM 融资 $7.7B。',
+    labels:[
+      {text:'总债务 $47.5B · Q4 息 $1.1B', point:[-0.85, 1.85, -0.35]}
+    ]
+  },
+  maturity_ndq100: {
+    id:'maturity_ndq100', group:'debt_capital', name:'2027 $11B 债墙、CDS 警报与 12 月调出纳指 100',
+    characteristic:'Q4 2026 净利息指引升至 $1.05B–$1.15B，2027 年面临 $11.0B 到期债务考验；2026 年 12 月启动股权增发与 3,500 万股 ATM 计划，12 月 11 日纳斯达克宣布其将于 12 月 21 日调出纳指 100 指数引发股价承压。',
+    labels:[
+      {text:'2027 到期 $11B · 12月调出 NDX', point:[-0.85, 1.35, -0.35]}
+    ]
+  },
+  neocloud_peers: {
+    id:'neocloud_peers', group:'rivals_market', name:'Neocloud 阵营：Nebius / Lambda / Crusoe',
+    characteristic:'CoreWeave 是全球规模最大的上市纯 AI 云；对手 Nebius（年化 AI 云达 $3B，H100 报价 $4.50/小时）、Lambda（$4.59/小时）与 Crusoe（估值 ~$30.9B、签约 6GW+）紧追不舍，定价竞争与算力折旧成核心博弈。',
+    labels:[
+      {text:'Nebius $3B ARR · Crusoe 6GW+', point:[0.85, 1.95, 0.22]}
+    ]
+  },
+  big3_clouds: {
+    id:'big3_clouds', group:'rivals_market', name:'与 AWS / Azure / Google Cloud / Oracle 的竞合',
+    characteristic:'传统三大云巨头（AWS 28%、Azure 21%、GCP 14%）与 Oracle 既是 CoreWeave 的算力租户（如微软），也是长期自研芯片（Trainium/TPU）与大集群的直接竞争者，CoreWeave 凭极致 NVIDIA 首发速度与零出流量费立足。',
+    labels:[
+      {text:'首发速度 + 零出流量费 vs 三大云', point:[0.85, 1.48, 0.22]}
+    ]
+  },
+  founders_trio: {
+    id:'founders_trio', group:'leadership', name:'商品期货老兵铁三角：Intrator / Venturo / McBee',
+    characteristic:'三位联合创始人均出身天然气与电力对冲基金（Hudson Ridge / Windy Bay）：CEO Michael Intrator、CSO Brian Venturo 与 CDO Brannin McBee 从以太坊挖矿成功转型全球最大 AI 算力商，深谙能源与金融杠杆。',
+    labels:[
+      {text:'Intrator · Venturo · McBee', point:[0.0, 3.68, 0.20]}
+    ]
+  },
+  finance_legal: {
+    id:'finance_legal', group:'leadership', name:'前 Google Cloud 财务高管 Nitin Agrawal 掌舵资本',
+    characteristic:'CFO Nitin Agrawal（2024 年 3 月加盟，前 Google Cloud 财务副总裁）负责统筹 $37B–$39B 年资本开支、DDTL 5.5 短期合同融资创新与 $4.2B 可转债发行，联手总法律顾问 Kristen McVeety 把控复杂合规。',
+    labels:[
+      {text:'CFO Agrawal (前 Google Cloud)', point:[0.0, 3.25, 0.20]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // Group 1: crwv_core (3)
+  {id:'crwv_inc', abbr:'CRWV', name:'CoreWeave, Inc. (集团本体)', groupId:'crwv_core', topics:['crwv_hypergrowth','forge_platform'], hq:'美国新泽西州利文斯顿', ticker:'NASDAQ: CRWV', exchange:'NASDAQ',
+   one:'全球规模最大的独立 AI 专用云（Neocloud），以史上最快云增速与超高金融杠杆扩张算力版图。',
+   metric:'FY25 $5.13B (+168%) · Q3 26 $3.66B (+168%) · FY26E $13.0–$13.3B · Q3 净亏 $709M',
+   route:'凭借 98% 承诺制合同与 61.6% 调后 EBITDA 利润率高速兑现积压订单，但 $37B–$39B 巨额资本开支与飙升利息使其深陷“高增长 vs 高杠杆”估值博弈。',
+   capabilityLabels:['最大独立AI云','168%增速','高杠杆扩张'],
+   products:['Q3 2026 营收 $3,661M，调后营利 $379M，调后 EBITDA $2,256M','FY2026 指引上调至营收 $13.0B–$13.3B（年底年化冲刺 $20B–$21B）','9M 2026 经营现金流 $5.6B vs 资本开支 $23.6B']},
+  {id:'backlog_132b', abbr:'RPO', name:'$132.5B 积压订单与 $9B 预付款', groupId:'crwv_core', topics:['crwv_hypergrowth','forge_platform'], hq:'长期锁定算力合同池', ticker:'', exchange:'',
+   one:'短短 9 个月从 $66.8B 翻倍至 $132.5B 的史诗级在手订单，构成 CoreWeave 最核心的看多逻辑。',
+   metric:'Q3 26 Backlog $132.5B (YE25 $66.8B) · 98% 承诺合同 · 预计 3 个月收 $9B 预付款',
+   route:'合同需待电力与 GPU 集群上线交付后方可确认收入，但客户预付款与定金（未来 3 个月约 $9B）为数据中心建设提供了关键无息现金流。',
+   capabilityLabels:['$132.5B积压','98%锁量','预付款造血'],
+   products:['2025 年底积压 $66.8B（含 RPO $60.7B）→ Q3 2026 飙升至 $132.5B','锁定至 2031–2032 年的超长周期 AI 实验室与巨头合约','高客户集中度带来单一巨头履约与续约定价依赖']},
+  {id:'forge_software', abbr:'FORG', name:'CoreWeave Forge 与 AI 全栈软件', groupId:'crwv_core', topics:['forge_platform'], hq:'云原生调度与开发平台', ticker:'', exchange:'',
+   one:'摆脱“纯 GPU 包租公”标签的软件护城河：Q3 2026 推出 Forge 一体化 AI 训练/推理/Agent 平台。',
+   metric:'整合训练/推理/评估/Agent 开发 · 推出 Physical AI 现场工程团队',
+   route:'在底层裸金属 Kubernetes（SUNK）与 Mission Control 运维监控之上叠加 Forge 软件层，提升企业客户黏性与单位算力毛利。',
+   capabilityLabels:['Forge平台','软件溢价','Agent工作流'],
+   products:['CoreWeave Forge：面向企业级 AI 构建者的一站式开发与评测环境','Physical AI Field Engineering：驻场工程师将客户专有数据转化为生产 AI','底层零出流量费架构显著降低多云迁移与数据调度成本']},
+
+  // Group 2: gpu_tech (4)
+  {id:'vera_rubin_nvl72', abbr:'RUBN', name:'NVIDIA Vera Rubin NVL72 全球首发集群', groupId:'gpu_tech', topics:['vera_rubin_gb300'], hq:'新一代液冷 AI 超级集群', ticker:'', exchange:'',
+   one:'抢在传统云巨头前率先上线多机柜 Vera Rubin NVL72 生产集群，实现代际算力吞吐碾压。',
+   metric:'Cognition 生产实测吞吐较 GB200 提升 4.8× · 率先支持 NVIDIA Vera CPU',
+   route:'凭借与 NVIDIA 深度协同，CoreWeave 持续保持每一代旗舰 GPU（H100 → GB200 → GB300 → Vera Rubin）的行业最快商用交付速度。',
+   capabilityLabels:['首发Vera Rubin','4.8x吞吐','Vera CPU'],
+   products:['多机柜 Vera Rubin NVL72 正式投入 Cognition 生产环境','支持专为 AI Agent 设计的 NVIDIA Vera CPU 应对后训练浪潮','2026 年 4 月斩获 Meta 含 Vera Rubin 的 $21B 超级订单']},
+  {id:'gb300_mlperf', abbr:'GB300', name:'GB300 NVL72 与 MLPerf v6.1 纪录', groupId:'gpu_tech', topics:['vera_rubin_gb300'], hq:'Blackwell Ultra 推理主力', ticker:'', exchange:'',
+   one:'使用 NVIDIA GB300 NVL72 机柜创下 MLPerf Inference v6.1 云服务商最高服务器吞吐纪录。',
+   metric:'MLPerf v6.1 云端吞吐第一 · H100 标价 $8.07/GPU-hr (溢价定位)',
+   route:'在推理与大规模训练双赛道展现极致集群效率，支撑其在大集群高端市场的显著定价溢价（高于 Nebius/Lambda 按需报价）。',
+   capabilityLabels:['MLPerf第一','GB300主力','高端溢价'],
+   products:['NVIDIA GB300 NVL72 创下 MLPerf Inference v6.1 最高吞吐纪录','100% NVIDIA 纯血 GPU 算力底座（据 10-Q 披露）','大规模 InfiniBand 无损互联专为万卡级前沿模型训练优化']},
+  {id:'clustermax_platinum', abbr:'PLAT', name:'SemiAnalysis 三连白金 ClusterMAX™', groupId:'gpu_tech', topics:['platinum_ecosystem'], hq:'权威第三方算力质量认证', ticker:'', exchange:'',
+   one:'全球唯一连续三次荣获 SemiAnalysis Platinum ClusterMAX™ 白金评级的云厂商，确立工程金标准。',
+   metric:'唯一连续 3 次白金评级 · 领先绝大多数传统云与 Neocloud',
+   route:'在集群稳定性、有效训练时间（Goodput）、故障自愈与调度效率上获得行业顶级背书，成为 AI 实验室选型的核心信任状。',
+   capabilityLabels:['三连白金','工程金标准','高Goodput'],
+   products:['SemiAnalysis ClusterMAX 1.0 / 2.0 / 3.0 连续三次白金评级','自动化节点健康巡检与秒级故障替换显著降低训练中断损失','吸引顶级量化基金（Jane Street）与前沿模型实验室入驻']},
+  {id:'partner_network', abbr:'PART', name:'CoreWeave Partner Network & Solidigm', groupId:'gpu_tech', topics:['platinum_ecosystem'], hq:'存储、安全与可观测性生态', ticker:'', exchange:'',
+   one:'构建生产级验证的企业 AI 生态圈，联手 Solidigm 锁定多年企业级 SSD 优先供应。',
+   metric:'伙伴含 Grafana / CrowdStrike / VAST Data · Solidigm 多年 SSD 协议',
+   route:'通过整合一线安全、可观测性与高性能存储软件，补齐独立 AI 云在企业级运维与合规工具链上的短板。',
+   capabilityLabels:['伙伴网络','Solidigm存储','安全可观测'],
+   products:['CoreWeave Partner Network：集成 Grafana Labs、CrowdStrike、VAST Data','与 Solidigm 签署多年协议锁定高密度企业级 SSD 优先供货权','降低企业将核心生产数据迁移至 CoreWeave 云的合规门槛']},
+
+  // Group 3: mega_clients (5)
+  {id:'meta_35b', abbr:'META', name:'Meta Platforms (~$35.2B 双大单)', groupId:'mega_clients', topics:['hyperscaler_labs'], hq:'美国加州门洛帕克', ticker:'NASDAQ: META', exchange:'NASDAQ',
+   one:'CoreWeave 订单爆发的最大推手：2025–2026 连签 $14.2B 与 $21B 两笔超级合约，锁定至 2032 年！',
+   metric:'2025.09 签 $14.2B + 2026.04 签 $21B (含 Vera Rubin) · Q2 26 占营收 10%',
+   route:'Meta 不仅贡献庞大积压订单，其优质信用背书还助力 CoreWeave 筹划利率仅约 7.5%（约为高息债一半）的 Meta 合约抵押贷款。',
+   capabilityLabels:['$35.2B大单','锁定至2032','低息融资背书'],
+   products:['2025 年 9 月首签约 $14.2B 合约（至 2031 年 12 月）','2026 年 4 月加码约 $21.0B 合约（含 Vera Rubin，至 2032 年 12 月）','成为推动 CoreWeave 客户结构去微软化的核心支柱']},
+  {id:'openai_22b', abbr:'OAI', name:'OpenAI (高达 $22.4B 战略大单)', groupId:'mega_clients', topics:['hyperscaler_labs'], hq:'美国加州旧金山', ticker:'', exchange:'',
+   one:'2025 年三度加单累计高达 $22.4B（至 2031 年 5 月），Q2 2026 已跃居 CoreWeave 第二大营收来源（26%）。',
+   metric:'累计订单高达 $22.4B (至 2031.05) · Q2 26 占营收 26% · Q3 持续扩单',
+   route:'OpenAI 绕开单一云绑定直接向 CoreWeave 锁定海量前沿训练算力，2026 Q3 进一步扩大合作，深度绑定下一代大模型迭代。',
+   capabilityLabels:['$22.4B大单','第二大客户','Q3继续扩单'],
+   products:['2025 年 3 月、5 月、9 月连续三次扩容总计高达 $22.4B 合约','Q2 2026 贡献 26% 营收，大幅稀释对微软的单一依赖','前沿大模型后训练与推理需求持续拉动高密度集群交付']},
+  {id:'microsoft_anchor', abbr:'MSFT', name:'Microsoft (早期锚定客户 · 占比下降)', groupId:'mega_clients', topics:['hyperscaler_labs'], hq:'美国华盛顿州雷德蒙德', ticker:'NASDAQ: MSFT', exchange:'NASDAQ',
+   one:'曾占 2025 全年营收高达 67% 的头号客户，2026 年随着大单多元化占比显著降至 30%–36%。',
+   metric:'FY25 占营收 67% → Q2 26 降至 36% → Q3 前两大客户合计 54% (30%+24%)',
+   route:'微软早期为 CoreWeave 提供了信用启动引擎，当前市场核心关注点在于现有合约到期后的续约意愿与租金定价变化。',
+   capabilityLabels:['早期锚定','去集中化','续约观察'],
+   products:['FY2025 贡献 67% 合并营收，支撑早期高速起量','2026 Q2 占比健康回落至 36%，单一客户风险明显缓释','同时作为 Azure 云巨头与 CoreWeave 存在微妙的竞合关系']},
+  {id:'nvidia_backstop', abbr:'NVDA', name:'NVIDIA ($6.3B 兜底 + $2B 股权入股)', groupId:'mega_clients', topics:['nvidia_enterprise'], hq:'美国加州圣克拉拉', ticker:'NASDAQ: NVDA', exchange:'NASDAQ',
+   one:'既是独家 GPU 供应商、又是战略大股东（2026.01 再投 $2B），更提供至 2032 年的闲置算力兜底！',
+   metric:'$6.3B 初始订单 + 闲置算力兜底至 2032.04 · 2026.01 $2.0B 定增入股 ($87.20)',
+   route:'罕见的“供应商 + 股东 + 兜底买家”三重绑定：2026 年 1 月斥资 $2.0B 认购约 2,300 万股，为 CoreWeave 利用率筑起安全底线。',
+   capabilityLabels:['独家供应商','$2B入股','闲置兜底至2032'],
+   products:['$6.3B 协议约定 NVIDIA 收购 CoreWeave 无法售出的剩余算力至 2032 年 4 月','2026 年 1 月以 $87.20/股定增入股 $2.0B（约 2,300 万股）','优先配给 GB300 与 Vera Rubin 首发产能，巩固生态话语权']},
+  {id:'ai_natives_defense', abbr:'ENT', name:'Jane Street / AI 原生 / DARPA 军工客户', groupId:'mega_clients', topics:['nvidia_enterprise'], hq:'金融、AI 独角兽与美国国防', ticker:'', exchange:'',
+   one:'Jane Street 2026 年 4 月入股 $1.0B 并签云单，叠加 Canva、Cohere、Perplexity 及 DARPA/Leidos 军工突破。',
+   metric:'Jane Street $1.0B 入股 ($109/股) · 新增 Canva/Wayve/Substack · 切入 DARPA',
+   route:'2026 Q3 加速向高粘性企业、主权 AI 与国防情报领域渗透，降低纯大模型实验室的周期波动风险。',
+   capabilityLabels:['Jane Street $1B','主权与国防','AI原生独角兽'],
+   products:['Jane Street：2026 年 4 月以 $109/股战略入股 $1.0B 并签署算力协议','AI 原生与企业：Canva、Cohere、Perplexity、Cognition、Wayve、Serve Robotics','公共部门与国防：联手 Leidos 服务国防情报，获选 DARPA 生物研究 AI 云']},
+
+  // Group 4: power_dc (4)
+  {id:'power_46gw', abbr:'PWR', name:'4.6GW+ 签约电力与 1.7GW+ 上线算力', groupId:'power_dc', topics:['power_scaling'], hq:'北美与全球电力管线', ticker:'', exchange:'',
+   one:'AI 时代最稀缺的不是代码而是电力：2026 年上线电力翻倍至 1.7GW+，签约总电力飙破 4.6GW！',
+   metric:'上线电力 >1.7 GW (YE26 目标 >1.85 GW) · 总签约 >4.6 GW (2024 末仅 1.3 GW)',
+   route:'Q3 单季新增超 200 MW 上线电力与超 900 MW 签约电力，并开始自购带电土地，电力交付速度直接决定 $132.5B 订单的营收转化节奏。',
+   capabilityLabels:['上线1.7GW+','签约4.6GW+','电力即营收'],
+   products:['Active Power 从 2024 末 360 MW → 2025 末 850 MW → Q3 26 超 1.7 GW','2026 年底指引冲刺超 1.85 GW 上线电力，支撑 $20B+ 年化营收','电力交付一旦延期将触发客户赔偿条款，构成核心执行考验']},
+  {id:'core_scientific', abbr:'CORZ', name:'Core Scientific (并购告吹后的核心房东)', groupId:'power_dc', topics:['landlord_campuses'], hq:'美国德州 Denton 等矿场改造', ticker:'NASDAQ: CORZ', exchange:'NASDAQ',
+   one:'2025 年 10 月 CORZ 股东否决全股票收购案，CoreWeave 维持长租模式并主导 Denton 394MW 园区。',
+   metric:'2025.10 收购被否 · Denton 园区 394 MW (14 年供电合约) · 前期垫资抵扣租金',
+   route:'CoreWeave 预先出资改造比特币矿场（前 $1.5M/MW 转化为 50% 月租抵扣，Denton 上限 $393M），以较低长期租金锁定核心算力枢纽。',
+   capabilityLabels:['收购被否','核心房东','Denton 394MW'],
+   products:['2025 年 10 月 Core Scientific 股东否决全股票并购提议','Denton 园区已获 ERCOT 297 MW 既有负荷有条件批准','与 Applied Digital、Galaxy 三大核心租约合计约 $11B 初始租金']},
+  {id:'applied_galaxy', abbr:'APLD', name:'Applied Digital & Galaxy Digital (Helios)', groupId:'power_dc', topics:['landlord_campuses'], hq:'北达科他 Polaris / 德州 Helios', ticker:'NASDAQ: APLD / GLXY', exchange:'NASDAQ',
+   one:'Applied Digital（Polaris Forge 1）与 Galaxy（Helios 526MW IT）联手补齐 1.2GW 核心租赁园区。',
+   metric:'三大核心园区合计 1.2 GW 关键 IT 负荷 (截至 11 月已投运 645 MW)',
+   route:'Galaxy 旗下 Helios 为最大单体租赁园区（526 MW 关键 IT 负荷 / 800 MW 总电力，一期 2026 年 6 月底投运），加速支撑 2026–2027 交付。',
+   capabilityLabels:['Helios 526MW','Polaris Forge','1.2GW集群'],
+   products:['Galaxy Digital Helios：800 MW 总电力 / 526 MW 关键 IT 负荷分三期交付','Applied Digital Polaris Forge 1：2026 年 3 月两份租约转入 DDTL 4.0 架构','截至 2026 年 9 月 30 日未起租已签租约未折现租金高达 $35.5B']},
+  {id:'intl_13gw', abbr:'INTL', name:'1.3GW+ 国际电力布局 (印/印尼/西)', groupId:'power_dc', topics:['power_scaling'], hq:'印度、印度尼西亚、西班牙与欧洲', ticker:'', exchange:'',
+   one:'加速冲出北美单极电网瓶颈，2026 Q3 国际签约电力突破 1.3 GW，挺进亚欧主权 AI 市场。',
+   metric:'国际签约电力 >1.3 GW · 覆盖印度、印尼、西班牙及欧洲',
+   route:'应对美国 ERCOT 等电网并网排队难题，同时抢占欧洲（西班牙）与亚太（印度、印尼）主权 AI 数据驻留需求，分散地缘与电网风险。',
+   capabilityLabels:['海外1.3GW+','亚欧扩张','分散电网'],
+   products:['2026 Q3 国际签约电力规模突破 1.3 GW','新增印度、印度尼西亚与西班牙等高潜力算力节点','支撑欧洲欧元债融资（€2.0B 高级债）与国际客户拓展']},
+
+  // Group 5: debt_capital (4)
+  {id:'ddtl_gpu_loans', abbr:'DDTL', name:'$17.6B GPU 抵押贷款 (DDTL 1.0–5.5)', groupId:'debt_capital', topics:['gpu_debt_stack'], hq:'SPV 算力资产证券化融资', ticker:'', exchange:'',
+   one:'CoreWeave 独创的“GPU + 客户合同”SPV 延迟提款定期贷款，撑起高速扩张的核心金融杠杆。',
+   metric:'Q3 末 $17.6B (利率 7%–15%) · 8 月签 DDTL 5.5 ($2.6B) · 12 月再签 $4.35B',
+   route:'通过将 GPU 资产与客户长约装入独立 SPV 借债（仅 DDTL 4.0 的 $4.58B 无母公司追索权），2026 年 8 月推出 DDTL 5.5 首次覆盖较短期限合同。',
+   capabilityLabels:['GPU抵押贷','$17.6B+4.35B','高利率7-15%'],
+   products:['DDTL 1.0–5.5 合计 $17.64B（其中 $13.06B 附母公司追索权）','2026 年 8 月签署 $2.6B DDTL 5.5（SOFR + 550bps，有效利率 ~11%）','2026 年 12 月 11 日子公司再签 $4.347B 全新 GPU 抵押信贷额度']},
+  {id:'converts_notes', abbr:'BOND', name:'$10.8B 可转债与 $10.0B 高息无担保债', groupId:'debt_capital', topics:['gpu_debt_stack'], hq:'母公司公开债市融资', ticker:'', exchange:'',
+   one:'母公司层面发行的低息可转债（1.75%–2.875%）与高息垃圾债（8.5%–9.75%），叠加 $7.7B OEM 融资。',
+   metric:'可转债 $10.8B (9 月发 $4.2B) · 高息债 $10.0B (收益率曾冲至 15.8%) · OEM $7.7B',
+   route:'2026 年 9 月成功增发 $4.2B 2.875% 2033 年到期可转债降低票息，但 10 月高息债二级市场收益率飙升与 CDS 走阔显示债市高度警惕 AI 杠杆。',
+   capabilityLabels:['可转债$10.8B','高息债$10.0B','债市定价警惕'],
+   products:['可转债（2031–2033）：$10.79B，低票息 1.75%–2.875% 换取潜在股本稀释','五期高息高级债（含 €2.0B 欧元债）：$10.02B，票息 8.50%–9.75%','设备（OEM）与软件供应商融资 $7.66B + 循环贷 $1.2B + Magnetar 贷 $195M']},
+  {id:'maturity_wall_2027', abbr:'WALL', name:'$47.5B 总债与 2027 年 $11B 到期债墙', groupId:'debt_capital', topics:['maturity_ndq100'], hq:'利息吞噬与再融资大考', ticker:'', exchange:'',
+   one:'全公司最核心的风险警报：总债务本金 $47.5B，Q4 利息破 $10 亿，2027 年迎 $11.0B 到期洪峰！',
+   metric:'总本金 $47.5B ($42.2B 追索权) · Q4 息指引 $1.05B–$1.15B · 2027 到期 $11.0B',
+   route:'Q3 2026 净利息 $846M 远超 $207M GAAP 营利（占调后 EBITDA 的 37.5%），若 2027 年再融资成本高企或算力租金下滑，偿债现金流将承压。',
+   capabilityLabels:['2027债墙$11B','Q4息破$1B','核心风险点'],
+   products:['偿债时间表：2026 余下 $2.4B、2027 年 $11.0B、2028 年 $5.5B、2031+ $19.6B','9M 2026 新增债务 $27.0B vs 偿还 $7.6B，资本开支仍高度依赖外部输血','截至 2026 年 9 月 30 日仍全面符合所有贷款契约条款（Covenants）']},
+  {id:'equity_ndq100', abbr:'NDX', name:'股权增发、ATM 计划与 12 月调出纳指 100', groupId:'debt_capital', topics:['maturity_ndq100'], hq:'2026 年 12 月资本市场催化', ticker:'', exchange:'',
+   one:'2026 年 12 月双重冲击：股权增发稀释叠加 12 月 11 日官宣调出纳指 100，股价短线重挫 17.5%。',
+   metric:'3,500 万股 ATM 增发计划 · 12 月 21 日调出纳指 100 · 股价回调至 ~$39.55',
+   route:'公司启动首期高达 3,500 万股 A 类股 ATM 增发计划与公开增发补充股权缓冲；12 月 21 日生效的指数剔除带来短期被动资金流出压力。',
+   capabilityLabels:['调出纳指100','3500万股ATM','股权补充'],
+   products:['2026 年 12 月 11 日纳斯达克宣布 CRWV 将于 12 月 21 日开盘前调出 Nasdaq-100','12 月 4 日至 14 日股价由 $47.94 回落 17.5% 至 $39.55','A 类股 4.66 亿股 + 创始人超级投票权 B 类股 9,028 万股']},
+
+  // Group 6: rivals_market (2)
+  {id:'nebius_lambda', abbr:'NBIS', name:'Nebius (NBIS) / Lambda / Crusoe', groupId:'rivals_market', topics:['neocloud_peers'], hq:'全球 Neocloud 核心竞品', ticker:'NASDAQ: NBIS', exchange:'NASDAQ',
+   one:'新兴独立 AI 云混战升级：Nebius 季度增速 454% 达 $3B 年化，Crusoe 坐拥 6GW+ 签约电力。',
+   metric:'Nebius Q2 $582M (+454% · $3B ARR) · Crusoe 估值 $30.9B · H100 均价 $4.5',
+   route:'Lambda 与 Nebius 在中小集群与性价比按需市场（H100 ~$4.50–$4.59/hr）施压，CoreWeave 凭超大规模训练集群与白金稳定性坚守高端溢价。',
+   capabilityLabels:['Neocloud混战','价格竞争','规模领先'],
+   products:['Nebius (NBIS)：上市纯 AI 云对手，2026 年连涨两次 H100 租金至 $4.50/hr','Crusoe：能源优先路线，2026 年 9 月估值 ~$30.9B、签约电力 6 GW+','Lambda：聚焦 16–2,000 卡自助集群，传闻冲刺 2027 年 IPO']},
+  {id:'hyperscalers_rivals', abbr:'BIG3', name:'AWS / Azure / Google Cloud / Oracle', groupId:'rivals_market', topics:['big3_clouds'], hq:'传统云巨头与 OCI 竞合', ticker:'AMZN / MSFT / GOOG / ORCL', exchange:'NASDAQ / NYSE',
+   one:'手握低成本资产负债表与自研 ASIC（TPU/Trainium）的传统云巨头，既是客户也是终极对手。',
+   metric:'AWS 28% (+28%) · Azure 21% (+40%) · GCP 14% (+63%) · Oracle AI 订单狂飙',
+   route:'三大云具备 3%–5% 低成本发债优势与完整企业生态，CoreWeave 必须在 2027–2028 年前靠规模效应降息并通过 Forge 软件构筑护城河。',
+   capabilityLabels:['融资成本差','自研芯片竞争','竞合关系'],
+   products:['AWS / Google Cloud：加速推进 Trainium 与 TPU 降低对 NVIDIA 依赖','Oracle (OCI)：凭借大型 AI 合同增速领跑二线云巨头','CoreWeave 差异化武器：零出流量费 + NVIDIA 首发 + 极致集群 Goodput']},
+
+  // Group 7: leadership (4)
+  {id:'michael_intrator', abbr:'CEO', name:'Michael Intrator (联合创始人、董事长兼 CEO)', groupId:'leadership', topics:['founders_trio'], hq:'2017 创立 CoreWeave', ticker:'', exchange:'',
+   one:'前天然气对冲基金掌门人，带领 CoreWeave 从加密挖矿华丽蜕变为全球最大独立 AI 云巨头。',
+   metric:'2017 年联合创立 · 掌控 B 类超级投票权 · 打造 $132.5B 订单帝国',
+   route:'出身大宗商品能源交易背景（Hudson Ridge），将大宗商品的电力套利与资产抵押融资思维极致应用于 AI 算力基建竞赛。',
+   capabilityLabels:['创始人CEO','能源基金出身','战略豪赌'],
+   products:['2017 年 9 月起任董事长、总裁兼 CEO','主导与 NVIDIA、OpenAI、Meta 的超级长约与生态绑定','力推 CoreWeave Forge 软件与全球 4.6GW 电力布局']},
+  {id:'brian_venturo', abbr:'CSO', name:'Brian Venturo (联合创始人兼首席战略官)', groupId:'leadership', topics:['founders_trio'], hq:'前 CTO (2017–2024) / 董事', ticker:'', exchange:'',
+   one:'早期 CTO 暨底层技术架构缔造者，2024 年 3 月转任首席战略官主导技术路线与并购布局。',
+   metric:'2017–2024 任 CTO · 2024.03 转任 CSO · 曾任 Hudson Ridge 合伙人',
+   route:'从零搭建 CoreWeave 裸金属 GPU 调度架构，奠定连续三次蝉联 SemiAnalysis 白金评级的工程基因，现聚焦前沿平台战略。',
+   capabilityLabels:['技术缔造者','前CTO转CSO','架构基因'],
+   products:['主导 CoreWeave 早期从以太坊矿场向云原生 AI 算力的架构转型','深度参与 NVIDIA Vera Rubin 首发对接与软件生态布局','同为 Hudson Ridge 天然气对冲基金前合伙人']},
+  {id:'brannin_mcbee', abbr:'CDO', name:'Brannin McBee (联合创始人兼首席发展官)', groupId:'leadership', topics:['founders_trio'], hq:'电力开发与数据中心拓展', ticker:'', exchange:'',
+   one:'能源与电力交易专家，2024 年 3 月起任首席发展官，一手操盘 4.6GW 全球电力与机房签约。',
+   metric:'前电力与天然气自营交易员 · 操盘 4.6GW+ 电力管线与三大租赁园区',
+   route:'出身 Windy Bay 与 Active Power 电力能源交易体系，精准卡位美国与海外稀缺变电站与矿场改造资源，是 CoreWeave 电力扩张的关键推手。',
+   capabilityLabels:['电力操盘手','4.6GW管线','能源交易出身'],
+   products:['2017–2024 任 CSO，2024 年 3 月起任首席发展官（CDO）','主导 Core Scientific、Applied Digital 与 Galaxy 1.2GW 租赁落地','推动 2026 年海外 1.3GW 电力签约与自购带电土地拓展']},
+  {id:'nitin_agrawal', abbr:'CFO', name:'Nitin Agrawal (CFO) & Kristen McVeety (法务)', groupId:'leadership', topics:['finance_legal'], hq:'前 Google Cloud 财务副总裁', ticker:'', exchange:'',
+   one:'2024 年 3 月从 Google Cloud 空降的顶级云财务专家，统筹 $47.5B 复杂资本架构与 $38B 年开支。',
+   metric:'前 Google Cloud 财务 VP (2021–2024) · 操盘 $27B 年内发债与 $4.2B 可转债',
+   route:'面对史上最复杂的 GPU 资产证券化与 2027 年 $11B 债墙，主导创新 DDTL 5.5、Meta 合约低息融资方案与 ATM 股权工具，平衡高速扩张与流动性安全。',
+   capabilityLabels:['前GCP财务VP','资本架构师','流动性防线'],
+   products:['2021–2024 任 Google Cloud 财务副总裁，深谙超大规模云单位经济模型','2026 Q3 成功落地 $4.2B 可转债、$2.6B DDTL 5.5 与 3,500 万股 ATM 计划','与总法律顾问 Kristen McVeety 协同把控 $132.5B 巨额合同条款与合规']}
+];
+
+const ENTITY_META = {
+  crwv_inc:            {tag:'Q3 $3.66B · +168%',   stats:[{label:'Q3 26 营收 / 增速',value:'$3.66B',sub:'+168.2% YoY · EBITDA 62%'},{label:'FY26E 营收指引',value:'$13.0–13.3B',sub:'Q3 净亏 $709M (息 $846M)'}]},
+  backlog_132b:        {tag:'$132.5B 积压订单',    stats:[{label:'在手积压 Backlog',value:'$132.5B',sub:'较 YE25 $66.8B 翻倍'},{label:'锁量占比 / 预付',value:'98% / $9B',sub:'预计 3 个月收回预付款'}]},
+  forge_software:      {tag:'Forge 全栈 AI 平台',  stats:[{label:'核心发布',value:'Forge',sub:'训练/推理/评估/Agent'},{label:'增值服务',value:'Physical AI',sub:'驻场工程团队赋能企业'}]},
+  vera_rubin_nvl72:    {tag:'全球首发 · 4.8x',     stats:[{label:'Token 吞吐提升',value:'4.8×',sub:'对比 GB200 (Cognition)'},{label:'Agent CPU',value:'Vera CPU',sub:'率先支持后训练浪潮'}]},
+  gb300_mlperf:        {tag:'MLPerf v6.1 第一',    stats:[{label:'权威基准',value:'云端 #1',sub:'GB300 NVL72 推理纪录'},{label:'H100 标价',value:'$8.07/hr',sub:'大集群高端溢价定位'}]},
+  clustermax_platinum: {tag:'唯一 3 连白金评级',   stats:[{label:'SemiAnalysis',value:'3 连白金',sub:'ClusterMAX 1.0/2.0/3.0'},{label:'核心壁垒',value:'高 Goodput',sub:'集群稳定性行业标杆'}]},
+  partner_network:     {tag:'Solidigm + 安全生态', stats:[{label:'生态伙伴',value:'3 大标杆',sub:'Grafana/CrowdStrike/VAST'},{label:'存储协议',value:'Solidigm',sub:'多年企业级 SSD 优先权'}]},
+  meta_35b:            {tag:'$35.2B 双大单',       stats:[{label:'两笔合约合计',value:'~$35.2B',sub:'$14.2B + $21B (至 2032)'},{label:'融资赋能',value:'~7.5% 利率',sub:'合约背书降融资成本'}]},
+  openai_22b:          {tag:'$22.4B · 占比 26%',   stats:[{label:'累计合同上限',value:'$22.4B',sub:'锁定至 2031 年 5 月'},{label:'营收占比',value:'26%',sub:'Q2 26 第二大客户'}]},
+  microsoft_anchor:    {tag:'67% → 36% 去集中',    stats:[{label:'FY25 营收占比',value:'67%',sub:'早期信用锚定基石'},{label:'Q2 26 占比',value:'36%',sub:'客户集中度显著缓释'}]},
+  nvidia_backstop:     {tag:'兜底至 2032 + $2B',   stats:[{label:'股权定增投资',value:'$2.0B',sub:'2026.01 @ $87.20/股'},{label:'闲置算力兜底',value:'至 2032.04',sub:'$6.3B 初始协议托底'}]},
+  ai_natives_defense:  {tag:'Jane St $1B + DARPA', stats:[{label:'Jane Street',value:'$1.0B 入股',sub:'2026.04 @ $109/股'},{label:'国防与 AI 原生',value:'DARPA',sub:'联手 Leidos + Canva/Wayve'}]},
+  power_46gw:          {tag:'1.7GW 上线 / 4.6GW',  stats:[{label:'Active Power',value:'>1.7 GW',sub:'YE26 目标 >1.85 GW'},{label:'Contracted',value:'>4.6 GW',sub:'较 2024 末增长超 3 倍'}]},
+  core_scientific:     {tag:'Denton 394MW',        stats:[{label:'并购结果',value:'股东否决',sub:'2025.10 维持长租合作'},{label:'Denton 负荷',value:'394 MW',sub:'14 年供电 + $393M 抵扣'}]},
+  applied_galaxy:      {tag:'Helios 526MW IT',     stats:[{label:'三大核心园区',value:'1.2 GW',sub:'11 月已投运 645 MW'},{label:'未起租租约',value:'$35.5B',sub:'长期算力基础设施锁定'}]},
+  intl_13gw:           {tag:'海外 1.3GW+ 电力',    stats:[{label:'国际签约电力',value:'>1.3 GW',sub:'印度 / 印尼 / 西班牙'},{label:'战略意义',value:'破北美瓶颈',sub:'抢占亚欧主权 AI'}]},
+  ddtl_gpu_loans:      {tag:'DDTL $17.6B + $4.35B',stats:[{label:'Q3 末 DDTL',value:'$17.64B',sub:'有效利率 7%–15%'},{label:'12 月新增额度',value:'$4.35B',sub:'GPU 抵押贷持续扩张'}]},
+  converts_notes:      {tag:'转债 $10.8B / 债 $10B',stats:[{label:'可转债余额',value:'$10.79B',sub:'低息 1.75%–2.875%'},{label:'高息无担保债',value:'$10.02B',sub:'票息 8.5%–9.75%'}]},
+  maturity_wall_2027:  {tag:'2027 到期 $11B',      stats:[{label:'Q3 末总本金',value:'$47.5B',sub:'$42.2B 附母公司追索权'},{label:'Q4 利息指引',value:'$1.05–1.15B',sub:'2027 到期 $11.0B'}]},
+  equity_ndq100:       {tag:'12.21 调出纳指 100',  stats:[{label:'指数变动',value:'调出 NDX',sub:'2026.12.21 开盘生效'},{label:'ATM 股权额度',value:'3,500 万股',sub:'补充资本金缓冲'}]},
+  nebius_lambda:       {tag:'Nebius $3B ARR',      stats:[{label:'Nebius 增速',value:'+454%',sub:'Q2 $582M · H100 $4.5/hr'},{label:'Crusoe 电力',value:'6 GW+',sub:'2026.09 估值 ~$30.9B'}]},
+  hyperscalers_rivals: {tag:'三大云 + Oracle',     stats:[{label:'三大云份额',value:'63% 合计',sub:'AWS 28% / Azure 21% / GCP 14%'},{label:'核心差异',value:'零出流量费',sub:'NVIDIA 首发速度领先'}]},
+  michael_intrator:    {tag:'创始人 CEO',          stats:[{label:'联合创立',value:'2017 年',sub:'前 Hudson Ridge 基金'},{label:'治理结构',value:'超级投票权',sub:'B 类股掌控战略方向'}]},
+  brian_venturo:       {tag:'创始人 CSO (前 CTO)', stats:[{label:'核心贡献',value:'底层架构',sub:'2017–2024 任 CTO'},{label:'当前职务',value:'CSO',sub:'主导平台与技术战略'}]},
+  brannin_mcbee:       {tag:'创始人 CDO',          stats:[{label:'核心职责',value:'4.6GW 电力',sub:'能源交易出身操盘扩建'},{label:'代表落地',value:'1.2GW 园区',sub:'CORZ / APLD / Galaxy'}]},
+  nitin_agrawal:       {tag:'CFO (前 GCP 副总)',   stats:[{label:'履历背景',value:'Google Cloud',sub:'前 GCP 财务副总裁'},{label:'年内融资',value:'$27B 新债',sub:'统筹 $38B 资本开支'}]}
+};
+
+const RELATION_COLORS = {
+  '算力壁垒': '#10B981',
+  '超级大单': '#06B6D4',
+  '电力基建': '#F59E0B',
+  '杠杆债墙': '#F43F5E',
+  '竞争博弈': '#A855F7',
+  '创始治理': '#38BDF8'
+};
+
+const RELATIONS = [
+  {id:'r1',  source:'backlog_132b',       target:'crwv_inc',           type:'超级大单', label:'$132.5B 锁定未来营收',   detail:'98% 营收来自不可取消承诺合约，在手订单 9 个月翻倍至 $132.5B，预计 3 个月收 $9B 预付款。'},
+  {id:'r2',  source:'forge_software',     target:'crwv_inc',           type:'算力壁垒', label:'全栈 AI 软件提溢价',     detail:'CoreWeave Forge 打通训练/推理/评估/Agent 开发，叠加驻场工程团队摆脱纯硬件租赁标签。'},
+  {id:'r3',  source:'vera_rubin_nvl72',   target:'crwv_inc',           type:'算力壁垒', label:'首发 Vera Rubin 4.8x',   detail:'率先上线多机柜 NVIDIA Vera Rubin NVL72 生产集群，Cognition 实测吞吐较 GB200 提升 4.8 倍。'},
+  {id:'r4',  source:'gb300_mlperf',       target:'vera_rubin_nvl72',   type:'算力壁垒', label:'GB300 → Rubin 代际领跑', detail:'凭借 GB300 NVL72 刷新 MLPerf Inference v6.1 云端最高吞吐纪录，无缝衔接 Vera Rubin 时代。'},
+  {id:'r5',  source:'clustermax_platinum',target:'crwv_inc',           type:'算力壁垒', label:'唯一 3 连白金认证',      detail:'全球唯一连续三次获得 SemiAnalysis Platinum ClusterMAX 白金评级，树立顶级工程稳定性壁垒。'},
+  {id:'r6',  source:'partner_network',    target:'forge_software',     type:'算力壁垒', label:'Solidigm + 安全生态',    detail:'集成 Grafana、CrowdStrike、VAST Data 并与 Solidigm 签多年 SSD 优先供货协议，补齐企业运维栈。'},
+  {id:'r7',  source:'meta_35b',           target:'backlog_132b',       type:'超级大单', label:'连签 $35.2B 超级大单',   detail:'Meta 2025.09 签 $14.2B 与 2026.04 签 $21B（含 Vera Rubin），锁定至 2032 年底。'},
+  {id:'r8',  source:'openai_22b',         target:'backlog_132b',       type:'超级大单', label:'三度加单高达 $22.4B',    detail:'OpenAI 累计签单高达 $22.4B（至 2031.05），Q2 2026 贡献 26% 营收并在 Q3 持续扩单。'},
+  {id:'r9',  source:'microsoft_anchor',   target:'crwv_inc',           type:'超级大单', label:'占比由 67% 降至 36%',    detail:'微软是早期核心信用锚定客户，2026 年随着 Meta 与 OpenAI 放量，单一客户依赖显著缓释。'},
+  {id:'r10', source:'nvidia_backstop',    target:'vera_rubin_nvl72',   type:'算力壁垒', label:'独家供货 + 首发优先权',  detail:'CoreWeave 100% 采用 NVIDIA GPU，深度绑定获得每一代旗舰机柜最快商用配额。'},
+  {id:'r11', source:'nvidia_backstop',    target:'backlog_132b',       type:'超级大单', label:'$6.3B 协议兜底至 2032',  detail:'NVIDIA 承诺买断至 2032 年 4 月的剩余闲置算力，并于 2026 年 1 月斥资 $2.0B 定增入股。'},
+  {id:'r12', source:'ai_natives_defense', target:'backlog_132b',       type:'超级大单', label:'Jane St $1B + DARPA',    detail:'Jane Street 4 月入股 $1.0B 并签云单，Canva/Cohere/Perplexity 及 DARPA/Leidos 拓宽客群。'},
+  {id:'r13', source:'power_46gw',         target:'crwv_inc',           type:'电力基建', label:'1.7GW 上线驱动营收',     detail:'2026 年上线电力翻倍至 1.7GW+（年底目标 >1.85GW），电力通电节奏直接决定收入兑现速度。'},
+  {id:'r14', source:'core_scientific',    target:'power_46gw',         type:'电力基建', label:'Denton 394MW 核心租赁',  detail:'2025.10 收购被否后维持长租合作，CoreWeave 前期垫资改造矿场换取长期月租 50% 抵扣。'},
+  {id:'r15', source:'applied_galaxy',     target:'power_46gw',         type:'电力基建', label:'Helios & Polaris 供能',  detail:'Galaxy Helios（526MW IT）与 Applied Digital Polaris Forge 1 联手补齐 1.2GW 核心租赁集群。'},
+  {id:'r16', source:'intl_13gw',          target:'power_46gw',         type:'电力基建', label:'海外 1.3GW 破电网瓶颈',  detail:'拓展印度、印尼与西班牙超 1.3 GW 签约电力，绕开北美并网拥堵并抢占海外主权 AI 市场。'},
+  {id:'r17', source:'ddtl_gpu_loans',     target:'crwv_inc',           type:'杠杆债墙', label:'$17.6B+ GPU 抵押输血',   detail:'以 GPU 与客户合同抵押的 DDTL 融资支撑 $37B–$39B 年 CapEx，12 月再签 $4.35B 新额度。'},
+  {id:'r18', source:'converts_notes',     target:'crwv_inc',           type:'杠杆债墙', label:'$20.8B 公开债+转债',     detail:'9 月增发 $4.2B 低息可转债，但 $10B 高息无担保债（8.5%–9.75%）二级市场收益率曾飙破 15%。'},
+  {id:'r19', source:'ddtl_gpu_loans',     target:'maturity_wall_2027', type:'杠杆债墙', label:'2027 $11B 到期债墙',     detail:'总债务本金达 $47.5B，Q4 净利息指引突破 $1.05B–$1.15B，2027 年迎 $11.0B 集中再融资大考。'},
+  {id:'r20', source:'meta_35b',           target:'ddtl_gpu_loans',     type:'杠杆债墙', label:'大客户合约降融资利率',   detail:'以 Meta 顶级信用合约作抵押的新贷款目标全成本利率仅约 7.5%，仅为垃圾债收益率的一半。'},
+  {id:'r21', source:'equity_ndq100',      target:'maturity_wall_2027', type:'杠杆债墙', label:'增发补血 vs 调出 NDX',   detail:'推出 3,500 万股 ATM 增发计划充实股本，但 12 月 21 日调出纳指 100 引发短期股价承压。'},
+  {id:'r22', source:'nebius_lambda',      target:'gb300_mlperf',       type:'竞争博弈', label:'Neocloud 价格与规模战',  detail:'Nebius（$3B ARR，H100 $4.50/hr）与 Crusoe（6GW+）紧追，CoreWeave 凭万卡规模守高端溢价。'},
+  {id:'r23', source:'hyperscalers_rivals',target:'microsoft_anchor',   type:'竞争博弈', label:'云巨头竞合与低息优势',   detail:'AWS/Azure/GCP 兼具低成本发债与自研 ASIC 优势，长期与 CoreWeave 在大集群租约中既合作又博弈。'},
+  {id:'r24', source:'michael_intrator',   target:'crwv_inc',           type:'创始治理', label:'能源老兵掌舵超级扩张',   detail:'CEO Michael Intrator 出身天然气对冲基金，以大宗商品金融杠杆思维率领公司冲刺 $20B+ 年化。'},
+  {id:'r25', source:'brian_venturo',      target:'clustermax_platinum',type:'创始治理', label:'前 CTO 铸就白金基因',    detail:'联合创始人兼 CSO Brian Venturo 早期搭建裸金属 GPU 调度平台，确立三连白金工程壁垒。'},
+  {id:'r26', source:'brannin_mcbee',      target:'power_46gw',         type:'创始治理', label:'电力专家操盘 4.6GW',     detail:'首席发展官 Brannin McBee 凭借电力自营交易背景，一手拿下 4.6GW 电力管线与三大租用园区。'},
+  {id:'r27', source:'nitin_agrawal',      target:'ddtl_gpu_loans',     type:'创始治理', label:'前 GCP 副总操盘 $47.5B 债',detail:'CFO Nitin Agrawal 统筹年内 $27B 新增债务、$4.2B 可转债与 DDTL 5.5 融资架构创新。'},
+  {id:'r28', source:'nitin_agrawal',      target:'equity_ndq100',      type:'创始治理', label:'平衡 $38B CapEx 与股权', detail:'在 $37B–$39B 年资本开支与 2027 债墙间动态调配 ATM 增发与预付款，守住贷款契约红线。'}
+];
+
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => c.ticker ? `${c.ticker} (${c.exchange})` : '';
+const companyGroups = c => {
+  const ids = new Set([c.groupId]);
+  for (const t of c.topics) {
+    const g = TOPICS[t]?.group;
+    if (g) ids.add(g);
+  }
+  return [...ids].map(id => groupById.get(id)).filter(Boolean);
+};
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const PRIORITY = COMPANIES.map(c => c.id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+
+class CoreWeaveCloudScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.22, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.50;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧CoreWeave 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧CoreWeave 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x080a10);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xeef6ff, 1.00);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x38bdf8, 0.58);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xa855f7, 0.36);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildAiCloudCore();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x080a10 : 0xebf0f7);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.74 : 0.86;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x101521 : 0xd9e2ee);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x1f293b : 0xbfd0e3);
+    if (this.frameMat) this.frameMat.color.setHex(isDark ? 0x334155 : 0x64748b);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.32,
+      metalness: opts.metalness ?? 0.52,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 32), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.28, metalness: 0.30, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.058, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildAiCloudCore() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with Electric Indigo Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x101521, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x1f293b, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.08, 0.025, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x6366f1, transparent: true, opacity: 0.60})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    const Y = 2.18;
+    this.frameMat  = this.mat(0x334155, {roughness: 0.28, metalness: 0.82});
+    const glassMat = this.mat(0xc7d2fe, {transparent: true, opacity: 0.74, roughness: 0.18, metalness: 0.70, emissive: 0x1e1b4b, emissiveIntensity: 0.38});
+    const indMat   = this.mat(0x6366f1, {emissive: 0x6366f1, emissiveIntensity: 0.74, roughness: 0.22, metalness: 0.55});
+    const emMat    = this.mat(0x10b981, {emissive: 0x10b981, emissiveIntensity: 0.72, roughness: 0.22, metalness: 0.50});
+    const cyanMat  = this.mat(0x06b6d4, {emissive: 0x06b6d4, emissiveIntensity: 0.66, roughness: 0.24, metalness: 0.50});
+    const amberMat = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.66, roughness: 0.22, metalness: 0.68});
+    const roseMat  = this.mat(0xf43f5e, {emissive: 0xf43f5e, emissiveIntensity: 0.68, roughness: 0.24, metalness: 0.45});
+    const purpMat  = this.mat(0xa855f7, {emissive: 0xa855f7, emissiveIntensity: 0.62, roughness: 0.24, metalness: 0.45});
+    const darkCore = this.mat(0x131b2c, {roughness: 0.42, metalness: 0.55});
+
+    // 2. 4.6GW Power Pedestal & Founder Governance Crown
+    this.addCyl(root, 0.48, 0.62, 0.72, 0, 0.42, 0, this.frameMat);
+    this.addBox(root, 1.96, 0.18, 0.96, 0, 0.82, 0, darkCore);
+    this.addBox(root, 1.88, 0.04, 0.04, 0, 0.85, 0.49, amberMat);
+
+    const crownGroup = new THREE.Group();
+    root.add(crownGroup);
+    this.explodeLayers.push({group: crownGroup, dy: 0.65, dz: 0});
+    this.addCyl(crownGroup, 0.44, 0.54, 0.22, 0, 3.60, 0, darkCore);
+    const crownRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.74, 0.030, 12, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.88})
+    );
+    crownRing.position.set(0, 3.62, 0);
+    crownRing.rotation.x = Math.PI / 2;
+    crownGroup.add(crownRing);
+
+    // 3. LAYER A (Front +1.12Z): Liquid-Cooled NVL72 Glass Rack Door + 4 Vertical GPU Blade Rails
+    const frontLayer = new THREE.Group();
+    root.add(frontLayer);
+    this.explodeLayers.push({group: frontLayer, dy: 0, dz: 1.12});
+    const rackGlass = this.addBox(frontLayer, 2.58, 1.66, 0.055, 0, Y, 0.38, glassMat);
+    this.addBox(frontLayer, 2.40, 0.04, 0.02, 0, Y + 0.72, 0.42, emMat);
+    this.addBox(frontLayer, 2.40, 0.04, 0.02, 0, Y - 0.72, 0.42, indMat);
+    const blades = [];
+    for (let i = 0; i < 4; i++) {
+      const b = this.addBox(frontLayer, 0.36, 1.06, 0.04, -0.78 + i * 0.52, Y, 0.42, i < 2 ? emMat : cyanMat);
+      blades.push(b);
+    }
+    this.shellMeshes.push(rackGlass, ...blades);
+
+    // 4. LAYER B (Core +0.22Z): Vera Rubin NVL72 Compute Matrix + Mega-Client Fabric + 4.6GW Power Bus
+    const coreLayer = new THREE.Group();
+    root.add(coreLayer);
+    this.explodeLayers.push({group: coreLayer, dy: 0, dz: 0.22});
+    this.addBox(coreLayer, 2.46, 1.56, 0.16, 0, Y, 0.08, darkCore);
+    // Vera Rubin / GB300 GPU Compute Bank (Upper-Left Emerald)
+    this.addBox(coreLayer, 1.02, 0.58, 0.12, -0.60, Y + 0.34, 0.16, emMat);
+    // Mega-Clients $132.5B Backlog Module (Upper-Right Cyan: Meta/OpenAI/MSFT)
+    this.addBox(coreLayer, 1.02, 0.58, 0.12,  0.60, Y + 0.34, 0.16, cyanMat);
+    // 4.6GW Contracted Power & Data Center Bus (Lower-Center Amber)
+    this.addBox(coreLayer, 2.22, 0.36, 0.12,  0.00, Y - 0.44, 0.16, amberMat);
+    // Center CoreWeave Forge & Mission Control Core
+    this.addBox(coreLayer, 0.44, 0.44, 0.18,  0.00, Y + 0.02, 0.18, indMat);
+
+    // 5. LAYER C (Rear -0.92Z): $47.5B GPU Debt Stack (DDTL / Converts / Notes) + Neocloud Competition
+    const rearLayer = new THREE.Group();
+    root.add(rearLayer);
+    this.explodeLayers.push({group: rearLayer, dy: 0, dz: -0.92});
+    const backPlate = this.addBox(rearLayer, 2.52, 1.60, 0.08, 0, Y, -0.34, this.mat(0x162033, {transparent: true, opacity: 0.85, roughness: 0.32, metalness: 0.60}));
+    this.shellMeshes.push(backPlate);
+    // $47.5B Debt Principal Rail (Top Rose)
+    this.addBox(rearLayer, 2.38, 0.22, 0.04, 0, Y + 0.50, -0.40, roseMat);
+    // Debt Tranches (Left Rose: DDTL $17.6B, Converts $10.8B, Notes $10.0B)
+    for (let i = 0; i < 3; i++) {
+      this.addBox(rearLayer, 0.32, 0.42, 0.10, -0.90 + i * 0.40, Y - 0.16, -0.42, roseMat);
+    }
+    // Neocloud & Hyperscaler Rivals (Right Purple: Nebius/Lambda, AWS/Azure/Oracle)
+    for (let i = 0; i < 2; i++) {
+      this.addBox(rearLayer, 0.44, 0.42, 0.10, 0.46 + i * 0.52, Y - 0.16, -0.42, purpMat);
+    }
+
+    // 6. Dual Compute-to-Capital Orbital Rings & Live Token/Capital Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.16, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.54})
+    );
+    halo1.position.set(0, Y, 0);
+    halo1.rotation.x = Math.PI / 2.26;
+    halo1.rotation.y = 0.22;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.90, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xf43f5e, transparent: true, opacity: 0.42})
+    );
+    halo2.position.set(0, Y - 0.14, 0);
+    halo2.rotation.x = Math.PI / 1.82;
+    halo2.rotation.y = -0.24;
+    flowGroup.add(halo2);
+
+    const frontLoop = this.addTube(flowGroup, [[-1.05, Y + 0.44, 0.58], [1.05, Y + 0.44, 0.58], [1.05, Y - 0.50, 0.52], [-1.05, Y - 0.50, 0.52], [-1.05, Y + 0.44, 0.58]], 0.018, 0x10b981, 0.74);
+    const rearLoop  = this.addTube(flowGroup, [[-0.95, Y - 0.34, -0.58], [0.0, Y + 1.24, -0.52], [0.95, Y - 0.34, -0.58], [0.0, Y - 1.04, -0.52], [-0.95, Y - 0.34, -0.58]], 0.018, 0xf43f5e, 0.68);
+    this.addPulse(flowGroup, frontLoop.curve, 0x10b981, 0.062, 0.34, 0.0);
+    this.addPulse(flowGroup, frontLoop.curve, 0x06b6d4, 0.056, 0.34, 0.5);
+    this.addPulse(flowGroup, rearLoop.curve,  0xf43f5e, 0.058, 0.28, 0.2);
+    this.addPulse(flowGroup, rearLoop.curve,  0xf59e0b, 0.058, 0.28, 0.7);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.22, 0.0);
+    this.desiredTheta = 0.50;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.45, ay, az);
+    const presets = {
+      crwv_core:     {theta: 0.32, phi: 1.12, zoom: 1.38},
+      gpu_tech:      {theta: -0.34, phi: 1.15, zoom: 1.54},
+      mega_clients:  {theta: 0.36, phi: 1.14, zoom: 1.52},
+      power_dc:      {theta: 0.48, phi: 1.08, zoom: 1.44},
+      debt_capital:  {theta: 2.66, phi: 1.12, zoom: 1.50},
+      rivals_market: {theta: 2.86, phi: 1.10, zoom: 1.46},
+      leadership:    {theta: 0.28, phi: 1.04, zoom: 1.48}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['us_consumer','commercial','intl_network'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.y = this.explode * (item.dy || 0);
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.opacity > 0.82 ? 0.85 : 0.80;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.88);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="CoreWeave 全球 AI 云算力集群与 GPU 融资生态关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 82}" y="${y - 20}" width="164" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#6366F1';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#6366F1';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('crwv_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#6366F1';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '算力壁垒') return r.source === cid ? '算力护城河 →' : '← 技术引擎';
+    if (r.type === '超级大单') return r.source === cid ? '大单锁量 →' : '← 营收支柱';
+    if (r.type === '电力基建') return r.source === cid ? '电力供能 →' : '← 算力底座';
+    if (r.type === '杠杆债墙') return r.source === cid ? '融资/债墙 →' : '← 资本博弈';
+    if (r.type === '竞争博弈') return r.source === cid ? '竞品对决 →' : '← 格局对照';
+    return '创始与治理';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 生态与业务连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'gpu_tech',      matches:['gpu_tech','crwv_core'],       label:'第 1/4 步 · Vera Rubin 首发与白金壁垒', desc:'吞吐 4.8× · GB300 MLPerf 第一 · 3 连白金评级'},
+  {gid:'mega_clients',  matches:['mega_clients'],               label:'第 2/4 步 · $132.5B 超级大客户版图',    desc:'Meta $35B+ · OpenAI $22.4B · NVDA 兜底至 2032'},
+  {gid:'power_dc',      matches:['power_dc'],                   label:'第 3/4 步 · 4.6GW 电力与三大租用园区',  desc:'上线 1.7GW+ · CORZ/APLD/Galaxy · 海外 1.3GW'},
+  {gid:'debt_capital',  matches:['debt_capital','rivals_market','leadership'], label:'第 4/4 步 · $47.5B 债墙与 12 月催化', desc:'Q4 利息破 $1B · 2027 到期 $11B · 调出纳指 100'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || 'CoreWeave 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与算力/资本逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function openScorecardModal() {
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COREWEAVE, INC. (NASDAQ: CRWV) · FY2025, Q3 2026 &amp; $47.5B DEBT SCORECARD</div>
+    <h1>CoreWeave (CRWV) 爆发增长与高杠杆财务计分卡</h1>
+    <p>2026 年 11 月 10 日发布的 Q3 2026 财报展现了极致的两面性：营收同比暴涨 168.2% 至 $3.66B、在手订单积压飙升至 $132.5B、全年营收指引上调至 $13.0B–$13.3B；但同期总债务本金增至 $47.5B、Q3 净利息达 $846M（Q4 指引 $1.05B–$1.15B），2026 年 12 月 21 日还将正式调出纳指 100 指数。</p>
+    <table>
+      <thead>
+        <tr><th>核心财务与算力维度</th><th>FY2025 经审计</th><th>Q3 2026 实绩</th><th>FY2026E 指引 / 12 月动态</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>合并总营收</td><td>$5,131M (+168%)</td><td>$3,661M (+168.2%)</td><td>$13.0B–$13.3B (年底年化 $20B+)</td></tr>
+        <tr><td>在手订单 Backlog</td><td>$66.8B (+342%)</td><td>$132.5B (98% 锁量)</td><td>预计 3 个月收回 ~$9B 客户预付款</td></tr>
+        <tr><td>GAAP / 调后营业利润</td><td>-$46M / Q4 $88M</td><td>$207M / $379M</td><td>调后营利 $1.275B–$1.375B</td></tr>
+        <tr><td>调后 EBITDA / 净亏</td><td>Q4 $898M / 净亏 $1.17B</td><td>$2,256M (61.6%) / -$709M</td><td>高 EBITDA 被巨额折旧与利息吞噬</td></tr>
+        <tr><td>净利息支出</td><td>$1,229M (全年)</td><td>$846M (单季)</td><td>Q4 指引飙升至 $1.05B–$1.15B</td></tr>
+        <tr><td>资本开支 (CapEx)</td><td>Q4 单季 $8.2B</td><td>9M 26 $23.6B (OCF $5.6B)</td><td>FY26 指引 $37B–$39B</td></tr>
+        <tr><td>电力规模 (上线/签约)</td><td>>850 MW / ~3.1 GW</td><td>>1.7 GW / >4.6 GW</td><td>YE26 上线 >1.85 GW · 海外 >1.3 GW</td></tr>
+        <tr><td>总债务本金与到期墙</td><td>年底非流动债 $14.7B</td><td>$47.5B ($42.2B 追索权)</td><td>12 月再签 $4.35B 贷 · 2027 到期 $11B</td></tr>
+      </tbody>
+    </table>
+    <section>
+      <h2>多空核心博弈点（2026 年 12 月视角）</h2>
+      <ul>
+        <li><strong>看多核心（订单 + 代际首发）</strong>：$132.5B 锁定订单（Meta $35.2B、OpenAI $22.4B、NVIDIA 兜底至 2032）叠加全球首发 Vera Rubin NVL72（4.8× 吞吐）与三连白金评级，算力交付即高确定性收入。</li>
+        <li><strong>看空核心（债墙 + 利息 + 稀释）</strong>：$47.5B 债务本金下 Q4 利息将破 $10 亿，2027 年面临 $11.0B 到期债墙；叠加 3,500 万股 ATM 增发稀释、12 月 21 日调出纳指 100 及旧代 GPU（Hopper/早期 Blackwell）续租折价风险。</li>
+        <li><strong>关键跟踪指标</strong>：Q4 上线电力能否突破 1.85 GW、Meta 合约背书低息贷款（~7.5%）能否落地降息，以及 2027 年微软等早期大单续约定价表现。</li>
+      </ul>
+    </section>
+  </article>`);
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的业务与生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '$132.5B 订单狂飙与 $47.5B 杠杆博弈：透视最大独立 AI 云 CoreWeave';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看 Vera Rubin、Meta/OpenAI 大单、4.6GW 电力、$47.5B 债务墙或 12 月调出纳指 100`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D CoreWeave“Vera Rubin 算力核心”中定位对应模块，并查看算力、大单与债务指标。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2025 &amp; Q3 2026 核心财报速览</div>
+      <h2>一图看懂 CoreWeave 算力帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 创纪录营收</span><span class="kpi-val">$3.66<small>B</small></span><span class="kpi-sub">+168% YoY · FY26E $13.2B</span></div>
+        <div class="kpi-item"><span class="kpi-label">在手订单积压 Backlog</span><span class="kpi-val">$132.5<small>B</small></span><span class="kpi-sub">98% 锁量 · 9 个月翻倍</span></div>
+        <div class="kpi-item"><span class="kpi-label">上线算力 / 签约电力</span><span class="kpi-val">1.7+<small>GW</small></span><span class="kpi-sub">签约 4.6GW · YE26 >1.85GW</span></div>
+        <div class="kpi-item"><span class="kpi-label">总债务本金 / Q3 息</span><span class="kpi-val">$47.5<small>B</small></span><span class="kpi-sub">Q3 息 $846M · 2027 墙 $11B</span></div>
+      </div>
+      <button type="button" class="mix-card mix-card-link spotlight-card" data-scorecard="1" aria-label="打开 CoreWeave FY2025 与 Q3 2026 完整财务与债务计分卡">
+        <div class="mix-header">
+          <strong>钱从哪来？$47.5B 债务本金结构</strong>
+          <span>合计 $47.5B<em class="mix-report-cue">计分卡 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:37.1%;background:#F43F5E" title="GPU 抵押贷款 DDTL 37.1%"></div>
+          <div class="mix-seg" style="width:22.7%;background:#6366F1" title="可转债 Converts 22.7%"></div>
+          <div class="mix-seg" style="width:21.1%;background:#F59E0B" title="高级无担保债 Notes 21.1%"></div>
+          <div class="mix-seg" style="width:19.1%;background:#06B6D4" title="OEM/循环贷/其他 19.1%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F43F5E"></i>DDTL 贷</span><span class="mix-legend-val">$17.6B (37%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#6366F1"></i>可转债</span><span class="mix-legend-val">$10.8B (23%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>高息债</span><span class="mix-legend-val">$10.0B (21%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#06B6D4"></i>OEM/其他</span><span class="mix-legend-val">$9.1B (19%)</span></div>
+        </div>
+      </button>
+      <div class="detail-section-label">🧭 按顺序拆解 CoreWeave 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="gpu_tech" style="--p-color:#10B981">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>算力与技术壁垒 · 凭什么最快？</strong><span>首发 Vera Rubin 4.8× · GB300 第一 · 3 连白金</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="mega_clients" style="--p-color:#06B6D4">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>超级大客户 · $132.5B 谁买单？</strong><span>Meta $35B+ · OpenAI $22.4B · NVDA 兜底至 2032</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="power_dc" style="--p-color:#F59E0B">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>电力与机房 · 4.6GW 从哪来？</strong><span>CORZ/APLD/Galaxy 1.2GW · 海外签约 1.3GW+</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="debt_capital" style="--p-color:#F43F5E">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>$47.5B 债墙与 12 月催化 · 风险在哪？</strong><span>Q4 息破 $1B · 2027 债墙 $11B · 调出纳指 100</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同板块与直接关联方' : topicId ? '该环节核心节点' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 CRWV、NVDA、META、CORZ、NBIS）或关键词（如 Vera Rubin、OpenAI、DDTL、Intrator）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与层级拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视卡体外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>算力/资金流 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '卡体闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选算力引擎层级或生态热点，查看 Vera Rubin、Meta/OpenAI 大单、4.6GW 电力、$47.5B 债墙与 2026 创始高管';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '卡体闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属板块</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || 'CoreWeave 核心算力 / 客户合同 / 债务工具 / 创始高管')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心财务指标</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 CoreWeave 算力与资本闭环中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>核心产品、指标或职责</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>CoreWeave 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>算力/资本逻辑与角色</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new CoreWeaveCloudScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('crwv_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+  if (e.target.closest('[data-scorecard]')) { openScorecardModal(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
