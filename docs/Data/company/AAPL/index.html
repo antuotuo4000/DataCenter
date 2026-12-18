@@ -2913,7 +2913,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
     </div></div>
     <label class="mui-switch-label">
       <input id="exec-only" class="mui-switch" type="checkbox">
-      <span>只看高管</span>
+      <span>不看高管</span>
     </label>
     <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
   </div>
@@ -4227,7 +4227,7 @@ class AppleStackScene {
   tick(now) {
     this.raf = requestAnimationFrame(this.tick);
     if (this.suspended) return;
-    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.lastTime) / 1000));
     this.lastTime = now;
 
     const k = 1 - Math.exp(-dt * 7.5);
@@ -4264,7 +4264,7 @@ class AppleStackScene {
     if (this.state.playing) {
       this.phase += dt * this.state.speed;
       for (const p of this.pulses) {
-        const t = (this.phase * p.speed + p.offset) % 1;
+        const t = ((this.phase * p.speed + p.offset) % 1 + 1) % 1;
         p.mesh.position.copy(p.curve.getPointAt(t));
       }
       for (const r of this.rotors) {
@@ -4752,7 +4752,7 @@ function visibleEntities() {
     const g = groupById.get(groupId);
     list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
   }
-  if (execOnly) list = list.filter(c => c.isExec);
+  if (execOnly) list = list.filter(c => !c.isExec);
   if (query) {
     list = list.filter(c => [
       c.name, c.abbr, c.role, c.one, c.route, c.metric,
@@ -4946,7 +4946,7 @@ function updateUI() {
       <h2>苹果怎么赚钱 · 谁来扛鼎</h2>
       <div class="kpi-strip">
         <div class="kpi-item"><span class="kpi-label">FY26 总营收</span><span class="kpi-val">$478.8<small>B</small></span><span class="kpi-sub">同比 +15.1% · 历史新高</span></div>
-        <div class="kpi-item"><span class="kpi-label">FY26 净利润</span><span class="kpi-val">$132.2<small>B</small></span><span class="kpi-sub">同比 +18.0% · OCF $145.1B</span></div>
+        <div class="kpi-item"><span class="kpi-label">FY26 净利润率</span><span class="kpi-val">27.6<small>%</small></span><span class="kpi-sub">净利 $132.2B · +0.7pt YoY</span></div>
         <div class="kpi-item"><span class="kpi-label">Q4 iPhone</span><span class="kpi-val">$57.58<small>B</small></span><span class="kpi-sub">+17.5% YoY · 大中华 +21%</span></div>
         <div class="kpi-item"><span class="kpi-label">Q4 Services</span><span class="kpi-val">$31.57<small>B</small></span><span class="kpi-sub">毛利率 76.0% · 历史新高</span></div>
       </div>
@@ -5105,7 +5105,7 @@ function selectEntity(id) {
   if (!c) return;
   query = '';
   $('global-search').value = '';
-  if (!c.isExec && execOnly) {
+  if (c.isExec && execOnly) {
     execOnly = false;
     $('exec-only').checked = false;
   }
@@ -5779,7 +5779,7 @@ const ENTITY_GROWTH_KEY = {
   'luca-maestri':      'total'
 };
 
-let hoverSeriesVis = { rev: true, yoy: true, ni: true, nv: true };
+let hoverSeriesVis = { rev: false, yoy: true, ni: false, nv: false, nm: true };
 let hoverCompareOn = false;
 let hoverRivalIdx = 0;
 
@@ -6020,13 +6020,20 @@ function fmtProfitYoY(pt) {
   return base;
 }
 
+function calcNetMargin(pt) {
+  if (!pt || pt.ni === null || pt.ni === undefined || !pt.r) return null;
+  return (pt.ni / pt.r) * 100;
+}
+
 function buildFloatingTooltipInner(pt, mode, series) {
   const rows = [];
   if (hoverSeriesVis.rev || hoverSeriesVis.yoy) {
     const yoyClr = pt.v < 0 ? '#F87171' : '#FBBF24';
     const revPart = hoverSeriesVis.rev ? `<span class="hc-tt-val">${esc(fmtBillions(pt.r))}</span>` : '';
     const yoyPart = hoverSeriesVis.yoy ? `<span class="hc-tt-rate" style="color:${yoyClr}">${esc(fmtYoYShort(pt.v))}</span>` : '';
-    rows.push(`<div class="hc-tt-row"><span class="hc-tt-lbl"><i class="hc-tt-dot" style="background:#60A5FA"></i>销售额</span><span class="hc-tt-pair">${revPart}${yoyPart}</span></div>`);
+    const revLbl = hoverSeriesVis.rev ? '销售额' : '销售额增长率';
+    const revDotClr = hoverSeriesVis.rev ? '#60A5FA' : '#FBBF24';
+    rows.push(`<div class="hc-tt-row"><span class="hc-tt-lbl"><i class="hc-tt-dot" style="background:${revDotClr}"></i>${revLbl}</span><span class="hc-tt-pair">${revPart}${yoyPart}</span></div>`);
   }
   if (hoverSeriesVis.ni || hoverSeriesVis.nv) {
     const niClr = (pt.ni !== null && pt.ni < 0) ? '#F87171' : '#34D399';
@@ -6034,7 +6041,15 @@ function buildFloatingTooltipInner(pt, mode, series) {
     const nvClr = pt.nvTag === '扭亏' ? '#34D399' : (pt.nv !== null && pt.nv !== undefined && pt.nv < 0 ? '#F87171' : '#C084FC');
     const niPart = hoverSeriesVis.ni ? `<span class="hc-tt-val" style="color:${niClr}">${esc(fmtBillions(pt.ni))}</span>` : '';
     const nvPart = hoverSeriesVis.nv ? `<span class="hc-tt-rate" style="color:${nvClr}">${esc(nvText)}</span>` : '';
-    rows.push(`<div class="hc-tt-row"><span class="hc-tt-lbl"><i class="hc-tt-dot" style="background:${niClr}"></i>${esc(series.profitLabel)}</span><span class="hc-tt-pair">${niPart}${nvPart}</span></div>`);
+    const niLbl = hoverSeriesVis.ni ? series.profitLabel : `${series.profitLabel}增长率`;
+    const niDotClr = hoverSeriesVis.ni ? niClr : '#C084FC';
+    rows.push(`<div class="hc-tt-row"><span class="hc-tt-lbl"><i class="hc-tt-dot" style="background:${niDotClr}"></i>${esc(niLbl)}</span><span class="hc-tt-pair">${niPart}${nvPart}</span></div>`);
+  }
+  if (hoverSeriesVis.nm) {
+    const nm = calcNetMargin(pt);
+    const nmClr = (nm !== null && nm < 0) ? '#F87171' : '#22D3EE';
+    const nmText = nm !== null ? `${nm.toFixed(1)}%` : 'N/A';
+    rows.push(`<div class="hc-tt-row"><span class="hc-tt-lbl"><i class="hc-tt-dot" style="background:${nmClr}"></i>净利润率</span><span class="hc-tt-pair"><span class="hc-tt-rate" style="color:${nmClr}">${esc(nmText)}</span></span></div>`);
   }
   return `
     <div class="hc-tt-head">
@@ -6083,6 +6098,7 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const pctVals = [0];
   if (hoverSeriesVis.yoy) data.forEach(d => pctVals.push(d.v));
   if (hoverSeriesVis.nv) data.forEach(d => { if (d.nv !== null && d.nv !== undefined) pctVals.push(d.nv); });
+  if (hoverSeriesVis.nm) data.forEach(d => { const nm = calcNetMargin(d); if (nm !== null) pctVals.push(nm); });
   const rawMaxY = Math.max(10, ...pctVals);
   const rawMinY = Math.min(0, ...pctVals);
   const spanY = Math.max(10, rawMaxY - rawMinY);
@@ -6109,13 +6125,26 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   });
   if (curSeg.length) nvSegments.push(curSeg);
 
+  const nmSegments = [];
+  let curNmSeg = [];
+  data.forEach((d, i) => {
+    const nm = calcNetMargin(d);
+    if (nm !== null) {
+      curNmSeg.push({ x: xAt(i), y: yYoY(nm), i, v: nm });
+    } else if (curNmSeg.length) {
+      nmSegments.push(curNmSeg);
+      curNmSeg = [];
+    }
+  });
+  if (curNmSeg.length) nmSegments.push(curNmSeg);
+
   const niHasNeg = niPts.some(p => p.v < 0);
   const niHasPos = niPts.some(p => p.v > 0);
   const niLatest = niPts.length ? niPts[niPts.length - 1].v : 0;
   const niStroke = niLatest < 0 ? '#F87171' : '#34D399';
   const niStrokeRef = (niHasNeg && niHasPos) ? `url(#${uid}_niStrokeSplit)` : niStroke;
   const showLeftAxis = hoverSeriesVis.rev || hoverSeriesVis.ni;
-  const showRightAxis = hoverSeriesVis.yoy || hoverSeriesVis.nv;
+  const showRightAxis = hoverSeriesVis.yoy || hoverSeriesVis.nv || hoverSeriesVis.nm;
 
   const gridYFracs = [0, 0.5, 1];
   const gridSVG = gridYFracs.map(f => {
@@ -6126,12 +6155,14 @@ function buildGrowthPanelHTML(entityId, color, mode) {
     const skipMidRight = f === 0.5 && minY < 0 && Math.abs(gy - zeroYoYY) < 13;
     const leftClr = dVal < -0.01 ? '#F87171' : 'currentColor';
     const leftOp = dVal < -0.01 ? '0.82' : '0.52';
-    const rightClr = pVal < -0.5 ? '#F87171' : '#FBBF24';
+    const onlyNmRight = hoverSeriesVis.nm && !hoverSeriesVis.yoy && !hoverSeriesVis.nv;
+    const rightClr = pVal < -0.5 ? '#F87171' : (onlyNmRight ? '#22D3EE' : '#FBBF24');
     const rightOp = pVal < -0.5 ? '0.82' : '0.72';
+    const rightSign = (!onlyNmRight && pVal >= 0) ? '+' : '';
     return `
       <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="currentColor" stroke-opacity="${f === 1 ? '0.20' : '0.09'}" stroke-dasharray="${f === 1 ? '' : '2 3'}"/>
       ${(showLeftAxis && !skipMidLeft) ? `<text x="${padL - 4}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="7.8" fill="${leftClr}" fill-opacity="${leftOp}">${fmtAxisB(dVal)}</text>` : ''}
-      ${(showRightAxis && !skipMidRight) ? `<text x="${W - padR + 4}" y="${(gy + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="7.8" fill="${rightClr}" fill-opacity="${rightOp}">${pVal >= 0 ? '+' : ''}${Math.round(pVal)}%</text>` : ''}
+      ${(showRightAxis && !skipMidRight) ? `<text x="${W - padR + 4}" y="${(gy + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="7.8" fill="${rightClr}" fill-opacity="${rightOp}">${rightSign}${Math.round(pVal)}%</text>` : ''}
     `;
   }).join('');
 
@@ -6168,6 +6199,13 @@ function buildGrowthPanelHTML(entityId, color, mode) {
     ` : ''
   )).join('') : '';
 
+  const nmLayer = (hoverSeriesVis.nm && nmSegments.length) ? nmSegments.map(seg => (
+    seg.length >= 2 ? `
+      <path d="${buildAreaPath(seg, zeroYoYY)}" fill="url(#${uid}_nmArea)"/>
+      <path d="${buildSmoothPath(seg)}" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 2.5"/>
+    ` : ''
+  )).join('') : '';
+
   const slotW = plotW / Math.max(1, n - 1);
   const slicesSVG = data.map((d, i) => {
     const cx = xAt(i);
@@ -6179,6 +6217,8 @@ function buildGrowthPanelHTML(entityId, color, mode) {
     const niDot = (hoverSeriesVis.ni && d.ni !== null && d.ni !== undefined) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yDollar(d.ni).toFixed(1)}" r="${isLatest ? '3.4' : '2.6'}" fill="${d.ni < 0 ? '#F87171' : '#34D399'}" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
     const yoyDot = hoverSeriesVis.yoy ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.v).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#FBBF24" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
     const nvDot = (hoverSeriesVis.nv && d.nv !== null && d.nv !== undefined) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.nv).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#C084FC" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
+    const nmVal = calcNetMargin(d);
+    const nmDot = (hoverSeriesVis.nm && nmVal !== null) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(nmVal).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#22D3EE" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
     return `
       <g class="hc-pt-group${isLatest ? ' is-active' : ''}" data-hc-idx="${i}" data-hc-x="${cx.toFixed(1)}">
         <rect x="${hitX.toFixed(1)}" y="0" width="${Math.max(12, hitW).toFixed(1)}" height="${H}" fill="transparent"/>
@@ -6187,6 +6227,7 @@ function buildGrowthPanelHTML(entityId, color, mode) {
         ${niDot}
         ${yoyDot}
         ${nvDot}
+        ${nmDot}
         <text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="${isLatest ? '700' : '500'}" fill="currentColor" fill-opacity="${isLatest ? '0.96' : '0.56'}">${xLabel}</text>
       </g>
     `;
@@ -6200,7 +6241,7 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const cmp = cmpGroup.rivals[rIdx];
   const titleText = hoverCompareOn
     ? `竞品对比 · VS ${cmp.rivalShort}`
-    : (mode === 'y10' ? '年度 销售额·利润额及增速' : '近10季 销售额·利润额及增速');
+    : (mode === 'y10' ? '年度 销售额·利润额·净利率' : '近10季 销售额·利润额·净利率');
   const scopeText = hoverCompareOn
     ? `${cmp.period} · ${cmpGroup.selfShort} vs ${cmp.rivalName}`
     : `SEC 口径 · ${series.scope} · ${series.profitNote}`;
@@ -6300,6 +6341,9 @@ function buildGrowthPanelHTML(entityId, color, mode) {
           <span class="hc-legend-sep" aria-hidden="true"></span>
           <button type="button" class="hc-legend-chip${hoverSeriesVis.nv ? '' : ' is-off'}" data-hc-series="nv" title="切换利润额增长率曲线"><span class="hc-legend-dot" style="background:#C084FC"></span>增长率</button>
         </div>
+        <div class="hc-legend-grp">
+          <button type="button" class="hc-legend-chip${hoverSeriesVis.nm ? '' : ' is-off'}" data-hc-series="nm" title="切换净利润率曲线"><span class="hc-legend-dot" style="background:#22D3EE"></span>净利润率</button>
+        </div>
       </div>
       <div class="hc-chart-wrap" data-hc-svgw="${W}">
         <svg class="hc-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="${titleText}">
@@ -6334,6 +6378,10 @@ function buildGrowthPanelHTML(entityId, color, mode) {
               <stop offset="0%" stop-color="#C084FC" stop-opacity="0.18"/>
               <stop offset="100%" stop-color="#C084FC" stop-opacity="0.0"/>
             </linearGradient>
+            <linearGradient id="${uid}_nmArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>
+            </linearGradient>
           </defs>
           ${gridSVG}
           ${zeroLineSVG}
@@ -6342,6 +6390,7 @@ function buildGrowthPanelHTML(entityId, color, mode) {
           ${niLayer}
           ${yoyLayer}
           ${nvLayer}
+          ${nmLayer}
           ${slicesSVG}
         </svg>
         <div class="hc-chart-tooltip" data-hc-tooltip style="${initTipStyle}">${buildFloatingTooltipInner(latest, mode, series)}</div>
