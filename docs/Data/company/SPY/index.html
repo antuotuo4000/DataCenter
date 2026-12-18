@@ -1,0 +1,3785 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SPY Atlas · 标普 500 ETF 与美国核心资产图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — S&P 500 SPY EDITION
+   Obsidian Dark & Alabaster Light · SPDR Emerald + Institutional Gold ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090B;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.84);
+  --bg-card-solid: #141418;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-canvas: #09090B;
+
+  --fg: #FAFAFA;
+  --fg-secondary: #A1A1AA;
+  --fg-muted: #71717A;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(16, 185, 129, 0.46);
+
+  --accent: #10B981;
+  --accent-2: #F59E0B;
+  --accent-3: #3B82F6;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(16, 185, 129, 0.15);
+  --accent-tint-hover: rgba(16, 185, 129, 0.24);
+
+  --spotlight-color: rgba(16, 185, 129, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.90);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-canvas: #F4F5F8;
+
+  --fg: #09090B;
+  --fg-secondary: #52525B;
+  --fg-muted: #71717A;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(5, 150, 105, 0.36);
+
+  --accent: #059669;
+  --accent-2: #D97706;
+  --accent-3: #2563EB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(5, 150, 105, 0.09);
+  --accent-tint-hover: rgba(5, 150, 105, 0.15);
+
+  --spotlight-color: rgba(5, 150, 105, 0.11);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #FAFAFA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.inspira-shimmer-btn,
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #047857 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px -4px rgba(16, 185, 129, 0.48);
+  white-space: nowrap;
+}
+.inspira-shimmer-btn::after,
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.inspira-shimmer-btn:hover,
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(16, 185, 129, 0.58);
+  filter: brightness(1.06);
+}
+.inspira-outline-btn,
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-outline-btn:hover,
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(16, 185, 129, 0.16), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #10B981 55%, #F59E0B 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(16, 185, 129, 0.22);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(16, 185, 129, 0.50);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 228px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.inspira-switch-label,
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.inspira-switch,
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.inspira-switch::after,
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inspira-switch:checked,
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+.inspira-switch:checked::after,
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (S&P 500 CAPITAL VAULT & SECTOR TOWERS)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+/* Floating Inspira Dock */
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #047857);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+/* Floating Border-Beam Control Deck */
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #047857);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(16, 185, 129, 0.08), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.35));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.38; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #047857);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.initial { font-size: 13px; font-family: var(--font-sans); }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge, .company-hero .initial { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge, .relation-card .initial { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td, .profile th { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 140px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .inspira-switch-label, .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17l6-6 4 4 8-8"/>
+        <path d="M17 7h4v4"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">SPY ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 标普 500 ETF 与美国核心资产图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">指数拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="行业与生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找成分股、代码、行业或同业 ETF" aria-label="搜索成分股、代码、行业或同业 ETF">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="constituents-only" class="mui-switch" type="checkbox">
+      <span>仅看成分股</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的标普 500 SPY 市值权重与信托架构三维模型">
+    <div class="pane-label">
+      <span class="pane-badge">01 / S&amp;P 500 VAULT</span>
+      <span id="configuration-label" class="pane-badge">$724.5B AUM · 503 成分 · 0.0945%</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">指数全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建标普 500 SPY 三维市值权重模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选行业权重塔或信托模块，查看核心成分股、权重与运作机制</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / INDEX ECOSYSTEM</div>
+      <h1 id="network-title">一只 SPY，一键穿透美国 500 家核心资产</h1>
+      <p id="network-subtitle">GICS 11 大行业权重 × 前十大科技与消费巨头 × 信托基建与同业 ETF 博弈</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="关联关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>行业归属</label>
+      <label><input id="relation-edges" type="checkbox" checked>权重与协同</label>
+      <span class="legend-dot">标普成分股</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">从核心节点认识标普 500 (SPY)</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>SPY ATLAS · INSPIRA UI / 深度档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED S&P 500 SPY DATA (AS OF DEC 16–17, 2026)
+      Sources: SSGA Official Fact Sheet & Fund Page, SEC Prospectus,
+      StockAnalysis, Slickcharts, Google Finance
+   ========================================================= */
+const GROUPS = [
+  {id:'core',              name:'SPY 信托核心',       color:'#10B981', anchor:[ 0.0, 2.7,  0.0], hotspotOffset:[-22,-112], topics:['core.uit','core.performance']},
+  {id:'tech',              name:'信息技术 34.9%',     color:'#3B82F6', anchor:[-2.2, 3.1,  1.2], hotspotOffset:[-88, -72], topics:['tech.platform','tech.semis']},
+  {id:'comm_cons',         name:'通信与消费 24.4%',   color:'#8B5CF6', anchor:[ 2.3, 2.4,  1.2], hotspotOffset:[ 82, -52], topics:['comm_cons.internet','comm_cons.retail']},
+  {id:'financials',        name:'金融服务 12.4%',     color:'#F59E0B', anchor:[-2.6, 1.8, -1.2], hotspotOffset:[-92,  82], topics:['financials.banks','financials.payments']},
+  {id:'healthcare',        name:'医疗健康 10.6%',     color:'#14B8A6', anchor:[ 2.5, 1.7, -1.2], hotspotOffset:[ 86,  78], topics:['healthcare.pharma']},
+  {id:'industrial_energy', name:'工业与能源 17.7%',   color:'#F97316', anchor:[ 0.0, 1.4,  2.4], hotspotOffset:[ 12, 118], topics:['industrial_energy.energy','industrial_energy.aero']},
+  {id:'infra_peers',       name:'基建与同业 ETF',     color:'#EC4899', anchor:[ 0.0, 1.5, -2.7], hotspotOffset:[ 16,-146], topics:['infra_peers.infra','infra_peers.etfs']}
+];
+
+const TOPICS = {
+  'core.uit': {
+    id:'core.uit', name:'UIT 单位投资信托架构', group:'core',
+    characteristic:'成立于 1993 年 1 月 22 日，是美国史上首只上市 ETF（2026 年 1 月 26 日正式更名为 State Street SPDR S&P 500 ETF Trust）。采用 UIT 结构，不设基金经理与董事会，严禁证券借贷与股息中途再投资，法定存续期至 2118 年 1 月 22 日；总费率 0.0945%（托管 0.0492% + 标普授权 0.0301% + 营销 0.0132% + 其他 0.0020%）。',
+    labels:[
+      {text:'SPY UIT 透明玻璃信托外壳', point:[0.0, 4.1, 0.0]},
+      {text:'$724.5B 规模 · 3% 超低换手率', point:[0.0, 2.3, 0.4]}
+    ]
+  },
+  'core.performance': {
+    id:'core.performance', name:'估值、股息与 33 年复利回报', group:'core',
+    characteristic:'截至 2026 年 12 月 16–17 日，SPY 净值 $696.58、收盘 $716.80（52 周区间 $629.28–$781.62），TTM 市盈率 21.24x、FY1 远期市盈率 17.98x、市现率 16.07x，预计 3–5 年 EPS 增速 20.75%。30 天 SEC 股息率 1.07%（年分红 $7.58，按季派发）；截至 2026 年 11 月底，YTD 回报 8.30%、3 年年化 18.50%、10 年年化 14.52%、1993 成立至今 10.64%。',
+    labels:[
+      {text:'1993 至今 10.64% 年化复利', point:[0.6, 3.0, 0.0]},
+      {text:'FY1 动态 PE 17.98x · 股息率 1.07%', point:[-0.6, 1.8, 0.3]}
+    ]
+  },
+  'tech.platform': {
+    id:'tech.platform', name:'科技巨头与企业软件平台', group:'tech',
+    characteristic:'信息技术以 34.87% 稳居标普 500 第一大行业。苹果（7.90%）与微软（5.20%）两家即占 SPY 总权重 13.10%，搭配 Palantir（0.70%）等 AI 软件新锐，构成指数盈利与自由现金流的核心压舱石。',
+    labels:[
+      {text:'AAPL 7.90% + MSFT 5.20% 科技双塔', point:[-2.2, 4.3, 1.2]},
+      {text:'信息技术总权重 34.87%', point:[-2.7, 2.6, 1.4]}
+    ]
+  },
+  'tech.semis': {
+    id:'tech.semis', name:'AI 算力芯片与高带宽存储', group:'tech',
+    characteristic:'英伟达（4.95%）、博通（2.85%）、美光科技（1.50%）与 AMD（1.23%）四大半导体龙头合计占 SPY 权重 10.53%，反映 AI 数据中心资本开支对标普 500 盈利增长的强力拉动。',
+    labels:[
+      {text:'NVDA 4.95% + AVGO 2.85% 算力柱', point:[-1.6, 3.6, 0.9]},
+      {text:'MU 1.50% + AMD 1.23% 芯片矩阵', point:[-2.9, 2.2, 0.7]}
+    ]
+  },
+  'comm_cons.internet': {
+    id:'comm_cons.internet', name:'云电商、搜索与社交广告', group:'comm_cons',
+    characteristic:'通信服务（9.32%）与可选消费（9.76%）合计占比 19.08%。Alphabet（A+C 股合计 4.66%）、亚马逊（4.07%）、Meta（2.48%）与特斯拉（1.70%）四大龙头掌握全球数字广告、云计算与电动车流量入口。',
+    labels:[
+      {text:'GOOGL/GOOG 4.66% + AMZN 4.07%', point:[2.2, 3.4, 1.2]},
+      {text:'META 2.48% + TSLA 1.70%', point:[2.9, 2.4, 0.8]}
+    ]
+  },
+  'comm_cons.retail': {
+    id:'comm_cons.retail', name:'全渠道零售与必选消费防线', group:'comm_cons',
+    characteristic:'必选消费占比 5.29%，由沃尔玛（0.88%）、开市客（0.75%）与宝洁（0.67%）领衔，在宏观利率波动或科技回调阶段为 SPY 提供稳定的现金流与抗跌属性。',
+    labels:[
+      {text:'WMT 0.88% + COST 0.75% + PG 0.67%', point:[1.9, 1.8, 1.7]},
+      {text:'必选消费 5.29% 防御基石', point:[2.7, 1.3, 1.4]}
+    ]
+  },
+  'financials.banks': {
+    id:'financials.banks', name:'综合控股与系统重要性大行', group:'financials',
+    characteristic:'金融板块以 12.44% 位列标普 500 第二大行业。伯克希尔哈撒韦 B 股（1.72%）与摩根大通（1.29%）作为美股资本配置与商业银行标杆，直接映射美国宏观信贷与利率周期。',
+    labels:[
+      {text:'BRK.B 1.72% + JPM 1.29%', point:[-2.6, 2.6, -1.2]},
+      {text:'金融板块 12.44% 第二大权重', point:[-3.0, 1.4, -1.3]}
+    ]
+  },
+  'financials.payments': {
+    id:'financials.payments', name:'全球清算网络与支付双寡头', group:'financials',
+    characteristic:'Visa（1.18%）与万事达（0.86%）合计占 SPY 2.04%，依托高利润率的全球卡组织网络收取消费流水过路费，兼具抗通胀与轻资产高 ROE 特征。',
+    labels:[
+      {text:'Visa 1.18% + Mastercard 0.86%', point:[-2.0, 2.1, -1.6]},
+      {text:'全球支付清算双寡头', point:[-2.3, 1.2, -0.8]}
+    ]
+  },
+  'healthcare.pharma': {
+    id:'healthcare.pharma', name:'创新药、GLP-1 与医疗巨头', group:'healthcare',
+    characteristic:'医疗健康以 10.58% 位居第三大行业。礼来（1.77%）凭借代谢与创新药管线跃升至前十大成分股，携手强生（1.01%）与艾伯维（0.83%）构建兼具成长与高股息的防御板块。',
+    labels:[
+      {text:'礼来 LLY 1.77% 跻身前十', point:[2.5, 2.6, -1.2]},
+      {text:'强生 1.01% + 艾伯维 0.83%', point:[2.9, 1.4, -1.5]}
+    ]
+  },
+  'industrial_energy.energy': {
+    id:'industrial_energy.energy', name:'传统能源与现金流红利', group:'industrial_energy',
+    characteristic:'能源板块占 3.44%（叠加公用事业 2.16%、房地产 1.97%、原材料 1.72%），埃克森美孚（1.00%）与雪佛龙（0.63%）提供油气通胀对冲与稳定回购分红。',
+    labels:[
+      {text:'XOM 1.00% + CVX 0.63%', point:[0.6, 2.0, 2.4]},
+      {text:'能源 3.44% · 公用/地产/材料 5.85%', point:[0.0, 1.0, 2.6]}
+    ]
+  },
+  'industrial_energy.aero': {
+    id:'industrial_energy.aero', name:'高端制造与航空航天动力', group:'industrial_energy',
+    characteristic:'工业板块占 8.44%，以 GE Aerospace（0.52%）等航空动力、基建与国防龙头为核心，深度受益于全球航空复苏、电网升级与再工业化投资。',
+    labels:[
+      {text:'GE Aerospace 0.52% · 工业 8.44%', point:[-0.6, 2.1, 2.3]},
+      {text:'美国高端制造与基建底座', point:[-0.4, 1.1, 2.0]}
+    ]
+  },
+  'infra_peers.infra': {
+    id:'infra_peers.infra', name:'指数编制、托管与交易所基建', group:'infra_peers',
+    characteristic:'SPY 的高效运转依托三大机构铁三角：标普道琼斯指数（SPGI）负责 GAAP 连续盈利筛选与成分调整；道富环球（STT）担任托管与行政管理人；洲际交易所旗下 NYSE Arca 提供挂牌交易与日均 5,743 万股的顶级流动性。',
+    labels:[
+      {text:'State Street + S&P DJI + NYSE Arca', point:[0.0, 2.3, -2.7]},
+      {text:'日均 5,743 万股极速做市流动性', point:[-1.0, 1.2, -2.6]}
+    ]
+  },
+  'infra_peers.etfs': {
+    id:'infra_peers.etfs', name:'SPY vs VOO / IVV / SPYM 同业博弈', group:'infra_peers',
+    characteristic:'四只主流标普 500 ETF 跟踪同一指数，核心差异在于费率与交易生态：VOO（0.03%，2025 年 2 月规模反超 SPY 达 $1.10T）、IVV（0.03%，$677.7B）与 SPYM（0.02%）更受长期定投青睐；SPY（0.0945%，$724.5B）则凭借无可替代的期权链深度与机构流动性稳居交易之王。',
+    labels:[
+      {text:'VOO ($1.10T) / IVV / SPYM (0.02%)', point:[1.1, 1.9, -2.7]},
+      {text:'0.0945% 交易溢价 vs 0.02%-0.03% 定投', point:[0.0, 1.0, -3.1]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'spy', name:'SPY · 标普500 ETF', abbr:'SPY', exchange:'NYSE Arca', ticker:'SPY', groupId:'core', weight:100, isConstituent:false,
+    one:'美国首只上市 ETF（1993），$724.5B 规模与全球顶级期权流动性标杆',
+    topics:['core.uit','core.performance','infra_peers.infra','infra_peers.etfs'],
+    capabilityLabels:['$724.5B AUM','0.0945% 费率','日均 5,743 万股'],
+    route:'采用 UIT 单位投资信托架构完全复制标普 500 指数（503 家成分），换手率仅 3%；虽费率高于 VOO/IVV，但凭借极窄买卖价差与最深期权市场，成为全球机构对冲与短线交易首选。',
+    metric:'截至 2026/12/16–17：净值 $696.58 / 收盘 $716.80，AUM $724.47B，TTM PE 21.24x、FY1 PE 17.98x，30 天 SEC 股息率 1.07%，1993 成立至今 NAV 年化回报 10.64%。',
+    hq:'美国纽约（道富托管）', products:['NYSE Arca: SPY','季度现金分红 ($7.58/年)','全球最活跃 ETF 期权链','UIT 法定存续至 2118 年']
+  },
+  {
+    id:'aapl', name:'Apple 苹果', abbr:'AAPL', exchange:'NASDAQ', ticker:'AAPL', groupId:'tech', weight:7.90, isConstituent:true,
+    one:'SPY 第一大重仓股（7.90%），全球消费电子硬件与高毛利服务生态霸主',
+    topics:['tech.platform'],
+    capabilityLabels:['SPY 权重 7.90%','1.74 亿股持仓','现金流压舱石'],
+    route:'依托 iPhone、Mac、iPad 与高毛利 Services 订阅飞轮，稳居标普 500 单一最大权重股，其股价波动与巨额股票回购直接牵动 SPY 日内走向。',
+    metric:'2026/12/16–17 SPY 持仓 173,910,036 股，占比 7.90%（指数权重 7.93%），参考股价 $328.88。',
+    hq:'美国加州库比蒂诺', products:['iPhone / Mac / iPad','App Store & iCloud 服务','Apple Intelligence 端侧生态']
+  },
+  {
+    id:'msft', name:'Microsoft 微软', abbr:'MSFT', exchange:'NASDAQ', ticker:'MSFT', groupId:'tech', weight:5.20, isConstituent:true,
+    one:'SPY 第二大重仓股（5.20%），全球企业级云计算与 AI 生产力底座',
+    topics:['tech.platform'],
+    capabilityLabels:['SPY 权重 5.20%','Azure 云与 AI','企业软件护城河'],
+    route:'以 Azure 云基础设施、Microsoft 365 商业订阅与 Copilot AI 变现构建高可见度经常性收入，与苹果共同贡献 SPY 超 13% 权重。',
+    metric:'2026/12/16–17 SPY 持仓 88,484,834 股，占比 5.20%（指数权重 5.22%），参考股价 $439.91。',
+    hq:'美国华盛顿州雷德蒙德', products:['Microsoft Azure','Microsoft 365 & Copilot','LinkedIn / GitHub']
+  },
+  {
+    id:'nvda', name:'NVIDIA 英伟达', abbr:'NVDA', exchange:'NASDAQ', ticker:'NVDA', groupId:'tech', weight:4.95, isConstituent:true,
+    one:'SPY 第三大重仓股（4.95%），全球 AI 训练与推理算力核心引擎',
+    topics:['tech.semis','tech.platform'],
+    capabilityLabels:['SPY 权重 4.95%','2.88 亿股持仓','AI 算力龙头'],
+    route:'以全栈 GPU 架构、NVLink 互联与 CUDA 软件生态主导全球数据中心 AI 建设，是近年驱动标普 500 盈利预期（3–5 年 EPS +20.75%）的核心增量来源。',
+    metric:'2026/12/16–17 SPY 持仓 288,407,741 股，占比 4.95%（指数权重 4.96%），参考股价 $138.17。',
+    hq:'美国加州圣克拉拉', products:['数据中心 AI GPU 平台','CUDA 软件栈','网络与机架级算力系统']
+  },
+  {
+    id:'avgo', name:'Broadcom 博通', abbr:'AVGO', exchange:'NASDAQ', ticker:'AVGO', groupId:'tech', weight:2.85, isConstituent:true,
+    one:'SPY 第五大重仓股（2.85%），定制 AI 芯片（ASIC）与高速网络硅基巨头',
+    topics:['tech.semis'],
+    capabilityLabels:['SPY 权重 2.85%','AI ASIC 定制','高速交换与 VMware'],
+    route:'深度绑定超大云厂商的定制 AI 加速器（XPU）与以太网交换芯片，叠加 VMware 企业软件高毛利现金流，成为科技板块核心中坚。',
+    metric:'2026/12/16–17 SPY 持仓 56,702,026 股，占比 2.85%，参考股价 $384.88。',
+    hq:'美国加州帕洛阿尔托', products:['定制 AI ASIC (XPU)','数据中心以太网交换芯片','VMware 基础设施软件']
+  },
+  {
+    id:'mu', name:'Micron 美光科技', abbr:'MU', exchange:'NASDAQ', ticker:'MU', groupId:'tech', weight:1.50, isConstituent:true,
+    one:'SPY 第十二大重仓股（1.50%），美国本土高带宽内存（HBM）与存储龙头',
+    topics:['tech.semis'],
+    capabilityLabels:['SPY 权重 1.50%','HBM 高带宽存储','AI 服务器内存'],
+    route:'受益于 AI 训练/推理服务器对 HBM 与高容量 DRAM/NAND 的爆发式需求，权重跃升至标普 500 前 15，成为半导体周期的核心弹性标杆。',
+    metric:'2026/12/16–17 SPY 持仓 13,461,462 股，占比 1.50%，参考股价 $846.00。',
+    hq:'美国爱达荷州博伊西', products:['HBM 高带宽内存','数据中心 DDR5 / SSD','AI 终端 LPDDR5X']
+  },
+  {
+    id:'amd', name:'AMD 超威半导体', abbr:'AMD', exchange:'NASDAQ', ticker:'AMD', groupId:'tech', weight:1.23, isConstituent:true,
+    one:'SPY 第十四大重仓股（1.23%），数据中心 CPU 与 AI GPU 核心挑战者',
+    topics:['tech.semis'],
+    capabilityLabels:['SPY 权重 1.23%','EPYC 服务器 CPU','Instinct AI GPU'],
+    route:'在 EPYC 数据中心处理器持续扩大份额的同时，以 Instinct 系列加速卡切入全球大模型算力集群，为云巨头提供关键第二算力底座。',
+    metric:'2026/12/16–17 SPY 持仓 19,456,644 股，占比 1.23%，参考股价 $503.35。',
+    hq:'美国加州圣克拉拉', products:['EPYC 服务器处理器','Instinct AI 加速卡','Ryzen 终端芯片']
+  },
+  {
+    id:'pltr', name:'Palantir 帕兰提尔', abbr:'PLTR', exchange:'NASDAQ', ticker:'PLTR', groupId:'tech', weight:0.70, isConstituent:true,
+    one:'AI 决策软件代表成分股（0.70%），政企数据本体与 AIP 平台领军者',
+    topics:['tech.platform'],
+    capabilityLabels:['SPY 权重 0.70%','AIP 人工智能平台','政企高粘性软件'],
+    route:'凭借 Foundry、Gotham 与 AIP 平台帮助政府与商业客户将大模型落地至业务流，代表标普 500 新一代 AI 应用软件的新生力量。',
+    metric:'2026/12/16–17 SPY 持仓 27,429,668 股，占比 0.70%，参考股价 $195.60。',
+    hq:'美国科罗拉多州丹佛', products:['Palantir AIP','Foundry 商业数据平台','Gotham 国防情报平台']
+  },
+  {
+    id:'googl', name:'Alphabet 谷歌', abbr:'GOOG', exchange:'NASDAQ', ticker:'GOOGL / GOOG', groupId:'comm_cons', weight:4.66, isConstituent:true,
+    one:'A/C 股合计占 SPY 4.66%，全球搜索、YouTube、云与 AI 模型全栈巨头',
+    topics:['comm_cons.internet'],
+    capabilityLabels:['合计权重 4.66%','搜索 + YouTube','Google Cloud & AI'],
+    route:'在标普 500 中以 GOOGL（2.59%）与 GOOG（2.07%）双类别计入，合计权重稳居前四，以搜索广告现金流反哺 Google Cloud 与自研芯片/AI 模型迭代。',
+    metric:'2026/12/16–17 SPY 持有 GOOGL 69.94M 股（2.59%）+ GOOG 56.65M 股（2.07%），合计 4.66%，GOOGL 参考价 $279.94。',
+    hq:'美国加州山景城', products:['Google Search & Ads','YouTube','Google Cloud & Gemini AI']
+  },
+  {
+    id:'amzn', name:'Amazon 亚马逊', abbr:'AMZN', exchange:'NASDAQ', ticker:'AMZN', groupId:'comm_cons', weight:4.07, isConstituent:true,
+    one:'SPY 第四大单一代码重仓股（4.07%），北美电商物流与 AWS 云计算霸主',
+    topics:['comm_cons.internet','comm_cons.retail'],
+    capabilityLabels:['SPY 权重 4.07%','AWS 云基础设施','Prime 零售与广告'],
+    route:'横跨可选消费主战场与企业级 AWS 云计算利润引擎，叠加站内高毛利数字广告，是标普 500 消费与科技融合的典型枢纽。',
+    metric:'2026/12/16–17 SPY 持仓 116,962,779 股，占比 4.07%（指数权重 4.09%），参考股价 $259.53。',
+    hq:'美国华盛顿州西雅图', products:['Amazon Web Services (AWS)','Prime 电商与履约网络','Amazon Advertising']
+  },
+  {
+    id:'meta', name:'Meta Platforms', abbr:'META', exchange:'NASDAQ', ticker:'META', groupId:'comm_cons', weight:2.48, isConstituent:true,
+    one:'SPY 第七大重仓股（2.48%），全球 30 亿级社交应用家族与 AI 广告引擎',
+    topics:['comm_cons.internet'],
+    capabilityLabels:['SPY 权重 2.48%','AI 精准广告推荐','全球社交网络'],
+    route:'通过 Facebook、Instagram 与 WhatsApp 全球流量矩阵结合开源大模型与 AI 广告排序系统，持续贡献通信服务板块高利润率增长。',
+    metric:'2026/12/16–17 SPY 持仓 26,275,390 股，占比 2.48%，参考股价 $704.00。',
+    hq:'美国加州门洛帕克', products:['Facebook / Instagram / WhatsApp','Meta AI 广告引擎','Reality Labs 穿戴设备']
+  },
+  {
+    id:'tsla', name:'Tesla 特斯拉', abbr:'TSLA', exchange:'NASDAQ', ticker:'TSLA', groupId:'comm_cons', weight:1.70, isConstituent:true,
+    one:'SPY 可选消费核心权重（1.70%），电动车、储能与自动驾驶先锋',
+    topics:['comm_cons.internet'],
+    capabilityLabels:['SPY 权重 1.70%','EV 与能源存储','FSD 自动驾驶'],
+    route:'兼具制造业规模与高 Beta 科技估值属性，其交付节奏、储能业务及自动驾驶进展是标普 500 可选消费板块的重要波动源。',
+    metric:'2026/12/16–17 SPY 持仓 33,591,114 股，占比 1.70%，参考股价 $375.98。',
+    hq:'美国得克萨斯州奥斯汀', products:['纯电动车型矩阵','Megapack 储能系统','FSD 自动驾驶软件']
+  },
+  {
+    id:'wmt', name:'Walmart 沃尔玛', abbr:'WMT', exchange:'NYSE', ticker:'WMT', groupId:'comm_cons', weight:0.88, isConstituent:true,
+    one:'必选消费零售龙头（0.88%），全美最大线下商超与全渠道履约网络',
+    topics:['comm_cons.retail'],
+    capabilityLabels:['SPY 权重 0.88%','全美民生零售','电商与广告转型'],
+    route:'以极致供应链成本优势稳占美国居民日常消费入口，并通过 Walmart+ 会员与零售广告业务提升盈利韧性。',
+    metric:'2026/12/16–17 SPY 持仓 53,104,572 股，占比 0.88%，参考股价 $120.05。',
+    hq:'美国阿肯色州本顿维尔', products:['Walmart Supercenter','Sam’s Club 会员店','Walmart Connect 广告']
+  },
+  {
+    id:'cost', name:'Costco 开市客', abbr:'COST', exchange:'NASDAQ', ticker:'COST', groupId:'comm_cons', weight:0.75, isConstituent:true,
+    one:'仓储会员制零售标杆（0.75%），超高续费率与精选 SKU 商业典范',
+    topics:['comm_cons.retail'],
+    capabilityLabels:['SPY 权重 0.75%','会员费盈利模式','Kirkland 自有品牌'],
+    route:'将商品毛利率压至极低、主要依靠高粘性会员费创造稳定利润，是必选消费板块中最具穿越周期能力的复利资产之一。',
+    metric:'2026/12/16–17 SPY 持仓 5,287,576 股，占比 0.75%，参考股价 $1,018.25。',
+    hq:'美国华盛顿州伊萨夸', products:['全球仓储会员店','Kirkland Signature','高粘性会员订阅']
+  },
+  {
+    id:'pg', name:'Procter & Gamble 宝洁', abbr:'PG', exchange:'NYSE', ticker:'PG', groupId:'comm_cons', weight:0.67, isConstituent:true,
+    one:'全球日化必选消费巨擘（0.67%），数十年连续提息的股息之王',
+    topics:['comm_cons.retail'],
+    capabilityLabels:['SPY 权重 0.67%','全球日化品牌群','高确定性分红'],
+    route:'手握汰渍、帮宝适、吉列等数十个十亿美元级日用品牌，在经济放缓期为 SPY 提供低波动与稳定股息缓冲。',
+    metric:'2026/12/16–17 SPY 持仓 27,711,517 股，占比 0.67%，参考股价 $171.65。',
+    hq:'美国俄亥俄州辛辛那提', products:['织物与家居护理','婴儿及个人护理','全球消费品分销网络']
+  },
+  {
+    id:'brk', name:'Berkshire Hathaway 伯克希尔', abbr:'BRK.B', exchange:'NYSE', ticker:'BRK.B', groupId:'financials', weight:1.72, isConstituent:true,
+    one:'SPY 第十大重仓股（1.72%），金融板块头号权重与美国实体经济缩影',
+    topics:['financials.banks'],
+    capabilityLabels:['SPY 权重 1.72%','保险浮存金','实体铁路与能源'],
+    route:'横跨 GEICO 等保险浮存金、BNSF 铁路、能源公用事业与庞大美债/股权组合，是非科技领域在 SPY 中权重最高的价值压舱石。',
+    metric:'2026/12/16–17 SPY 持仓 22,197,983 股，占比 1.72%（指数权重 1.73%），参考股价 $564.51。',
+    hq:'美国内布拉斯加州奥马哈', products:['保险与再保险业务','BNSF 铁路与能源','庞大现金与股票组合']
+  },
+  {
+    id:'jpm', name:'JPMorgan Chase 摩根大通', abbr:'JPM', exchange:'NYSE', ticker:'JPM', groupId:'financials', weight:1.29, isConstituent:true,
+    one:'美国资产规模第一大行（1.29%），商业银行、投行与资管全能巨头',
+    topics:['financials.banks'],
+    capabilityLabels:['SPY 权重 1.29%','全美第一大行','利率与信贷晴雨表'],
+    route:'凭借堡垒级资产负债表、净息差管理与华尔街领先投行业务，成为观察美联储利率政策与美国信贷健康度的核心风向标。',
+    metric:'2026/12/16–17 SPY 持仓 31,682,569 股，占比 1.29%，参考股价 $300.61。',
+    hq:'美国纽约', products:['Chase 零售与信用卡','企业与投资银行','J.P. Morgan 资产管理']
+  },
+  {
+    id:'v', name:'Visa 维萨', abbr:'V', exchange:'NYSE', ticker:'V', groupId:'financials', weight:1.18, isConstituent:true,
+    one:'全球最大支付清算网络（1.18%），轻资产、高利润率消费基建',
+    topics:['financials.payments'],
+    capabilityLabels:['SPY 权重 1.18%','全球卡清算网络','天然抗通胀收费'],
+    route:'不承担发卡信用风险，按全球刷卡与跨境交易额收取网络清算费，在通胀与名义消费增长周期中具备极强盈利弹性。',
+    metric:'2026/12/16–17 SPY 持仓 20,310,508 股，占比 1.18%，参考股价 $424.00。',
+    hq:'美国加州旧金山', products:['VisaNet 全球清算网络','跨境支付与增值风控','借记卡/信用卡网络授权']
+  },
+  {
+    id:'ma', name:'Mastercard 万事达', abbr:'MA', exchange:'NYSE', ticker:'MA', groupId:'financials', weight:0.86, isConstituent:true,
+    one:'全球支付双寡头之一（0.86%），深耕跨境结算与金融科技增值服务',
+    topics:['financials.payments'],
+    capabilityLabels:['SPY 权重 0.86%','跨境交易高增速','支付风控服务'],
+    route:'与 Visa 共同构建全球非现金支付双寡头格局，在国际旅行跨境交易与反欺诈数据服务领域保持强劲增长。',
+    metric:'2026/12/16–17 SPY 持仓 9,635,241 股，占比 0.86%，参考股价 $647.28。',
+    hq:'美国纽约州珀切斯', products:['全球支付清算网络','跨境消费结算','网络安全与风控数据']
+  },
+  {
+    id:'lly', name:'Eli Lilly 礼来', abbr:'LLY', exchange:'NYSE', ticker:'LLY', groupId:'healthcare', weight:1.77, isConstituent:true,
+    one:'SPY 第九大重仓股（1.77%），全球市值领先的代谢与创新药巨头',
+    topics:['healthcare.pharma'],
+    capabilityLabels:['SPY 权重 1.77%','GLP-1 代谢药','医疗板块领头羊'],
+    route:'凭借糖尿病、减重代谢药物及神经科学创新管线实现爆发式增长，打破科技股对 SPY 前十大重仓的垄断，独自扛起医疗板块成长大旗。',
+    metric:'2026/12/16–17 SPY 持仓 9,537,187 股，占比 1.77%，参考股价 $1,328.81。',
+    hq:'美国印第安纳州印第安纳波利斯', products:['GLP-1 代谢与减重管线','肿瘤与免疫创新药','神经科学研发管线']
+  },
+  {
+    id:'jnj', name:'Johnson & Johnson 强生', abbr:'JNJ', exchange:'NYSE', ticker:'JNJ', groupId:'healthcare', weight:1.01, isConstituent:true,
+    one:'AAA 级信用医疗蓝筹（1.01%），创新制药与医疗器械双轮驱动',
+    topics:['healthcare.pharma'],
+    capabilityLabels:['SPY 权重 1.01%','创新药 + 医疗器械','低波动防御蓝筹'],
+    route:'剥离消费健康业务后聚焦高壁垒肿瘤免疫制药与心血管/骨科医疗科技，是医疗板块核心防御与稳健股息代表。',
+    metric:'2026/12/16–17 SPY 持仓 28,717,795 股，占比 1.01%，参考股价 $252.96。',
+    hq:'美国新泽西州新布伦瑞克', products:['创新制药（肿瘤/免疫）','MedTech 医疗器械','连续数十年稳健派息']
+  },
+  {
+    id:'abbv', name:'AbbVie 艾伯维', abbr:'ABBV', exchange:'NYSE', ticker:'ABBV', groupId:'healthcare', weight:0.83, isConstituent:true,
+    one:'免疫学与医美生物制药龙头（0.83%），高股息与管线迭代典范',
+    topics:['healthcare.pharma'],
+    capabilityLabels:['SPY 权重 0.83%','免疫学主力管线','稳健高股息回报'],
+    route:'成功实现核心免疫产品代际切换并拓展神经与医美赛道，为 SPY 医疗健康板块提供扎实的盈利与股息贡献。',
+    metric:'2026/12/16–17 SPY 持仓 21,055,892 股，占比 0.83%，参考股价 $285.03。',
+    hq:'美国伊利诺伊州北芝加哥', products:['自身免疫创新药物','神经科学与肿瘤管线','艾尔建医美产品线']
+  },
+  {
+    id:'xom', name:'ExxonMobil 埃克森美孚', abbr:'XOM', exchange:'NYSE', ticker:'XOM', groupId:'industrial_energy', weight:1.00, isConstituent:true,
+    one:'能源板块头号龙头（1.00%），全球一体化油气勘探、炼化与现金牛',
+    topics:['industrial_energy.energy'],
+    capabilityLabels:['SPY 权重 1.00%','一体化油气巨头','通胀对冲与回购'],
+    route:'依托二叠纪盆地与圭亚那低成本优质油气资产，在能源价格上行期为 SPY 提供稀缺的通胀保护与丰厚现金回馈。',
+    metric:'2026/12/16–17 SPY 持仓 49,007,496 股，占比 1.00%，参考股价 $150.23。',
+    hq:'美国得克萨斯州斯普林', products:['上游油气勘探开发','全球炼化与化工','低碳碳捕集布局']
+  },
+  {
+    id:'cvx', name:'Chevron 雪佛龙', abbr:'CVX', exchange:'NYSE', ticker:'CVX', groupId:'industrial_energy', weight:0.63, isConstituent:true,
+    one:'美国第二大综合能源巨头（0.63%），严守资本纪律的高分红油气龙头',
+    topics:['industrial_energy.energy'],
+    capabilityLabels:['SPY 权重 0.63%','高股息能源蓝筹','全球 LNG 与油气'],
+    route:'与埃克森美孚共同构成标普 500 能源板块（3.44%）近半壁江山，以稳健资产负债表支撑长期股息增长。',
+    metric:'2026/12/16–17 SPY 持仓 23,556,693 股，占比 0.63%，参考股价 $197.26。',
+    hq:'美国得克萨斯州休斯敦', products:['上游原油与天然气','全球 LNG 项目','下游燃料与润滑油']
+  },
+  {
+    id:'ge', name:'GE Aerospace', abbr:'GE', exchange:'NYSE', ticker:'GE', groupId:'industrial_energy', weight:0.52, isConstituent:true,
+    one:'工业板块领军龙头（0.52%），全球商用与军用航空发动机霸主',
+    topics:['industrial_energy.aero'],
+    capabilityLabels:['SPY 权重 0.52%','商用航发售后复利','工业 8.44% 代表'],
+    route:'分拆独立后聚焦高壁垒航空推进系统，依托庞大全球装机量享受长达数十年的高毛利航发维修与备件服务收入。',
+    metric:'2026/12/17 标普 500 权重 0.52%，参考股价 $331.85。',
+    hq:'美国俄亥俄州埃文代尔', products:['商用客机喷气发动机','国防航空推进系统','全生命周期维保服务']
+  },
+  {
+    id:'stt', name:'State Street 道富环球', abbr:'STT', exchange:'NYSE', ticker:'STT', groupId:'infra_peers', weight:0, isConstituent:true,
+    one:'SPY 信托受托人（Trustee）与行政管理人，SPDR 品牌缔造者',
+    topics:['infra_peers.infra','core.uit'],
+    capabilityLabels:['SPY 受托与管理','托管费 0.0492%','SPDR 家族发行商'],
+    route:'自 1993 年与美交所共同推出 SPY 以来担任信托受托人与管理人，负责日常申赎核算、资产托管与季度分红派发，同时推出 0.02% 超低费率姐妹基金 SPYM。',
+    metric:'招股书披露 SPY 0.0945% 总费率中，道富受托管理费占 0.0492%、营销推广占 0.0132%。',
+    hq:'美国马萨诸塞州波士顿', products:['SPY / SPYM 受托管理','全球机构资产托管','SPDR 行业 ETF 矩阵']
+  },
+  {
+    id:'spgi', name:'S&P Global 标普全球', abbr:'SPGI', exchange:'NYSE', ticker:'SPGI', groupId:'infra_peers', weight:0, isConstituent:true,
+    one:'标普 500 指数编制方（S&P DJI），掌管成分股筛选委员会与授权',
+    topics:['infra_peers.infra','core.uit'],
+    capabilityLabels:['指数筛选委员会','GAAP 盈利门槛','授权费 0.0301%'],
+    route:'旗下标普道琼斯指数委员会执行严苛的入池标准：要求连续最近一季及近四季累计 GAAP 净利润为正且上市满 12 个月，使标普 500 天然具备优胜劣汰的质量因子。',
+    metric:'招股书披露 SPY 每年向标普支付 0.0301% 指数授权费（占总费率近三分之一）。',
+    hq:'美国纽约', products:['S&P 500 Index 指数编制','标普全球信用评级','S&P Capital IQ 数据']
+  },
+  {
+    id:'ice', name:'NYSE Arca / ICE', abbr:'ICE', exchange:'NYSE', ticker:'ICE', groupId:'infra_peers', weight:0, isConstituent:true,
+    one:'SPY 主上市交易所与发起人（PDR Services LLC 母公司）',
+    topics:['infra_peers.infra'],
+    capabilityLabels:['NYSE Arca 挂牌','PDR 发起人','极速做市撮合'],
+    route:'洲际交易所（ICE）不仅通过 NYSE Arca 为 SPY 提供全天候核心挂牌流动性与日均 5,743 万股撮合，旗下 PDR Services LLC 更是 SPY 信托的法定发起人。',
+    metric:'支撑 SPY 日均 5,743 万股成交量与近乎零基点的买卖价差。',
+    hq:'美国佐治亚州亚特兰大 / 纽约', products:['NYSE Arca ETF 交易平台','PDR Services LLC 发起人','全球衍生品与清算所']
+  },
+  {
+    id:'voo', name:'Vanguard S&P 500 (VOO)', abbr:'VOO', exchange:'NYSE Arca', ticker:'VOO', groupId:'infra_peers', weight:0, isConstituent:false,
+    one:'全球最大 ETF（$1.10T 规模），以 0.03% 低费率领跑长期定投市场',
+    topics:['infra_peers.etfs'],
+    capabilityLabels:['0.03% 低费率','$1.10T AUM','2025.2 反超 SPY'],
+    route:'采用开放式基金结构，允许股息中途再投资与证券借贷，费率仅为 SPY 的约三分之一；2025 年 2 月规模历史性超越 SPY，成为长期配置资金的首选。',
+    metric:'费率 0.03%（每万美元年费 $3 vs SPY $9.45）；2026 年 10 月规模达 $1.10T，股息率约 1.16%。',
+    hq:'美国宾夕法尼亚州福吉谷', products:['NYSE Arca: VOO','开放式 ETF 架构','低成本长期定投标杆']
+  },
+  {
+    id:'ivv', name:'iShares Core S&P 500 (IVV)', abbr:'IVV', exchange:'NYSE Arca', ticker:'IVV', groupId:'infra_peers', weight:0, isConstituent:false,
+    one:'贝莱德旗下标普 500 旗舰 ETF（$677.7B），机构低费率配置核心',
+    topics:['infra_peers.etfs'],
+    capabilityLabels:['0.03% 低费率','$677.7B AUM','支持证券借贷'],
+    route:'与 VOO 同样收取 0.03% 年费并支持股息再投资与证券借贷，在机构资产配置、模型组合及养老金通道中占据极高份额。',
+    metric:'费率 0.03%，2026 年 10 月规模达 $677.70B，股息率约 1.15%，日均成交额约 $50 亿。',
+    hq:'美国纽约（贝莱德旗下）', products:['NYSE Arca: IVV','开放式 ETF 架构','机构模型组合核心']
+  },
+  {
+    id:'spym', name:'SPDR Portfolio S&P 500 (SPYM)', abbr:'SPYM', exchange:'NYSE Arca', ticker:'SPYM', groupId:'infra_peers', weight:0, isConstituent:false,
+    one:'道富同门超低费率版标普 500 ETF（0.02%），主打极致定投性价比',
+    topics:['infra_peers.etfs'],
+    capabilityLabels:['0.02% 最低费率','道富同门产品','散户定投利器'],
+    route:'为在长期定投赛道正面迎战 VOO/IVV，道富推出 0.02% 全市场最低费率的 SPYM，与主打机构及期权交易的 SPY 形成“双旗舰”分层布局。',
+    metric:'费率仅 0.02%（约为 SPY 0.0945% 的五分之一，每万美元年费仅 $2）。',
+    hq:'美国波士顿（道富环球）', products:['NYSE Arca: SPYM','0.02% 超低费率','开放式基金架构']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'stt',   target:'spy',   type:'governance', label:'信托受托与管理 (0.0492%)', detail:'道富环球（State Street）担任 SPY 信托受托人与管理人，负责资产托管、申赎核算与季度分红。', url:'https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy'},
+  {id:'r2',  source:'spgi',  target:'spy',   type:'governance', label:'指数编制与授权 (0.0301%)', detail:'标普道琼斯指数委员会通过 GAAP 盈利筛选决定成分股，并向 SPY 授予标普 500 商标与指数许可。', url:'https://www.sec.gov/Archives/edgar/data/884394/000119312526022775/d77353d497.htm'},
+  {id:'r3',  source:'ice',   target:'spy',   type:'governance', label:'主上市交易与 PDR 发起', detail:'ICE 旗下 NYSE Arca 为 SPY 主上市地，子公司 PDR Services LLC 为法定发起人，保障日均 5,743 万股流动性。', url:'https://www.sec.gov/Archives/edgar/data/884394/000119312526022775/d77353d497.htm'},
+  {id:'r4',  source:'voo',   target:'spy',   type:'peer',       label:'0.03% vs 0.0945% 规模竞争', detail:'VOO 凭借 0.03% 低费率与开放式架构，于 2025 年 2 月超越 SPY 成为全球最大 ETF（$1.10T）。', url:'https://www.fool.com/investing/2026/10/16/voo-vti-spy-ivv-how-4-index-funds-differ/'},
+  {id:'r5',  source:'ivv',   target:'spy',   type:'peer',       label:'贝莱德 0.03% 同业博弈', detail:'IVV（$677.7B）与 SPY 跟踪相同指数，但在长期配置成本与证券借贷灵活性上更具优势。', url:'https://www.fool.com/investing/2026/03/18/voo-spy-ivv-one-factor-sets-sp-500-etfs-apart/'},
+  {id:'r6',  source:'stt',   target:'spym',  type:'governance', label:'0.02% 超低费率同门双旗舰', detail:'道富以 SPYM（0.02%）承接长期定投客群，与主打高流动性与期权交易的 SPY 形成互补。', url:'https://www.nerdwallet.com/investing/learn/sp-500-etfs'},
+  {id:'r7',  source:'spym',  target:'spy',   type:'peer',       label:'同门费率分层 (0.02% vs 0.0945%)', detail:'每投入 $10,000，SPYM 年费 $2、SPY 年费 $9.45；前者适合长持，后者称霸期权与活跃交易。', url:'https://www.nerdwallet.com/investing/learn/sp-500-etfs'},
+  {id:'r8',  source:'aapl',  target:'spy',   type:'weight',     label:'第 1 大重仓 · 7.90%', detail:'SPY 持有 1.739 亿股苹果，占基金净资产 7.90%，是指数头号单票权重。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r9',  source:'msft',  target:'spy',   type:'weight',     label:'第 2 大重仓 · 5.20%', detail:'SPY 持有 8,848 万股微软，占基金净资产 5.20%，贡献稳定的企业云软件盈利底座。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r10', source:'nvda',  target:'spy',   type:'weight',     label:'第 3 大重仓 · 4.95%', detail:'SPY 持有 2.884 亿股英伟达，占基金净资产 4.95%，是 AI 算力资本开支的核心受益股。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r11', source:'amzn',  target:'spy',   type:'weight',     label:'第 4 大单票 · 4.07%', detail:'SPY 持有 1.170 亿股亚马逊，占 4.07%，横跨可选消费零售与 AWS 云计算。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r12', source:'googl', target:'spy',   type:'weight',     label:'A+C 股合计 · 4.66%', detail:'SPY 同时持有 GOOGL（2.59%）与 GOOG（2.07%），合计权重 4.66%。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r13', source:'avgo',  target:'spy',   type:'weight',     label:'第 5 大单票 · 2.85%', detail:'SPY 持有 5,670 万股博通，占 2.85%，体现定制 AI 芯片与高速网络权重提升。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r14', source:'meta',  target:'spy',   type:'weight',     label:'通信核心重仓 · 2.48%', detail:'SPY 持有 2,628 万股 Meta，占 2.48%，与谷歌共同主导通信服务板块。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r15', source:'lly',   target:'spy',   type:'weight',     label:'医疗头号重仓 · 1.77%', detail:'SPY 持有 954 万股礼来，占 1.77%，是唯一跻身前十大的医疗健康成分股。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r16', source:'brk',   target:'spy',   type:'weight',     label:'金融头号重仓 · 1.72%', detail:'SPY 持有 2,220 万股伯克希尔 B 股，占 1.72%，位居前十大成分股。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r17', source:'tsla',  target:'spy',   type:'weight',     label:'可选消费核心 · 1.70%', detail:'SPY 持有 3,359 万股特斯拉，占 1.70%，代表新能源车与自动驾驶主题。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r18', source:'nvda',  target:'msft',  type:'synergy',    label:'AI 数据中心算力供应', detail:'微软 Azure 是英伟达大规模 AI GPU 集群的核心云端采购与部署方。', url:'https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy'},
+  {id:'r19', source:'nvda',  target:'meta',  type:'synergy',    label:'大模型训练集群采购', detail:'Meta 巨额 AI 资本开支持续采购英伟达算力芯片，支撑推荐算法与开源模型训练。', url:'https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy'},
+  {id:'r20', source:'mu',    target:'nvda',  type:'synergy',    label:'HBM 高带宽内存配套', detail:'美光科技为新一代 AI 加速卡提供关键 HBM 内存，共同推动半导体权重扩张。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r21', source:'avgo',  target:'googl', type:'synergy',    label:'定制 AI ASIC (TPU) 协力', detail:'博通深度参与谷歌等超大云厂商定制 AI 芯片及高速网络交换架构。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r22', source:'amd',   target:'msft',  type:'synergy',    label:'云服务器 CPU/GPU 协作', detail:'AMD EPYC 与 Instinct 算力芯片广泛部署于微软、亚马逊等云巨头数据中心。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r23', source:'brk',   target:'aapl',  type:'synergy',    label:'长期价值投资重仓关联', detail:'苹果长期位居伯克希尔公开股票投资组合核心位置，形成跨板块权益联动。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r24', source:'v',     target:'jpm',   type:'synergy',    label:'发卡行与清算网络协作', detail:'摩根大通 Chase 信用卡体系与 Visa 清算网络深度协同，驱动美国消费金融流水。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r25', source:'ma',    target:'jpm',   type:'synergy',    label:'全球支付与银行协同', detail:'万事达与大型商业银行合作拓展全球消费支付、商业卡及风控服务。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r26', source:'wmt',   target:'amzn',  type:'peer',       label:'北美全渠道零售竞争', detail:'沃尔玛以线下商超密度迎战亚马逊电商履约与 Prime 会员生态。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r27', source:'cost',  target:'wmt',   type:'peer',       label:'会员制仓储零售博弈', detail:'开市客与沃尔玛旗下 Sam’s Club 在高复购会员零售赛道良性竞争。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r28', source:'jnj',   target:'lly',   type:'sector',     label:'医疗健康板块双支柱', detail:'礼来（成长）与强生（稳健防御）共同稳固医疗健康 10.58% 行业权重。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r29', source:'abbv',  target:'jnj',   type:'sector',     label:'免疫学与高息制药共振', detail:'艾伯维与强生均以创新免疫制药与持续派息构成医疗板块现金流防线。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r30', source:'xom',   target:'cvx',   type:'sector',     label:'能源板块双雄通胀对冲', detail:'埃克森美孚（1.00%）与雪佛龙（0.63%）合计占标普 500 能源板块近半权重。', url:'https://stockanalysis.com/etf/spy/holdings/'},
+  {id:'r31', source:'ge',    target:'spy',   type:'weight',     label:'工业板块标杆 · 0.52%', detail:'GE Aerospace 代表标普 500 工业板块（8.44%）高端制造与航空动力核心资产。', url:'https://www.slickcharts.com/sp500'},
+  {id:'r32', source:'pltr',  target:'msft',  type:'synergy',    label:'企业级 AI 云端部署', detail:'Palantir AIP 与主流云基础设施结合，加速政企 AI 工作流商业化落地。', url:'https://stockanalysis.com/etf/spy/holdings/'}
+];
+
+const RELATION_COLORS = {
+  governance: '#EC4899',
+  peer:       '#F59E0B',
+  weight:     '#10B981',
+  synergy:    '#3B82F6',
+  sector:     '#14B8A6'
+};
+
+const PRIORITY = ['spy','aapl','msft','nvda','googl','amzn','avgo','meta','lly','brk','tsla','mu','jpm','amd','v','jnj','xom','wmt','ma','abbv','cost','pltr','pg','cvx','ge','voo','ivv','spym','stt','spgi','ice'];
+
+const ENTITY_META = {
+  'spy':  {tag:'AUM $724.5B', stats:[{label:'基金规模 AUM',value:'$724.47B',sub:'SSGA 2026.12.16 · 10.4亿份'},{label:'最新净值/收盘',value:'$696.58',sub:'12/17 收盘 $716.80 · 52周高 $781.6'},{label:'总费率 / 换手',value:'0.0945%',sub:'换手率 3% · 托管0.0492%+授权0.0301%'},{label:'估值与回报',value:'17.98x PE',sub:'FY1 PE · 成立至今 10.64%/年'}]},
+  'aapl': {tag:'权重 7.90%', stats:[{label:'SPY 持仓权重',value:'7.90%',sub:'第 1 大重仓 · 1.739 亿股'},{label:'参考股价',value:'$328.88',sub:'信息技术板块头号压舱石'}]},
+  'msft': {tag:'权重 5.20%', stats:[{label:'SPY 持仓权重',value:'5.20%',sub:'第 2 大重仓 · 8,848 万股'},{label:'参考股价',value:'$439.91',sub:'企业云与 AI 生产力龙头'}]},
+  'nvda': {tag:'权重 4.95%', stats:[{label:'SPY 持仓权重',value:'4.95%',sub:'第 3 大重仓 · 2.884 亿股'},{label:'参考股价',value:'$138.17',sub:'AI 算力芯片核心引擎'}]},
+  'avgo': {tag:'权重 2.85%', stats:[{label:'SPY 持仓权重',value:'2.85%',sub:'第 5 大单票 · 5,670 万股'},{label:'参考股价',value:'$384.88',sub:'定制 AI ASIC 与高速网络'}]},
+  'mu':   {tag:'权重 1.50%', stats:[{label:'SPY 持仓权重',value:'1.50%',sub:'第 12 大重仓 · 1,346 万股'},{label:'参考股价',value:'$846.00',sub:'HBM 与数据中心存储龙头'}]},
+  'amd':  {tag:'权重 1.23%', stats:[{label:'SPY 持仓权重',value:'1.23%',sub:'第 14 大重仓 · 1,946 万股'},{label:'参考股价',value:'$503.35',sub:'EPYC CPU + Instinct GPU'}]},
+  'pltr': {tag:'权重 0.70%', stats:[{label:'SPY 持仓权重',value:'0.70%',sub:'2,743 万股 · AI 应用新锐'},{label:'参考股价',value:'$195.60',sub:'政企 AI 决策平台'}]},
+  'googl':{tag:'合计 4.66%', stats:[{label:'A+C 合计权重',value:'4.66%',sub:'GOOGL 2.59% + GOOG 2.07%'},{label:'参考股价',value:'$279.94',sub:'搜索、YouTube 与云全栈'}]},
+  'amzn': {tag:'权重 4.07%', stats:[{label:'SPY 持仓权重',value:'4.07%',sub:'第 4 大单票 · 1.170 亿股'},{label:'参考股价',value:'$259.53',sub:'北美电商与 AWS 云计算'}]},
+  'meta': {tag:'权重 2.48%', stats:[{label:'SPY 持仓权重',value:'2.48%',sub:'第 7 大单票 · 2,628 万股'},{label:'参考股价',value:'$704.00',sub:'全球社交与 AI 精准广告'}]},
+  'tsla': {tag:'权重 1.70%', stats:[{label:'SPY 持仓权重',value:'1.70%',sub:'第 11 大单票 · 3,359 万股'},{label:'参考股价',value:'$375.98',sub:'EV、储能与 FSD 自动驾驶'}]},
+  'wmt':  {tag:'权重 0.88%', stats:[{label:'SPY 持仓权重',value:'0.88%',sub:'5,310 万股 · 零售巨头'},{label:'参考股价',value:'$120.05',sub:'必选消费与全渠道履约'}]},
+  'cost': {tag:'权重 0.75%', stats:[{label:'SPY 持仓权重',value:'0.75%',sub:'529 万股 · 仓储会员标杆'},{label:'参考股价',value:'$1,018.25',sub:'超高续费率复利资产'}]},
+  'pg':   {tag:'权重 0.67%', stats:[{label:'SPY 持仓权重',value:'0.67%',sub:'2,771 万股 · 日化蓝筹'},{label:'参考股价',value:'$171.65',sub:'防御消费与持续派息'}]},
+  'brk':  {tag:'权重 1.72%', stats:[{label:'SPY 持仓权重',value:'1.72%',sub:'第 10 大重仓 · 2,220 万股'},{label:'参考股价',value:'$564.51',sub:'金融板块头号价值基石'}]},
+  'jpm':  {tag:'权重 1.29%', stats:[{label:'SPY 持仓权重',value:'1.29%',sub:'第 13 大重仓 · 3,168 万股'},{label:'参考股价',value:'$300.61',sub:'美国资产规模第一大行'}]},
+  'v':    {tag:'权重 1.18%', stats:[{label:'SPY 持仓权重',value:'1.18%',sub:'第 15 大重仓 · 2,031 万股'},{label:'参考股价',value:'$424.00',sub:'全球支付清算第一网络'}]},
+  'ma':   {tag:'权重 0.86%', stats:[{label:'SPY 持仓权重',value:'0.86%',sub:'964 万股 · 支付双寡头'},{label:'参考股价',value:'$647.28',sub:'跨境结算与高毛利网络'}]},
+  'lly':  {tag:'权重 1.77%', stats:[{label:'SPY 持仓权重',value:'1.77%',sub:'第 9 大重仓 · 954 万股'},{label:'参考股价',value:'$1,328.81',sub:'医疗健康头号成长引擎'}]},
+  'jnj':  {tag:'权重 1.01%', stats:[{label:'SPY 持仓权重',value:'1.01%',sub:'2,872 万股 · AAA 级蓝筹'},{label:'参考股价',value:'$252.96',sub:'创新制药 + MedTech 器械'}]},
+  'abbv': {tag:'权重 0.83%', stats:[{label:'SPY 持仓权重',value:'0.83%',sub:'2,106 万股 · 免疫药龙头'},{label:'参考股价',value:'$285.03',sub:'高股息生物制药支柱'}]},
+  'xom':  {tag:'权重 1.00%', stats:[{label:'SPY 持仓权重',value:'1.00%',sub:'4,901 万股 · 能源头号权重'},{label:'参考股价',value:'$150.23',sub:'油气通胀对冲与回购'}]},
+  'cvx':  {tag:'权重 0.63%', stats:[{label:'SPY 持仓权重',value:'0.63%',sub:'2,356 万股 · 能源双雄'},{label:'参考股价',value:'$197.26',sub:'资本纪律与稳定派息'}]},
+  'ge':   {tag:'权重 0.52%', stats:[{label:'指数参考权重',value:'0.52%',sub:'工业板块（8.44%）代表'},{label:'参考股价',value:'$331.85',sub:'全球航空发动机与维保'}]},
+  'stt':  {tag:'受托管理人', stats:[{label:'受托管理费',value:'0.0492%',sub:'另含 0.0132% 营销费用'},{label:'核心生态角色',value:'SPDR 发行方',sub:'同时运营 SPY 与 SPYM'}]},
+  'spgi': {tag:'指数编制方', stats:[{label:'指数授权费',value:'0.0301%',sub:'占 SPY 总费率近 1/3'},{label:'核心入池标准',value:'GAAP 盈利',sub:'近一季与近四季累计为正'}]},
+  'ice':  {tag:'主上市交易所', stats:[{label:'挂牌交易平台',value:'NYSE Arca',sub:'日均 5,743 万股成交'},{label:'法定发起人',value:'PDR Services',sub:'ICE 旗下全资子公司'}]},
+  'voo':  {tag:'费率 0.03%', stats:[{label:'基金规模 AUM',value:'$1.10T',sub:'2025.2 起居全球第一'},{label:'年化费率/股息',value:'0.03%',sub:'股息率 ~1.16% · 开放式基金'}]},
+  'ivv':  {tag:'费率 0.03%', stats:[{label:'基金规模 AUM',value:'$677.7B',sub:'贝莱德旗舰标普 500 ETF'},{label:'年化费率/股息',value:'0.03%',sub:'股息率 ~1.15% · 支持借券'}]},
+  'spym': {tag:'费率 0.02%', stats:[{label:'年化总费率',value:'0.02%',sub:'全市场最低标普 500 费率'},{label:'每万美元年费',value:'$2.00',sub:'vs SPY $9.45 · 道富同门'}]}
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D S&P 500 SPY CAPITAL VAULT & SECTOR TOWERS
+      (Three.js r128)
+   ========================================================= */
+class SP500VaultScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.orbitRings = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.clusters = {};
+
+    this.target = new THREE.Vector3(0.0, 2.0, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.62;
+    this.phi = 1.05;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 14.2;
+    this.desiredSpan = 14.2;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧标普 500 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧标普 500 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090b);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfffcf5, 0.90);
+    key.position.set(14, 22, 16);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xd1fae5, 0.55);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xfef3c7, 0.36);
+    rim.position.set(10, -6, -14);
+    this.scene.add(rim);
+
+    this.buildVault();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090b : 0xf4f5f8);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.68 : 0.80;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x14171f : 0xe4e8ef);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x242a36 : 0xcbd4e0);
+    if (this.vaultFrameMat) this.vaultFrameMat.color.setHex(isDark ? 0x334155 : 0x64748b);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.45,
+      metalness: opts.metalness ?? 0.25,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 32), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.82) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 24, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.35, metalness: 0.3, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.085, speed = 0.28, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildVault() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Exchange & Liquidity Base Plinth
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x14171f, {roughness: 0.82, metalness: 0.12});
+    this.gridMat = this.mat(0x242a36, {roughness: 0.9});
+    this.addCyl(baseGroup, 5.4, 5.7, 0.34, 0, -0.17, 0, this.plinthMat);
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(5.15, 0.045, 10, 64),
+      this.mat(0x10b981, {emissive: 0x10b981, emissiveIntensity: 0.45})
+    );
+    outerRing.rotation.x = Math.PI / 2;
+    outerRing.position.y = 0.02;
+    baseGroup.add(outerRing);
+
+    for (let x = -4.0; x <= 4.0; x += 1.0) {
+      this.addBox(baseGroup, 0.02, 0.015, 8.0, x, 0.01, 0, this.gridMat);
+      this.addBox(baseGroup, 8.0, 0.015, 0.02, 0, 0.01, x, this.gridMat);
+    }
+
+    // 2. Outer Translucent UIT Glass Vault Shell (lifts & fades on interior/explode)
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.clusters.shell = {group: shellGroup, offset: new THREE.Vector3(0, 2.2, 0)};
+
+    const glassMat = this.mat(0x10b981, {transparent: true, opacity: 0.16, roughness: 0.12, metalness: 0.15, emissive: 0x064e3b, emissiveIntensity: 0.35});
+    this.vaultFrameMat = this.mat(0x334155, {transparent: true, opacity: 0.88, roughness: 0.3, metalness: 0.6});
+
+    const dome = this.addBox(shellGroup, 7.4, 4.7, 6.8, 0, 2.38, 0, glassMat);
+    const roof = this.addBox(shellGroup, 7.6, 0.12, 7.0, 0, 4.76, 0, this.vaultFrameMat);
+    this.shellMeshes.push(dome, roof);
+    for (const sx of [-3.7, 3.7]) {
+      for (const sz of [-3.4, 3.4]) {
+        this.shellMeshes.push(this.addBox(shellGroup, 0.12, 4.75, 0.12, sx, 2.38, sz, this.vaultFrameMat));
+      }
+    }
+
+    // 3. Center Core Spire: SPY UIT Monolith + Rotating Liquidity Rings
+    const coreGroup = new THREE.Group();
+    root.add(coreGroup);
+    this.clusters.core = {group: coreGroup, offset: new THREE.Vector3(0, 1.35, 0)};
+
+    const coreMat = this.mat(0x10b981, {roughness: 0.25, metalness: 0.5, emissive: 0x10b981, emissiveIntensity: 0.32});
+    const goldMat = this.mat(0xf59e0b, {roughness: 0.25, metalness: 0.65, emissive: 0xf59e0b, emissiveIntensity: 0.28});
+    this.addCyl(coreGroup, 0.62, 0.78, 3.35, 0, 1.68, 0, coreMat);
+    this.addCyl(coreGroup, 0.72, 0.72, 0.14, 0, 3.42, 0, goldMat);
+    this.addCyl(coreGroup, 0.36, 0.48, 0.42, 0, 3.70, 0, goldMat);
+
+    const orb1 = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.04, 10, 48), goldMat);
+    orb1.position.set(0, 2.45, 0);
+    orb1.rotation.x = Math.PI / 2.4;
+    coreGroup.add(orb1);
+    this.orbitRings.push({mesh: orb1, speed: 0.9, axis: 'z'});
+
+    const orb2 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 10, 48), coreMat);
+    orb2.position.set(0, 1.55, 0);
+    orb2.rotation.x = Math.PI / 2;
+    coreGroup.add(orb2);
+    this.orbitRings.push({mesh: orb2, speed: -0.65, axis: 'z'});
+
+    // 4. Information Technology Tower Cluster (34.87% — Tallest Sapphire Cluster)
+    const techGroup = new THREE.Group();
+    root.add(techGroup);
+    this.clusters.tech = {group: techGroup, offset: new THREE.Vector3(-1.35, 0.45, 0.85)};
+    const techMain = this.mat(0x3b82f6, {roughness: 0.3, metalness: 0.42, emissive: 0x1d4ed8, emissiveIntensity: 0.25});
+    const techSub  = this.mat(0x60a5fa, {roughness: 0.35, metalness: 0.38});
+    this.addBox(techGroup, 0.88, 4.25, 0.88, -2.15, 2.13, 1.15, techMain); // AAPL 7.9%
+    this.addBox(techGroup, 0.76, 3.35, 0.76, -1.30, 1.68, 1.55, techSub);  // MSFT 5.2%
+    this.addBox(techGroup, 0.76, 3.18, 0.76, -2.85, 1.59, 0.55, techMain); // NVDA 4.95%
+    this.addBox(techGroup, 0.62, 2.35, 0.62, -1.95, 1.18, 0.28, techSub);  // AVGO 2.85%
+    this.addBox(techGroup, 0.52, 1.68, 0.52, -2.95, 0.84, 1.52, this.mat(0x2563eb)); // MU / AMD
+
+    // 5. Communication & Consumer Cluster (24.37% — Violet Twin Towers)
+    const ccGroup = new THREE.Group();
+    root.add(ccGroup);
+    this.clusters.comm_cons = {group: ccGroup, offset: new THREE.Vector3(1.35, 0.35, 0.85)};
+    const ccMain = this.mat(0x8b5cf6, {roughness: 0.32, metalness: 0.38, emissive: 0x6d28d9, emissiveIntensity: 0.22});
+    const ccSub  = this.mat(0xa78bfa, {roughness: 0.38, metalness: 0.3});
+    this.addBox(ccGroup, 0.82, 3.10, 0.82, 2.15, 1.55, 1.15, ccMain); // GOOGL+GOOG 4.66%
+    this.addBox(ccGroup, 0.78, 2.82, 0.78, 1.32, 1.41, 1.55, ccSub);  // AMZN 4.07%
+    this.addBox(ccGroup, 0.64, 2.18, 0.64, 2.92, 1.09, 0.65, ccMain); // META 2.48%
+    this.addBox(ccGroup, 0.56, 1.72, 0.56, 2.72, 0.86, 1.68, ccSub);  // TSLA 1.70%
+    this.addBox(ccGroup, 0.52, 1.25, 0.52, 1.78, 0.63, 0.35, this.mat(0x7c3aed)); // WMT/COST/PG
+
+    // 6. Financials Cluster (12.44% — Amber Gold Institutional Blocks)
+    const finGroup = new THREE.Group();
+    root.add(finGroup);
+    this.clusters.financials = {group: finGroup, offset: new THREE.Vector3(-1.35, 0.25, -0.95)};
+    const finMain = this.mat(0xf59e0b, {roughness: 0.32, metalness: 0.52, emissive: 0xb45309, emissiveIntensity: 0.22});
+    const finSub  = this.mat(0xfbbf24, {roughness: 0.35, metalness: 0.45});
+    this.addBox(finGroup, 0.84, 2.42, 0.84, -2.55, 1.21, -1.15, finMain); // BRK.B 1.72%
+    this.addBox(finGroup, 0.72, 2.02, 0.72, -1.68, 1.01, -1.55, finSub);  // JPM 1.29%
+    this.addBox(finGroup, 0.62, 1.76, 0.62, -2.95, 0.88, -0.32, finSub);  // V 1.18% / MA
+
+    // 7. Health Care Cluster (10.58% — Teal Bio-Medical Towers)
+    const hcGroup = new THREE.Group();
+    root.add(hcGroup);
+    this.clusters.healthcare = {group: hcGroup, offset: new THREE.Vector3(1.35, 0.25, -0.95)};
+    const hcMain = this.mat(0x14b8a6, {roughness: 0.34, metalness: 0.36, emissive: 0x0f766e, emissiveIntensity: 0.22});
+    const hcSub  = this.mat(0x2dd4bf, {roughness: 0.38, metalness: 0.3});
+    this.addCyl(hcGroup, 0.44, 0.46, 2.45, 2.45, 1.23, -1.15, hcMain); // LLY 1.77%
+    this.addCyl(hcGroup, 0.38, 0.40, 1.82, 1.68, 0.91, -1.55, hcSub);  // JNJ 1.01%
+    this.addCyl(hcGroup, 0.34, 0.36, 1.48, 2.95, 0.74, -0.45, hcSub);  // ABBV 0.83%
+
+    // 8. Industrials, Energy & Defensives Cluster (17.73% — Front Bronze/Orange Ridge)
+    const ieGroup = new THREE.Group();
+    root.add(ieGroup);
+    this.clusters.industrial_energy = {group: ieGroup, offset: new THREE.Vector3(0, 0.2, 1.35)};
+    const ieMain = this.mat(0xf97316, {roughness: 0.4, metalness: 0.4, emissive: 0xc2410c, emissiveIntensity: 0.2});
+    const ieSub  = this.mat(0xfb923c, {roughness: 0.45, metalness: 0.32});
+    this.addBox(ieGroup, 0.74, 1.85, 0.68,  0.48, 0.93, 2.38, ieMain); // XOM / CVX
+    this.addBox(ieGroup, 0.78, 1.98, 0.68, -0.48, 0.99, 2.38, ieSub);  // GE / Industrials
+    this.addBox(ieGroup, 0.60, 1.22, 0.56,  0.00, 0.61, 1.72, this.mat(0xea580c)); // Utilities/RE/Mat
+
+    // 9. Rear Institutional Infra & Peer ETFs Dock (State Street, S&P DJI, NYSE Arca, VOO/IVV/SPYM)
+    const infGroup = new THREE.Group();
+    root.add(infGroup);
+    this.clusters.infra_peers = {group: infGroup, offset: new THREE.Vector3(0, 0.2, -1.45)};
+    const infMain = this.mat(0xec4899, {roughness: 0.32, metalness: 0.45, emissive: 0xbe185d, emissiveIntensity: 0.25});
+    const infSub  = this.mat(0xf472b6, {roughness: 0.38, metalness: 0.35});
+    this.addBox(infGroup, 2.95, 0.42, 0.92,  0.0, 0.22, -2.72, this.mat(0x272a36, {metalness: 0.4}));
+    this.addBox(infGroup, 0.62, 1.75, 0.54, -0.95, 1.12, -2.72, infMain); // State Street / S&P DJI
+    this.addBox(infGroup, 0.68, 2.15, 0.54,  0.00, 1.32, -2.72, infSub);  // VOO $1.10T
+    this.addBox(infGroup, 0.62, 1.55, 0.54,  0.95, 1.02, -2.72, infMain); // IVV / SPYM
+
+    // 10. Animated Capital & Index Weight Flow Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const f1 = this.addTube(flowGroup, [[0, 0.4, -2.7], [0, 0.4, 0], [-2.1, 0.6, 1.15]], 0.036, 0x3b82f6, 0.72);
+    const f2 = this.addTube(flowGroup, [[0, 0.4, -2.7], [0, 0.4, 0], [ 2.1, 0.6, 1.15]], 0.036, 0x8b5cf6, 0.72);
+    const f3 = this.addTube(flowGroup, [[-2.5, 0.5, -1.15], [0, 0.5, 0], [2.4, 0.5, -1.15]], 0.032, 0xf59e0b, 0.68);
+    const f4 = this.addTube(flowGroup, [[0, 0.35, 2.38], [0, 0.35, 0], [0, 2.8, 0]], 0.034, 0x10b981, 0.78);
+    this.addPulse(flowGroup, f1.curve, 0x60a5fa, 0.09, 0.32, 0.0);
+    this.addPulse(flowGroup, f1.curve, 0x60a5fa, 0.09, 0.32, 0.5);
+    this.addPulse(flowGroup, f2.curve, 0xc084fc, 0.09, 0.30, 0.25);
+    this.addPulse(flowGroup, f3.curve, 0xfbbf24, 0.085, 0.34, 0.6);
+    this.addPulse(flowGroup, f4.curve, 0x34d399, 0.095, 0.36, 0.15);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(11.6, 14.2 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.0, 0.0);
+    this.desiredTheta = 0.62;
+    this.desiredPhi = 1.05;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.04;
+    this.desiredPhi = 1.32;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax, ay, az);
+    const presets = {
+      core:              {theta: 0.42, phi: 1.04, zoom: 1.48},
+      tech:              {theta: 0.72, phi: 1.02, zoom: 1.62},
+      comm_cons:         {theta: -0.55, phi: 1.04, zoom: 1.62},
+      financials:        {theta: 2.25, phi: 1.02, zoom: 1.65},
+      healthcare:        {theta: -2.20, phi: 1.02, zoom: 1.65},
+      industrial_energy: {theta: 0.12, phi: 1.06, zoom: 1.68},
+      infra_peers:       {theta: 3.05, phi: 0.98, zoom: 1.56}
+    };
+    const p = presets[groupId] || {theta: 0.6, phi: 1.05, zoom: 1.5};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['tech','comm_cons','financials','healthcare'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.065, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+      ring.rotation.x = Math.PI / 2;
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+        const tx = Math.max(66, Math.min(w - 66, p.x + g.hotspotOffset[0] * (w < 460 ? 0.52 : 0.85)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.62 : 0.88)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(92, Math.min(w - 92, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 36;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const key of Object.keys(this.clusters)) {
+      const c = this.clusters[key];
+      c.group.position.copy(c.offset).multiplyScalar(this.explode);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.16 : 0.88;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.90);
+      m.material.depthWrite = this.interiorBlend < 0.5 && baseOp > 0.5;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+      for (const o of this.orbitRings) {
+        o.mesh.rotation[o.axis] += dt * o.speed * this.state.speed;
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="标普 500 SPY 成分股与生态机构关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 145, y: 465 + row * 105, labelWidth: 132}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#10B981';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#10B981';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.isConstituent ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let constituentsOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('spy_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#10B981';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (constituentsOnly) list = list.filter(c => c.isConstituent);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === 'weight') return r.source === cid ? '权重贡献 →' : '← 持仓重仓';
+    if (r.type === 'governance') return r.source === cid ? '运作治理 →' : '← 机构基建';
+    if (r.type === 'peer') return '同业竞争';
+    if (r.type === 'synergy') return '产业协同';
+    return '同板块共振';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 权重与生态关联 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考来源 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'core',       matches:['core'],                                      label:'第 1/4 步 · SPY 信托架构与回报', desc:'UIT 机制、0.0945% 费率拆分与 33 年 10.64% 年化复利'},
+  {gid:'tech',       matches:['tech','comm_cons'],                          label:'第 2/4 步 · 科技、AI 与消费权重引擎', desc:'信息技术 34.87% + 通信/消费 24.37% · 前十大占 35.6%'},
+  {gid:'financials', matches:['financials','healthcare','industrial_energy'],label:'第 3/4 步 · 金融、医疗与实体底座', desc:'金融 12.44% · 医疗 10.58% · 工业/能源/公用均衡防御'},
+  {gid:'infra_peers',matches:['infra_peers'],                               label:'第 4/4 步 · 机构基建与同业 ETF 博弈', desc:'道富/标普/纽交所铁三角 + SPY vs VOO / IVV / SPYM'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '标普 500 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与投研逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 维度 · ${RELATIONS.length} 关联`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的标普 500 生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 标普 500 图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 标普 500 图谱`
+        : '一只 SPY，一键穿透美国 500 家核心资产';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个核心节点 · 点击节点查看权重、估值逻辑与同业关系`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !constituentsOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || constituentsOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">SECTOR / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">PILLAR / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分维度，在左侧 3D 市值权重塔中定位对应板块，并查看龙头成分股与关联关系。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">2026.12 核心指标速览</div>
+      <h2>一图看懂标普 500 (SPY) 怎么运转</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">基金规模 AUM</span><span class="kpi-val">$724.5<small>B</small></span><span class="kpi-sub">日均 5,743 万股 · 换手 3%</span></div>
+        <div class="kpi-item"><span class="kpi-label">净值 / 收盘价</span><span class="kpi-val">$696.6<small>NAV</small></span><span class="kpi-sub">12/17 收 $716.8 · 52周 $629-$782</span></div>
+        <div class="kpi-item"><span class="kpi-label">远期 / 静态 PE</span><span class="kpi-val">17.98<small>x</small></span><span class="kpi-sub">TTM 21.24x · 3-5年EPS +20.8%</span></div>
+        <div class="kpi-item"><span class="kpi-label">成立至今复利</span><span class="kpi-val">10.64<small>%/年</small></span><span class="kpi-sub">10年 14.52% · 股息率 1.07%</span></div>
+      </div>
+      <button type="button" class="mix-card mix-card-link spotlight-card" data-profile="spy" aria-label="展开 SPY 完整基金档案与行业权重表">
+        <div class="mix-header">
+          <strong>钱投向哪？GICS 11 大行业权重</strong>
+          <span>503 成分股<em class="mix-report-cue">深度档案 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:34.87%;background:#3B82F6" title="信息技术 34.87%"></div>
+          <div class="mix-seg" style="width:12.44%;background:#F59E0B" title="金融服务 12.44%"></div>
+          <div class="mix-seg" style="width:10.58%;background:#14B8A6" title="医疗健康 10.58%"></div>
+          <div class="mix-seg" style="width:19.08%;background:#8B5CF6" title="可选消费 9.76% + 通信 9.32%"></div>
+          <div class="mix-seg" style="width:23.03%;background:#F97316" title="工业 8.44% + 必选 5.29% + 能源/公用/地产/材料"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#3B82F6"></i>信息技术</span><span class="mix-legend-val">34.87%</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#8B5CF6"></i>可选+通信</span><span class="mix-legend-val">19.08%</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>金融服务</span><span class="mix-legend-val">12.44%</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#14B8A6"></i>医疗健康</span><span class="mix-legend-val">10.58%</span></div>
+        </div>
+      </button>
+      <div class="detail-section-label">🧭 按顺序拆解标普 500 (SPY) 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="core" style="--p-color:#10B981">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>SPY 信托架构 · 费率与复利</strong><span>UIT 机制 + 0.0945% 费率拆分 + 33 年 10.64% 年化</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="tech" style="--p-color:#3B82F6">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>科技与 AI 引擎 · 权重核心</strong><span>苹果/微软/英伟达/博通/美光 + 谷歌/亚马逊/Meta</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="financials" style="--p-color:#F59E0B">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>金融、医疗与实体 · 均衡底座</strong><span>伯克希尔/摩根/Visa + 礼来/强生 + 埃克森/GE</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="infra_peers" style="--p-color:#EC4899">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>基建铁三角 · SPY vs VOO/IVV/SPYM</strong><span>道富/标普/纽交所 + 0.0945% 流动性 vs 0.02% 定投</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同板块与直接关联方' : topicId ? '该维度核心代表' : '核心重仓与生态节点（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试代码（如 SPY、AAPL、NVDA、VOO、LLY）或关键词（如 费率、金融、芯片、医疗）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>打开透明外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>资金流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '信托闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选行业权重塔或信托模块，查看核心成分股、权重与运作机制';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '信托闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  constituentsOnly = false;
+  $('global-search').value = '';
+  $('constituents-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  const extraSpySection = c.id === 'spy' ? `<section>
+      <h2>GICS 11 大行业完整权重（SSGA 2026.12.16）</h2>
+      <table>
+        <tr><td>信息技术</td><td>34.87%</td></tr>
+        <tr><td>金融服务</td><td>12.44%</td></tr>
+        <tr><td>医疗健康</td><td>10.58%</td></tr>
+        <tr><td>可选消费</td><td>9.76%</td></tr>
+        <tr><td>通信服务</td><td>9.32%</td></tr>
+        <tr><td>工业</td><td>8.44%</td></tr>
+        <tr><td>必选消费</td><td>5.29%</td></tr>
+        <tr><td>能源</td><td>3.44%</td></tr>
+        <tr><td>公用事业</td><td>2.16%</td></tr>
+        <tr><td>房地产</td><td>1.97%</td></tr>
+        <tr><td>原材料</td><td>1.72%</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>历史阶段年化回报（SSGA NAV 税前，截至 2026.11.30）</h2>
+      <table>
+        <tr><td>今年以来 (YTD)</td><td>8.30%（基准 8.41%）</td></tr>
+        <tr><td>近 1 年</td><td>8.35%（基准 8.48%）</td></tr>
+        <tr><td>近 3 年年化</td><td>18.50%（基准 18.65%）</td></tr>
+        <tr><td>近 5 年年化</td><td>11.40%（基准 11.54%）</td></tr>
+        <tr><td>近 10 年年化</td><td>14.52%（基准 14.68%）</td></tr>
+        <tr><td>1993 成立至今</td><td>10.64%（基准 10.77%）</td></tr>
+      </table>
+    </section>` : '';
+
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属分类</td><td>${esc(gName)}</td></tr>
+      <tr><td>交易所 / 代码</td><td>${esc(listing(c) || '指数生态机构')}</td></tr>
+      <tr><td>总部 / 注册地</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在标普 500 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>核心业务、产品或特性</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${extraSpySection}
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>标普 500 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与逻辑</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联维度</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new SP500VaultScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('spy_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('constituents-only').addEventListener('change', e => {
+  constituentsOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
