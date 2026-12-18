@@ -1249,7 +1249,7 @@
                 <circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path>
               </svg>
               <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索股票代码 / 导图名 / 文件名 (按 / 聚焦)" aria-label="搜索股票思维导图" />
-              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">13</span>
+              <span id="searchCountBadge" class="font-mono-num text-[10.5px] font-bold px-1.5 py-0.5 rounded-full shrink-0 text-[var(--ink-2)]" style="background:var(--surface-card);">59</span>
               <button id="btnClearSearch" type="button" class="hidden w-5 h-5 rounded-full items-center justify-center text-xs font-bold text-[var(--ink-2)] hover:text-[var(--ink-1)] shrink-0" style="background:var(--surface-hover);" aria-label="清空搜索">×</button>
             </div>
 
@@ -1320,7 +1320,7 @@
           </button>
           <button id="btnLinkMode" type="button" class="px-ctrl-pill" title="切换卡片跳转目标：自动识别 / GitHub Pages / 本地相对路径 Data/ / GitHub 源码">
             <span class="px-ctrl-icon" aria-hidden="true">↗</span>
-            <span id="lblLinkMode">链接: 自动识别</span>
+            <span id="lblLinkMode">链接: GitHub Pages</span>
           </button>
           <button id="btnSyncGithub" type="button" class="px-ctrl-pill" title="从 github.com/antuotuo4000/DataCenter/tree/main/docs/Data 自动拉取最新上传的文件">
             <span id="syncIcon" class="px-ctrl-icon" aria-hidden="true">↻</span>
@@ -1364,7 +1364,7 @@
             <button id="btnCaptionDetail" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold text-[var(--ink-1)] cursor-pointer transition-colors" style="background:var(--surface-pill); border:1px solid var(--border-ring);">
               详情
             </button>
-            <a id="btnCaptionVisit" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
+            <a id="btnCaptionVisit" href="https://antuotuo4000.github.io/DataCenter/Data/Industry/DataCenter.html" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-sm transition-transform hover:scale-[1.03]"
               style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
               <span>打开导图</span>
@@ -1382,6 +1382,11 @@
           <h2 class="text-[22px] sm:text-[28px] font-extrabold tracking-tight text-[var(--ink-1)] mt-1">投研导图星轨，环形一览。</h2>
           <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1">自动读取 docs/Data 文件夹 · 点击任意卡片直达对应股票思维导图。</p>
           <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            <div id="orbitGroupBar" class="inline-flex flex-wrap items-center justify-center gap-1.5">
+              <button id="btnOrbitPrevGroup" type="button" class="px-ctrl-pill" aria-label="上一组全景卡片">‹ 上一组</button>
+              <div id="orbitGroupPills" class="inline-flex items-center gap-1" role="group" aria-label="全景分组切换"></div>
+              <button id="btnOrbitNextGroup" type="button" class="px-ctrl-pill" aria-label="下一组全景卡片">下一组 ›</button>
+            </div>
             <button id="btnOrbitToggle" type="button" class="clock-pill" aria-pressed="true" aria-label="暂停或恢复全景轨道转动">
               <span class="clock-dial">
                 <svg class="clock-ring-svg" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
@@ -1430,7 +1435,7 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button id="btnFilmFirst" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="第一个">«</button>
-            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 13</span>
+            <span id="filmstripCounter" class="font-mono-num text-[11px] font-bold text-[var(--ink-1)]">01 / 59</span>
             <button id="btnFilmLast" type="button" class="text-[11px] font-bold text-[var(--ink-3)] hover:text-[var(--ink-1)] px-1.5 cursor-pointer" title="最后一个">»</button>
           </div>
         </div>
@@ -1459,7 +1464,7 @@
         <button id="btnPreviewExpand" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--ink-2)] hover:text-[var(--ink-1)] cursor-pointer" style="background:var(--surface-subtle);" title="展开全宽预览或恢复双栏">
           ⤢ 全宽
         </button>
-        <a id="btnPreviewNewTab" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
+        <a id="btnPreviewNewTab" href="https://antuotuo4000.github.io/DataCenter/Data/Industry/DataCenter.html" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold" style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
           <span>新标签页 ↗</span>
         </a>
@@ -1570,7 +1575,7 @@
         </div>
 
         <div class="pt-3 space-y-2" style="border-top:1px solid var(--border-hairline);">
-          <a id="btnStudioVisit" href="https://antuotuo4000.github.io/DataCenter/Data/DataCenter.html" target="_blank" rel="noopener noreferrer"
+          <a id="btnStudioVisit" href="https://antuotuo4000.github.io/DataCenter/Data/Industry/DataCenter.html" target="_blank" rel="noopener noreferrer"
             class="block w-full text-center py-2.5 px-4 rounded-full text-xs font-bold transition-opacity hover:opacity-90 shadow-sm"
             style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
             立即打开该思维导图 ↗
@@ -1606,8 +1611,8 @@
       <form id="addEntryForm" class="space-y-3">
         <div>
           <label for="inpFileName" class="block text-[11px] font-bold text-[var(--ink-2)] mb-1">Data 文件夹中的文件名 *</label>
-          <input id="inpFileName" type="text" required class="form-input font-mono-num" placeholder="例如：NVDA.html 或 Semiconductor_Mindmap.html" />
-          <div id="addUrlPreview" class="font-mono-num text-[10px] text-[var(--ink-3)] mt-1 truncate">跳转地址：https://antuotuo4000.github.io/DataCenter/Data/NVDA.html</div>
+          <input id="inpFileName" type="text" required class="form-input font-mono-num" placeholder="例如：Industry/DataCenter.html 或 company/NVDA/index.html" />
+          <div id="addUrlPreview" class="font-mono-num text-[10px] text-[var(--ink-3)] mt-1 truncate">跳转地址：https://antuotuo4000.github.io/DataCenter/Data/company/NVDA/index.html</div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1667,7 +1672,8 @@
         relativeBase: './Data/',
         githubTreeUrl: 'https://github.com/antuotuo4000/DataCenter/tree/main/docs/Data',
         githubBlobBase: 'https://github.com/antuotuo4000/DataCenter/blob/main/docs/Data/',
-        apiContentsUrl: 'https://api.github.com/repos/antuotuo4000/DataCenter/contents/docs/Data'
+        apiContentsUrl: 'https://api.github.com/repos/antuotuo4000/DataCenter/contents/docs/Data',
+        apiTreeUrl: 'https://api.github.com/repos/antuotuo4000/DataCenter/git/trees/main?recursive=1'
       };
 
       const CATEGORIES = [
@@ -1692,7 +1698,7 @@
 
       // Grounded metadata for all 13 verified files in github.com/antuotuo4000/DataCenter/tree/main/docs/Data
       const CURATED_META = {
-        'DataCenter.html': {
+        'Industry/DataCenter.html': {
           order: 1,
           shortTitle: 'AI 数据中心产业图谱',
           enTitle: 'Data Center Atlas',
@@ -1707,12 +1713,12 @@
           glow: 'rgba(14, 165, 233, 0.26)',
           emblem: 'datacenter',
           highlights: [
-            '文件路径：docs/Data/DataCenter.html',
+            '文件路径：docs/Data/Industry/DataCenter.html',
             '页面标题：Data Center Atlas · AI 数据中心产业图谱 (Inspira UI)',
             '覆盖 35 家核心标的：NVDA / AMD / AVGO / TSM / MU / ANET / COHR 等'
           ]
         },
-        'AiModel.html': {
+        'Industry/AiModel.html': {
           order: 2,
           shortTitle: '人工智能大模型产业图谱',
           enTitle: 'AI Model Atlas',
@@ -1727,12 +1733,12 @@
           glow: 'rgba(37, 99, 235, 0.26)',
           emblem: 'aimodel',
           highlights: [
-            '文件路径：docs/Data/AiModel.html',
+            '文件路径：docs/Data/Industry/AiModel.html',
             '页面标题：AI Model Atlas · 人工智能大模型产业图谱 (MUI Edition)',
             '核心标的：GOOGL / META / PLTR / BABA / NVDA / MSFT / AMZN 等'
           ]
         },
-        'semiconductor_atlas_inspira_ui.html': {
+        'Industry/semiconductor_atlas_inspira_ui.html': {
           order: 3,
           shortTitle: '半导体全产业链图谱',
           enTitle: 'Semiconductor Atlas',
@@ -1747,12 +1753,12 @@
           glow: 'rgba(14, 165, 233, 0.26)',
           emblem: 'semiconductor',
           highlights: [
-            '文件路径：docs/Data/semiconductor_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/semiconductor_atlas_inspira_ui.html',
             '页面标题：Semiconductor Atlas · 半导体全产业链图谱 (Inspira UI)',
             '覆盖 30 家核心标的：ASML / TSM / NVDA / SNPS / AMAT / LRCX / KLAC 等'
           ]
         },
-        'cybersecurity_atlas_inspira_ui.html': {
+        'Industry/cybersecurity_atlas_inspira_ui.html': {
           order: 4,
           shortTitle: '网络安全产业图谱',
           enTitle: 'Cybersecurity Atlas',
@@ -1767,12 +1773,12 @@
           glow: 'rgba(13, 148, 136, 0.26)',
           emblem: 'cybersecurity',
           highlights: [
-            '文件路径：docs/Data/cybersecurity_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/cybersecurity_atlas_inspira_ui.html',
             '页面标题：Cybersecurity Atlas · 网络安全产业图谱 (Inspira UI)',
             '覆盖 24 家核心标的：PANW / CRWD / FTNT / ZS / NET / OKTA 等'
           ]
         },
-        'telecom_atlas_inspira_ui.html': {
+        'Industry/telecom_atlas_inspira_ui.html': {
           order: 5,
           shortTitle: '全球通讯产业图谱',
           enTitle: 'Telecom Atlas',
@@ -1787,12 +1793,12 @@
           glow: 'rgba(8, 145, 178, 0.26)',
           emblem: 'telecom',
           highlights: [
-            '文件路径：docs/Data/telecom_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/telecom_atlas_inspira_ui.html',
             '页面标题：Telecom Atlas · 全球通讯产业图谱 (Inspira UI)',
             '覆盖 27 家核心标的：ERIC / NOK / CSCO / CIEN / 300308 / QCOM 等'
           ]
         },
-        'RobotAtlas.html': {
+        'Industry/RobotAtlas.html': {
           order: 6,
           shortTitle: '人形机器人产业图谱',
           enTitle: 'Robot Atlas',
@@ -1807,12 +1813,12 @@
           glow: 'rgba(79, 70, 229, 0.26)',
           emblem: 'robot',
           highlights: [
-            '文件路径：docs/Data/RobotAtlas.html',
+            '文件路径：docs/Data/Industry/RobotAtlas.html',
             '页面标题：Robot Atlas · 人形机器人产业图谱 (Inspira UI)',
             '覆盖 53 家核心标的：TSLA / NVDA / ABBN / 002050 / 601689 / 688017 等'
           ]
         },
-        'Rocket.html': {
+        'Industry/Rocket.html': {
           order: 7,
           shortTitle: '航天火箭产业图谱',
           enTitle: 'Rocket Atlas',
@@ -1827,12 +1833,12 @@
           glow: 'rgba(99, 102, 241, 0.26)',
           emblem: 'rocket',
           highlights: [
-            '文件路径：docs/Data/Rocket.html',
+            '文件路径：docs/Data/Industry/Rocket.html',
             '页面标题：Rocket Atlas · 航天火箭产业图谱 (Inspira UI)',
             '覆盖 36 家企业 × 8 大技术环节：SpaceX / RKLB / LHX / NOC 等'
           ]
         },
-        'MEDIA.html': {
+        'Industry/MEDIA.html': {
           order: 8,
           shortTitle: '全球媒体娱乐产业图谱',
           enTitle: 'Media Atlas',
@@ -1847,12 +1853,12 @@
           glow: 'rgba(124, 58, 237, 0.26)',
           emblem: 'media',
           highlights: [
-            '文件路径：docs/Data/MEDIA.html',
+            '文件路径：docs/Data/Industry/MEDIA.html',
             '页面标题：Media Atlas · 全球媒体娱乐产业图谱 (Inspira UI)',
             '覆盖 29 家核心标的：DIS / SONY / NFLX / GOOGL / AMZN / AAPL / RBLX 等'
           ]
         },
-        'game_industry_atlas_inspira_ui.html': {
+        'Industry/game_industry_atlas_inspira_ui.html': {
           order: 9,
           shortTitle: '全球游戏产业图谱',
           enTitle: 'Game Industry Atlas',
@@ -1867,12 +1873,12 @@
           glow: 'rgba(147, 51, 234, 0.26)',
           emblem: 'game',
           highlights: [
-            '文件路径：docs/Data/game_industry_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/game_industry_atlas_inspira_ui.html',
             '页面标题：Game Industry Atlas · 全球游戏产业图谱 (Inspira UI)',
             '覆盖 25 家核心标的：SONY / 7974 / MSFT / U / RBLX / TTWO / 9697 等'
           ]
         },
-        'internet_retail_atlas_inspira_ui.html': {
+        'Industry/internet_retail_atlas_inspira_ui.html': {
           order: 10,
           shortTitle: '全球互联网零售全渠道图谱',
           enTitle: 'Internet Retail Atlas',
@@ -1887,12 +1893,12 @@
           glow: 'rgba(234, 88, 12, 0.26)',
           emblem: 'retail',
           highlights: [
-            '文件路径：docs/Data/internet_retail_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/internet_retail_atlas_inspira_ui.html',
             '页面标题：Internet Retail Atlas · 全球互联网零售业态与全渠道图谱 (Inspira UI)',
             '覆盖 23 家核心标的：AMZN / JD / PDD / MELI / WMT / 03690.HK / CART 等'
           ]
         },
-        'FootwearAtlas.html': {
+        'Industry/FootwearAtlas.html': {
           order: 11,
           shortTitle: '全球鞋业产业图谱',
           enTitle: 'Footwear Atlas',
@@ -1907,12 +1913,12 @@
           glow: 'rgba(219, 39, 119, 0.26)',
           emblem: 'footwear',
           highlights: [
-            '文件路径：docs/Data/FootwearAtlas.html',
+            '文件路径：docs/Data/Industry/FootwearAtlas.html',
             '页面标题：Footwear Atlas · 全球鞋业产业图谱',
             '覆盖 24 家核心标的：NKE / ADS.DE / 2020.HK / DECK / ONON / BIRK 等'
           ]
         },
-        'tobacco_atlas_inspira_ui.html': {
+        'Industry/tobacco_atlas_inspira_ui.html': {
           order: 12,
           shortTitle: '全球烟草与新型烟草产业图谱',
           enTitle: 'Tobacco Atlas',
@@ -1927,12 +1933,12 @@
           glow: 'rgba(180, 83, 9, 0.26)',
           emblem: 'tobacco',
           highlights: [
-            '文件路径：docs/Data/tobacco_atlas_inspira_ui.html',
+            '文件路径：docs/Data/Industry/tobacco_atlas_inspira_ui.html',
             '页面标题：Tobacco Atlas · 全球烟草与新型烟草产业图谱 (Inspira UI)',
             '覆盖 26 家核心标的：PM / BTI / MO / 2914.T / IMB.L / 06055.HK 等'
           ]
         },
-        'RealEstate.html': {
+        'Industry/RealEstate.html': {
           order: 13,
           shortTitle: '全球房地产产业图谱',
           enTitle: 'Real Estate Atlas',
@@ -1947,11 +1953,57 @@
           glow: 'rgba(16, 185, 129, 0.26)',
           emblem: 'realestate',
           highlights: [
-            '文件路径：docs/Data/RealEstate.html',
+            '文件路径：docs/Data/Industry/RealEstate.html',
             '页面标题：Real Estate Atlas · 全球房地产产业图谱 (Inspira UI)',
             '覆盖 26 家核心标的：DHI / LEN / PLD / SPG / O / AMT / EQIX / CBRE 等'
           ]
-        }
+        },
+        "company/AAPL/index.html": {"order": 14, "shortTitle": "Apple 苹果图谱", "enTitle": "Apple Atlas", "tagline": "Apple Atlas · 苹果 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Apple Atlas · 苹果 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["AAPL"], "tickerCount": 1, "sizeBytes": 292093, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/AAPL/index.html", "页面标题：Apple Atlas · 苹果 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：AAPL"]},
+        "company/ABT/index.html": {"order": 15, "shortTitle": "Abbott 雅培图谱", "enTitle": "Abbott Atlas", "tagline": "Abbott Atlas · 雅培 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Abbott Atlas · 雅培 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["ABT"], "tickerCount": 1, "sizeBytes": 273318, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/ABT/index.html", "页面标题：Abbott Atlas · 雅培 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：ABT"]},
+        "company/AMZN/index.html": {"order": 16, "shortTitle": "Amazon 亚马逊图谱", "enTitle": "Amazon Atlas", "tagline": "Amazon Atlas · NASDAQ: AMZN 全球电商履约、FBA 机器人、数字广告与 AWS/AI 全维图谱 (Inspira UI)", "summary": "Amazon Atlas · NASDAQ: AMZN 全球电商履约、FBA 机器人、数字广告与 AWS/AI 全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["AMZN"], "tickerCount": 1, "sizeBytes": 168824, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/AMZN/index.html", "页面标题：Amazon Atlas · NASDAQ: AMZN 全球电商履约、FBA 机器人、数字广告与 AWS/AI 全维图谱 (Inspira UI)", "个股代码：AMZN"]},
+        "company/ANT/index.html": {"order": 17, "shortTitle": "Anthropic 前沿模型图谱", "enTitle": "Anthropic Atlas", "tagline": "Anthropic Atlas · Claude 5.5 前沿模型、MCP 与 8.5GW 多云算力全维图谱 (Inspira UI)", "summary": "Anthropic Atlas · Claude 5.5 前沿模型、MCP 与 8.5GW 多云算力全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["ANT"], "tickerCount": 1, "sizeBytes": 170854, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/ANT/index.html", "页面标题：Anthropic Atlas · Claude 5.5 前沿模型、MCP 与 8.5GW 多云算力全维图谱 (Inspira UI)", "个股代码：ANT"]},
+        "company/ARM/index.html": {"order": 18, "shortTitle": "Arm 架构与算力图谱", "enTitle": "Arm Atlas", "tagline": "Arm Atlas · Nasdaq: ARM 136核 AGI CPU 双芯粒架构、Neoverse 60% 数据中心份额与 Q2 $1.44B 营收图谱 (Inspira UI)", "summary": "Arm Atlas · Nasdaq: ARM 136核 AGI CPU 双芯粒架构、Neoverse 60% 数据中心份额与 Q2 $1.44B 营收图谱 (Inspira UI)", "catId": "stock", "tickers": ["ARM"], "tickerCount": 1, "sizeBytes": 141379, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/ARM/index.html", "页面标题：Arm Atlas · Nasdaq: ARM 136核 AGI CPU 双芯粒架构、Neoverse 60% 数据中心份额与 Q2 $1.44B 营收图谱 (Inspira UI)", "个股代码：ARM"]},
+        "company/AVGO/index.html": {"order": 19, "shortTitle": "Broadcom 博通图谱", "enTitle": "Broadcom Atlas", "tagline": "Broadcom Atlas · Nasdaq: AVGO 博通大客户定制 XPU 矩阵、Tomahawk 6 102.4T CPO 与 FY27 $125B AI 指引图谱 (Inspira UI)", "summary": "Broadcom Atlas · Nasdaq: AVGO 博通大客户定制 XPU 矩阵、Tomahawk 6 102.4T CPO 与 FY27 $125B AI 指引图谱 (Inspira UI)", "catId": "stock", "tickers": ["AVGO"], "tickerCount": 1, "sizeBytes": 139834, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/AVGO/index.html", "页面标题：Broadcom Atlas · Nasdaq: AVGO 博通大客户定制 XPU 矩阵、Tomahawk 6 102.4T CPO 与 FY27 $125B AI 指引图谱 (Inspira UI)", "个股代码：AVGO"]},
+        "company/AXP/index.html": {"order": 20, "shortTitle": "AMEX 美国运通图谱", "enTitle": "AMEX Atlas", "tagline": "AMEX ATLAS · 美国运通 (AXP) 闭环支付帝国与 $895 白金会员生态全维图谱 (Inspira UI)", "summary": "AMEX ATLAS · 美国运通 (AXP) 闭环支付帝国与 $895 白金会员生态全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["AXP"], "tickerCount": 1, "sizeBytes": 173676, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/AXP/index.html", "页面标题：AMEX ATLAS · 美国运通 (AXP) 闭环支付帝国与 $895 白金会员生态全维图谱 (Inspira UI)", "个股代码：AXP"]},
+        "company/BIRK/index.html": {"order": 21, "shortTitle": "Birkenstock 勃肯鞋图谱", "enTitle": "Birkenstock Atlas", "tagline": "Birkenstock Atlas · NYSE: BIRK 百年软木鞋床、德国自有制造与全球 DTC 扩张全维图谱 (Inspira UI)", "summary": "Birkenstock Atlas · NYSE: BIRK 百年软木鞋床、德国自有制造与全球 DTC 扩张全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["BIRK"], "tickerCount": 1, "sizeBytes": 172370, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/BIRK/index.html", "页面标题：Birkenstock Atlas · NYSE: BIRK 百年软木鞋床、德国自有制造与全球 DTC 扩张全维图谱 (Inspira UI)", "个股代码：BIRK"]},
+        "company/BRK.B/index.html": {"order": 22, "shortTitle": "Berkshire 伯克希尔图谱", "enTitle": "Berkshire Atlas", "tagline": "BERKSHIRE ATLAS · 伯克希尔哈撒韦 (BRK.B) 复利堡垒与后巴菲特时代全维图谱 (Inspira UI)", "summary": "BERKSHIRE ATLAS · 伯克希尔哈撒韦 (BRK.B) 复利堡垒与后巴菲特时代全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["BRK.B"], "tickerCount": 1, "sizeBytes": 177754, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/BRK.B/index.html", "页面标题：BERKSHIRE ATLAS · 伯克希尔哈撒韦 (BRK.B) 复利堡垒与后巴菲特时代全维图谱 (Inspira UI)", "个股代码：BRK.B"]},
+        "company/BTI/index.html": {"order": 23, "shortTitle": "BAT 英美烟草图谱", "enTitle": "BAT Atlas", "tagline": "BAT ATLAS · 英美烟草 (BTI / BATS) 无烟化转型与 £25.6B 现金流帝国全维图谱 (Inspira UI)", "summary": "BAT ATLAS · 英美烟草 (BTI / BATS) 无烟化转型与 £25.6B 现金流帝国全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["BTI"], "tickerCount": 1, "sizeBytes": 166062, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/BTI/index.html", "页面标题：BAT ATLAS · 英美烟草 (BTI / BATS) 无烟化转型与 £25.6B 现金流帝国全维图谱 (Inspira UI)", "个股代码：BTI"]},
+        "company/CBRS/index.html": {"order": 24, "shortTitle": "Cerebras 晶圆级算力图谱", "enTitle": "Cerebras Atlas", "tagline": "Cerebras Atlas · Nasdaq: CBRS 晶圆级服务器内存 (44GB 片上 SRAM + 1.2PB MemoryX)、700MW 算力与 Q3 Core 净利转正图谱 (Inspira UI)", "summary": "Cerebras Atlas · Nasdaq: CBRS 晶圆级服务器内存 (44GB 片上 SRAM + 1.2PB MemoryX)、700MW 算力与 Q3 Core 净利转正图谱 (Inspira UI)", "catId": "stock", "tickers": ["CBRS"], "tickerCount": 1, "sizeBytes": 151720, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/CBRS/index.html", "页面标题：Cerebras Atlas · Nasdaq: CBRS 晶圆级服务器内存 (44GB 片上 SRAM + 1.2PB MemoryX)、700MW 算力与 Q3 Core 净利转正图谱 (Inspira UI)", "个股代码：CBRS"]},
+        "company/CHWY/index.html": {"order": 25, "shortTitle": "Chewy 宠物生态图谱", "enTitle": "Chewy Atlas", "tagline": "Chewy Atlas · NYSE: CHWY Chewy Vet Care 宠物医院、84.7% Autoship 与宠物医疗生态图谱 (Inspira UI)", "summary": "Chewy Atlas · NYSE: CHWY Chewy Vet Care 宠物医院、84.7% Autoship 与宠物医疗生态图谱 (Inspira UI)", "catId": "stock", "tickers": ["CHWY"], "tickerCount": 1, "sizeBytes": 170402, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/CHWY/index.html", "页面标题：Chewy Atlas · NYSE: CHWY Chewy Vet Care 宠物医院、84.7% Autoship 与宠物医疗生态图谱 (Inspira UI)", "个股代码：CHWY"]},
+        "company/CROX/index.html": {"order": 26, "shortTitle": "Crocs 卡骆驰图谱", "enTitle": "CROX Atlas", "tagline": "CROX Atlas · Crocs, Inc. 12 大业务与高管权责图谱 (Inspira UI)", "summary": "CROX Atlas · Crocs, Inc. 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["CROX"], "tickerCount": 1, "sizeBytes": 242012, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/CROX/index.html", "页面标题：CROX Atlas · Crocs, Inc. 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：CROX"]},
+        "company/CRWV/index.html": {"order": 27, "shortTitle": "CoreWeave 算力帝国图谱", "enTitle": "CoreWeave Atlas", "tagline": "COREWEAVE ATLAS · CoreWeave (CRWV) $132.5B 算力帝国与 $47.5B 债务杠杆全维图谱 (Inspira UI)", "summary": "COREWEAVE ATLAS · CoreWeave (CRWV) $132.5B 算力帝国与 $47.5B 债务杠杆全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["CRWV"], "tickerCount": 1, "sizeBytes": 167395, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/CRWV/index.html", "页面标题：COREWEAVE ATLAS · CoreWeave (CRWV) $132.5B 算力帝国与 $47.5B 债务杠杆全维图谱 (Inspira UI)", "个股代码：CRWV"]},
+        "company/DIS/index.html": {"order": 28, "shortTitle": "Disney 迪士尼图谱", "enTitle": "Disney Atlas", "tagline": "Disney Atlas · 迪士尼 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Disney Atlas · 迪士尼 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["DIS"], "tickerCount": 1, "sizeBytes": 258211, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/DIS/index.html", "页面标题：Disney Atlas · 迪士尼 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：DIS"]},
+        "company/GOOGL/index.html": {"order": 29, "shortTitle": "Alphabet 谷歌图谱", "enTitle": "Alphabet Atlas", "tagline": "Alphabet Atlas · Google 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Alphabet Atlas · Google 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["GOOGL"], "tickerCount": 1, "sizeBytes": 270438, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/GOOGL/index.html", "页面标题：Alphabet Atlas · Google 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：GOOGL"]},
+        "company/HAS/index.html": {"order": 30, "shortTitle": "Hasbro 孩之宝图谱", "enTitle": "Hasbro Atlas", "tagline": "Hasbro Atlas · 孩之宝 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Hasbro Atlas · 孩之宝 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["HAS"], "tickerCount": 1, "sizeBytes": 271073, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/HAS/index.html", "页面标题：Hasbro Atlas · 孩之宝 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：HAS"]},
+        "company/HLF/index.html": {"order": 31, "shortTitle": "Herbalife 康宝莱图谱", "enTitle": "Herbalife Atlas", "tagline": "Herbalife Atlas · 康宝莱 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Herbalife Atlas · 康宝莱 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["HLF"], "tickerCount": 1, "sizeBytes": 262977, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/HLF/index.html", "页面标题：Herbalife Atlas · 康宝莱 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：HLF"]},
+        "company/JNJ/index.html": {"order": 32, "shortTitle": "JNJ 强生图谱", "enTitle": "JNJ Atlas", "tagline": "JNJ Atlas · 强生 12 大业务与高管权责图谱 (Inspira UI)", "summary": "JNJ Atlas · 强生 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["JNJ"], "tickerCount": 1, "sizeBytes": 274920, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/JNJ/index.html", "页面标题：JNJ Atlas · 强生 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：JNJ"]},
+        "company/LEN/index.html": {"order": 33, "shortTitle": "Lennar 莱纳建筑图谱", "enTitle": "Lennar Atlas", "tagline": "Lennar Atlas · 莱纳建筑 12 大业务与高管权责图谱 (Inspira UI)", "summary": "Lennar Atlas · 莱纳建筑 12 大业务与高管权责图谱 (Inspira UI)", "catId": "stock", "tickers": ["LEN"], "tickerCount": 1, "sizeBytes": 260956, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/LEN/index.html", "页面标题：Lennar Atlas · 莱纳建筑 12 大业务与高管权责图谱 (Inspira UI)", "个股代码：LEN"]},
+        "company/META/index.html": {"order": 34, "shortTitle": "Meta 全维生态图谱", "enTitle": "Meta Atlas", "tagline": "Meta Atlas · NASDAQ: META AI 眼镜、Family of Apps、Muse/Llama 与 $145B AI 算力全维图谱 (Inspira UI)", "summary": "Meta Atlas · NASDAQ: META AI 眼镜、Family of Apps、Muse/Llama 与 $145B AI 算力全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["META"], "tickerCount": 1, "sizeBytes": 169163, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/META/index.html", "页面标题：Meta Atlas · NASDAQ: META AI 眼镜、Family of Apps、Muse/Llama 与 $145B AI 算力全维图谱 (Inspira UI)", "个股代码：META"]},
+        "company/MO/index.html": {"order": 35, "shortTitle": "PM / MO 烟草转型图谱", "enTitle": "PM Atlas", "tagline": "PM Atlas · NYSE: PM 万宝路、IQOS ILUMA、ZYN 与无烟化转型全维图谱 (Inspira UI)", "summary": "PM Atlas · NYSE: PM 万宝路、IQOS ILUMA、ZYN 与无烟化转型全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["MO"], "tickerCount": 1, "sizeBytes": 172035, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/MO/index.html", "页面标题：PM Atlas · NYSE: PM 万宝路、IQOS ILUMA、ZYN 与无烟化转型全维图谱 (Inspira UI)", "个股代码：MO"]},
+        "company/MPNGY/index.html": {"order": 36, "shortTitle": "Meituan 美团图谱", "enTitle": "Meituan Atlas", "tagline": "Meituan Atlas · HKEX: 3690 美团即时配送枢纽、90万+低空无人机、Keeta 出海与 Q3 扭亏图谱 (Inspira UI)", "summary": "Meituan Atlas · HKEX: 3690 美团即时配送枢纽、90万+低空无人机、Keeta 出海与 Q3 扭亏图谱 (Inspira UI)", "catId": "stock", "tickers": ["MPNGY"], "tickerCount": 1, "sizeBytes": 175266, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/MPNGY/index.html", "页面标题：Meituan Atlas · HKEX: 3690 美团即时配送枢纽、90万+低空无人机、Keeta 出海与 Q3 扭亏图谱 (Inspira UI)", "个股代码：MPNGY"]},
+        "company/MRVL/index.html": {"order": 37, "shortTitle": "Marvell 迈威尔图谱", "enTitle": "Marvell Atlas", "tagline": "Marvell Atlas · Nasdaq: MRVL 迈威尔 1.6T PAM4 光互联、Photonic Fabric、Lumentum 合并与 FY28 ~$22B 图谱 (Inspira UI)", "summary": "Marvell Atlas · Nasdaq: MRVL 迈威尔 1.6T PAM4 光互联、Photonic Fabric、Lumentum 合并与 FY28 ~$22B 图谱 (Inspira UI)", "catId": "stock", "tickers": ["MRVL"], "tickerCount": 1, "sizeBytes": 139376, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/MRVL/index.html", "页面标题：Marvell Atlas · Nasdaq: MRVL 迈威尔 1.6T PAM4 光互联、Photonic Fabric、Lumentum 合并与 FY28 ~$22B 图谱 (Inspira UI)", "个股代码：MRVL"]},
+        "company/MSFT/MSFT.html": {"order": 38, "shortTitle": "Microsoft 微软图谱", "enTitle": "Microsoft Atlas", "tagline": "MICROSOFT ATLAS · 微软 (MSFT) $677B RPO、Azure +48% 与 $170B AI 算力帝国全维图谱 (Inspira UI)", "summary": "MICROSOFT ATLAS · 微软 (MSFT) $677B RPO、Azure +48% 与 $170B AI 算力帝国全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["MSFT"], "tickerCount": 1, "sizeBytes": 160134, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/MSFT/MSFT.html", "页面标题：MICROSOFT ATLAS · 微软 (MSFT) $677B RPO、Azure +48% 与 $170B AI 算力帝国全维图谱 (Inspira UI)", "个股代码：MSFT"]},
+        "company/MU/index.html": {"order": 39, "shortTitle": "Micron 美光存储图谱", "enTitle": "Micron Atlas", "tagline": "Micron Atlas · Nasdaq: MU 美光服务器内存 (HBM3E 12H / HBM4、512GB DDR5 RDIMM、SOCAMM) 与 FQ4 87% 毛利率图谱 (Inspira UI)", "summary": "Micron Atlas · Nasdaq: MU 美光服务器内存 (HBM3E 12H / HBM4、512GB DDR5 RDIMM、SOCAMM) 与 FQ4 87% 毛利率图谱 (Inspira UI)", "catId": "stock", "tickers": ["MU"], "tickerCount": 1, "sizeBytes": 144714, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/MU/index.html", "页面标题：Micron Atlas · Nasdaq: MU 美光服务器内存 (HBM3E 12H / HBM4、512GB DDR5 RDIMM、SOCAMM) 与 FQ4 87% 毛利率图谱 (Inspira UI)", "个股代码：MU"]},
+        "company/NCBDY/index.html": {"order": 40, "shortTitle": "Bandai Namco 万代南梦宫", "enTitle": "Bandai Namco Atlas", "tagline": "BANDAI NAMCO Atlas · 万代南梦宫 IP 内容业务与全维生态图谱 (Inspira UI)", "summary": "BANDAI NAMCO Atlas · 万代南梦宫 IP 内容业务与全维生态图谱 (Inspira UI)", "catId": "stock", "tickers": ["NCBDY"], "tickerCount": 1, "sizeBytes": 170887, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/NCBDY/index.html", "页面标题：BANDAI NAMCO Atlas · 万代南梦宫 IP 内容业务与全维生态图谱 (Inspira UI)", "个股代码：NCBDY"]},
+        "company/NFLX/index.html": {"order": 41, "shortTitle": "Netflix 奈飞图谱", "enTitle": "Netflix Atlas", "tagline": "Netflix Atlas · 奈飞全球流媒体、体育直播与 Open Connect 生态全维图谱 (Inspira UI)", "summary": "Netflix Atlas · 奈飞全球流媒体、体育直播与 Open Connect 生态全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["NFLX"], "tickerCount": 1, "sizeBytes": 170489, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/NFLX/index.html", "页面标题：Netflix Atlas · 奈飞全球流媒体、体育直播与 Open Connect 生态全维图谱 (Inspira UI)", "个股代码：NFLX"]},
+        "company/NTDOY/index.html": {"order": 42, "shortTitle": "Nintendo 任天堂图谱", "enTitle": "Nintendo Atlas", "tagline": "Nintendo Atlas · 任天堂生态与 Switch 2 产业链图谱 (Inspira UI)", "summary": "Nintendo Atlas · 任天堂生态与 Switch 2 产业链图谱 (Inspira UI)", "catId": "stock", "tickers": ["NTDOY"], "tickerCount": 1, "sizeBytes": 173453, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/NTDOY/index.html", "页面标题：Nintendo Atlas · 任天堂生态与 Switch 2 产业链图谱 (Inspira UI)", "个股代码：NTDOY"]},
+        "company/NVDA/index.html": {"order": 43, "shortTitle": "NVIDIA 英伟达图谱", "enTitle": "NVIDIA Atlas", "tagline": "NVIDIA Atlas · 英伟达 AI 算力帝国与 Vera Rubin NVL72 产业链全维图谱 (Inspira UI)", "summary": "NVIDIA Atlas · 英伟达 AI 算力帝国与 Vera Rubin NVL72 产业链全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["NVDA"], "tickerCount": 1, "sizeBytes": 170941, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/NVDA/index.html", "页面标题：NVIDIA Atlas · 英伟达 AI 算力帝国与 Vera Rubin NVL72 产业链全维图谱 (Inspira UI)", "个股代码：NVDA"]},
+        "company/ONON/index.html": {"order": 44, "shortTitle": "On 昂跑图谱", "enTitle": "On Atlas", "tagline": "On Atlas · NYSE: ONON Cloud 畅销跑鞋、CloudTec® 科技、DTC 扩张与全球供应链图谱 (Inspira UI)", "summary": "On Atlas · NYSE: ONON Cloud 畅销跑鞋、CloudTec® 科技、DTC 扩张与全球供应链图谱 (Inspira UI)", "catId": "stock", "tickers": ["ONON"], "tickerCount": 1, "sizeBytes": 171788, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/ONON/index.html", "页面标题：On Atlas · NYSE: ONON Cloud 畅销跑鞋、CloudTec® 科技、DTC 扩张与全球供应链图谱 (Inspira UI)", "个股代码：ONON"]},
+        "company/ORCL/index.html": {"order": 45, "shortTitle": "Oracle 甲骨文图谱", "enTitle": "Oracle Atlas", "tagline": "ORACLE ATLAS · 甲骨文 AI 云与数据库全生态 3D 图谱", "summary": "ORACLE ATLAS · 甲骨文 AI 云与数据库全生态 3D 图谱", "catId": "stock", "tickers": ["ORCL"], "tickerCount": 1, "sizeBytes": 181435, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/ORCL/index.html", "页面标题：ORACLE ATLAS · 甲骨文 AI 云与数据库全生态 3D 图谱", "个股代码：ORCL"]},
+        "company/PDD/index.html": {"order": 46, "shortTitle": "PDD 拼多多图谱", "enTitle": "PDD Atlas", "tagline": "PDD Atlas · NASDAQ: PDD 拼多多主站、多多买菜、Temu 全球电商与 RMB 455.4B 现金生态图谱 (Inspira UI)", "summary": "PDD Atlas · NASDAQ: PDD 拼多多主站、多多买菜、Temu 全球电商与 RMB 455.4B 现金生态图谱 (Inspira UI)", "catId": "stock", "tickers": ["PDD"], "tickerCount": 1, "sizeBytes": 173748, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/PDD/index.html", "页面标题：PDD Atlas · NASDAQ: PDD 拼多多主站、多多买菜、Temu 全球电商与 RMB 455.4B 现金生态图谱 (Inspira UI)", "个股代码：PDD"]},
+        "company/PMRTY/index.html": {"order": 47, "shortTitle": "Pop Mart 泡泡玛特图谱", "enTitle": "Pop Mart Atlas", "tagline": "Pop Mart Atlas · HKEX: 9992 泡泡玛特玩偶业务、LABUBU/星星人 IP 与 2026 全球周期图谱 (Inspira UI)", "summary": "Pop Mart Atlas · HKEX: 9992 泡泡玛特玩偶业务、LABUBU/星星人 IP 与 2026 全球周期图谱 (Inspira UI)", "catId": "stock", "tickers": ["PMRTY"], "tickerCount": 1, "sizeBytes": 175042, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/PMRTY/index.html", "页面标题：Pop Mart Atlas · HKEX: 9992 泡泡玛特玩偶业务、LABUBU/星星人 IP 与 2026 全球周期图谱 (Inspira UI)", "个股代码：PMRTY"]},
+        "company/RBLX/index.html": {"order": 48, "shortTitle": "Roblox 创作者生态图谱", "enTitle": "Roblox Atlas", "tagline": "Roblox Atlas · RBLX Cube 3D 引擎、DevEx 创作者经济与全球边缘生态全维图谱 (Inspira UI)", "summary": "Roblox Atlas · RBLX Cube 3D 引擎、DevEx 创作者经济与全球边缘生态全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["RBLX"], "tickerCount": 1, "sizeBytes": 169821, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/RBLX/index.html", "页面标题：Roblox Atlas · RBLX Cube 3D 引擎、DevEx 创作者经济与全球边缘生态全维图谱 (Inspira UI)", "个股代码：RBLX"]},
+        "company/RKLB/index.html": {"order": 49, "shortTitle": "Rocket Lab 火箭实验室", "enTitle": "Rocket Lab Atlas", "tagline": "Rocket Lab Atlas · NASDAQ: RKLB Neutron 中子号大火箭、Space Systems 与 $8B 收购 Iridium 全维图谱 (Inspira UI)", "summary": "Rocket Lab Atlas · NASDAQ: RKLB Neutron 中子号大火箭、Space Systems 与 $8B 收购 Iridium 全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["RKLB"], "tickerCount": 1, "sizeBytes": 172651, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/RKLB/index.html", "页面标题：Rocket Lab Atlas · NASDAQ: RKLB Neutron 中子号大火箭、Space Systems 与 $8B 收购 Iridium 全维图谱 (Inspira UI)", "个股代码：RKLB"]},
+        "company/SNDK/index.html": {"order": 50, "shortTitle": "SanDisk 闪迪存储图谱", "enTitle": "SanDisk Atlas", "tagline": "SanDisk Atlas · Nasdaq: SNDK 闪迪 BiCS8 3D NAND、256TB UltraQLC 企业盘与 85.1% 毛利率超级周期图谱 (Inspira UI)", "summary": "SanDisk Atlas · Nasdaq: SNDK 闪迪 BiCS8 3D NAND、256TB UltraQLC 企业盘与 85.1% 毛利率超级周期图谱 (Inspira UI)", "catId": "stock", "tickers": ["SNDK"], "tickerCount": 1, "sizeBytes": 134574, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/SNDK/index.html", "页面标题：SanDisk Atlas · Nasdaq: SNDK 闪迪 BiCS8 3D NAND、256TB UltraQLC 企业盘与 85.1% 毛利率超级周期图谱 (Inspira UI)", "个股代码：SNDK"]},
+        "company/SNPS/index.html": {"order": 51, "shortTitle": "Synopsys 新思科技图谱", "enTitle": "Synopsys Atlas", "tagline": "Synopsys Atlas · Nasdaq: SNPS 新思科技 Synopsys.ai、Ansys 仿真融合与 $14B 在手订单图谱 (Inspira UI)", "summary": "Synopsys Atlas · Nasdaq: SNPS 新思科技 Synopsys.ai、Ansys 仿真融合与 $14B 在手订单图谱 (Inspira UI)", "catId": "stock", "tickers": ["SNPS"], "tickerCount": 1, "sizeBytes": 136152, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/SNPS/index.html", "页面标题：Synopsys Atlas · Nasdaq: SNPS 新思科技 Synopsys.ai、Ansys 仿真融合与 $14B 在手订单图谱 (Inspira UI)", "个股代码：SNPS"]},
+        "company/SPCX/index.html": {"order": 52, "shortTitle": "SpaceX 星舰帝国图谱", "enTitle": "SpaceX Atlas", "tagline": "SpaceX Atlas · NASDAQ: SPCX 星舰 V3 筷子捕获、Starlink V3 与 xAI 万亿帝国全维图谱 (Inspira UI)", "summary": "SpaceX Atlas · NASDAQ: SPCX 星舰 V3 筷子捕获、Starlink V3 与 xAI 万亿帝国全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["SPCX"], "tickerCount": 1, "sizeBytes": 172588, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/SPCX/index.html", "页面标题：SpaceX Atlas · NASDAQ: SPCX 星舰 V3 筷子捕获、Starlink V3 与 xAI 万亿帝国全维图谱 (Inspira UI)", "个股代码：SPCX"]},
+        "company/SPY/index.html": {"order": 53, "shortTitle": "SPY 标普 500 图谱", "enTitle": "SPY Atlas", "tagline": "SPY Atlas · 标普 500 ETF 与美国核心资产图谱 (Inspira UI)", "summary": "SPY Atlas · 标普 500 ETF 与美国核心资产图谱 (Inspira UI)", "catId": "stock", "tickers": ["SPY"], "tickerCount": 1, "sizeBytes": 170381, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/SPY/index.html", "页面标题：SPY Atlas · 标普 500 ETF 与美国核心资产图谱 (Inspira UI)", "个股代码：SPY"]},
+        "company/TCEHY/index.html": {"order": 54, "shortTitle": "Tencent 腾讯控股图谱", "enTitle": "Tencent Atlas", "tagline": "Tencent Atlas · HKEX: 0700 腾讯控股滨海总部、微信 14.5 亿生态、AI 广告 +19% 与 RMB 65.1B 算力图谱 (Inspira UI)", "summary": "Tencent Atlas · HKEX: 0700 腾讯控股滨海总部、微信 14.5 亿生态、AI 广告 +19% 与 RMB 65.1B 算力图谱 (Inspira UI)", "catId": "stock", "tickers": ["TCEHY"], "tickerCount": 1, "sizeBytes": 174494, "theme": "#db2777", "themeLight": "#f472b6", "glow": "rgba(236, 72, 153, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/TCEHY/index.html", "页面标题：Tencent Atlas · HKEX: 0700 腾讯控股滨海总部、微信 14.5 亿生态、AI 广告 +19% 与 RMB 65.1B 算力图谱 (Inspira UI)", "个股代码：TCEHY"]},
+        "company/TSLA/index.html": {"order": 55, "shortTitle": "Tesla 特斯拉图谱", "enTitle": "Tesla Atlas", "tagline": "Tesla Atlas · NASDAQ: TSLA Model Y (Juniper)、FSD v15/Cybercab、Optimus 与 Megapack 3 全维图谱 (Inspira UI)", "summary": "Tesla Atlas · NASDAQ: TSLA Model Y (Juniper)、FSD v15/Cybercab、Optimus 与 Megapack 3 全维图谱 (Inspira UI)", "catId": "stock", "tickers": ["TSLA"], "tickerCount": 1, "sizeBytes": 167453, "theme": "#4f46e5", "themeLight": "#818cf8", "glow": "rgba(99, 102, 241, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/TSLA/index.html", "页面标题：Tesla Atlas · NASDAQ: TSLA Model Y (Juniper)、FSD v15/Cybercab、Optimus 与 Megapack 3 全维图谱 (Inspira UI)", "个股代码：TSLA"]},
+        "company/TSM/index.html": {"order": 56, "shortTitle": "TSMC 台积电图谱", "enTitle": "TSMC Atlas", "tagline": "TSMC Atlas · NYSE: TSM 台积电 N2/A16 超大型晶圆厂、74% 市占垄断与 Q4 $53.3B 指引图谱 (Inspira UI)", "summary": "TSMC Atlas · NYSE: TSM 台积电 N2/A16 超大型晶圆厂、74% 市占垄断与 Q4 $53.3B 指引图谱 (Inspira UI)", "catId": "stock", "tickers": ["TSM"], "tickerCount": 1, "sizeBytes": 137012, "theme": "#0284c7", "themeLight": "#38bdf8", "glow": "rgba(14, 165, 233, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/TSM/index.html", "页面标题：TSMC Atlas · NYSE: TSM 台积电 N2/A16 超大型晶圆厂、74% 市占垄断与 Q4 $53.3B 指引图谱 (Inspira UI)", "个股代码：TSM"]},
+        "company/TXN/index.html": {"order": 57, "shortTitle": "TI 德州仪器图谱", "enTitle": "Texas Instruments Atlas", "tagline": "Texas Instruments Atlas · Nasdaq: TXN 德州仪器 300mm 模拟芯片、AI 数据中心 (+95%) 与 $8.4B 自由现金流图谱 (Inspira UI)", "summary": "Texas Instruments Atlas · Nasdaq: TXN 德州仪器 300mm 模拟芯片、AI 数据中心 (+95%) 与 $8.4B 自由现金流图谱 (Inspira UI)", "catId": "stock", "tickers": ["TXN"], "tickerCount": 1, "sizeBytes": 139312, "theme": "#7c3aed", "themeLight": "#a855f7", "glow": "rgba(124, 58, 237, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/TXN/index.html", "页面标题：Texas Instruments Atlas · Nasdaq: TXN 德州仪器 300mm 模拟芯片、AI 数据中心 (+95%) 与 $8.4B 自由现金流图谱 (Inspira UI)", "个股代码：TXN"]},
+        "company/UI/index.html": {"order": 58, "shortTitle": "Ubiquiti 厄比奎蒂图谱", "enTitle": "Ubiquiti Atlas", "tagline": "Ubiquiti Atlas · 厄比奎蒂 (UI) 与 UniFi 全栈网络生态图谱 (Inspira UI)", "summary": "Ubiquiti Atlas · 厄比奎蒂 (UI) 与 UniFi 全栈网络生态图谱 (Inspira UI)", "catId": "stock", "tickers": ["UI"], "tickerCount": 1, "sizeBytes": 164408, "theme": "#059669", "themeLight": "#34d399", "glow": "rgba(16, 185, 129, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/UI/index.html", "页面标题：Ubiquiti Atlas · 厄比奎蒂 (UI) 与 UniFi 全栈网络生态图谱 (Inspira UI)", "个股代码：UI"]},
+        "company/WDC/index.html": {"order": 59, "shortTitle": "Western Digital 西部数据", "enTitle": "Western Digital Atlas", "tagline": "Western Digital Atlas · Nasdaq: WDC 西部数据 HelioSeal 32TB+ 机械硬盘、AI 数据湖与 58.1% 毛利率超级周期图谱 (Inspira UI)", "summary": "Western Digital Atlas · Nasdaq: WDC 西部数据 HelioSeal 32TB+ 机械硬盘、AI 数据湖与 58.1% 毛利率超级周期图谱 (Inspira UI)", "catId": "stock", "tickers": ["WDC"], "tickerCount": 1, "sizeBytes": 143716, "theme": "#ea580c", "themeLight": "#fb923c", "glow": "rgba(249, 115, 22, 0.25)", "emblem": "mindmap", "highlights": ["文件路径：docs/Data/company/WDC/index.html", "页面标题：Western Digital Atlas · Nasdaq: WDC 西部数据 HelioSeal 32TB+ 机械硬盘、AI 数据湖与 58.1% 毛利率超级周期图谱 (Inspira UI)", "个股代码：WDC"]}
       };
 
       const ALLOWED_EXTS = new Set(['html', 'htm', 'md', 'pdf', 'svg', 'png', 'jpg', 'jpeg', 'webp']);
@@ -1985,21 +2037,31 @@
         return Math.abs(h);
       }
 
+      function encodePathSegments(relPath) {
+        return String(relPath).split('/').map(seg => encodeURIComponent(seg)).join('/');
+      }
+      function extractDisplayBase(relPath) {
+        const parts = String(relPath).split('/').filter(Boolean);
+        if (parts.length >= 3 && parts[0] === 'company') return parts[1];
+        return stripExt(parts[parts.length - 1] || relPath);
+      }
+
       function buildCardRecord(filename, opts = {}) {
-        const cleanName = String(filename).trim();
+        const cleanName = String(filename).trim().replace(/^\/+/, '');
         const ext = getExt(cleanName);
-        const base = stripExt(cleanName);
+        const base = extractDisplayBase(cleanName);
         const curated = CURATED_META[cleanName];
         const pal = curated
           ? { theme: curated.theme, themeLight: curated.themeLight, glow: curated.glow }
           : PALETTE_CYCLE[hashString(cleanName) % PALETTE_CYCLE.length];
 
-        const encoded = encodeURIComponent(cleanName);
+        const encoded = encodePathSegments(cleanName);
         const pagesUrl = REPO_CONFIG.pagesBase + encoded;
         const relativeUrl = REPO_CONFIG.relativeBase + encoded;
         const githubUrl = REPO_CONFIG.githubBlobBase + encoded;
 
-        const isTickerLike = /^[A-Z0-9.\-]{1,8}$/.test(base);
+        const isCompanyPath = cleanName.startsWith('company/');
+        const isTickerLike = isCompanyPath || /^[A-Z0-9.\-]{1,8}$/.test(base);
         const inferredCat = curated ? curated.catId : (opts.catId || (isTickerLike ? 'stock' : 'other'));
         const cat = CAT_MAP[inferredCat] || CAT_MAP.other;
 
@@ -2192,13 +2254,13 @@
       };
 
       let themePref = 'light';
-      let savedLinkMode = 'auto';
+      let savedLinkMode = 'pages';
       let customRecords = [];
       try {
         const t = localStorage.getItem(STORAGE_KEYS.theme);
         if (t === 'light' || t === 'dark') themePref = t;
         const lm = localStorage.getItem(STORAGE_KEYS.linkMode);
-        if (['auto', 'pages', 'relative', 'github'].includes(lm)) savedLinkMode = lm;
+        if (['pages', 'github', 'relative'].includes(lm)) savedLinkMode = lm;
         const rawCustom = localStorage.getItem(STORAGE_KEYS.customItems);
         if (rawCustom) {
           const parsed = JSON.parse(rawCustom);
@@ -2207,19 +2269,15 @@
       } catch (_) {}
 
       const LINK_MODES = [
-        { id: 'auto',     label: '自动识别' },
         { id: 'pages',    label: 'GitHub Pages' },
-        { id: 'relative', label: '本地 Data/' },
-        { id: 'github',   label: 'GitHub 源码' }
+        { id: 'github',   label: 'GitHub 源码' },
+        { id: 'relative', label: '本地 Data/' }
       ];
 
       function resolveJumpUrl(item) {
         if (!item) return REPO_CONFIG.githubTreeUrl;
-        if (state.linkMode === 'pages') return item.pagesUrl;
         if (state.linkMode === 'relative') return item.relativeUrl;
         if (state.linkMode === 'github') return item.githubUrl;
-        // auto: local file:// uses relative ./Data/<file>, https/preview uses GitHub Pages
-        if (window.location && window.location.protocol === 'file:') return item.relativeUrl;
         return item.pagesUrl;
       }
 
@@ -2253,7 +2311,7 @@
         previewExpanded: false,
         linkMode: savedLinkMode,
         syncing: false,
-        syncSummary: '已载入 13 份最新图谱',
+        syncSummary: '已载入 59 份最新图谱 (13 行业 + 46 个股)',
         tiltEnabled: true,
         reelEnabled: false,
         explodeMode: false,
@@ -2265,6 +2323,8 @@
         orbitHoverPaused: false,
         orbitAngle: 0,
         orbitSpeed: 0.22,
+        orbitPageSize: 10,
+        orbitPage: 0,
         drawerOpen: false,
         drawerMode: 'detail',
         studioOpen: false,
@@ -2323,6 +2383,10 @@
         viewOrbit: document.getElementById('viewOrbit'),
         orbitStage: document.getElementById('orbitStage'),
         orbitEyebrow: document.getElementById('orbitEyebrow'),
+        orbitGroupBar: document.getElementById('orbitGroupBar'),
+        orbitGroupPills: document.getElementById('orbitGroupPills'),
+        btnOrbitPrevGroup: document.getElementById('btnOrbitPrevGroup'),
+        btnOrbitNextGroup: document.getElementById('btnOrbitNextGroup'),
         btnOrbitToggle: document.getElementById('btnOrbitToggle'),
         orbitRingFg: document.getElementById('orbitRingFg'),
         orbitIcon: document.getElementById('orbitIcon'),
@@ -2446,25 +2510,57 @@
         el.syncIcon.classList.add('is-spinning');
         el.lblSyncStatus.textContent = '同步中...';
         try {
-          const resp = await fetch(REPO_CONFIG.apiContentsUrl, {
+          const resp = await fetch(REPO_CONFIG.apiTreeUrl, {
             headers: { 'Accept': 'application/vnd.github+json' }
           });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const list = await resp.json();
-          if (!Array.isArray(list)) throw new Error('Invalid directory payload');
+          const payload = await resp.json();
+          const tree = Array.isArray(payload && payload.tree) ? payload.tree : null;
+          if (!tree) throw new Error('Invalid tree payload');
 
+          const prefix = REPO_CONFIG.dataDir + '/';
           const merged = new Map();
-          let orderIdx = 10;
-          list.forEach(entry => {
-            if (!entry || entry.type !== 'file') return;
-            if (entry.name.startsWith('.')) return;
-            const ext = getExt(entry.name);
+          const companyBuckets = new Map();
+          let orderIdx = 100;
+
+          tree.forEach(entry => {
+            if (!entry || entry.type !== 'blob' || !entry.path || !entry.path.startsWith(prefix)) return;
+            const rel = entry.path.slice(prefix.length);
+            const parts = rel.split('/');
+            const leaf = parts[parts.length - 1];
+            if (!leaf || leaf.startsWith('.')) return;
+            const ext = getExt(leaf);
             if (!ALLOWED_EXTS.has(ext)) return;
-            const customMatch = customRecords.find(r => r.filename === entry.name);
-            merged.set(entry.name, buildCardRecord(entry.name, {
+
+            if (parts.length === 3 && parts[0] === 'company') {
+              const ticker = parts[1];
+              if (!companyBuckets.has(ticker)) companyBuckets.set(ticker, []);
+              companyBuckets.get(ticker).push({ rel, leaf, size: entry.size || 0 });
+              return;
+            }
+
+            const customMatch = customRecords.find(r => r.filename === rel);
+            merged.set(rel, buildCardRecord(rel, {
               ...(customMatch || {}),
               sizeBytes: entry.size || 0,
-              order: CURATED_META[entry.name] ? CURATED_META[entry.name].order : (orderIdx++),
+              order: CURATED_META[rel] ? CURATED_META[rel].order : (orderIdx++),
+              source: 'github'
+            }));
+          });
+
+          // For each company/<TICKER>/ folder, pick the primary entry (index.html > <TICKER>.html > first)
+          Array.from(companyBuckets.keys()).sort().forEach(ticker => {
+            const files = companyBuckets.get(ticker);
+            const chosen =
+              files.find(f => f.leaf.toLowerCase() === 'index.html') ||
+              files.find(f => f.leaf.toLowerCase() === `${ticker.toLowerCase()}.html`) ||
+              files[0];
+            if (!chosen) return;
+            const customMatch = customRecords.find(r => r.filename === chosen.rel);
+            merged.set(chosen.rel, buildCardRecord(chosen.rel, {
+              ...(customMatch || {}),
+              sizeBytes: chosen.size || 0,
+              order: CURATED_META[chosen.rel] ? CURATED_META[chosen.rel].order : (orderIdx++),
               source: 'github'
             }));
           });
@@ -2762,9 +2858,35 @@
 
       function renderOrbit() {
         const list = state.filtered;
-        if (!list.length) { el.orbitStage.innerHTML = ''; orbitCardNodes = []; return; }
-        const sAct = list[state.activeIndex] || list[0];
-        el.orbitEyebrow.textContent = `DATACENTER · DOCS/DATA · ${list.length} MINDMAPS`;
+        if (!list.length) {
+          el.orbitStage.innerHTML = '';
+          orbitCardNodes = [];
+          if (el.orbitGroupBar) el.orbitGroupBar.classList.add('hidden');
+          return;
+        }
+        const pageSize = state.orbitPageSize;
+        const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        state.orbitPage = Math.max(0, Math.min(totalPages - 1, Math.floor(state.activeIndex / pageSize)));
+        const start = state.orbitPage * pageSize;
+        const end = Math.min(list.length, start + pageSize);
+        const pageItems = list.slice(start, end);
+
+        const sAct = list[state.activeIndex] || pageItems[0];
+        el.orbitEyebrow.textContent = totalPages > 1
+          ? `DATACENTER · 第 ${state.orbitPage + 1}/${totalPages} 组 · #${String(start + 1).padStart(2, '0')}–${String(end).padStart(2, '0')} / 共 ${list.length} 份`
+          : `DATACENTER · DOCS/DATA · ${list.length} MINDMAPS`;
+
+        if (el.orbitGroupBar && el.orbitGroupPills) {
+          el.orbitGroupBar.classList.toggle('hidden', totalPages <= 1);
+          if (totalPages > 1) {
+            el.orbitGroupPills.innerHTML = Array.from({ length: totalPages }, (_, p) => {
+              const pStart = p * pageSize + 1;
+              const pEnd = Math.min(list.length, (p + 1) * pageSize);
+              const isCur = p === state.orbitPage;
+              return `<button type="button" data-orbit-page="${p}" class="px-ctrl-pill font-mono-num ${isCur ? 'is-on' : ''}" title="第 ${p + 1} 组 (${pStart}–${pEnd})">${pStart}–${pEnd}</button>`;
+            }).join('');
+          }
+        }
 
         const ringHtml = `
           <div class="orbit-ring" id="orbitRing"></div>
@@ -2777,11 +2899,12 @@
                 <path d="M8.7 11 L15.4 7.8 M8.7 13 L15.4 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="font-mono-num text-[8px] sm:text-[9.5px] font-bold tracking-[0.12em] text-[var(--ink-3)] uppercase">${list.length} DATA</span>
+            <span class="font-mono-num text-[8px] sm:text-[9.5px] font-bold tracking-[0.12em] text-[var(--ink-3)] uppercase">${totalPages > 1 ? `G${state.orbitPage + 1}/${totalPages} · ${pageItems.length}` : `${list.length} DATA`}</span>
             <span id="orbitCoreTicker" class="font-mono-num text-[10px] sm:text-[11px] font-extrabold mt-0.5 max-w-[96px] truncate px-1" style="color:${sAct.themeLight};">${esc(sAct.baseName)}</span>
           </div>`;
 
-        const cardsHtml = list.map((item, idx) => {
+        const cardsHtml = pageItems.map((item, localIdx) => {
+          const idx = start + localIdx;
           const cat = CAT_MAP[item.catId] || CAT_MAP.other;
           return `
           <article class="orbit-card" data-orbit-idx="${idx}" style="--card-theme:${item.theme};">
@@ -3132,10 +3255,8 @@
 
       function resolvePreviewUrl(item) {
         if (!item) return '';
-        // github.com/blob/... sets X-Frame-Options: deny, so always embed Pages or local relative ./Data/
+        // 默认始终加载 GitHub Pages 在线网站；仅当用户主动切换到“本地 Data/”模式时使用相对路径
         if (state.linkMode === 'relative') return item.relativeUrl;
-        if (state.linkMode === 'pages') return item.pagesUrl;
-        if (window.location && window.location.protocol === 'file:') return item.relativeUrl;
         return item.pagesUrl;
       }
 
@@ -3381,7 +3502,7 @@
           }
 
           if (state.view === 'orbit' && !state.studioOpen && !state.addOpen) {
-            const canOrbit = state.orbitAutoPlay && state.filtered.length > 1 && !state.drawerOpen && !state.orbitHoverPaused;
+            const canOrbit = state.orbitAutoPlay && orbitCardNodes.length > 1 && !state.drawerOpen && !state.orbitHoverPaused;
             if (canOrbit) {
               state.orbitAngle = (state.orbitAngle + (dt / 1000) * state.orbitSpeed) % (Math.PI * 2);
               updateOrbitClockUi();
@@ -3513,14 +3634,28 @@
       });
       el.btnOpenStudio.addEventListener('click', () => openStudio(state.activeIndex, 'explode'));
       el.btnClockToggle.addEventListener('click', () => { state.autoPlay = !state.autoPlay; resetClockProgress(); });
+      function setOrbitGroup(nextPage) {
+        const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.orbitPageSize));
+        const p = ((nextPage % totalPages) + totalPages) % totalPages;
+        state.orbitPage = p;
+        state.activeIndex = p * state.orbitPageSize;
+        state.orbitAngle = 0;
+        renderAll(false);
+      }
+      el.btnOrbitPrevGroup.addEventListener('click', () => setOrbitGroup(state.orbitPage - 1));
+      el.btnOrbitNextGroup.addEventListener('click', () => setOrbitGroup(state.orbitPage + 1));
+      el.orbitGroupPills.addEventListener('click', e => {
+        const btn = e.target.closest('[data-orbit-page]');
+        if (btn) setOrbitGroup(Number(btn.dataset.orbitPage));
+      });
       el.btnOrbitToggle.addEventListener('click', () => { state.orbitAutoPlay = !state.orbitAutoPlay; updateOrbitClockUi(); });
       el.btnCaptionDetail.addEventListener('click', () => openDrawer(state.activeIndex, 'detail'));
 
       // Quick Add form
       el.inpFileName.addEventListener('input', () => {
-        const v = el.inpFileName.value.trim() || 'NVDA.html';
+        const v = el.inpFileName.value.trim() || 'company/NVDA/index.html';
         const fn = v.includes('.') ? v : `${v}.html`;
-        el.addUrlPreview.textContent = `跳转地址：${REPO_CONFIG.pagesBase}${encodeURIComponent(fn)}（本地：./Data/${fn}）`;
+        el.addUrlPreview.textContent = `跳转地址：${REPO_CONFIG.pagesBase}${encodePathSegments(fn)}（本地：./Data/${fn}）`;
       });
       el.btnCloseAdd.addEventListener('click', closeAddModal);
       el.btnCancelAdd.addEventListener('click', closeAddModal);
