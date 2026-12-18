@@ -1,0 +1,3895 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apple Atlas · 苹果生态与 iPhone 18 Pro 产业链全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · Apple Cobalt Blue + Titanium Cyan ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(10, 132, 255, 0.50);
+
+  --accent: #0A84FF;
+  --accent-2: #5AC8FA;
+  --accent-3: #BF5AF2;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(10, 132, 255, 0.16);
+  --accent-tint-hover: rgba(10, 132, 255, 0.25);
+
+  --spotlight-color: rgba(10, 132, 255, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(0, 113, 227, 0.38);
+
+  --accent: #0071E3;
+  --accent-2: #0082A8;
+  --accent-3: #8944AB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(0, 113, 227, 0.09);
+  --accent-tint-hover: rgba(0, 113, 227, 0.15);
+
+  --spotlight-color: rgba(0, 113, 227, 0.11);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(10, 132, 255, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(10, 132, 255, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(10, 132, 255, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(10, 132, 255, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(10, 132, 255, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(10, 132, 255, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(10, 132, 255, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(10, 132, 255, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(10, 132, 255, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(10, 132, 255, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(10, 132, 255, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(10, 132, 255, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="3"/>
+        <line x1="10" y1="5.5" x2="14" y2="5.5"/>
+        <circle cx="12" cy="18.2" r="0.8" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">APPLE ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 苹果生态与 iPhone 18 Pro 产业链</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">硬件拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找公司、股票代码、A20 Pro 或区域" aria-label="搜索公司、股票代码、芯片或区域">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 iPhone 18 Pro Max 与 A20 Pro 2nm 三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / IPHONE 18 PRO · A20 PRO</span>
+      <span id="configuration-label" class="pane-badge">TSMC N2 2nm</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整机全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 iPhone 18 Pro Max 钛金属机身与 A20 Pro 2nm 主板模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选机身硬件模块或生态热点，查看核心供应商、全球市场与管理层</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一台 iPhone 18 Pro，串联 2nm 芯片链、25 亿设备与 $478.8B 帝国</h1>
+      <p id="network-subtitle">台积电 N2 自研芯片 × 射频电源模拟链 × 屏幕影像代工 × 五大区域市场 × 2026 新掌舵层</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>APPLE ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',          name:'苹果本体与服务生态', color:'#0A84FF', anchor:[ 0.0,  2.5,  0.55], hotspotOffset:[  0, -142], topics:['core.ecosystem','core.financials']},
+  {id:'silicon',       name:'自研芯片与2nm代工',  color:'#30D158', anchor:[-0.45, 2.35, 0.15], hotspotOffset:[-115, -62], topics:['silicon.a20_n2','silicon.wireless_rf']},
+  {id:'analog',        name:'电源、NFC与音频',    color:'#FF9F0A', anchor:[-0.55, 1.55, 0.12], hotspotOffset:[-110,  78], topics:['analog.pmic','analog.nfc_audio']},
+  {id:'display_opt',   name:'屏幕、影像与存储',   color:'#BF5AF2', anchor:[ 0.45, 2.85, -0.25],hotspotOffset:[ 110, -82], topics:['display.oled','display.camera_mem']},
+  {id:'manufacturing', name:'全球整机代工组装',   color:'#00C7E6', anchor:[ 0.0,  1.25, -0.35],hotspotOffset:[  95,  96], topics:['mfg.assembly']},
+  {id:'markets',       name:'全球五大区域市场',   color:'#FF375F', anchor:[ 1.45, 2.15,  0.25],hotspotOffset:[ 122,   6], topics:['markets.core_west','markets.asia_growth']},
+  {id:'leadership',    name:'2026 核心管理层',    color:'#64D2FF', anchor:[-1.35, 2.85, -0.15],hotspotOffset:[-108,-126], topics:['lead.ceo_exec','lead.tech_ops']}
+];
+
+const TOPICS = {
+  'core.ecosystem': {
+    id:'core.ecosystem', name:'25 亿+ 活跃设备与高毛利服务飞轮', group:'core',
+    characteristic:'截至 FY2026，苹果全球活跃设备安装基数突破 25 亿台，涵盖 iPhone、Mac、iPad、Apple Watch 与 Vision Pro；Services 营收攀升至 $123.30B（占总营收 25.75%），Q4 服务毛利率高达 76.0%，成为整家公司利润率持续抬升的核心发动机。',
+    labels:[
+      {text:'25 亿+ 全球活跃设备安装基数', point:[0.0, 2.8, 0.55]},
+      {text:'Services $123.3B · 毛利率 76.0%', point:[0.55, 1.9, 0.55]}
+    ]
+  },
+  'core.financials': {
+    id:'core.financials', name:'FY2026 创纪录财报与资本回报', group:'core',
+    characteristic:'FY2026（截至 2026 年 9 月 26 日）总营收大增 15.06% 至 $478.83B，毛利率升至 48.8%，营业利润 $158.06B（33.0% 营业利润率），净利润约 $132.2B（稀释 EPS $8.98，+20%）；全年研发投入大增 32% 至 $45.77B，股票回购 $85.8B。',
+    labels:[
+      {text:'FY26 营收 $478.83B (+15.1%)', point:[-0.5, 2.9, 0.55]},
+      {text:'研发 $45.77B (+32%) · 回购 $85.8B', point:[0.5, 1.4, 0.55]}
+    ]
+  },
+  'silicon.a20_n2': {
+    id:'silicon.a20_n2', name:'Apple A20 Pro × 台积电 N2 (2nm GAA)', group:'silicon',
+    characteristic:'TechInsights 拆解确认 iPhone 18 Pro Max 主板核心为 Apple A20 Pro（A3473 封装），首次采用台积电 N2 2nm 全环绕栅极（GAA）制程，计算芯片面积约 98.2 mm²，集成 2 颗性能核 + 4 颗能效核与 7 核 GPU（较上代增加 1 核）。',
+    labels:[
+      {text:'Apple A20 Pro · TSMC N2 2nm GAA', point:[-0.45, 2.35, 0.18]},
+      {text:'98.2 mm² 芯片 · 7 核 GPU', point:[0.25, 2.45, 0.18]}
+    ]
+  },
+  'silicon.wireless_rf': {
+    id:'silicon.wireless_rf', name:'Apple N1 无线芯片 × 高通/博通/思佳讯/Qorvo', group:'silicon',
+    characteristic:'iPhone 18 Pro Max 搭载苹果自研 N1 无线连接模组与 339M00508 超宽带（UWB）芯片，同时保留高通 X80/QTM565 毫米波方案，并由博通（AFEM-8257/8267）、思佳讯（SKY58480-14）与 Qorvo（QM6308A）共同构筑多频段射频前端。',
+    labels:[
+      {text:'Apple N1 无线 + UWB 339M00508', point:[-0.35, 1.95, 0.18]},
+      {text:'Qualcomm mmWave + Broadcom/Skyworks RF', point:[0.55, 1.85, 0.18]}
+    ]
+  },
+  'analog.pmic': {
+    id:'analog.pmic', name:'多域电源管理（TI / 意法 / 瑞萨 / 苹果自研）', group:'analog',
+    characteristic:'为精准调度 2nm A20 Pro、LPDDR5X 内存与射频板多路供电轨，主板密集集成苹果 APL106H、德州仪器 CP3201A0R4/TPS658A0M、意法半导体 STM1A3IP、瑞萨 38S01153-B1 与高通 PMX75 电源管理芯片。',
+    labels:[
+      {text:'TI / STMicro / Renesas 多路 PMIC', point:[-0.55, 1.55, 0.18]},
+      {text:'Broadcom BCM59367 MagSafe 无线充', point:[0.0, 2.05, -0.18]}
+    ]
+  },
+  'analog.nfc_audio': {
+    id:'analog.nfc_audio', name:'恩智浦 NFC 安全元件与凌云逻辑音频功放', group:'analog',
+    characteristic:'恩智浦 45V306 NFC 控制器与安全元件支撑 Apple Pay 与交通卡秒级交易；凌云逻辑（Cirrus Logic）持续协同苹果定制 338S01269 电源转换与高保真音频驱动方案。',
+    labels:[
+      {text:'NXP 45V306 NFC 安全元件', point:[0.45, 2.85, 0.12]},
+      {text:'Cirrus Logic 338S01269 音频与电源', point:[-0.45, 1.15, 0.15]}
+    ]
+  },
+  'display.oled': {
+    id:'display.oled', name:'三星显示 & LG Display 旗舰 LTPO OLED 屏', group:'display_opt',
+    characteristic:'iPhone 18 Pro 系列高端 LTPO OLED 面板由三星显示（Samsung Display）与 LG Display 双强主导供应，兼顾超高峰值亮度、1–120Hz 自适应刷新率与低功耗表现。',
+    labels:[
+      {text:'Samsung / LG Display 旗舰 OLED', point:[0.0, 2.45, 0.45]},
+      {text:'超瓷晶面板与窄边框封装', point:[0.55, 3.25, 0.42]}
+    ]
+  },
+  'display.camera_mem': {
+    id:'display.camera_mem', name:'索尼 Pro 影像传感器与 LPDDR5X / 256GB+ 闪存', group:'display_opt',
+    characteristic:'后置三摄 Pro 影像模组依托索尼先进堆叠式 CMOS 传感器；主板集成高带宽 LPDDR5X 内存与 256GB 起步 NAND 闪存（SK 海力士为核心伙伴），管理层亦在 Q4 电话会强调内存成本通胀为 FY27 毛利率关键变量。',
+    labels:[
+      {text:'Sony Pro 三摄堆叠式 CMOS', point:[-0.42, 3.18, -0.35]},
+      {text:'LPDDR5X 内存 + 256GB+ NAND', point:[0.32, 2.35, 0.16]}
+    ]
+  },
+  'mfg.assembly': {
+    id:'mfg.assembly', name:'鸿海、立讯精密与和硕全球双轨总装', group:'manufacturing',
+    characteristic:'以鸿海精密（Foxconn）为主力、立讯精密（Luxshare）与和硕（Pegatron）协同承接 iPhone 18 系列全球量产，通过中国郑州/昆山与印度产线多元布局提升关税韧性与爬坡速度。',
+    labels:[
+      {text:'Foxconn / Luxshare / Pegatron 总装', point:[0.0, 1.25, -0.32]},
+      {text:'中国 + 印度双轨产能防关税冲击', point:[0.62, 1.65, -0.28]}
+    ]
+  },
+  'markets.core_west': {
+    id:'markets.core_west', name:'美洲 ($198.1B) 与欧洲 ($127.6B) 核心压舱石', group:'markets',
+    characteristic:'美洲市场 FY2026 贡献 $198.08B（占总营收 41.37%，+11.06%），欧洲贡献 $127.60B（占 26.65%，+14.93%），两大西方高 ARPU 市场合计撑起苹果近七成营收与极高 Services 变现密度。',
+    labels:[
+      {text:'美洲 $198.08B (41.4%) 第一大市场', point:[1.15, 2.65, 0.25]},
+      {text:'欧洲 $127.60B (26.7%) 稳健增长', point:[1.15, 2.05, 0.25]}
+    ]
+  },
+  'markets.asia_growth': {
+    id:'markets.asia_growth', name:'大中华区强势反弹 (+28.0%) 与亚太/日本扩张', group:'markets',
+    characteristic:'FY2026 大中华区营收同比大涨 27.96% 至 $82.38B（占比回升至 17.20%），成为增速最快区域；亚太其他地区（含印度与东南亚）增长 18.30% 至 $39.86B（8.32%），日本稳步增长 7.68% 至 $30.91B（6.45%）。',
+    labels:[
+      {text:'大中华区 $82.38B (+28.0% 领跑)', point:[1.15, 1.65, 0.25]},
+      {text:'亚太其他 $39.86B · 日本 $30.91B', point:[1.15, 1.15, 0.25]}
+    ]
+  },
+  'lead.ceo_exec': {
+    id:'lead.ceo_exec', name:'2026 新纪元：John Ternus 任 CEO、Tim Cook 任执行董事长', group:'leadership',
+    characteristic:'2026 年苹果顺利完成代际交接：深耕硬件工程多年的 John Ternus 正式出任 CEO 并首次主持 Q4 FY2026 财报电话会，Tim Cook 转任董事会执行董事长，Kevan Parekh 执掌 CFO 统筹近五千亿美元体量与 $85.8B 年度回购。',
+    labels:[
+      {text:'John Ternus CEO · Tim Cook 执行董事长', point:[-1.15, 3.05, -0.15]},
+      {text:'Kevan Parekh CFO · 资本配置掌舵', point:[-1.15, 2.55, -0.15]}
+    ]
+  },
+  'lead.tech_ops': {
+    id:'lead.tech_ops', name:'芯片、软件、服务与运营四大技术铁军', group:'leadership',
+    characteristic:'首席硬件官 Johny Srouji 掌舵 Apple Silicon 自研芯片护城河，Sabih Khan 任 COO 守护全球供应链，Craig Federighi 领衔软件工程与 Apple Intelligence，Eddy Cue 统筹 $123.3B 服务与健康版图。',
+    labels:[
+      {text:'Johny Srouji 首席硬件官 · 2nm 芯片', point:[-1.15, 2.15, -0.15]},
+      {text:'Sabih Khan COO · Federighi · Eddy Cue', point:[-1.15, 1.65, -0.15]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  {
+    id:'apple', name:'Apple 苹果公司', abbr:'AAPL', exchange:'NASDAQ', ticker:'AAPL', groupId:'core',
+    one:'全球最具盈利能力的软硬一体消费电子与数字服务帝国，FY2026 营收创纪录达 $478.83B',
+    topics:['core.ecosystem','core.financials'],
+    capabilityLabels:['FY26 营收 $478.8B (+15.1%)','25亿+ 活跃设备','Services $123.3B (76%毛利)'],
+    route:'以自研 Apple Silicon（A20 Pro / M 系列）与 iOS/macOS 垂直整合构筑超高转换成本，通过 25 亿+ 活跃终端持续转化高毛利服务订阅，并借 $85.8B 年度回购推动 EPS 增速跑赢利润增速。',
+    metric:'FY2026 营收 $478.83B（+15.06%）、毛利率 48.8%、营业利润 $158.06B（33.0%）、净利润约 $132.2B（EPS $8.98，+20%）；研发 $45.77B（+32%），员工 16.7 万人，现金及有价证券 $137B。',
+    hq:'美国加州库比蒂诺', products:['iPhone 18 Pro / 17 系列 ($254.1B)','App Store / iCloud / Apple Pay ($123.3B)','Mac ($37.9B) & iPad ($27.9B)','Apple Watch / AirPods / Vision Pro ($35.6B)']
+  },
+  {
+    id:'tsmc', name:'TSMC 台积电', abbr:'TSM', exchange:'NYSE / TWSE', ticker:'TSM / 2330', groupId:'silicon',
+    one:'苹果全系自研芯片独家先进制程代工商，率先以 N2 (2nm GAA) 量产 A20 Pro',
+    topics:['silicon.a20_n2'],
+    capabilityLabels:['N2 2nm GAA 独家代工','98.2 mm² A20 Pro 芯片','十年深度工艺协同'],
+    route:'苹果始终是台积电最先进制程的首发与最大客户；iPhone 18 Pro Max 的 A20 Pro 率先导入 N2 全环绕栅极晶体管架构，巩固苹果在移动端能效比与端侧 AI 算力的领先优势。',
+    metric:'TechInsights 拆解确认 A20 Pro（A3473 封装）采用台积电 N2 2nm GAA 工艺，计算芯片面积约 98.2 mm²。',
+    hq:'中国台湾新竹', products:['N2 (2nm GAA) 逻辑晶圆代工','N3E/N3P 先进制程与封装']
+  },
+  {
+    id:'apple-silicon', name:'Apple Silicon 自研芯片团队', abbr:'A20P', exchange:'', ticker:'', groupId:'silicon',
+    one:'苹果最深硬件护城河：自研 A20 Pro 处理器、N1 无线模组、UWB 与 APL106H 电源芯片',
+    topics:['silicon.a20_n2','silicon.wireless_rf'],
+    capabilityLabels:['A20 Pro 2P+4E / 7核GPU','Apple N1 无线连接芯片','APL106H 自研 PMIC'],
+    route:'由首席硬件官 Johny Srouji 领衔，从主芯片（A20 Pro / M 系列）持续向无线连接（N1）、超宽带（339M00508）与电源管理（APL106H）横向扩张，不断回收芯片价值量并优化整机能效。',
+    metric:'A20 Pro 集成 2 颗性能核、4 颗能效核与 7 核 GPU（较上代增 1 核），配合自研 N1 模组推进连接芯片自主化。',
+    hq:'美国加州库比蒂诺 / 以色列', products:['Apple A20 Pro SoC','Apple N1 无线芯片','Apple UWB 339M00508 & APL106H']
+  },
+  {
+    id:'qualcomm', name:'Qualcomm 高通', abbr:'QCOM', exchange:'NASDAQ', ticker:'QCOM', groupId:'silicon',
+    one:'iPhone 18 Pro Max 5G 基带与毫米波（QTM565）核心射频通信伙伴',
+    topics:['silicon.wireless_rf','analog.pmic'],
+    capabilityLabels:['X80 / QTM565 毫米波','PMX75 基带电源管理','全球 5G 专利与高速连接'],
+    route:'尽管苹果持续推进自研无线芯片（如 N1），TechInsights 拆解确认 iPhone 18 Pro Max 仍保留高通 X80 与 QTM565 毫米波方案（由 USI 封装为 339M00418 AiP）及 PMX75 配套电源 IC。',
+    metric:'iPhone 18 Pro Max 拆解识别出高通 X80 架构、QTM565 毫米波芯片与 PMX75 电源管理芯片。',
+    hq:'美国加州圣迭戈', products:['Snapdragon X80 基带','QTM565 毫米波模组','PMX75 电源管理 IC']
+  },
+  {
+    id:'broadcom', name:'Broadcom 博通', abbr:'AVGO', exchange:'NASDAQ', ticker:'AVGO', groupId:'silicon',
+    one:'iPhone 射频前端（FBAR 滤波器/功放）与 MagSafe 无线充电接收芯片双核心商',
+    topics:['silicon.wireless_rf','analog.pmic'],
+    capabilityLabels:['AFEM-8257 / 8267 射频','BCM59367 无线充电 IC','高壁垒 FBAR 滤波器'],
+    route:'凭借难以替代的 FBAR 射频滤波技术与定制无线充电芯片，博通在每代旗舰 iPhone 中稳居射频与无线充电双料核心供应商地位。',
+    metric:'iPhone 18 Pro Max 拆解确认搭载博通 AFEM-8257、AFEM-8267 射频前端模组及 BCM59367 无线充电接收芯片。',
+    hq:'美国加州帕洛阿尔托', products:['AFEM-8257 / AFEM-8267 射频模组','BCM59367 无线充电接收 IC']
+  },
+  {
+    id:'skyworks', name:'Skyworks 思佳讯', abbr:'SWKS', exchange:'NASDAQ', ticker:'SWKS', groupId:'silicon',
+    one:'iPhone 18 Pro Max 多频段射频前端模组（FEM）核心模拟半导体供应商',
+    topics:['silicon.wireless_rf'],
+    capabilityLabels:['SKY58480-14 射频前端','高效率 5G 功率放大','高度绑定苹果生态'],
+    route:'为苹果全球多频段 5G 蜂窝网络提供高线性度、低功耗射频功率放大器与前端集成模组，是苹果射频供应链最具代表性的美系伙伴之一。',
+    metric:'TechInsights 拆解确认 iPhone 18 Pro Max 射频板搭载思佳讯 SKY58480-14 前端模组。',
+    hq:'美国加州尔湾', products:['SKY58480-14 射频前端模组','5G 功率放大与开关 IC']
+  },
+  {
+    id:'qorvo', name:'Qorvo 威讯联合', abbr:'QRVO', exchange:'NASDAQ', ticker:'QRVO', groupId:'silicon',
+    one:'iPhone 18 Pro Max 射频前端与高频滤波关键美系供应商',
+    topics:['silicon.wireless_rf'],
+    capabilityLabels:['QM6308A 射频前端','BAW 滤波与天线调谐','全球多频段蜂窝支持'],
+    route:'与博通、思佳讯形成三足鼎立的苹果射频前端供应格局，保障旗舰 iPhone 在全球不同运营商频段下的稳定信号收发与能效表现。',
+    metric:'TechInsights 拆解确认 iPhone 18 Pro Max 射频板采用 Qorvo QM6308A 前端模组。',
+    hq:'美国北卡罗来纳州格林斯伯勒', products:['QM6308A 射频前端模组','高频 BAW 滤波器']
+  },
+  {
+    id:'ti', name:'Texas Instruments 德州仪器', abbr:'TXN', exchange:'NASDAQ', ticker:'TXN', groupId:'analog',
+    one:'iPhone 18 Pro Max 主板与射频板多路电源管理 IC 核心供应商',
+    topics:['analog.pmic'],
+    capabilityLabels:['CP3201A0R4 主板 PMIC','TPS658A0M 射频 PMIC','模拟与电源芯片龙头'],
+    route:'在主逻辑板与射频子板同时切入多颗关键电源管理芯片，负责 A20 Pro 周边电路、存储及射频子系统的稳压与瞬态功耗响应。',
+    metric:'iPhone 18 Pro Max 拆解同时识别出德州仪器 CP3201A0R4 与 TPS658A0M 两颗核心 PMIC。',
+    hq:'美国得克萨斯州达拉斯', products:['CP3201A0R4 电源管理 IC','TPS658A0M 射频电源 IC']
+  },
+  {
+    id:'stm', name:'STMicroelectronics 意法半导体', abbr:'STM', exchange:'NYSE', ticker:'STM', groupId:'analog',
+    one:'iPhone 18 Pro Max 主板电源管理、传感与光电子长期欧系核心伙伴',
+    topics:['analog.pmic'],
+    capabilityLabels:['STM1A3IP 主板 PMIC','低功耗电源与传感','长期深耕苹果硬件'],
+    route:'为苹果提供涵盖主板电源管理、飞行时间（ToF）传感与微控制器的多元器件，支撑机身紧凑空间内的高效电力分配。',
+    metric:'TechInsights 拆解确认 iPhone 18 Pro Max 主板搭载意法半导体 STM1A3IP 电源管理芯片。',
+    hq:'瑞士日内瓦', products:['STM1A3IP 电源管理 IC','MEMS 与光学传感器']
+  },
+  {
+    id:'renesas', name:'Renesas 瑞萨电子', abbr:'RNEC', exchange:'TYO', ticker:'6723', groupId:'analog',
+    one:'与苹果联合定制电源管理 IC 的核心日系模拟与微控大厂',
+    topics:['analog.pmic'],
+    capabilityLabels:['38S01153-B1 定制 PMIC','高集成低功耗电源','承袭 Dialog 定制基因'],
+    route:'依托并购 Dialog 半导体后的深度定制电源技术，持续向苹果供应联合定制 PMIC，保障旗舰机型高负载与待机状态下的精准功耗控制。',
+    metric:'iPhone 18 Pro Max 拆解确认搭载 Apple/Renesas 38S01153-B1 定制电源管理芯片。',
+    hq:'日本东京', products:['Apple/Renesas 38S01153-B1 PMIC']
+  },
+  {
+    id:'nxp', name:'NXP 恩智浦', abbr:'NXPI', exchange:'NASDAQ', ticker:'NXPI', groupId:'analog',
+    one:'Apple Pay 与交通卡底座：iPhone 18 Pro Max NFC 安全元件独家级伙伴',
+    topics:['analog.nfc_audio'],
+    capabilityLabels:['45V306 NFC 安全元件','Apple Pay 金融级加密','全球交通卡与门禁'],
+    route:'数代 iPhone 持续采用恩智浦高安全等级 NFC 控制器与安全元件（Secure Element），是苹果金融支付与数字钥匙生态的底层硬件守护者。',
+    metric:'iPhone 18 Pro Max 拆解确认搭载 NXP 45V306 NFC 控制器与安全元件。',
+    hq:'荷兰埃因霍温', products:['45V306 NFC 控制器与安全元件']
+  },
+  {
+    id:'cirrus', name:'Cirrus Logic 凌云逻辑', abbr:'CRUS', exchange:'NASDAQ', ticker:'CRUS', groupId:'analog',
+    one:'苹果音频编解码、触觉反馈与定制电源转换 IC 深度绑定伙伴',
+    topics:['analog.nfc_audio'],
+    capabilityLabels:['338S01269 定制电源转换','音频编解码与放大器','超八成营收源自苹果'],
+    route:'长期与苹果工程团队深度联合研发，从高保真音频驱动、Taptic Engine 线性马达驱动延伸至高效电源转换芯片。',
+    metric:'iPhone 18 Pro Max 拆解确认搭载 Apple/Cirrus Logic 338S01269 电源转换器件。',
+    hq:'美国得克萨斯州奥斯汀', products:['Apple/Cirrus Logic 338S01269','音频编解码与触觉驱动 IC']
+  },
+  {
+    id:'samsung-display', name:'Samsung Display 三星显示', abbr:'005930', exchange:'KRX', ticker:'005930', groupId:'display_opt',
+    one:'iPhone 18 Pro 系列高端 LTPO OLED 显示面板头号主力供应商',
+    topics:['display.oled'],
+    capabilityLabels:['Pro 系列旗舰 LTPO OLED','高良率大批量交付','1–120Hz 超低功耗显示'],
+    route:'凭借行业领先的 LTPO 背板与超窄边框封装良率，在 iPhone 18 Pro 高端机型屏幕份额中持续占据主导地位。',
+    metric:'2026 年行业报道显示 iPhone 18 Pro 高端 OLED 订单高度集中于三星显示与 LG Display 双强。',
+    hq:'韩国牙山', products:['iPhone 18 Pro 系列 LTPO OLED 面板']
+  },
+  {
+    id:'lg-display', name:'LG Display 乐金显示', abbr:'LPL', exchange:'NYSE / KRX', ticker:'LPL / 034220', groupId:'display_opt',
+    one:'iPhone 18 Pro 系列 LTPO OLED 核心第二供应商，平衡面板供应链议价权',
+    topics:['display.oled'],
+    capabilityLabels:['Pro 系列 LTPO OLED','串联 OLED (iPad Pro)','核心双源面板保障'],
+    route:'与三星显示共同承接 iPhone 18 Pro 高端 OLED 供应，并在 iPad Pro 双层串联 OLED 等前沿显示工艺上深度配合苹果。',
+    metric:'受益于高端机型屏幕规格提升与供应商集中，成为 iPhone 18 Pro 系列 OLED 核心受益伙伴。',
+    hq:'韩国首尔', products:['iPhone 18 Pro LTPO OLED','iPad Pro Tandem OLED']
+  },
+  {
+    id:'sony', name:'Sony 索尼半导体', abbr:'SONY', exchange:'TYO / NYSE', ticker:'6758 / SONY', groupId:'display_opt',
+    one:'iPhone Pro 影像系统灵魂：全球高端堆叠式 CMOS 图像传感器霸主',
+    topics:['display.camera_mem'],
+    capabilityLabels:['高端堆叠式 CMOS CIS','双层晶体管像素技术','iPhone 影像核心护城河'],
+    route:'持续为苹果定制大底高动态范围图像传感器，支撑 iPhone Pro 系列在暗光摄影、ProRAW 与电影级视频录制领域的长期口碑。',
+    metric:'全球智能手机高端图像传感器市占率稳居第一，是苹果摄像头模组价值量最高的核心半导体伙伴。',
+    hq:'日本东京 / 熊本', products:['定制堆叠式 CMOS 图像传感器']
+  },
+  {
+    id:'sk-hynix', name:'SK hynix SK海力士', abbr:'000660', exchange:'KRX', ticker:'000660', groupId:'display_opt',
+    one:'iPhone 高速 LPDDR5X 内存与 256GB+ 闪存核心存储伙伴',
+    topics:['display.camera_mem'],
+    capabilityLabels:['LPDDR5X 移动高速内存','256GB+ NAND 闪存','端侧 AI 内存核心保障'],
+    route:'随着 Apple Intelligence 端侧模型运行对大带宽低功耗内存需求激增，SK 海力士等存储巨头成为保障旗舰体验与影响 FY27 硬件毛利率的关键变量。',
+    metric:'苹果在 Q4 FY2026 业绩电话会上特别指出内存成本上涨是 2027 财年毛利率面临的主要成本压力。',
+    hq:'韩国利川', products:['移动 LPDDR5X DRAM','高密度 3D NAND 闪存']
+  },
+  {
+    id:'foxconn', name:'Foxconn 鸿海精密', abbr:'2317', exchange:'TWSE', ticker:'2317', groupId:'manufacturing',
+    one:'全球最大 iPhone 整机代工航母，主导 Pro 旗舰组装与印度产能扩张',
+    topics:['mfg.assembly'],
+    capabilityLabels:['iPhone 18 Pro 主力总装','中国郑州 + 印度双基地','全球关税韧性调度'],
+    route:'承担最高工艺难度的 Pro 系列整机组装，并配合苹果将面向北美市场的产能稳步分散至印度南部的钦奈与班加罗尔基地。',
+    metric:'支撑苹果 FY2026 iPhone 营收同比暴涨 21.24% 至 $254.10B 的全球交付底座。',
+    hq:'中国台湾新北 / 郑州 / 印度', products:['iPhone 18 Pro / Pro Max 整机组装','精密机构件与系统集成']
+  },
+  {
+    id:'luxshare', name:'Luxshare 立讯精密', abbr:'002475', exchange:'SZSE', ticker:'002475', groupId:'manufacturing',
+    one:'苹果核心中国大陆精密制造巨擘，横跨 iPhone 组装、AirPods、Apple Watch 与 Vision Pro',
+    topics:['mfg.assembly'],
+    capabilityLabels:['iPhone 18 核心组装','AirPods / Watch / Vision','精密声学与连接模组'],
+    route:'从连接线切入一路成长为苹果全产品线核心制造伙伴，在 iPhone 旗舰代工、穿戴设备与空间计算硬件组装中份额持续提升。',
+    metric:'深度覆盖苹果 $254.1B iPhone 与 $35.6B 穿戴家居两大硬件板块的精密制造交付。',
+    hq:'中国广东深圳 / 昆山', products:['iPhone 整机组装','AirPods / Apple Watch / Vision Pro 代工']
+  },
+  {
+    id:'pegatron', name:'Pegatron 和硕联合', abbr:'4938', exchange:'TWSE', ticker:'4938', groupId:'manufacturing',
+    one:'苹果长期核心 EMS 整机组装伙伴，协同保障多机型弹性交付',
+    topics:['mfg.assembly'],
+    capabilityLabels:['iPhone 18 系列组装','全球多元产线协作','稳健爬坡与质量体系'],
+    route:'与鸿海、立讯共同构筑苹果三足鼎立的整机代工体系，提升新机首发季的供应弹性与议价能力。',
+    metric:'作为核心组装厂之一，稳定参与 iPhone 18 系列全球量产交付。',
+    hq:'中国台湾台北', products:['iPhone 整机系统组装']
+  },
+  {
+    id:'market-americas', name:'美洲市场 (Americas)', abbr:'AMER', exchange:'', ticker:'', groupId:'markets',
+    one:'苹果第一大营收与利润粮仓，FY2026 创收 $198.08B（占全球 41.37%）',
+    topics:['markets.core_west'],
+    capabilityLabels:['FY26 $198.08B (+11.1%)','占总营收 41.37%','最高 Services ARPU'],
+    route:'以美国本土为核心，拥有全球最高的 iPhone 换机溢价、Mac/iPad 渗透率以及 App Store、Apple Pay、iCloud 与 Apple TV+ 订阅变现密度。',
+    metric:'FY2026 营收由 $178.35B 增长 11.06% 至 $198.08B，稳居全球五大区域首位。',
+    hq:'北美与拉丁美洲', products:['高客单 Pro 机型主力市场','高毛利 Services 变现中枢']
+  },
+  {
+    id:'market-europe', name:'欧洲市场 (Europe)', abbr:'EURO', exchange:'', ticker:'', groupId:'markets',
+    one:'苹果第二大营收支柱，FY2026 营收强劲增长 14.93% 至 $127.60B（占 26.65%）',
+    topics:['markets.core_west'],
+    capabilityLabels:['FY26 $127.60B (+14.9%)','占总营收 26.65%','含欧洲、中东与印度部分'],
+    route:'尽管面临欧盟 DMA 数字市场法案监管适配，苹果凭借高端硬件换机潮与生态黏性，在欧洲、英国及周边市场实现近 15% 的双位数高增。',
+    metric:'FY2026 营收由 $111.03B 跃升至 $127.60B，净增 $16.57B。',
+    hq:'欧洲、英国与周边区域', products:['高端 iPhone / Mac 换机市场','Apple Services 欧洲生态']
+  },
+  {
+    id:'market-china', name:'大中华区 (Greater China)', abbr:'GCHN', exchange:'', ticker:'', groupId:'markets',
+    one:'FY2026 全球增速冠军：大中华区营收强势反弹 27.96% 至 $82.38B（占 17.20%）',
+    topics:['markets.asia_growth'],
+    capabilityLabels:['FY26 $82.38B (+28.0%)','全球增速第一区域','制造与消费双重核心'],
+    route:'在经历 FY24–FY25 承压后，iPhone 17/18 换机周期与 Mac/服务生态推动大中华区在 FY2026 迎来爆发式复苏，同时大中华区也是苹果最核心的精密制造基地。',
+    metric:'FY2026 营收从 $64.38B 飙升至 $82.38B，同比大涨 27.96%（净增 $18.0B）。',
+    hq:'中国大陆、香港与台湾', products:['iPhone 旗舰换机主力区','Apple Store 直营零售网络']
+  },
+  {
+    id:'market-apac', name:'亚太其他地区 (Rest of APAC)', abbr:'APAC', exchange:'', ticker:'', groupId:'markets',
+    one:'高成长新兴市场引擎，FY2026 营收大增 18.30% 至 $39.86B（占 8.32%）',
+    topics:['markets.asia_growth'],
+    capabilityLabels:['FY26 $39.86B (+18.3%)','印度 / 东南亚 / 澳韩','未来十年增量前沿'],
+    route:'依托印度与东南亚中产阶级消费升级、官方直营店扩张与本地化供应链协同，成为苹果除大中华区外增速最快的区域板块。',
+    metric:'FY2026 营收由 $33.70B 增至 $39.86B（+18.30%），连续多年保持双位数扩张。',
+    hq:'韩国、澳大利亚、东南亚等', products:['新兴市场首购与换机增量','本地化零售与金融分期']
+  },
+  {
+    id:'market-japan', name:'日本市场 (Japan)', abbr:'JPN', exchange:'', ticker:'', groupId:'markets',
+    one:'全球 iPhone 渗透率最高的忠实堡垒，FY2026 稳健增长 7.68% 至 $30.91B（占 6.45%）',
+    topics:['markets.asia_growth'],
+    capabilityLabels:['FY26 $30.91B (+7.7%)','超高 iPhone 市占率','优质光学/电子供应链'],
+    route:'日本市场兼具极高的 iPhone 国民忠诚度与索尼、瑞萨、村田等顶级上游元器件生态，形成消费与供应链双向正循环。',
+    metric:'FY2026 营收由 $28.70B 增至 $30.91B，克服汇率波动实现 7.68% 稳健增长。',
+    hq:'日本全国市场', products:['超高渗透率 iPhone 生态','Apple Pay Suica 交通生态']
+  },
+  {
+    id:'john-ternus', name:'John Ternus (CEO)', abbr:'CEO', exchange:'', ticker:'', groupId:'leadership',
+    one:'苹果新任首席执行官（CEO），硬件工程出身的新一代掌舵人，主导后库克时代产品与 AI 落地',
+    topics:['lead.ceo_exec'],
+    capabilityLabels:['2026 正式出任 CEO','硬件工程领军出身','首秀交付 $478.8B 纪录'],
+    route:'长期统领 iPhone、iPad、Mac 与 AirPods 硬件工程团队，2026 年接棒 Tim Cook 出任 CEO 并在 Q4 FY2026 财报会上首次以 CEO 身份亮相，推动产品创新与端侧 AI 加速融合。',
+    metric:'2026 年 11 月首次以 CEO 身份发布 Q4 FY2026 创纪录财报（季度营收 $114.5B，全年 $478.8B）。',
+    hq:'美国加州库比蒂诺', products:['苹果全球战略与产品路线图','硬件与端侧 AI 深度融合']
+  },
+  {
+    id:'tim-cook', name:'Tim Cook (Executive Chair)', abbr:'CHMN', exchange:'', ticker:'', groupId:'leadership',
+    one:'苹果董事会执行董事长，缔造近五千亿美元营收与 25 亿设备生态的传奇运营大师',
+    topics:['lead.ceo_exec'],
+    capabilityLabels:['董事会执行董事长','缔造 25 亿活跃设备底座','平稳完成代际交接'],
+    route:'2011–2026 年执掌苹果期间将公司打造为全球最具价值的科技生态帝国，2026 年平稳交棒 John Ternus 并转任执行董事长，持续护航董事会治理与长期战略。',
+    metric:'卸任 CEO 前将苹果年营收带向近 $480B 规模，实现全球科技史上最平滑的领导层交接之一。',
+    hq:'美国加州库比蒂诺', products:['董事会战略监督','全球供应链与生态遗产']
+  },
+  {
+    id:'kevan-parekh', name:'Kevan Parekh (CFO)', abbr:'CFO', exchange:'', ticker:'', groupId:'leadership',
+    one:'苹果首席财务官，把控 48.8% 高毛利率、$137B 现金储备与 $85.8B 年度回购引擎',
+    topics:['lead.ceo_exec'],
+    capabilityLabels:['首席财务官 CFO','FY26 毛利率 48.8%','年度回购 $85.8B'],
+    route:'统筹苹果财务规划、定价策略、关税退税回收与资本配置，在内存通胀与 AI 研发大增 32%（$45.77B）背景下依然稳住 33.0% 营业利润率。',
+    metric:'Q4 FY2026 单季向股东回馈 $28B（含 $24B 回购与 $3.9B 分红），期末持有 $137B 现金及有价证券。',
+    hq:'美国加州库比蒂诺', products:['资本配置与千亿级回购','全球财务与毛利管理']
+  },
+  {
+    id:'johny-srouji', name:'Johny Srouji (Chief Hardware Officer)', abbr:'CHO', exchange:'', ticker:'', groupId:'leadership',
+    one:'苹果首席硬件官，亲手缔造 A 系列、M 系列与 N1 自研芯片王朝的半导体架构大师',
+    topics:['lead.tech_ops','silicon.a20_n2'],
+    capabilityLabels:['首席硬件官 CHO','A20 Pro 2nm 与 M 系列','自研芯片护城河缔造者'],
+    route:'领导苹果硅芯片与核心硬件技术团队，把台积电最先进 2nm 制程转化为无与伦比的每瓦性能优势，并将自研版图拓展至无线与电源芯片。',
+    metric:'推动苹果全系设备完成自研芯片统一架构，支撑 iPhone（$254.1B）与 Mac（$37.9B，+12.5%）双线高增。',
+    hq:'美国加州库比蒂诺', products:['Apple A20 Pro / M 系列芯片','Apple N1 / UWB / 自研 PMIC']
+  },
+  {
+    id:'exec-tech-ops', name:'Sabih Khan · Craig Federighi · Eddy Cue', abbr:'EXEC', exchange:'', ticker:'', groupId:'leadership',
+    one:'苹果运营（COO）、软件工程与服务健康三大支柱高管铁三角',
+    topics:['lead.tech_ops','core.ecosystem'],
+    capabilityLabels:['Sabih Khan (COO 供应链)','Craig Federighi (软件/AI)','Eddy Cue (Services $123B)'],
+    route:'Sabih Khan 出任 COO 掌管全球制造与印度/中国双轨供应链；Craig Federighi 领衔 iOS/macOS 与 Apple Intelligence 体验整合；Eddy Cue 驱动 $123.30B 高毛利服务帝国持续创新高。',
+    metric:'共同支撑苹果 16.7 万名员工、25 亿+ 活跃设备与 76.0% 服务毛利率的精密运转。',
+    hq:'美国加州库比蒂诺', products:['全球供应链运营 (COO)','iOS / macOS / Apple Intelligence','App Store / iCloud / Apple Pay / TV+']
+  }
+];
+
+const RELATIONS = [
+  {id:'r1',  source:'tsmc',            target:'apple-silicon', type:'foundry',    label:'N2 (2nm GAA) 独家代工', detail:'台积电以 N2 全环绕栅极制程独家代工苹果 A20 Pro（98.2 mm²），支撑 iPhone 18 Pro Max 性能与能效跃升。', url:'https://www.techinsights.com/iphone-18-pro-max-fabless-analysis'},
+  {id:'r2',  source:'apple-silicon',   target:'apple',         type:'silicon',    label:'A20 Pro + N1 自研护城河', detail:'自研 A20 Pro 主芯片、N1 无线模组、UWB 与 APL106H 电源芯片构筑苹果软硬一体核心壁垒。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r3',  source:'qualcomm',        target:'apple',         type:'silicon',    label:'X80 / QTM565 毫米波', detail:'iPhone 18 Pro Max 拆解确认仍搭载高通毫米波（339M00418 AiP）与 PMX75 基带电源方案。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r4',  source:'broadcom',        target:'apple',         type:'supply',     label:'射频前端 + MagSafe 无线充', detail:'博通供应 AFEM-8257/8267 射频前端模组及 BCM59367 无线充电接收芯片。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r5',  source:'skyworks',        target:'apple',         type:'supply',     label:'SKY58480-14 射频前端', detail:'思佳讯为 iPhone 18 Pro Max 射频板提供 SKY58480-14 多频段射频前端模组。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r6',  source:'qorvo',           target:'apple',         type:'supply',     label:'QM6308A 射频前端', detail:'Qorvo 供应 QM6308A 射频前端模组，与博通、思佳讯共同保障全球 5G 频段覆盖。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r7',  source:'ti',              target:'apple',         type:'supply',     label:'主板与射频双路 PMIC', detail:'德州仪器供应 CP3201A0R4 主板电源芯片与 TPS658A0M 射频电源管理 IC。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r8',  source:'stm',             target:'apple',         type:'supply',     label:'STM1A3IP 主板电源管理', detail:'意法半导体为主逻辑板提供 STM1A3IP 多域电源管理芯片。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r9',  source:'renesas',         target:'apple',         type:'supply',     label:'38S01153-B1 定制 PMIC', detail:'瑞萨电子向苹果提供联合定制的 38S01153-B1 电源管理芯片。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r10', source:'nxp',             target:'apple',         type:'supply',     label:'45V306 NFC 安全元件', detail:'恩智浦 45V306 NFC 控制器与安全元件是 Apple Pay 与交通卡的底层硬件守护者。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r11', source:'cirrus',          target:'apple',         type:'supply',     label:'338S01269 音频与电源转换', detail:'凌云逻辑与苹果联合定制 338S01269 电源转换与高保真音频驱动方案。', url:'https://www.techinsights.com/blog/apple-iphone-18-pro-max-teardown'},
+  {id:'r12', source:'samsung-display', target:'apple',         type:'supply',     label:'iPhone 18 Pro 主力 OLED', detail:'三星显示主导 iPhone 18 Pro 系列高端 LTPO OLED 面板供应，良率与产能领跑。', url:'https://www.sammobile.com/news/samsung-making-iphone-18-pro-oled-panels/'},
+  {id:'r13', source:'lg-display',      target:'apple',         type:'supply',     label:'Pro 系列双源 LTPO OLED', detail:'LG Display 与三星显示共同承接 iPhone 18 Pro 高端 OLED 面板供应。', url:'https://www.sammobile.com/news/samsung-making-iphone-18-pro-oled-panels/'},
+  {id:'r14', source:'sony',            target:'apple',         type:'supply',     label:'Pro 三摄堆叠式 CMOS', detail:'索尼供应旗舰堆叠式 CMOS 图像传感器，支撑 iPhone Pro 系列顶级摄影与视频表现。', url:'https://www.apple.com'},
+  {id:'r15', source:'sk-hynix',        target:'apple',         type:'supply',     label:'LPDDR5X + 256GB+ 闪存', detail:'SK 海力士为核心高速内存与闪存伙伴，内存价格通胀亦为 FY27 毛利重点变量。', url:'https://www.investing.com/news/transcripts/earnings-call-transcript-apple-tops-q4-2026-estimates-but-shares-fall-after-hours-93CH-4993172'},
+  {id:'r16', source:'foxconn',         target:'apple',         type:'odm',        label:'Pro 旗舰主力总装', detail:'鸿海精密依托中国与印度双基地主力承接 iPhone 18 Pro 系列整机组装。', url:'https://www.apple.com'},
+  {id:'r17', source:'luxshare',        target:'apple',         type:'odm',        label:'iPhone / 穿戴全线代工', detail:'立讯精密深度承接 iPhone 18 系列组装及 AirPods、Apple Watch 与 Vision Pro 制造。', url:'https://www.apple.com'},
+  {id:'r18', source:'pegatron',        target:'apple',         type:'odm',        label:'多机型弹性总装', detail:'和硕联合作为核心 EMS 伙伴参与 iPhone 18 系列量产交付，增强产能弹性。', url:'https://www.apple.com'},
+  {id:'r19', source:'apple',           target:'market-americas',type:'market',    label:'第一大粮仓 $198.08B (41.4%)', detail:'FY2026 美洲市场同比增长 11.06% 至 $198.08B，贡献最高服务 ARPU 与 Pro 换机溢价。', url:'https://bullfincher.io/companies/apple/revenue-by-geography'},
+  {id:'r20', source:'apple',           target:'market-europe',  type:'market',    label:'第二大支柱 $127.60B (26.7%)', detail:'FY2026 欧洲市场同比增长 14.93% 至 $127.60B，硬件与服务双轮稳健增长。', url:'https://bullfincher.io/companies/apple/revenue-by-geography'},
+  {id:'r21', source:'apple',           target:'market-china',   type:'market',    label:'增速冠军 $82.38B (+28.0%)', detail:'FY2026 大中华区营收同比大涨 27.96% 至 $82.38B，成为全球复苏最强劲区域。', url:'https://bullfincher.io/companies/apple/revenue-by-geography'},
+  {id:'r22', source:'apple',           target:'market-apac',    type:'market',    label:'新兴引擎 $39.86B (+18.3%)', detail:'FY2026 亚太其他地区增长 18.30% 至 $39.86B，印度与东南亚渗透持续提速。', url:'https://bullfincher.io/companies/apple/revenue-by-geography'},
+  {id:'r23', source:'apple',           target:'market-japan',   type:'market',    label:'高渗透堡垒 $30.91B (+7.7%)', detail:'FY2026 日本市场稳步增长 7.68% 至 $30.91B，坐拥全球最高 iPhone 忠诚度。', url:'https://bullfincher.io/companies/apple/revenue-by-geography'},
+  {id:'r24', source:'john-ternus',     target:'apple',          type:'leadership',label:'2026 接棒 CEO 掌舵全局', detail:'John Ternus 2026 年正式出任苹果 CEO，首秀即交付 $478.83B 创纪录年度业绩。', url:'https://www.apple.com/leadership/'},
+  {id:'r25', source:'tim-cook',        target:'apple',          type:'leadership',label:'执行董事长护航治理', detail:'Tim Cook 转任董事会执行董事长，确保苹果平稳步入后库克时代。', url:'https://www.apple.com/leadership/'},
+  {id:'r26', source:'kevan-parekh',    target:'apple',          type:'leadership',label:'CFO 统筹 48.8% 毛利与回购', detail:'Kevan Parekh 执掌财务，FY2026 交付 48.8% 毛利率并执行 $85.8B 股票回购。', url:'https://www.apple.com/leadership/'},
+  {id:'r27', source:'johny-srouji',    target:'apple-silicon',  type:'leadership',label:'首席硬件官领衔 2nm 自研', detail:'Johny Srouji 掌舵 Apple Silicon，推动 A20 Pro 2nm 与 N1 无线芯片持续领先。', url:'https://www.apple.com/leadership/'},
+  {id:'r28', source:'exec-tech-ops',   target:'apple',          type:'leadership',label:'COO / 软件 / 服务铁三角', detail:'Sabih Khan、Craig Federighi 与 Eddy Cue 分别守护全球供应链、AI 软件与 $123.3B 服务帝国。', url:'https://www.apple.com/leadership/'},
+  {id:'r29', source:'foxconn',         target:'market-china',   type:'odm',       label:'中国制造核心与印度双轨', detail:'鸿海以中国郑州为主阵地并同步扩建印度产线，支撑全球 Pro 旗舰交付。', url:'https://www.apple.com'},
+  {id:'r30', source:'exec-tech-ops',   target:'foxconn',        type:'leadership',label:'COO 统筹全球代工调度', detail:'首席运营官 Sabih Khan 统筹鸿海、立讯与和硕全球产能与关税应对。', url:'https://www.apple.com/leadership/'}
+];
+
+const RELATION_COLORS = {
+  silicon:    '#30D158',
+  foundry:    '#0A84FF',
+  supply:     '#FF9F0A',
+  odm:        '#00C7E6',
+  market:     '#FF375F',
+  leadership: '#64D2FF'
+};
+
+const PRIORITY = [
+  'apple','tsmc','apple-silicon','foxconn','samsung-display','broadcom','qualcomm','sk-hynix','sony','luxshare',
+  'market-americas','market-europe','market-china','market-apac','market-japan',
+  'john-ternus','tim-cook','kevan-parekh','johny-srouji','exec-tech-ops',
+  'lg-display','skyworks','qorvo','ti','nxp','cirrus','stm','renesas','pegatron'
+];
+
+const ENTITY_META = {
+  'apple': {
+    tag: 'FY26 $478.8B',
+    stats: [
+      {label:'FY26 全年营收', value:'$478.83B', sub:'同比 +15.06% 创历史新高'},
+      {label:'FY26 净利润', value:'~$132.2B', sub:'净利率 27.6% · EPS $8.98 (+20%)'},
+      {label:'全球活跃设备', value:'25亿+', sub:'iPhone / Mac / iPad / 穿戴底座'},
+      {label:'Services 营收', value:'$123.30B', sub:'占总营收 25.8% · Q4 毛利 76%'}
+    ]
+  },
+  'tsmc': {
+    tag: 'N2 2nm GAA',
+    stats: [
+      {label:'首发量产制程', value:'TSMC N2', sub:'2nm 全环绕栅极 (GAA) 工艺'},
+      {label:'A20 Pro 面积', value:'~98.2 mm²', sub:'A3473 封装独家晶圆代工'}
+    ]
+  },
+  'apple-silicon': {
+    tag: 'A20 Pro + N1',
+    stats: [
+      {label:'主芯片核心架构', value:'2P+4E / 7GPU', sub:'A20 Pro 较上代 GPU 增 1 核'},
+      {label:'自研横向扩张', value:'N1 + UWB', sub:'叠加 APL106H 自研电源芯片'}
+    ]
+  },
+  'qualcomm': {
+    tag: 'X80 + mmWave',
+    stats: [
+      {label:'实测毫米波方案', value:'QTM565', sub:'339M00418 AiP + X80 基带'},
+      {label:'配套电源芯片', value:'PMX75', sub:'iPhone 18 Pro Max 拆解确认'}
+    ]
+  },
+  'broadcom': {
+    tag: '射频 + 无线充',
+    stats: [
+      {label:'射频前端模组', value:'AFEM-8257/67', sub:'高壁垒 FBAR 滤波与功放'},
+      {label:'无线充电芯片', value:'BCM59367', sub:'MagSafe 无线充电接收 IC'}
+    ]
+  },
+  'skyworks': {
+    tag: 'SKY58480-14',
+    stats: [
+      {label:'实测射频芯片', value:'SKY58480-14', sub:'iPhone 18 Pro Max 射频前端'},
+      {label:'核心竞争优势', value:'5G 功放集成', sub:'美系高频模拟射频核心伙伴'}
+    ]
+  },
+  'qorvo': {
+    tag: 'QM6308A',
+    stats: [
+      {label:'实测射频芯片', value:'QM6308A', sub:'iPhone 18 Pro Max 射频前端'},
+      {label:'核心技术定位', value:'BAW 滤波', sub:'全球多频段 5G 蜂窝支持'}
+    ]
+  },
+  'ti': {
+    tag: '双路 PMIC',
+    stats: [
+      {label:'主板电源管理', value:'CP3201A0R4', sub:'管理处理器与存储多路供电'},
+      {label:'射频电源管理', value:'TPS658A0M', sub:'射频子板独立稳压调度'}
+    ]
+  },
+  'stm': {
+    tag: 'STM1A3IP',
+    stats: [
+      {label:'实测电源芯片', value:'STM1A3IP', sub:'iPhone 18 Pro Max 主板 PMIC'},
+      {label:'核心配套领域', value:'电源 + 传感', sub:'欧系长期精密半导体伙伴'}
+    ]
+  },
+  'renesas': {
+    tag: '38S01153-B1',
+    stats: [
+      {label:'联合定制型号', value:'38S01153-B1', sub:'Apple/Renesas 定制 PMIC'},
+      {label:'技术基因渊源', value:'Dialog 承袭', sub:'高集成低功耗手机电源管理'}
+    ]
+  },
+  'nxp': {
+    tag: '45V306 NFC',
+    stats: [
+      {label:'实测芯片型号', value:'NXP 45V306', sub:'NFC 控制器与安全元件 SE'},
+      {label:'核心支撑生态', value:'Apple Pay', sub:'金融支付、交通卡与数字钥匙'}
+    ]
+  },
+  'cirrus': {
+    tag: '338S01269',
+    stats: [
+      {label:'联合定制型号', value:'338S01269', sub:'Apple/Cirrus 电源转换器件'},
+      {label:'核心绑定深度', value:'音频 + 触觉', sub:'音频编解码与 Taptic 驱动'}
+    ]
+  },
+  'samsung-display': {
+    tag: 'Pro 主力 OLED',
+    stats: [
+      {label:'核心面板规格', value:'LTPO OLED', sub:'iPhone 18 Pro 高端主力供应'},
+      {label:'核心竞争优势', value:'良率与规模', sub:'1–120Hz 高刷低功耗标杆'}
+    ]
+  },
+  'lg-display': {
+    tag: 'Pro 双源 OLED',
+    stats: [
+      {label:'核心供货机型', value:'iPhone 18 Pro', sub:'与三星显示共筑 Pro 双源'},
+      {label:'前沿工艺协同', value:'Tandem OLED', sub:'同步支撑 iPad Pro 串联屏'}
+    ]
+  },
+  'sony': {
+    tag: 'Pro 堆叠 CIS',
+    stats: [
+      {label:'核心供货器件', value:'堆叠式 CMOS', sub:'iPhone Pro 三摄影像核心'},
+      {label:'行业市场地位', value:'全球第一', sub:'双层晶体管像素技术领跑'}
+    ]
+  },
+  'sk-hynix': {
+    tag: 'LPDDR5X/NAND',
+    stats: [
+      {label:'核心供货规格', value:'LPDDR5X + 256G', sub:'支撑端侧 AI 与高速加载'},
+      {label:'FY27 关注焦点', value:'内存成本通胀', sub:'Q4 业绩会提示的毛利变量'}
+    ]
+  },
+  'foxconn': {
+    tag: 'Pro 主力总装',
+    stats: [
+      {label:'核心制造定位', value:'iPhone 18 Pro', sub:'全球最大整机系统组装厂'},
+      {label:'全球产能布局', value:'中国 + 印度', sub:'双轨交付增强关税抗风险力'}
+    ]
+  },
+  'luxshare': {
+    tag: '全产品线代工',
+    stats: [
+      {label:'核心代工版图', value:'iPhone + 穿戴', sub:'横跨 AirPods / Watch / Vision'},
+      {label:'制造战略角色', value:'大陆核心龙头', sub:'精密机构件与整机双轮驱动'}
+    ]
+  },
+  'pegatron': {
+    tag: '弹性整机代工',
+    stats: [
+      {label:'核心制造定位', value:'iPhone 18 组装', sub:'保障全球多机型产能弹性'},
+      {label:'供应链格局', value:'三足鼎立', sub:'与鸿海、立讯协同交付'}
+    ]
+  },
+  'market-americas': {
+    tag: '$198.1B (41%)',
+    stats: [
+      {label:'FY26 区域营收', value:'$198.08B', sub:'同比 +11.06% · 全球第一'},
+      {label:'占总营收比重', value:'41.37%', sub:'高客单 Pro 与服务变现中枢'}
+    ]
+  },
+  'market-europe': {
+    tag: '$127.6B (27%)',
+    stats: [
+      {label:'FY26 区域营收', value:'$127.60B', sub:'同比 +14.93% · 净增 $16.6B'},
+      {label:'占总营收比重', value:'26.65%', sub:'稳居全球第二大营收支柱'}
+    ]
+  },
+  'market-china': {
+    tag: '$82.4B (+28%)',
+    stats: [
+      {label:'FY26 区域营收', value:'$82.38B', sub:'同比大涨 +27.96% 增速第一'},
+      {label:'占总营收比重', value:'17.20%', sub:'强势反弹 + 核心制造腹地'}
+    ]
+  },
+  'market-apac': {
+    tag: '$39.9B (+18%)',
+    stats: [
+      {label:'FY26 区域营收', value:'$39.86B', sub:'同比 +18.30% 高速扩张'},
+      {label:'占总营收比重', value:'8.32%', sub:'印度与东南亚新兴增量前沿'}
+    ]
+  },
+  'market-japan': {
+    tag: '$30.9B (6.5%)',
+    stats: [
+      {label:'FY26 区域营收', value:'$30.91B', sub:'同比 +7.68% 稳健增长'},
+      {label:'占总营收比重', value:'6.45%', sub:'全球最高 iPhone 国民渗透率'}
+    ]
+  },
+  'john-ternus': {
+    tag: '2026 新任 CEO',
+    stats: [
+      {label:'现任核心职务', value:'CEO 首席执行官', sub:'2026 年正式接棒 Tim Cook'},
+      {label:'首秀年度成绩', value:'$478.83B', sub:'硬件工程出身的新一代舵手'}
+    ]
+  },
+  'tim-cook': {
+    tag: '执行董事长',
+    stats: [
+      {label:'现任核心职务', value:'Executive Chair', sub:'2026 年平稳转任董事会主席'},
+      {label:'历史生态遗产', value:'25亿+ 设备', sub:'缔造全球最强消费科技生态'}
+    ]
+  },
+  'kevan-parekh': {
+    tag: 'CFO 首席财务官',
+    stats: [
+      {label:'FY26 毛利率', value:'48.8%', sub:'研发大增 32% 下稳守 33% 营利'},
+      {label:'FY26 股票回购', value:'$85.8B', sub:'期末现金及证券 $137B'}
+    ]
+  },
+  'johny-srouji': {
+    tag: '首席硬件官',
+    stats: [
+      {label:'现任核心职务', value:'CHO 首席硬件官', sub:'执掌 Apple Silicon 与核心硬件'},
+      {label:'2026 旗舰杰作', value:'A20 Pro 2nm', sub:'叠加 N1 无线与自研 PMIC'}
+    ]
+  },
+  'exec-tech-ops': {
+    tag: '运营/软件/服务',
+    stats: [
+      {label:'COO 运营掌舵', value:'Sabih Khan', sub:'守护中国 + 印度全球供应链'},
+      {label:'软件与服务双翼', value:'Federighi / Cue', sub:'AI 体验整合 + $123.3B 服务'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class AppleHardwareScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧苹果生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧苹果生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildPhone();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildPhone() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Minimal Studio Grid Plinth
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x13161e, {roughness: 0.82, metalness: 0.12});
+    this.gridMat = this.mat(0x222836, {roughness: 0.9});
+    this.addBox(baseGroup, 6.2, 0.20, 5.4, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.75, 0.022, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x0a84ff, transparent: true, opacity: 0.45})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    // Proportions of iPhone 18 Pro Max (standing vertically)
+    const Y = 2.28;
+    const W = 1.92, H = 3.88, D = 0.28;
+
+    this.titaniumMat = this.mat(0x3b404c, {roughness: 0.30, metalness: 0.72});
+    const oledGlassMat = this.mat(0x0b1322, {transparent: true, opacity: 0.82, roughness: 0.12, metalness: 0.18, emissive: 0x081a36, emissiveIntensity: 0.45});
+    const rearGlassMat = this.mat(0x1b1f2a, {transparent: true, opacity: 0.82, roughness: 0.25, metalness: 0.35});
+    const pcbMat       = this.mat(0x0f2136, {roughness: 0.5, metalness: 0.3});
+    const a20Blue      = this.mat(0x0a84ff, {emissive: 0x0a84ff, emissiveIntensity: 0.72, roughness: 0.2});
+    const siliconGreen = this.mat(0x30d158, {emissive: 0x30d158, emissiveIntensity: 0.62, roughness: 0.25});
+    const memViolet    = this.mat(0xbf5af2, {emissive: 0xbf5af2, emissiveIntensity: 0.58, roughness: 0.25});
+    const pmicAmber    = this.mat(0xff9f0a, {emissive: 0xff9f0a, emissiveIntensity: 0.55, roughness: 0.28});
+    const cyanGlow     = this.mat(0x5ac8fa, {emissive: 0x5ac8fa, emissiveIntensity: 0.58, roughness: 0.24});
+    const battMat      = this.mat(0x1c202a, {roughness: 0.55, metalness: 0.25});
+    const lensRing     = this.mat(0x64748b, {roughness: 0.22, metalness: 0.82});
+    const lensGlass    = this.mat(0x090f1e, {roughness: 0.08, metalness: 0.45, emissive: 0x1e3a8a, emissiveIntensity: 0.35});
+
+    // 2. Titanium Perimeter Frame (center, z = 0)
+    const frameGroup = new THREE.Group();
+    root.add(frameGroup);
+    this.addBox(frameGroup, W, 0.09, D, 0, Y + H/2, 0, this.titaniumMat);
+    this.addBox(frameGroup, W, 0.09, D, 0, Y - H/2, 0, this.titaniumMat);
+    this.addBox(frameGroup, 0.09, H, D, -W/2, Y, 0, this.titaniumMat);
+    this.addBox(frameGroup, 0.09, H, D,  W/2, Y, 0, this.titaniumMat);
+    // Side buttons + USB-C port
+    this.addBox(frameGroup, 0.04, 0.36, 0.08,  W/2 + 0.04, Y + 0.55, 0, this.titaniumMat); // Power
+    this.addBox(frameGroup, 0.04, 0.28, 0.08,  W/2 + 0.04, Y - 0.55, 0, this.titaniumMat); // Camera Control
+    this.addBox(frameGroup, 0.04, 0.22, 0.08, -W/2 - 0.04, Y + 0.85, 0, this.titaniumMat); // Action
+    this.addBox(frameGroup, 0.04, 0.32, 0.08, -W/2 - 0.04, Y + 0.42, 0, this.titaniumMat); // Vol+
+    this.addBox(frameGroup, 0.04, 0.32, 0.08, -W/2 - 0.04, Y + 0.02, 0, this.titaniumMat); // Vol-
+    this.addBox(frameGroup, 0.26, 0.04, 0.10, 0, Y - H/2 - 0.04, 0, this.mat(0x94a3b8, {metalness: 0.8}));
+
+    // 3. Front Super Retina OLED Display Layer (Explodes +1.30Z)
+    const displayGroup = new THREE.Group();
+    root.add(displayGroup);
+    this.explodeLayers.push({group: displayGroup, dz: 1.30});
+    const oled = this.addBox(displayGroup, W - 0.10, H - 0.10, 0.045, 0, Y, D/2 + 0.015, oledGlassMat);
+    // Dynamic Island + sleek UI widgets
+    const island = this.addBox(displayGroup, 0.50, 0.11, 0.015, 0, Y + 1.62, D/2 + 0.045, this.mat(0x050608, {transparent: true, opacity: 0.92}));
+    const w1 = this.addBox(displayGroup, 1.46, 0.62, 0.015, 0, Y + 0.92, D/2 + 0.045, this.mat(0x0a84ff, {transparent: true, opacity: 0.55, emissive: 0x0a84ff, emissiveIntensity: 0.3}));
+    const w2 = this.addBox(displayGroup, 0.68, 0.68, 0.015, -0.39, Y + 0.14, D/2 + 0.045, this.mat(0x5ac8fa, {transparent: true, opacity: 0.5, emissive: 0x5ac8fa, emissiveIntensity: 0.25}));
+    const w3 = this.addBox(displayGroup, 0.68, 0.68, 0.015,  0.39, Y + 0.14, D/2 + 0.045, this.mat(0xbf5af2, {transparent: true, opacity: 0.5, emissive: 0xbf5af2, emissiveIntensity: 0.25}));
+    const dock = this.addBox(displayGroup, 1.46, 0.30, 0.015, 0, Y - 1.54, D/2 + 0.045, this.mat(0xffffff, {transparent: true, opacity: 0.24}));
+    this.shellMeshes.push(oled, island, w1, w2, w3, dock);
+
+    // 4. Internal Logic Board + A20 Pro 2nm + Memory + RF + Battery (Explodes +0.52Z)
+    const logicGroup = new THREE.Group();
+    root.add(logicGroup);
+    this.explodeLayers.push({group: logicGroup, dz: 0.52});
+
+    // Stacked Logic Board (left & upper)
+    this.addBox(logicGroup, 0.82, 2.38, 0.055, -0.42, Y + 0.18, 0.04, pcbMat);
+    // Apple A20 Pro (TSMC N2 2nm)
+    this.addBox(logicGroup, 0.44, 0.44, 0.07, -0.42, Y + 0.28, 0.09, a20Blue);
+    // LPDDR5X + 256GB NAND (SK hynix)
+    this.addBox(logicGroup, 0.36, 0.36, 0.065, -0.42, Y + 0.82, 0.09, memViolet);
+    // Apple N1 Wireless + RF Front-End (Broadcom/Skyworks/Qorvo)
+    this.addBox(logicGroup, 0.40, 0.34, 0.065, -0.42, Y - 0.26, 0.09, siliconGreen);
+    // TI / STMicro / Renesas PMIC + NXP NFC + Cirrus Logic
+    this.addBox(logicGroup, 0.34, 0.28, 0.06, -0.42, Y - 0.72, 0.09, pmicAmber);
+    // Qualcomm mmWave Antenna-in-Package (side edge)
+    this.addBox(logicGroup, 0.14, 0.64, 0.06,  0.76, Y + 0.35, 0.06, cyanGlow);
+    // L-Shaped High-Density Battery (right & bottom)
+    this.addBox(logicGroup, 0.78, 2.15, 0.09,  0.42, Y - 0.22, 0.02, battMat);
+    this.addBox(logicGroup, 1.56, 0.52, 0.09,  0.00, Y - 1.46, 0.02, battMat);
+
+    // 5. Rear Titanium Back Glass, MagSafe Coil & Triple Pro Camera Plateau (Explodes -1.18Z)
+    const rearGroup = new THREE.Group();
+    root.add(rearGroup);
+    this.explodeLayers.push({group: rearGroup, dz: -1.18});
+    const backGlass = this.addBox(rearGroup, W - 0.10, H - 0.10, 0.045, 0, Y, -D/2 - 0.015, rearGlassMat);
+    this.shellMeshes.push(backGlass);
+    // MagSafe Copper/Wireless Charging Ring (Broadcom BCM59367)
+    const magSafe = new THREE.Mesh(
+      new THREE.TorusGeometry(0.56, 0.045, 10, 48),
+      new THREE.MeshStandardMaterial({color: 0xd97742, metalness: 0.78, roughness: 0.28})
+    );
+    magSafe.position.set(0, Y - 0.12, -D/2 + 0.04);
+    rearGroup.add(magSafe);
+    // Triple Pro Camera Plateau (Sony CIS)
+    this.addBox(rearGroup, 0.94, 0.96, 0.09, -0.36, Y + 1.24, -D/2 - 0.06, this.mat(0x252a36, {metalness: 0.65, roughness: 0.28}));
+    for (const [lx, ly] of [[-0.58, Y + 1.48], [-0.58, Y + 1.00], [-0.14, Y + 1.24]]) {
+      this.addCyl(rearGroup, 0.18, 0.18, 0.10, lx, ly, -D/2 - 0.11, lensRing, Math.PI / 2, 0);
+      this.addCyl(rearGroup, 0.13, 0.13, 0.11, lx, ly, -D/2 - 0.12, lensGlass, Math.PI / 2, 0);
+    }
+    // LiDAR & Flash
+    this.addCyl(rearGroup, 0.07, 0.07, 0.06, -0.14, Y + 0.96, -D/2 - 0.09, this.mat(0x0f172a), Math.PI / 2, 0);
+    this.addCyl(rearGroup, 0.06, 0.06, 0.06, -0.14, Y + 1.52, -D/2 - 0.09, this.mat(0xfef3c7, {emissive: 0xfef3c7, emissiveIntensity: 0.4}), Math.PI / 2, 0);
+
+    // 6. Ecosystem Orbital Halos & Signal Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x0a84ff, transparent: true, opacity: 0.42})
+    );
+    halo1.position.set(0, Y, 0);
+    halo1.rotation.x = Math.PI / 2.3;
+    halo1.rotation.y = 0.25;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.88, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x5ac8fa, transparent: true, opacity: 0.35})
+    );
+    halo2.position.set(0, Y - 0.15, 0);
+    halo2.rotation.x = Math.PI / 1.8;
+    halo2.rotation.y = -0.28;
+    flowGroup.add(halo2);
+
+    const siliconPath = this.addTube(flowGroup, [[-0.42, Y + 0.28, 0.14], [0.42, Y + 0.85, 0.32], [1.12, Y + 0.15, 0.20], [0.0, Y - 0.12, -0.16]], 0.018, 0x30d158, 0.72);
+    const cloudPath   = this.addTube(flowGroup, [[-1.18, Y + 0.62, -0.15], [0.0, Y + 1.98, 0.15], [1.18, Y + 0.52, 0.18]], 0.018, 0x0a84ff, 0.70);
+    this.addPulse(flowGroup, siliconPath.curve, 0x30d158, 0.06, 0.34, 0.0);
+    this.addPulse(flowGroup, siliconPath.curve, 0x5ac8fa, 0.055, 0.34, 0.5);
+    this.addPulse(flowGroup, cloudPath.curve,   0x0a84ff, 0.06, 0.30, 0.2);
+    this.addPulse(flowGroup, cloudPath.curve,   0xbf5af2, 0.055, 0.30, 0.7);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:          {theta: 0.30, phi: 1.12, zoom: 1.25},
+      silicon:       {theta: 0.25, phi: 1.18, zoom: 1.72},
+      analog:        {theta: -0.28, phi: 1.16, zoom: 1.68},
+      display_opt:   {theta: 2.65, phi: 1.08, zoom: 1.55},
+      manufacturing: {theta: 0.85, phi: 1.02, zoom: 1.42},
+      markets:       {theta: 0.55, phi: 1.08, zoom: 1.32},
+      leadership:    {theta: -0.52, phi: 1.08, zoom: 1.32}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['silicon','analog'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="苹果生态与供应链关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#0A84FF';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#0A84FF';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('apple_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#0A84FF';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === 'supply' || r.type === 'silicon') return r.source === cid ? '供货给 →' : '← 上游供应';
+    if (r.type === 'foundry') return r.source === cid ? '2nm 代工 →' : '← 晶圆代工';
+    if (r.type === 'odm') return r.source === cid ? '整机代工 →' : '← 整机组装';
+    if (r.type === 'market') return r.source === cid ? '卖向 →' : '← 核心营收';
+    return '组织与掌舵';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'silicon',    matches:['silicon','analog','display_opt','manufacturing'], label:'第 1/4 步 · 黄金供应链与 2nm 芯片', desc:'台积电 N2 + A20 Pro + 三星/索尼/海力士 + 鸿海/立讯'},
+  {gid:'markets',    matches:['markets'],                                        label:'第 2/4 步 · 全球五大区域市场',       desc:'美洲 $198B · 欧洲 $128B · 大中华区 +28% 领跑'},
+  {gid:'core',       matches:['core'],                                           label:'第 3/4 步 · 25 亿设备与服务护城河',  desc:'FY26 营收 $478.8B · Services $123.3B (76% 毛利)'},
+  {gid:'leadership', matches:['leadership'],                                     label:'第 4/4 步 · 2026 核心掌舵团队',      desc:'John Ternus CEO × Tim Cook × Kevan Parekh × Srouji'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '苹果生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一台 iPhone 18 Pro，串联 2nm 芯片链、25 亿设备与 $478.8B 帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看芯片供应链、区域市场或管理层`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D iPhone 18 Pro 模型中定位对应结构，并查看核心合作方与财务指标。</p>`;
+  } else {
+    const reportHref = 'AAPL.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2026 核心财报速览</div>
+      <h2>一图看懂苹果怎么赚钱</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">全年总营收</span><span class="kpi-val">$478.8<small>B</small></span><span class="kpi-sub">同比 +15.1% 历史新高</span></div>
+        <div class="kpi-item"><span class="kpi-label">全年净利润</span><span class="kpi-val">~$132.2<small>B</small></span><span class="kpi-sub">净利率 27.6% · EPS $8.98</span></div>
+        <div class="kpi-item"><span class="kpi-label">全球活跃设备</span><span class="kpi-val">25<small>亿+</small></span><span class="kpi-sub">毛利率 48.8% · 回购 $85.8B</span></div>
+        <div class="kpi-item"><span class="kpi-label">Services 营收</span><span class="kpi-val">$123.3<small>B</small></span><span class="kpi-sub">同比 +13.0% · 毛利率 76.0%</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 Apple (AAPL) FY2026 财报页">
+        <div class="mix-header">
+          <strong>钱从哪来？FY26 营收结构</strong>
+          <span>合计 $478.8B<em class="mix-report-cue">财报 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:53.1%;background:#0A84FF" title="iPhone 53.1%"></div>
+          <div class="mix-seg" style="width:25.8%;background:#30D158" title="Services 25.8%"></div>
+          <div class="mix-seg" style="width:7.9%;background:#5AC8FA" title="Mac 7.9%"></div>
+          <div class="mix-seg" style="width:7.4%;background:#FF9F0A" title="穿戴与家居 7.4%"></div>
+          <div class="mix-seg" style="width:5.8%;background:#BF5AF2" title="iPad 5.8%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#0A84FF"></i>iPhone</span><span class="mix-legend-val">$254.1B (53%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#30D158"></i>Services 服务</span><span class="mix-legend-val">$123.3B (26%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#5AC8FA"></i>Mac 电脑</span><span class="mix-legend-val">$37.9B (8%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#FF9F0A"></i>穿戴 / iPad</span><span class="mix-legend-val">$63.5B (13%)</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解苹果帝国 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="silicon" style="--p-color:#30D158">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>黄金供应链 · 谁来造？</strong><span>台积电 N2 2nm + A20 Pro + 博通/高通/三星/索尼 + 鸿海</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="markets" style="--p-color:#FF375F">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>全球市场 · 卖给谁？</strong><span>美洲 41% · 欧洲 27% · 大中华区 +28% 强势领跑</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="core" style="--p-color:#0A84FF">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>生态护城河 · 凭什么高毛利？</strong><span>25 亿+ 活跃设备 + $123.3B 服务 (76% 毛利率) + $85.8B 回购</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="leadership" style="--p-color:#64D2FF">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>2026 新掌舵层 · 谁来管？</strong><span>John Ternus 任 CEO × Tim Cook 执行董事长 × Srouji</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 AAPL、TSM、AVGO、QCOM）或关键词（如 A20 Pro、2nm、大中华区、John Ternus）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${active.capabilityLabels.join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选机身硬件模块或生态热点，查看核心供应商、全球市场与管理层';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在苹果生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>苹果生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new AppleHardwareScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('apple_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

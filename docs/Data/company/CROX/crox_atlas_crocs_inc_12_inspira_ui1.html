@@ -1,0 +1,4030 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CROCS ATLAS · 卡洛驰 (CROX) 双品牌现金奶牛与全球 $4B 休闲鞋生态全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — CROCS ELECTRIC LIME & CROSLITE EDITION
+   Obsidian Dark & Alabaster Light · Crocs Electric Lime + Vivid Green + International Cyan ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #080A10;
+  --bg-elevated: #10141E;
+  --bg-card: rgba(18, 23, 35, 0.88);
+  --bg-card-solid: #131824;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(10, 14, 24, 0.84);
+  --bg-canvas: #080A10;
+
+  --fg: #F5F7FA;
+  --fg-secondary: #C5CBD8;
+  --fg-muted: #8B95A8;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(132, 204, 22, 0.52);
+
+  --accent: #84CC16;
+  --accent-2: #22C55E;
+  --accent-3: #06B6D4;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(132, 204, 22, 0.16);
+  --accent-tint-hover: rgba(132, 204, 22, 0.25);
+
+  --spotlight-color: rgba(132, 204, 22, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #080A10;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F4F6FA;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 14, 26, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-canvas: #EBF0F7;
+
+  --fg: #141923;
+  --fg-secondary: #485163;
+  --fg-muted: #687387;
+
+  --border: rgba(9, 14, 26, 0.09);
+  --border-strong: rgba(9, 14, 26, 0.17);
+  --border-glow: rgba(0, 111, 207, 0.38);
+
+  --accent: #4D7C0F;
+  --accent-2: #15803D;
+  --accent-3: #059669;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(0, 111, 207, 0.10);
+  --accent-tint-hover: rgba(0, 111, 207, 0.16);
+
+  --spotlight-color: rgba(0, 111, 207, 0.12);
+  --grid-dot: rgba(9, 14, 26, 0.09);
+  --grid-line: rgba(9, 14, 26, 0.045);
+  --svg-stroke-bg: #F4F6FA;
+
+  --shadow-sm: 0 1px 2px rgba(9, 14, 26, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 14, 26, 0.10), 0 1px 2px rgba(9, 14, 26, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 14, 26, 0.18), 0 2px 6px rgba(9, 14, 26, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #65A30D 0%, #15803D 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(132, 204, 22, 0.45);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(38, 153, 251, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(0, 111, 207, 0.22), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #004E9A 0%, #006FCF 52%, #38BDF8 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(38, 153, 251, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.40);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(38, 153, 251, 0.25);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(38, 153, 251, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 240px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(38, 153, 251, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (CROCS CROSLITE DUAL-BRAND CORE CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(38, 153, 251, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(38, 153, 251, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(38, 153, 251, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(38, 153, 251, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-3); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-3);
+  box-shadow: 0 0 8px var(--accent-3);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0052A3);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(38, 153, 251, 0.45);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-3); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 8px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-3); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile th, .profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+.profile th { background: var(--bg-subtle); color: var(--fg); font-weight: 700; font-size: 12px; }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 150px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 15c0-4 3-7 8-7s8 3 8 7v2H4v-2z"/>
+        <circle cx="9" cy="12" r="1"/>
+        <circle cx="12" cy="11" r="1"/>
+        <circle cx="15" cy="12" r="1"/>
+        <line x1="4" y1="19" x2="20" y2="19"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">CROCS ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · CROX 双品牌现金奶牛与全球 $4B 休闲鞋生态</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">引擎拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找 Classic、HEYDUDE、凉鞋、中国或 Rees" aria-label="搜索产品、品牌、股票代码或管理层">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的卡洛驰 Croslite 双品牌核心三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / CLASSIC CLOG</span>
+      <span id="configuration-label" class="pane-badge">FY25 $4.04B · 毛利 60.3%</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">全景视角</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建卡洛驰“Classic Clog 洞洞鞋 × Jibbitz 智必星”三维模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选洞洞鞋结构、Jibbitz 装饰或生态热点，查看 Crocs 国际、HEYDUDE 反转与 $1.7B 回购</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / GLOBAL CASUAL FOOTWEAR &amp; SOCIAL COMMERCE NETWORK</div>
+      <h1 id="network-title">60.3% 毛利印钞机：拆解 Crocs 全球化扩张、HEYDUDE 反转与 $1.7B 回购飞轮</h1>
+      <p id="network-subtitle">FY26 指引连续 3 次上调 × Q3 HEYDUDE 重回 +6.1% 增长 × 海外占比逼近 50% × EPS 指引 $14.45–$14.65</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="生态连接详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态板块</label>
+      <label><input id="relation-edges" type="checkbox" checked>业务连接</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>CROCS ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+/* =========================================================
+   1. GROUNDED CROCS, INC. (NASDAQ: CROX) DATA
+      FY2025 Audited + Q2 2026 + Q3 2026 (Oct 29, 2026)
+      (7 Groups, 14 Topics, 26 Entities, 28 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'crox_core',      name:'集团本体与财务引擎',     color:'#84CC16', topics:['crox_financials','croslite_cost'],       anchor:[ 0.12, 2.22,  0.18], hotspotOffset:[  10, -142], view:'front'},
+  {id:'crocs_brand',    name:'Crocs 主品牌矩阵',       color:'#22C55E', topics:['clogs_jibbitz','sandals_expansion'],     anchor:[ 0.88, 2.38,  0.46], hotspotOffset:[ 110,  -88], view:'front'},
+  {id:'heydude_brand',  name:'HEYDUDE 反转引擎',       color:'#F59E0B', topics:['hd_return_growth','hd_reset_social'],    anchor:[-1.08, 2.24,  0.42], hotspotOffset:[-112,  -80], view:'front'},
+  {id:'intl_channels',  name:'国际扩张与全渠道',       color:'#06B6D4', topics:['intl_tier1','dtc_wholesale'],            anchor:[ 0.42, 1.48,  0.74], hotspotOffset:[  72,  110], view:'front'},
+  {id:'supply_tariffs', name:'轻资产制造与关税博弈',   color:'#3B82F6', topics:['asset_light_mfg','tariff_inventory'],    anchor:[-0.95, 1.46, -0.35], hotspotOffset:[-112,   78], view:'rear'},
+  {id:'capital_peers',  name:'回购飞轮与竞争格局',     color:'#A855F7', topics:['buyback_deleveraging','footwear_peers'], anchor:[ 1.56, 1.72, -0.20], hotspotOffset:[ 128,   52], view:'front'},
+  {id:'leadership',     name:'2026 全明星管理层',      color:'#38BDF8', topics:['ceo_cfo_core','brand_creative_stars'],   anchor:[-0.35, 2.75,  0.00], hotspotOffset:[ -86, -138], view:'front'}
+];
+
+const TOPICS = {
+  crox_financials: {
+    id:'crox_financials', group:'crox_core', name:'FY25 筑底与 FY26 指引三连升',
+    characteristic:'FY2025 营收 $4,041M（调后 EPS $12.51、自由现金流 $659M）；Q3 2026 营收 $1,043M（+4.6%）、调后毛利率 60.3%（+180bps）、调后 EPS $3.69（+26.4%），连续第三次上调 FY26 指引至 EPS $14.45–$14.65。',
+    labels:[
+      {text:'Q3 $1.04B · Adj EPS $3.69', point:[0.0, 2.65, 0.56]},
+      {text:'FY26 EPS 指引 $14.45–$14.65', point:[0.0, 1.90, 0.56]}
+    ]
+  },
+  croslite_cost: {
+    id:'croslite_cost', group:'crox_core', name:'Croslite 树脂护城河与 $150M 降本',
+    characteristic:'专利闭孔树脂 Croslite 注塑工艺带来行业顶级的 60%+ 毛利率与极低资本开支（FY26E CapEx 仅 $70M–$80M）；叠加 2025 年 $50M + 2026 年新增 $100M 毛成本节约，驱动运营杠杆释放。',
+    labels:[
+      {text:'调后毛利 60.3% · 降本 $150M', point:[0.0, 2.25, 0.48]}
+    ]
+  },
+  clogs_jibbitz: {
+    id:'clogs_jibbitz', group:'crocs_brand', name:'Classic/Echo 洞洞鞋与 Jibbitz 智必星',
+    characteristic:'Crocs 主品牌在 Q2 2026 史上首次单季突破 $10 亿营收，洞洞鞋占约 75% 销售结构；Classic、Echo（含 2026 Echo 2.0）叠加超高毛利 Jibbitz 鞋花配件与顶流联名，持续制造社交爆款。',
+    labels:[
+      {text:'Q2 首破 $1B · Crocs 毛利 63%+', point:[-0.75, 2.75, 0.42]}
+    ]
+  },
+  sandals_expansion: {
+    id:'sandals_expansion', group:'crocs_brand', name:'$5 亿全球凉鞋第二曲线',
+    characteristic:'切入超 $300 亿全球凉鞋市场（女性年度换新高频赛道），2026 年 Crocs 凉鞋全球营收规模迈向 $5 亿（北美市占约 13%），借助注塑工艺优势横向拓展 Getaway、芭蕾平底鞋等新鞋型。',
+    labels:[
+      {text:'凉鞋规模 $500M · TAM $30B+', point:[-0.75, 2.25, 0.42]}
+    ]
+  },
+  hd_return_growth: {
+    id:'hd_return_growth', group:'heydude_brand', name:'HEYDUDE 历史性反转：Q3 重回 +6.1%',
+    characteristic:'经历 2025 年 -13.3% 深度去库与批发重整后，HEYDUDE 在 Q3 2026 营收同比增长 +6.1% 至 $170M（批发暴增 +14.0%），Q4 2026 指引加速至 +10%–12%，全年上调至基本持平。',
+    labels:[
+      {text:'Q3 +6.1% · Q4 指引 +10–12%', point:[0.78, 2.75, 0.42]}
+    ]
+  },
+  hd_reset_social: {
+    id:'hd_reset_social', group:'heydude_brand', name:'$7.37 亿减值出清与 TikTok Shop #2',
+    characteristic:'2025 Q2 一次性计提 $737M 非现金减值（商标 $430M + 商誉 $307M）彻底出清收购历史包袱；凭借 Sydney Sweeney / Jelly Roll 营销与 TikTok Shop 鞋类第 2 名，品牌知名度跃升 9pcts 至 39%。',
+    labels:[
+      {text:'TikTok Shop #2 · 知名度 39%', point:[0.78, 2.25, 0.42]}
+    ]
+  },
+  intl_tier1: {
+    id:'intl_tier1', group:'intl_channels', name:'海外占比逼近 50%：中国/印度/西欧领跑',
+    characteristic:'Crocs 国际营收 FY25 达 $1,616M（+11.9%，占主品牌 48.6%），Q3 2026 续增 +11.8% 至 $434M（占比 49.7%）；中国、印度、日本与西欧六大 Tier 1 市场全线实现双位数高增。',
+    labels:[
+      {text:'国际 +11.8% · 占比 49.7%', point:[0.42, 1.48, 0.52]}
+    ]
+  },
+  dtc_wholesale: {
+    id:'dtc_wholesale', group:'intl_channels', name:'DTC 直营主导与北美控折修复',
+    characteristic:'Q3 2026 集团 DTC 营收增长 +6.9%（Crocs DTC +8.2% 至 $510M），占比过半；北美主动收缩促销折扣后毛利大增，批发渠道 Q3 转正 +1.8%，全渠道健康度显著提升。',
+    labels:[
+      {text:'Crocs DTC $510M (+8.2%)', point:[-0.42, 1.32, 0.52]}
+    ]
+  },
+  asset_light_mfg: {
+    id:'asset_light_mfg', group:'supply_tariffs', name:'越南/印尼/中国轻资产代工网络',
+    characteristic:'100% 第三方合约制造，灵活分散于越南、印尼、中国与印度等产地；无需重资产建厂即可快速响应全球爆款补单，支撑 FY26E 仅 $70M–$80M 的极低资本开支。',
+    labels:[
+      {text:'轻资产代工 · CapEx $70–80M', point:[-0.85, 1.85, -0.35]}
+    ]
+  },
+  tariff_inventory: {
+    id:'tariff_inventory', group:'supply_tariffs', name:'$64.1M IEEPA 关税退税与高库存周转',
+    characteristic:'2025 年曾承受 130bps–230bps 关税逆风，Q3 2026 录得 $64.1M IEEPA 关税退税将 GAAP 毛利率推升至 66.2%；截至 Q3 末库存 $413M，年化周转率保持在 4x 以上健康水平。',
+    labels:[
+      {text:'IEEPA 退税 $64.1M · 周转 4x+', point:[-0.85, 1.35, -0.35]}
+    ]
+  },
+  buyback_deleveraging: {
+    id:'buyback_deleveraging', group:'capital_peers', name:'$1.7B 巨额回购炮弹与 1.0–1.5x 杠杆',
+    characteristic:'FY25 回购 650 万股（$577M，均价 $88.68）并还债 $128M；2026 年 7 月董事会追加 $1.5B 回购授权，Q3 再斥资 $250M 回购 200 万股，期末剩余额度高达 ~$1.7B，借款稳控在 $1.29B。',
+    labels:[
+      {text:'剩余回购 $1.7B · Q3 购 $250M', point:[0.85, 1.95, 0.22]}
+    ]
+  },
+  footwear_peers: {
+    id:'footwear_peers', group:'capital_peers', name:'休闲鞋赛道对照：Deckers / Birkenstock / Skechers',
+    characteristic:'坐拥超 $2,800 亿全球休闲鞋 TAM；相较 Deckers（HOKA/UGG）与 Birkenstock，CROX 以极高毛利（60%+）与极强自由现金流收益率实现低估值+高回购复利。',
+    labels:[
+      {text:'60% 毛利 × 22.5% 营利率', point:[0.85, 1.48, 0.22]}
+    ]
+  },
+  ceo_cfo_core: {
+    id:'ceo_cfo_core', group:'leadership', name:'CEO Andrew Rees × 前 SharkNinja/Nike CFO',
+    characteristic:'CEO Andrew Rees（2017 年执掌以来主导十年复兴）联手 2025 年 9 月加盟的新任 CFO Patraic Reagan（前 SharkNinja CFO、14 年 Nike 老将），统筹 $100M 降本与 $1.7B 回购落地。',
+    labels:[
+      {text:'CEO Rees · CFO Patraic Reagan', point:[0.0, 3.68, 0.20]}
+    ]
+  },
+  brand_creative_stars: {
+    id:'brand_creative_stars', group:'leadership', name:'Anne Mehlman × Rupert Campbell × Terence Reilly',
+    characteristic:'前 CFO Anne Mehlman 掌舵 Crocs 主品牌首破单季 $10 亿；前 Adidas 北美总裁 Rupert Campbell 于 2025 年 11 月接掌 HEYDUDE 实现反转；Stanley 推手 Terence Reilly 任 CBO 联手鞋王 Steven Smith。',
+    labels:[
+      {text:'Mehlman · Campbell · Reilly', point:[0.0, 3.25, 0.20]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // Group 1: crox_core (3)
+  {id:'crox_inc', abbr:'CROX', name:'Crocs, Inc. (集团本体)', groupId:'crox_core', topics:['crox_financials','croslite_cost'], hq:'美国科罗拉多州布鲁姆菲尔德', ticker:'NASDAQ: CROX', exchange:'NASDAQ',
+   one:'全球盈利能力最强的休闲鞋巨头之一，以 60%+ 毛利率与超强自由现金流驱动激进股票回购。',
+   metric:'FY25 营收 $4,041M · Q3 26 $1,043M (+4.6%) · FY26E Adj EPS $14.45–$14.65 (连续 3 次上调)',
+   route:'2025 年一次性出清 HEYDUDE 减值并启动 $150M 降本，2026 年迎来 Crocs 国际高增与 HEYDUDE 反转共振，盈利弹性大幅释放。',
+   capabilityLabels:['双品牌矩阵','60%毛利','现金奶牛'],
+   products:['FY2025 营收 $4,041M，调后营利率 22.3%，自由现金流 $659M','Q3 2026 调后毛利率 60.3%（+180bps），调后 EPS $3.69（+26.4%）','FY2026 指引：总营收 +3%，调后营利率 >22.5%，EPS $14.45–$14.65']},
+  {id:'croslite_moat', abbr:'FOAM', name:'Croslite 闭孔树脂与注塑护城河', groupId:'crox_core', topics:['croslite_cost'], hq:'核心材料与工艺专利', ticker:'', exchange:'',
+   one:'专有轻质闭孔树脂材料与一体成型注塑工艺，带来极低制造成本与 63%+ 主品牌超高毛利。',
+   metric:'Crocs 主品牌 Q2 26 调后毛利率 63.1% · 极简 SKU 模具复用',
+   route:'相比传统缝制运动鞋，Croslite 模具注塑工序极简、报废率低且易于衍生凉鞋与厚底新鞋型，构筑深厚成本与现金流护城河。',
+   capabilityLabels:['专利树脂','一体注塑','63%毛利'],
+   products:['Croslite 专利闭孔发泡材料：轻量、防臭、易清洗','LiteRide & Echo 进阶发泡配方升级脚感体验','模具复用支撑凉鞋、拖鞋与冬日毛绒款快速迭代']},
+  {id:'cost_savings', abbr:'COST', name:'$150M 成本优化与运营杠杆计划', groupId:'crox_core', topics:['croslite_cost','crox_financials'], hq:'供应链与 SG&A 提效', ticker:'', exchange:'',
+   one:'2025 年实现 $50M 降本后，2026 年再追加 $100M 毛成本节约，护航 22.5%+ 调后营业利润率。',
+   metric:'2025 降本 $50M + 2026 新增 $100M · FY26E 调后营利率 >22.5%',
+   route:'由前 SharkNinja/Nike 老将 CFO Patraic Reagan 推进供应链简化、物流整合与 HEYDUDE 后台协同，抵消营销投入与通胀压力。',
+   capabilityLabels:['降本$150M','供应链提效','运营杠杆'],
+   products:['供应链采购议价与产品线 SKU 精简','Crocs 与 HEYDUDE 物流仓储及后台深度整合','Q4 2026 调后营业利润率指引达约 20.5%（显著高于 Q4 25 的 15.5%）']},
+
+  // Group 2: crocs_brand (4)
+  {id:'crocs_core_brand', abbr:'CRCS', name:'Crocs 主品牌 (营收占比 82%)', groupId:'crocs_brand', topics:['clogs_jibbitz','intl_tier1'], hq:'全球休闲鞋标杆品牌', ticker:'', exchange:'',
+   one:'集团绝对利润核心，Q2 2026 史上首次单季营收突破 $10 亿，Q3 2026 保持 +4.4% 稳健增长。',
+   metric:'FY25 $3,326M (82.3%) · Q2 26 首破 $1.0B · Q3 26 $873M (+4.4%) · FY26E 指引 +4%',
+   route:'凭借全球化扩张（国际占比逼近 50%）、DTC 提速（Q3 +8.2%）与多品类延伸，成为跨越周期的反时尚超级单品帝国。',
+   capabilityLabels:['单季破$1B','82%营收','DTC +8.2%'],
+   products:['FY2025 DTC $1,726M (+3.4%) + 批发 $1,599M (-0.5%)','Q3 2026 DTC $510M (+8.2%)，国际营收 $434M (+11.8%)','Q4 2026 指引同比增长 +6% 至 +8%']},
+  {id:'classic_echo', abbr:'CLOG', name:'Classic / Echo / Bae 洞洞鞋家族', groupId:'crocs_brand', topics:['clogs_jibbitz'], hq:'6 大洞洞鞋核心系列', ticker:'', exchange:'',
+   one:'占据主品牌约 75% 销售份额，通过 6 大核心系列（含 2026 Echo 2.0）精准覆盖男女老少全客群。',
+   metric:'洞洞鞋占销售 ~75% · Echo 跻身前三大系列 · 2026 推出 Echo 2.0',
+   route:'Classic Clog 稳固基本盘，Echo 系列凭借前卫造型持续破圈年轻男性客群，Bae/Crush 厚底系列收割年轻女性潮流需求。',
+   capabilityLabels:['75%核心盘','Echo 2.0','六大系列'],
+   products:['Classic Clog：全球常青现象级大单品','Echo Clog & Echo 2.0 (2026)：前三大系列，主攻年轻男性','Bae / Crush / Mega Crush：厚底增高与时尚联名载体']},
+  {id:'sandals_500m', abbr:'SNDL', name:'全球凉鞋第二曲线 ($500M 规模)', groupId:'crocs_brand', topics:['sandals_expansion'], hq:'瞄准 $30B+ 全球凉鞋市场', ticker:'', exchange:'',
+   one:'2026 年全球营收迈向 $5 亿美元的高频复购第二曲线，切入女性年度焕新大市场。',
+   metric:'2026E 全球凉鞋 ~$500M · 全球 TAM >$30B · 北美凉鞋市占 ~13%',
+   route:'依托 Croslite 注塑工艺与渠道复用，推出 Getaway、Brooklyn 与全新芭蕾平底鞋等非洞洞鞋矩阵，打破单一爆品天花板。',
+   capabilityLabels:['$5亿第二曲线','$30B市场','非洞洞鞋扩张'],
+   products:['Getaway & Miami 系列：高口碑轻量时尚凉鞋','Brooklyn 厚底坡跟系列：女性日常通勤与度假爆款','2026 拓展芭蕾平底鞋（Ballet Flats）等生活休闲新鞋型']},
+  {id:'jibbitz_collabs', abbr:'JIBZ', name:'Jibbitz 智必星鞋花与顶流联名生态', groupId:'crocs_brand', topics:['clogs_jibbitz'], hq:'个性化配件与社交货币', ticker:'', exchange:'',
+   one:'超高毛利“刀片式”个性化配件引擎，叠加数百场潮流/IP 联名将功能鞋升级为社交货币。',
+   metric:'超高毛利复购配件 · 驱动年轻客群个性化 DIY 与社交裂变',
+   route:'每双洞洞鞋自带 13 个鞋孔形成天然平台，消费者持续复购 Jibbitz 鞋花，叠加动漫/奢牌/明星联名保持极低获客成本。',
+   capabilityLabels:['刀片模式','超高毛利','顶流联名'],
+   products:['Jibbitz Charms：高毛利个性化鞋花，提升客单价与复购','IP/动漫/电影与奢潮跨界联名：持续制造社媒热点','高度契合亚洲（中日韩）与欧美 Z 世代情绪消费趋势']},
+
+  // Group 3: heydude_brand (4)
+  {id:'heydude_core', abbr:'HD', name:'HEYDUDE 品牌 (Q3 2026 重回增长)', groupId:'heydude_brand', topics:['hd_return_growth'], hq:'美国休闲乐福鞋品牌', ticker:'', exchange:'',
+   one:'2022 年 $2.5B 收购的轻量休闲鞋品牌，在深度重整后于 Q3 2026 重返 +6.1% 正增长！',
+   metric:'FY25 $715M (-13.3%) · Q3 26 $170M (+6.1%) · Q3 批发 +14.0% · Q4 指引 +10%–12%',
+   route:'在前 Adidas 北美总裁 Rupert Campbell 操盘下，清理灰市库存、修复核心批发伙伴关系并推出新品，FY26 全年指引从下滑大幅上调至持平。',
+   capabilityLabels:['反转拐点','Q3 +6.1%','批发 +14%'],
+   products:['Q3 2026 批发营收 $79M（同比大增 +14.0%），DTC $91M（+0.1%）','Q4 2026 营收指引加速至 +10% 至 +12%','品牌知名度半年内提升 9 个百分点至 39%（仍有巨大提升空间）']},
+  {id:'wally_wendy', abbr:'W&W', name:'Wally & Wendy 核心一脚蹬系列', groupId:'heydude_brand', topics:['hd_return_growth'], hq:'男女轻便帆布一脚蹬', ticker:'', exchange:'',
+   one:'主打极致轻量与舒适的一脚蹬休闲鞋，正从核心 Wally/Wendy 向女性与多元材质延伸。',
+   metric:'男性核心客群购买意愿回升 · 均价稳步修复 · 拓展女性及冬季款',
+   route:'坚守“夯实核心款 + 审慎推新”产品纪律，围绕 Wally（男）与 Wendy（女）迭代编织、皮革、保暖款，提升正价售罄率。',
+   capabilityLabels:['一脚蹬核心','男鞋基本盘','新品迭代'],
+   products:['Wally：美国年轻男性最受欢迎的轻便休闲鞋之一','Wendy：女性轻便乐福鞋与时尚印花主力线','Austin / Stretch Sox 等进阶舒适鞋型拓宽穿着场景']},
+  {id:'hd_tiktok_dtc', abbr:'TTK', name:'HEYDUDE TikTok Shop #2 与奥莱直营', groupId:'heydude_brand', topics:['hd_reset_social'], hq:'美国社交电商与直营奥莱', ticker:'', exchange:'',
+   one:'2025 年登顶美国 TikTok Shop 鞋类第 2 大品牌，叠加直营奥莱店夯实 DTC 利润盘。',
+   metric:'TikTok Shop 鞋类全美 #2 · FY25 DTC $379M (+2.9%) · 名人矩阵破圈',
+   route:'通过 Sydney Sweeney、Jelly Roll、Travis Hunter 等顶流代言人快速拉升全美知名度至 39%，以社交电商与奥莱店直接触达终端消费者。',
+   capabilityLabels:['TikTok #2','明星破圈','奥莱直营'],
+   products:['2025 年位列美国 TikTok Shop 鞋类畅销榜第 2 名','Sydney Sweeney / Jelly Roll / Travis Hunter 跨圈层营销','美国直营奥莱门店网络持续扩张，支撑高毛利 DTC 渠道']},
+  {id:'hd_impairment_reset', abbr:'RST', name:'$7.37 亿减值出清与渠道大洗牌', groupId:'heydude_brand', topics:['hd_reset_social'], hq:'2025 Q2 财务与渠道重塑', ticker:'', exchange:'',
+   one:'2025 Q2 一次性计提 $737M 非现金减值彻底甩掉历史包袱，换取 2026 年轻装上阵。',
+   metric:'商标减值 $430M + 商誉减值 $307M (非现金) · 2025 批发主动压降 26.3%',
+   route:'管理层壮士断腕清退非健康分销商与灰市低价货，宁可短期承受 2025 年股价阵痛，最终换来 2026 下半年批发渠道重回双位数健康增长。',
+   capabilityLabels:['利空出清','去库控价','健康重构'],
+   products:['2025 Q2 非现金减值合计 $737M，不影响企业真实自由现金流','主动收缩低质量批发铺货，保护终端价格体系','2026 年 Q3 批发重回 +14% 增长验证洗牌彻底成功']},
+
+  // Group 4: intl_channels (4)
+  {id:'china_india_intl', abbr:'CN/IN', name:'中国与印度双位数高增引擎', groupId:'intl_channels', topics:['intl_tier1'], hq:'亚洲核心高增长市场', ticker:'', exchange:'',
+   one:'中国已跃居 Crocs 全球第二大市场，联手印度成为驱动国际业务双位数增长的超级引擎。',
+   metric:'中国占比 ~6% 且持续双位数高增 (2025 Q3 中20%+) · 印度双位数扩张',
+   route:'中国凭借本土明星营销、双 11 爆发与高客单 Jibbitz 玩法高速渗透；印度依托庞大年轻人口与本土代工制造加速开店放量。',
+   capabilityLabels:['中国第二大','印度高增','本土化营销'],
+   products:['中国市场：双 11 屡超预期，Z 世代与时尚联名渗透率持续攀升','印度市场：Tier 1 战略高增长区，兼具消费市场与供应链优势','Q2 2026 中国、印度、日本全线录得双位数营收增长']},
+  {id:'eu_japan_tier1', abbr:'EU/JP', name:'西欧、日本与韩国 Tier 1 市场', groupId:'intl_channels', topics:['intl_tier1'], hq:'成熟国际市场扩张', ticker:'', exchange:'',
+   one:'西欧、日本、韩国全面发力，推动 Crocs 主品牌国际占比在 Q3 2026 飙升至 49.7%。',
+   metric:'FY25 国际 $1,616M (+11.9%, 占 48.6%) · Q3 26 $434M (+11.8%, 占 49.7%)',
+   route:'在 2024 年国际 +19%、2025 年 +11.9% 高基数上，2026 年继续维持双位数增长，即将正式超越北美成为主品牌第一大营收来源。',
+   capabilityLabels:['占比49.7%','连续双位数','西欧日本'],
+   products:['西欧各核心国家（英/德/法）全线实现稳健扩张','日本与韩国：高客单价潮流市场，Echo 与联名款热销','六大 Tier 1 战略市场：美、中、印、日、韩、西欧']},
+  {id:'dtc_digital', abbr:'DTC', name:'DTC 直营电商与门店网络', groupId:'intl_channels', topics:['dtc_wholesale'], hq:'官网 / TikTok / 直营门店', ticker:'', exchange:'',
+   one:'集团利润率最高的直营通道，占营收比重过半且持续跑赢批发渠道。',
+   metric:'Q3 26 集团 DTC +6.9% · Crocs DTC $510M (+8.2%) · FY25 集团 DTC +3.3%',
+   route:'通过官网 App、社交电商（TikTok Shop）及精选直营零售/奥莱门店，直接掌控定价权与消费者数据，强化高毛利转化。',
+   capabilityLabels:['DTC过半','+8.2%增速','高毛利渠道'],
+   products:['Crocs 品牌 FY25 DTC $1,726M（占主品牌 51.9%）','北美主动减少官网促销折扣，以牺牲短期微幅销量换取更高毛利','国际数字首发（International DTC First）成季度复盘核心']},
+  {id:'wholesale_partners', abbr:'WHSL', name:'北美与全球战略批发伙伴', groupId:'intl_channels', topics:['dtc_wholesale'], hq:'Foot Locker / Dick’s / Amazon 等', ticker:'', exchange:'',
+   one:'北美批发在严格控折与去库后于 Q3 2026 企稳转正（集团批发 +1.8%，HEYDUDE +14.0%）。',
+   metric:'FY25 Crocs 批发 $1,599M (-0.5%) · Q3 26 集团批发 +1.8% · HEYDUDE +14.0%',
+   route:'聚焦头部运动/家庭鞋服零售商与 Amazon 官方渠道，提升新品陈列面积与动销效率，告别过去过度压货的粗放模式。',
+   capabilityLabels:['批发转正','头部零售','动销改善'],
+   products:['战略合作 Foot Locker、Dick’s Sporting Goods、Journey’s 等','Amazon 官方品牌旗舰店严控第三方灰市乱价','2026 下半年北美渠道库存处于健康补库周期']},
+
+  // Group 5: supply_tariffs (3)
+  {id:'vietnam_indo_mfg', abbr:'MFG', name:'越南 / 印尼 / 中国多元代工网络', groupId:'supply_tariffs', topics:['asset_light_mfg'], hq:'东南亚与亚洲合约制造', ticker:'', exchange:'',
+   one:'100% 轻资产第三方合约制造，产地横跨越南、印尼、中国与印度，具备极强关税腾挪弹性。',
+   metric:'FY25 CapEx 仅 $51M · FY26E $70M–$80M · 零重资产工厂包袱',
+   route:'通过多国代工布局动态调配美国市场供货产地，既规避单一国家关税冲击，又将绝大部分经营现金流留作股东回购。',
+   capabilityLabels:['100%代工','多国布局','极低CapEx'],
+   products:['越南与印尼为出口美国及全球的核心注塑制造基地','中国与印度工厂同时服务庞大本土高增消费市场','轻资产模式赋予公司极高的 ROIC 与自由现金流转化率']},
+  {id:'ieepa_tariffs', abbr:'TARF', name:'美国关税博弈与 $64.1M IEEPA 退税', groupId:'supply_tariffs', topics:['tariff_inventory'], hq:'贸易政策与毛利对冲', ticker:'', exchange:'',
+   one:'2025 年直面 130–230bps 关税逆风后，Q3 2026 收获 $64.1M IEEPA 关税退税直接引爆 GAAP 毛利。',
+   metric:'Q3 26 IEEPA 退税 $64.1M · GAAP 毛利飙至 66.2% · 调后毛利 60.3% (+180bps)',
+   route:'结合采购降价谈判、产地迁移与价格体系维护，即便剔除一次性退税，Q3 2026 调后毛利率依然大幅扩张 180bps 至 60.3%。',
+   capabilityLabels:['$64M退税','66.2%毛利','关税突围'],
+   products:['2025 Q3 曾受 230bps 关税冲击，2025 全年受 130bps 影响','2026 Q3 确认 $64.1M IEEPA 关税退税，GAAP 营利率冲至 28.0%','叠加采购成本下降与控折策略，毛利韧性大超华尔街预期']},
+  {id:'inventory_turns', abbr:'INV', name:'精益库存与 4x+ 高效周转体系', groupId:'supply_tariffs', topics:['tariff_inventory'], hq:'全球仓储与履约中心', ticker:'', exchange:'',
+   one:'常青爆款占比高叠加敏捷补单机制，维持 4 次以上年化库存周转，大幅降低过季打折风险。',
+   metric:'Q3 26 期末库存 $413M (+4.0% YoY) · 匹配营收增速 · 年化周转 >4x',
+   route:'截至 2026 年 9 月 30 日库存仅微增 4% 至 $413M，与 Q3 营收 +4.6% 及 Q4 指引 +7%–9% 高度匹配，营运资金效率卓越。',
+   capabilityLabels:['4x+周转','库存健康','高现金转化'],
+   products:['Classic Clog 无明显季节过时风险，库存减值率极低','2025 末库存 $369M → 2026 Q3 末 $413M（为 Q4 旺季备货）','高效库存管理保障高自由现金流稳定产出']},
+
+  // Group 6: capital_peers (3)
+  {id:'buyback_engine', abbr:'BUYB', name:'$1.7B 巨额回购飞轮 (EPS 复利器)', groupId:'capital_peers', topics:['buyback_deleveraging'], hq:'股东资本回报核心', ticker:'', exchange:'',
+   one:'美股消费品最激进的股票回购机器之一：2026 年 7 月再增 $1.5B 授权，期末弹药高达 ~$1.7B！',
+   metric:'FY25 回购 650 万股 ($577M) · Q3 26 回购 200 万股 ($250M) · 剩余额度 ~$1.7B',
+   route:'不派发股息而是将几乎全部自由现金流用于在低估值区间大幅注销股本，推动摊薄 EPS 增速远超营收增速（Q3 26 +26.4%）。',
+   capabilityLabels:['$1.7B弹药','注销股本','EPS复利'],
+   products:['2025 全年以均价 $88.68 回购约 650 万股（占总股本超 10%）','2026 年 7 月 27 日董事会批准新增 $15 亿回购额度','Q3 2026 以均价 $123.32 再回购 200 万股（耗资 $250M）']},
+  {id:'debt_leverage', abbr:'DEBT', name:'后 HEYDUDE 时代去杠杆 (1.0–1.5x)', groupId:'capital_peers', topics:['buyback_deleveraging'], hq:'资产负债表与信贷纪律', ticker:'', exchange:'',
+   one:'消化 2022 年 $2.5B 收购债务后，总借款压降至 $1.29B，稳居 1.0x–1.5x 净杠杆舒适区。',
+   metric:'Q3 26 总借款 $1.29B · 现金 $163M · 目标净杠杆 1.0x–1.5x',
+   route:'2025 年偿债 $128M、Q3 2026 再还 $21M，资产负债表已完全安全，使管理层得以将未来自由现金流重心全面转向股票回购。',
+   capabilityLabels:['杠杆1.0-1.5x','债务安全','聚焦回购'],
+   products:['总借款从 2024 末 $1.35B 稳步降至 2026 Q3 末 $1.29B','高 EBITDA 与低 CapEx 支撑极强利息覆盖倍数','杠杆达标后释放全部自由现金流用于注销股份']},
+  {id:'deckers_birk_peers', abbr:'PEER', name:'Deckers (DECK) / Birkenstock (BIRK) 等竞品', groupId:'capital_peers', topics:['footwear_peers'], hq:'全球 $280B+ 休闲鞋赛道', ticker:'NYSE: DECK / BIRK', exchange:'NYSE',
+   one:'与 Deckers（HOKA/UGG）和 Birkenstock 同属高毛利舒适鞋服阵营，CROX 估值折价显著。',
+   metric:'全球休闲鞋 TAM $280B+ · CROX 60.3% 毛利 / 22.5% 营利率比肩一线龙头',
+   route:'市场长期因“丑鞋周期担忧”和 HEYDUDE 收购折价给予 CROX 远低于 DECK/BIRK 的估值倍数，2026 年双品牌齐增正催化估值重估。',
+   capabilityLabels:['同业对标','高毛利阵营','估值重估'],
+   products:['Deckers (UGG / HOKA)：高增长舒适鞋服估值标杆','Birkenstock (BIRK)：同样主打单品延伸与高毛利舒适鞋','Skechers / Nike：大众休闲与运动鞋渠道与货架竞争对手']},
+
+  // Group 7: leadership (5)
+  {id:'andrew_rees', abbr:'CEO', name:'Andrew Rees (CEO & 董事)', groupId:'leadership', topics:['ceo_cfo_core'], hq:'2014 入职 / 2017 任 CEO', ticker:'', exchange:'',
+   one:'Crocs 十年逆袭总设计师，将濒临边缘的洞洞鞋重塑为 $40 亿高毛利全球超级品牌。',
+   metric:'掌舵 9.5 年 · 主导 Crocs 国际破局与 2026 指引三连升',
+   route:'出身 L.E.K. 咨询与 Reebok 高管，以极强战略定力与人才吸纳力组建 2025–2026 全明星高管梦之队，带领双品牌重返增长轨道。',
+   capabilityLabels:['十年复兴','战略核心','资本纪律'],
+   products:['确立“洞洞鞋迭代 + 凉鞋扩张 + 国际化 + 社交营销”四大支柱','果断推进 HEYDUDE 减值出清、控折修复与高管换血','坚定执行高自由现金流 + 激进回购的每股价值最大化模型']},
+  {id:'patraic_reagan', abbr:'CFO', name:'Patraic Reagan (EVP & CFO)', groupId:'leadership', topics:['ceo_cfo_core'], hq:'2025.09 履新 (前 SharkNinja/Nike)', ticker:'', exchange:'',
+   one:'2025 年 9 月履新的重量级 CFO，兼具 SharkNinja 高速执行经验与 14 年 Nike 财务历练。',
+   metric:'前 SharkNinja CFO · 14 年 Nike 老将 (亚太/拉美 CFO) · 主导 $100M 降本',
+   route:'接棒财务大权后迅速推进 $100M 供应链与整合降本、稳控 1.0–1.5x 杠杆并落地 $1.5B 新增回购授权，显著提升华尔街预期管理。',
+   capabilityLabels:['2025新CFO','Nike/SharkNinja','降本回购'],
+   products:['曾任 Nike 亚太及拉美区 CFO（2022–2024），深谙亚洲高增市场','曾任 SharkNinja CFO，擅长爆品消费公司利润率与供应链管控','2026 年连续三次上调公司全年业绩指引']},
+  {id:'anne_mehlman', abbr:'CROS', name:'Anne Mehlman (Crocs 主品牌总裁)', groupId:'leadership', topics:['brand_creative_stars'], hq:'2024.05 升任 (前 Crocs/Zappos CFO)', ticker:'', exchange:'',
+   one:'前 Crocs 与 Zappos CFO 转型业务主帅，2026 Q2 带领 Crocs 主品牌史上首破单季 $10 亿。',
+   metric:'2024.05 任主品牌总裁 · Q2 26 首破 $1B · 主品牌毛利稳居 63%+',
+   route:'以极强的财务纪律与电商品牌运营经验，严控北美促销折扣保毛利，同时全力押注中国/印度/西欧国际化与 $5 亿凉鞋第二曲线。',
+   capabilityLabels:['主品牌总裁','单季破$1B','财务转业务'],
+   products:['深度熟悉公司基因（2011–2016 及 2018 至今两度效力 Crocs）','带领 Crocs 国际占比在 Q3 2026 逼近 50% 大关','推动 Echo 2.0、凉鞋与芭蕾平底鞋多品类矩阵扩张']},
+  {id:'rupert_campbell', abbr:'HDPR', name:'Rupert Campbell (HEYDUDE 总裁)', groupId:'leadership', topics:['brand_creative_stars'], hq:'2025.11 履新 (前 Adidas 北美总裁)', ticker:'', exchange:'',
+   one:'前 Adidas 北美区总裁（掌管 $60 亿业务）空降掌舵 HEYDUDE，不到一年即实现业绩反转！',
+   metric:'2025.11 任总裁 · 带领 HEYDUDE Q3 26 转正 +6.1% · 批发暴增 +14%',
+   route:'2025 年 3 月先任 HEYDUDE 首席商业官，11 月正式升任总裁，以顶级运动巨头渠道纪律重塑北美批发与产品线，Q4 剑指 +10%–12%。',
+   capabilityLabels:['前Adidas北美总裁','反转操盘手','渠道重塑'],
+   products:['曾在 Adidas 任职 10 年，执掌超 $60 亿北美市场与万人团队','快速修复 HEYDUDE 北美头部零售商关系，Q3 批发大增 +14%','联手营销团队打造 Wally/Wendy 核心爆款与正价售罄率']},
+  {id:'terence_steven', abbr:'CBO', name:'Terence Reilly (CBO) & Steven Smith (创新)', groupId:'leadership', topics:['brand_creative_stars'], hq:'双品牌营销与鞋履创新', ticker:'', exchange:'',
+   one:'营销传奇 Terence Reilly（Stanley 爆红推手）出任首席品牌官，联手“老爹鞋之父”Steven Smith。',
+   metric:'前 Stanley 总裁 + 前 Crocs CMO · 联手前 Adidas/Yeezy 传奇设计师',
+   route:'Terence Reilly 统领双品牌全球联名与社交破圈（助力 HEYDUDE 登顶 TikTok Shop #2），Steven Smith 负责突破传统洞洞鞋形态的先锋设计。',
+   capabilityLabels:['营销传奇','Stanley推手','鞋履教父'],
+   products:['Terence Reilly：曾把 Stanley 保温杯与 Crocs 洞洞鞋双双打造成全球顶流','Steven Smith（创新创意负责人）：前 Adidas/Yeezy 殿堂级球鞋设计师','为双品牌注入持续的社交病毒传播与产品形态突破力']}
+];
+
+const ENTITY_META = {
+  crox_inc:           {tag:'$4.04B · EPS $14.55', stats:[{label:'FY25 营收 / Q3',value:'$4.04B',sub:'Q3 $1.04B (+4.6%)'},{label:'FY26E 调后 EPS',value:'$14.45–14.65',sub:'年内连续第 3 次上调'}]},
+  croslite_moat:      {tag:'主品牌毛利 63%+',     stats:[{label:'Crocs 毛利率',value:'63.1%',sub:'Q2 26 调后行业顶级'},{label:'工艺壁垒',value:'一体注塑',sub:'专利闭孔树脂材料'}]},
+  cost_savings:       {tag:'降本 $150M',          stats:[{label:'两年累计降本',value:'$150M',sub:'25年 $50M + 26年 $100M'},{label:'FY26E 营利率',value:'>22.5%',sub:'调后运营杠杆释放'}]},
+  crocs_core_brand:   {tag:'82%营收 · 单季$1B',   stats:[{label:'Q2 26 里程碑',value:'$1.0B+',sub:'史上首破单季十亿'},{label:'Q3 26 营收',value:'$873M',sub:'+4.4% · DTC +8.2%'}]},
+  classic_echo:       {tag:'75%核心 · Echo 2.0',  stats:[{label:'洞洞鞋占比',value:'~75%',sub:'6 大核心系列矩阵'},{label:'2026 新品',value:'Echo 2.0',sub:'前三大系列破圈男客'}]},
+  sandals_500m:       {tag:'$500M · TAM $30B+',   stats:[{label:'2026 凉鞋规模',value:'~$500M',sub:'全球第二增长曲线'},{label:'北美市占率',value:'~13%',sub:'切入 $30B+ 高频赛道'}]},
+  jibbitz_collabs:    {tag:'高毛利刀片模式',      stats:[{label:'配件属性',value:'13孔平台',sub:'超高毛利持续复购'},{label:'营销打法',value:'顶流联名',sub:'极低获客社交裂变'}]},
+  heydude_core:       {tag:'Q3 +6.1% · 反转',     stats:[{label:'Q3 26 营收',value:'$170M',sub:'+6.1% · 批发 +14.0%'},{label:'Q4 26 指引',value:'+10–12%',sub:'全年上调至基本持平'}]},
+  wally_wendy:        {tag:'核心一脚蹬',          stats:[{label:'核心系列',value:'Wally/Wendy',sub:'男鞋基本盘+女鞋拓展'},{label:'消费者意愿',value:'显著回升',sub:'品牌知名度升至 39%'}]},
+  hd_tiktok_dtc:      {tag:'TikTok #2 · 知名度39%',stats:[{label:'TikTok 排名',value:'鞋类 #2',sub:'2025 美国社交电商黑马'},{label:'知名度跃升',value:'39%',sub:'半年大涨 +9 个百分点'}]},
+  hd_impairment_reset:{tag:'$737M 减值出清',      stats:[{label:'2025 非现金减值',value:'$737M',sub:'商标 $430M + 商誉 $307M'},{label:'洗牌成效',value:'轻装上阵',sub:'2026 下半年恢复正增长'}]},
+  china_india_intl:   {tag:'中国第二大 · 双位数', stats:[{label:'中国市场',value:'双位数+',sub:'全球第二大市场 (~6%)'},{label:'印度市场',value:'双位数+',sub:'高增消费+制造双基地'}]},
+  eu_japan_tier1:     {tag:'国际占比 49.7%',      stats:[{label:'Q3 国际营收',value:'$434M',sub:'+11.8% · 逼近半壁江山'},{label:'FY25 国际',value:'$1,616M',sub:'+11.9% · 占主品牌 48.6%'}]},
+  dtc_digital:        {tag:'DTC +8.2% · 过半',    stats:[{label:'Q3 Crocs DTC',value:'$510M',sub:'+8.2% YoY 领跑全渠道'},{label:'集团 DTC',value:'+6.9%',sub:'北美控折显著提升毛利'}]},
+  wholesale_partners: {tag:'Q3 转正 · HD +14%',   stats:[{label:'Q3 集团批发',value:'+1.8%',sub:'结束去库重回正增长'},{label:'HEYDUDE 批发',value:'+14.0%',sub:'$79M 头部零售补库'}]},
+  vietnam_indo_mfg:   {tag:'100%代工 · 低CapEx',  stats:[{label:'FY26E CapEx',value:'$70–80M',sub:'极轻资产高自由现金流'},{label:'制造布局',value:'越/印/中',sub:'多国灵活调配关税'}]},
+  ieepa_tariffs:      {tag:'退税 $64.1M',         stats:[{label:'IEEPA 退税',value:'$64.1M',sub:'Q3 GAAP 毛利 66.2%'},{label:'调后毛利率',value:'60.3%',sub:'同比大增 +180bps'}]},
+  inventory_turns:    {tag:'库存 $413M · 4x+',    stats:[{label:'Q3 期末库存',value:'$413M',sub:'+4.0% 匹配旺季备货'},{label:'年化周转率',value:'>4.0x',sub:'常青款低减值风险'}]},
+  buyback_engine:     {tag:'剩余 $1.7B · Q3 $250M',stats:[{label:'剩余回购授权',value:'~$1.7B',sub:'2026.07 新增 $1.5B'},{label:'Q3 26 回购',value:'$250M',sub:'200 万股 (均价 $123.3)'}]},
+  debt_leverage:      {tag:'借款 $1.29B · 1-1.5x',stats:[{label:'Q3 末总借款',value:'$1.29B',sub:'现金 $163M · 持续还债'},{label:'目标净杠杆',value:'1.0–1.5x',sub:'安全区全面释放回购'}]},
+  deckers_birk_peers: {tag:'$280B TAM · 低估',    stats:[{label:'全球休闲鞋 TAM',value:'$280B+',sub:'舒适化长周期渗透'},{label:'盈利对标',value:'60% / 22.5%',sub:'毛利与营利率比肩龙头'}]},
+  andrew_rees:        {tag:'CEO (掌舵 9.5 年)',   stats:[{label:'任 CEO 时间',value:'2017.06',sub:'主导十年品牌复兴'},{label:'2026 战绩',value:'指引三连升',sub:'双品牌同步重回增长'}]},
+  patraic_reagan:     {tag:'CFO (前 SharkNinja)', stats:[{label:'履新时间',value:'2025.09',sub:'14 年 Nike + SharkNinja'},{label:'核心任务',value:'降本+回购',sub:'$100M 降本 + $1.7B 授权'}]},
+  anne_mehlman:       {tag:'Crocs 总裁',          stats:[{label:'执掌板块',value:'82% 营收',sub:'前 Crocs / Zappos CFO'},{label:'里程碑',value:'单季 $1B',sub:'Q2 26 首破十亿美元'}]},
+  rupert_campbell:    {tag:'HEYDUDE 总裁',        stats:[{label:'履历背景',value:'前 Adidas',sub:'原 Adidas 北美 $6B 总裁'},{label:'首年战绩',value:'Q3 +6.1%',sub:'批发 +14% 实现反转'}]},
+  terence_steven:     {tag:'CBO & 创新创意',      stats:[{label:'首席品牌官',value:'Terence',sub:'前 Stanley 爆款推手'},{label:'创新设计',value:'S. Smith',sub:'前 Adidas/Yeezy 教父'}]}
+};
+
+const RELATION_COLORS = {
+  '核心印钞': '#22C55E',
+  '品牌反转': '#F59E0B',
+  '全球扩张': '#06B6D4',
+  '供应关税': '#3B82F6',
+  '回购资本': '#A855F7',
+  '高管治理': '#38BDF8'
+};
+
+const RELATIONS = [
+  {id:'r1',  source:'crocs_core_brand',   target:'crox_inc',          type:'核心印钞', label:'贡献 82% 营收与利润盘',   detail:'Crocs 主品牌 FY25 营收 $3,326M（占 82.3%），Q2 2026 首破单季 $10 亿，是集团绝对现金奶牛。'},
+  {id:'r2',  source:'croslite_moat',      target:'crocs_core_brand',  type:'核心印钞', label:'铸就 63%+ 顶级毛利',      detail:'专有 Croslite 闭孔树脂与一体注塑工艺大幅压低制造成本，赋予主品牌 63.1% 调后毛利率。'},
+  {id:'r3',  source:'classic_echo',       target:'crocs_core_brand',  type:'核心印钞', label:'75% 洞洞鞋基本盘',        detail:'Classic 与 Echo（2026 Echo 2.0）等 6 大系列构成主品牌约 75% 销售额，持续破圈男女客群。'},
+  {id:'r4',  source:'sandals_500m',       target:'crocs_core_brand',  type:'核心印钞', label:'$5 亿凉鞋第二曲线',       detail:'切入 $30B+ 全球凉鞋市场，2026 年迈向 $5 亿营收规模，拓展女性高频换新需求。'},
+  {id:'r5',  source:'jibbitz_collabs',    target:'classic_echo',      type:'核心印钞', label:'13 孔鞋花刀片复购',       detail:'高毛利 Jibbitz 配件叠加数百场潮流联名，将洞洞鞋打造成高复购社交货币。'},
+  {id:'r6',  source:'cost_savings',       target:'crox_inc',          type:'核心印钞', label:'$150M 降本保营利率',      detail:'2025 年 $50M 叠加 2026 年新增 $100M 成本节约，支撑 FY26 调后营利率突破 22.5%。'},
+  {id:'r7',  source:'heydude_core',       target:'crox_inc',          type:'品牌反转', label:'Q3 重回 +6.1% 正增长',    detail:'HEYDUDE 在 Q3 2026 营收达 $170M（+6.1%），Q4 指引提速至 +10%–12%，从拖累转为增量。'},
+  {id:'r8',  source:'wally_wendy',        target:'heydude_core',      type:'品牌反转', label:'核心一脚蹬正价修复',      detail:'聚焦 Wally 与 Wendy 迭代新品，男性购买意愿回升，品牌知名度半年大涨 9pcts 至 39%。'},
+  {id:'r9',  source:'hd_tiktok_dtc',      target:'heydude_core',      type:'品牌反转', label:'TikTok #2 社交破圈',      detail:'登顶美国 TikTok Shop 鞋类第 2 名，联合 Sydney Sweeney 与 Jelly Roll 拉动直营奥莱与线上转化。'},
+  {id:'r10', source:'hd_impairment_reset',target:'heydude_core',      type:'品牌反转', label:'$737M 减值彻底出清',      detail:'2025 Q2 一次性非现金减值并清退灰市分销，为 2026 下半年批发 +14% 强劲反弹扫清障碍。'},
+  {id:'r11', source:'china_india_intl',   target:'crocs_core_brand',  type:'全球扩张', label:'中国/印度双位数引擎',     detail:'中国跃居第二大市场且维持双位数高增，印度同步高速放量，领跑全球六大 Tier 1 市场。'},
+  {id:'r12', source:'eu_japan_tier1',     target:'crocs_core_brand',  type:'全球扩张', label:'海外占比飙至 49.7%',      detail:'Q3 2026 主品牌国际营收 $434M（+11.8%），西欧与日本强势扩张，海外即将超越北美。'},
+  {id:'r13', source:'dtc_digital',        target:'crocs_core_brand',  type:'全球扩张', label:'DTC $510M (+8.2%)',       detail:'主品牌直营渠道占比过半且 Q3 提速至 +8.2%，北美主动控折显著抬升毛利质量。'},
+  {id:'r14', source:'wholesale_partners', target:'heydude_core',      type:'全球扩张', label:'北美批发反弹 +14.0%',     detail:'头部零售商（Foot Locker/Dick’s 等）重启健康补库，推动 HEYDUDE Q3 批发大增 14%。'},
+  {id:'r15', source:'vietnam_indo_mfg',   target:'croslite_moat',     type:'供应关税', label:'100% 轻资产多元代工',     detail:'越南、印尼、中国、印度合约制造仅需 $70M–$80M 年资本开支，赋予公司极高现金转化率。'},
+  {id:'r16', source:'ieepa_tariffs',      target:'crox_inc',          type:'供应关税', label:'$64.1M 退税推高毛利',     detail:'Q3 2026 确认 $64.1M IEEPA 关税退税推动 GAAP 毛利率冲至 66.2%，调后毛利率达 60.3%。'},
+  {id:'r17', source:'inventory_turns',    target:'vietnam_indo_mfg',  type:'供应关税', label:'$413M 健康库存 4x+',      detail:'常青爆款结构叠加敏捷补单，将年化库存周转稳控在 4x 以上，为 Q4 旺季精准备货。'},
+  {id:'r18', source:'crox_inc',           target:'buyback_engine',    type:'回购资本', label:'自由现金流全速回购',      detail:'FY25 回购 $577M（650 万股），2026 Q3 再购 $250M，期末坐拥 ~$1.7B 剩余回购弹药。'},
+  {id:'r19', source:'crox_inc',           target:'debt_leverage',     type:'回购资本', label:'净杠杆稳居 1.0–1.5x',     detail:'总借款降至 $1.29B，彻底消化 HEYDUDE 收购债务压力，全面解锁激进股票回购空间。'},
+  {id:'r20', source:'buyback_engine',     target:'deckers_birk_peers',type:'回购资本', label:'低估值高回购重估',        detail:'相比 DECK/BIRK，CROX 以同样 60%+ 毛利叠加巨额股本注销，驱动 EPS 增速大幅领跑营收。'},
+  {id:'r21', source:'deckers_birk_peers', target:'sandals_500m',      type:'回购资本', label:'$280B 舒适鞋赛道对决',    detail:'与 UGG、Birkenstock 同享全球舒适休闲化浪潮，通过高性价比与联名文化抢占年轻份额。'},
+  {id:'r22', source:'andrew_rees',        target:'crox_inc',          type:'高管治理', label:'CEO 十年复兴总舵手',      detail:'Andrew Rees 2017 年执掌以来主导全球化转型与 2026 年连续三次业绩指引上调。'},
+  {id:'r23', source:'patraic_reagan',     target:'cost_savings',      type:'高管治理', label:'前 Nike/SharkNinja CFO',  detail:'2025 年 9 月履新的 CFO Patraic Reagan 强力落地 $100M 降本与 $1.5B 新增回购授权。'},
+  {id:'r24', source:'patraic_reagan',     target:'buyback_engine',    type:'高管治理', label:'资本配置与预期管理',      detail:'把控 1.0–1.5x 杠杆纪律，推动 Q3 26 单季 $250M 精准回购并提升华尔街透明度。'},
+  {id:'r25', source:'anne_mehlman',       target:'crocs_core_brand',  type:'高管治理', label:'带领主品牌首破 $1B',      detail:'前 CFO Anne Mehlman 掌舵 Crocs 主品牌，实现 Q2 单季破十亿与 63%+ 毛利护航。'},
+  {id:'r26', source:'rupert_campbell',    target:'heydude_core',      type:'高管治理', label:'前 Adidas 高管扭转战局',  detail:'2025 年 11 月空降总裁 Rupert Campbell 重塑北美渠道，不到一年即让 HEYDUDE 重回增长。'},
+  {id:'r27', source:'terence_steven',     target:'jibbitz_collabs',   type:'高管治理', label:'Stanley 推手×鞋履教父',   detail:'CBO Terence Reilly 联手前 Yeezy 设计师 Steven Smith，双轮驱动病毒营销与鞋型突破。'},
+  {id:'r28', source:'terence_steven',     target:'hd_tiktok_dtc',     type:'高管治理', label:'引爆 HEYDUDE 社交声量',   detail:'复制 Crocs 与 Stanley 破圈打法，打造 TikTok Shop #2 与全美 39% 品牌知名度。'}
+];
+
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => c.ticker ? `${c.ticker} (${c.exchange})` : '';
+const companyGroups = c => {
+  const ids = new Set([c.groupId]);
+  for (const t of c.topics) {
+    const g = TOPICS[t]?.group;
+    if (g) ids.add(g);
+  }
+  return [...ids].map(id => groupById.get(id)).filter(Boolean);
+};
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const PRIORITY = COMPANIES.map(c => c.id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+
+class CrocsDualBrandScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.22, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.50;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧卡洛驰生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧卡洛驰生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x080a10);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xeef6ff, 1.00);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x38bdf8, 0.58);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xa855f7, 0.36);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildCrosliteCore();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x080a10 : 0xebf0f7);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.74 : 0.86;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x101521 : 0xd9e2ee);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x1f293b : 0xbfd0e3);
+    if (this.frameMat) this.frameMat.color.setHex(isDark ? 0x334155 : 0x64748b);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.32,
+      metalness: opts.metalness ?? 0.52,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 32), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.28, metalness: 0.30, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.058, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildCrosliteCore() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with Crocs Electric Lime Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x101521, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x1f293b, {roughness: 0.9});
+    this.frameMat = this.mat(0x334155, {roughness: 0.34, metalness: 0.72});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.18, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x84cc16, transparent: true, opacity: 0.62})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    // Subtle floating display pedestal shadow disc
+    const shadowDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.75, 1.88, 0.05, 48),
+      this.mat(0x0b1220, {roughness: 0.75, metalness: 0.20, transparent: true, opacity: 0.78})
+    );
+    shadowDisc.position.set(0, 0.04, 0);
+    baseGroup.add(shadowDisc);
+
+    // Crocs Classic Clog Root (positioned in hero 3/4 view)
+    const shoeRoot = new THREE.Group();
+    shoeRoot.position.set(0.0, 1.28, 0.0);
+    shoeRoot.rotation.y = -0.32;
+    shoeRoot.rotation.z = 0.04;
+    root.add(shoeRoot);
+
+    // Signature Croslite™ Foam Materials (matte-satin closed-cell resin feel)
+    const clogMainMat = this.mat(0x84cc16, {roughness: 0.42, metalness: 0.08, emissive: 0x2a4a06, emissiveIntensity: 0.24, doubleSide: true});
+    const clogSoleMat = this.mat(0x65a30d, {roughness: 0.48, metalness: 0.06, emissive: 0x1a3305, emissiveIntensity: 0.18});
+    const clogTrimMat = this.mat(0xbef264, {roughness: 0.34, metalness: 0.10, emissive: 0x4d7c0f, emissiveIntensity: 0.28});
+    const stripeMat   = this.mat(0xf8fafc, {roughness: 0.28, metalness: 0.12, emissive: 0xe2e8f0, emissiveIntensity: 0.16});
+    const strapMat    = this.mat(0x4d7c0f, {roughness: 0.40, metalness: 0.10, emissive: 0x1a2e05, emissiveIntensity: 0.22});
+    const footbedMat  = this.mat(0x365314, {roughness: 0.62, metalness: 0.05});
+    const holeDarkMat = this.mat(0x090f1a, {roughness: 0.90, metalness: 0.05});
+    const rivetDarkMat= this.mat(0x111827, {roughness: 0.32, metalness: 0.35});
+    const rivetLimeMat= this.mat(0xa3e635, {roughness: 0.25, metalness: 0.20, emissive: 0x65a30d, emissiveIntensity: 0.45});
+    const plugMat     = this.mat(0x1e293b, {roughness: 0.50, metalness: 0.20});
+
+    // Parametric Crocs Classic Clog Footprint: u in [-1 (heel), +1 (toe)]
+    const HALF_LEN = 1.78;
+    const halfWidth = (u) => {
+      const uc = Math.max(-0.999, Math.min(0.999, u));
+      const env = uc >= 0
+        ? Math.pow(Math.max(0, 1 - Math.pow(uc, 2.75)), 0.44)
+        : Math.pow(Math.max(0, 1 - Math.pow(-uc, 2.35)), 0.46);
+      const profile = 0.72 + 0.14 * Math.tanh(uc * 2.1) - 0.065 * Math.exp(-Math.pow((uc + 0.24) / 0.26, 2));
+      return profile * env;
+    };
+    const soleLift = (u) => {
+      // Gentle ergonomic toe spring at +u and slight heel rocker at -u
+      const toeSpring = u > 0.55 ? 0.16 * Math.pow((u - 0.55) / 0.45, 2) : 0;
+      const heelCurve = u < -0.70 ? 0.06 * Math.pow((-0.70 - u) / 0.30, 2) : 0;
+      return toeSpring + heelCurve;
+    };
+
+    // 2. LAYER 1 (Sole & Footbed): Chunky Molded Croslite™ Outsole + Midsole Stripe + Circulation Nubs
+    const soleGroup = new THREE.Group();
+    shoeRoot.add(soleGroup);
+    this.explodeLayers.push({group: soleGroup, dy: -0.46, dz: 0});
+
+    const makeFootprintShape = (scaleX = 1, scaleZ = 1) => {
+      const sh = new THREE.Shape();
+      const N = 64;
+      for (let i = 0; i <= N; i++) {
+        const ang = (i / N) * Math.PI * 2;
+        const u = Math.cos(ang);
+        const sgn = Math.sin(ang);
+        const x = u * HALF_LEN * scaleX;
+        const z = halfWidth(u) * Math.sin(ang) * scaleZ;
+        // Exact smooth perimeter: use parametric u from cos(ang) and width from sin(ang)
+        const px = u * HALF_LEN * scaleX;
+        const py = (sgn >= 0 ? 1 : -1) * halfWidth(u) * Math.pow(Math.abs(sgn), 0.72) * scaleZ;
+        if (i === 0) sh.moveTo(px, py);
+        else sh.lineTo(px, py);
+      }
+      sh.closePath();
+      return sh;
+    };
+
+    // Main chunky sole extrusion
+    const soleGeo = new THREE.ExtrudeGeometry(makeFootprintShape(1.0, 1.0), {
+      depth: 0.28,
+      bevelEnabled: true,
+      bevelThickness: 0.11,
+      bevelSize: 0.08,
+      bevelSegments: 6,
+      curveSegments: 32
+    });
+    soleGeo.rotateX(Math.PI / 2);
+    const soleMesh = new THREE.Mesh(soleGeo, clogSoleMat);
+    soleMesh.position.set(0, 0.36, 0);
+    soleGroup.add(soleMesh);
+
+    // Crisp Crocband-style white racing stripe wrapping the midsole
+    const stripeGeo = new THREE.ExtrudeGeometry(makeFootprintShape(1.025, 1.025), {
+      depth: 0.075,
+      bevelEnabled: true,
+      bevelThickness: 0.018,
+      bevelSize: 0.015,
+      bevelSegments: 3
+    });
+    stripeGeo.rotateX(Math.PI / 2);
+    const stripeMesh = new THREE.Mesh(stripeGeo, stripeMat);
+    stripeMesh.position.set(0, 0.27, 0);
+    soleGroup.add(stripeMesh);
+
+    // Inner textured dark-lime footbed with iconic Crocs circulation nubs
+    const bedGeo = new THREE.ExtrudeGeometry(makeFootprintShape(0.88, 0.86), {
+      depth: 0.05,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.02,
+      bevelSegments: 3
+    });
+    bedGeo.rotateX(Math.PI / 2);
+    const bedMesh = new THREE.Mesh(bedGeo, footbedMat);
+    bedMesh.position.set(0, 0.47, 0);
+    soleGroup.add(bedMesh);
+
+    // Circulation nubs visible inside the open heel footbed
+    const nubGeo = new THREE.SphereGeometry(0.026, 8, 6);
+    for (let u = -0.82; u <= -0.20; u += 0.13) {
+      const hw = halfWidth(u) * 0.68;
+      for (let z = -hw; z <= hw + 0.01; z += 0.14) {
+        const nub = new THREE.Mesh(nubGeo, clogMainMat);
+        nub.position.set(u * HALF_LEN, 0.475, z);
+        nub.scale.set(1, 0.45, 1);
+        soleGroup.add(nub);
+      }
+    }
+
+    // 3. LAYER 2 (Upper Shell): Sculpted Domed Croslite™ Vamp + Heel Cup Collar + 13 Top Holes + Side Vents
+    const upperGroup = new THREE.Group();
+    shoeRoot.add(upperGroup);
+    this.explodeLayers.push({group: upperGroup, dy: 0.14, dz: 0});
+
+    // Parametric surface for the iconic rounded Crocs vamp dome (u in [-0.26, 0.995], phi in [0, PI])
+    const U_COLLAR = -0.26;
+    const vampSurface = (u, phi) => {
+      const t = Math.max(0, Math.min(1, (u - U_COLLAR) / (1.0 - U_COLLAR)));
+      const hw = halfWidth(u) * 1.03;
+      const x = u * HALF_LEN;
+      const z = hw * Math.cos(phi);
+      // Tall rounded instep at collar tapering smoothly into classic bulbous Crocs toe box
+      const peakH = 0.98 * Math.pow(Math.max(0, 1 - Math.pow(t, 2.55)), 0.46) + 0.06 * Math.sin(t * Math.PI);
+      const arch = Math.pow(Math.max(0, Math.sin(phi)), 0.68);
+      const y = 0.40 + soleLift(u) * 0.5 + peakH * arch;
+      return new THREE.Vector3(x, y, z);
+    };
+
+    const vampNormal = (u, phi) => {
+      const du = 0.012, dp = 0.025;
+      const p0 = vampSurface(u, phi);
+      const pu = vampSurface(Math.min(0.995, u + du), phi).sub(p0);
+      const pp = vampSurface(u, Math.min(Math.PI - 0.01, phi + dp)).sub(p0);
+      const n = new THREE.Vector3().crossVectors(pp, pu).normalize();
+      if (n.y < -0.15) n.negate();
+      return n;
+    };
+
+    // Build smooth BufferGeometry for the sculpted vamp dome
+    const segU = 36, segP = 32;
+    const positions = [];
+    const indices = [];
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = U_COLLAR + (iu / segU) * (0.992 - U_COLLAR);
+      for (let ip = 0; ip <= segP; ip++) {
+        const phi = (ip / segP) * Math.PI;
+        const p = vampSurface(u, phi);
+        positions.push(p.x, p.y, p.z);
+      }
+    }
+    for (let iu = 0; iu < segU; iu++) {
+      for (let ip = 0; ip < segP; ip++) {
+        const a = iu * (segP + 1) + ip;
+        const b = (iu + 1) * (segP + 1) + ip;
+        const c = (iu + 1) * (segP + 1) + (ip + 1);
+        const d = iu * (segP + 1) + (ip + 1);
+        indices.push(a, b, d, b, c, d);
+      }
+    }
+    const vampGeo = new THREE.BufferGeometry();
+    vampGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    vampGeo.setIndex(indices);
+    vampGeo.computeVertexNormals();
+    const vampMesh = new THREE.Mesh(vampGeo, clogMainMat);
+    upperGroup.add(vampMesh);
+    this.shellMeshes.push(vampMesh);
+
+    // Rolled Instep Collar Rim (thickened Croslite arch lip around opening)
+    const collarPts = [];
+    for (let ip = 0; ip <= 24; ip++) {
+      const phi = (ip / 24) * Math.PI;
+      collarPts.push(vampSurface(U_COLLAR, phi));
+    }
+    const collarCurve = new THREE.CatmullRomCurve3(collarPts);
+    const collarMesh = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 32, 0.055, 10, false), clogTrimMat);
+    upperGroup.add(collarMesh);
+
+    // Low Molded Heel Cup Rim wrapping the open back heel (u from -0.26 around -1.0 to -0.26)
+    const heelWallPts = [];
+    for (let i = 0; i <= 28; i++) {
+      const ang = Math.PI * 0.42 + (i / 28) * Math.PI * 1.16; // wraps around back (-X)
+      const u = Math.max(-0.985, Math.min(U_COLLAR, Math.cos(ang)));
+      const sgn = Math.sin(ang);
+      const x = u * HALF_LEN;
+      const z = (sgn >= 0 ? 1 : -1) * halfWidth(u) * Math.pow(Math.abs(sgn), 0.72) * 1.01;
+      const y = 0.56 + 0.06 * Math.max(0, (u + 0.65));
+      heelWallPts.push(new THREE.Vector3(x, y, z));
+    }
+    const heelRimCurve = new THREE.CatmullRomCurve3(heelWallPts);
+    const heelRim = new THREE.Mesh(new THREE.TubeGeometry(heelRimCurve, 32, 0.078, 10, false), clogMainMat);
+    upperGroup.add(heelRim);
+
+    // Iconic 13 Classic Clog Ventilation Holes on Top Dome (exact surface-aligned!)
+    const holeLayout = [
+      // Front row (3 holes near toe)
+      {u: 0.68, phi: 1.15}, {u: 0.72, phi: 1.57}, {u: 0.68, phi: 1.99},
+      // Middle-front row (4 holes)
+      {u: 0.44, phi: 0.96}, {u: 0.46, phi: 1.36}, {u: 0.46, phi: 1.78}, {u: 0.44, phi: 2.18},
+      // Middle-back row (4 holes)
+      {u: 0.18, phi: 0.94}, {u: 0.20, phi: 1.36}, {u: 0.20, phi: 1.78}, {u: 0.18, phi: 2.20},
+      // Top instep row (2 holes)
+      {u: -0.05, phi: 1.24}, {u: -0.05, phi: 1.90}
+    ];
+    const upVec = new THREE.Vector3(0, 1, 0);
+    const holeMeta = [];
+    holeLayout.forEach((h) => {
+      const pos = vampSurface(h.u, h.phi);
+      const norm = vampNormal(h.u, h.phi);
+      const q = new THREE.Quaternion().setFromUnitVectors(upVec, norm);
+      holeMeta.push({pos, norm, q});
+
+      const hg = new THREE.Group();
+      hg.position.copy(pos).addScaledVector(norm, 0.006);
+      hg.quaternion.copy(q);
+
+      // Dark recessed hole interior
+      const darkHole = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.032, 20), holeDarkMat);
+      hg.add(darkHole);
+      // Molded bright-lime hole bezel ring
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.017, 8, 22), clogTrimMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.012;
+      hg.add(rim);
+      upperGroup.add(hg);
+    });
+
+    // Side Ventilation Ports (iconic rounded rectangular ports along left & right lower toe sidewalls)
+    const sideUs = [0.06, 0.26, 0.46, 0.66, 0.84];
+    sideUs.forEach((su) => {
+      [0.24, Math.PI - 0.24].forEach((sphi) => {
+        const pos = vampSurface(su, sphi);
+        const norm = vampNormal(su, sphi);
+        const sg = new THREE.Group();
+        sg.position.copy(pos).addScaledVector(norm, 0.010);
+        sg.quaternion.setFromUnitVectors(upVec, norm);
+        const vent = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.032, 0.064), holeDarkMat);
+        sg.add(vent);
+        upperGroup.add(sg);
+      });
+    });
+
+    // 4. LAYER 3 (Pivoting Heel Strap & Crocs Rivet Buttons)
+    const strapGroup = new THREE.Group();
+    shoeRoot.add(strapGroup);
+    this.explodeLayers.push({group: strapGroup, dy: 0.36, dz: -0.45});
+
+    const rivetLeft  = new THREE.Vector3(-0.42, 0.72,  halfWidth(-0.24) * 1.07);
+    const rivetRight = new THREE.Vector3(-0.42, 0.72, -halfWidth(-0.24) * 1.07);
+
+    // Classic Heel Strap curved around back in "Sport / Turbo Mode"
+    const strapPts = [
+      rivetLeft.clone(),
+      new THREE.Vector3(-1.12, 0.94,  0.66),
+      new THREE.Vector3(-1.74, 1.04,  0.34),
+      new THREE.Vector3(-1.90, 1.06,  0.00),
+      new THREE.Vector3(-1.74, 1.04, -0.34),
+      new THREE.Vector3(-1.12, 0.94, -0.66),
+      rivetRight.clone()
+    ];
+    const strapCurve = new THREE.CatmullRomCurve3(strapPts);
+    const strapTube = new THREE.Mesh(new THREE.TubeGeometry(strapCurve, 44, 0.092, 10, false), strapMat);
+    strapTube.scale.set(1.0, 1.18, 1.0);
+    strapGroup.add(strapTube);
+
+    // Highlight accent ridge along the heel strap
+    const strapTrim = new THREE.Mesh(new THREE.TubeGeometry(strapCurve, 44, 0.026, 8, false), clogTrimMat);
+    strapTrim.position.set(-0.04, 0.18, 0);
+    strapGroup.add(strapTrim);
+
+    // Iconic Side Crocs Rivet Buttons (Left & Right)
+    [rivetLeft, rivetRight].forEach((rp, idx) => {
+      const rg = new THREE.Group();
+      rg.position.copy(rp);
+      rg.rotation.x = Math.PI / 2;
+      const outerRivet = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.065, 24), rivetDarkMat);
+      const innerBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.076, 24), rivetLimeMat);
+      rg.add(outerRivet, innerBadge);
+      strapGroup.add(rg);
+    });
+
+    // 5. LAYER 4 (Colorful 3D Jibbitz™ Charms plugged into 8 of the 13 holes!)
+    const jibbitzGroup = new THREE.Group();
+    shoeRoot.add(jibbitzGroup);
+    this.explodeLayers.push({group: jibbitzGroup, dy: 0.78, dz: 0});
+
+    // Helper: create extruded 2D shape charm
+    const makeExtrudedCharm = (shape, colorHex, emissiveHex, scale = 1.0, depth = 0.055) => {
+      const g = new THREE.Group();
+      // Jibbitz snap-in black backing stem
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.062, 0.06, 14), plugMat);
+      stem.position.y = 0.02;
+      g.add(stem);
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.018,
+        bevelSize: 0.014,
+        bevelSegments: 3
+      });
+      geo.center();
+      geo.rotateX(-Math.PI / 2);
+      const mat = this.mat(colorHex, {roughness: 0.24, metalness: 0.18, emissive: emissiveHex, emissiveIntensity: 0.42});
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.scale.setScalar(scale);
+      mesh.position.y = 0.088;
+      g.add(mesh);
+      return g;
+    };
+
+    // Charm 1: Golden 5-Point Star
+    const starShape = new THREE.Shape();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 0.18 : 0.078;
+      const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+      if (i === 0) starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    starShape.closePath();
+
+    // Charm 2: Coral-Pink 3D Heart
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0, -0.14);
+    heartShape.bezierCurveTo(0.16, -0.02, 0.20, 0.14, 0.09, 0.17);
+    heartShape.bezierCurveTo(0.03, 0.19, 0.0, 0.12, 0, 0.09);
+    heartShape.bezierCurveTo(0.0, 0.12, -0.03, 0.19, -0.09, 0.17);
+    heartShape.bezierCurveTo(-0.20, 0.14, -0.16, -0.02, 0, -0.14);
+
+    // Charm 3: Electric Cyan Lightning Bolt
+    const boltShape = new THREE.Shape();
+    boltShape.moveTo(0.02, 0.18);
+    boltShape.lineTo(-0.11, -0.01);
+    boltShape.lineTo(-0.01, -0.01);
+    boltShape.lineTo(-0.05, -0.18);
+    boltShape.lineTo(0.11, 0.02);
+    boltShape.lineTo(0.01, 0.02);
+    boltShape.closePath();
+
+    // Charm 4: Royal Purple Crown
+    const crownShape = new THREE.Shape();
+    crownShape.moveTo(-0.15, -0.11);
+    crownShape.lineTo(0.15, -0.11);
+    crownShape.lineTo(0.17, 0.11);
+    crownShape.lineTo(0.07, 0.02);
+    crownShape.lineTo(0.0, 0.15);
+    crownShape.lineTo(-0.07, 0.02);
+    crownShape.lineTo(-0.17, 0.11);
+    crownShape.closePath();
+
+    // Charm 5: Sunny Yellow Smiley Disc
+    const makeSmileyCharm = () => {
+      const g = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.062, 0.06, 14), plugMat);
+      stem.position.y = 0.02;
+      g.add(stem);
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.155, 0.155, 0.062, 24),
+        this.mat(0xf59e0b, {roughness: 0.22, metalness: 0.14, emissive: 0xd97706, emissiveIntensity: 0.45})
+      );
+      disc.position.y = 0.085;
+      g.add(disc);
+      const eyeMat = this.mat(0x0f172a, {roughness: 0.4});
+      [-0.052, 0.052].forEach((ex) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), eyeMat);
+        eye.position.set(ex, 0.118, -0.036);
+        g.add(eye);
+      });
+      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.012, 8, 16, Math.PI), eyeMat);
+      smile.rotation.x = Math.PI / 2;
+      smile.position.set(0, 0.116, 0.015);
+      g.add(smile);
+      return g;
+    };
+
+    // Charm 6: Sky Blue 5-Petal Daisy Flower
+    const makeDaisyCharm = () => {
+      const g = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.062, 0.06, 14), plugMat);
+      stem.position.y = 0.02;
+      g.add(stem);
+      const petalMat = this.mat(0x38bdf8, {roughness: 0.25, metalness: 0.12, emissive: 0x0284c7, emissiveIntensity: 0.42});
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), petalMat);
+        p.scale.set(1.0, 0.55, 1.0);
+        p.position.set(Math.cos(a) * 0.095, 0.088, Math.sin(a) * 0.095);
+        g.add(p);
+      }
+      const center = new THREE.Mesh(
+        new THREE.SphereGeometry(0.062, 12, 10),
+        this.mat(0xfacc15, {roughness: 0.22, metalness: 0.15, emissive: 0xca8a04, emissiveIntensity: 0.48})
+      );
+      center.scale.set(1.0, 0.62, 1.0);
+      center.position.y = 0.098;
+      g.add(center);
+      return g;
+    };
+
+    // Charm 7: Faceted Emerald Diamond Gem
+    const makeGemCharm = () => {
+      const g = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.062, 0.06, 14), plugMat);
+      stem.position.y = 0.02;
+      g.add(stem);
+      const gem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.145, 0),
+        this.mat(0x22c55e, {roughness: 0.14, metalness: 0.45, emissive: 0x16a34a, emissiveIntensity: 0.55})
+      );
+      gem.scale.set(1.0, 0.65, 1.0);
+      gem.position.y = 0.105;
+      g.add(gem);
+      return g;
+    };
+
+    // Charm 8: Pearl-White & Lime Sport Medallion
+    const makeBadgeCharm = () => {
+      const g = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.062, 0.06, 14), plugMat);
+      stem.position.y = 0.02;
+      g.add(stem);
+      const ring = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.145, 0.145, 0.056, 24),
+        this.mat(0xf8fafc, {roughness: 0.22, metalness: 0.22, emissive: 0xcbd5e1, emissiveIntensity: 0.25})
+      );
+      ring.position.y = 0.084;
+      g.add(ring);
+      const core = new THREE.Mesh(
+        new THREE.TorusGeometry(0.085, 0.022, 8, 22),
+        this.mat(0x84cc16, {roughness: 0.22, metalness: 0.25, emissive: 0x65a30d, emissiveIntensity: 0.55})
+      );
+      core.rotation.x = Math.PI / 2;
+      core.position.y = 0.114;
+      g.add(core);
+      return g;
+    };
+
+    // Mount 8 distinct Jibbitz charms into 8 of the 13 holes (leaving 5 iconic holes open!)
+    const charmPlacements = [
+      {idx: 0,  mesh: makeExtrudedCharm(starShape,  0xfacc15, 0xca8a04, 0.96)},
+      {idx: 2,  mesh: makeDaisyCharm()},
+      {idx: 3,  mesh: makeSmileyCharm()},
+      {idx: 5,  mesh: makeExtrudedCharm(boltShape,  0x06b6d4, 0x0891b2, 1.05)},
+      {idx: 6,  mesh: makeExtrudedCharm(heartShape, 0xf43f5e, 0xe11d48, 0.96)},
+      {idx: 7,  mesh: makeGemCharm()},
+      {idx: 9,  mesh: makeExtrudedCharm(crownShape, 0xa855f7, 0x9333ea, 0.96)},
+      {idx: 11, mesh: makeBadgeCharm()}
+    ];
+    charmPlacements.forEach(({idx, mesh}) => {
+      const hm = holeMeta[idx];
+      if (!hm) return;
+      const wrapper = new THREE.Group();
+      wrapper.position.copy(hm.pos).addScaledVector(hm.norm, 0.015);
+      wrapper.quaternion.copy(hm.q);
+      mesh.scale.setScalar(1.14);
+      wrapper.add(mesh);
+      jibbitzGroup.add(wrapper);
+    });
+
+    // 6. Dual Brand-to-Cashflow Orbital Rings & Live Energy Pulses around the Clog
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.38, 0.016, 10, 72),
+      new THREE.MeshBasicMaterial({color: 0x84cc16, transparent: true, opacity: 0.48})
+    );
+    halo1.position.set(0, 1.88, 0);
+    halo1.rotation.x = Math.PI / 2.22;
+    halo1.rotation.y = 0.18;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.12, 0.014, 10, 72),
+      new THREE.MeshBasicMaterial({color: 0xa855f7, transparent: true, opacity: 0.36})
+    );
+    halo2.position.set(0, 1.76, 0);
+    halo2.rotation.x = Math.PI / 1.84;
+    halo2.rotation.y = -0.22;
+    flowGroup.add(halo2);
+
+    const orbitPts = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      orbitPts.push([Math.cos(a) * 2.24, 1.82 + Math.sin(a * 2) * 0.24, Math.sin(a) * 1.62]);
+    }
+    const brandLoop = this.addTube(flowGroup, orbitPts, 0.015, 0x84cc16, 0.56);
+    this.addPulse(flowGroup, brandLoop.curve, 0x84cc16, 0.062, 0.28, 0.00);
+    this.addPulse(flowGroup, brandLoop.curve, 0xf59e0b, 0.056, 0.28, 0.33);
+    this.addPulse(flowGroup, brandLoop.curve, 0xa855f7, 0.056, 0.28, 0.66);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.22, 0.0);
+    this.desiredTheta = 0.50;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.45, ay, az);
+    const presets = {
+      crox_core:      {theta: 0.32, phi: 1.12, zoom: 1.38},
+      crocs_brand:    {theta: -0.34, phi: 1.15, zoom: 1.54},
+      heydude_brand:  {theta: 0.36, phi: 1.14, zoom: 1.52},
+      intl_channels:  {theta: 0.48, phi: 1.08, zoom: 1.44},
+      supply_tariffs: {theta: 2.66, phi: 1.12, zoom: 1.50},
+      capital_peers:  {theta: 2.86, phi: 1.10, zoom: 1.46},
+      leadership:     {theta: 0.28, phi: 1.04, zoom: 1.48}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['us_consumer','commercial','intl_network'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.y = this.explode * (item.dy || 0);
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.opacity > 0.82 ? 0.85 : 0.80;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.88);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="卡洛驰全球双品牌休闲鞋与社交电商生态关系图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 82}" y="${y - 20}" width="164" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#84CC16';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#84CC16';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('crox_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#84CC16';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '核心印钞') return r.source === cid ? '核心印钞 →' : '← 利润引擎';
+    if (r.type === '品牌反转') return r.source === cid ? '反转催化 →' : '← 重回增长';
+    if (r.type === '全球扩张') return r.source === cid ? '全球放量 →' : '← 渠道引擎';
+    if (r.type === '供应关税') return r.source === cid ? '制造/关税 →' : '← 成本护城河';
+    if (r.type === '回购资本') return r.source === cid ? '资本复利 →' : '← 股东回报';
+    return '高管与治理';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 生态与业务连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'crocs_brand',    matches:['crocs_brand','crox_core'],       label:'第 1/4 步 · Crocs 主品牌印钞核心', desc:'Q2 首破单季 $1B · 毛利 63%+ · 凉鞋迈向 $5 亿'},
+  {gid:'heydude_brand',  matches:['heydude_brand'],                 label:'第 2/4 步 · HEYDUDE 反转重回增长', desc:'Q3 +6.1% · 批发 +14% · Q4 指引 +10%–12%'},
+  {gid:'intl_channels',  matches:['intl_channels','supply_tariffs'],label:'第 3/4 步 · 海外逼近 50% 与关税突围', desc:'中国/印度双位数 · IEEPA 退税 $64.1M · CapEx $75M'},
+  {gid:'capital_peers',  matches:['capital_peers','leadership'],    label:'第 4/4 步 · $1.7B 回购与全明星高管', desc:'FY26 EPS 指引 $14.45–$14.65 · Nike/Adidas 梦之队'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '卡洛驰生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function openScorecardModal() {
+  showDialog(`<article class="profile">
+    <div class="eyebrow">CROCS, INC. (NASDAQ: CROX) · FY2025, Q3 2026 &amp; RAISED FY2026 SCORECARD</div>
+    <h1>卡洛驰 (CROX) 双品牌盈利与现金流财务计分卡</h1>
+    <p>2026 年 10 月 29 日发布的 Q3 2026 财报实现年内连续第三次业绩指引上调：Crocs 主品牌稳健扩张（国际 +11.8%、DTC +8.2%），HEYDUDE 历史性重回 +6.1% 正增长，叠加 $64.1M IEEPA 关税退税与 $1.7B 剩余回购弹药，EPS 复利引擎全速运转。</p>
+    <table>
+      <thead>
+        <tr><th>核心财务维度</th><th>FY2025 经审计</th><th>Q3 2026 实绩</th><th>FY2026E 指引 (3 连升)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>集团合并营收</td><td>$4,041M (-1.5%)</td><td>$1,043M (+4.6%)</td><td>同比约 +3% (Q4 +7%–9%)</td></tr>
+        <tr><td>Crocs 主品牌营收</td><td>$3,326M (+1.5% · 82.3%)</td><td>$873M (+4.4%)</td><td>同比约 +4% (Q4 +6%–8%)</td></tr>
+        <tr><td>Crocs 国际 / 北美</td><td>国际 $1,616M (+11.9%)</td><td>国际 $434M (+11.8% · 49.7%)</td><td>中国/印度/西欧双位数领跑</td></tr>
+        <tr><td>HEYDUDE 品牌营收</td><td>$715M (-13.3% · 17.7%)</td><td>$170M (+6.1% · 批发 +14%)</td><td>全年约持平 (Q4 +10%–12%)</td></tr>
+        <tr><td>毛利率 (GAAP / Adj)</td><td>58.3% / 58.3% (-50bps)</td><td>66.2% / 60.3% (+180bps)</td><td>含 Q3 $64.1M IEEPA 退税</td></tr>
+        <tr><td>调后营业利润率</td><td>$901M · 22.3%</td><td>$232M · 22.3% (+150bps)</td><td>较 22.5% 温和扩张 (Q4 20.5%)</td></tr>
+        <tr><td>调后摊薄 EPS</td><td>$12.51 (-5.0%)</td><td>$3.69 (+26.4% · GAAP $4.52)</td><td>$14.45–$14.65 (Q4 $3.25–$3.45)</td></tr>
+        <tr><td>回购、债务与 CapEx</td><td>回购 $577M · 债 $1.23B</td><td>回购 $250M · 剩余 ~$1.7B</td><td>CapEx $70M–$80M · 杠杆 1–1.5x</td></tr>
+      </tbody>
+    </table>
+    <section>
+      <h2>2026–2027 核心催化与风险透视</h2>
+      <ul>
+        <li><strong>双品牌增长共振</strong>：Crocs 主品牌在 Q2 2026 史上首破单季 $10 亿且海外占比逼近 50%；HEYDUDE 在前 Adidas 北美总裁 Rupert Campbell 执掌下迎来批发 +14% 强势反转。</li>
+        <li><strong>超级回购复利</strong>：2026 年 7 月新增 $15 亿授权后剩余回购额度高达 ~$1.7B，配合 $150M 两年降本计划与极低 CapEx，每股盈利增速持续大幅跑赢营收。</li>
+        <li><strong>核心风险提示</strong>：北美大众消费景气度与 Crocs 北美短期微降（Q3 -2.1%）；全球贸易与美国关税政策反复风险；以及鞋服时尚潮流迭代对单一洞洞鞋大单品的周期考验。</li>
+      </ul>
+    </section>
+  </article>`);
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的业务与生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '60.3% 毛利印钞机：拆解 Crocs 全球化扩张、HEYDUDE 反转与 $1.7B 回购飞轮';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看 Crocs 国际、HEYDUDE 反转、$64M 关税退税、$1.7B 回购或全明星高管`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D 卡洛驰“Croslite 双品牌核心”中定位对应模块，并查看双品牌、国际市场与 2026 指标。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2025 &amp; Q3 2026 核心财报速览</div>
+      <h2>一图看懂 Crocs 双品牌帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">FY25 总营收 / FY26E</span><span class="kpi-val">$4.04<small>B</small></span><span class="kpi-sub">FY26 指引三连升 · +3%</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 营收 / EPS</span><span class="kpi-val">$1.04<small>B</small></span><span class="kpi-sub">+4.6% · Adj EPS $3.69</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 调后毛利率</span><span class="kpi-val">60.3<small>%</small></span><span class="kpi-sub">+180bps · GAAP 66.2%</span></div>
+        <div class="kpi-item"><span class="kpi-label">剩余回购 / 杠杆</span><span class="kpi-val">$1.7<small>B</small></span><span class="kpi-sub">Q3 购 $250M · 1.0–1.5x</span></div>
+      </div>
+      <button type="button" class="mix-card mix-card-link spotlight-card" data-scorecard="1" aria-label="打开卡洛驰 FY2025 与 Q3 2026 完整财务计分卡">
+        <div class="mix-header">
+          <strong>钱从哪来？FY25 营收结构</strong>
+          <span>合计 $4.04B<em class="mix-report-cue">计分卡 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:42.3%;background:#22C55E" title="Crocs 北美 42.3%"></div>
+          <div class="mix-seg" style="width:40.0%;background:#06B6D4" title="Crocs 国际 40.0%"></div>
+          <div class="mix-seg" style="width:9.4%;background:#F59E0B" title="HEYDUDE DTC 9.4%"></div>
+          <div class="mix-seg" style="width:8.3%;background:#A855F7" title="HEYDUDE 批发 8.3%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#22C55E"></i>Crocs 北美</span><span class="mix-legend-val">$1.71B (42%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#06B6D4"></i>Crocs 国际</span><span class="mix-legend-val">$1.62B (40%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>HD 直营</span><span class="mix-legend-val">$0.38B (9%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>HD 批发</span><span class="mix-legend-val">$0.34B (8%)</span></div>
+        </div>
+      </button>
+      <div class="detail-section-label">🧭 按顺序拆解 Crocs 帝国 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="crocs_brand" style="--p-color:#22C55E">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>Crocs 主品牌 · 印钞核心</strong><span>Q2 首破单季 $1B · 毛利 63%+ · 凉鞋迈向 $5 亿</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="heydude_brand" style="--p-color:#F59E0B">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>HEYDUDE 反转 · 重回增长</strong><span>Q3 +6.1% · 批发 +14% · Q4 指引 +10%–12%</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="intl_channels" style="--p-color:#06B6D4">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>全球化与关税 · 突围引擎</strong><span>海外占比 49.7% · 中印双位数 · 退税 $64.1M</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="capital_peers" style="--p-color:#A855F7">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>$1.7B 回购与全明星管理层</strong><span>EPS 指引 $14.45–$14.65 · Nike/Adidas 高管</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同板块与直接关联方' : topicId ? '该环节核心节点' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 CROX、DECK、BIRK）或关键词（如 Classic、HEYDUDE、凉鞋、中国、Rees）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与层级拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视卡体外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>现金流脉冲 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '卡体闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选双品牌引擎层级或生态热点，查看 Crocs 国际、HEYDUDE 反转、关税退税、$1.7B 回购与 2026 全明星高管';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '卡体闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属板块</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '卡洛驰核心品牌 / 全球渠道 / 执委会高管')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心财务指标</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在卡洛驰双品牌增长中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>核心产品、指标或职责</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>卡洛驰生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>商业逻辑与角色</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new CrocsDualBrandScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('crox_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+  if (e.target.closest('[data-scorecard]')) { openScorecardModal(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
