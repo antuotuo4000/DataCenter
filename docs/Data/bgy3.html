@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>碧桂园王总别墅 · 交互式 3D 装修模型</title>
+  <title>碧桂园王总欧式独栋别墅 · 3D 建筑与室内模型</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -110,10 +110,10 @@
       </button>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-sm font-semibold tracking-tight text-white">碧桂园王总别墅 · 3D 模型</h1>
+          <h1 class="text-sm font-semibold tracking-tight text-white">碧桂园欧式独栋别墅 · 3D</h1>
           <span class="hidden xl:inline-block text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-medium">3层 · 10空间 + 120㎡侧院</span>
         </div>
-        <p class="text-[11px] text-stone-400 hidden sm:block">现代极简 · 侘寂轻奢 · 设计师 杨钧（VR实景重构）</p>
+        <p class="text-[11px] text-stone-400 hidden sm:block">欧式石材立面 · 孟莎坡屋顶 · 室内10空间 + 120㎡花园</p>
       </div>
     </div>
 
@@ -167,6 +167,9 @@
       </button>
       <button id="btn-rotate" class="p-1.5 rounded-xl text-stone-300 hover:bg-white/10 transition" title="自动旋转">
         <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+      </button>
+      <button id="btn-export-json" class="p-1.5 rounded-xl text-stone-300 hover:bg-white/10 transition" title="导出结构化建筑场景 JSON（兼容 Pascal 层次结构）">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
       </button>
       <button id="btn-reset" class="p-1.5 rounded-xl text-stone-300 hover:bg-white/10 transition" title="重置全景视角">
         <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
@@ -486,9 +489,9 @@
 
     const OVERVIEW_META = {
       floor: '全屋',
-      title: '碧桂园王总别墅 · 现代极简独栋外观',
-      style: '现代极简 + 侘寂轻奢（悬挑平顶 · 玻璃幕墙 · 庭院水景）',
-      desc: '外观采用浅灰微水泥体块、三层通高毛石立面、悬挑平顶与玻璃露台，左侧紧邻一层门厅落地窗拓展了一座 120㎡（10m×12m）现代侘寂侧院，内含格栅凉亭卡座、篝火炉、镜面水景与阳光草坪。',
+      title: '碧桂园经典欧式独栋别墅 · 3D 精装全景',
+      style: '碧桂园法式/欧式石材外立面 + 现代侘寂轻奢室内精装',
+      desc: '外立面按碧桂园经典欧式独栋升级：暖米黄干挂莱姆石外墙、深色文化石基座、双层挑高罗马柱与三角山花门廊、红陶瓦孟莎坡屋顶配三座欧式老虎窗、花瓶柱石栏杆露台，以及左侧 120㎡ 欧式凉亭喷泉私家花园。',
       palette: ['#d2d0cb', '#3c3e42', '#8a867f', '#5c402d', '#d65d38', '#4d7280'],
       materials: '浅灰微水泥、深灰哑光石材、天然毛石、深胡桃木、水磨石',
       furniture: '悬浮壁炉、圆洞镂空墙、毛石茶区、L型玻璃浴缸房、太空夹层儿童房'
@@ -708,8 +711,8 @@
     // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x16191e);
-    scene.fog = new THREE.FogExp2(0x16191e, 0.011);
+    scene.background = new THREE.Color(0xdbe6f0);
+    scene.fog = new THREE.FogExp2(0xdbe6f0, 0.0085);
 
     const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -722,13 +725,13 @@
     container.appendChild(renderer.domElement);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xf6f3ee, 0.62);
+    const ambientLight = new THREE.AmbientLight(0xfffaf2, 0.72);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xdce8f8, 0x3a342e, 0.45);
+    const hemiLight = new THREE.HemisphereLight(0xeef6ff, 0x7c7264, 0.58);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff5e4, 0.92);
+    const sunLight = new THREE.DirectionalLight(0xfff6e5, 1.05);
     sunLight.position.set(14, 24, 16);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
@@ -806,7 +809,61 @@
       woodSoffit: new THREE.MeshStandardMaterial({ map: walnutTex, color: 0x8f6644, roughness: 0.65, metalness: 0.05 }),
       poolWater: new THREE.MeshPhysicalMaterial({ color: 0x2d6d7a, transparent: true, opacity: 0.78, roughness: 0.08, metalness: 0.15 }),
       lawnMat: new THREE.MeshStandardMaterial({ color: 0x3b5239, roughness: 0.94, metalness: 0.0 }),
-      pavingMat: new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.86, metalness: 0.04 }),
+      pavingMat: new THREE.MeshStandardMaterial({ color: 0x8e8679, roughness: 0.84, metalness: 0.03 }),
+      euroLimestone: (() => {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#e7dcc8'; ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 64) {
+          const offset = (y / 64) % 2 === 0 ? 0 : 64;
+          for (let x = -64; x < 512; x += 128) {
+            const d = (Math.random() - 0.5) * 10;
+            ctx.fillStyle = `rgb(${231 + d}, ${220 + d}, ${200 + d})`;
+            ctx.fillRect(x + offset + 2, y + 2, 124, 60);
+          }
+          ctx.fillStyle = 'rgba(130,115,92,0.28)'; ctx.fillRect(0, y, 512, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 2);
+        return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.04, roughness: 0.78, metalness: 0.03 });
+      })(),
+      euroBaseStone: (() => {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#a89984'; ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 48) {
+          const off = (y / 48) % 2 === 0 ? 0 : 48;
+          for (let x = -48; x < 512; x += 96) {
+            const d = (Math.random() - 0.5) * 18;
+            ctx.fillStyle = `rgb(${168 + d}, ${153 + d}, ${132 + d})`;
+            ctx.fillRect(x + off + 3, y + 3, 90, 42);
+          }
+          ctx.fillStyle = 'rgba(72,60,46,0.45)'; ctx.fillRect(0, y, 512, 3);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 1.2);
+        return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.08, roughness: 0.88, metalness: 0.02 });
+      })(),
+      euroRoofTile: (() => {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#8b3e2f'; ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 32) {
+          for (let x = 0; x < 512; x += 28) {
+            const d = (Math.random() - 0.5) * 20;
+            ctx.fillStyle = `rgb(${142 + d}, ${64 + d * 0.5}, ${48 + d * 0.4})`;
+            ctx.beginPath(); ctx.arc(x + 14, y + 16, 15, 0, Math.PI, false); ctx.fill();
+            ctx.fillStyle = 'rgba(40,12,8,0.35)';
+            ctx.fillRect(x, y + 29, 28, 3);
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(5, 3);
+        return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.09, roughness: 0.68, metalness: 0.08 });
+      })(),
+      euroTrim: new THREE.MeshStandardMaterial({ color: 0xf4ede0, roughness: 0.7, metalness: 0.04 }),
+      euroIron: new THREE.MeshStandardMaterial({ color: 0x262523, roughness: 0.35, metalness: 0.8 }),
+      euroMahogany: new THREE.MeshStandardMaterial({ color: 0x5c2c1d, roughness: 0.42, metalness: 0.12 }),
       clayMat: new THREE.MeshStandardMaterial({ color: 0xe6e3dd, roughness: 0.86, metalness: 0.02 })
     };
 
@@ -1413,91 +1470,201 @@
     addWarmLight(f3, 6.2, 2.65, -0.5, 0xffc078, 0.6, 8);
 
     // =========================================================================
-    // 4.5 COHESIVE MODERN MINIMALIST VILLA EXTERIOR ARCHITECTURE
+    // 4.5 碧桂园经典欧式独栋石材别墅 EXTERIOR (ROMAN COLUMNS, PEDIMENT, MANSARD ROOF, DORMERS)
     // =========================================================================
     const exteriorGroup = new THREE.Group();
     villaRoot.add(exteriorGroup);
     cutawayWalls.push(exteriorGroup);
 
-    // 1) Monumental 3-Story Rough-Stone Feature Wing on Right Side (ties 1F Tea + 3F Study 2 into unified facade!)
-    addBox(exteriorGroup, 4.55, 10.35, 0.36, MATS.roughStone, 5.85, 5.18, 5.62);
-    // Vertical recessed narrow glass slit window in rough-stone wing with warm interior glow
-    addBox(exteriorGroup, 0.85, 8.8, 0.42, MATS.blackMetal, 4.25, 5.0, 5.62);
-    addBox(exteriorGroup, 0.68, 8.6, 0.45, MATS.glass, 4.25, 5.0, 5.62, false, false);
-    // Vertical architectural black aluminum privacy louvers on upper right facade
-    for (let lv = 0; lv < 9; lv++) {
-      addBox(exteriorGroup, 0.06, 6.5, 0.22, MATS.blackMetal, 5.05 + lv * 0.34, 6.85, 5.86);
+    // Helper: Classical Fluted Roman Column with Plinth Base & Corinthian Capital
+    function addRomanColumn(parent, x, yBase, z, height, radius = 0.24) {
+      const col = new THREE.Group();
+      col.position.set(x, yBase, z);
+      // Square stone plinth + moulded torus base
+      addBox(col, radius * 2.7, 0.28, radius * 2.7, MATS.euroTrim, 0, 0.14, 0);
+      addMesh(col, new THREE.CylinderGeometry(radius * 1.15, radius * 1.32, 0.18, 18), MATS.euroTrim, 0, 0.35, 0);
+      // Tapered column shaft
+      const shaftH = height - 0.72;
+      addMesh(col, new THREE.CylinderGeometry(radius * 0.9, radius * 1.02, shaftH, 16), MATS.euroTrim, 0, 0.44 + shaftH / 2, 0);
+      // Capital bell + abacus crown
+      addMesh(col, new THREE.CylinderGeometry(radius * 1.35, radius * 0.92, 0.22, 16), MATS.euroTrim, 0, height - 0.24, 0);
+      addBox(col, radius * 2.8, 0.14, radius * 2.8, MATS.euroTrim, 0, height - 0.07, 0);
+      parent.add(col);
+      return col;
     }
-    // Exterior warm vertical wall-washer accent strip along rough-stone tower
-    addBox(exteriorGroup, 4.4, 0.06, 0.08, MATS.ledWarm, 5.85, 10.12, 5.85, false, false);
-    addWarmLight(exteriorGroup, 5.85, 9.6, 6.5, 0xffbe73, 0.75, 12);
 
-    // 2) Architectural Microcement Portal Frame wrapping Left & Center Facade (eliminates "stacked layer" look!)
-    // Left vertical monolithic pier (full 3-story height)
-    addBox(exteriorGroup, 0.65, 10.4, 1.35, MATS.extStucco, -8.15, 5.2, 5.25);
-    // Mid-right vertical architectural column separating Living/Main volume from Right Stone Wing
-    addBox(exteriorGroup, 0.48, 10.4, 1.15, MATS.extStucco, 3.45, 5.2, 5.35);
-    // Back/Side clean exterior stucco cladding wrap
-    addBox(exteriorGroup, 16.6, 10.35, 0.16, MATS.extStucco, 0, 5.18, -5.66);
-    addBox(exteriorGroup, 0.16, 10.35, 11.4, MATS.extStucco, 8.16, 5.18, 0);
+    // Helper: Classical European Stone Balustrade Row (欧式花瓶柱石栏杆)
+    function addEuroBalustrade(parent, x1, z1, x2, z2, yBase) {
+      const v1 = new THREE.Vector3(x1, yBase, z1);
+      const v2 = new THREE.Vector3(x2, yBase, z2);
+      const len = v1.distanceTo(v2);
+      const mid = v1.clone().add(v2).multiplyScalar(0.5);
+      const angle = Math.atan2(x2 - x1, z2 - z1);
+      const bg = new THREE.Group();
+      bg.position.copy(mid);
+      bg.rotation.y = angle;
+      // Bottom curb & top stone rail
+      addBox(bg, 0.2, 0.12, len, MATS.euroTrim, 0, 0.06, 0);
+      addBox(bg, 0.22, 0.1, len, MATS.euroTrim, 0, 0.98, 0);
+      // Vase-shaped stone balusters spaced every 0.34m
+      const count = Math.max(2, Math.floor(len / 0.34));
+      for (let i = 1; i < count; i++) {
+        const bz = -len / 2 + (i / count) * len;
+        addMesh(bg, new THREE.CylinderGeometry(0.045, 0.068, 0.42, 10), MATS.euroTrim, 0, 0.33, bz);
+        addMesh(bg, new THREE.CylinderGeometry(0.065, 0.045, 0.4, 10), MATS.euroTrim, 0, 0.73, bz);
+      }
+      // Corner square piers
+      [-len / 2, len / 2].forEach(pz => {
+        addBox(bg, 0.28, 1.08, 0.28, MATS.euroTrim, 0, 0.54, pz);
+        addMesh(bg, new THREE.SphereGeometry(0.11, 12, 12), MATS.euroTrim, 0, 1.15, pz);
+      });
+      parent.add(bg);
+    }
 
-    // 3) 1F Dramatic Cantilevered Entrance Canopy & Pivot Door (Foyer Entry)
-    addBox(exteriorGroup, 6.2, 0.32, 2.35, MATS.extDarkFascia, -5.2, 3.38, 6.65);
-    addBox(exteriorGroup, 5.9, 0.08, 2.1, MATS.woodSoffit, -5.2, 3.19, 6.6);
-    addBox(exteriorGroup, 5.4, 0.04, 0.06, MATS.ledWarm, -5.2, 3.14, 7.55, false, false);
-    // Recessed entry porch pivot door (dark bronze/charcoal + tall vertical brass handle)
-    addBox(exteriorGroup, 1.65, 2.85, 0.14, MATS.extDarkFascia, -5.8, 1.45, 5.56);
-    addBox(exteriorGroup, 0.05, 1.6, 0.08, MATS.brass, -5.22, 1.4, 5.65);
-    addWarmLight(exteriorGroup, -5.6, 2.9, 6.6, 0xffc680, 0.65, 9);
+    // Helper: Ornate Arched European Window Surround (法式拱窗套 + 拱心石)
+    function addEuroWindowFrame(parent, x, y, z, w, h) {
+      const wg = new THREE.Group();
+      wg.position.set(x, y, z);
+      // Warm glass pane + slim dark French mullions
+      addBox(wg, w, h, 0.06, MATS.glass, 0, 0, 0, false, false);
+      addBox(wg, 0.05, h, 0.09, MATS.euroIron, 0, 0, 0.02);
+      addBox(wg, w, 0.05, 0.09, MATS.euroIron, 0, 0.15, 0.02);
+      // Carved limestone side pilasters, sill, and cornice pediment
+      addBox(wg, 0.16, h + 0.12, 0.16, MATS.euroTrim, -w / 2 - 0.08, 0, 0.05);
+      addBox(wg, 0.16, h + 0.12, 0.16, MATS.euroTrim, w / 2 + 0.08, 0, 0.05);
+      addBox(wg, w + 0.46, 0.14, 0.26, MATS.euroTrim, 0, -h / 2 - 0.07, 0.08);
+      addBox(wg, w + 0.52, 0.18, 0.28, MATS.euroTrim, 0, h / 2 + 0.1, 0.1);
+      // Central keystone (拱心石)
+      addBox(wg, 0.22, 0.3, 0.32, MATS.euroTrim, 0, h / 2 + 0.12, 0.12);
+      parent.add(wg);
+    }
 
-    // 4) 2F Deep Cantilevered Balcony Terrace with Wood Soffit & Frameless Glass Balustrade
-    addBox(exteriorGroup, 11.8, 0.34, 2.1, MATS.extStucco, -2.35, 3.42, 6.45);
-    addBox(exteriorGroup, 11.86, 0.28, 2.14, MATS.extDarkFascia, -2.35, 3.44, 6.45);
-    addBox(exteriorGroup, 11.4, 0.06, 1.85, MATS.woodSoffit, -2.35, 3.24, 6.38);
-    // Frameless glass railing + slim black top handrail on 2F terrace
-    addBox(exteriorGroup, 11.5, 1.05, 0.06, MATS.glass, -2.35, 4.12, 7.42, false, false);
-    addBox(exteriorGroup, 11.55, 0.06, 0.09, MATS.blackMetal, -2.35, 4.66, 7.42);
-    addBox(exteriorGroup, 0.06, 1.05, 1.9, MATS.glass, -8.08, 4.12, 6.45, false, false);
-    addBox(exteriorGroup, 0.09, 0.06, 1.95, MATS.blackMetal, -8.08, 4.66, 6.45);
-    // Outdoor lounge chairs & planter on 2F balcony
-    addBox(exteriorGroup, 1.4, 0.42, 0.45, MATS.charcoal, 1.8, 3.8, 6.95);
-    addPlant(exteriorGroup, 1.8, 3.98, 6.95, 0.72);
-    addBox(exteriorGroup, 0.72, 0.35, 0.72, MATS.creamFabric, -1.6, 3.76, 6.45);
-    addBox(exteriorGroup, 0.72, 0.35, 0.72, MATS.creamFabric, -0.4, 3.76, 6.45);
-    addBox(exteriorGroup, 0.55, 0.28, 0.55, MATS.walnut, -1.0, 3.72, 6.45);
+    // 1) Exterior Cladding Wrap: 1F Rusticated Base Stone + 2F/3F Warm French Limestone
+    // Back & Side solid European limestone walls
+    addBox(exteriorGroup, 16.5, 3.4, 0.22, MATS.euroBaseStone, 0, 1.7, -5.68);
+    addBox(exteriorGroup, 16.5, 6.85, 0.22, MATS.euroLimestone, 0, 6.82, -5.68);
+    addBox(exteriorGroup, 0.22, 3.4, 11.4, MATS.euroBaseStone, 8.16, 1.7, 0);
+    addBox(exteriorGroup, 0.22, 6.85, 11.4, MATS.euroLimestone, 8.16, 6.82, 0);
+    addBox(exteriorGroup, 0.22, 3.4, 11.4, MATS.euroBaseStone, -8.16, 1.7, 0);
+    addBox(exteriorGroup, 0.22, 6.85, 11.4, MATS.euroLimestone, -8.16, 6.82, 0);
 
-    // 5) 3F Sky Terrace Overhang & Glass Balustrade
-    addBox(exteriorGroup, 11.8, 0.32, 1.55, MATS.extStucco, -2.35, 6.82, 6.18);
-    addBox(exteriorGroup, 11.86, 0.24, 1.58, MATS.extDarkFascia, -2.35, 6.84, 6.18);
-    addBox(exteriorGroup, 11.4, 0.06, 1.35, MATS.woodSoffit, -2.35, 6.65, 6.12);
-    addBox(exteriorGroup, 11.5, 1.02, 0.06, MATS.glass, -2.35, 7.5, 6.88, false, false);
-    addBox(exteriorGroup, 11.55, 0.06, 0.09, MATS.blackMetal, -2.35, 8.03, 6.88);
-    // Warm recessed linear balcony strip under 3F overhang
-    addBox(exteriorGroup, 11.0, 0.04, 0.05, MATS.ledWarm, -2.35, 6.61, 6.72, false, false);
-    addWarmLight(exteriorGroup, -2.2, 6.3, 6.6, 0xffc680, 0.55, 10);
+    // Front Facade Limestone Piers & Spandrel Bands (frames open French windows cleanly!)
+    // 1F rusticated stone piers
+    addBox(exteriorGroup, 2.2, 3.4, 0.3, MATS.euroBaseStone, -7.1, 1.7, 5.56);
+    addBox(exteriorGroup, 1.8, 3.4, 0.3, MATS.euroBaseStone, 3.5, 1.7, 5.56);
+    addBox(exteriorGroup, 1.6, 3.4, 0.3, MATS.euroBaseStone, 7.4, 1.7, 5.56);
+    // 2F & 3F warm limestone piers & projecting right bay window wing
+    addBox(exteriorGroup, 2.2, 6.85, 0.3, MATS.euroLimestone, -7.1, 6.82, 5.56);
+    addBox(exteriorGroup, 1.8, 6.85, 0.3, MATS.euroLimestone, 3.5, 6.82, 5.56);
+    addBox(exteriorGroup, 1.6, 6.85, 0.3, MATS.euroLimestone, 7.4, 6.82, 5.56);
+    // Horizontal moulded limestone belt courses / cornices between 1F-2F, 2F-3F, and 3F-Roof!
+    [3.38, 6.78, 10.16].forEach((cy, idx) => {
+      addBox(exteriorGroup, 16.9, idx === 2 ? 0.38 : 0.28, 11.8, MATS.euroTrim, 0, cy, 0);
+    });
+    // Classical Corner Quoins (转角隅石) at all 4 exterior corners
+    [[-8.2, 5.6], [8.2, 5.6], [-8.2, -5.6], [8.2, -5.6]].forEach(([qx, qz]) => {
+      for (let qy = 0.5; qy < 10.0; qy += 0.65) {
+        addBox(exteriorGroup, 0.42, 0.32, 0.42, MATS.euroTrim, qx, qy, qz);
+      }
+    });
 
-    // 6) Sleek Architectural Cantilevered Flat Roof with Parapet & Wood-Slat Eaves (toggled with showRoof)
+    // Ornate European French Windows on Front Facade (Right Wing & Center-Left)
+    addEuroWindowFrame(exteriorGroup, 5.45, 1.75, 5.58, 2.2, 2.25);
+    addEuroWindowFrame(exteriorGroup, 5.45, 5.1, 5.58, 2.2, 2.25);
+    addEuroWindowFrame(exteriorGroup, 5.45, 8.48, 5.58, 2.2, 2.15);
+    addEuroWindowFrame(exteriorGroup, 0.35, 1.75, 5.58, 3.2, 2.35);
+    addEuroWindowFrame(exteriorGroup, 0.35, 5.1, 5.58, 3.2, 2.25);
+    addEuroWindowFrame(exteriorGroup, 0.35, 8.48, 5.58, 3.2, 2.15);
+
+    // 2) GRAND DOUBLE-HEIGHT EUROPEAN ROMAN COLUMN PORTICO + TRIANGULAR PEDIMENT (入户门廊与山花)
+    // Elevated limestone portico floor & grand ceremonial entry steps
+    addBox(exteriorGroup, 5.8, 0.34, 2.5, MATS.euroTrim, -4.1, 0.05, 6.75);
+    addBox(exteriorGroup, 4.2, 0.22, 0.65, MATS.euroTrim, -4.1, -0.02, 8.25);
+    addBox(exteriorGroup, 4.6, 0.12, 0.65, MATS.euroTrim, -4.1, -0.08, 8.85);
+    // 4 Grand Double-Height Roman Columns (6.4m tall!) supporting the triangular pediment
+    addRomanColumn(exteriorGroup, -6.55, 0.22, 7.65, 6.45, 0.26);
+    addRomanColumn(exteriorGroup, -5.05, 0.22, 7.65, 6.45, 0.26);
+    addRomanColumn(exteriorGroup, -3.15, 0.22, 7.65, 6.45, 0.26);
+    addRomanColumn(exteriorGroup, -1.65, 0.22, 7.65, 6.45, 0.26);
+    // Entablature beam above the 4 Roman columns
+    addBox(exteriorGroup, 6.0, 0.52, 2.65, MATS.euroTrim, -4.1, 6.9, 6.75);
+    // Classical Triangular Pediment (欧式三角山花) built with ExtrudeGeometry!
+    const pedShape = new THREE.Shape();
+    pedShape.moveTo(-3.15, 0);
+    pedShape.lineTo(3.15, 0);
+    pedShape.lineTo(0, 1.55);
+    pedShape.closePath();
+    const pedMesh = addMesh(exteriorGroup, new THREE.ExtrudeGeometry(pedShape, { depth: 2.55, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }), MATS.euroTrim, -4.1, 7.16, 5.52);
+    // Recessed tympanum medallion inside triangular pediment
+    addMesh(exteriorGroup, new THREE.CylinderGeometry(0.42, 0.42, 0.14, 20), MATS.brass, -4.1, 7.72, 8.1).rotation.x = Math.PI / 2;
+
+    // Grand Arched Double Mahogany Entry Door + Warm Classical Carriage Wall Lanterns
+    addBox(exteriorGroup, 2.1, 2.85, 0.18, MATS.euroMahogany, -4.1, 1.55, 5.56);
+    addBox(exteriorGroup, 0.06, 2.8, 0.22, MATS.brass, -4.1, 1.55, 5.58);
+    addMesh(exteriorGroup, new THREE.TorusGeometry(1.08, 0.11, 8, 24, Math.PI), MATS.euroTrim, -4.1, 2.95, 5.6);
+    // Flanking European carriage wall lanterns
+    [-5.45, -2.75].forEach(lx => {
+      addBox(exteriorGroup, 0.16, 0.34, 0.16, MATS.euroIron, lx, 2.25, 5.75);
+      addMesh(exteriorGroup, new THREE.SphereGeometry(0.08, 10, 10), MATS.ledWarm, lx, 2.25, 5.75, false, false);
+    });
+    addWarmLight(exteriorGroup, -4.1, 5.8, 6.8, 0xffd194, 0.9, 12);
+
+    // 3) 2F & 3F European Balconies with Sculpted Stone Balusters (花瓶柱石栏杆露台)
+    // 2F Balcony over Center & Right Wing (X: -1.3..7.9, Z: 5.5..7.2)
+    addBox(exteriorGroup, 9.4, 0.28, 1.75, MATS.euroTrim, 3.3, 3.4, 6.45);
+    addEuroBalustrade(exteriorGroup, -1.2, 7.22, 7.85, 7.22, 3.54);
+    addEuroBalustrade(exteriorGroup, 7.85, 5.62, 7.85, 7.22, 3.54);
+    // 3F Sky Balcony above Portico & Center
+    addBox(exteriorGroup, 9.4, 0.26, 1.35, MATS.euroTrim, 3.3, 6.8, 6.25);
+    addEuroBalustrade(exteriorGroup, -1.2, 6.82, 7.85, 6.82, 6.93);
+    addEuroBalustrade(exteriorGroup, 7.85, 5.62, 7.85, 6.82, 6.93);
+
+    // 4) SIGNATURE COUNTRY GARDEN EUROPEAN MANSARD PITCHED ROOF + 3 ARCHED DORMER WINDOWS (红陶瓦孟莎坡屋顶 + 老虎窗!)
     const roofAssembly = new THREE.Group();
-    // Main overhanging flat roof canopy
-    addBox(roofAssembly, 18.6, 0.38, 13.8, MATS.extStucco, 0, 10.42, 0.55);
-    // Crisp dark charcoal fascia band around roof perimeter
-    addBox(roofAssembly, 18.72, 0.26, 13.92, MATS.extDarkFascia, 0, 10.46, 0.55);
-    // Warm wood-slat soffit under overhanging eaves
-    addBox(roofAssembly, 18.2, 0.07, 13.4, MATS.woodSoffit, 0, 10.2, 0.55);
-    // Rooftop low parapet & architectural skylight frame
-    addBox(roofAssembly, 17.8, 0.28, 0.22, MATS.extDarkFascia, 0, 10.74, 7.28);
-    addBox(roofAssembly, 17.8, 0.28, 0.22, MATS.extDarkFascia, 0, 10.74, -6.18);
-    addBox(roofAssembly, 0.22, 0.28, 13.4, MATS.extDarkFascia, -8.8, 10.74, 0.55);
-    addBox(roofAssembly, 0.22, 0.28, 13.4, MATS.extDarkFascia, 8.8, 10.74, 0.55);
-    // Rooftop glass skylight over central stairwell/study
-    addBox(roofAssembly, 4.6, 0.22, 3.2, MATS.blackMetal, -1.0, 10.7, -1.2);
-    addBox(roofAssembly, 4.2, 0.24, 2.8, MATS.glass, -1.0, 10.72, -1.2, false, false);
-    // Recessed eaves linear warm glow along front overhang
-    addBox(roofAssembly, 17.6, 0.04, 0.06, MATS.ledWarm, 0, 10.16, 7.12, false, false);
+    // Lower steep Mansard slope (4-sided pyramid frustum!)
+    const mansardLower = addMesh(roofAssembly, new THREE.CylinderGeometry(8.9, 12.2, 2.45, 4), MATS.euroRoofTile, 0, 11.48, 0);
+    mansardLower.rotation.y = Math.PI / 4;
+    mansardLower.scale.set(1.06, 1, 0.74);
+    // Upper gentle hipped roof cap
+    const mansardUpper = addMesh(roofAssembly, new THREE.CylinderGeometry(1.8, 8.9, 1.1, 4), MATS.euroRoofTile, 0, 13.25, 0);
+    mansardUpper.rotation.y = Math.PI / 4;
+    mansardUpper.scale.set(1.06, 1, 0.74);
+    // Ornate roof crest ridge & twin decorative stone chimneys
+    addBox(roofAssembly, 3.4, 0.22, 0.24, MATS.euroTrim, 0, 13.85, 0);
+    addBox(roofAssembly, 0.85, 1.9, 0.85, MATS.euroLimestone, 5.2, 13.1, -1.8);
+    addBox(roofAssembly, 1.02, 0.18, 1.02, MATS.euroTrim, 5.2, 14.05, -1.8);
+
+    // 3 Classical Arched European Dormer Windows (欧式拱形老虎窗) on Front Roof Slope!
+    [-4.2, 0.4, 4.8].forEach(dx => {
+      const dm = new THREE.Group();
+      dm.position.set(dx, 11.35, 5.35);
+      addBox(dm, 1.55, 1.35, 1.45, MATS.euroLimestone, 0, 0, -0.35);
+      addBox(dm, 1.02, 1.02, 0.08, MATS.ledWarm, 0, -0.05, 0.36, false, false);
+      addBox(dm, 0.06, 1.05, 0.1, MATS.euroIron, 0, -0.05, 0.4);
+      addBox(dm, 1.05, 0.06, 0.1, MATS.euroIron, 0, 0.0, 0.4);
+      // Curved arched stone pediment cap on dormer
+      addMesh(dm, new THREE.TorusGeometry(0.76, 0.12, 8, 20, Math.PI), MATS.euroTrim, 0, 0.56, 0.38);
+      addMesh(dm, new THREE.CylinderGeometry(0.78, 0.78, 1.48, 16, 1, false, 0, Math.PI), MATS.euroRoofTile, 0, 0.62, -0.35).rotation.z = Math.PI / 2;
+      roofAssembly.add(dm);
+    });
+
     villaRoot.add(roofAssembly);
     ceilingMeshes.push(roofAssembly);
 
-    // Default opening state: Full Architectural Villa Exterior visible!
+    // 5) Upgrade 120㎡ Side Courtyard with European Fountain Tier & Classical Lamp Posts!
+    // Classical 2-tier limestone fountain centerpiece inside the side courtyard reflecting pond (-13.2, 0, -3.1)
+    addMesh(yardGroup, new THREE.CylinderGeometry(0.18, 0.28, 0.75, 16), MATS.euroTrim, -13.2, 0.35, -3.1);
+    addMesh(yardGroup, new THREE.CylinderGeometry(0.85, 0.45, 0.2, 20), MATS.euroTrim, -13.2, 0.75, -3.1);
+    addMesh(yardGroup, new THREE.CylinderGeometry(0.12, 0.18, 0.55, 14), MATS.euroTrim, -13.2, 1.05, -3.1);
+    addMesh(yardGroup, new THREE.CylinderGeometry(0.45, 0.22, 0.16, 18), MATS.euroTrim, -13.2, 1.35, -3.1);
+    addMesh(yardGroup, new THREE.SphereGeometry(0.12, 12, 12), MATS.poolWater, -13.2, 1.52, -3.1, false, false);
+    // Classical wrought-iron European garden lamp posts along front courtyard
+    [[-8.5, 8.6], [8.5, 8.6], [-15.8, 6.4]].forEach(([lx, lz]) => {
+      addMesh(floorGroups[1], new THREE.CylinderGeometry(0.05, 0.09, 2.3, 10), MATS.euroIron, lx, 1.05, lz);
+      addMesh(floorGroups[1], new THREE.SphereGeometry(0.16, 12, 12), MATS.ledWarm, lx, 2.28, lz, false, false);
+    });
+
+    // Default opening state: Grand Country Garden European Villa Exterior visible!
     ceilingMeshes.forEach(c => { c.visible = true; });
     cutawayWalls.forEach(w => { w.visible = true; });
 
@@ -2609,8 +2776,8 @@
       applyArchitectureMaterial();
 
       if (mode === 'day') {
-        scene.background.setHex(0x181c22);
-        scene.fog.color.setHex(0x181c22);
+        scene.background.setHex(0xdbe6f0);
+        scene.fog.color.setHex(0xdbe6f0);
         ambientLight.intensity = 0.62;
         hemiLight.intensity = 0.45;
         sunLight.intensity = 0.92;
@@ -2811,6 +2978,33 @@
       this.classList.toggle('text-amber-300', camState.autoRotate);
       this.classList.toggle('bg-white/10', camState.autoRotate);
       this.classList.toggle('text-stone-300', !camState.autoRotate);
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const pascalSceneDoc = {
+        format: 'pascal-compatible-scene-v1',
+        source: '碧桂园王总欧式独栋别墅 3D',
+        style: 'Country Garden Classic European Limestone Villa + Modern Wabi-Sabi Interior',
+        site: { widthMeters: 42, depthMeters: 26, sideCourtyardAreaSqm: 120 },
+        building: {
+          floors: 3,
+          footprintMeters: { width: 16, depth: 11, floorHeight: 3.4 },
+          roof: { type: 'European Mansard Pitched Roof', dormers: 3, portico: 'Double-Height Roman Columns + Pediment' },
+          zones: ROOMS.map(r => ({ id: r.id, level: r.floor, name: r.name, style: r.style, materials: r.materials })),
+          mepNetworks: MEP_BRANCHES.map(m => ({ id: m.id, code: m.code, layer: m.layer, name: m.name, panel: m.panel })),
+          inventoryItems: INVENTORY_ITEMS.map(it => ({ id: it.id, name: it.name, category: it.catLabel, level: it.floor, room: it.room, slot: it.slot, position: it.worldPos }))
+        }
+      };
+      const blob = new Blob([JSON.stringify(pascalSceneDoc, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'country_garden_european_villa_scene.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已导出结构化 3D 建筑场景 JSON（含楼层、房间、水电与物品坐标）');
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
@@ -3176,7 +3370,10 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    openShowcaseView('tea', true);
+    // Start on Grand Country Garden European Villa Exterior Overview
+    appState.finderMode = false;
+    updateMepVisuals();
+    flyToCamera([11.5, 14.5, 34.5], [-3.2, 5.2, 1.0], true);
     syncCameraFromSpherical();
     animate();
   </script>
