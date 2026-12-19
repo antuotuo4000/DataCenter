@@ -2463,7 +2463,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   box-sizing: border-box;
 }
 .sc-panel {
-  background: color-mix(in srgb, var(--bg-card) 92%, var(--bg-base));
+  background: color-mix(in srgb, var(--bg-card) 92%, var(--bg));
   border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 16px;
@@ -2531,7 +2531,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border-radius: 12px;
   border: 1px solid var(--border);
   overflow: hidden;
-  background: color-mix(in srgb, var(--bg-base) 55%, var(--bg-card));
+  background: color-mix(in srgb, var(--bg) 55%, var(--bg-card));
   box-sizing: border-box;
 }
 .sc-table {
@@ -3736,7 +3736,15 @@ class AppleStackScene {
     this.shellMeshes = [];
     this.layers = {};
 
-    this.target = new THREE.Vector3(0.0, 2.2, 0.0);
+    this.onReady = onReady;
+    this.initialized = false;
+    this.failed = false;
+    this.pendingDark = true;
+
+    const makeVec = (x, y, z) => (typeof THREE !== 'undefined'
+      ? new THREE.Vector3(x, y, z)
+      : { x, y, z, set(nx, ny, nz) { this.x = nx; this.y = ny; this.z = nz; return this; }, clone() { return makeVec(this.x, this.y, this.z); } });
+    this.target = makeVec(0.0, 2.2, 0.0);
     this.desiredTarget = this.target.clone();
     this.theta = 0.52;
     this.phi = 1.06;
@@ -3749,18 +3757,43 @@ class AppleStackScene {
     this.dragging = false;
     this.lastPtr = null;
 
-    if (typeof THREE === 'undefined') {
-      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧图谱与高管筛选功能。');
-      return;
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+    if (this.stage.clientWidth > 0 && this.stage.clientHeight > 0) {
+      this.ensureInitialized();
+    } else {
+      this.emit();
     }
-    try {
-      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
-    } catch (e) {
+  }
+
+  ensureInitialized() {
+    if (this.initialized) return true;
+    if (this.failed) return false;
+    if (typeof THREE === 'undefined') {
+      this.failed = true;
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧图谱与高管筛选功能。');
+      return false;
+    }
+    if (!(this.target instanceof THREE.Vector3)) {
+      this.target = new THREE.Vector3(this.target.x, this.target.y, this.target.z);
+      this.desiredTarget = new THREE.Vector3(this.desiredTarget.x, this.desiredTarget.y, this.desiredTarget.z);
+    }
+    const attempts = [
+      {antialias: true, alpha: false, preserveDrawingBuffer: true},
+      {antialias: false, alpha: false}
+    ];
+    for (const opts of attempts) {
+      try {
+        this.renderer = new THREE.WebGLRenderer(opts);
+        break;
+      } catch (_) {}
+    }
+    if (!this.renderer) {
+      this.failed = true;
       this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧图谱与高管筛选功能。');
-      return;
+      return false;
     }
 
-    this.renderer.setClearColor(0x09090b);
+    this.renderer.setClearColor(this.pendingDark ? 0x09090b : 0xf3f6fc);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.stage.prepend(this.renderer.domElement);
 
@@ -3780,18 +3813,24 @@ class AppleStackScene {
     this.scene.add(rim);
 
     this.buildStack();
+    this.setTheme(this.pendingDark);
     this.bindPointer();
+    this.initialized = true;
     this.resize();
-    new ResizeObserver(() => this.resize()).observe(this.stage);
+    if (this.state.focusedGroups.length) {
+      this.focusEntityGroups(this.state.focusedGroups);
+    }
 
     this.lastTime = performance.now();
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
-    onReady?.();
+    this.onReady?.();
     this.emit();
+    return true;
   }
 
   setTheme(isDark) {
+    this.pendingDark = isDark;
     if (!this.renderer) return;
     this.renderer.setClearColor(isDark ? 0x09090b : 0xf3f6fc);
     if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.66 : 0.80;
@@ -4257,10 +4296,10 @@ class AppleStackScene {
   }
 
   resize() {
-    if (!this.renderer) return;
     const w = this.stage.clientWidth;
     const h = this.stage.clientHeight;
     if (!w || !h) return;
+    if (!this.renderer && !this.ensureInitialized()) return;
     this.renderer.setSize(w, h, false);
     this.aspect = w / h;
     this.desiredSpan = this.overviewSpan();
@@ -4330,6 +4369,10 @@ class AppleStackScene {
 
   focusEntityGroups(groupIds = []) {
     this.state.focusedGroups = [...new Set(groupIds)];
+    if (!this.focusLayer || typeof THREE === 'undefined') {
+      this.emit();
+      return;
+    }
     while (this.focusLayer.children.length) {
       const ch = this.focusLayer.children[0];
       ch.geometry?.dispose();
@@ -5738,7 +5781,10 @@ document.addEventListener('click', e => {
   if (l) {
     $('workspace').dataset.layout = l.dataset.layout;
     document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
-    setTimeout(() => scene?.resize(), 30);
+    setTimeout(() => {
+      if (l.dataset.layout !== 'network') scene?.ensureInitialized();
+      scene?.resize();
+    }, 30);
     return;
   }
 

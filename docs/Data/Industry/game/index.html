@@ -4249,6 +4249,10 @@ class GamingEcosystemScene {
     this.onState = onState;
     this.onSelectGroup = onSelectGroup;
     this.onError = onError;
+    this.onReady = onReady;
+    this.initialized = false;
+    this.failed = false;
+    this.pendingDark = true;
     this.state = {
       topic: null,
       group: null,
@@ -4269,8 +4273,11 @@ class GamingEcosystemScene {
     this.shellMeshes = [];
     this.layers = {};
 
-    this.target = new THREE.Vector3(1.2, 2.2, 0.0);
-    this.desiredTarget = this.target.clone();
+    const makeVec = (x, y, z) => (typeof THREE !== 'undefined'
+      ? new THREE.Vector3(x, y, z)
+      : {x, y, z, set(nx, ny, nz) { this.x = nx; this.y = ny; this.z = nz; return this; }});
+    this.target = makeVec(1.2, 2.2, 0.0);
+    this.desiredTarget = makeVec(1.2, 2.2, 0.0);
     this.theta = 0.64;
     this.phi = 1.02;
     this.desiredTheta = this.theta;
@@ -4282,18 +4289,39 @@ class GamingEcosystemScene {
     this.dragging = false;
     this.lastPtr = null;
 
+    if (this.stage && this.stage.clientWidth > 0 && this.stage.clientHeight > 0) {
+      this.ensureInitialized();
+    } else {
+      this.emit();
+    }
+  }
+
+  ensureInitialized() {
+    if (this.initialized || this.failed) return;
     if (typeof THREE === 'undefined') {
+      this.failed = true;
       this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧公司关系图谱与筛选功能。');
       return;
     }
+    if (!(this.target instanceof THREE.Vector3)) {
+      this.target = new THREE.Vector3(this.target.x, this.target.y, this.target.z);
+    }
+    if (!(this.desiredTarget instanceof THREE.Vector3)) {
+      this.desiredTarget = new THREE.Vector3(this.desiredTarget.x, this.desiredTarget.y, this.desiredTarget.z);
+    }
     try {
       this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
-    } catch (e) {
-      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司关系图谱与筛选功能。');
-      return;
+    } catch (e1) {
+      try {
+        this.renderer = new THREE.WebGLRenderer({antialias: false, alpha: false});
+      } catch (e2) {
+        this.failed = true;
+        this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧公司关系图谱与筛选功能。');
+        return;
+      }
     }
 
-    this.renderer.setClearColor(0x09090b);
+    this.renderer.setClearColor(this.pendingDark ? 0x09090b : 0xf4f5f8);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.stage.prepend(this.renderer.domElement);
 
@@ -4314,17 +4342,23 @@ class GamingEcosystemScene {
 
     this.buildArchitecture();
     this.bindPointer();
+    this.initialized = true;
+    this.setTheme(this.pendingDark);
+    if (this.state.focusedGroups.length) {
+      this.focusCompanyGroups(this.state.focusedGroups);
+    }
     this.resize();
     new ResizeObserver(() => this.resize()).observe(this.stage);
 
     this.lastTime = performance.now();
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
-    onReady?.();
+    this.onReady?.();
     this.emit();
   }
 
   setTheme(isDark) {
+    this.pendingDark = Boolean(isDark);
     if (!this.renderer) return;
     this.renderer.setClearColor(isDark ? 0x09090b : 0xf4f5f8);
     if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.64 : 0.78;
@@ -4625,6 +4659,10 @@ class GamingEcosystemScene {
   }
 
   resize() {
+    if (!this.initialized && !this.failed && this.stage && this.stage.clientWidth > 0 && this.stage.clientHeight > 0) {
+      this.ensureInitialized();
+      return;
+    }
     if (!this.renderer) return;
     const w = this.stage.clientWidth;
     const h = this.stage.clientHeight;
@@ -4699,6 +4737,10 @@ class GamingEcosystemScene {
 
   focusCompanyGroups(groupIds = []) {
     this.state.focusedGroups = [...new Set(groupIds)];
+    if (!this.focusLayer || typeof THREE === 'undefined') {
+      this.emit();
+      return;
+    }
     while (this.focusLayer.children.length) {
       const ch = this.focusLayer.children[0];
       ch.geometry?.dispose();
@@ -5812,7 +5854,10 @@ document.addEventListener('click', e => {
   if (l) {
     $('workspace').dataset.layout = l.dataset.layout;
     document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
-    setTimeout(() => scene?.resize(), 30);
+    setTimeout(() => {
+      if (l.dataset.layout !== 'network') scene?.ensureInitialized();
+      scene?.resize();
+    }, 30);
     return;
   }
 
