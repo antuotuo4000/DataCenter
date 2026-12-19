@@ -278,25 +278,29 @@
     </div>
 
     <!-- Direct 3D Close-Up Showcase Shortcuts -->
-    <div class="px-2.5 pt-2.5 pb-1.5 grid grid-cols-3 gap-1 text-[10px]">
-      <button id="btn-view-closet" class="px-1.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 font-medium transition flex items-center justify-center gap-1">
+    <div class="px-2.5 pt-2.5 pb-1.5 grid grid-cols-2 gap-1.5 text-[10px]">
+      <button id="btn-view-closet" class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 font-medium transition flex items-center justify-center gap-1">
         <i data-lucide="shirt" class="w-3 h-3"></i>
         <span>衣帽间</span>
       </button>
-      <button id="btn-view-fridge" class="px-1.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 font-medium transition flex items-center justify-center gap-1">
+      <button id="btn-view-fridge" class="px-2 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 font-medium transition flex items-center justify-center gap-1">
         <i data-lucide="coffee" class="w-3 h-3"></i>
         <span>冰箱/咖啡</span>
       </button>
-      <button id="btn-view-tea" class="px-1.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 font-medium transition flex items-center justify-center gap-1">
+      <button id="btn-view-tea" class="px-2 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 font-medium transition flex items-center justify-center gap-1">
         <i data-lucide="leaf" class="w-3 h-3"></i>
         <span>茶区茶叶</span>
+      </button>
+      <button id="btn-view-kids" class="px-2 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/45 text-fuchsia-200 font-medium transition flex items-center justify-center gap-1">
+        <i data-lucide="gamepad-2" class="w-3 h-3"></i>
+        <span>儿童房玩具</span>
       </button>
     </div>
 
     <!-- Search Input -->
     <div class="p-2.5 border-b border-white/10 space-y-2">
       <div class="relative">
-        <input id="item-search-input" type="text" placeholder="搜铁观音、茶叶、咖啡机、可乐、外套、鞋子..." class="w-full bg-black/40 border border-white/15 focus:border-emerald-400/70 rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-stone-400 outline-none transition" />
+        <input id="item-search-input" type="text" placeholder="搜Switch、电脑、玩具车、画本、玩偶、铁观音..." class="w-full bg-black/40 border border-white/15 focus:border-emerald-400/70 rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-stone-400 outline-none transition" />
         <button id="clear-search-btn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-white" title="清空搜索">
           <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
         </button>
@@ -311,6 +315,7 @@
         <button data-item-cat="kitchen" class="item-cat-btn px-2 py-1 rounded-lg bg-white/10 text-stone-300 hover:bg-white/15 transition">厨具</button>
         <button data-item-cat="tea" class="item-cat-btn px-2 py-1 rounded-lg bg-white/10 text-stone-300 hover:bg-white/15 transition">茶叶</button>
         <button data-item-cat="coffee" class="item-cat-btn px-2 py-1 rounded-lg bg-white/10 text-stone-300 hover:bg-white/15 transition">咖啡/咖啡机</button>
+        <button data-item-cat="kids" class="item-cat-btn px-2 py-1 rounded-lg bg-white/10 text-stone-300 hover:bg-white/15 transition">儿童房玩具</button>
       </div>
     </div>
 
@@ -1623,32 +1628,55 @@
     addEuroBalustrade(exteriorGroup, -1.2, 6.82, 7.85, 6.82, 6.93);
     addEuroBalustrade(exteriorGroup, 7.85, 5.62, 7.85, 6.82, 6.93);
 
-    // 4) SIGNATURE COUNTRY GARDEN EUROPEAN MANSARD PITCHED ROOF + 3 ARCHED DORMER WINDOWS (红陶瓦孟莎坡屋顶 + 老虎窗!)
-    const roofAssembly = new THREE.Group();
-    // Lower steep Mansard slope (4-sided pyramid frustum!)
-    const mansardLower = addMesh(roofAssembly, new THREE.CylinderGeometry(8.9, 12.2, 2.45, 4), MATS.euroRoofTile, 0, 11.48, 0);
-    mansardLower.rotation.y = Math.PI / 4;
-    mansardLower.scale.set(1.06, 1, 0.74);
-    // Upper gentle hipped roof cap
-    const mansardUpper = addMesh(roofAssembly, new THREE.CylinderGeometry(1.8, 8.9, 1.1, 4), MATS.euroRoofTile, 0, 13.25, 0);
-    mansardUpper.rotation.y = Math.PI / 4;
-    mansardUpper.scale.set(1.06, 1, 0.74);
-    // Ornate roof crest ridge & twin decorative stone chimneys
-    addBox(roofAssembly, 3.4, 0.22, 0.24, MATS.euroTrim, 0, 13.85, 0);
-    addBox(roofAssembly, 0.85, 1.9, 0.85, MATS.euroLimestone, 5.2, 13.1, -1.8);
-    addBox(roofAssembly, 1.02, 0.18, 1.02, MATS.euroTrim, 5.2, 14.05, -1.8);
+    // 4) MATHEMATICALLY EXACT RECTANGULAR EUROPEAN MANSARD HIPPED ROOF (100% FULL COVERAGE + OVERHANGING EAVES!)
+    function createRectFrustumGeo(bw, bd, tw, td, h) {
+      const bhw = bw / 2, bhd = bd / 2, thw = tw / 2, thd = td / 2;
+      const b0 = [-bhw, 0,  bhd], b1 = [ bhw, 0,  bhd], b2 = [ bhw, 0, -bhd], b3 = [-bhw, 0, -bhd];
+      const t0 = [-thw, h,  thd], t1 = [ thw, h,  thd], t2 = [ thw, h, -thd], t3 = [-thw, h, -thd];
+      const pos = [], uvs = [];
+      function quad(p0, p1, p2, p3, uScale = 1, vScale = 1) {
+        pos.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
+        uvs.push(0, 0, uScale, 0, uScale, vScale, 0, 0, uScale, vScale, 0, vScale);
+      }
+      // Front, Right, Back, Left sloped roof faces + Top cap + Bottom soffit
+      quad(b0, b1, t1, t0, 3.0, 1.0);
+      quad(b1, b2, t2, t1, 2.2, 1.0);
+      quad(b2, b3, t3, t2, 3.0, 1.0);
+      quad(b3, b0, t0, t3, 2.2, 1.0);
+      quad(t0, t1, t2, t3, 2.0, 1.5);
+      quad(b3, b2, b1, b0, 2.0, 1.5);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.computeVertexNormals();
+      return geo;
+    }
 
-    // 3 Classical Arched European Dormer Windows (欧式拱形老虎窗) on Front Roof Slope!
-    [-4.2, 0.4, 4.8].forEach(dx => {
+    const roofAssembly = new THREE.Group();
+    // Generous overhanging stone eaves soffit slab (17.8m x 12.8m) completely covering the 16.5m x 11.4m villa!
+    addBox(roofAssembly, 17.8, 0.22, 12.8, MATS.euroTrim, 0, 10.28, 0);
+    // Lower steep Mansard slope: 17.9m x 12.9m at eaves -> 14.4m x 9.4m at Mansard break (height 2.0m)
+    addMesh(roofAssembly, createRectFrustumGeo(17.9, 12.9, 14.4, 9.4, 2.0), MATS.euroRoofTile, 0, 10.38, 0);
+    // Crisp limestone moulding trim along the Mansard break line
+    addBox(roofAssembly, 14.55, 0.14, 9.55, MATS.euroTrim, 0, 12.38, 0);
+    // Upper hipped roof cap: 14.4m x 9.4m -> classic European ridge 6.0m x 0.35m (height 1.55m)
+    addMesh(roofAssembly, createRectFrustumGeo(14.4, 9.4, 6.0, 0.35, 1.55), MATS.euroRoofTile, 0, 12.44, 0);
+    // Ornate roof crest ridge & decorative European stone chimney
+    addBox(roofAssembly, 6.2, 0.22, 0.38, MATS.euroTrim, 0, 14.02, 0);
+    addBox(roofAssembly, 0.9, 2.1, 0.9, MATS.euroLimestone, 5.0, 13.05, -2.0);
+    addBox(roofAssembly, 1.08, 0.2, 1.08, MATS.euroTrim, 5.0, 14.12, -2.0);
+
+    // 3 Classical Arched European Dormer Windows (欧式拱形老虎窗) seated flush into the Front Mansard Slope!
+    [-4.3, 0.4, 4.9].forEach(dx => {
       const dm = new THREE.Group();
-      dm.position.set(dx, 11.35, 5.35);
-      addBox(dm, 1.55, 1.35, 1.45, MATS.euroLimestone, 0, 0, -0.35);
-      addBox(dm, 1.02, 1.02, 0.08, MATS.ledWarm, 0, -0.05, 0.36, false, false);
-      addBox(dm, 0.06, 1.05, 0.1, MATS.euroIron, 0, -0.05, 0.4);
-      addBox(dm, 1.05, 0.06, 0.1, MATS.euroIron, 0, 0.0, 0.4);
+      dm.position.set(dx, 11.25, 5.65);
+      addBox(dm, 1.55, 1.4, 1.65, MATS.euroLimestone, 0, 0, -0.45);
+      addBox(dm, 1.02, 1.02, 0.08, MATS.ledWarm, 0, -0.04, 0.38, false, false);
+      addBox(dm, 0.06, 1.05, 0.1, MATS.euroIron, 0, -0.04, 0.42);
+      addBox(dm, 1.05, 0.06, 0.1, MATS.euroIron, 0, 0.02, 0.42);
       // Curved arched stone pediment cap on dormer
-      addMesh(dm, new THREE.TorusGeometry(0.76, 0.12, 8, 20, Math.PI), MATS.euroTrim, 0, 0.56, 0.38);
-      addMesh(dm, new THREE.CylinderGeometry(0.78, 0.78, 1.48, 16, 1, false, 0, Math.PI), MATS.euroRoofTile, 0, 0.62, -0.35).rotation.z = Math.PI / 2;
+      addMesh(dm, new THREE.TorusGeometry(0.76, 0.12, 8, 20, Math.PI), MATS.euroTrim, 0, 0.58, 0.4);
+      addMesh(dm, new THREE.CylinderGeometry(0.78, 0.78, 1.68, 16, 1, false, 0, Math.PI), MATS.euroRoofTile, 0, 0.64, -0.45).rotation.z = Math.PI / 2;
       roofAssembly.add(dm);
     });
 
@@ -2493,6 +2521,221 @@
       worldPos: [3.4, 1.9, 1.55], camPos: [5.6, 2.0, 2.0], camTarget: [3.4, 1.85, 1.55]
     }, teaWhite);
 
+    // --- C4) 2F KIDS' ROOM: TOY STORAGE CABINET (TOY CARS, PICTURE BOOKS, 3 PLUSH DOLLS) + STUDY DESK (PC & SWITCH!) ---
+    // Dedicated warm bright showcase light inside 2F Kids' Room foreground play/study zone
+    addWarmLight(f2, 5.1, 2.5, 2.4, 0xfff5e4, 1.15, 7.5);
+
+    // 1) Multi-Tier Open Kids' Toy Storage & Picture Book Cabinet (along X = 7.45, Z: 0.7..3.9, facing -X into room)
+    const toyCab = new THREE.Group();
+    toyCab.position.set(7.42, 0.04, 2.3);
+    f2.add(toyCab);
+    // Warm natural wood & cream open 3-tier cubby frame
+    addBox(toyCab, 0.52, 1.48, 3.0, MATS.naturalWood, 0.24, 0.74, 0); // back board
+    [0.06, 0.52, 0.98, 1.44].forEach(sy => {
+      addBox(toyCab, 0.56, 0.05, 3.04, MATS.naturalWood, 0, sy, 0);
+    });
+    [-1.48, -0.5, 0.5, 1.48].forEach(sz => {
+      addBox(toyCab, 0.56, 1.44, 0.05, MATS.naturalWood, 0, 0.74, sz);
+    });
+    // Warm LED strip inside top of toy organizer
+    addBox(toyCab, 0.04, 0.03, 2.88, MATS.ledWarm, -0.2, 1.39, 0, false, false);
+
+    // 20) Mini Toy Cars Collection (3 sculpted colorful toy cars in bottom cubbies: Red Racer, Yellow Bus, Blue Police!)
+    const toyCarsGroup = new THREE.Group();
+    function addMiniCar(zOff, bodyHex, isBus = false) {
+      const cg = new THREE.Group();
+      cg.position.set(-0.04, 0.14, zOff);
+      const bm = new THREE.MeshStandardMaterial({ color: bodyHex, roughness: 0.28, metalness: 0.3 });
+      if (isBus) {
+        addBox(cg, 0.22, 0.16, 0.36, bm, 0, 0.08, 0);
+        addBox(cg, 0.23, 0.06, 0.28, MATS.glass, 0, 0.11, 0.02, false, false);
+      } else {
+        addBox(cg, 0.2, 0.08, 0.34, bm, 0, 0.05, 0);
+        addBox(cg, 0.17, 0.075, 0.18, bm, 0, 0.12, -0.02);
+        addBox(cg, 0.18, 0.05, 0.12, MATS.glass, 0, 0.12, 0.02, false, false);
+      }
+      [[-0.1, -0.11], [0.1, -0.11], [-0.1, 0.11], [0.1, 0.11]].forEach(([wx, wz]) => {
+        addMesh(cg, new THREE.CylinderGeometry(0.042, 0.042, 0.03, 12), MATS.blackMetal, wx, 0.02, wz).rotation.z = Math.PI / 2;
+      });
+      cg.rotation.y = -Math.PI / 2 + 0.18;
+      toyCarsGroup.add(cg);
+    }
+    addMiniCar(-1.0, 0xef4444, false); // Red sports car
+    addMiniCar(0.0, 0xf59e0b, true);   // Yellow school bus
+    addMiniCar(1.0, 0x3b82f6, false);  // Blue police car
+    toyCab.add(toyCarsGroup);
+    registerItem({
+      id: 'item-kids-cars', name: '儿童玩具车车队（跑车/校车/警车）', cat: 'kids', catLabel: '儿童房玩具',
+      floor: 2, room: '二层儿童房', slot: '儿童收纳柜底层 · 3格玩具车库',
+      keywords: '玩具车 小汽车 跑车 校车 警车 赛车 玩具 儿童房',
+      worldPos: [7.35, 3.65, 2.3], camPos: [4.95, 4.35, 2.6], camTarget: [7.35, 3.7, 2.3]
+    }, toyCarsGroup);
+
+    // 21) Colorful Picture Books & Sketchbooks (middle cubbies: 10 colorful upright books + slanted drawing books + crayon cup!)
+    const booksGroup = new THREE.Group();
+    const bookColors = [0xef4444, 0xf59e0b, 0x10b981, 0x3b82f6, 0x8b5cf6, 0xec4899, 0x14b8a6, 0xf97316];
+    // Upright picture books row in left-middle cubby
+    for (let bi = 0; bi < 8; bi++) {
+      const bm = new THREE.MeshStandardMaterial({ color: bookColors[bi % bookColors.length], roughness: 0.55 });
+      addBox(booksGroup, 0.24, 0.28 + (bi % 3) * 0.04, 0.055, bm, -0.02, 0.7 + (bi % 3) * 0.02, -1.32 + bi * 0.088);
+    }
+    // Face-out illustrated picture books & open sketchpad in center & right middle cubbies
+    function createBookCoverTex(bgHex, title) {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex; ctx.fillRect(0, 0, 128, 160);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(64, 92, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(title, 64, 42);
+      return new THREE.CanvasTexture(c);
+    }
+    const bk1 = addBox(booksGroup, 0.04, 0.34, 0.26, new THREE.MeshStandardMaterial({ map: createBookCoverTex('#2563eb', '太空绘本') }), -0.08, 0.74, -0.18);
+    bk1.rotation.z = -0.18;
+    const bk2 = addBox(booksGroup, 0.04, 0.34, 0.26, new THREE.MeshStandardMaterial({ map: createBookCoverTex('#16a34a', '恐龙画本') }), -0.08, 0.74, 0.18);
+    bk2.rotation.z = -0.18;
+    const bk3 = addBox(booksGroup, 0.04, 0.32, 0.26, new THREE.MeshStandardMaterial({ map: createBookCoverTex('#ea580c', '涂鸦画册') }), -0.08, 0.73, 0.85);
+    bk3.rotation.z = -0.18;
+    // Crayon cup beside drawing books
+    addMesh(booksGroup, new THREE.CylinderGeometry(0.055, 0.048, 0.12, 12), MATS.whiteMatte, -0.08, 0.62, 1.25);
+    [0xef4444, 0x3b82f6, 0xfacc15, 0x22c55e].forEach((ch, ci) => {
+      addMesh(booksGroup, new THREE.CylinderGeometry(0.01, 0.01, 0.16, 8), new THREE.MeshStandardMaterial({ color: ch }), -0.08 + (ci - 1.5) * 0.015, 0.67, 1.25 + (ci % 2 - 0.5) * 0.02);
+    });
+    toyCab.add(booksGroup);
+    registerItem({
+      id: 'item-kids-books', name: '各种儿童绘本与涂鸦画本', cat: 'kids', catLabel: '儿童房玩具',
+      floor: 2, room: '二层儿童房', slot: '儿童收纳柜中层 · 绘本画册展示格',
+      keywords: '画本 绘本 故事书 图画书 涂鸦 蜡笔 书 玩具 儿童房',
+      worldPos: [7.35, 4.18, 2.3], camPos: [4.95, 4.55, 2.3], camTarget: [7.35, 4.18, 2.3]
+    }, booksGroup);
+
+    // 22) 3 Distinct Sculpted Plush Dolls (Top 3 Cubbies + Top Shelf: Teddy Bear, Green Baby Dino, Pink Long-Ear Bunny!)
+    // Doll 1: Brown Teddy Bear (Left Top Cubby)
+    const bearGroup = new THREE.Group();
+    bearGroup.position.set(-0.04, 1.02, -0.98);
+    const bearMat = new THREE.MeshStandardMaterial({ color: 0x92582c, roughness: 0.92 });
+    const bearLight = new THREE.MeshStandardMaterial({ color: 0xd9a773, roughness: 0.9 });
+    addMesh(bearGroup, new THREE.SphereGeometry(0.13, 14, 14), bearMat, 0, 0.13, 0).scale.set(0.95, 1.08, 0.85);
+    addMesh(bearGroup, new THREE.SphereGeometry(0.115, 14, 14), bearMat, 0, 0.31, 0);
+    addMesh(bearGroup, new THREE.SphereGeometry(0.045, 10, 10), bearMat, 0, 0.41, -0.08);
+    addMesh(bearGroup, new THREE.SphereGeometry(0.045, 10, 10), bearMat, 0, 0.41, 0.08);
+    addMesh(bearGroup, new THREE.SphereGeometry(0.045, 10, 10), bearLight, -0.1, 0.29, 0); // snout
+    addMesh(bearGroup, new THREE.SphereGeometry(0.06, 10, 10), bearMat, -0.06, 0.05, -0.09);
+    addMesh(bearGroup, new THREE.SphereGeometry(0.06, 10, 10), bearMat, -0.06, 0.05, 0.09);
+    toyCab.add(bearGroup);
+    registerItem({
+      id: 'item-doll-bear', name: '棕色泰迪熊毛绒玩偶', cat: 'kids', catLabel: '儿童房玩偶',
+      floor: 2, room: '二层儿童房', slot: '儿童收纳柜顶格左侧 · 玩偶1号',
+      keywords: '玩偶 泰迪熊 小熊 毛绒玩具 公仔 玩具 儿童房',
+      worldPos: [7.35, 4.65, 1.32], camPos: [5.1, 4.85, 1.45], camTarget: [7.35, 4.62, 1.32]
+    }, bearGroup);
+
+    // Doll 2: Cute Green Baby Dinosaur (Center Top Cubby)
+    const dinoGroup = new THREE.Group();
+    dinoGroup.position.set(-0.04, 1.02, 0.0);
+    const dinoMat = new THREE.MeshStandardMaterial({ color: 0x34a853, roughness: 0.85 });
+    const dinoSpike = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.7 });
+    addMesh(dinoGroup, new THREE.SphereGeometry(0.13, 14, 14), dinoMat, 0, 0.14, 0).scale.set(1.1, 1.15, 0.9);
+    addMesh(dinoGroup, new THREE.SphereGeometry(0.105, 14, 14), dinoMat, -0.05, 0.31, 0).scale.set(1.25, 0.95, 0.9);
+    addMesh(dinoGroup, new THREE.ConeGeometry(0.055, 0.2, 10), dinoMat, 0.14, 0.09, 0).rotation.z = -1.2; // tail
+    [0.39, 0.31, 0.22].forEach((sy, si) => {
+      addMesh(dinoGroup, new THREE.ConeGeometry(0.025, 0.06, 6), dinoSpike, 0.08 + si * 0.02, sy, 0).rotation.z = -0.6;
+    });
+    toyCab.add(dinoGroup);
+    registerItem({
+      id: 'item-doll-dino', name: '绿色萌趣小恐龙玩偶', cat: 'kids', catLabel: '儿童房玩偶',
+      floor: 2, room: '二层儿童房', slot: '儿童收纳柜顶格中间 · 玩偶2号',
+      keywords: '玩偶 恐龙 小恐龙 毛绒玩具 公仔 玩具 儿童房',
+      worldPos: [7.35, 4.65, 2.3], camPos: [5.1, 4.85, 2.3], camTarget: [7.35, 4.62, 2.3]
+    }, dinoGroup);
+
+    // Doll 3: Pink Long-Ear Bunny Plush (Right Top Cubby)
+    const bunnyGroup = new THREE.Group();
+    bunnyGroup.position.set(-0.04, 1.02, 0.98);
+    const bunnyMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.9 });
+    addMesh(bunnyGroup, new THREE.SphereGeometry(0.115, 14, 14), bunnyMat, 0, 0.12, 0).scale.set(0.95, 1.15, 0.9);
+    addMesh(bunnyGroup, new THREE.SphereGeometry(0.1, 14, 14), bunnyMat, 0, 0.28, 0);
+    // Tall iconic bunny ears!
+    const ear1 = addMesh(bunnyGroup, new THREE.CylinderGeometry(0.028, 0.036, 0.19, 10), bunnyMat, 0, 0.43, -0.055);
+    ear1.rotation.x = -0.15;
+    const ear2 = addMesh(bunnyGroup, new THREE.CylinderGeometry(0.028, 0.036, 0.19, 10), bunnyMat, 0, 0.43, 0.055);
+    ear2.rotation.x = 0.15;
+    addMesh(bunnyGroup, new THREE.SphereGeometry(0.04, 10, 10), MATS.whiteMatte, 0.11, 0.08, 0); // fluffy tail
+    toyCab.add(bunnyGroup);
+    registerItem({
+      id: 'item-doll-bunny', name: '粉色长耳兔毛绒玩偶', cat: 'kids', catLabel: '儿童房玩偶',
+      floor: 2, room: '二层儿童房', slot: '儿童收纳柜顶格右侧 · 玩偶3号',
+      keywords: '玩偶 兔子 长耳兔 粉色 毛绒玩具 公仔 玩具 儿童房',
+      worldPos: [7.35, 4.65, 3.28], camPos: [5.1, 4.85, 3.15], camTarget: [7.35, 4.62, 3.28]
+    }, bunnyGroup);
+
+    // 2) Kids' Study Desk with Computer & Nintendo Switch (along X = 2.68, Z: 1.5..3.9, facing +X into room)
+    const kidsDesk = new THREE.Group();
+    kidsDesk.position.set(2.68, 0.04, 2.65);
+    f2.add(kidsDesk);
+    addBox(kidsDesk, 0.78, 0.06, 2.0, MATS.naturalWood, 0, 0.74, 0);
+    addBox(kidsDesk, 0.72, 0.72, 0.06, MATS.whiteMatte, 0, 0.36, -0.92);
+    addBox(kidsDesk, 0.72, 0.72, 0.06, MATS.whiteMatte, 0, 0.36, 0.92);
+    // Cute misty-blue kids' study chair
+    addBox(kidsDesk, 0.42, 0.08, 0.44, MATS.tealKids, 0.56, 0.44, 0.1);
+    addBox(kidsDesk, 0.08, 0.42, 0.42, MATS.tealKids, 0.74, 0.66, 0.1);
+    addMesh(kidsDesk, new THREE.CylinderGeometry(0.035, 0.2, 0.42, 12), MATS.whiteMatte, 0.56, 0.21, 0.1);
+
+    // 23) Kids' Desktop Computer with Glowing Space Planet Screen, Keyboard & Mouse
+    const kidsPcGroup = new THREE.Group();
+    kidsPcGroup.position.set(-0.1, 0.77, -0.35);
+    function createSpaceScreenTex() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 256, 160);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(128, 80, 38, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.ellipse(128, 82, 68, 16, -0.25, 0, Math.PI * 2); ctx.stroke();
+      return new THREE.CanvasTexture(c);
+    }
+    // Monitor frame + glowing screen + silver stand
+    addBox(kidsPcGroup, 0.04, 0.42, 0.66, MATS.blackMetal, 0, 0.3, 0);
+    addBox(kidsPcGroup, 0.045, 0.36, 0.6, new THREE.MeshStandardMaterial({ map: createSpaceScreenTex(), emissive: 0x1d4ed8, emissiveIntensity: 0.4 }), 0.005, 0.3, 0, false, false);
+    addBox(kidsPcGroup, 0.04, 0.14, 0.1, chromeMat, -0.02, 0.07, 0);
+    addBox(kidsPcGroup, 0.18, 0.02, 0.24, chromeMat, 0.02, 0.01, 0);
+    // Keyboard & Mouse
+    addBox(kidsPcGroup, 0.16, 0.02, 0.44, MATS.whiteMatte, 0.24, 0.015, 0);
+    addBox(kidsPcGroup, 0.09, 0.025, 0.06, MATS.whiteMatte, 0.24, 0.018, 0.32);
+    kidsDesk.add(kidsPcGroup);
+    registerItem({
+      id: 'item-kids-pc', name: '儿童学习台式电脑', cat: 'kids', catLabel: '儿童房数码',
+      floor: 2, room: '二层儿童房', slot: '儿童书桌左侧 · 学习电脑位',
+      keywords: '电脑 台式电脑 显示器 键盘 学习桌 数码 儿童房',
+      worldPos: [2.68, 4.5, 2.3], camPos: [4.85, 4.65, 2.55], camTarget: [2.68, 4.42, 2.3]
+    }, kidsPcGroup);
+
+    // 24) Nintendo Switch (Iconic Neon Blue & Neon Red Joy-Cons + Dock!)
+    const switchGroup = new THREE.Group();
+    switchGroup.position.set(0.06, 0.78, 0.56);
+    const joyBlue = new THREE.MeshStandardMaterial({ color: 0x00b4d8, roughness: 0.35 });
+    const joyRed = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 });
+    // Handheld Switch resting upright on angled stand (facing +X!)
+    const swConsole = new THREE.Group();
+    swConsole.position.set(0.05, 0.085, 0);
+    swConsole.rotation.z = 0.28;
+    addBox(swConsole, 0.028, 0.14, 0.24, MATS.blackMetal, 0, 0, 0);
+    addBox(swConsole, 0.032, 0.115, 0.2, new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.75 }), 0.002, 0, 0, false, false);
+    // Iconic Neon Blue Left Joy-Con & Neon Red Right Joy-Con!
+    addBox(swConsole, 0.03, 0.14, 0.065, joyBlue, 0, 0, -0.15);
+    addBox(swConsole, 0.03, 0.14, 0.065, joyRed, 0, 0, 0.15);
+    // Tiny black joysticks
+    addMesh(swConsole, new THREE.CylinderGeometry(0.012, 0.012, 0.018, 10), MATS.blackMetal, 0.02, 0.025, -0.15).rotation.z = Math.PI / 2;
+    addMesh(swConsole, new THREE.CylinderGeometry(0.012, 0.012, 0.018, 10), MATS.blackMetal, 0.02, -0.025, 0.15).rotation.z = Math.PI / 2;
+    switchGroup.add(swConsole);
+    // Matte Black Switch TV Dock right behind it
+    addBox(switchGroup, 0.08, 0.15, 0.24, MATS.charcoal, -0.16, 0.075, 0);
+    kidsDesk.add(switchGroup);
+    registerItem({
+      id: 'item-kids-switch', name: 'Nintendo Switch 游戏机（红蓝手柄）', cat: 'kids', catLabel: '儿童房数码',
+      floor: 2, room: '二层儿童房', slot: '儿童书桌右侧 · Switch 底座旁',
+      keywords: 'switch 任天堂 游戏机 掌机 手柄 红蓝 游戏 玩具 儿童房',
+      worldPos: [2.74, 4.32, 3.21], camPos: [4.65, 4.58, 3.25], camTarget: [2.74, 4.28, 3.21]
+    }, switchGroup);
+
     // --- D) 3D GLOWING TARGET BEACON (VERTICAL LIGHT BEAM + PULSING HALO RING) ---
     const beaconGroup = new THREE.Group();
     beaconGroup.visible = false;
@@ -3141,7 +3384,8 @@
         fridge: 'bg-rose-500/20 text-rose-300 border-rose-400/35',
         kitchen: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
         tea: 'bg-teal-500/20 text-teal-300 border-teal-400/35',
-        coffee: 'bg-orange-500/20 text-orange-300 border-orange-400/35'
+        coffee: 'bg-orange-500/20 text-orange-300 border-orange-400/35',
+        kids: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/35'
       };
 
       filtered.forEach(it => {
@@ -3275,7 +3519,7 @@
       appState.locatedItemId = null;
       beaconGroup.visible = false;
       document.getElementById('item-beacon-tag').classList.add('hidden');
-      const targetFloor = mode === 'closet' ? 3 : 1;
+      const targetFloor = mode === 'closet' ? 3 : (mode === 'kids' ? 2 : 1);
       appState.activeFloor = String(targetFloor);
       document.querySelectorAll('.floor-btn').forEach(btn => {
         const active = btn.dataset.floor === String(targetFloor);
@@ -3294,6 +3538,9 @@
       } else if (mode === 'tea') {
         flyToCamera([5.75, 1.78, 2.35], [5.72, 0.92, -0.45], instant);
         showToast('已切换至 1F 茶区：铁观音、龙井、大红袍、普洱茶饼与老白茶一览无遗');
+      } else if (mode === 'kids') {
+        flyToCamera([4.6, 6.45, 9.2], [5.15, 4.25, 2.35], instant);
+        showToast('已切换至 2F 儿童房：玩具收纳柜（玩具车/画本/3种玩偶）与电脑 Switch 书桌');
       } else {
         fridgeOpen = true;
         if (instant && fridgeDoorLeft && fridgeDoorRight) { fridgeDoorLeft.rotation.y = -1.85; fridgeDoorRight.rotation.y = 1.85; }
@@ -3305,6 +3552,7 @@
     document.getElementById('btn-view-closet').addEventListener('click', () => openShowcaseView('closet'));
     document.getElementById('btn-view-fridge').addEventListener('click', () => openShowcaseView('fridge'));
     document.getElementById('btn-view-tea').addEventListener('click', () => openShowcaseView('tea'));
+    document.getElementById('btn-view-kids').addEventListener('click', () => openShowcaseView('kids'));
 
     // Init UI
     syncShellVisibility();
@@ -3424,10 +3672,9 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Start on Grand Country Garden European Villa Exterior Overview
-    appState.finderMode = false;
-    updateMepVisuals();
-    flyToCamera([11.5, 14.5, 34.5], [-3.2, 5.2, 1.0], true);
+    // Start on 2F Kids' Room Toy Storage & Study Desk Showcase
+    appState.finderMode = true;
+    openShowcaseView('kids', true);
     syncCameraFromSpherical();
     animate();
   </script>
