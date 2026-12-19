@@ -268,18 +268,6 @@
             <span class="sidebar-label">总览工作台</span>
           </button>
 
-          <!-- Recents Tree -->
-          <div class="pt-1">
-            <button type="button" id="toggleRecentsGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
-              <span class="flex items-center gap-2.5">
-                <i data-lucide="history" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
-                <span class="sidebar-label">最近更新</span>
-              </span>
-              <i data-lucide="chevron-down" id="recentsChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] dark:text-[#71717a] transition-transform"></i>
-            </button>
-            <div id="recentsTree" class="sidebar-label tree-rail mt-1 space-y-0.5"></div>
-          </div>
-
           <!-- Atlases Tree -->
           <div class="pt-1">
             <button type="button" id="toggleAtlasesGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
@@ -836,7 +824,7 @@
       expandedId: "co-LEN", // Pre-expand latest item to showcase Panelo inline drawer
       editingNoteId: null,
       sidebarCollapsed: false,
-      groups: { recents: true, atlases: true, sectors: true },
+      groups: { atlases: true, sectors: true },
       pathMode: persisted.pathMode || "online",
       openNewTab: persisted.openNewTab !== undefined ? persisted.openNewTab : true,
       starred: new Set(Array.isArray(persisted.starred) ? persisted.starred : ["co-NVDA", "co-AAPL", "ind-datacenter"]),
@@ -1065,18 +1053,6 @@
       document.getElementById("sideCountArchived").textContent = state.archived.size;
       document.getElementById("sideCountStarred").textContent = activeNonArchived.filter(a => state.starred.has(a.id)).length;
 
-      // Recents tree (6 items updated 2026-12-19)
-      const recents = state.atlases.filter(a => isRecent24h(a) && !state.archived.has(a.id)).slice(0, 6);
-      const recentsTree = document.getElementById("recentsTree");
-      recentsTree.innerHTML = recents.map(item => {
-        const isSel = state.expandedId === item.id && state.nav !== "analytics";
-        return `
-          <button type="button" data-jump-id="${item.id}" class="tree-item ${isSel ? "is-active bg-[#efefef] dark:bg-[#27272a] font-medium text-[#111111] dark:text-[#f4f4f5]" : "text-[#525252] dark:text-[#a1a1aa]"} flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12.5px] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
-            <span class="truncate">${escapeHtml(item.tickers[0])} · ${escapeHtml(item.shortTitle.replace(/^[A-Za-z0-9.\s/]+/, ""))}</span>
-          </button>
-        `;
-      }).join("");
-
       // Sectors tree
       const sectorIds = ["ai_infra", "hard_tech", "media", "consumer", "realestate"];
       const sectorsTree = document.getElementById("sectorsTree");
@@ -1104,8 +1080,6 @@
       document.getElementById("sidebarBaseUrl").textContent = state.pathMode === "online" ? "antuotuo4000.github.io/DataCenter" : "./Data/{path}";
 
       // Group visibility
-      document.getElementById("recentsTree").classList.toggle("hidden", !state.groups.recents);
-      document.getElementById("recentsChevron").style.transform = state.groups.recents ? "" : "rotate(-90deg)";
       document.getElementById("atlasesTree").classList.toggle("hidden", !state.groups.atlases);
       document.getElementById("atlasesChevron").style.transform = state.groups.atlases ? "" : "rotate(-90deg)";
       document.getElementById("sectorsTree").classList.toggle("hidden", !state.groups.sectors);
@@ -2181,10 +2155,6 @@
       document.getElementById("mobileCloseBtn").addEventListener("click", closeMobileSidebar);
       document.getElementById("mobileBackdrop").addEventListener("click", closeMobileSidebar);
 
-      document.getElementById("toggleRecentsGroup").addEventListener("click", () => {
-        state.groups.recents = !state.groups.recents;
-        renderSidebar();
-      });
       document.getElementById("toggleAtlasesGroup").addEventListener("click", () => {
         state.groups.atlases = !state.groups.atlases;
         renderSidebar();
