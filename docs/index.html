@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DataCenter · 图谱研究后台</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: "media" };</script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light dark;
       --bg-app: #ffffff;
       --bg-sidebar: #fbfbfb;
+      --bg-surface: #ffffff;
       --bg-hover: #f6f6f6;
       --bg-active: #efefef;
       --border-hairline: #ececec;
@@ -20,9 +23,57 @@
       --ink-primary: #111111;
       --ink-secondary: #666666;
       --ink-muted: #9a9a9a;
+      --accent-bg: #111111;
+      --accent-ink: #ffffff;
       --dot-amber: #f59e0b;
       --dot-green: #22c55e;
       --dot-gray: #a3a3a3;
+      --scrollbar-thumb: #e2e2e2;
+      --scrollbar-thumb-hover: #c8c8c8;
+      --tree-rail: #e8e8e8;
+      --tree-dot: #d4d4d4;
+      --tree-dot-active: #111111;
+      --chart-bg-dot: #e6e6e6;
+      --chart-fg-dot: #111111;
+      --chart-fg-hover: #000000;
+      --chart-fg-active: #f59e0b;
+      --chart-marker-line: #c8c8c8;
+      --chart-marker-text: #525252;
+      --chart-axis-text: #8c8c8c;
+      --chart-baseline: #b3b3b3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-app: #0a0a0b;
+        --bg-sidebar: #111113;
+        --bg-surface: #141416;
+        --bg-hover: #1d1d21;
+        --bg-active: #27272a;
+        --border-hairline: #222226;
+        --border-strong: #3f3f46;
+        --ink-primary: #f4f4f5;
+        --ink-secondary: #a1a1aa;
+        --ink-muted: #71717a;
+        --accent-bg: #f4f4f5;
+        --accent-ink: #0a0a0b;
+        --dot-amber: #fbbf24;
+        --dot-green: #4ade80;
+        --dot-gray: #71717a;
+        --scrollbar-thumb: #2e2e34;
+        --scrollbar-thumb-hover: #45454e;
+        --tree-rail: #27272a;
+        --tree-dot: #3f3f46;
+        --tree-dot-active: #f4f4f5;
+        --chart-bg-dot: #232329;
+        --chart-fg-dot: #e4e4e7;
+        --chart-fg-hover: #ffffff;
+        --chart-fg-active: #fbbf24;
+        --chart-marker-line: #3a3a42;
+        --chart-marker-text: #a1a1aa;
+        --chart-axis-text: #71717a;
+        --chart-baseline: #52525b;
+      }
     }
 
     * {
@@ -57,11 +108,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #e2e2e2;
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #c8c8c8;
+      background: var(--scrollbar-thumb-hover);
     }
 
     /* Sidebar tree rail */
@@ -69,7 +120,7 @@
       position: relative;
       margin-left: 11px;
       padding-left: 16px;
-      border-left: 1px solid #e8e8e8;
+      border-left: 1px solid var(--tree-rail);
     }
     .tree-item {
       position: relative;
@@ -83,12 +134,50 @@
       width: 4px;
       height: 4px;
       border-radius: 999px;
-      background-color: #d4d4d4;
+      background-color: var(--tree-dot);
       transition: background-color 150ms ease, transform 150ms ease;
     }
     .tree-item.is-active::before {
-      background-color: #111111;
+      background-color: var(--tree-dot-active);
       transform: translateY(-50%) scale(1.25);
+    }
+
+    /* Semantic active states for JS-toggled controls (auto light/dark) */
+    .range-btn.is-active,
+    .pill-btn.is-active {
+      background-color: var(--accent-bg) !important;
+      color: var(--accent-ink) !important;
+    }
+    .nav-btn.is-active,
+    .tree-item.is-active {
+      background-color: var(--bg-active) !important;
+      color: var(--ink-primary) !important;
+      font-weight: 500;
+    }
+    .path-mode-btn.is-active {
+      border-color: var(--accent-bg) !important;
+      background-color: var(--accent-bg) !important;
+      color: var(--accent-ink) !important;
+    }
+    .hero-kpi-btn.is-active .hero-kpi-bar {
+      opacity: 1;
+    }
+    .hero-kpi-btn.is-active .hero-kpi-val {
+      color: var(--ink-primary) !important;
+    }
+    #openNewTabSwitch[aria-checked="true"] {
+      background-color: var(--accent-bg);
+    }
+    #openNewTabSwitch[aria-checked="false"] {
+      background-color: var(--border-strong);
+    }
+    #openNewTabSwitch[aria-checked="true"] #openNewTabKnob {
+      background-color: var(--accent-ink);
+      transform: translateX(1rem);
+    }
+    #openNewTabSwitch[aria-checked="false"] #openNewTabKnob {
+      background-color: #ffffff;
+      transform: translateX(0.125rem);
     }
 
     /* Accordion expand animation */
@@ -133,30 +222,30 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-white text-[#111111] selection:bg-[#111111] selection:text-white">
+<body class="min-h-screen bg-white dark:bg-[#0a0a0b] text-[#111111] dark:text-[#f4f4f5] selection:bg-[#111111] dark:selection:bg-[#f4f4f5] selection:text-white dark:selection:text-[#0a0a0b]">
   <!-- Mobile Sidebar Backdrop -->
-  <div id="mobileBackdrop" class="fixed inset-0 z-30 hidden bg-black/25 backdrop-blur-[1px] lg:hidden"></div>
+  <div id="mobileBackdrop" class="fixed inset-0 z-30 hidden bg-black/25 dark:bg-black/60 backdrop-blur-[1px] lg:hidden"></div>
 
   <div class="flex min-h-screen w-full overflow-x-hidden">
     <!-- Left Sidebar -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[244px] shrink-0 -translate-x-full flex-col border-r border-[#ececec] bg-[#fbfbfb] transition-all duration-200 lg:static lg:translate-x-0">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[244px] shrink-0 -translate-x-full flex-col border-r border-[#ececec] dark:border-[#222226] bg-[#fbfbfb] dark:bg-[#111113] transition-all duration-200 lg:static lg:translate-x-0">
       <!-- Brand Header -->
       <div class="flex h-[54px] items-center justify-between px-4">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-[#e6e6e6] bg-[#f4f4f5]">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-[#e6e6e6] dark:border-[#2a2a30] bg-[#f4f4f5] dark:bg-[#1e1e22] text-[#111111] dark:text-[#f4f4f5]">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="12" y1="2.5" x2="12" y2="21.5" />
               <line x1="2.5" y1="12" x2="21.5" y2="12" />
               <line x1="5.2" y1="5.2" x2="18.8" y2="18.8" />
               <line x1="18.8" y1="5.2" x2="5.2" y2="18.8" />
             </svg>
           </span>
-          <span class="sidebar-label text-[14px] font-semibold tracking-[-0.015em] text-[#111111]">DataCenter</span>
+          <span class="sidebar-label text-[14px] font-semibold tracking-[-0.015em] text-[#111111] dark:text-[#f4f4f5]">DataCenter</span>
         </button>
-        <button id="sidebarCollapseBtn" type="button" title="收起侧边栏" class="hidden h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] transition hover:bg-[#efefef] hover:text-[#111111] lg:flex">
+        <button id="sidebarCollapseBtn" type="button" title="收起侧边栏" class="hidden h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] dark:text-[#82828c] transition hover:bg-[#efefef] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] lg:flex">
           <i data-lucide="panel-left" class="h-4 w-4"></i>
         </button>
-        <button id="mobileCloseBtn" type="button" title="关闭菜单" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] hover:bg-[#efefef] hover:text-[#111111] lg:hidden">
+        <button id="mobileCloseBtn" type="button" title="关闭菜单" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] dark:text-[#82828c] hover:bg-[#efefef] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] lg:hidden">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
@@ -164,99 +253,99 @@
       <!-- Sidebar Body -->
       <div class="flex-1 overflow-y-auto px-3 pb-4 pt-1">
         <!-- Search Trigger -->
-        <button id="openSearchBtn" type="button" class="mb-2 flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[13px] text-[#666666] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+        <button id="openSearchBtn" type="button" class="mb-2 flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[13px] text-[#666666] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
           <span class="flex items-center gap-2.5">
-            <i data-lucide="search" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+            <i data-lucide="search" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
             <span class="sidebar-label">搜索图谱</span>
           </span>
-          <span class="sidebar-label font-mono-label text-[10px] text-[#9a9a9a]">⌘K</span>
+          <span class="sidebar-label font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a]">⌘K</span>
         </button>
 
         <!-- Primary Nav -->
         <nav class="space-y-0.5">
-          <button type="button" data-nav="overview" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
-            <i data-lucide="home" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+          <button type="button" data-nav="overview" class="nav-btn flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+            <i data-lucide="home" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
             <span class="sidebar-label">总览工作台</span>
           </button>
 
           <!-- Recents Tree -->
           <div class="pt-1">
-            <button type="button" id="toggleRecentsGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" id="toggleRecentsGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="history" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="history" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">最近更新</span>
               </span>
-              <i data-lucide="chevron-down" id="recentsChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] transition-transform"></i>
+              <i data-lucide="chevron-down" id="recentsChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] dark:text-[#71717a] transition-transform"></i>
             </button>
             <div id="recentsTree" class="sidebar-label tree-rail mt-1 space-y-0.5"></div>
           </div>
 
           <!-- Atlases Tree -->
           <div class="pt-1">
-            <button type="button" id="toggleAtlasesGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" id="toggleAtlasesGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="layers" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="layers" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">图谱目录</span>
               </span>
-              <i data-lucide="chevron-down" id="atlasesChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] transition-transform"></i>
+              <i data-lucide="chevron-down" id="atlasesChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] dark:text-[#71717a] transition-transform"></i>
             </button>
             <div id="atlasesTree" class="sidebar-label tree-rail mt-1 space-y-0.5">
-              <button type="button" data-nav="all" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+              <button type="button" data-nav="all" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                 <span>全部图谱</span>
-                <span id="sideCountAll" class="font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">59</span>
+                <span id="sideCountAll" class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">59</span>
               </button>
-              <button type="button" data-nav="industry" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+              <button type="button" data-nav="industry" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                 <span>行业全景</span>
-                <span id="sideCountIndustry" class="font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">13</span>
+                <span id="sideCountIndustry" class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">13</span>
               </button>
-              <button type="button" data-nav="company" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+              <button type="button" data-nav="company" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                 <span>个股导图</span>
-                <span id="sideCountCompany" class="font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">46</span>
+                <span id="sideCountCompany" class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">46</span>
               </button>
-              <button type="button" data-nav="archived" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+              <button type="button" data-nav="archived" class="tree-item flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                 <span>已归档</span>
-                <span id="sideCountArchived" class="font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">0</span>
+                <span id="sideCountArchived" class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">0</span>
               </button>
             </div>
           </div>
 
           <!-- Sectors Tree -->
           <div class="pt-1">
-            <button type="button" id="toggleSectorsGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" id="toggleSectorsGroup" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="compass" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="compass" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">行业板块</span>
               </span>
-              <i data-lucide="chevron-down" id="sectorsChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] transition-transform"></i>
+              <i data-lucide="chevron-down" id="sectorsChevron" class="sidebar-label h-3.5 w-3.5 text-[#a3a3a3] dark:text-[#71717a] transition-transform"></i>
             </button>
             <div id="sectorsTree" class="sidebar-label tree-rail mt-1 space-y-0.5"></div>
           </div>
 
           <!-- Divider space -->
           <div class="pt-3">
-            <button type="button" data-nav="analytics" class="nav-btn flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" data-nav="analytics" class="nav-btn flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="bar-chart-2" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="bar-chart-2" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">数据洞察</span>
               </span>
-              <i data-lucide="chevron-right" class="sidebar-label h-3.5 w-3.5 text-[#b5b5b5]"></i>
+              <i data-lucide="chevron-right" class="sidebar-label h-3.5 w-3.5 text-[#b5b5b5] dark:text-[#52525b]"></i>
             </button>
-            <button type="button" data-nav="starred" class="nav-btn flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" data-nav="starred" class="nav-btn flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="star" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="star" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">收藏夹</span>
               </span>
-              <span id="sideCountStarred" class="sidebar-label font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">0</span>
+              <span id="sideCountStarred" class="sidebar-label font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">0</span>
             </button>
-            <button type="button" id="syncGithubBtn" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+            <button type="button" id="syncGithubBtn" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <span class="flex items-center gap-2.5">
-                <i data-lucide="git-branch" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+                <i data-lucide="git-branch" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
                 <span class="sidebar-label">GitHub 同步</span>
               </span>
-              <span id="syncDot" class="sidebar-label h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>
+              <span id="syncDot" class="sidebar-label h-1.5 w-1.5 rounded-full bg-[#22c55e] dark:bg-[#4ade80]"></span>
             </button>
-            <button type="button" id="openSettingsBtn" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
-              <i data-lucide="settings" class="h-3.5 w-3.5 text-[#8c8c8c]"></i>
+            <button type="button" id="openSettingsBtn" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+              <i data-lucide="settings" class="h-3.5 w-3.5 text-[#8c8c8c] dark:text-[#82828c]"></i>
               <span class="sidebar-label">路径设置</span>
             </button>
           </div>
@@ -264,61 +353,61 @@
       </div>
 
       <!-- Sidebar Footer -->
-      <div class="sidebar-label border-t border-[#ececec] px-4 py-3">
+      <div class="sidebar-label border-t border-[#ececec] dark:border-[#222226] px-4 py-3">
         <div class="flex items-center justify-between">
-          <span class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">PATH MODE</span>
-          <button id="quickPathToggle" type="button" class="rounded bg-[#f0f0f0] px-1.5 py-0.5 font-mono-label text-[10px] font-medium text-[#111111] transition hover:bg-[#e4e4e4]">
+          <span class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">PATH MODE</span>
+          <button id="quickPathToggle" type="button" class="rounded bg-[#f0f0f0] dark:bg-[#1e1e22] px-1.5 py-0.5 font-mono-label text-[10px] font-medium text-[#111111] dark:text-[#f4f4f5] transition hover:bg-[#e4e4e4] dark:hover:bg-[#2c2c32]">
             ONLINE
           </button>
         </div>
-        <div class="mt-1 truncate font-mono-label text-[10px] text-[#a3a3a3]" id="sidebarBaseUrl">
+        <div class="mt-1 truncate font-mono-label text-[10px] text-[#a3a3a3] dark:text-[#71717a]" id="sidebarBaseUrl">
           antuotuo4000.github.io/DataCenter
         </div>
       </div>
     </aside>
 
     <!-- Main Workspace -->
-    <div class="flex min-w-0 flex-1 flex-col bg-white">
+    <div class="flex min-w-0 flex-1 flex-col bg-white dark:bg-[#0a0a0b]">
       <!-- Top Bar (Single crisp line) -->
-      <header class="sticky top-0 z-20 flex h-[54px] items-center justify-between border-b border-[#ececec] bg-white/95 px-4 backdrop-blur-sm sm:px-7">
+      <header class="sticky top-0 z-20 flex h-[54px] items-center justify-between border-b border-[#ececec] dark:border-[#222226] bg-white/95 dark:bg-[#0a0a0b]/95 px-4 backdrop-blur-sm sm:px-7">
         <div class="flex min-w-0 items-center gap-2.5">
-          <button id="mobileMenuBtn" type="button" title="打开导航" class="flex h-8 w-8 items-center justify-center rounded-md text-[#666666] hover:bg-[#f3f3f3] lg:hidden">
+          <button id="mobileMenuBtn" type="button" title="打开导航" class="flex h-8 w-8 items-center justify-center rounded-md text-[#666666] dark:text-[#a1a1aa] hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] lg:hidden">
             <i data-lucide="menu" class="h-4 w-4"></i>
           </button>
-          <button id="sidebarExpandBtn" type="button" title="展开侧边栏" class="hidden h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] hover:bg-[#f3f3f3] hover:text-[#111111]">
+          <button id="sidebarExpandBtn" type="button" title="展开侧边栏" class="hidden h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] dark:text-[#82828c] hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
             <i data-lucide="panel-left-open" class="h-4 w-4"></i>
           </button>
           <div class="flex min-w-0 items-center gap-2 truncate font-mono-label text-[11px] uppercase">
-            <span class="text-[#8c8c8c]">DATACENTER</span>
-            <span class="text-[#d4d4d4]">/</span>
-            <span id="breadcrumbSection" class="font-semibold text-[#111111]">OVERVIEW</span>
-            <span class="hidden text-[#d4d4d4] sm:inline">·</span>
-            <span id="breadcrumbMeta" class="hidden truncate text-[#8c8c8c] sm:inline">DEC 16 – DEC 19 · 59 ATLASES</span>
+            <span class="text-[#8c8c8c] dark:text-[#82828c]">DATACENTER</span>
+            <span class="text-[#d4d4d4] dark:text-[#52525b]">/</span>
+            <span id="breadcrumbSection" class="font-semibold text-[#111111] dark:text-[#f4f4f5]">OVERVIEW</span>
+            <span class="hidden text-[#d4d4d4] dark:text-[#52525b] sm:inline">·</span>
+            <span id="breadcrumbMeta" class="hidden truncate text-[#8c8c8c] dark:text-[#82828c] sm:inline">DEC 16 – DEC 19 · 59 ATLASES</span>
           </div>
         </div>
 
         <!-- Right Controls -->
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div class="flex items-center rounded-lg bg-transparent p-0.5" role="group" aria-label="时间范围">
-            <button type="button" data-range="24h" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] transition hover:text-[#111111]">24H</button>
-            <button type="button" data-range="3d" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] transition hover:text-[#111111]">3D</button>
-            <button type="button" data-range="all" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] transition hover:text-[#111111]">ALL</button>
+            <button type="button" data-range="24h" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] dark:text-[#8e8e98] transition hover:text-[#111111] dark:hover:text-[#f4f4f5]">24H</button>
+            <button type="button" data-range="3d" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] dark:text-[#8e8e98] transition hover:text-[#111111] dark:hover:text-[#f4f4f5]">3D</button>
+            <button type="button" data-range="all" class="range-btn rounded-md px-2.5 py-1 font-mono-label text-[11px] font-medium text-[#737373] dark:text-[#8e8e98] transition hover:text-[#111111] dark:hover:text-[#f4f4f5]">ALL</button>
           </div>
 
-          <button id="exportBtn" type="button" title="导出当前筛选列表 (CSV)" class="flex h-8 w-8 items-center justify-center rounded-md text-[#666666] transition hover:bg-[#f3f3f3] hover:text-[#111111]">
-            <i data-lucide="download" class="h-4 w-4"></i>
+          <button id="headerSearchBtn" type="button" title="搜索图谱 (⌘K)" aria-label="搜索图谱" class="flex h-8 w-8 items-center justify-center rounded-md text-[#666666] dark:text-[#a1a1aa] transition hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+            <i data-lucide="search" class="h-4 w-4"></i>
           </button>
 
           <div class="relative">
-            <button id="commitsBtn" type="button" title="最近提交记录" class="relative flex h-8 w-8 items-center justify-center rounded-md text-[#666666] transition hover:bg-[#f3f3f3] hover:text-[#111111]">
+            <button id="commitsBtn" type="button" title="最近提交记录" class="relative flex h-8 w-8 items-center justify-center rounded-md text-[#666666] dark:text-[#a1a1aa] transition hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
               <i data-lucide="bell" class="h-4 w-4"></i>
-              <span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#111111]"></span>
+              <span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"></span>
             </button>
             <!-- Commits Popover -->
-            <div id="commitsPopover" class="absolute right-0 mt-2 hidden w-80 rounded-xl border border-[#e6e6e6] bg-white p-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
-              <div class="mb-2.5 flex items-center justify-between border-b border-[#f0f0f0] pb-2">
-                <span class="font-mono-label text-[10px] font-semibold uppercase text-[#111111]">RECENT COMMITS · MAIN</span>
-                <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs" target="_blank" rel="noopener noreferrer" class="font-mono-label text-[10px] text-[#737373] hover:text-[#111111]">GITHUB ↗</a>
+            <div id="commitsPopover" class="absolute right-0 mt-2 hidden w-80 rounded-xl border border-[#e6e6e6] dark:border-[#2a2a30] bg-white dark:bg-[#141416] p-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+              <div class="mb-2.5 flex items-center justify-between border-b border-[#f0f0f0] dark:border-[#222226] pb-2">
+                <span class="font-mono-label text-[10px] font-semibold uppercase text-[#111111] dark:text-[#f4f4f5]">RECENT COMMITS · MAIN</span>
+                <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs" target="_blank" rel="noopener noreferrer" class="font-mono-label text-[10px] text-[#737373] dark:text-[#8e8e98] hover:text-[#111111] dark:hover:text-[#f4f4f5]">GITHUB ↗</a>
               </div>
               <div id="commitsList" class="space-y-2 text-[12px]"></div>
             </div>
@@ -334,52 +423,52 @@
           <div id="overviewStrip" class="mb-8">
             <!-- Editorial Headline Block -->
             <div class="mb-6">
-              <div id="heroEyebrow" class="font-mono-label text-[11px] uppercase text-[#8c8c8c]">DEC 16 – DEC 19 · 4 DAYS</div>
-              <h2 id="heroHeadline" class="mt-2 text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#111111] sm:text-[34px]">
-                <span>59 份图谱已发布，</span><span class="text-[#15803d]">近 24H 新增 +11.3%</span>
-                <span class="block font-medium text-[#737373]">覆盖 46 家核心公司与 13 份行业全景。</span>
+              <div id="heroEyebrow" class="font-mono-label text-[11px] uppercase text-[#8c8c8c] dark:text-[#82828c]">DEC 16 – DEC 19 · 4 DAYS</div>
+              <h2 id="heroHeadline" class="mt-2 text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#111111] dark:text-[#f4f4f5] sm:text-[34px]">
+                <span>59 份图谱已发布，</span><span class="text-[#15803d] dark:text-[#4ade80]">近 24H 新增 +11.3%</span>
+                <span class="block font-medium text-[#737373] dark:text-[#8e8e98]">覆盖 46 家核心公司与 13 份行业全景。</span>
               </h2>
             </div>
 
             <!-- 4-Column KPI Selector Bar with 2px Top Active Bar -->
-            <div class="grid grid-cols-2 border-t border-[#e5e5e5] sm:grid-cols-4">
-              <button type="button" data-hero-metric="cumulative" class="hero-kpi-btn group relative flex flex-col justify-between border-r border-[#ececec] py-4 pr-4 text-left transition hover:bg-[#fafafa] sm:pl-0">
-                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] opacity-0 transition"></span>
-                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c]">累计发布图谱</span>
-                <span id="kpiTotal" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#111111] tabular-nums">59</span>
+            <div class="grid grid-cols-2 border-t border-[#e5e5e5] dark:border-[#2a2a30] sm:grid-cols-4">
+              <button type="button" data-hero-metric="cumulative" class="hero-kpi-btn group relative flex flex-col justify-between border-r border-[#ececec] dark:border-[#222226] py-4 pr-4 text-left transition hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e] sm:pl-0">
+                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] dark:bg-[#f4f4f5] opacity-0 transition"></span>
+                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c] dark:text-[#82828c]">累计发布图谱</span>
+                <span id="kpiTotal" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#f4f4f5] tabular-nums">59</span>
                 <div class="mt-1.5 flex items-center gap-1.5 font-mono-label text-[10.5px] tabular-nums">
-                  <span id="kpiTotalDelta" class="font-medium text-[#15803d]">+11.3%</span>
-                  <span id="kpiTotalSub" class="text-[#8c8c8c]">FROM 53 (12/18)</span>
+                  <span id="kpiTotalDelta" class="font-medium text-[#15803d] dark:text-[#4ade80]">+11.3%</span>
+                  <span id="kpiTotalSub" class="text-[#8c8c8c] dark:text-[#82828c]">FROM 53 (12/18)</span>
                 </div>
               </button>
 
-              <button type="button" data-hero-metric="company" class="hero-kpi-btn group relative flex flex-col justify-between py-4 pl-4 pr-4 text-left transition hover:bg-[#fafafa] sm:border-r sm:border-[#ececec]">
-                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] opacity-0 transition"></span>
-                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c]">个股思维导图</span>
-                <span id="kpiCompany" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] tabular-nums">46</span>
+              <button type="button" data-hero-metric="company" class="hero-kpi-btn group relative flex flex-col justify-between py-4 pl-4 pr-4 text-left transition hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e] sm:border-r sm:border-[#ececec] dark:sm:border-[#222226]">
+                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] dark:bg-[#f4f4f5] opacity-0 transition"></span>
+                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c] dark:text-[#82828c]">个股思维导图</span>
+                <span id="kpiCompany" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] dark:text-[#8e8e98] tabular-nums">46</span>
                 <div class="mt-1.5 flex items-center gap-1.5 font-mono-label text-[10.5px] tabular-nums">
-                  <span id="kpiCompanyDelta" class="font-medium text-[#15803d]">+15.0%</span>
-                  <span id="kpiCompanySub" class="text-[#8c8c8c]">FROM 40 · 占 78%</span>
+                  <span id="kpiCompanyDelta" class="font-medium text-[#15803d] dark:text-[#4ade80]">+15.0%</span>
+                  <span id="kpiCompanySub" class="text-[#8c8c8c] dark:text-[#82828c]">FROM 40 · 占 78%</span>
                 </div>
               </button>
 
-              <button type="button" data-hero-metric="daily" class="hero-kpi-btn group relative flex flex-col justify-between border-r border-t border-[#ececec] py-4 pr-4 text-left transition hover:bg-[#fafafa] sm:border-t-0 sm:pl-4">
-                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] opacity-0 transition"></span>
-                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c]">单批发布增量</span>
-                <span id="kpiRecent" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] tabular-nums">6</span>
+              <button type="button" data-hero-metric="daily" class="hero-kpi-btn group relative flex flex-col justify-between border-r border-t border-[#ececec] dark:border-[#222226] py-4 pr-4 text-left transition hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e] sm:border-t-0 sm:pl-4">
+                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] dark:bg-[#f4f4f5] opacity-0 transition"></span>
+                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c] dark:text-[#82828c]">单批发布增量</span>
+                <span id="kpiRecent" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] dark:text-[#8e8e98] tabular-nums">6</span>
                 <div class="mt-1.5 flex items-center gap-1.5 font-mono-label text-[10.5px] tabular-nums">
-                  <span id="kpiRecentDelta" class="font-medium text-[#15803d]">2 COMMITS</span>
-                  <span id="kpiRecentSub" class="text-[#8c8c8c]">TODAY · v1.2</span>
+                  <span id="kpiRecentDelta" class="font-medium text-[#15803d] dark:text-[#4ade80]">2 COMMITS</span>
+                  <span id="kpiRecentSub" class="text-[#8c8c8c] dark:text-[#82828c]">TODAY · v1.2</span>
                 </div>
               </button>
 
-              <button type="button" data-hero-metric="industry" class="hero-kpi-btn group relative flex flex-col justify-between border-t border-[#ececec] py-4 pl-4 text-left transition hover:bg-[#fafafa] sm:border-t-0">
-                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] opacity-0 transition"></span>
-                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c]">行业全景图谱</span>
-                <span id="kpiIndustry" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] tabular-nums">13</span>
+              <button type="button" data-hero-metric="industry" class="hero-kpi-btn group relative flex flex-col justify-between border-t border-[#ececec] dark:border-[#222226] py-4 pl-4 text-left transition hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e] sm:border-t-0">
+                <span class="hero-kpi-bar absolute -top-[1px] left-0 right-0 h-[2px] bg-[#111111] dark:bg-[#f4f4f5] opacity-0 transition"></span>
+                <span class="font-mono-label text-[10.5px] uppercase text-[#8c8c8c] dark:text-[#82828c]">行业全景图谱</span>
+                <span id="kpiIndustry" class="hero-kpi-val mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#737373] dark:text-[#8e8e98] tabular-nums">13</span>
                 <div class="mt-1.5 flex items-center gap-1.5 font-mono-label text-[10.5px] tabular-nums">
-                  <span class="font-medium text-[#15803d]">5 SECTORS</span>
-                  <span class="text-[#8c8c8c]">130 TICKERS</span>
+                  <span class="font-medium text-[#15803d] dark:text-[#4ade80]">5 SECTORS</span>
+                  <span class="text-[#8c8c8c] dark:text-[#82828c]">130 TICKERS</span>
                 </div>
               </button>
             </div>
@@ -387,15 +476,15 @@
             <!-- Chart Live Readout + Legend Row -->
             <div class="mt-5 flex flex-wrap items-center justify-between gap-2 pb-2 font-mono-label text-[11px]">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span id="chartReadoutDate" class="font-semibold uppercase text-[#111111]">DEC 19, 00:20</span>
-                <span id="chartReadoutValue" class="font-semibold text-[#111111] tabular-nums">59 ATLASES</span>
-                <span id="chartReadoutPrev" class="text-[#8c8c8c] tabular-nums">PREV 53</span>
-                <span id="chartReadoutDelta" class="font-medium text-[#15803d] tabular-nums">+11.3%</span>
-                <button id="clearDateFilterBtn" type="button" class="hidden rounded bg-[#f2f2f2] px-1.5 py-0.5 text-[10px] text-[#111111] hover:bg-[#e5e5e5]">清除日期筛选 ×</button>
+                <span id="chartReadoutDate" class="font-semibold uppercase text-[#111111] dark:text-[#f4f4f5]">DEC 19, 00:20</span>
+                <span id="chartReadoutValue" class="font-semibold text-[#111111] dark:text-[#f4f4f5] tabular-nums">59 ATLASES</span>
+                <span id="chartReadoutPrev" class="text-[#8c8c8c] dark:text-[#82828c] tabular-nums">PREV 53</span>
+                <span id="chartReadoutDelta" class="font-medium text-[#15803d] dark:text-[#4ade80] tabular-nums">+11.3%</span>
+                <button id="clearDateFilterBtn" type="button" class="hidden rounded bg-[#f2f2f2] dark:bg-[#1e1e22] px-1.5 py-0.5 text-[10px] text-[#111111] dark:text-[#f4f4f5] hover:bg-[#e5e5e5] dark:hover:bg-[#2c2c32]">清除日期筛选 ×</button>
               </div>
-              <div class="flex items-center gap-4 text-[10px] uppercase text-[#8c8c8c]">
-                <span class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-[#111111]"></span><span id="legendPrimary">THIS PERIOD</span></span>
-                <span class="flex items-center gap-1.5"><span class="inline-block w-3.5 border-t border-dashed border-[#a3a3a3]"></span><span id="legendCompare">BASELINE</span></span>
+              <div class="flex items-center gap-4 text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">
+                <span class="flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"></span><span id="legendPrimary">THIS PERIOD</span></span>
+                <span class="flex items-center gap-1.5"><span class="inline-block w-3.5 border-t border-dashed border-[#a3a3a3] dark:border-[#52525b]"></span><span id="legendCompare">BASELINE</span></span>
               </div>
             </div>
 
@@ -406,53 +495,53 @@
           </div>
 
           <!-- Active Ticker / Search Filter Banner (appears when filtering by ticker or query) -->
-          <div id="activeFilterBanner" class="mb-4 hidden items-center justify-between rounded-lg border border-[#ececec] bg-[#fafafa] px-3.5 py-2 text-[12px]">
+          <div id="activeFilterBanner" class="mb-4 hidden items-center justify-between rounded-lg border border-[#ececec] dark:border-[#222226] bg-[#fafafa] dark:bg-[#161619] px-3.5 py-2 text-[12px]">
             <div class="flex items-center gap-2">
-              <i data-lucide="filter" class="h-3.5 w-3.5 text-[#737373]"></i>
-              <span id="activeFilterText" class="text-[#333333]"></span>
+              <i data-lucide="filter" class="h-3.5 w-3.5 text-[#737373] dark:text-[#8e8e98]"></i>
+              <span id="activeFilterText" class="text-[#333333] dark:text-[#d4d4d8]"></span>
             </div>
-            <button id="resetAllFiltersBtn" type="button" class="font-mono-label text-[10px] uppercase text-[#111111] underline underline-offset-2 hover:opacity-70">RESET</button>
+            <button id="resetAllFiltersBtn" type="button" class="font-mono-label text-[10px] uppercase text-[#111111] dark:text-[#f4f4f5] underline underline-offset-2 hover:opacity-70">RESET</button>
           </div>
 
           <!-- Ledger Section Bar (Matches image_755ba6.png) -->
           <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-2.5">
-              <h1 id="ledgerTitle" class="font-mono-label text-[11px] font-semibold uppercase text-[#525252]">ATLASES</h1>
-              <span class="text-[#d4d4d4]">·</span>
-              <span id="ledgerBadge" class="font-mono-label text-[11px] uppercase text-[#8c8c8c]">6 NEW</span>
+              <h1 id="ledgerTitle" class="font-mono-label text-[11px] font-semibold uppercase text-[#525252] dark:text-[#a1a1aa]">ATLASES</h1>
+              <span class="text-[#d4d4d4] dark:text-[#52525b]">·</span>
+              <span id="ledgerBadge" class="font-mono-label text-[11px] uppercase text-[#8c8c8c] dark:text-[#82828c]">6 NEW</span>
               <div class="relative ml-2 hidden md:block">
-                <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#a3a3a3]"></i>
-                <input id="inlineSearchInput" type="text" placeholder="筛选代码、名称或路径..." class="h-7 w-52 rounded-md border border-[#eaeaea] bg-[#fafafa] pl-8 pr-2.5 text-[12px] text-[#111111] placeholder-[#a3a3a3] transition focus:border-[#111111] focus:bg-white focus:outline-none" />
+                <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#a3a3a3] dark:text-[#71717a]"></i>
+                <input id="inlineSearchInput" type="text" placeholder="筛选代码、名称或路径..." class="h-7 w-52 rounded-md border border-[#eaeaea] dark:border-[#2a2a30] bg-[#fafafa] dark:bg-[#161619] pl-8 pr-2.5 text-[12px] text-[#111111] dark:text-[#f4f4f5] placeholder-[#a3a3a3] dark:placeholder-[#63636e] transition focus:border-[#111111] dark:focus:border-[#f4f4f5] focus:bg-white dark:focus:bg-[#111113] focus:outline-none" />
               </div>
             </div>
 
             <!-- Filter Pills (Exact Panelo UI monochrome active pill) -->
             <div id="filterPills" class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-pill="all" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase transition">ALL <span class="ml-1 opacity-75 tabular-nums" id="pillCountAll">59</span></button>
-              <button type="button" data-pill="recent" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase transition">今日更新 <span class="ml-1 opacity-75 tabular-nums" id="pillCountRecent">6</span></button>
-              <button type="button" data-pill="industry" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase transition">行业全景 <span class="ml-1 opacity-75 tabular-nums" id="pillCountIndustry">13</span></button>
-              <button type="button" data-pill="company" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase transition">个股导图 <span class="ml-1 opacity-75 tabular-nums" id="pillCountCompany">46</span></button>
+              <button type="button" data-pill="all" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase text-[#737373] dark:text-[#8e8e98] hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] transition">ALL <span class="ml-1 opacity-75 tabular-nums" id="pillCountAll">59</span></button>
+              <button type="button" data-pill="recent" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase text-[#737373] dark:text-[#8e8e98] hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] transition">今日更新 <span class="ml-1 opacity-75 tabular-nums" id="pillCountRecent">6</span></button>
+              <button type="button" data-pill="industry" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase text-[#737373] dark:text-[#8e8e98] hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] transition">行业全景 <span class="ml-1 opacity-75 tabular-nums" id="pillCountIndustry">13</span></button>
+              <button type="button" data-pill="company" class="pill-btn rounded-md px-2.5 py-1 font-mono-label text-[10px] font-medium uppercase text-[#737373] dark:text-[#8e8e98] hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5] transition">个股导图 <span class="ml-1 opacity-75 tabular-nums" id="pillCountCompany">46</span></button>
             </div>
           </div>
 
           <!-- Table Header -->
-          <div class="hidden grid-cols-[minmax(0,2.3fr)_128px_136px_84px_118px_28px] items-center gap-3 border-y border-[#ececec] py-2.5 pl-4 pr-2 font-mono-label text-[10px] uppercase text-[#9a9a9a] md:grid">
-            <button type="button" data-sort="title" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111]">图谱 / 代码</button>
-            <button type="button" data-sort="updated" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111]">更新时间</button>
-            <button type="button" data-sort="category" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111]">分类板块</button>
-            <button type="button" data-sort="commit" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111]">提交版本</button>
+          <div class="hidden grid-cols-[minmax(0,2.3fr)_128px_136px_84px_118px_28px] items-center gap-3 border-y border-[#ececec] dark:border-[#222226] py-2.5 pl-4 pr-2 font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a] md:grid">
+            <button type="button" data-sort="title" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111] dark:hover:text-[#f4f4f5]">图谱 / 代码</button>
+            <button type="button" data-sort="updated" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111] dark:hover:text-[#f4f4f5]">更新时间</button>
+            <button type="button" data-sort="category" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111] dark:hover:text-[#f4f4f5]">分类板块</button>
+            <button type="button" data-sort="commit" class="sort-btn flex items-center gap-1 text-left hover:text-[#111111] dark:hover:text-[#f4f4f5]">提交版本</button>
             <span>状态</span>
             <span></span>
           </div>
 
           <!-- Accordion Rows Container -->
-          <div id="ledgerRows" class="divide-y divide-[#f0f0f0] border-b border-[#ececec]"></div>
+          <div id="ledgerRows" class="divide-y divide-[#f0f0f0] dark:divide-[#202024] border-b border-[#ececec] dark:border-[#222226]"></div>
 
           <!-- Empty State -->
           <div id="emptyState" class="hidden py-16 text-center">
-            <p class="font-mono-label text-[11px] uppercase text-[#8c8c8c]">NO MATCHING ATLASES</p>
-            <p class="mt-1.5 text-[13px] text-[#737373]">当前筛选条件下没有匹配的图谱文件</p>
-            <button id="emptyResetBtn" type="button" class="mt-4 rounded-md bg-[#111111] px-3.5 py-1.5 font-mono-label text-[11px] uppercase text-white transition hover:bg-[#333333]">重置全部筛选</button>
+            <p class="font-mono-label text-[11px] uppercase text-[#8c8c8c] dark:text-[#82828c]">NO MATCHING ATLASES</p>
+            <p class="mt-1.5 text-[13px] text-[#737373] dark:text-[#8e8e98]">当前筛选条件下没有匹配的图谱文件</p>
+            <button id="emptyResetBtn" type="button" class="mt-4 rounded-md bg-[#111111] dark:bg-[#f4f4f5] px-3.5 py-1.5 font-mono-label text-[11px] uppercase text-white dark:text-[#0a0a0b] transition hover:bg-[#333333] dark:hover:bg-[#d4d4d8]">重置全部筛选</button>
           </div>
         </section>
 
@@ -460,26 +549,26 @@
         <section id="analyticsView" class="hidden space-y-6">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">REPOSITORY TELEMETRY · DOCS/DATA</p>
-              <h1 class="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-[#111111]">
+              <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">REPOSITORY TELEMETRY · DOCS/DATA</p>
+              <h1 class="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#f4f4f5]">
                 4 个提交日累计沉淀 59 份图谱，近 24 小时新增 6 家核心公司
               </h1>
             </div>
-            <button id="backToLedgerBtn" type="button" class="self-start rounded-md border border-[#e5e5e5] px-3 py-1.5 font-mono-label text-[10px] uppercase text-[#111111] transition hover:bg-[#f5f5f5] sm:self-auto">
+            <button id="backToLedgerBtn" type="button" class="self-start rounded-md border border-[#e5e5e5] dark:border-[#2a2a30] px-3 py-1.5 font-mono-label text-[10px] uppercase text-[#111111] dark:text-[#f4f4f5] transition hover:bg-[#f5f5f5] dark:hover:bg-[#1d1d21] sm:self-auto">
               ← 返回图谱台账
             </button>
           </div>
 
           <!-- Dot-Matrix Daily Commit Chart -->
-          <div class="rounded-xl border border-[#ececec] p-5">
+          <div class="rounded-xl border border-[#ececec] dark:border-[#222226] p-5">
             <div class="mb-4 flex items-center justify-between">
               <div>
-                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111]">DOT-MATRIX COMMIT ACTIVITY</h2>
-                <p class="mt-0.5 text-[12px] text-[#737373]">每个圆点代表 1 份 HTML 图谱文件，按 GitHub 最近提交日期聚合</p>
+                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111] dark:text-[#f4f4f5]">DOT-MATRIX COMMIT ACTIVITY</h2>
+                <p class="mt-0.5 text-[12px] text-[#737373] dark:text-[#8e8e98]">每个圆点代表 1 份 HTML 图谱文件，按 GitHub 最近提交日期聚合</p>
               </div>
-              <div class="flex items-center gap-3 font-mono-label text-[10px] text-[#8c8c8c]">
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#111111]"></span>个股导图</span>
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#a3a3a3]"></span>行业全景</span>
+              <div class="flex items-center gap-3 font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"></span>个股导图</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#a3a3a3] dark:bg-[#71717a]"></span>行业全景</span>
               </div>
             </div>
             <div id="analyticsDotChart" class="grid grid-cols-2 gap-6 sm:grid-cols-4"></div>
@@ -488,21 +577,21 @@
           <!-- Two-column Ranked Category Ledger & Commit Version Pipeline -->
           <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <!-- Ranked Category Ledger -->
-            <div class="rounded-xl border border-[#ececec] p-5">
+            <div class="rounded-xl border border-[#ececec] dark:border-[#222226] p-5">
               <div class="mb-4 flex items-center justify-between">
-                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111]">CATEGORY LEDGER</h2>
-                <span class="font-mono-label text-[10px] text-[#8c8c8c]">CLICK TO FILTER</span>
+                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111] dark:text-[#f4f4f5]">CATEGORY LEDGER</h2>
+                <span class="font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">CLICK TO FILTER</span>
               </div>
-              <div id="analyticsCategoryLedger" class="divide-y divide-[#f2f2f2]"></div>
+              <div id="analyticsCategoryLedger" class="divide-y divide-[#f2f2f2] dark:divide-[#202024]"></div>
             </div>
 
             <!-- Commit Version Pipeline -->
-            <div class="rounded-xl border border-[#ececec] p-5">
+            <div class="rounded-xl border border-[#ececec] dark:border-[#222226] p-5">
               <div class="mb-4 flex items-center justify-between">
-                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111]">COMMIT BATCHES · MAIN</h2>
-                <span class="font-mono-label text-[10px] text-[#8c8c8c]">8 VERSIONS</span>
+                <h2 class="font-mono-label text-[11px] font-semibold uppercase text-[#111111] dark:text-[#f4f4f5]">COMMIT BATCHES · MAIN</h2>
+                <span class="font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">8 VERSIONS</span>
               </div>
-              <div id="analyticsCommitLedger" class="divide-y divide-[#f2f2f2]"></div>
+              <div id="analyticsCommitLedger" class="divide-y divide-[#f2f2f2] dark:divide-[#202024]"></div>
             </div>
           </div>
         </section>
@@ -511,15 +600,15 @@
   </div>
 
   <!-- Command Palette Modal (⌘K) -->
-  <div id="commandModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/30 px-4 pt-[12vh] backdrop-blur-[1px]">
-    <div class="w-full max-w-lg overflow-hidden rounded-xl border border-[#e5e5e5] bg-white shadow-[0_24px_64px_rgba(0,0,0,0.14)]">
-      <div class="flex items-center border-b border-[#efefef] px-4 py-3">
-        <i data-lucide="search" class="h-4 w-4 text-[#8c8c8c]"></i>
-        <input id="commandInput" type="text" placeholder="输入代码 (AAPL, NVDA, LEN)、行业名称或文件路径..." class="ml-3 w-full bg-transparent text-[14px] text-[#111111] placeholder-[#a3a3a3] focus:outline-none" />
-        <button id="closeCommandBtn" type="button" class="rounded bg-[#f4f4f5] px-1.5 py-0.5 font-mono-label text-[10px] text-[#737373] hover:text-[#111111]">ESC</button>
+  <div id="commandModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/30 dark:bg-black/70 px-4 pt-[12vh] backdrop-blur-[1px]">
+    <div class="w-full max-w-lg overflow-hidden rounded-xl border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#141416] shadow-[0_24px_64px_rgba(0,0,0,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.7)]">
+      <div class="flex items-center border-b border-[#efefef] dark:border-[#222226] px-4 py-3">
+        <i data-lucide="search" class="h-4 w-4 text-[#8c8c8c] dark:text-[#82828c]"></i>
+        <input id="commandInput" type="text" placeholder="输入代码 (AAPL, NVDA, LEN)、行业名称或文件路径..." class="ml-3 w-full bg-transparent text-[14px] text-[#111111] dark:text-[#f4f4f5] placeholder-[#a3a3a3] dark:placeholder-[#63636e] focus:outline-none" />
+        <button id="closeCommandBtn" type="button" class="rounded bg-[#f4f4f5] dark:bg-[#1e1e22] px-1.5 py-0.5 font-mono-label text-[10px] text-[#737373] dark:text-[#8e8e98] hover:text-[#111111] dark:hover:text-[#f4f4f5]">ESC</button>
       </div>
-      <div id="commandResults" class="max-h-[55vh] overflow-y-auto divide-y divide-[#f5f5f5]"></div>
-      <div class="flex items-center justify-between border-t border-[#efefef] bg-[#fafafa] px-4 py-2 font-mono-label text-[10px] text-[#8c8c8c]">
+      <div id="commandResults" class="max-h-[55vh] overflow-y-auto divide-y divide-[#f5f5f5] dark:divide-[#202024]"></div>
+      <div class="flex items-center justify-between border-t border-[#efefef] dark:border-[#222226] bg-[#fafafa] dark:bg-[#161619] px-4 py-2 font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">
         <span>↑↓ 选择 · ENTER 定位并展开</span>
         <span id="commandCount">59 ATLASES</span>
       </div>
@@ -527,14 +616,14 @@
   </div>
 
   <!-- Settings Modal -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 px-4 backdrop-blur-[1px]">
-    <div class="w-full max-w-md rounded-xl border border-[#e5e5e5] bg-white p-5 shadow-[0_24px_64px_rgba(0,0,0,0.14)]">
-      <div class="flex items-center justify-between border-b border-[#efefef] pb-3">
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 dark:bg-black/70 px-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-md rounded-xl border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#141416] p-5 shadow-[0_24px_64px_rgba(0,0,0,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.7)]">
+      <div class="flex items-center justify-between border-b border-[#efefef] dark:border-[#222226] pb-3">
         <div>
-          <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">SYSTEM CONFIGURATION</p>
-          <h2 class="mt-0.5 text-[15px] font-semibold text-[#111111]">路径与工作台设置</h2>
+          <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">SYSTEM CONFIGURATION</p>
+          <h2 class="mt-0.5 text-[15px] font-semibold text-[#111111] dark:text-[#f4f4f5]">路径与工作台设置</h2>
         </div>
-        <button id="closeSettingsBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] hover:bg-[#f3f3f3] hover:text-[#111111]">
+        <button id="closeSettingsBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] dark:text-[#82828c] hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
@@ -542,74 +631,74 @@
       <div class="mt-4 space-y-4 text-[13px]">
         <!-- Path Mode -->
         <div>
-          <label class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">跳转路径模式</label>
+          <label class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">跳转路径模式</label>
           <div class="mt-2 grid grid-cols-2 gap-2">
-            <button type="button" data-path-mode="online" class="path-mode-btn rounded-lg border px-3 py-2 text-left transition">
+            <button type="button" data-path-mode="online" class="path-mode-btn rounded-lg border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#111113] text-[#111111] dark:text-[#f4f4f5] px-3 py-2 text-left transition">
               <div class="font-medium">线上路径 (默认)</div>
               <div class="mt-0.5 font-mono-label text-[10px] opacity-70">GitHub Pages</div>
             </button>
-            <button type="button" data-path-mode="relative" class="path-mode-btn rounded-lg border px-3 py-2 text-left transition">
+            <button type="button" data-path-mode="relative" class="path-mode-btn rounded-lg border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#111113] text-[#111111] dark:text-[#f4f4f5] px-3 py-2 text-left transition">
               <div class="font-medium">相对路径</div>
               <div class="mt-0.5 font-mono-label text-[10px] opacity-70">./Data/...</div>
             </button>
           </div>
-          <p id="settingsPreviewUrl" class="mt-2 truncate rounded-md bg-[#fafafa] px-2.5 py-1.5 font-mono-label text-[10px] text-[#666666]"></p>
+          <p id="settingsPreviewUrl" class="mt-2 truncate rounded-md bg-[#fafafa] dark:bg-[#161619] px-2.5 py-1.5 font-mono-label text-[10px] text-[#666666] dark:text-[#a1a1aa]"></p>
         </div>
 
         <!-- Open Target -->
-        <div class="flex items-center justify-between border-t border-[#f0f0f0] pt-3.5">
+        <div class="flex items-center justify-between border-t border-[#f0f0f0] dark:border-[#222226] pt-3.5">
           <div>
-            <div class="font-medium text-[#111111]">新标签页打开图谱</div>
-            <div class="text-[12px] text-[#737373]">关闭则在当前标签页直接跳转</div>
+            <div class="font-medium text-[#111111] dark:text-[#f4f4f5]">新标签页打开图谱</div>
+            <div class="text-[12px] text-[#737373] dark:text-[#8e8e98]">关闭则在当前标签页直接跳转</div>
           </div>
-          <button id="openNewTabSwitch" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 items-center rounded-full bg-[#111111] transition">
-            <span id="openNewTabKnob" class="inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-white transition"></span>
+          <button id="openNewTabSwitch" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 items-center rounded-full bg-[#111111] dark:bg-[#f4f4f5] transition">
+            <span id="openNewTabKnob" class="inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-white dark:bg-[#111113] transition"></span>
           </button>
         </div>
 
         <!-- Local Data Management -->
-        <div class="border-t border-[#f0f0f0] pt-3.5">
+        <div class="border-t border-[#f0f0f0] dark:border-[#222226] pt-3.5">
           <div class="flex items-center justify-between">
             <div>
-              <div class="font-medium text-[#111111]">本地备注与收藏</div>
-              <div id="localStateStats" class="text-[12px] text-[#737373]">0 条备注 · 0 个收藏 · 0 个归档</div>
+              <div class="font-medium text-[#111111] dark:text-[#f4f4f5]">本地备注与收藏</div>
+              <div id="localStateStats" class="text-[12px] text-[#737373] dark:text-[#8e8e98]">0 条备注 · 0 个收藏 · 0 个归档</div>
             </div>
-            <button id="resetLocalStateBtn" type="button" class="rounded-md border border-[#e5e5e5] px-2.5 py-1 font-mono-label text-[10px] uppercase text-[#666666] transition hover:border-[#111111] hover:text-[#111111]">清空本地状态</button>
+            <button id="resetLocalStateBtn" type="button" class="rounded-md border border-[#e5e5e5] dark:border-[#2a2a30] px-2.5 py-1 font-mono-label text-[10px] uppercase text-[#666666] dark:text-[#a1a1aa] transition hover:border-[#111111] dark:hover:border-[#f4f4f5] hover:text-[#111111] dark:hover:text-[#f4f4f5]">清空本地状态</button>
           </div>
         </div>
       </div>
 
-      <div class="mt-5 flex justify-end border-t border-[#efefef] pt-3">
-        <button id="doneSettingsBtn" type="button" class="rounded-md bg-[#111111] px-4 py-1.5 font-mono-label text-[11px] uppercase text-white transition hover:bg-[#333333]">完成</button>
+      <div class="mt-5 flex justify-end border-t border-[#efefef] dark:border-[#222226] pt-3">
+        <button id="doneSettingsBtn" type="button" class="rounded-md bg-[#111111] dark:bg-[#f4f4f5] px-4 py-1.5 font-mono-label text-[11px] uppercase text-white dark:text-[#0a0a0b] transition hover:bg-[#333333] dark:hover:bg-[#d4d4d8]">完成</button>
       </div>
     </div>
   </div>
 
   <!-- GitHub Live Sync Modal -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 px-4 backdrop-blur-[1px]">
-    <div class="w-full max-w-md rounded-xl border border-[#e5e5e5] bg-white p-5 shadow-[0_24px_64px_rgba(0,0,0,0.14)]">
-      <div class="flex items-center justify-between border-b border-[#efefef] pb-3">
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 dark:bg-black/70 px-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-md rounded-xl border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#141416] p-5 shadow-[0_24px_64px_rgba(0,0,0,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.7)]">
+      <div class="flex items-center justify-between border-b border-[#efefef] dark:border-[#222226] pb-3">
         <div>
-          <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">GITHUB TREE API</p>
-          <h2 class="mt-0.5 text-[15px] font-semibold text-[#111111]">同步远程仓库文件树</h2>
+          <p class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">GITHUB TREE API</p>
+          <h2 class="mt-0.5 text-[15px] font-semibold text-[#111111] dark:text-[#f4f4f5]">同步远程仓库文件树</h2>
         </div>
-        <button id="closeSyncBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] hover:bg-[#f3f3f3] hover:text-[#111111]">
+        <button id="closeSyncBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-md text-[#8c8c8c] dark:text-[#82828c] hover:bg-[#f3f3f3] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
 
       <div class="mt-4 space-y-3 text-[13px]">
-        <div class="rounded-lg border border-[#ececec] bg-[#fafafa] p-3">
-          <div class="font-mono-label text-[10px] uppercase text-[#8c8c8c]">REPOSITORY</div>
-          <div class="mt-1 font-mono-label text-[11px] text-[#111111]">antuotuo4000/DataCenter · docs/Data</div>
-          <div id="syncStatusText" class="mt-2 text-[12px] text-[#525252]">当前已内置 2026-12-19 00:29 快照（59 份图谱）。点击下方按钮可实时拉取 GitHub 公开 API 检测新增文件。</div>
+        <div class="rounded-lg border border-[#ececec] dark:border-[#222226] bg-[#fafafa] dark:bg-[#161619] p-3">
+          <div class="font-mono-label text-[10px] uppercase text-[#8c8c8c] dark:text-[#82828c]">REPOSITORY</div>
+          <div class="mt-1 font-mono-label text-[11px] text-[#111111] dark:text-[#f4f4f5]">antuotuo4000/DataCenter · docs/Data</div>
+          <div id="syncStatusText" class="mt-2 text-[12px] text-[#525252] dark:text-[#a1a1aa]">当前已内置 2026-12-19 快照（59 个图谱目录 · 共 81 份 HTML 页面）。点击下方按钮可实时拉取 GitHub 公开 API 检测新增文件。</div>
         </div>
-        <div id="syncNewItemsBox" class="hidden max-h-40 overflow-y-auto rounded-lg border border-[#ececec] p-2.5 font-mono-label text-[11px] text-[#111111]"></div>
+        <div id="syncNewItemsBox" class="hidden max-h-40 overflow-y-auto rounded-lg border border-[#ececec] dark:border-[#222226] p-2.5 font-mono-label text-[11px] text-[#111111] dark:text-[#f4f4f5]"></div>
       </div>
 
-      <div class="mt-5 flex items-center justify-between border-t border-[#efefef] pt-3">
-        <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs" target="_blank" rel="noopener noreferrer" class="font-mono-label text-[11px] text-[#666666] hover:text-[#111111]">打开 GitHub 仓库 ↗</a>
-        <button id="runSyncBtn" type="button" class="flex items-center gap-1.5 rounded-md bg-[#111111] px-3.5 py-1.5 font-mono-label text-[11px] uppercase text-white transition hover:bg-[#333333]">
+      <div class="mt-5 flex items-center justify-between border-t border-[#efefef] dark:border-[#222226] pt-3">
+        <a href="https://github.com/antuotuo4000/DataCenter/tree/main/docs" target="_blank" rel="noopener noreferrer" class="font-mono-label text-[11px] text-[#666666] dark:text-[#a1a1aa] hover:text-[#111111] dark:hover:text-[#f4f4f5]">打开 GitHub 仓库 ↗</a>
+        <button id="runSyncBtn" type="button" class="flex items-center gap-1.5 rounded-md bg-[#111111] dark:bg-[#f4f4f5] px-3.5 py-1.5 font-mono-label text-[11px] uppercase text-white dark:text-[#0a0a0b] transition hover:bg-[#333333] dark:hover:bg-[#d4d4d8]">
           <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
           <span>立即检测更新</span>
         </button>
@@ -618,7 +707,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg bg-[#111111] px-3.5 py-2 text-[12px] font-medium text-white shadow-lg"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg bg-[#111111] dark:bg-[#f4f4f5] px-3.5 py-2 text-[12px] font-medium text-white dark:text-[#0a0a0b] shadow-lg"></div>
 
   <script>
     const REPO_CONFIG = {
@@ -649,7 +738,7 @@
       { id: "ind-robot", type: "industry", path: "Industry/RobotAtlas.html", shortTitle: "人形机器人产业图谱", enTitle: "Robot Atlas", catId: "hard_tech", tickers: ["NVDA","GOOGL","TSLA","300750","QCOM","ABBN","000333","01810","002050","601689"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
       { id: "ind-rocket", type: "industry", path: "Industry/Rocket.html", shortTitle: "航天火箭产业图谱", enTitle: "Rocket Atlas", catId: "hard_tech", tickers: ["SPCX","RKLB","FLY","7011","LHX","7013","NOC","300699","600456","600879"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
       { id: "ind-media", type: "industry", path: "Industry/MEDIA.html", shortTitle: "全球媒体娱乐产业图谱", enTitle: "Media Atlas", catId: "media", tickers: ["DIS","SONY","WBD","PSKY","CMCSA","NFLX","GOOGL","AMZN","AAPL","RBLX"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
-      { id: "ind-game", type: "industry", path: "Industry/game_industry_atlas_inspira_ui.html", shortTitle: "全球游戏产业图谱", enTitle: "Game Industry Atlas", catId: "media", tickers: ["NVDA","AMD","TSM","SONY","7974","MSFT","U","RBLX","TTWO","9697"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
+      { id: "ind-game", type: "industry", path: "Industry/game_industry_atlas_inspira_ui.html", shortTitle: "全球游戏产业图谱", enTitle: "Game Industry Atlas", catId: "media", tickers: ["NVDA","AMD","TSM","SONY","7974","MSFT","U","RBLX","TTWO","9697"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16", pages: ["Industry/game_industry_atlas_inspira_ui.html", "Industry/game/index.html"] },
       { id: "ind-retail", type: "industry", path: "Industry/internet_retail_atlas_inspira_ui.html", shortTitle: "全球互联网零售全渠道图谱", enTitle: "Internet Retail Atlas", catId: "consumer", tickers: ["AMZN","JD","PDD","MELI","WMT","TGT","HD","03690.HK","CART","CHWY"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
       { id: "ind-footwear", type: "industry", path: "Industry/FootwearAtlas.html", shortTitle: "全球鞋业产业图谱", enTitle: "Footwear Atlas", catId: "consumer", tickers: ["NKE","ADS.DE","2020.HK","DECK","ONON","7936.T","PUM.DE","2331.HK","BIRK","CROX"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
       { id: "ind-tobacco", type: "industry", path: "Industry/tobacco_atlas_inspira_ui.html", shortTitle: "全球烟草与新型烟草产业图谱", enTitle: "Tobacco Atlas", catId: "consumer", tickers: ["PM","BTI","MO","2914.T","IMB.L","06055.HK","033780.KS","ITC.NS","UVV","CE"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" },
@@ -657,31 +746,31 @@
 
       // 46 Company Atlases (exact paths, commits & timestamps from GitHub)
       { id: "co-HAS", type: "company", path: "company/HAS/index.html", shortTitle: "Hasbro 孩之宝图谱", enTitle: "Hasbro Atlas", catId: "stock", tickers: ["HAS"], commit: "1.2", updated: "2026-12-19 00:20", dateKey: "2026-12-19" },
-      { id: "co-LEN", type: "company", path: "company/LEN/index.html", shortTitle: "Lennar 莱纳建筑图谱", enTitle: "Lennar Atlas", catId: "stock", tickers: ["LEN"], commit: "1.2", updated: "2026-12-19 00:20", dateKey: "2026-12-19" },
-      { id: "co-AAPL", type: "company", path: "company/AAPL/index.html", shortTitle: "Apple 苹果图谱", enTitle: "Apple Atlas", catId: "stock", tickers: ["AAPL"], commit: "1.23", updated: "2026-12-19 00:05", dateKey: "2026-12-19" },
+      { id: "co-LEN", type: "company", path: "company/LEN/index.html", shortTitle: "Lennar 莱纳建筑图谱", enTitle: "Lennar Atlas", catId: "stock", tickers: ["LEN"], commit: "1.2", updated: "2026-12-19 00:20", dateKey: "2026-12-19", pages: ["company/LEN/index.html", "company/LEN/lennar_atlas_12_inspira_ui.html"] },
+      { id: "co-AAPL", type: "company", path: "company/AAPL/index.html", shortTitle: "Apple 苹果图谱", enTitle: "Apple Atlas", catId: "stock", tickers: ["AAPL"], commit: "1.23", updated: "2026-12-19 00:05", dateKey: "2026-12-19", pages: ["company/AAPL/index.html", "company/AAPL/AAPL.html", "company/AAPL/apple_atlas_12_inspira_ui.html", "company/AAPL/apple_atlas_12_inspira_ui.html.html", "company/AAPL/apple_atlas_12_inspira_ui.html2.html"] },
       { id: "co-ABT", type: "company", path: "company/ABT/index.html", shortTitle: "Abbott 雅培图谱", enTitle: "Abbott Atlas", catId: "stock", tickers: ["ABT"], commit: "1.23", updated: "2026-12-19 00:05", dateKey: "2026-12-19" },
       { id: "co-HLF", type: "company", path: "company/HLF/index.html", shortTitle: "Herbalife 康宝莱图谱", enTitle: "Herbalife Atlas", catId: "stock", tickers: ["HLF"], commit: "1.23", updated: "2026-12-19 00:05", dateKey: "2026-12-19" },
       { id: "co-JNJ", type: "company", path: "company/JNJ/index.html", shortTitle: "JNJ 强生图谱", enTitle: "JNJ Atlas", catId: "stock", tickers: ["JNJ"], commit: "1.23", updated: "2026-12-19 00:05", dateKey: "2026-12-19" },
-      { id: "co-CROX", type: "company", path: "company/CROX/index.html", shortTitle: "Crocs 卡骆驰图谱", enTitle: "CROX Atlas", catId: "stock", tickers: ["CROX"], commit: "1.98", updated: "2026-12-18 21:04", dateKey: "2026-12-18" },
+      { id: "co-CROX", type: "company", path: "company/CROX/index.html", shortTitle: "Crocs 卡骆驰图谱", enTitle: "CROX Atlas", catId: "stock", tickers: ["CROX"], commit: "1.98", updated: "2026-12-18 21:04", dateKey: "2026-12-18", pages: ["company/CROX/index.html", "company/CROX/CROX.html", "company/CROX/crox_atlas_crocs_inc_12_inspira_ui1.html"] },
       { id: "co-DIS", type: "company", path: "company/DIS/index.html", shortTitle: "Disney 迪士尼图谱", enTitle: "Disney Atlas", catId: "stock", tickers: ["DIS"], commit: "1.98", updated: "2026-12-18 21:04", dateKey: "2026-12-18" },
-      { id: "co-GOOGL", type: "company", path: "company/GOOGL/index.html", shortTitle: "Alphabet 谷歌图谱", enTitle: "Alphabet Atlas", catId: "stock", tickers: ["GOOGL"], commit: "1.98", updated: "2026-12-18 21:04", dateKey: "2026-12-18" },
+      { id: "co-GOOGL", type: "company", path: "company/GOOGL/index.html", shortTitle: "Alphabet 谷歌图谱", enTitle: "Alphabet Atlas", catId: "stock", tickers: ["GOOGL"], commit: "1.98", updated: "2026-12-18 21:04", dateKey: "2026-12-18", pages: ["company/GOOGL/index.html", "company/GOOGL/alphabet_atlas_google_12_inspira_ui1.html", "company/GOOGL/google_atlas_alphabet_ai_tpu_v7_inspira_u.html"] },
       { id: "co-SPY", type: "company", path: "company/SPY/index.html", shortTitle: "SPY 标普 500 图谱", enTitle: "SPY Atlas", catId: "stock", tickers: ["SPY"], commit: "1.32", updated: "2026-12-18 16:55", dateKey: "2026-12-18" },
       { id: "co-UI", type: "company", path: "company/UI/index.html", shortTitle: "Ubiquiti 厄比奎蒂图谱", enTitle: "Ubiquiti Atlas", catId: "stock", tickers: ["UI"], commit: "1.32", updated: "2026-12-18 16:55", dateKey: "2026-12-18" },
-      { id: "co-NFLX", type: "company", path: "company/NFLX/index.html", shortTitle: "Netflix 奈飞图谱", enTitle: "Netflix Atlas", catId: "stock", tickers: ["NFLX"], commit: "1.3", updated: "2026-12-18 13:25", dateKey: "2026-12-18" },
+      { id: "co-NFLX", type: "company", path: "company/NFLX/index.html", shortTitle: "Netflix 奈飞图谱", enTitle: "Netflix Atlas", catId: "stock", tickers: ["NFLX"], commit: "1.3", updated: "2026-12-18 13:25", dateKey: "2026-12-18", pages: ["company/NFLX/index.html", "company/NFLX/NFLX.html"] },
       { id: "co-AXP", type: "company", path: "company/AXP/index.html", shortTitle: "AMEX 美国运通图谱", enTitle: "AMEX Atlas", catId: "stock", tickers: ["AXP"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
       { id: "co-BRKB", type: "company", path: "company/BRK.B/index.html", shortTitle: "Berkshire 伯克希尔图谱", enTitle: "Berkshire Atlas", catId: "stock", tickers: ["BRK.B"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-BTI", type: "company", path: "company/BTI/index.html", shortTitle: "BAT 英美烟草图谱", enTitle: "BAT Atlas", catId: "stock", tickers: ["BTI"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-CBRS", type: "company", path: "company/CBRS/index.html", shortTitle: "Cerebras 晶圆级算力图谱", enTitle: "Cerebras Atlas", catId: "stock", tickers: ["CBRS"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
+      { id: "co-BTI", type: "company", path: "company/BTI/index.html", shortTitle: "BAT 英美烟草图谱", enTitle: "BAT Atlas", catId: "stock", tickers: ["BTI"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/BTI/index.html", "company/BTI/BTI.html"] },
+      { id: "co-CBRS", type: "company", path: "company/CBRS/index.html", shortTitle: "Cerebras 晶圆级算力图谱", enTitle: "Cerebras Atlas", catId: "stock", tickers: ["CBRS"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/CBRS/index.html", "company/CBRS/CBRS.html"] },
       { id: "co-CRWV", type: "company", path: "company/CRWV/index.html", shortTitle: "CoreWeave 算力帝国图谱", enTitle: "CoreWeave Atlas", catId: "stock", tickers: ["CRWV"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-MPNGY", type: "company", path: "company/MPNGY/index.html", shortTitle: "Meituan 美团图谱", enTitle: "Meituan Atlas", catId: "stock", tickers: ["MPNGY"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
+      { id: "co-MPNGY", type: "company", path: "company/MPNGY/index.html", shortTitle: "Meituan 美团图谱", enTitle: "Meituan Atlas", catId: "stock", tickers: ["MPNGY"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/MPNGY/index.html", "company/MPNGY/MPNGY.html"] },
       { id: "co-MSFT", type: "company", path: "company/MSFT/MSFT.html", shortTitle: "Microsoft 微软图谱", enTitle: "Microsoft Atlas", catId: "stock", tickers: ["MSFT"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
       { id: "co-NCBDY", type: "company", path: "company/NCBDY/index.html", shortTitle: "Bandai Namco 万代南梦宫", enTitle: "Bandai Namco Atlas", catId: "stock", tickers: ["NCBDY"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-NVDA", type: "company", path: "company/NVDA/index.html", shortTitle: "NVIDIA 英伟达图谱", enTitle: "NVIDIA Atlas", catId: "stock", tickers: ["NVDA"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-ONON", type: "company", path: "company/ONON/index.html", shortTitle: "On 昂跑图谱", enTitle: "On Atlas", catId: "stock", tickers: ["ONON"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-ORCL", type: "company", path: "company/ORCL/index.html", shortTitle: "Oracle 甲骨文图谱", enTitle: "Oracle Atlas", catId: "stock", tickers: ["ORCL"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-PDD", type: "company", path: "company/PDD/index.html", shortTitle: "PDD 拼多多图谱", enTitle: "PDD Atlas", catId: "stock", tickers: ["PDD"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-TSLA", type: "company", path: "company/TSLA/index.html", shortTitle: "Tesla 特斯拉图谱", enTitle: "Tesla Atlas", catId: "stock", tickers: ["TSLA"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17" },
-      { id: "co-BIRK", type: "company", path: "company/BIRK/index.html", shortTitle: "Birkenstock 勃肯鞋图谱", enTitle: "Birkenstock Atlas", catId: "stock", tickers: ["BIRK"], commit: "1.96", updated: "2026-12-17 08:36", dateKey: "2026-12-17" },
+      { id: "co-NVDA", type: "company", path: "company/NVDA/index.html", shortTitle: "NVIDIA 英伟达图谱", enTitle: "NVIDIA Atlas", catId: "stock", tickers: ["NVDA"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/NVDA/index.html", "company/NVDA/NVDA.html"] },
+      { id: "co-ONON", type: "company", path: "company/ONON/index.html", shortTitle: "On 昂跑图谱", enTitle: "On Atlas", catId: "stock", tickers: ["ONON"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/ONON/index.html", "company/ONON/ONON.html"] },
+      { id: "co-ORCL", type: "company", path: "company/ORCL/index.html", shortTitle: "Oracle 甲骨文图谱", enTitle: "Oracle Atlas", catId: "stock", tickers: ["ORCL"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/ORCL/index.html", "company/ORCL/ORCL.html"] },
+      { id: "co-PDD", type: "company", path: "company/PDD/index.html", shortTitle: "PDD 拼多多图谱", enTitle: "PDD Atlas", catId: "stock", tickers: ["PDD"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/PDD/index.html", "company/PDD/PDD.html"] },
+      { id: "co-TSLA", type: "company", path: "company/TSLA/index.html", shortTitle: "Tesla 特斯拉图谱", enTitle: "Tesla Atlas", catId: "stock", tickers: ["TSLA"], commit: "1.96", updated: "2026-12-17 20:30", dateKey: "2026-12-17", pages: ["company/TSLA/index.html", "company/TSLA/TSLA.html"] },
+      { id: "co-BIRK", type: "company", path: "company/BIRK/index.html", shortTitle: "Birkenstock 勃肯鞋图谱", enTitle: "Birkenstock Atlas", catId: "stock", tickers: ["BIRK"], commit: "1.96", updated: "2026-12-17 08:36", dateKey: "2026-12-17", pages: ["company/BIRK/index.html", "company/BIRK/BIRK.html", "company/BIRK/Birkenstock_Atlas___NYSE__BIRK_百年软木鞋床_德国自有制造与全球_DTC_扩张全维图谱__Inspira_UI.html"] },
       { id: "co-ARM", type: "company", path: "company/ARM/index.html", shortTitle: "Arm 架构与算力图谱", enTitle: "Arm Atlas", catId: "stock", tickers: ["ARM"], commit: "1.63", updated: "2026-12-16 19:49", dateKey: "2026-12-16" },
       { id: "co-AVGO", type: "company", path: "company/AVGO/index.html", shortTitle: "Broadcom 博通图谱", enTitle: "Broadcom Atlas", catId: "stock", tickers: ["AVGO"], commit: "1.63", updated: "2026-12-16 19:49", dateKey: "2026-12-16" },
       { id: "co-CHWY", type: "company", path: "company/CHWY/index.html", shortTitle: "Chewy 宠物生态图谱", enTitle: "Chewy Atlas", catId: "stock", tickers: ["CHWY"], commit: "1.63", updated: "2026-12-16 19:49", dateKey: "2026-12-16" },
@@ -701,7 +790,7 @@
       { id: "co-RBLX", type: "company", path: "company/RBLX/index.html", shortTitle: "Roblox 创作者生态图谱", enTitle: "Roblox Atlas", catId: "stock", tickers: ["RBLX"], commit: "1.96", updated: "2026-12-16 16:09", dateKey: "2026-12-16" },
       { id: "co-RKLB", type: "company", path: "company/RKLB/index.html", shortTitle: "Rocket Lab 火箭实验室", enTitle: "Rocket Lab Atlas", catId: "stock", tickers: ["RKLB"], commit: "1.96", updated: "2026-12-16 16:09", dateKey: "2026-12-16" },
       { id: "co-SPCX", type: "company", path: "company/SPCX/index.html", shortTitle: "SpaceX 星舰帝国图谱", enTitle: "SpaceX Atlas", catId: "stock", tickers: ["SPCX"], commit: "1.96", updated: "2026-12-16 16:09", dateKey: "2026-12-16" },
-      { id: "co-NTDOY", type: "company", path: "company/NTDOY/index.html", shortTitle: "Nintendo 任天堂图谱", enTitle: "Nintendo Atlas", catId: "stock", tickers: ["NTDOY"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16" }
+      { id: "co-NTDOY", type: "company", path: "company/NTDOY/index.html", shortTitle: "Nintendo 任天堂图谱", enTitle: "Nintendo Atlas", catId: "stock", tickers: ["NTDOY"], commit: "1.26", updated: "2026-12-16 15:02", dateKey: "2026-12-16", pages: ["company/NTDOY/index.html", "company/NTDOY/nintendo_atlas_switch_2_inspira_ui.html"] }
     ];
 
     const STORAGE_KEY = "datacenter_panelo_admin_v1";
@@ -763,13 +852,41 @@
       return path.split("/").map(seg => encodeURIComponent(seg)).join("/");
     }
 
-    function getAtlasUrl(item) {
-      const encoded = encodePathSegments(item.path);
+    function getUrlForPath(relPath) {
+      const encoded = encodePathSegments(relPath);
       return (state.pathMode === "online" ? REPO_CONFIG.pagesBase : REPO_CONFIG.relativeBase) + encoded;
     }
 
+    function getGithubUrlForPath(relPath) {
+      return REPO_CONFIG.githubBlobBase + encodePathSegments(relPath);
+    }
+
+    function getAtlasUrl(item) {
+      return getUrlForPath(item.path);
+    }
+
     function getGithubUrl(item) {
-      return REPO_CONFIG.githubBlobBase + encodePathSegments(item.path);
+      return getGithubUrlForPath(item.path);
+    }
+
+    function getAtlasPages(item) {
+      const list = Array.isArray(item.pages) && item.pages.length > 0 ? item.pages : [item.path];
+      return Array.from(new Set(list));
+    }
+
+    function getPageMeta(relPath, item) {
+      const parts = relPath.split("/");
+      const fileName = parts[parts.length - 1] || relPath;
+      const isPrimary = relPath === item.path;
+      let tag = "子页面";
+      if (fileName === "index.html") {
+        tag = isPrimary ? "主入口" : "子目录入口";
+      } else if (item.tickers && item.tickers.some(t => fileName.toUpperCase() === (t.toUpperCase() + ".HTML"))) {
+        tag = "专题页";
+      } else if (/atlas|inspira/i.test(fileName)) {
+        tag = "图谱页";
+      }
+      return { fileName, isPrimary, tag };
     }
 
     function isRecent24h(item) {
@@ -803,15 +920,15 @@
 
     function getStatusInfo(item) {
       if (state.archived.has(item.id)) {
-        return { label: "已归档", dotClass: "bg-[#a3a3a3]", textClass: "text-[#8c8c8c]" };
+        return { label: "已归档", dotClass: "bg-[#a3a3a3] dark:bg-[#71717a]", textClass: "text-[#8c8c8c] dark:text-[#82828c]" };
       }
       if (isRecent24h(item)) {
-        return { label: "今日更新", dotClass: "bg-[#f59e0b]", textClass: "text-[#737373]" };
+        return { label: "今日更新", dotClass: "bg-[#f59e0b] dark:bg-[#fbbf24]", textClass: "text-[#737373] dark:text-[#8e8e98]" };
       }
       if (item.type === "industry") {
-        return { label: "行业全景", dotClass: "bg-[#22c55e]", textClass: "text-[#737373]" };
+        return { label: "行业全景", dotClass: "bg-[#22c55e] dark:bg-[#4ade80]", textClass: "text-[#737373] dark:text-[#8e8e98]" };
       }
-      return { label: "已发布", dotClass: "bg-[#22c55e]", textClass: "text-[#737373]" };
+      return { label: "已发布", dotClass: "bg-[#22c55e] dark:bg-[#4ade80]", textClass: "text-[#737373] dark:text-[#8e8e98]" };
     }
 
     function getCoverageMetric(item) {
@@ -872,7 +989,7 @@
         if (state.searchQuery.trim()) {
           const q = state.searchQuery.trim().toLowerCase();
           const catName = (CATEGORIES[item.catId]?.name || "").toLowerCase();
-          const hay = [item.shortTitle, item.enTitle, item.path, item.commit, catName, ...item.tickers].join(" ").toLowerCase();
+          const hay = [item.shortTitle, item.enTitle, item.path, ...getAtlasPages(item), item.commit, catName, ...item.tickers].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
 
@@ -954,7 +1071,7 @@
       recentsTree.innerHTML = recents.map(item => {
         const isSel = state.expandedId === item.id && state.nav !== "analytics";
         return `
-          <button type="button" data-jump-id="${item.id}" class="tree-item ${isSel ? "is-active bg-[#efefef] font-medium text-[#111111]" : "text-[#525252]"} flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12.5px] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+          <button type="button" data-jump-id="${item.id}" class="tree-item ${isSel ? "is-active bg-[#efefef] dark:bg-[#27272a] font-medium text-[#111111] dark:text-[#f4f4f5]" : "text-[#525252] dark:text-[#a1a1aa]"} flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12.5px] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
             <span class="truncate">${escapeHtml(item.tickers[0])} · ${escapeHtml(item.shortTitle.replace(/^[A-Za-z0-9.\s/]+/, ""))}</span>
           </button>
         `;
@@ -968,9 +1085,9 @@
         const isActive = state.nav === "sector:" + secId;
         const count = activeNonArchived.filter(a => a.catId === secId).length;
         return `
-          <button type="button" data-nav="sector:${secId}" class="tree-item ${isActive ? "is-active bg-[#efefef] font-medium text-[#111111]" : "text-[#525252]"} flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12.5px] transition hover:bg-[#f1f1f1] hover:text-[#111111]">
+          <button type="button" data-nav="sector:${secId}" class="tree-item ${isActive ? "is-active bg-[#efefef] dark:bg-[#27272a] font-medium text-[#111111] dark:text-[#f4f4f5]" : "text-[#525252] dark:text-[#a1a1aa]"} flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12.5px] transition hover:bg-[#f1f1f1] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
             <span class="truncate">${escapeHtml(cat.name)}</span>
-            <span class="font-mono-label text-[10px] text-[#9a9a9a] tabular-nums">${count}</span>
+            <span class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a] tabular-nums">${count}</span>
           </button>
         `;
       }).join("");
@@ -979,17 +1096,7 @@
       document.querySelectorAll("[data-nav]").forEach(btn => {
         const key = btn.getAttribute("data-nav");
         const active = state.nav === key;
-        if (btn.classList.contains("tree-item")) {
-          btn.classList.toggle("is-active", active);
-          btn.classList.toggle("bg-[#efefef]", active);
-          btn.classList.toggle("font-medium", active);
-          btn.classList.toggle("text-[#111111]", active);
-          btn.classList.toggle("text-[#525252]", !active);
-        } else {
-          btn.classList.toggle("bg-[#efefef]", active);
-          btn.classList.toggle("text-[#111111]", active);
-          btn.classList.toggle("text-[#525252]", !active);
-        }
+        btn.classList.toggle("is-active", active);
       });
 
       // Path mode quick indicator
@@ -1028,9 +1135,7 @@
 
       document.querySelectorAll(".range-btn").forEach(btn => {
         const active = btn.getAttribute("data-range") === state.range;
-        btn.classList.toggle("bg-[#111111]", active);
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("text-[#737373]", !active);
+        btn.classList.toggle("is-active", active);
       });
     }
 
@@ -1158,7 +1263,7 @@
       document.getElementById("chartReadoutPrev").textContent = slot.prevLabel;
       const deltaEl = document.getElementById("chartReadoutDelta");
       deltaEl.textContent = slot.deltaText;
-      deltaEl.className = "font-medium tabular-nums " + (slot.deltaPos ? "text-[#15803d]" : "text-[#737373]");
+      deltaEl.className = "font-medium tabular-nums " + (slot.deltaPos ? "text-[#15803d] dark:text-[#4ade80]" : "text-[#737373] dark:text-[#8e8e98]");
     }
 
     function renderOverviewStrip() {
@@ -1192,24 +1297,17 @@
       document.getElementById("heroEyebrow").textContent = rangeEyebrow[state.range];
 
       const headlines = {
-        cumulative: `<span>${total} 份图谱已发布，</span><span class="text-[#15803d]">近 24H 新增 +${totalGrowthPct}%</span><span class="block font-medium text-[#737373]">覆盖 ${coCount} 家核心公司与 ${indCount} 份行业全景。</span>`,
-        company: `<span>${coCount} 家个股导图已上线，</span><span class="text-[#15803d]">今日新增 ${recCount} 家</span><span class="block font-medium text-[#737373]">最新提交 v1.2（HAS、LEN）与 v1.23（AAPL 等）。</span>`,
-        daily: `<span>近 4 日完成 10 次发布波次，</span><span class="text-[#15803d]">单日峰值 33 份</span><span class="block font-medium text-[#737373]">今日 00:05–00:20 连续推送 6 份公司图谱。</span>`,
-        industry: `<span>${indCount} 份行业全景图谱，</span><span class="text-[#15803d]">覆盖 130 个产业链标的</span><span class="block font-medium text-[#737373]">横跨 AI 算力、机器人航天、媒体游戏、消费与地产。</span>`
+        cumulative: `<span>${total} 份图谱已发布，</span><span class="text-[#15803d] dark:text-[#4ade80]">近 24H 新增 +${totalGrowthPct}%</span><span class="block font-medium text-[#737373] dark:text-[#8e8e98]">覆盖 ${coCount} 家核心公司与 ${indCount} 份行业全景。</span>`,
+        company: `<span>${coCount} 家个股导图已上线，</span><span class="text-[#15803d] dark:text-[#4ade80]">今日新增 ${recCount} 家</span><span class="block font-medium text-[#737373] dark:text-[#8e8e98]">最新提交 v1.2（HAS、LEN）与 v1.23（AAPL 等）。</span>`,
+        daily: `<span>近 4 日完成 10 次发布波次，</span><span class="text-[#15803d] dark:text-[#4ade80]">单日峰值 33 份</span><span class="block font-medium text-[#737373] dark:text-[#8e8e98]">今日 00:05–00:20 连续推送 6 份公司图谱。</span>`,
+        industry: `<span>${indCount} 份行业全景图谱，</span><span class="text-[#15803d] dark:text-[#4ade80]">覆盖 130 个产业链标的</span><span class="block font-medium text-[#737373] dark:text-[#8e8e98]">横跨 AI 算力、机器人航天、媒体游戏、消费与地产。</span>`
       };
       document.getElementById("heroHeadline").innerHTML = headlines[state.heroMetric];
 
       // Update KPI active 2px top bar & text contrast
       document.querySelectorAll(".hero-kpi-btn").forEach(btn => {
         const isAct = btn.getAttribute("data-hero-metric") === state.heroMetric;
-        const bar = btn.querySelector(".hero-kpi-bar");
-        const val = btn.querySelector(".hero-kpi-val");
-        if (bar) bar.classList.toggle("opacity-100", isAct);
-        if (bar) bar.classList.toggle("opacity-0", !isAct);
-        if (val) {
-          val.classList.toggle("text-[#111111]", isAct);
-          val.classList.toggle("text-[#737373]", !isAct);
-        }
+        btn.classList.toggle("is-active", isAct);
       });
 
       // Legend labels
@@ -1237,7 +1335,7 @@
         const cy = topPad + r * dotSpacing;
         for (let c = 0; c < gridCols; c++) {
           const cx = leftPad + c * dotSpacing;
-          bgDots += `<circle cx="${cx}" cy="${cy}" r="1.25" fill="#e6e6e6" />`;
+          bgDots += `<circle cx="${cx}" cy="${cy}" r="1.25" fill="var(--chart-bg-dot)" />`;
         }
       }
 
@@ -1259,7 +1357,7 @@
         const filledRows = Math.max(1, Math.round((slot.value / maxVal) * (rows - 2)));
         const isDateActive = state.dateFilter && slot.dateKey === state.dateFilter;
         const isHovered = state.hoveredSlotIndex === idx;
-        const dotColor = isDateActive ? "#f59e0b" : (isHovered ? "#000000" : "#111111");
+        const dotColor = isDateActive ? "var(--chart-fg-active)" : (isHovered ? "var(--chart-fg-hover)" : "var(--chart-fg-dot)");
         const dotRadius = isHovered ? 2.05 : 1.75;
 
         // Draw foreground dots for this bar
@@ -1283,14 +1381,14 @@
         if (slot.marker) {
           const mx = barLeftX - 4;
           markersHtml += `
-            <line x1="${mx}" y1="${topPad - 6}" x2="${mx}" y2="${bottomY + 4}" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="2.5 2.5" />
-            <text x="${mx + 5}" y="${topPad - 9}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.06em" fill="#525252">${escapeHtml(slot.marker)}</text>
+            <line x1="${mx}" y1="${topPad - 6}" x2="${mx}" y2="${bottomY + 4}" stroke="var(--chart-marker-line)" stroke-width="1" stroke-dasharray="2.5 2.5" />
+            <text x="${mx + 5}" y="${topPad - 9}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.06em" fill="var(--chart-marker-text)">${escapeHtml(slot.marker)}</text>
           `;
         }
 
         // Bottom X-axis date label
         if (slot.axis) {
-          axisHtml += `<text x="${barLeftX}" y="${svgH - 6}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.05em" fill="#8c8c8c">${escapeHtml(slot.axis)}</text>`;
+          axisHtml += `<text x="${barLeftX}" y="${svgH - 6}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.05em" fill="var(--chart-axis-text)">${escapeHtml(slot.axis)}</text>`;
         }
 
         // Interactive hover/click hit box
@@ -1299,7 +1397,7 @@
       });
 
       const baselinePath = baselinePoints.length > 0
-        ? `<polyline points="${baselinePoints.join(" ")}" fill="none" stroke="#b3b3b3" stroke-width="1.15" stroke-dasharray="3 2.5" />`
+        ? `<polyline points="${baselinePoints.join(" ")}" fill="none" stroke="var(--chart-baseline)" stroke-width="1.15" stroke-dasharray="3 2.5" />`
         : "";
 
       document.getElementById("heroDotChart").innerHTML = `
@@ -1337,11 +1435,7 @@
 
       document.querySelectorAll(".pill-btn").forEach(btn => {
         const active = btn.getAttribute("data-pill") === state.pill;
-        btn.classList.toggle("bg-[#111111]", active);
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("text-[#737373]", !active);
-        btn.classList.toggle("hover:bg-[#f2f2f2]", !active);
-        btn.classList.toggle("hover:text-[#111111]", !active);
+        btn.classList.toggle("is-active", active);
       });
 
       // Active filter banner
@@ -1387,12 +1481,13 @@
         const status = getStatusInfo(item);
         const url = getAtlasUrl(item);
         const ghUrl = getGithubUrl(item);
+        const pages = getAtlasPages(item);
         const coverage = getCoverageMetric(item);
 
         // 10-dot Panelo indicator
         const dotsHtml = Array.from({ length: 10 }).map((_, idx) => {
           const filled = idx < coverage.filledDots;
-          return `<span class="inline-block h-[4.5px] w-[4.5px] rounded-full ${filled ? "bg-[#111111]" : "bg-[#e2e2e2]"}"></span>`;
+          return `<span class="inline-block h-[4.5px] w-[4.5px] rounded-full ${filled ? "bg-[#111111] dark:bg-[#f4f4f5]" : "bg-[#e2e2e2] dark:bg-[#2a2a30]"}"></span>`;
         }).join("");
 
         const noteObj = state.notes[item.id];
@@ -1409,42 +1504,78 @@
 
         const expandedHtml = isExpanded ? `
           <div class="detail-drawer pb-5 pl-4 pr-3 pt-1 sm:pl-6 sm:pr-4">
-            <div class="grid grid-cols-1 gap-6 border-l-2 border-[#111111] pl-4 sm:pl-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div class="grid grid-cols-1 gap-6 border-l-2 border-[#111111] dark:border-[#f4f4f5] pl-4 sm:pl-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
               <!-- Left Column: Metadata + Actions -->
               <div class="space-y-4">
                 <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-y-2 text-[12.5px]">
-                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] pt-0.5">FILE PATH</span>
-                  <span class="truncate font-mono-label text-[11.5px] text-[#111111]">docs/Data/${escapeHtml(item.path)}</span>
+                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a] pt-0.5">FILE PATH</span>
+                  <span class="truncate font-mono-label text-[11.5px] text-[#111111] dark:text-[#f4f4f5]">docs/Data/${escapeHtml(item.path)}</span>
 
-                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] pt-0.5">CATEGORY</span>
-                  <span class="text-[#111111]">${escapeHtml(cat.name)} <span class="text-[#9a9a9a]">· ${escapeHtml(cat.en)}</span></span>
+                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a] pt-0.5">CATEGORY</span>
+                  <span class="text-[#111111] dark:text-[#f4f4f5]">${escapeHtml(cat.name)} <span class="text-[#9a9a9a] dark:text-[#71717a]">· ${escapeHtml(cat.en)}</span></span>
 
-                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] pt-0.5">TICKERS</span>
+                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a] pt-0.5">TICKERS</span>
                   <div class="flex flex-wrap gap-1">
                     ${item.tickers.map(t => `
-                      <button type="button" data-ticker-click="${escapeHtml(t)}" class="rounded border border-[#e6e6e6] bg-[#fafafa] px-1.5 py-0.5 font-mono-label text-[10px] text-[#333333] transition hover:border-[#111111] hover:bg-[#111111] hover:text-white">${escapeHtml(t)}</button>
+                      <button type="button" data-ticker-click="${escapeHtml(t)}" class="rounded border border-[#e6e6e6] dark:border-[#2a2a30] bg-[#fafafa] dark:bg-[#161619] px-1.5 py-0.5 font-mono-label text-[10px] text-[#333333] dark:text-[#d4d4d8] transition hover:border-[#111111] dark:hover:border-[#f4f4f5] hover:bg-[#111111] dark:hover:bg-[#f4f4f5] hover:text-white dark:hover:text-[#0a0a0b]">${escapeHtml(t)}</button>
                     `).join("")}
                   </div>
 
-                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] pt-0.5">ENDPOINT</span>
-                  <a href="${escapeHtml(url)}" ${targetAttr} class="truncate font-mono-label text-[11px] text-[#525252] underline decoration-[#d4d4d4] underline-offset-2 hover:text-[#111111]">${escapeHtml(url)}</a>
+                  <span class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a] pt-0.5">ENDPOINT</span>
+                  <a href="${escapeHtml(url)}" ${targetAttr} class="truncate font-mono-label text-[11px] text-[#525252] dark:text-[#a1a1aa] underline decoration-[#d4d4d4] dark:decoration-[#3f3f46] underline-offset-2 hover:text-[#111111] dark:hover:text-[#f4f4f5]">${escapeHtml(url)}</a>
                 </div>
+
+                ${pages.length > 1 ? `
+                <div class="rounded-lg border border-[#ececec] dark:border-[#222226] bg-[#fafafa] dark:bg-[#161619] p-2.5">
+                  <div class="mb-2 flex items-center justify-between px-1">
+                    <span class="font-mono-label text-[10px] font-semibold uppercase text-[#737373] dark:text-[#8e8e98]">DIRECTORY PAGES · ${pages.length}</span>
+                    <span class="font-mono-label text-[10px] text-[#9a9a9a] dark:text-[#71717a]">包含全部 HTML 页面</span>
+                  </div>
+                  <div class="divide-y divide-[#efefef] dark:divide-[#222226]">
+                    ${pages.map(p => {
+                      const pm = getPageMeta(p, item);
+                      const pUrl = getUrlForPath(p);
+                      const pGhUrl = getGithubUrlForPath(p);
+                      return `
+                        <div class="flex items-center justify-between gap-2 py-1.5 px-1 text-[12px]">
+                          <a href="${escapeHtml(pUrl)}" ${targetAttr} title="${escapeHtml(p)}" class="group flex min-w-0 flex-1 items-center gap-2 text-[#111111] dark:text-[#f4f4f5] hover:underline underline-offset-2">
+                            <span class="shrink-0 rounded px-1.5 py-0.5 font-mono-label text-[9.5px] ${pm.isPrimary ? "bg-[#111111] dark:bg-[#f4f4f5] text-white dark:text-[#0a0a0b]" : "border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#111113] text-[#666666] dark:text-[#a1a1aa]"}">${escapeHtml(pm.tag)}</span>
+                            <span class="truncate font-mono-label text-[11px]">${escapeHtml(pm.fileName)}</span>
+                          </a>
+                          <div class="flex shrink-0 items-center gap-1">
+                            <a href="${escapeHtml(pUrl)}" ${targetAttr} title="打开 ${escapeHtml(pm.fileName)}" class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono-label text-[10px] text-[#525252] dark:text-[#a1a1aa] transition hover:bg-[#efefef] dark:hover:bg-[#27272a] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+                              <span>打开</span>
+                              <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+                            </a>
+                            <a href="${escapeHtml(pGhUrl)}" target="_blank" rel="noopener noreferrer" title="查看源码" class="inline-flex h-6 w-6 items-center justify-center rounded text-[#737373] dark:text-[#8e8e98] transition hover:bg-[#efefef] dark:hover:bg-[#27272a] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+                              <i data-lucide="code-2" class="h-3 w-3"></i>
+                            </a>
+                            <button type="button" data-copy-url="${escapeHtml(pUrl)}" title="复制页面链接" class="inline-flex h-6 w-6 items-center justify-center rounded text-[#737373] dark:text-[#8e8e98] transition hover:bg-[#efefef] dark:hover:bg-[#27272a] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
+                              <i data-lucide="copy" class="h-3 w-3"></i>
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+                ` : ""}
 
                 <!-- Action Bar (Exact Panelo UI monochrome hierarchy) -->
                 <div class="flex flex-wrap items-center gap-2 pt-1">
-                  <a href="${escapeHtml(url)}" ${targetAttr} class="inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-3.5 py-1.5 font-mono-label text-[10.5px] font-medium uppercase text-white transition hover:bg-[#333333]">
+                  <a href="${escapeHtml(url)}" ${targetAttr} class="inline-flex items-center gap-1.5 rounded-md bg-[#111111] dark:bg-[#f4f4f5] px-3.5 py-1.5 font-mono-label text-[10.5px] font-medium uppercase text-white dark:text-[#0a0a0b] transition hover:bg-[#333333] dark:hover:bg-[#d4d4d8]">
                     <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
                     <span>打开图谱</span>
                   </a>
-                  <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md border border-[#e5e5e5] bg-white px-3 py-1.5 font-mono-label text-[10.5px] font-medium uppercase text-[#111111] transition hover:border-[#111111] hover:bg-[#fafafa]">
-                    <i data-lucide="code-2" class="h-3.5 w-3.5 text-[#737373]"></i>
+                  <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md border border-[#e5e5e5] dark:border-[#2a2a30] bg-white dark:bg-[#111113] px-3 py-1.5 font-mono-label text-[10.5px] font-medium uppercase text-[#111111] dark:text-[#f4f4f5] transition hover:border-[#111111] dark:hover:border-[#f4f4f5] hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e]">
+                    <i data-lucide="code-2" class="h-3.5 w-3.5 text-[#737373] dark:text-[#8e8e98]"></i>
                     <span>源码</span>
                   </a>
-                  <button type="button" data-copy-url="${escapeHtml(url)}" class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono-label text-[10.5px] uppercase text-[#666666] transition hover:bg-[#f2f2f2] hover:text-[#111111]">
+                  <button type="button" data-copy-url="${escapeHtml(url)}" class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono-label text-[10.5px] uppercase text-[#666666] dark:text-[#a1a1aa] transition hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                     <i data-lucide="copy" class="h-3.5 w-3.5"></i>
                     <span>复制链接</span>
                   </button>
-                  <button type="button" data-edit-note="${item.id}" class="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-mono-label text-[10.5px] uppercase text-[#666666] transition hover:bg-[#f2f2f2] hover:text-[#111111]">
+                  <button type="button" data-edit-note="${item.id}" class="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-mono-label text-[10.5px] uppercase text-[#666666] dark:text-[#a1a1aa] transition hover:bg-[#f2f2f2] dark:hover:bg-[#1d1d21] hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     <span>备注</span>
                   </button>
@@ -1454,35 +1585,35 @@
               <!-- Right Column: Dot-Matrix Score + Note + Star/Archive -->
               <div class="flex flex-col justify-between gap-4">
                 <div>
-                  <div class="font-mono-label text-[10px] uppercase text-[#9a9a9a]">${item.type === "industry" ? "COVERAGE · TICKERS" : "VERSION · INDEX"}</div>
+                  <div class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a]">${item.type === "industry" ? "COVERAGE · TICKERS" : "VERSION · INDEX"}</div>
                   <div class="mt-1 flex items-center gap-3">
-                    <span class="text-[22px] font-semibold tracking-[-0.03em] text-[#111111] tabular-nums">${escapeHtml(String(coverage.value))}</span>
+                    <span class="text-[22px] font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#f4f4f5] tabular-nums">${escapeHtml(String(coverage.value))}</span>
                     <div class="flex items-center gap-[3.5px]">${dotsHtml}</div>
-                    <span class="font-mono-label text-[10px] uppercase text-[#737373]">${escapeHtml(coverage.label)}</span>
+                    <span class="font-mono-label text-[10px] uppercase text-[#737373] dark:text-[#8e8e98]">${escapeHtml(coverage.label)}</span>
                   </div>
 
                   <div class="mt-4">
-                    <div class="font-mono-label text-[10px] uppercase text-[#9a9a9a]">NOTE · ${escapeHtml(noteObj?.time || formatShortTime(item.updated))}</div>
+                    <div class="font-mono-label text-[10px] uppercase text-[#9a9a9a] dark:text-[#71717a]">NOTE · ${escapeHtml(noteObj?.time || formatShortTime(item.updated))}</div>
                     ${isEditingNote ? `
                       <div class="mt-1.5 space-y-2">
-                        <textarea id="noteInput-${item.id}" rows="2" class="w-full rounded-md border border-[#d4d4d8] bg-white p-2 text-[12.5px] text-[#111111] focus:border-[#111111] focus:outline-none" placeholder="输入研究备注或跟踪要点...">${escapeHtml(noteObj?.text || "")}</textarea>
+                        <textarea id="noteInput-${item.id}" rows="2" class="w-full rounded-md border border-[#d4d4d8] dark:border-[#3f3f46] bg-white dark:bg-[#111113] p-2 text-[12.5px] text-[#111111] dark:text-[#f4f4f5] focus:border-[#111111] dark:focus:border-[#f4f4f5] focus:outline-none" placeholder="输入研究备注或跟踪要点...">${escapeHtml(noteObj?.text || "")}</textarea>
                         <div class="flex items-center gap-2">
-                          <button type="button" data-save-note="${item.id}" class="rounded bg-[#111111] px-2.5 py-1 font-mono-label text-[10px] uppercase text-white hover:bg-[#333333]">保存</button>
-                          <button type="button" data-cancel-note="${item.id}" class="rounded px-2 py-1 font-mono-label text-[10px] uppercase text-[#737373] hover:text-[#111111]">取消</button>
+                          <button type="button" data-save-note="${item.id}" class="rounded bg-[#111111] dark:bg-[#f4f4f5] px-2.5 py-1 font-mono-label text-[10px] uppercase text-white dark:text-[#0a0a0b] hover:bg-[#333333] dark:hover:bg-[#d4d4d8]">保存</button>
+                          <button type="button" data-cancel-note="${item.id}" class="rounded px-2 py-1 font-mono-label text-[10px] uppercase text-[#737373] dark:text-[#8e8e98] hover:text-[#111111] dark:hover:text-[#f4f4f5]">取消</button>
                         </div>
                       </div>
                     ` : `
-                      <p class="mt-1 text-[12.5px] leading-relaxed text-[#262626]">${escapeHtml(noteObj?.text || defaultNote)}</p>
+                      <p class="mt-1 text-[12.5px] leading-relaxed text-[#262626] dark:text-[#d4d4d8]">${escapeHtml(noteObj?.text || defaultNote)}</p>
                     `}
                   </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-1">
-                  <button type="button" data-toggle-star="${item.id}" class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono-label text-[10.5px] uppercase transition ${isStarred ? "text-[#111111] font-semibold" : "text-[#737373] hover:text-[#111111]"}">
-                    <i data-lucide="star" class="h-3.5 w-3.5 ${isStarred ? "fill-[#111111] text-[#111111]" : ""}"></i>
+                  <button type="button" data-toggle-star="${item.id}" class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono-label text-[10.5px] uppercase transition ${isStarred ? "text-[#111111] dark:text-[#f4f4f5] font-semibold" : "text-[#737373] dark:text-[#8e8e98] hover:text-[#111111] dark:hover:text-[#f4f4f5]"}">
+                    <i data-lucide="star" class="h-3.5 w-3.5 ${isStarred ? "fill-[#111111] dark:fill-[#f4f4f5] text-[#111111] dark:text-[#f4f4f5]" : ""}"></i>
                     <span>${isStarred ? "已收藏" : "收藏"}</span>
                   </button>
-                  <button type="button" data-toggle-archive="${item.id}" class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono-label text-[10.5px] uppercase text-[#737373] transition hover:text-[#111111]">
+                  <button type="button" data-toggle-archive="${item.id}" class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono-label text-[10.5px] uppercase text-[#737373] dark:text-[#8e8e98] transition hover:text-[#111111] dark:hover:text-[#f4f4f5]">
                     <i data-lucide="archive" class="h-3.5 w-3.5"></i>
                     <span>${isArchived ? "恢复" : "ARCHIVE"}</span>
                   </button>
@@ -1493,32 +1624,33 @@
         ` : "";
 
         return `
-          <div class="transition-colors ${isExpanded ? "bg-[#fcfcfc]" : "hover:bg-[#fafafa]"}">
+          <div class="transition-colors ${isExpanded ? "bg-[#fcfcfc] dark:bg-[#141417]" : "hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e]"}">
             <div data-toggle-row="${item.id}" role="button" tabindex="0" class="relative grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 pl-4 pr-2 md:grid-cols-[minmax(0,2.3fr)_128px_136px_84px_118px_28px]">
               <!-- Unread / New black indicator dot -->
-              ${isNew && !isArchived ? `<span title="今日更新" class="absolute left-1 top-1/2 h-[5px] w-[5px] -translate-y-1/2 rounded-full bg-[#111111]"></span>` : ""}
+              ${isNew && !isArchived ? `<span title="今日更新" class="absolute left-1 top-1/2 h-[5px] w-[5px] -translate-y-1/2 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"></span>` : ""}
 
               <!-- Primary Title & Subtitle -->
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="truncate text-[13.5px] ${isNew ? "font-semibold" : "font-medium"} text-[#111111]">${escapeHtml(item.shortTitle)}</span>
-                  ${hasNote ? `<i data-lucide="file-text" class="h-3 w-3 shrink-0 text-[#a3a3a3]" title="含研究备注"></i>` : ""}
-                  ${isStarred ? `<i data-lucide="star" class="h-3 w-3 shrink-0 fill-[#111111] text-[#111111]" title="已收藏"></i>` : ""}
+                  <span class="truncate text-[13.5px] ${isNew ? "font-semibold" : "font-medium"} text-[#111111] dark:text-[#f4f4f5]">${escapeHtml(item.shortTitle)}</span>
+                  ${pages.length > 1 ? `<span class="shrink-0 rounded bg-[#f2f2f2] dark:bg-[#1e1e22] px-1.5 py-0.5 font-mono-label text-[9.5px] text-[#666666] dark:text-[#a1a1aa] tabular-nums" title="包含 ${pages.length} 个 HTML 页面">${pages.length} 页</span>` : ""}
+                  ${hasNote ? `<i data-lucide="file-text" class="h-3 w-3 shrink-0 text-[#a3a3a3] dark:text-[#71717a]" title="含研究备注"></i>` : ""}
+                  ${isStarred ? `<i data-lucide="star" class="h-3 w-3 shrink-0 fill-[#111111] dark:fill-[#f4f4f5] text-[#111111] dark:text-[#f4f4f5]" title="已收藏"></i>` : ""}
                 </div>
-                <div class="mt-0.5 flex items-center gap-2 truncate text-[12px] text-[#8c8c8c]">
+                <div class="mt-0.5 flex items-center gap-2 truncate text-[12px] text-[#8c8c8c] dark:text-[#82828c]">
                   <span class="truncate">${escapeHtml(item.enTitle)}</span>
-                  <span class="md:hidden font-mono-label text-[10px] text-[#a3a3a3]">· v${escapeHtml(item.commit)}</span>
+                  <span class="md:hidden font-mono-label text-[10px] text-[#a3a3a3] dark:text-[#71717a]">· v${escapeHtml(item.commit)}</span>
                 </div>
               </div>
 
               <!-- Updated -->
-              <div class="hidden text-[12.5px] text-[#525252] tabular-nums md:block">${escapeHtml(formatShortTime(item.updated))}</div>
+              <div class="hidden text-[12.5px] text-[#525252] dark:text-[#a1a1aa] tabular-nums md:block">${escapeHtml(formatShortTime(item.updated))}</div>
 
               <!-- Category -->
-              <div class="hidden truncate text-[12.5px] text-[#262626] md:block">${escapeHtml(cat.name)}</div>
+              <div class="hidden truncate text-[12.5px] text-[#262626] dark:text-[#d4d4d8] md:block">${escapeHtml(cat.name)}</div>
 
               <!-- Commit -->
-              <div class="hidden font-mono-label text-[11.5px] text-[#737373] tabular-nums md:block">v${escapeHtml(item.commit)}</div>
+              <div class="hidden font-mono-label text-[11.5px] text-[#737373] dark:text-[#8e8e98] tabular-nums md:block">v${escapeHtml(item.commit)}</div>
 
               <!-- Status -->
               <div class="hidden items-center gap-1.5 font-mono-label text-[10px] uppercase md:flex ${status.textClass}">
@@ -1528,10 +1660,10 @@
 
               <!-- Chevron -->
               <div class="flex items-center justify-end gap-2">
-                <span class="flex items-center gap-1 font-mono-label text-[10px] uppercase text-[#737373] md:hidden">
+                <span class="flex items-center gap-1 font-mono-label text-[10px] uppercase text-[#737373] dark:text-[#8e8e98] md:hidden">
                   <span class="h-1.5 w-1.5 rounded-full ${status.dotClass}"></span>
                 </span>
-                <i data-lucide="chevron-down" class="h-4 w-4 text-[#8c8c8c] transition-transform duration-150 ${isExpanded ? "rotate-180 text-[#111111]" : ""}"></i>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-[#8c8c8c] dark:text-[#82828c] transition-transform duration-150 ${isExpanded ? "rotate-180 text-[#111111] dark:text-[#f4f4f5]" : ""}"></i>
               </div>
             </div>
             ${expandedHtml}
@@ -1557,16 +1689,16 @@
       document.getElementById("analyticsDotChart").innerHTML = dates.map(d => {
         const dayItems = activePool.filter(a => a.dateKey === d.key);
         const dots = dayItems.map(item => `
-          <span title="${escapeHtml(item.shortTitle)} (v${escapeHtml(item.commit)})" class="h-2.5 w-2.5 rounded-full ${item.type === "company" ? "bg-[#111111]" : "bg-[#a3a3a3]"}"></span>
+          <span title="${escapeHtml(item.shortTitle)} (v${escapeHtml(item.commit)})" class="h-2.5 w-2.5 rounded-full ${item.type === "company" ? "bg-[#111111] dark:bg-[#f4f4f5]" : "bg-[#a3a3a3] dark:bg-[#71717a]"}"></span>
         `).join("");
         return `
-          <button type="button" data-analytics-date="${d.key}" class="flex flex-col justify-between rounded-lg border border-[#f0f0f0] bg-[#fcfcfc] p-3.5 text-left transition hover:border-[#111111]">
+          <button type="button" data-analytics-date="${d.key}" class="flex flex-col justify-between rounded-lg border border-[#f0f0f0] dark:border-[#222226] bg-[#fcfcfc] dark:bg-[#141417] p-3.5 text-left transition hover:border-[#111111] dark:hover:border-[#f4f4f5]">
             <div class="flex items-baseline justify-between">
-              <span class="font-mono-label text-[11px] font-semibold text-[#111111]">${d.label}</span>
-              <span class="text-[20px] font-semibold tracking-[-0.02em] text-[#111111] tabular-nums">${dayItems.length}</span>
+              <span class="font-mono-label text-[11px] font-semibold text-[#111111] dark:text-[#f4f4f5]">${d.label}</span>
+              <span class="text-[20px] font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#f4f4f5] tabular-nums">${dayItems.length}</span>
             </div>
             <div class="my-3 flex flex-wrap gap-1.5 min-h-[54px] content-start">${dots}</div>
-            <div class="font-mono-label text-[10px] text-[#8c8c8c]">COMMIT ${d.commits}</div>
+            <div class="font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">COMMIT ${d.commits}</div>
           </button>
         `;
       }).join("");
@@ -1581,18 +1713,18 @@
       document.getElementById("analyticsCategoryLedger").innerHTML = catCounts.map(cat => {
         const filled = Math.max(1, Math.round((cat.count / maxCat) * 12));
         const dotBar = Array.from({ length: 12 }).map((_, i) =>
-          `<span class="inline-block h-1.5 w-1.5 rounded-full ${i < filled ? "bg-[#111111]" : "bg-[#eaeaea]"}"></span>`
+          `<span class="inline-block h-1.5 w-1.5 rounded-full ${i < filled ? "bg-[#111111] dark:bg-[#f4f4f5]" : "bg-[#eaeaea] dark:bg-[#2a2a30]"}"></span>`
         ).join("");
         const navTarget = cat.id === "stock" ? "company" : "sector:" + cat.id;
         return `
-          <button type="button" data-nav="${navTarget}" class="flex w-full items-center justify-between py-3 text-left transition hover:bg-[#fafafa] px-1.5 rounded">
+          <button type="button" data-nav="${navTarget}" class="flex w-full items-center justify-between py-3 text-left transition hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e] px-1.5 rounded">
             <div>
-              <div class="text-[13px] font-medium text-[#111111]">${escapeHtml(cat.name)}</div>
-              <div class="font-mono-label text-[10px] text-[#8c8c8c]">${escapeHtml(cat.en.toUpperCase())}</div>
+              <div class="text-[13px] font-medium text-[#111111] dark:text-[#f4f4f5]">${escapeHtml(cat.name)}</div>
+              <div class="font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">${escapeHtml(cat.en.toUpperCase())}</div>
             </div>
             <div class="flex items-center gap-3">
               <div class="hidden items-center gap-1 sm:flex">${dotBar}</div>
-              <span class="w-8 text-right font-mono-label text-[12px] font-semibold text-[#111111] tabular-nums">${cat.count}</span>
+              <span class="w-8 text-right font-mono-label text-[12px] font-semibold text-[#111111] dark:text-[#f4f4f5] tabular-nums">${cat.count}</span>
             </div>
           </button>
         `;
@@ -1611,10 +1743,10 @@
       document.getElementById("analyticsCommitLedger").innerHTML = commits.map(c => `
         <div class="flex items-center justify-between py-2.5 text-[12.5px]">
           <div class="flex items-center gap-2.5">
-            <span class="rounded bg-[#f3f3f3] px-2 py-0.5 font-mono-label text-[11px] font-medium text-[#111111]">v${escapeHtml(c.commit)}</span>
-            <span class="text-[#737373] tabular-nums">${escapeHtml(c.latest)}</span>
+            <span class="rounded bg-[#f3f3f3] dark:bg-[#1e1e22] px-2 py-0.5 font-mono-label text-[11px] font-medium text-[#111111] dark:text-[#f4f4f5]">v${escapeHtml(c.commit)}</span>
+            <span class="text-[#737373] dark:text-[#8e8e98] tabular-nums">${escapeHtml(c.latest)}</span>
           </div>
-          <span class="font-mono-label text-[11px] text-[#111111] tabular-nums">${c.count} FILES</span>
+          <span class="font-mono-label text-[11px] text-[#111111] dark:text-[#f4f4f5] tabular-nums">${c.count} FILES</span>
         </div>
       `).join("");
     }
@@ -1631,12 +1763,12 @@
         { ver: "1.26", time: "2026-12-16 15:02", desc: "初始化 13 份行业全景图谱与 NTDOY" }
       ];
       document.getElementById("commitsList").innerHTML = batches.map(b => `
-        <div class="flex items-start justify-between gap-3 rounded-md p-1.5 hover:bg-[#fafafa]">
+        <div class="flex items-start justify-between gap-3 rounded-md p-1.5 hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e]">
           <div>
-            <div class="font-medium text-[#111111]">${escapeHtml(b.desc)}</div>
-            <div class="mt-0.5 font-mono-label text-[10px] text-[#8c8c8c]">${escapeHtml(b.time)} GMT+8</div>
+            <div class="font-medium text-[#111111] dark:text-[#f4f4f5]">${escapeHtml(b.desc)}</div>
+            <div class="mt-0.5 font-mono-label text-[10px] text-[#8c8c8c] dark:text-[#82828c]">${escapeHtml(b.time)} GMT+8</div>
           </div>
-          <span class="shrink-0 rounded bg-[#f3f3f3] px-1.5 py-0.5 font-mono-label text-[10px] text-[#111111]">v${escapeHtml(b.ver)}</span>
+          <span class="shrink-0 rounded bg-[#f3f3f3] dark:bg-[#1e1e22] px-1.5 py-0.5 font-mono-label text-[10px] text-[#111111] dark:text-[#f4f4f5]">v${escapeHtml(b.ver)}</span>
         </div>
       `).join("");
     }
@@ -1644,23 +1776,13 @@
     function renderSettingsModal() {
       document.querySelectorAll(".path-mode-btn").forEach(btn => {
         const active = btn.getAttribute("data-path-mode") === state.pathMode;
-        btn.classList.toggle("border-[#111111]", active);
-        btn.classList.toggle("bg-[#111111]", active);
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("border-[#e5e5e5]", !active);
-        btn.classList.toggle("bg-white", !active);
-        btn.classList.toggle("text-[#111111]", !active);
+        btn.classList.toggle("is-active", active);
       });
       const sample = state.atlases.find(a => a.id === "co-LEN") || state.atlases[0];
       document.getElementById("settingsPreviewUrl").textContent = "示例链接：" + getAtlasUrl(sample);
 
       const sw = document.getElementById("openNewTabSwitch");
-      const knob = document.getElementById("openNewTabKnob");
       sw.setAttribute("aria-checked", String(state.openNewTab));
-      sw.classList.toggle("bg-[#111111]", state.openNewTab);
-      sw.classList.toggle("bg-[#d4d4d8]", !state.openNewTab);
-      knob.classList.toggle("translate-x-4", state.openNewTab);
-      knob.classList.toggle("translate-x-0.5", !state.openNewTab);
 
       const noteCount = Object.values(state.notes).filter(n => n && n.text).length;
       document.getElementById("localStateStats").textContent = `${noteCount} 条备注 · ${state.starred.size} 个收藏 · ${state.archived.size} 个归档`;
@@ -1671,14 +1793,14 @@
       const matches = state.atlases.filter(item => {
         if (!q) return true;
         const cat = CATEGORIES[item.catId]?.name || "";
-        return [item.shortTitle, item.enTitle, item.path, cat, ...item.tickers].join(" ").toLowerCase().includes(q);
+        return [item.shortTitle, item.enTitle, item.path, ...getAtlasPages(item), cat, ...item.tickers].join(" ").toLowerCase().includes(q);
       });
       document.getElementById("commandCount").textContent = `${matches.length} RESULTS`;
       if (state.commandIndex >= matches.length) state.commandIndex = 0;
 
       const listEl = document.getElementById("commandResults");
       if (matches.length === 0) {
-        listEl.innerHTML = `<div class="px-4 py-8 text-center text-[12.5px] text-[#8c8c8c]">未找到匹配的图谱</div>`;
+        listEl.innerHTML = `<div class="px-4 py-8 text-center text-[12.5px] text-[#8c8c8c] dark:text-[#82828c]">未找到匹配的图谱</div>`;
         return;
       }
 
@@ -1686,14 +1808,14 @@
         const active = idx === state.commandIndex;
         const cat = CATEGORIES[item.catId]?.name || "";
         return `
-          <button type="button" data-cmd-id="${item.id}" class="flex w-full items-center justify-between px-4 py-2.5 text-left transition ${active ? "bg-[#f4f4f5]" : "hover:bg-[#fafafa]"}">
+          <button type="button" data-cmd-id="${item.id}" class="flex w-full items-center justify-between px-4 py-2.5 text-left transition ${active ? "bg-[#f4f4f5] dark:bg-[#1e1e22]" : "hover:bg-[#fafafa] dark:hover:bg-[#1a1a1e]"}">
             <div class="min-w-0">
-              <div class="truncate text-[13px] font-medium text-[#111111]">${escapeHtml(item.shortTitle)}</div>
-              <div class="truncate font-mono-label text-[10.5px] text-[#8c8c8c]">${escapeHtml(item.path)}</div>
+              <div class="truncate text-[13px] font-medium text-[#111111] dark:text-[#f4f4f5]">${escapeHtml(item.shortTitle)}</div>
+              <div class="truncate font-mono-label text-[10.5px] text-[#8c8c8c] dark:text-[#82828c]">${escapeHtml(item.path)}</div>
             </div>
             <div class="ml-3 flex shrink-0 items-center gap-2">
-              <span class="rounded bg-[#f0f0f0] px-1.5 py-0.5 font-mono-label text-[10px] text-[#525252]">${escapeHtml(item.tickers[0])}</span>
-              <span class="hidden text-[11px] text-[#8c8c8c] sm:inline">${escapeHtml(cat)}</span>
+              <span class="rounded bg-[#f0f0f0] dark:bg-[#1e1e22] px-1.5 py-0.5 font-mono-label text-[10px] text-[#525252] dark:text-[#a1a1aa]">${escapeHtml(item.tickers[0])}</span>
+              <span class="hidden text-[11px] text-[#8c8c8c] dark:text-[#82828c] sm:inline">${escapeHtml(cat)}</span>
             </div>
           </button>
         `;
@@ -1756,34 +1878,6 @@
       document.getElementById("mobileBackdrop").classList.add("hidden");
     }
 
-    function exportFilteredCsv() {
-      const items = getFilteredAtlases();
-      const headers = ["ID", "类型", "中文名称", "英文名称", "分类", "关联代码", "文件路径", "提交版本", "更新时间", "访问链接"];
-      const rows = items.map(item => [
-        item.id,
-        item.type === "industry" ? "行业全景" : "个股导图",
-        item.shortTitle,
-        item.enTitle,
-        CATEGORIES[item.catId]?.name || item.catId,
-        item.tickers.join(" "),
-        "docs/Data/" + item.path,
-        "v" + item.commit,
-        item.updated,
-        getAtlasUrl(item)
-      ]);
-      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `datacenter-atlases-${state.nav}-${items.length}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`已导出 ${items.length} 条图谱清单 (CSV)`);
-    }
-
     async function runLiveGithubSync() {
       const statusEl = document.getElementById("syncStatusText");
       const boxEl = document.getElementById("syncNewItemsBox");
@@ -1798,22 +1892,34 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         const tree = Array.isArray(data.tree) ? data.tree : [];
-        const existingPaths = new Set(state.atlases.map(a => "docs/Data/" + a.path));
+        const existingPaths = new Set();
+        state.atlases.forEach(a => {
+          getAtlasPages(a).forEach(p => existingPaths.add("docs/Data/" + p));
+        });
         const remoteHtml = tree.filter(n => n.type === "blob" && n.path.startsWith("docs/Data/") && n.path.endsWith(".html"));
         const newFiles = remoteHtml.filter(n => !existingPaths.has(n.path));
 
         if (newFiles.length === 0) {
-          statusEl.textContent = `同步完成：远程仓库共检测到 ${remoteHtml.length} 份 HTML 图谱，与当前台账完全一致。`;
+          statusEl.textContent = `同步完成：远程仓库共检测到 ${remoteHtml.length} 份 HTML 页面，与当前台账完全一致。`;
           showToast("已是最新，与 GitHub 仓库完全同步");
         } else {
           newFiles.forEach(f => {
             const rel = f.path.replace(/^docs\/Data\//, "");
             const isInd = rel.startsWith("Industry/");
+            if (!isInd && rel.startsWith("company/")) {
+              const folder = rel.split("/")[1];
+              const parent = state.atlases.find(a => a.type === "company" && a.path.startsWith(`company/${folder}/`));
+              if (parent) {
+                parent.pages = Array.from(new Set([...getAtlasPages(parent), rel]));
+                return;
+              }
+            }
             const nameToken = isInd ? rel.replace(/^Industry\/|\.html$/g, "") : rel.split("/")[1] || rel;
             state.atlases.unshift({
               id: "sync-" + rel.replace(/[^a-zA-Z0-9]/g, "-"),
               type: isInd ? "industry" : "company",
               path: rel,
+              pages: [rel],
               shortTitle: nameToken + (isInd ? " 行业图谱" : " 公司图谱"),
               enTitle: nameToken + " Atlas",
               catId: isInd ? "ai_infra" : "stock",
@@ -1823,11 +1929,11 @@
               dateKey: "2026-12-19"
             });
           });
-          statusEl.textContent = `发现 ${newFiles.length} 份新增图谱并已载入当前台账：`;
+          statusEl.textContent = `发现 ${newFiles.length} 份新增页面并已归入对应台账：`;
           boxEl.innerHTML = newFiles.map(f => `<div class="py-0.5">${escapeHtml(f.path)}</div>`).join("");
           boxEl.classList.remove("hidden");
           renderAll();
-          showToast(`已同步 ${newFiles.length} 份新图谱`);
+          showToast(`已同步 ${newFiles.length} 份新页面`);
         }
       } catch (err) {
         statusEl.textContent = "未能直连 GitHub API（可能触发匿名速率限制或离线环境），已保持 59 份内置最新快照。";
@@ -2127,7 +2233,7 @@
       document.getElementById("resetAllFiltersBtn").addEventListener("click", resetFilters);
       document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
 
-      document.getElementById("exportBtn").addEventListener("click", exportFilteredCsv);
+      document.getElementById("headerSearchBtn").addEventListener("click", openCommandPalette);
       document.getElementById("commitsBtn").addEventListener("click", () => {
         document.getElementById("commitsPopover").classList.toggle("hidden");
       });
