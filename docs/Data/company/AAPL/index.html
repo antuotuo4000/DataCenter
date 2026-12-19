@@ -1758,114 +1758,15 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
 
 
 /* =========================================================================
-   FLOATING HOVER DETAIL CARD (Matches Obsidian Detail Layout)
+   SIDEBAR CLICK DETAIL: 3-COL KPI STRIP & INTERACTIVE GROWTH / RIVAL CHART
    ========================================================================= */
-#hover-card {
-  position: fixed;
-  z-index: 90;
-  width: min(424px, calc(100vw - 24px));
-  max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  padding: 14px 16px 13px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-glass);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(6px) scale(0.97);
-  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  color: var(--fg);
-}
-#hover-card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-#hover-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 89;
-  background: rgba(2, 6, 16, 0.58);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 220ms ease;
-}
-#hover-drawer-backdrop.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-#hover-card .hc-drawer-bar {
-  display: none;
-}
-#hover-card.is-drawer {
-  left: 0 !important;
-  right: 0 !important;
-  top: auto !important;
-  bottom: 0 !important;
-  width: 100% !important;
-  max-width: 100vw !important;
-  max-height: 86dvh;
-  border-radius: 20px 20px 0 0;
-  border-bottom: 0;
-  border-left: 0;
-  border-right: 0;
-  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  transform: translateY(100%);
-  opacity: 1;
-  pointer-events: none;
-  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.52);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-#hover-card.is-drawer.visible {
-  transform: translateY(0);
-  pointer-events: auto;
-}
-#hover-card.is-drawer .hc-drawer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  height: 22px;
-  margin: -2px 0 8px;
-  touch-action: none;
-}
-#hover-card.is-drawer .hc-drawer-handle {
-  width: 38px;
-  height: 4px;
-  border-radius: 99px;
-  background: var(--border-strong);
-}
-#hover-card.is-drawer .hc-drawer-close {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  appearance: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
+#company-detail .detail-one-liner {
+  font-size: 12.8px;
+  line-height: 1.6;
   color: var(--fg-secondary);
-  font-size: 14px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  margin: 0 0 11px;
 }
-#hover-card.is-drawer .hc-drawer-close:active {
-  transform: translateY(-50%) scale(0.92);
-}
-#hover-card .hc-growth-panel {
+#company-detail .hc-growth-panel {
   margin: 0 0 9px;
   padding: 10px 11px 8px;
   border-radius: var(--radius-md);
@@ -1873,26 +1774,26 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
-#hover-card .hc-growth-head {
+#company-detail .hc-growth-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 5px;
 }
-#hover-card .hc-growth-title {
+#company-detail .hc-growth-title {
   font-size: 11px;
   font-weight: 700;
   color: var(--fg);
   line-height: 1.25;
 }
-#hover-card .hc-growth-scope {
+#company-detail .hc-growth-scope {
   font-family: var(--font-mono);
   font-size: 9.2px;
   color: var(--fg-muted);
   margin-top: 1px;
 }
-#hover-card .hc-seg-toggle {
+#company-detail .hc-seg-toggle {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -1902,7 +1803,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border: 1px solid var(--border-strong);
   flex-shrink: 0;
 }
-#hover-card .hc-seg-toggle button {
+#company-detail .hc-seg-toggle button {
   appearance: none;
   border: 0;
   background: transparent;
@@ -1916,22 +1817,22 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
   line-height: 1.2;
 }
-#hover-card .hc-seg-toggle button:hover {
+#company-detail .hc-seg-toggle button:hover {
   color: var(--fg);
 }
-#hover-card .hc-seg-toggle button.active {
+#company-detail .hc-seg-toggle button.active {
   background: var(--hc-color, var(--accent));
   color: #ffffff;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
-#hover-card .hc-head-controls {
+#company-detail .hc-head-controls {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   flex-shrink: 0;
 }
-#hover-card .hc-cmp-btn {
+#company-detail .hc-cmp-btn {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -1948,28 +1849,28 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   line-height: 1.2;
   transition: background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
-[data-theme="light"] #hover-card .hc-cmp-btn {
+[data-inspira-theme="light"] #company-detail .hc-cmp-btn {
   color: #BE123C;
   border-color: color-mix(in srgb, #E11D48 35%, var(--border-strong));
   background: color-mix(in srgb, #E11D48 9%, var(--bg-elevated));
 }
-#hover-card .hc-cmp-btn:hover {
+#company-detail .hc-cmp-btn:hover {
   border-color: #FB7185;
   background: color-mix(in srgb, #FB7185 20%, var(--bg-elevated));
 }
-#hover-card .hc-cmp-btn.active {
+#company-detail .hc-cmp-btn.active {
   background: linear-gradient(135deg, #E11D48, #F97316);
   border-color: transparent;
   color: #ffffff;
   box-shadow: 0 2px 10px rgba(225, 29, 72, 0.38);
 }
-#hover-card .hc-cmp-view {
+#company-detail .hc-cmp-view {
   display: flex;
   flex-direction: column;
   gap: 7px;
   padding-top: 2px;
 }
-#hover-card .hc-rival-tabs {
+#company-detail .hc-rival-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
@@ -1978,7 +1879,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
 }
-#hover-card .hc-rival-tab {
+#company-detail .hc-rival-tab {
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
@@ -1994,22 +1895,22 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   text-overflow: ellipsis;
   transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
-#hover-card .hc-rival-tab:hover {
+#company-detail .hc-rival-tab:hover {
   color: var(--fg);
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
-#hover-card .hc-rival-tab.active {
+#company-detail .hc-rival-tab.active {
   background: color-mix(in srgb, #FB7185 18%, var(--bg-subtle));
   border-color: color-mix(in srgb, #FB7185 52%, var(--border-strong));
   color: #FDA4AF;
   font-weight: 700;
 }
-[data-theme="light"] #hover-card .hc-rival-tab.active {
+[data-inspira-theme="light"] #company-detail .hc-rival-tab.active {
   color: #BE123C;
   background: color-mix(in srgb, #E11D48 11%, #ffffff);
   border-color: color-mix(in srgb, #E11D48 40%, var(--border-strong));
 }
-#hover-card .hc-cmp-matchup {
+#company-detail .hc-cmp-matchup {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2021,7 +1922,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-size: 10px;
   font-weight: 700;
 }
-#hover-card .hc-cmp-side {
+#company-detail .hc-cmp-side {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2030,7 +1931,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#hover-card .hc-cmp-vs {
+#company-detail .hc-cmp-vs {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 800;
@@ -2040,12 +1941,12 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   color: #FB7185;
   flex-shrink: 0;
 }
-#hover-card .hc-cmp-metric {
+#company-detail .hc-cmp-metric {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-#hover-card .hc-cmp-mhead {
+#company-detail .hc-cmp-mhead {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2053,32 +1954,32 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   color: var(--fg-muted);
   font-weight: 600;
 }
-#hover-card .hc-cmp-barrow {
+#company-detail .hc-cmp-barrow {
   display: grid;
   grid-template-columns: 62px 1fr auto;
   align-items: center;
   gap: 6px;
   font-size: 9.5px;
 }
-#hover-card .hc-cmp-name {
+#company-detail .hc-cmp-name {
   color: var(--fg-secondary);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#hover-card .hc-cmp-track {
+#company-detail .hc-cmp-track {
   height: 7px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--fg) 8%, transparent);
   overflow: hidden;
 }
-#hover-card .hc-cmp-fill {
+#company-detail .hc-cmp-fill {
   height: 100%;
   border-radius: 99px;
   transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-#hover-card .hc-cmp-nums {
+#company-detail .hc-cmp-nums {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2088,13 +1989,13 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-#hover-card .hc-cmp-yoy {
+#company-detail .hc-cmp-yoy {
   font-size: 8.6px;
   padding: 0.5px 4px;
   border-radius: 4px;
   background: color-mix(in srgb, currentColor 13%, transparent);
 }
-#hover-card .hc-cmp-note {
+#company-detail .hc-cmp-note {
   padding: 6px 8px;
   border-radius: 7px;
   background: color-mix(in srgb, var(--hc-color, #4285F4) 8%, var(--bg-elevated));
@@ -2103,14 +2004,14 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   line-height: 1.45;
   color: var(--fg-secondary);
 }
-#hover-card .hc-legend-row {
+#company-detail .hc-legend-row {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
   margin-bottom: 6px;
 }
-#hover-card .hc-legend-grp {
+#company-detail .hc-legend-grp {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -2119,54 +2020,57 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   background: color-mix(in srgb, var(--bg-elevated) 75%, transparent);
   border: 1px solid var(--border);
 }
-#hover-card .hc-legend-sep {
+#company-detail .hc-legend-sep {
   width: 1px;
   height: 10px;
   background: var(--border);
   margin: 0 1px;
 }
-#hover-card .hc-legend-chip {
+#company-detail .hc-legend-chip {
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 6px;
+  padding: 2.5px 7px;
   border-radius: var(--radius-pill);
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--fg-secondary);
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 9.1px;
+  font-size: 9.4px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 140ms ease, border-color 140ms ease, background 140ms ease;
+  transition: opacity 140ms ease, border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
-#hover-card .hc-legend-chip:hover {
+#company-detail .hc-legend-chip:hover {
   border-color: var(--border-strong);
   color: var(--fg);
 }
-#hover-card .hc-legend-chip.is-off {
-  opacity: 0.36;
-  text-decoration: line-through;
+#company-detail .hc-legend-chip.is-off {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-muted);
+  opacity: 0.52;
+  text-decoration: none;
 }
-#hover-card .hc-legend-dot {
-  width: 7px;
-  height: 7px;
+#company-detail .hc-legend-dot {
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-#hover-card .hc-chart-wrap {
+#company-detail .hc-chart-wrap {
   width: 100%;
-  height: 156px;
+  height: 168px;
   position: relative;
 }
-#hover-card .hc-chart-svg {
+#company-detail .hc-chart-svg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
 }
-#hover-card .hc-chart-tooltip {
+#company-detail .hc-chart-tooltip {
   position: absolute;
   top: 5px;
   z-index: 6;
@@ -2183,7 +2087,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   transition: left 115ms cubic-bezier(0.22, 1, 0.36, 1), transform 115ms cubic-bezier(0.22, 1, 0.36, 1), opacity 130ms ease;
 }
-#hover-card .hc-tt-head {
+#company-detail .hc-tt-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2195,17 +2099,17 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-weight: 700;
   color: var(--fg);
 }
-#hover-card .hc-tt-tag {
+#company-detail .hc-tt-tag {
   font-size: 8.5px;
   font-weight: 600;
   color: var(--fg-muted);
 }
-#hover-card .hc-tt-rows {
+#company-detail .hc-tt-rows {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-#hover-card .hc-tt-row {
+#company-detail .hc-tt-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2213,11 +2117,10 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-size: 9.6px;
   line-height: 1.25;
 }
-#hover-card .hc-tt-row + .hc-tt-row {
-  padding-top: 4px;
-  border-top: 1px dashed var(--border);
+#company-detail .hc-tt-row + .hc-tt-row {
+  padding-top: 1px;
 }
-#hover-card .hc-tt-lbl {
+#company-detail .hc-tt-lbl {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2226,24 +2129,24 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-weight: 500;
   white-space: nowrap;
 }
-#hover-card .hc-tt-dot {
+#company-detail .hc-tt-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-#hover-card .hc-tt-pair {
+#company-detail .hc-tt-pair {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   white-space: nowrap;
 }
-#hover-card .hc-tt-val {
+#company-detail .hc-tt-val {
   font-weight: 700;
   color: var(--fg);
   font-variant-numeric: tabular-nums;
 }
-#hover-card .hc-tt-rate {
+#company-detail .hc-tt-rate {
   font-size: 8.8px;
   font-weight: 700;
   padding: 1px 4.5px;
@@ -2251,26 +2154,34 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   background: color-mix(in srgb, currentColor 13%, transparent);
   font-variant-numeric: tabular-nums;
 }
-#hover-card .hc-pt-group {
-  cursor: default;
+#company-detail .hc-bar-pair .hc-bar {
+  opacity: 0.42;
+  transition: opacity 150ms ease, filter 150ms ease;
 }
-#hover-card .hc-pt-guide {
+#company-detail .hc-bar-pair.is-active .hc-bar {
+  opacity: 1;
+  filter: brightness(1.12);
+}
+#company-detail .hc-pt-group {
+  cursor: pointer;
+}
+#company-detail .hc-pt-guide {
   opacity: 0;
   transition: opacity 120ms ease;
 }
-#hover-card .hc-pt-dot {
-  opacity: 0.55;
-  transition: opacity 120ms ease, r 120ms ease;
+#company-detail .hc-pt-dot {
+  opacity: 0;
+  transition: opacity 120ms ease;
 }
-#hover-card .hc-pt-group:hover .hc-pt-guide,
-#hover-card .hc-pt-group.is-active .hc-pt-guide {
-  opacity: 0.88;
+#company-detail .hc-pt-group:hover .hc-pt-guide,
+#company-detail .hc-pt-group.is-active .hc-pt-guide {
+  opacity: 0.72;
 }
-#hover-card .hc-pt-group:hover .hc-pt-dot,
-#hover-card .hc-pt-group.is-active .hc-pt-dot {
+#company-detail .hc-pt-group:hover .hc-pt-dot,
+#company-detail .hc-pt-group.is-active .hc-pt-dot {
   opacity: 1;
 }
-#hover-card .hc-growth-foot {
+#company-detail .hc-growth-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2280,7 +2191,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   font-size: 9px;
   color: var(--fg-muted);
 }
-#hover-card .hc-growth-badge {
+#company-detail .hc-growth-badge {
   font-size: 9px;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
@@ -2289,7 +2200,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   color: var(--fg-muted);
   flex-shrink: 0;
 }
-#hover-card .hc-eyebrow {
+#company-detail .hc-eyebrow {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
@@ -2297,29 +2208,29 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   text-transform: uppercase;
   margin-bottom: 8px;
 }
-#hover-card .hc-hero {
+#company-detail .hc-hero {
   display: flex;
   align-items: center;
   gap: 11px;
   margin-bottom: 10px;
 }
-#hover-card .hc-hero .badge {
+#company-detail .hc-hero .badge {
   width: 40px;
   height: 40px;
   border-radius: 11px;
   flex-shrink: 0;
 }
-#hover-card .hc-hero .badge svg {
+#company-detail .hc-hero .badge svg {
   width: 21px;
   height: 21px;
 }
-#hover-card .hc-title {
+#company-detail .hc-title {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
   color: var(--fg);
 }
-#hover-card .hc-sub {
+#company-detail .hc-sub {
   font-family: var(--font-mono);
   font-size: 10.8px;
   font-weight: 600;
@@ -2327,13 +2238,13 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   margin-top: 2px;
   line-height: 1.35;
 }
-#hover-card .hc-stats {
+#company-detail .hc-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin: 0 0 10px;
 }
-#hover-card .hc-stat {
+#company-detail .hc-stat {
   padding: 7px 8px 6px;
   border-radius: var(--radius-sm);
   background: var(--bg-subtle);
@@ -2341,7 +2252,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border-top: 2px solid var(--hc-color, var(--accent));
   min-width: 0;
 }
-#hover-card .hc-stat .hc-stat-lbl {
+#company-detail .hc-stat .hc-stat-lbl {
   display: block;
   font-size: 9.5px;
   color: var(--fg-muted);
@@ -2349,7 +2260,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#hover-card .hc-stat strong {
+#company-detail .hc-stat strong {
   display: block;
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -2361,7 +2272,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
-#hover-card .hc-stat .hc-stat-delta {
+#company-detail .hc-stat .hc-stat-delta {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -2379,18 +2290,18 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
-#hover-card .hc-divider {
+#company-detail .hc-divider {
   border-top: 1px solid var(--border);
   padding-top: 9px;
   margin-top: 6px;
 }
-#hover-card .hc-label {
+#company-detail .hc-label {
   font-size: 11px;
   font-weight: 700;
   color: var(--fg-muted);
   margin-bottom: 6px;
 }
-#hover-card .hc-bullets {
+#company-detail .hc-bullets {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2398,14 +2309,14 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   flex-direction: column;
   gap: 5px;
 }
-#hover-card .hc-bullets li {
+#company-detail .hc-bullets li {
   position: relative;
   padding-left: 12px;
   font-size: 12px;
   line-height: 1.5;
   color: var(--fg-secondary);
 }
-#hover-card .hc-bullets li::before {
+#company-detail .hc-bullets li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -2415,14 +2326,14 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border-radius: 50%;
   background: var(--hc-color, var(--accent));
 }
-#hover-card .hc-pills {
+#company-detail .hc-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   margin-top: 10px;
 }
-#hover-card .hc-pill:hover { border-color: var(--accent); color: var(--fg); background: rgba(96, 165, 250, 0.14); }
-#hover-card .hc-pill {
+#company-detail .hc-pill:hover { border-color: var(--accent); color: var(--fg); background: rgba(96, 165, 250, 0.14); }
+#company-detail .hc-pill {
   cursor: pointer;
   font-family: inherit;
   font-size: 10.5px;
@@ -2433,7 +2344,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--fg-secondary);
 }
-#hover-card .hc-hint {
+#company-detail .hc-hint {
   margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -2860,6 +2771,283 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   }
 }
 
+
+/* =========================================================================
+   MOBILE NETWORK FOCUS VIEW (聚焦图谱 / 全图画布)
+   ========================================================================= */
+.network-heading-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mobile-graph-toggle {
+  display: none;
+  pointer-events: auto;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.mobile-graph-toggle button {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  background: transparent;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.mobile-graph-toggle button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.38);
+}
+#mobile-focus-host {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 980px) {
+  .mobile-graph-toggle {
+    display: inline-flex;
+  }
+  #network-panel[data-mobile-mode="focus"] {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 14px 12px 18px;
+  }
+  #network-panel[data-mobile-mode="focus"] .network-heading {
+    position: static;
+    pointer-events: auto;
+    margin-bottom: 12px;
+  }
+  #network-panel[data-mobile-mode="focus"] #network-host,
+  #network-panel[data-mobile-mode="focus"] .network-legend,
+  #network-panel[data-mobile-mode="focus"] .network-tools {
+    display: none;
+  }
+  #network-panel[data-mobile-mode="focus"] #mobile-focus-host {
+    display: block;
+  }
+  #network-panel[data-mobile-mode="canvas"] {
+    height: 58vh;
+    min-height: 410px;
+    overflow: hidden;
+  }
+  #network-panel[data-mobile-mode="canvas"] .network-heading {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+  #network-panel[data-mobile-mode="canvas"] #network-host {
+    inset: 84px 0 46px;
+  }
+
+  .mf-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 12px;
+    margin-bottom: 4px;
+  }
+  .mf-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .mf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--fg-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.25;
+  }
+  .mf-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mf-c, #38BDF8);
+    box-shadow: 0 0 8px var(--mf-c, #38BDF8);
+    flex-shrink: 0;
+  }
+  .mf-pill-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-muted);
+    margin-left: 1px;
+  }
+  .mf-pill[aria-pressed="true"] {
+    border-color: var(--mf-c, #38BDF8);
+    background: color-mix(in srgb, var(--mf-c, #38BDF8) 16%, var(--bg-card-solid));
+    color: var(--fg);
+    box-shadow: 0 0 14px -3px color-mix(in srgb, var(--mf-c, #38BDF8) 55%, transparent);
+  }
+  .mf-pill[aria-pressed="true"] .mf-pill-count {
+    color: var(--fg);
+  }
+
+  .mf-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mf-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding: 0 2px;
+  }
+  .mf-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .mf-group-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .mf-group-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fg-muted);
+  }
+
+  .mf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .mf-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 9px 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--bg-card-solid) 92%, transparent);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms ease, transform 140ms ease, box-shadow 180ms ease, background-color 160ms ease;
+  }
+  .mf-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--mf-c, var(--accent));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--mf-c, var(--accent)) 65%, transparent);
+  }
+  .mf-card:active {
+    transform: scale(0.985);
+  }
+  .mf-card.active {
+    border-color: var(--mf-c, var(--accent));
+    background: color-mix(in srgb, var(--mf-c, var(--accent)) 14%, var(--bg-card-solid));
+    box-shadow: 0 0 16px -4px color-mix(in srgb, var(--mf-c, var(--accent)) 55%, transparent);
+  }
+  .mf-badge {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--fg);
+  }
+  .mf-badge-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 6px #38BDF8;
+  }
+  .mf-badge-dot.is-exec {
+    background: #FBBC05;
+    box-shadow: 0 0 6px #FBBC05;
+  }
+  .mf-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .mf-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--fg);
+  }
+  .mf-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .mf-conn {
+    color: #38BDF8;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  [data-inspira-theme="light"] .mf-conn {
+    color: #0284C7;
+  }
+  .mf-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2879,8 +3067,8 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
 
   <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
     <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
-    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
-    <button type="button" data-layout="network" aria-pressed="false">组织全景</button>
+    <button type="button" data-layout="linked" aria-pressed="false">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="true">公司全景</button>
     <button type="button" data-layout="facility" aria-pressed="false">软硬生态拆解</button>
   </nav>
 
@@ -2919,7 +3107,7 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   </div>
 </div>
 
-<main id="workspace" data-layout="linked">
+<main id="workspace" data-layout="network">
   <section id="stage" aria-label="可旋转的苹果软硬一体与自研芯片全栈架构三维拆解图谱">
     <div class="pane-label">
       <span class="pane-badge">01 / APPLE ECOSYSTEM STACK</span>
@@ -2942,13 +3130,20 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
     </div>
   </section>
 
-  <section id="network-panel">
+  <section id="network-panel" data-mobile-mode="focus">
     <div id="network-glow" aria-hidden="true"></div>
     <div class="network-heading">
-      <div class="pane-label">02 / BUSINESS × EXECUTIVE GRAPH</div>
+      <div class="network-heading-top">
+        <div class="pane-label">02 / BUSINESS × EXECUTIVE GRAPH</div>
+        <div class="mobile-graph-toggle" role="group" aria-label="移动端图谱模式切换">
+          <button type="button" data-mobile-graph-mode="focus" aria-pressed="true">聚焦图谱</button>
+          <button type="button" data-mobile-graph-mode="canvas" aria-pressed="false">全图画布</button>
+        </div>
+      </div>
       <h1 id="network-title">12 大核心业务 × 2026 高管权责矩阵</h1>
       <p id="network-subtitle">汇报链 × 自研芯片赋能 × 服务飞轮变现闭环 · 点击节点或连线查看详情</p>
     </div>
+    <div id="mobile-focus-host" aria-label="移动端聚焦图谱卡片视图"></div>
     <div id="network-host"></div>
     <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="关系详情"></div>
     <div class="network-legend">
@@ -2999,8 +3194,6 @@ dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px);
   <div id="scorecard-body" class="sc-drawer-body"></div>
 </aside>
 
-<div id="hover-drawer-backdrop" aria-hidden="true"></div>
-<div id="hover-card" role="tooltip" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -4650,6 +4843,7 @@ let execOnly = false;
 let compare = [];
 let lastControlSig = '';
 let isDark = true;
+let mobileGraphMode = 'focus';
 
 function applyTheme(dark) {
   isDark = Boolean(dark);
@@ -4865,9 +5059,10 @@ function execOwnerChips(c) {
 
 function entityDetailHTML(c) {
   const g = groupById.get(c.groupId);
+  const color = g?.color || '#4285F4';
   const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 4);
   return `<div class="detail-back-row">
-    <span class="eyebrow">${c.isExec ? 'EXECUTIVE' : 'BUSINESS LINE'} / ${esc(g?.name || '')}</span>
+    <span class="eyebrow" style="color:${color}">${c.isExec ? 'EXECUTIVE' : 'BUSINESS LINE'} / ${esc(g?.name || '')}</span>
     <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
   </div>
   <div class="company-hero">
@@ -4877,12 +5072,13 @@ function entityDetailHTML(c) {
       <small>${esc(c.role)} · ${esc(c.hq)}</small>
     </div>
   </div>
-  ${statsGridHTML(c)}
+  <p class="detail-one-liner">${esc(c.one)}</p>
+  ${buildHoverKPIStrip(c, color)}
+  ${buildGrowthPanelHTML(c.id, color, hoverChartMode)}
   ${execOwnerChips(c)}
   <div class="detail-section">
     <div class="detail-section-label">📌 核心定位与商业/权责分析</div>
     <ul class="logic-bullets">
-      <li>${esc(c.one)}</li>
       ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
     </ul>
   </div>
@@ -4892,6 +5088,69 @@ function entityDetailHTML(c) {
     <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
   </div>
   ${relationDetails(c)}`;
+}
+
+function renderMobileFocus(list) {
+  const host = $('mobile-focus-host');
+  if (!host) return;
+
+  let baseList = ENTITIES;
+  if (execOnly) baseList = baseList.filter(c => !c.isExec);
+  if (query) {
+    baseList = baseList.filter(c => [
+      c.name, c.abbr, c.role, c.one, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+
+  const pillsHTML = [
+    `<button type="button" class="mf-pill" data-mf-group="all" aria-pressed="${!groupId}" style="--mf-c:#38BDF8"><span class="mf-pill-dot"></span><span>全部板块</span><span class="mf-pill-count">${baseList.length}</span></button>`,
+    ...GROUPS.map(g => {
+      const cnt = baseList.filter(c => c.groupId === g.id || c.topics.some(t => g.topics.includes(t))).length;
+      if (cnt === 0 && groupId !== g.id) return '';
+      return `<button type="button" class="mf-pill" data-mf-group="${g.id}" aria-pressed="${groupId === g.id}" style="--mf-c:${g.color}"><span class="mf-pill-dot"></span><span>${esc(g.name)}</span><span class="mf-pill-count">${cnt}</span></button>`;
+    })
+  ].join('');
+
+  const sortByPriority = arr => [...arr].sort((a, b) => {
+    const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+  });
+
+  const targetGroups = groupId ? GROUPS.filter(g => g.id === groupId) : GROUPS;
+  const sectionsHTML = targetGroups.map(g => {
+    const items = sortByPriority(
+      groupId
+        ? list
+        : list.filter(c => c.groupId === g.id)
+    );
+    if (!items.length) return '';
+    const cardsHTML = items.map(c => {
+      const relCount = relationsFor(c.id).length;
+      const metaTag = ENTITY_META[c.id]?.tag || (c.isExec ? '高管' : '业务线');
+      return `<button type="button" class="mf-card ${selected === c.id ? 'active' : ''}" data-company="${esc(c.id)}" style="--mf-c:${g.color}">
+        <span class="mf-badge">${esc(c.abbr)}<span class="mf-badge-dot ${c.isExec ? 'is-exec' : ''}" aria-hidden="true"></span></span>
+        <span class="mf-body">
+          <span class="mf-name">${esc(c.name)}</span>
+          <span class="mf-meta">
+            <span class="mf-conn">${relCount} 连接</span>
+            <span class="mf-tag">${esc(metaTag)}</span>
+          </span>
+        </span>
+      </button>`;
+    }).join('');
+    return `<div class="mf-section">
+      <div class="mf-group-head">
+        <span class="mf-group-title"><span class="mf-group-dot" style="background:${g.color};box-shadow:0 0 8px ${g.color}"></span>${esc(g.name)}</span>
+        <span class="mf-group-count">${items.length} 项</span>
+      </div>
+      <div class="mf-grid">${cardsHTML}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+
+  host.innerHTML = `<div class="mf-filter-bar" role="toolbar" aria-label="板块快速筛选">${pillsHTML}</div>
+    <div class="mf-sections">${sectionsHTML || '<p class="empty">没有找到匹配节点，试试其他关键词或切换板块。</p>'}</div>`;
 }
 
 function updateUI() {
@@ -4927,6 +5186,7 @@ function updateUI() {
     topicIds: active?.topics || (topicId ? [topicId] : []),
     groupId
   });
+  renderMobileFocus(list);
 
   if (active) {
     $('selection-info').innerHTML = '';
@@ -5103,6 +5363,9 @@ function chooseTopic(tid) {
 function selectEntity(id) {
   const c = byId.get(id);
   if (!c) return;
+  if (selected !== id) {
+    hoverRivalIdx = 0;
+  }
   query = '';
   $('global-search').value = '';
   if (c.isExec && execOnly) {
@@ -5117,6 +5380,9 @@ function selectEntity(id) {
   scene?.focusEntityGroups(entityGroups(c).map(g => g.id));
   updateUI();
   $('sidebar').scrollTop = 0;
+  if (window.innerWidth <= 980) {
+    $('sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 function resetAll() {
@@ -5153,7 +5419,6 @@ function showDialog(html, wide = false) {
   $('dialog-content').innerHTML = html;
   const dlg = $('company-dialog');
   dlg.classList.toggle('dialog-wide', !!wide);
-  if (hoverCard && hoverCard.parentElement !== dlg) dlg.appendChild(hoverCard);
   if (scene) scene.suspended = true;
   dlg.showModal();
 }
@@ -5426,6 +5691,35 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
 
+  const mgm = e.target.closest('[data-mobile-graph-mode]');
+  if (mgm) {
+    mobileGraphMode = mgm.dataset.mobileGraphMode === 'canvas' ? 'canvas' : 'focus';
+    const np = $('network-panel');
+    if (np) np.dataset.mobileMode = mobileGraphMode;
+    document.querySelectorAll('[data-mobile-graph-mode]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.mobileGraphMode === mobileGraphMode))
+    );
+    if (mobileGraphMode === 'canvas') graph?.render();
+    return;
+  }
+
+  const mfg = e.target.closest('[data-mf-group]');
+  if (mfg) {
+    const gid = mfg.dataset.mfGroup;
+    if (gid === 'all' || groupId === gid) {
+      selected = null;
+      groupId = null;
+      topicId = null;
+      $('relation-popover').classList.add('hidden');
+      scene?.focusEntityGroups([]);
+      scene?.overview();
+      updateUI();
+    } else {
+      chooseGroup(gid);
+    }
+    return;
+  }
+
   const hs = e.target.closest('[data-hotspot-group]');
   if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
 
@@ -5504,8 +5798,6 @@ document.addEventListener('keydown', e => {
 });
 $('company-dialog').addEventListener('close', () => {
   if (scene) scene.suspended = false;
-  hideHoverCard();
-  if (hoverCard && hoverCard.parentElement !== document.body) document.body.appendChild(hoverCard);
 });
 $('company-dialog').addEventListener('click', e => {
   if (e.target === $('company-dialog')) $('company-dialog').close();
@@ -5553,18 +5845,10 @@ document.fonts?.ready?.then(updateMorphIndicator);
 requestAnimationFrame(updateMorphIndicator);
 
 /* =========================================================================
-   FLOATING HOVER DETAIL CARD CONTROLLER + SEC 10Q / 10Y YoY GROWTH CHART
+   SIDEBAR CLICK DETAIL CHART CONTROLLER + SEC 10Q / 10Y YoY GROWTH CHART
    Official SEC Form 10-K & Form 10-Q (Apple Inc. FY2017–FY2026)
    ========================================================================= */
-const hoverCard = document.getElementById('hover-card');
-const hoverDrawerBackdrop = document.getElementById('hover-drawer-backdrop');
-const isMobileDrawerMode = () => window.innerWidth <= 980 || window.matchMedia('(hover: none)').matches;
-let hoverDrawerOpen = false;
-let hoverEntityId = null;
-let hoverProductLabel = null;
-let hoverHideTimer = null;
 let hoverChartMode = 'q10'; // 'q10' (近10季) | 'y10' (近10年)
-let hoverActiveAnchor = null;
 
 // Grounded Revenue ($B), YoY Growth (%), and Net Income / Segment Operating Income ($B)
 // Source: Apple Inc. SEC Form 10-Q Q3 FY24–Q4 FY26 & Form 10-K FY2017–FY2026
@@ -5779,7 +6063,7 @@ const ENTITY_GROWTH_KEY = {
   'luca-maestri':      'total'
 };
 
-let hoverSeriesVis = { rev: false, yoy: true, ni: false, nv: false, nm: true };
+let hoverSeriesVis = { rev: true, yoy: false, ni: true, nv: false, nm: true };
 let hoverCompareOn = false;
 let hoverRivalIdx = 0;
 
@@ -6029,7 +6313,7 @@ function buildFloatingTooltipInner(pt, mode, series) {
   const rows = [];
   if (hoverSeriesVis.rev || hoverSeriesVis.yoy) {
     const yoyClr = pt.v < 0 ? '#F87171' : '#FBBF24';
-    const revPart = hoverSeriesVis.rev ? `<span class="hc-tt-val">${esc(fmtBillions(pt.r))}</span>` : '';
+    const revPart = hoverSeriesVis.rev ? `<span class="hc-tt-rate" style="color:#60A5FA">${esc(fmtBillions(pt.r))}</span>` : '';
     const yoyPart = hoverSeriesVis.yoy ? `<span class="hc-tt-rate" style="color:${yoyClr}">${esc(fmtYoYShort(pt.v))}</span>` : '';
     const revLbl = hoverSeriesVis.rev ? '销售额' : '销售额增长率';
     const revDotClr = hoverSeriesVis.rev ? '#60A5FA' : '#FBBF24';
@@ -6039,7 +6323,7 @@ function buildFloatingTooltipInner(pt, mode, series) {
     const niClr = (pt.ni !== null && pt.ni < 0) ? '#F87171' : '#34D399';
     const nvText = fmtProfitYoY(pt);
     const nvClr = pt.nvTag === '扭亏' ? '#34D399' : (pt.nv !== null && pt.nv !== undefined && pt.nv < 0 ? '#F87171' : '#C084FC');
-    const niPart = hoverSeriesVis.ni ? `<span class="hc-tt-val" style="color:${niClr}">${esc(fmtBillions(pt.ni))}</span>` : '';
+    const niPart = hoverSeriesVis.ni ? `<span class="hc-tt-rate" style="color:${niClr}">${esc(fmtBillions(pt.ni))}</span>` : '';
     const nvPart = hoverSeriesVis.nv ? `<span class="hc-tt-rate" style="color:${nvClr}">${esc(nvText)}</span>` : '';
     const niLbl = hoverSeriesVis.ni ? series.profitLabel : `${series.profitLabel}增长率`;
     const niDotClr = hoverSeriesVis.ni ? niClr : '#C084FC';
@@ -6076,12 +6360,13 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const data = mode === 'y10' ? series.y10 : series.q10;
   const uid = 'hca_' + key + '_' + mode;
 
-  const W = 388, H = 156;
-  const padTop = 12, padBot = 20, padL = 34, padR = 38;
+  const W = 388, H = 168;
+  const padTop = 14, padBot = 22, padL = 36, padR = 36;
   const plotW = W - padL - padR;
   const plotH = H - padTop - padBot;
   const n = data.length;
-  const xAt = i => n === 1 ? padL + plotW / 2 : padL + (plotW * i) / (n - 1);
+  const slotW = plotW / Math.max(1, n);
+  const xAt = i => padL + slotW * (i + 0.5);
 
   const dollarVals = [0];
   if (hoverSeriesVis.rev) data.forEach(d => dollarVals.push(d.r));
@@ -6102,12 +6387,11 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const rawMaxY = Math.max(10, ...pctVals);
   const rawMinY = Math.min(0, ...pctVals);
   const spanY = Math.max(10, rawMaxY - rawMinY);
-  const maxY = rawMaxY + spanY * 0.12;
+  const maxY = rawMaxY + spanY * 0.14;
   const minY = rawMinY < 0 ? Math.min(rawMinY - spanY * 0.14, -maxY * 0.18) : 0;
   const yYoY = val => padTop + ((maxY - val) / Math.max(1, maxY - minY)) * plotH;
   const zeroYoYY = yYoY(0);
 
-  const revPts = data.map((d, i) => ({ x: xAt(i), y: yDollar(d.r), i }));
   const yoyPts = data.map((d, i) => ({ x: xAt(i), y: yYoY(d.v), i }));
   const niPts = [];
   data.forEach((d, i) => {
@@ -6142,7 +6426,6 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const niHasPos = niPts.some(p => p.v > 0);
   const niLatest = niPts.length ? niPts[niPts.length - 1].v : 0;
   const niStroke = niLatest < 0 ? '#F87171' : '#34D399';
-  const niStrokeRef = (niHasNeg && niHasPos) ? `url(#${uid}_niStrokeSplit)` : niStroke;
   const showLeftAxis = hoverSeriesVis.rev || hoverSeriesVis.ni;
   const showRightAxis = hoverSeriesVis.yoy || hoverSeriesVis.nv || hoverSeriesVis.nm;
 
@@ -6155,14 +6438,13 @@ function buildGrowthPanelHTML(entityId, color, mode) {
     const skipMidRight = f === 0.5 && minY < 0 && Math.abs(gy - zeroYoYY) < 13;
     const leftClr = dVal < -0.01 ? '#F87171' : 'currentColor';
     const leftOp = dVal < -0.01 ? '0.82' : '0.52';
-    const onlyNmRight = hoverSeriesVis.nm && !hoverSeriesVis.yoy && !hoverSeriesVis.nv;
-    const rightClr = pVal < -0.5 ? '#F87171' : (onlyNmRight ? '#22D3EE' : '#FBBF24');
-    const rightOp = pVal < -0.5 ? '0.82' : '0.72';
-    const rightSign = (!onlyNmRight && pVal >= 0) ? '+' : '';
+    const rightClr = pVal < -0.5 ? '#F87171' : 'currentColor';
+    const rightOp = pVal < -0.5 ? '0.82' : '0.52';
+    const rightSign = pVal > 0.5 ? '+' : '';
     return `
-      <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="currentColor" stroke-opacity="${f === 1 ? '0.20' : '0.09'}" stroke-dasharray="${f === 1 ? '' : '2 3'}"/>
-      ${(showLeftAxis && !skipMidLeft) ? `<text x="${padL - 4}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="7.8" fill="${leftClr}" fill-opacity="${leftOp}">${fmtAxisB(dVal)}</text>` : ''}
-      ${(showRightAxis && !skipMidRight) ? `<text x="${W - padR + 4}" y="${(gy + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="7.8" fill="${rightClr}" fill-opacity="${rightOp}">${rightSign}${Math.round(pVal)}%</text>` : ''}
+      <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="currentColor" stroke-opacity="${f === 1 ? '0.18' : '0.09'}" stroke-dasharray="2.5 3.5"/>
+      ${(showLeftAxis && !skipMidLeft) ? `<text x="${padL - 5}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="8" fill="${leftClr}" fill-opacity="${leftOp}">${fmtAxisB(dVal)}</text>` : ''}
+      ${(showRightAxis && !skipMidRight) ? `<text x="${W - padR + 5}" y="${(gy + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="8" fill="${rightClr}" fill-opacity="${rightOp}">${rightSign}${Math.round(pVal)}%</text>` : ''}
     `;
   }).join('');
 
@@ -6170,65 +6452,77 @@ function buildGrowthPanelHTML(entityId, color, mode) {
   const zeroLineSVG = (minD < 0 && showLeftAxis) ? `
     <rect x="${padL}" y="${zeroDollarY.toFixed(1)}" width="${plotW}" height="${negZoneH.toFixed(1)}" fill="#F87171" fill-opacity="0.06"/>
     <line x1="${padL}" y1="${zeroDollarY.toFixed(1)}" x2="${W - padR}" y2="${zeroDollarY.toFixed(1)}" stroke="currentColor" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="3 2"/>
-    <text x="${padL - 4}" y="${(zeroDollarY + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="currentColor" fill-opacity="0.78">$0</text>
+    <text x="${padL - 5}" y="${(zeroDollarY + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="currentColor" fill-opacity="0.78">$0</text>
   ` : '';
 
   const zeroPctTickSVG = (minY < 0 && showRightAxis && Math.abs(zeroYoYY - (padTop + plotH)) > 11 && Math.abs(zeroYoYY - padTop) > 11)
-    ? `<text x="${W - padR + 4}" y="${(zeroYoYY + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="7.6" font-weight="700" fill="currentColor" fill-opacity="0.62">0%</text>`
+    ? `<text x="${W - padR + 5}" y="${(zeroYoYY + 3).toFixed(1)}" text-anchor="start" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="currentColor" fill-opacity="0.62">0%</text>`
     : '';
 
-  const revLayer = hoverSeriesVis.rev ? `
-    <path d="${buildAreaPath(revPts, zeroDollarY)}" fill="url(#${uid}_revArea)"/>
-    <path d="${buildSmoothPath(revPts)}" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  ` : '';
+  // Grouped rounded vertical bars for Revenue (rev) and Net Income (ni)
+  const bothBars = hoverSeriesVis.rev && hoverSeriesVis.ni;
+  const barW = bothBars ? Math.min(11, Math.max(6, slotW * 0.34)) : Math.min(15, Math.max(8, slotW * 0.48));
+  const barGap = 2;
+  const barsLayer = (hoverSeriesVis.rev || hoverSeriesVis.ni) ? data.map((d, i) => {
+    const cx = xAt(i);
+    const isLatest = i === n - 1;
+    let revRect = '', niRect = '';
+    if (hoverSeriesVis.rev) {
+      const bx = bothBars ? (cx - barW - barGap / 2) : (cx - barW / 2);
+      const yTop = yDollar(Math.max(0, d.r));
+      const bh = Math.max(2.5, zeroDollarY - yTop);
+      revRect = `<rect class="hc-bar" x="${bx.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.2" fill="url(#${uid}_revBar)"/>`;
+    }
+    if (hoverSeriesVis.ni && d.ni !== null && d.ni !== undefined) {
+      const bx = bothBars ? (cx + barGap / 2) : (cx - barW / 2);
+      if (d.ni >= 0) {
+        const yTop = yDollar(d.ni);
+        const bh = Math.max(2.5, zeroDollarY - yTop);
+        niRect = `<rect class="hc-bar" x="${bx.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.2" fill="url(#${uid}_niBar)"/>`;
+      } else {
+        const bh = Math.max(2.5, yDollar(d.ni) - zeroDollarY);
+        niRect = `<rect class="hc-bar" x="${bx.toFixed(1)}" y="${zeroDollarY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.2" fill="#F87171"/>`;
+      }
+    }
+    return `<g class="hc-bar-pair${isLatest ? ' is-active' : ''}" data-hc-bar-idx="${i}">${revRect}${niRect}</g>`;
+  }).join('') : '';
 
-  const niLayer = (hoverSeriesVis.ni && niPts.length >= 2) ? `
-    <path d="${buildAreaPath(niPts, zeroDollarY)}" fill="url(#${uid}_niArea)"/>
-    <path d="${buildSmoothPath(niPts)}" fill="none" stroke="${niStrokeRef}" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
-  ` : '';
+  const revLayer = '';
+  const niLayer = '';
 
   const yoyLayer = hoverSeriesVis.yoy ? `
-    <path d="${buildAreaPath(yoyPts, zeroYoYY)}" fill="url(#${uid}_yoyArea)"/>
-    <path d="${buildSmoothPath(yoyPts)}" fill="none" stroke="#FBBF24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 2"/>
+    <path d="${buildSmoothPath(yoyPts)}" fill="none" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 2.5"/>
   ` : '';
 
   const nvLayer = (hoverSeriesVis.nv && nvSegments.length) ? nvSegments.map(seg => (
     seg.length >= 2 ? `
-      <path d="${buildAreaPath(seg, zeroYoYY)}" fill="url(#${uid}_nvArea)"/>
-      <path d="${buildSmoothPath(seg)}" fill="none" stroke="#C084FC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.2"/>
+      <path d="${buildSmoothPath(seg)}" fill="none" stroke="#C084FC" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2.5"/>
     ` : ''
   )).join('') : '';
 
   const nmLayer = (hoverSeriesVis.nm && nmSegments.length) ? nmSegments.map(seg => (
     seg.length >= 2 ? `
-      <path d="${buildAreaPath(seg, zeroYoYY)}" fill="url(#${uid}_nmArea)"/>
-      <path d="${buildSmoothPath(seg)}" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 2.5"/>
+      <path d="${buildSmoothPath(seg)}" fill="none" stroke="#22D3EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
     ` : ''
   )).join('') : '';
 
-  const slotW = plotW / Math.max(1, n - 1);
   const slicesSVG = data.map((d, i) => {
     const cx = xAt(i);
     const isLatest = i === n - 1;
     const xLabel = mode === 'q10' ? d.p : (d.p === '26T' ? '26T' : "'" + d.p);
-    const hitX = Math.max(padL - 8, cx - slotW / 2);
-    const hitW = Math.min(W - padR + 8 - hitX, slotW);
-    const revDot = hoverSeriesVis.rev ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yDollar(d.r).toFixed(1)}" r="${isLatest ? '3.4' : '2.6'}" fill="#60A5FA" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
-    const niDot = (hoverSeriesVis.ni && d.ni !== null && d.ni !== undefined) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yDollar(d.ni).toFixed(1)}" r="${isLatest ? '3.4' : '2.6'}" fill="${d.ni < 0 ? '#F87171' : '#34D399'}" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
-    const yoyDot = hoverSeriesVis.yoy ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.v).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#FBBF24" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
-    const nvDot = (hoverSeriesVis.nv && d.nv !== null && d.nv !== undefined) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.nv).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#C084FC" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
+    const hitX = cx - slotW / 2;
+    const yoyDot = hoverSeriesVis.yoy ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.v).toFixed(1)}" r="3.8" fill="var(--bg-card-solid)" stroke="#FBBF24" stroke-width="2.2"/>` : '';
+    const nvDot = (hoverSeriesVis.nv && d.nv !== null && d.nv !== undefined) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(d.nv).toFixed(1)}" r="3.8" fill="var(--bg-card-solid)" stroke="#C084FC" stroke-width="2.2"/>` : '';
     const nmVal = calcNetMargin(d);
-    const nmDot = (hoverSeriesVis.nm && nmVal !== null) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(nmVal).toFixed(1)}" r="${isLatest ? '3.2' : '2.4'}" fill="#22D3EE" stroke="var(--bg-subtle)" stroke-width="1.2"/>` : '';
+    const nmDot = (hoverSeriesVis.nm && nmVal !== null) ? `<circle class="hc-pt-dot" cx="${cx.toFixed(1)}" cy="${yYoY(nmVal).toFixed(1)}" r="4.2" fill="var(--bg-card-solid)" stroke="#22D3EE" stroke-width="2.4"/>` : '';
     return `
       <g class="hc-pt-group${isLatest ? ' is-active' : ''}" data-hc-idx="${i}" data-hc-x="${cx.toFixed(1)}">
-        <rect x="${hitX.toFixed(1)}" y="0" width="${Math.max(12, hitW).toFixed(1)}" height="${H}" fill="transparent"/>
-        <line class="hc-pt-guide" x1="${cx.toFixed(1)}" y1="${padTop}" x2="${cx.toFixed(1)}" y2="${H - padBot}" stroke="currentColor" stroke-opacity="0.34" stroke-dasharray="2 2"/>
-        ${revDot}
-        ${niDot}
+        <rect x="${hitX.toFixed(1)}" y="0" width="${Math.max(12, slotW).toFixed(1)}" height="${H}" fill="transparent"/>
+        <line class="hc-pt-guide" x1="${cx.toFixed(1)}" y1="${padTop}" x2="${cx.toFixed(1)}" y2="${H - padBot}" stroke="currentColor" stroke-opacity="0.34" stroke-dasharray="2.5 2.5"/>
         ${yoyDot}
         ${nvDot}
         ${nmDot}
-        <text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="${isLatest ? '700' : '500'}" fill="currentColor" fill-opacity="${isLatest ? '0.96' : '0.56'}">${xLabel}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="${isLatest ? '700' : '500'}" fill="currentColor" fill-opacity="${isLatest ? '0.96' : '0.52'}">${xLabel}</text>
       </g>
     `;
   }).join('');
@@ -6348,46 +6642,19 @@ function buildGrowthPanelHTML(entityId, color, mode) {
       <div class="hc-chart-wrap" data-hc-svgw="${W}">
         <svg class="hc-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="${titleText}">
           <defs>
-            <linearGradient id="${uid}_revArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.02"/>
+            <linearGradient id="${uid}_revBar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60A5FA"/>
+              <stop offset="100%" stop-color="#2563EB"/>
             </linearGradient>
-            <linearGradient id="${uid}_niArea" gradientUnits="userSpaceOnUse" x1="0" y1="${padTop}" x2="0" y2="${padTop + plotH}">
-              ${(niHasNeg && niHasPos) ? `
-                <stop offset="0%" stop-color="#34D399" stop-opacity="0.30"/>
-                <stop offset="${Math.max(0, Math.min(100, ((zeroDollarY - padTop) / plotH) * 100)).toFixed(2)}%" stop-color="#34D399" stop-opacity="0.04"/>
-                <stop offset="${Math.max(0, Math.min(100, ((zeroDollarY - padTop) / plotH) * 100)).toFixed(2)}%" stop-color="#F87171" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#F87171" stop-opacity="0.34"/>
-              ` : `
-                <stop offset="0%" stop-color="${niStroke}" stop-opacity="0.26"/>
-                <stop offset="100%" stop-color="${niStroke}" stop-opacity="0.02"/>
-              `}
-            </linearGradient>
-            ${(niHasNeg && niHasPos) ? `
-            <linearGradient id="${uid}_niStrokeSplit" gradientUnits="userSpaceOnUse" x1="0" y1="${padTop}" x2="0" y2="${padTop + plotH}">
+            <linearGradient id="${uid}_niBar" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#34D399"/>
-              <stop offset="${Math.max(0, Math.min(100, ((zeroDollarY - padTop) / plotH) * 100)).toFixed(2)}%" stop-color="#34D399"/>
-              <stop offset="${Math.max(0, Math.min(100, ((zeroDollarY - padTop) / plotH) * 100)).toFixed(2)}%" stop-color="#F87171"/>
-              <stop offset="100%" stop-color="#F87171"/>
-            </linearGradient>` : ''}
-            <linearGradient id="${uid}_yoyArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.0"/>
-            </linearGradient>
-            <linearGradient id="${uid}_nvArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#C084FC" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#C084FC" stop-opacity="0.0"/>
-            </linearGradient>
-            <linearGradient id="${uid}_nmArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>
+              <stop offset="100%" stop-color="#059669"/>
             </linearGradient>
           </defs>
           ${gridSVG}
           ${zeroLineSVG}
           ${zeroPctTickSVG}
-          ${revLayer}
-          ${niLayer}
+          <g class="hc-bars">${barsLayer}</g>
           ${yoyLayer}
           ${nvLayer}
           ${nmLayer}
@@ -6486,256 +6753,51 @@ function buildHoverKPIStrip(c, color) {
   `).join('')}</div>`;
 }
 
-function buildEntityHoverHTML(c) {
-  const g = groupById.get(c.groupId);
-  const color = g?.color || '#4285F4';
-  const bullets = [c.one, ...splitSentences(c.route), ...splitSentences(c.metric)]
-    .filter(Boolean)
-    .filter((v, i, arr) => arr.indexOf(v) === i)
-    .slice(0, 2);
-  const pills = (c.topics || []).slice(0, 3).map(t => `<button type="button" class="hc-pill" data-hc-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('');
-  return `
-    <div class="hc-drawer-bar" data-hc-drag>
-      <span class="hc-drawer-handle" aria-hidden="true"></span>
-      <button type="button" class="hc-drawer-close" data-hc-close aria-label="关闭详情抽屉">✕</button>
-    </div>
-    <div class="hc-eyebrow" style="color:${color}">${c.isExec ? 'EXECUTIVE' : 'BUSINESS LINE'} / ${esc(g?.name || '')}</div>
-    <div class="hc-hero">
-      ${badge(c)}
-      <div>
-        <div class="hc-title">${esc(c.name)}</div>
-        <div class="hc-sub">${esc(c.role)} · ${esc(c.hq)}</div>
-      </div>
-    </div>
-    ${buildHoverKPIStrip(c, color)}
-    ${buildGrowthPanelHTML(c.id, color, hoverChartMode)}
-    <div class="hc-divider">
-      <div class="hc-label">📌 核心定位与商业/权责分析</div>
-      <ul class="hc-bullets" style="--hc-color:${color}">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-    </div>
-    ${pills ? `<div class="hc-pills">${pills}</div>` : ''}
-    <div class="hc-hint">移入卡片可切换「近10季 / 近10年」 · 点击节点固定查看档案</div>
-  `;
-}
+const sidebarDetailHost = document.getElementById('company-detail');
 
-function buildProductHoverHTML(label) {
-  return `
-    <div class="hc-drawer-bar" data-hc-drag>
-      <span class="hc-drawer-handle" aria-hidden="true"></span>
-      <button type="button" class="hc-drawer-close" data-hc-close aria-label="关闭详情抽屉">✕</button>
-    </div>
-    <div class="hc-eyebrow" style="color:#34A853">PROJECT / PRODUCT MODULE</div>
-    <div class="hc-hero">
-      <span class="badge" style="--badge-color:#34A853">${productIconSVG(label)}</span>
-      <div>
-        <div class="hc-title">${esc(label)}</div>
-        <div class="hc-sub">苹果核心产品或管辖能力模块</div>
-      </div>
-    </div>
-  `;
-}
-
-function positionHoverCardForEl(anchorEl, fallbackX, fallbackY) {
-  if (!hoverCard) return;
-  const pad = 12;
-  const gap = 10;
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const cardRect = hoverCard.getBoundingClientRect();
-  const w = cardRect.width || 420;
-  const h = cardRect.height || 360;
-
-  let left, top;
-  if (anchorEl && anchorEl.getBoundingClientRect) {
-    const ar = anchorEl.getBoundingClientRect();
-    // Prefer right side of the anchor element; flip left if overflowing right edge
-    left = ar.right + gap;
-    if (left + w + pad > vw) {
-      left = ar.left - w - gap;
-    }
-    if (left < pad) {
-      left = Math.max(pad, Math.min(vw - w - pad, fallbackX + 14));
-    }
-    top = ar.top - 12;
-    if (top + h + pad > vh) {
-      top = vh - h - pad;
-    }
-    top = Math.max(pad, top);
-  } else {
-    left = fallbackX + 16;
-    if (left + w + pad > vw) left = fallbackX - w - 16;
-    left = Math.max(pad, Math.min(vw - w - pad, left));
-    top = fallbackY + 16;
-    if (top + h + pad > vh) top = fallbackY - h - 16;
-    top = Math.max(pad, Math.min(vh - h - pad, top));
+function updateSidebarChartTooltip(ptEl) {
+  if (!ptEl || !sidebarDetailHost) return;
+  const panel = ptEl.closest('.hc-growth-panel');
+  const entityId = panel?.dataset.hcEntity || selected;
+  if (!entityId) return;
+  const idx = Number(ptEl.dataset.hcIdx);
+  const xSvg = Number(ptEl.dataset.hcX || 0);
+  const key = ENTITY_GROWTH_KEY[entityId] || 'total';
+  const series = GROWTH_SERIES[key] || GROWTH_SERIES.total;
+  const data = hoverChartMode === 'y10' ? series.y10 : series.q10;
+  const pt = data[idx];
+  if (!pt) return;
+  panel.querySelectorAll('.hc-pt-group.is-active, .hc-bar-pair.is-active').forEach(el => el.classList.remove('is-active'));
+  ptEl.classList.add('is-active');
+  const barPair = panel.querySelector(`.hc-bar-pair[data-hc-bar-idx="${idx}"]`);
+  if (barPair) barPair.classList.add('is-active');
+  const wrap = ptEl.closest('.hc-chart-wrap');
+  const tip = wrap && wrap.querySelector('[data-hc-tooltip]');
+  if (tip) {
+    const svgW = Number(wrap.dataset.hcSvgw || 388);
+    tip.innerHTML = buildFloatingTooltipInner(pt, hoverChartMode, series);
+    tip.setAttribute('style', tooltipPosStyle(xSvg, svgW, idx, data.length));
   }
-
-  hoverCard.style.left = left + 'px';
-  hoverCard.style.top = top + 'px';
 }
 
-function hideHoverCard() {
-  clearTimeout(hoverHideTimer);
-  hoverEntityId = null;
-  hoverProductLabel = null;
-  hoverActiveAnchor = null;
-  hoverDrawerOpen = false;
-  if (hoverCard) {
-    hoverCard.classList.remove('visible', 'is-drawer');
-    hoverCard.setAttribute('aria-hidden', 'true');
-    hoverCard.setAttribute('role', 'tooltip');
-    hoverCard.style.transform = '';
-  }
-  if (hoverDrawerBackdrop) {
-    hoverDrawerBackdrop.classList.remove('visible');
-    hoverDrawerBackdrop.setAttribute('aria-hidden', 'true');
-  }
-  document.body.style.overflow = '';
-}
-
-function openMobileDrawerForEntity(targetId) {
-  if (!hoverCard || !byId.has(targetId)) return;
-  clearTimeout(hoverHideTimer);
-  if (hoverEntityId !== targetId) hoverRivalIdx = 0;
-  hoverEntityId = targetId;
-  hoverProductLabel = null;
-  hoverActiveAnchor = null;
-  hoverDrawerOpen = true;
-  hoverCard.innerHTML = buildEntityHoverHTML(byId.get(targetId));
-  hoverCard.style.left = '';
-  hoverCard.style.top = '';
-  hoverCard.style.transform = '';
-  hoverCard.setAttribute('role', 'dialog');
-  hoverCard.setAttribute('aria-hidden', 'false');
-  hoverCard.classList.add('is-drawer');
-  requestAnimationFrame(() => {
-    hoverCard.classList.add('visible');
-    if (hoverDrawerBackdrop) {
-      hoverDrawerBackdrop.classList.add('visible');
-      hoverDrawerBackdrop.setAttribute('aria-hidden', 'false');
-    }
-  });
-  document.body.style.overflow = 'hidden';
-}
-
-function openMobileDrawerForProduct(label) {
-  if (!hoverCard || !label) return;
-  clearTimeout(hoverHideTimer);
-  hoverEntityId = null;
-  hoverProductLabel = label;
-  hoverActiveAnchor = null;
-  hoverDrawerOpen = true;
-  hoverCard.innerHTML = buildProductHoverHTML(label);
-  hoverCard.style.left = '';
-  hoverCard.style.top = '';
-  hoverCard.style.transform = '';
-  hoverCard.setAttribute('role', 'dialog');
-  hoverCard.setAttribute('aria-hidden', 'false');
-  hoverCard.classList.add('is-drawer');
-  requestAnimationFrame(() => {
-    hoverCard.classList.add('visible');
-    if (hoverDrawerBackdrop) {
-      hoverDrawerBackdrop.classList.add('visible');
-      hoverDrawerBackdrop.setAttribute('aria-hidden', 'false');
-    }
-  });
-  document.body.style.overflow = 'hidden';
-}
-
-function scheduleHideHoverCard(delay = 220) {
-  clearTimeout(hoverHideTimer);
-  hoverHideTimer = setTimeout(hideHoverCard, delay);
-}
-
-const HOVER_TARGET_SEL = '[data-network-company], .exec-chip[data-company], .product-chip, [data-company] .badge';
-
-if (hoverCard) {
-  hoverCard.addEventListener('pointerenter', () => {
-    clearTimeout(hoverHideTimer);
-  });
-
-  hoverCard.addEventListener('pointerleave', e => {
-    if (hoverDrawerOpen) return;
-    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(HOVER_TARGET_SEL)) return;
-    scheduleHideHoverCard(160);
-  });
-
-  if (hoverDrawerBackdrop) {
-    hoverDrawerBackdrop.addEventListener('click', hideHoverCard);
-  }
-
-  let dragStartY = null;
-  let dragDeltaY = 0;
-  hoverCard.addEventListener('touchstart', e => {
-    if (!hoverDrawerOpen) return;
-    if (!e.target.closest('[data-hc-drag]') && hoverCard.scrollTop > 0) return;
-    dragStartY = e.touches[0].clientY;
-    dragDeltaY = 0;
-  }, { passive: true });
-  hoverCard.addEventListener('touchmove', e => {
-    if (dragStartY === null || !hoverDrawerOpen) return;
-    const dy = e.touches[0].clientY - dragStartY;
-    if (dy > 0) {
-      dragDeltaY = dy;
-      hoverCard.style.transition = 'none';
-      hoverCard.style.transform = `translateY(${Math.min(dy, 260)}px)`;
-    }
-  }, { passive: true });
-  hoverCard.addEventListener('touchend', () => {
-    if (dragStartY === null) return;
-    hoverCard.style.transition = '';
-    if (dragDeltaY > 68) {
-      hideHoverCard();
-    } else {
-      hoverCard.style.transform = '';
-    }
-    dragStartY = null;
-    dragDeltaY = 0;
-  });
-
-  hoverCard.addEventListener('click', e => {
-    if (e.target.closest('[data-hc-close]')) {
-      e.stopPropagation();
-      hideHoverCard();
-      return;
-    }
-    const topicPill = e.target.closest('[data-hc-topic]');
-    if (topicPill) {
-      e.stopPropagation();
-      const tid = topicPill.dataset.hcTopic;
-      if (tid && TOPICS[tid]) {
-        selectTopic(tid);
-        hideHoverCard();
-      }
-      return;
-    }
+if (sidebarDetailHost) {
+  sidebarDetailHost.addEventListener('click', e => {
     const ptTap = e.target.closest('.hc-pt-group[data-hc-idx]');
-    if (ptTap && hoverEntityId) {
-      const idx = Number(ptTap.dataset.hcIdx);
-      const xSvg = Number(ptTap.dataset.hcX || 0);
-      const key = ENTITY_GROWTH_KEY[hoverEntityId] || 'total';
-      const series = GROWTH_SERIES[key] || GROWTH_SERIES.total;
-      const data = hoverChartMode === 'y10' ? series.y10 : series.q10;
-      const pt = data[idx];
-      if (pt) {
-        hoverCard.querySelectorAll('.hc-pt-group.is-active').forEach(el => el.classList.remove('is-active'));
-        ptTap.classList.add('is-active');
-        const wrap = ptTap.closest('.hc-chart-wrap');
-        const tip = wrap && wrap.querySelector('[data-hc-tooltip]');
-        if (tip) {
-          const svgW = Number(wrap.dataset.hcSvgw || 388);
-          tip.innerHTML = buildFloatingTooltipInner(pt, hoverChartMode, series);
-          tip.setAttribute('style', tooltipPosStyle(xSvg, svgW, idx, data.length));
-        }
-      }
+    if (ptTap) {
+      updateSidebarChartTooltip(ptTap);
       return;
     }
     const cmpBtn = e.target.closest('[data-hc-compare]');
     const rivalBtn = e.target.closest('[data-hc-rival-idx]');
     const modeBtn = e.target.closest('[data-hc-mode]');
     const seriesBtn = e.target.closest('[data-hc-series]');
-    if ((!cmpBtn && !rivalBtn && !modeBtn && !seriesBtn) || !hoverEntityId) return;
+    if (!cmpBtn && !rivalBtn && !modeBtn && !seriesBtn) return;
+
+    const panel = e.target.closest('.hc-growth-panel');
+    const entityId = panel?.dataset.hcEntity || selected;
+    if (!entityId) return;
     e.stopPropagation();
+
     if (cmpBtn) {
       hoverCompareOn = !hoverCompareOn;
     } else if (rivalBtn) {
@@ -6755,129 +6817,19 @@ if (hoverCard) {
       if (hoverSeriesVis[sKey] && activeCount <= 1) return;
       hoverSeriesVis[sKey] = !hoverSeriesVis[sKey];
     }
-    const c = byId.get(hoverEntityId);
-    if (!c) return;
+
+    const c = byId.get(entityId);
+    if (!c || !panel) return;
     const g = groupById.get(c.groupId);
     const color = g?.color || '#4285F4';
-    const panel = hoverCard.querySelector('.hc-growth-panel');
-    if (panel) {
-      panel.outerHTML = buildGrowthPanelHTML(c.id, color, hoverChartMode);
-    }
+    panel.outerHTML = buildGrowthPanelHTML(c.id, color, hoverChartMode);
   });
 
-  hoverCard.addEventListener('pointerover', e => {
+  sidebarDetailHost.addEventListener('pointerover', e => {
     const ptG = e.target.closest('.hc-pt-group[data-hc-idx]');
-    if (!ptG || !hoverEntityId) return;
-    const idx = Number(ptG.dataset.hcIdx);
-    const xSvg = Number(ptG.dataset.hcX || 0);
-    const key = ENTITY_GROWTH_KEY[hoverEntityId] || 'total';
-    const series = GROWTH_SERIES[key] || GROWTH_SERIES.total;
-    const data = hoverChartMode === 'y10' ? series.y10 : series.q10;
-    const pt = data[idx];
-    if (!pt) return;
-    hoverCard.querySelectorAll('.hc-pt-group.is-active').forEach(el => el.classList.remove('is-active'));
-    ptG.classList.add('is-active');
-    const wrap = ptG.closest('.hc-chart-wrap');
-    const tip = wrap && wrap.querySelector('[data-hc-tooltip]');
-    if (tip) {
-      const svgW = Number(wrap.dataset.hcSvgw || 388);
-      tip.innerHTML = buildFloatingTooltipInner(pt, hoverChartMode, series);
-      tip.setAttribute('style', tooltipPosStyle(xSvg, svgW, idx, data.length));
-    }
+    if (ptG) updateSidebarChartTooltip(ptG);
   });
 }
-
-document.addEventListener('pointerover', e => {
-  if (!hoverCard || e.pointerType === 'touch' || isMobileDrawerMode()) return;
-  if (hoverCard.contains(e.target)) {
-    clearTimeout(hoverHideTimer);
-    return;
-  }
-  const node = e.target.closest('[data-network-company]');
-  const badgeWrap = e.target.closest('[data-company] .badge');
-  const compWrap = badgeWrap ? badgeWrap.closest('[data-company]') : e.target.closest('.exec-chip[data-company]');
-  const prodChip = e.target.closest('.product-chip');
-
-  const targetId = node?.dataset.networkCompany || compWrap?.dataset.company || null;
-  const anchorEl = node || badgeWrap || compWrap || null;
-  if (targetId && byId.has(targetId)) {
-    clearTimeout(hoverHideTimer);
-    const isNew = hoverEntityId !== targetId || hoverActiveAnchor !== anchorEl;
-    if (hoverEntityId !== targetId) {
-      hoverRivalIdx = 0;
-      hoverEntityId = targetId;
-      hoverProductLabel = null;
-      hoverCard.innerHTML = buildEntityHoverHTML(byId.get(targetId));
-    }
-    hoverActiveAnchor = anchorEl;
-    hoverCard.classList.add('visible');
-    hoverCard.setAttribute('aria-hidden', 'false');
-    if (isNew) {
-      positionHoverCardForEl(anchorEl, e.clientX, e.clientY);
-    }
-    return;
-  }
-
-  if (prodChip) {
-    clearTimeout(hoverHideTimer);
-    const label = prodChip.textContent.trim();
-    const isNew = hoverProductLabel !== label || hoverActiveAnchor !== prodChip;
-    if (hoverProductLabel !== label) {
-      hoverProductLabel = label;
-      hoverEntityId = null;
-      hoverCard.innerHTML = buildProductHoverHTML(label);
-    }
-    hoverActiveAnchor = prodChip;
-    hoverCard.classList.add('visible');
-    hoverCard.setAttribute('aria-hidden', 'false');
-    if (isNew) {
-      positionHoverCardForEl(prodChip, e.clientX, e.clientY);
-    }
-    return;
-  }
-});
-
-document.addEventListener('pointerout', e => {
-  if (!hoverCard || hoverDrawerOpen) return;
-  const from = e.target.closest(HOVER_TARGET_SEL);
-  if (!from) return;
-  if (e.relatedTarget && (from.contains(e.relatedTarget) || hoverCard.contains(e.relatedTarget))) return;
-  scheduleHideHoverCard(240);
-});
-
-document.addEventListener('click', e => {
-  if (hoverCard && hoverCard.contains(e.target)) return;
-  if (isMobileDrawerMode()) {
-    const node = e.target.closest('[data-network-company]');
-    const badgeWrap = e.target.closest('[data-company] .badge');
-    const compWrap = badgeWrap ? badgeWrap.closest('[data-company]') : e.target.closest('.exec-chip[data-company]');
-    const prodChip = e.target.closest('.product-chip');
-    const targetId = node?.dataset.networkCompany || compWrap?.dataset.company || null;
-    if (targetId && byId.has(targetId)) {
-      openMobileDrawerForEntity(targetId);
-      return;
-    }
-    if (prodChip) {
-      openMobileDrawerForProduct(prodChip.textContent.trim());
-      return;
-    }
-  }
-  hideHoverCard();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && hoverDrawerOpen) hideHoverCard();
-});
-window.addEventListener('scroll', e => {
-  if (hoverDrawerOpen) return;
-  if (hoverCard && e.target && hoverCard.contains(e.target)) return;
-  hideHoverCard();
-}, true);
-window.addEventListener('wheel', e => {
-  if (hoverDrawerOpen) return;
-  if (hoverCard && e.target && hoverCard.contains(e.target)) return;
-  hideHoverCard();
-}, {passive: true});
-window.addEventListener('blur', () => { if (!hoverDrawerOpen) hideHoverCard(); });
 
 })();
 </script>
