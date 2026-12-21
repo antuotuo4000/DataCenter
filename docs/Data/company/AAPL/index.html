@@ -10534,6 +10534,1484 @@ html[data-theme="dark"] .td-eco-back-btn {
 }
 /* === END CLICKABLE PUBLIC SUPPLIER CARDS & STATIC PRIVATE CARDS === */
 
+
+
+/* === STANDALONE MANAGEMENT & CULTURE PANEL VISIBILITY === */
+#workspace:not([data-layout="management"]) #management-panel { display: none !important; }
+#workspace[data-layout="management"] #stage,
+#workspace[data-layout="management"] #network-panel,
+#workspace[data-layout="management"] #culture-panel,
+#workspace[data-layout="culture"] #stage,
+#workspace[data-layout="culture"] #network-panel,
+#workspace[data-layout="culture"] #management-panel {
+  display: none !important;
+}
+main#workspace[data-layout="management"] {
+  display: block !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  padding: 20px 24px 56px !important;
+  box-sizing: border-box !important;
+}
+#management-panel {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  main#workspace[data-layout="management"] {
+    padding: 12px 10px 36px !important;
+  }
+}
+/* === 1:1 APPLE_CORPORATE_CULTURE_ANALYSIS.HTML MUI BRANDING UI FOR MANAGEMENT VIEW === */
+#management-panel {
+  --mc-bg-canvas: #F8FAFC;
+  --mc-bg-elevated: #F1F5F9;
+  --mc-bg-paper: rgba(255, 255, 255, 0.94);
+  --mc-bg-paper-solid: #FFFFFF;
+  --mc-bg-subtle: #F1F5F9;
+  --mc-bg-hover: rgba(0, 115, 230, 0.06);
+  --mc-border-subtle: #E2E8F0;
+  --mc-border-default: #CBD5E1;
+  --mc-border-strong: #0073E6;
+  --mc-divider: #E2E8F0;
+  --mc-text-primary: #0F1924;
+  --mc-text-secondary: #334155;
+  --mc-text-muted: #5B6B7C;
+  --mc-primary-main: #0073E6;
+  --mc-primary-light: #0059B2;
+  --mc-primary-lighter: #0059B2;
+  --mc-primary-bg: rgba(0, 115, 230, 0.09);
+  --mc-primary-border: rgba(0, 115, 230, 0.28);
+  --mc-success-text: #15803D;
+  --mc-success-bg: rgba(21, 128, 61, 0.09);
+  --mc-success-border: rgba(21, 128, 61, 0.26);
+  --mc-warning-text: #B45309;
+  --mc-warning-bg: rgba(180, 83, 9, 0.09);
+  --mc-warning-border: rgba(180, 83, 9, 0.26);
+  --mc-error-text: #C62828;
+  --mc-error-bg: rgba(198, 40, 40, 0.08);
+  --mc-error-border: rgba(198, 40, 40, 0.26);
+  --mc-violet-text: #6D28D9;
+  --mc-violet-bg: rgba(109, 40, 217, 0.08);
+  --mc-violet-border: rgba(109, 40, 217, 0.25);
+  --mc-blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+  --mc-shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--mc-text-primary);
+  line-height: 1.65;
+}
+html.dark #management-panel,
+[data-inspira-theme="dark"] #management-panel,
+[data-theme="dark"] #management-panel {
+  --mc-bg-canvas: #090D16;
+  --mc-bg-elevated: #0C1320;
+  --mc-bg-paper: rgba(15, 25, 36, 0.82);
+  --mc-bg-paper-solid: #0F1924;
+  --mc-bg-subtle: rgba(19, 35, 55, 0.62);
+  --mc-bg-hover: rgba(51, 153, 255, 0.08);
+  --mc-border-subtle: rgba(51, 153, 255, 0.14);
+  --mc-border-default: rgba(148, 163, 184, 0.16);
+  --mc-border-strong: rgba(51, 153, 255, 0.42);
+  --mc-divider: rgba(148, 163, 184, 0.12);
+  --mc-text-primary: #F3F6F9;
+  --mc-text-secondary: #B2BAC2;
+  --mc-text-muted: #7E8C9A;
+  --mc-primary-main: #0073E6;
+  --mc-primary-light: #3399FF;
+  --mc-primary-lighter: #66B2FF;
+  --mc-primary-bg: rgba(0, 115, 230, 0.15);
+  --mc-primary-border: rgba(51, 153, 255, 0.35);
+  --mc-success-text: #66BB6A;
+  --mc-success-bg: rgba(26, 162, 81, 0.14);
+  --mc-success-border: rgba(102, 187, 106, 0.34);
+  --mc-warning-text: #FFB74D;
+  --mc-warning-bg: rgba(255, 183, 77, 0.14);
+  --mc-warning-border: rgba(255, 183, 77, 0.34);
+  --mc-error-text: #FF6B6B;
+  --mc-error-bg: rgba(235, 0, 20, 0.14);
+  --mc-error-border: rgba(255, 107, 107, 0.34);
+  --mc-violet-text: #A78BFA;
+  --mc-violet-bg: rgba(139, 92, 246, 0.14);
+  --mc-violet-border: rgba(167, 139, 250, 0.32);
+  --mc-blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+  --mc-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+}
+.mc-mono {
+  font-family: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.mc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  width: 100%;
+}
+.mc-paper {
+  background: var(--mc-bg-paper);
+  border: 1px solid var(--mc-border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--mc-shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.mc-card-interactive:hover {
+  border-color: var(--mc-border-strong);
+}
+.mc-section {
+  padding: 26px;
+}
+.mc-hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  background-image: var(--mc-blueprint-grid);
+  background-size: 28px 28px;
+}
+.mc-hero-card::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 115, 230, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mc-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  border: 1px solid var(--mc-border-subtle);
+  background: var(--mc-bg-subtle);
+  color: var(--mc-text-secondary);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.mc-chip-primary {
+  background: var(--mc-primary-bg);
+  border-color: var(--mc-primary-border);
+  color: var(--mc-primary-lighter);
+}
+.mc-chip-success {
+  background: var(--mc-success-bg);
+  border-color: var(--mc-success-border);
+  color: var(--mc-success-text);
+}
+.mc-chip-warning {
+  background: var(--mc-warning-bg);
+  border-color: var(--mc-warning-border);
+  color: var(--mc-warning-text);
+}
+.mc-chip-error {
+  background: var(--mc-error-bg);
+  border-color: var(--mc-error-border);
+  color: var(--mc-error-text);
+}
+.mc-chip-violet {
+  background: var(--mc-violet-bg);
+  border-color: var(--mc-violet-border);
+  color: var(--mc-violet-text);
+}
+.mc-hero-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--mc-primary-lighter);
+  margin-bottom: 10px;
+}
+.mc-hero-h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--mc-text-primary);
+  margin: 0 0 16px;
+}
+.mc-gradient-accent {
+  background: linear-gradient(90deg, #0059B2 0%, #0073E6 60%, #15803D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.dark .mc-gradient-accent,
+[data-inspira-theme="dark"] .mc-gradient-accent {
+  background: linear-gradient(90deg, #3399FF 0%, #66B2FF 55%, #66BB6A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mc-lead-prose {
+  font-size: 0.96rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.78;
+  margin: 0 0 22px;
+}
+.mc-lead-prose strong {
+  color: var(--mc-text-primary);
+  font-weight: 700;
+}
+.mc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.mc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.mc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mc-feature-card {
+  padding: 18px;
+  background: var(--mc-bg-elevated);
+  border: 1px solid var(--mc-border-subtle);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.mc-feature-card:hover {
+  border-color: var(--mc-border-strong);
+  transform: translateY(-1px);
+}
+.mc-feature-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mc-text-primary);
+}
+.mc-feature-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.62;
+}
+.mc-avatar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--mc-primary-bg);
+  border: 1px solid var(--mc-primary-border);
+  color: var(--mc-primary-lighter);
+  flex-shrink: 0;
+}
+.mc-avatar-icon.is-success,
+.mc-avatar-icon.is-board {
+  color: var(--mc-success-text);
+  background: var(--mc-success-bg);
+  border-color: var(--mc-success-border);
+}
+.mc-avatar-icon.is-warning {
+  color: var(--mc-warning-text);
+  background: var(--mc-warning-bg);
+  border-color: var(--mc-warning-border);
+}
+.mc-avatar-icon.is-exec {
+  color: var(--mc-primary-lighter);
+  background: var(--mc-primary-bg);
+  border-color: var(--mc-primary-border);
+}
+.mc-kpi-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mc-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mc-text-muted);
+}
+.mc-kpi-value {
+  font-size: clamp(1.32rem, 1.8vw, 1.68rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mc-text-primary);
+  line-height: 1.22;
+  margin: 2px 0;
+}
+.mc-kpi-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.54;
+}
+.mc-toolbar-card {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mc-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--mc-bg-subtle);
+  border: 1px solid var(--mc-border-subtle);
+  gap: 3px;
+}
+.mc-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--mc-text-secondary);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+.mc-seg-btn:hover {
+  color: var(--mc-text-primary);
+}
+.mc-seg-btn.active {
+  background: var(--mc-bg-paper-solid);
+  color: var(--mc-primary-lighter);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12), 0 0 0 1px var(--mc-border-subtle);
+}
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+  border: 1px solid var(--mc-border-subtle);
+  background: var(--mc-bg-paper);
+  color: var(--mc-text-primary);
+}
+.mc-btn-primary {
+  background: linear-gradient(180deg, #1985F1 0%, #0073E6 100%);
+  border-color: #0073E6;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(0, 115, 230, 0.28);
+}
+.mc-btn-primary:hover {
+  background: linear-gradient(180deg, #3399FF 0%, #0066CC 100%);
+  border-color: #3399FF;
+}
+.mc-sec-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mc-divider);
+}
+.mc-sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mc-primary-lighter);
+  margin-bottom: 6px;
+}
+.mc-sec-h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 1.9vw, 1.48rem);
+  font-weight: 800;
+  color: var(--mc-text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.mc-sec-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--mc-text-secondary);
+}
+/* Operating Architecture Blueprint Diagram */
+.mc-arch-blueprint {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--mc-border-subtle);
+  background: var(--mc-bg-elevated);
+  background-image: var(--mc-blueprint-grid);
+  background-size: 24px 24px;
+  margin-bottom: 20px;
+}
+.mc-arch-hub {
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(0, 115, 230, 0.16), rgba(51, 153, 255, 0.08), rgba(0, 115, 230, 0.16));
+  border: 1px solid var(--mc-primary-border);
+  margin-bottom: 12px;
+}
+.mc-arch-hub-title {
+  font-size: 0.90rem;
+  font-weight: 800;
+  color: var(--mc-text-primary);
+}
+.mc-arch-hub-sub {
+  font-size: 0.77rem;
+  color: var(--mc-text-secondary);
+  margin-top: 2px;
+}
+.mc-arch-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mc-arch-node {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--mc-bg-paper);
+  border: 1px solid var(--mc-border-subtle);
+}
+.mc-arch-node-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--mc-primary-lighter);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mc-arch-node-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mc-text-primary);
+  margin: 2px 0;
+}
+.mc-arch-node-desc {
+  font-size: 0.75rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.48;
+}
+.mc-arch-platform-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mc-arch-platform {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--mc-success-bg);
+  border: 1px solid var(--mc-success-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mc-arch-platform strong {
+  font-size: 0.82rem;
+  color: var(--mc-success-text);
+}
+.mc-arch-platform span {
+  font-size: 0.75rem;
+  color: var(--mc-text-secondary);
+}
+/* Matrix Executive / Board Cards */
+.mc-matrix-card {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--mc-bg-elevated);
+  border: 1px solid var(--mc-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.mc-matrix-card:hover {
+  border-color: var(--mc-border-strong);
+  transform: translateY(-1px);
+}
+.mc-matrix-card.is-selected {
+  border-color: var(--mc-primary-main);
+  background: var(--mc-bg-paper);
+  box-shadow: inset 3px 0 0 var(--mc-primary-main), 0 6px 18px rgba(0, 115, 230, 0.10);
+}
+.mc-matrix-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--mc-divider);
+}
+.mc-person-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.mc-person-titles {
+  min-width: 0;
+  flex: 1;
+}
+.mc-person-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-matrix-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--mc-text-primary);
+  line-height: 1.3;
+}
+.mc-person-en {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mc-text-muted);
+}
+.mc-person-role {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--mc-primary-lighter);
+  margin-top: 2px;
+  line-height: 1.38;
+}
+.mc-matrix-body {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.66;
+}
+.mc-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-signal-strip {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mc-success-border);
+  background: var(--mc-success-bg);
+  font-size: 0.79rem;
+  line-height: 1.56;
+  color: var(--mc-text-secondary);
+}
+.mc-signal-strip strong {
+  color: var(--mc-success-text);
+}
+/* Spotlight Card */
+.mc-spotlight-card {
+  border-color: var(--mc-primary-border);
+  background-image: var(--mc-blueprint-grid);
+  background-size: 26px 26px;
+}
+.mc-spotlight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--mc-divider);
+}
+.mc-spotlight-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mc-spotlight-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--mc-text-primary);
+}
+.mc-spotlight-role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mc-primary-lighter);
+}
+/* MUI Outlined Alert */
+.mc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--mc-primary-border);
+  background: var(--mc-primary-bg);
+  font-size: 0.85rem;
+  color: var(--mc-text-primary);
+}
+.mc-alert-success {
+  border-color: var(--mc-success-border);
+  background: var(--mc-success-bg);
+}
+.mc-alert-warning {
+  border-color: var(--mc-warning-border);
+  background: var(--mc-warning-bg);
+}
+.mc-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--mc-text-secondary);
+  line-height: 1.66;
+}
+.mc-alert-list p {
+  margin: 0;
+}
+.mc-alert-list strong {
+  color: var(--mc-text-primary);
+}
+/* MUI X DataGrid Table */
+.mc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--mc-border-subtle);
+  background: var(--mc-bg-elevated);
+}
+.mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.84rem;
+}
+.mc-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mc-text-muted);
+  background: var(--mc-bg-subtle);
+  border-bottom: 1px solid var(--mc-border-subtle);
+  white-space: nowrap;
+}
+.mc-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--mc-divider);
+  color: var(--mc-text-secondary);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.mc-table td strong {
+  color: var(--mc-text-primary);
+}
+.mc-table tr:last-child td {
+  border-bottom: none;
+}
+.mc-table tbody tr:hover td {
+  background: var(--mc-bg-hover);
+}
+.mc-table tr.mc-benchmark-row td {
+  background: rgba(0, 115, 230, 0.06);
+}
+@media (max-width: 1120px) {
+  .mc-grid-4,
+  .mc-arch-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mc-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .mc-hero-card,
+  .mc-section {
+    padding: 18px 14px;
+  }
+  .mc-grid-3,
+  .mc-grid-2,
+  .mc-grid-4,
+  .mc-arch-nodes,
+  .mc-arch-platform-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mc-toolbar-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mc-btn-primary {
+    width: 100%;
+  }
+}
+
+
+
+#workspace:not([data-layout="culture"]) #culture-panel {
+  display: none !important;
+}
+main#workspace[data-layout="culture"] {
+  display: block !important;
+  max-width: 1560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  padding: 18px 24px 48px !important;
+}
+main#workspace[data-layout="culture"] #culture-panel {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+#culture-root.fin-drawer-body {
+  overflow-y: visible !important;
+  padding: 0 !important;
+}
+@media (max-width: 768px) {
+  main#workspace[data-layout="culture"] {
+    padding: 12px 10px 32px !important;
+  }
+  #view-tabs {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    scrollbar-width: none;
+  }
+  #view-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+/* Keep 4-tab header + right drawer button + theme toggle cleanly inside 1280px desktop */
+@media (max-width: 1320px) {
+  #view-tabs button { padding: 0 12px !important; font-size: 0.80rem !important; }
+}
+
+
+/* === REDESIGNED M5 AUDIT TABLE: GRADE-FIRST EXECUTIVE LAYOUT === */
+.fin-drawer-body .ab-audit-table {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.fin-drawer-body .ab-audit-row.ab-audit-row-v2 {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 13px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border, #E2E8F0) !important;
+  background: var(--bg-card-solid, #FFFFFF) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease !important;
+}
+.fin-drawer-body .ab-audit-row.ab-audit-row-v2:hover {
+  border-color: rgba(0, 115, 230, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(15, 25, 36, 0.06) !important;
+  background: var(--bg-card-solid, #FFFFFF) !important;
+  transform: translateY(-1px);
+}
+[data-inspira-theme="dark"] .fin-drawer-body .ab-audit-row.ab-audit-row-v2,
+html[data-theme="dark"] .fin-drawer-body .ab-audit-row.ab-audit-row-v2 {
+  background: rgba(15, 25, 36, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+.ab-audit-grade-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ab-audit-grade-lead .ab-grade-chip {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  letter-spacing: 0 !important;
+}
+.ab-audit-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ab-audit-head-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.ab-audit-idx {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--fg-muted, #64748B);
+  background: var(--bg-subtle, #F1F5F9);
+  padding: 1px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.ab-audit-dim-v2 {
+  font-size: 0.90rem;
+  font-weight: 800;
+  color: var(--fg, #0F1924);
+  line-height: 1.35;
+}
+.ab-audit-note-v2 {
+  margin: 0;
+  font-size: 0.80rem;
+  line-height: 1.5;
+  color: var(--fg-secondary, #475569);
+}
+.ab-audit-val-pill {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--fg, #0F1924);
+  background: var(--bg-subtle, #F8FAFC);
+  border: 1px solid var(--border, #E2E8F0);
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-inspira-theme="dark"] .ab-audit-val-pill,
+html[data-theme="dark"] .ab-audit-val-pill {
+  background: rgba(148, 163, 184, 0.10);
+  border-color: rgba(148, 163, 184, 0.20);
+  color: #E2E8F0;
+}
+@media (max-width: 820px) {
+  .fin-drawer-body .ab-audit-row.ab-audit-row-v2 {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    gap: 8px 12px !important;
+  }
+  .ab-audit-val-pill {
+    grid-column: 2 / -1;
+    white-space: normal;
+    justify-self: start;
+  }
+}
+
+
+
+/* === M5 RADAR + AUDIT SIDE-BY-SIDE (RADAR LEFT, AUDIT ROWS RIGHT) === */
+.ab-m5-split {
+  display: grid !important;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr) !important;
+  gap: 18px !important;
+  align-items: start !important;
+}
+.ab-m5-split > .ab-radar-box {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px !important;
+}
+.ab-m5-split > .ab-radar-box svg {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 360px !important;
+  display: block;
+  margin: 4px auto;
+}
+.ab-m5-split > .ab-audit-table {
+  min-width: 0;
+}
+@media (max-width: 1024px) {
+  .ab-m5-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ab-m5-split > .ab-radar-box {
+    position: static;
+  }
+}
+
+/* === TRUE CENTERED HEADER NAVIGATION (DESKTOP) === */
+@media (min-width: 900px) {
+  .inspira-header {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .inspira-header > #home {
+    justify-self: start !important;
+    min-width: 0 !important;
+  }
+  .inspira-header > #view-tabs {
+    justify-self: center !important;
+    margin: 0 auto !important;
+  }
+  .inspira-header > .header-right {
+    justify-self: end !important;
+  }
+}
+
+
+
+
+/* === M5 RADAR + AUDIT SIDE-BY-SIDE (RADAR LEFT, AUDIT ROWS RIGHT) === */
+.ab-m5-split {
+  display: grid !important;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr) !important;
+  gap: 18px !important;
+  align-items: start !important;
+}
+.ab-m5-split > .ab-radar-box {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px !important;
+}
+.ab-m5-split > .ab-radar-box svg {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 360px !important;
+  display: block;
+  margin: 4px auto;
+}
+.ab-m5-split > .ab-audit-table {
+  min-width: 0;
+}
+@media (max-width: 1024px) {
+  .ab-m5-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ab-m5-split > .ab-radar-box {
+    position: static;
+  }
+}
+
+
+/* === BIDIRECTIONAL LINKED VIEW SYNC HIGHLIGHT & PULSE === */
+.mflow-card.is-hover-sync {
+  border-color: var(--accent, #0073E6) !important;
+  box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.28), 0 6px 18px rgba(0, 115, 230, 0.14) !important;
+  transform: translateY(-1px);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease !important;
+}
+[data-td-part].is-hover-sync {
+  box-shadow: 0 0 0 2.5px rgba(0, 115, 230, 0.45), 0 6px 18px rgba(0, 115, 230, 0.18) !important;
+  border-color: #0073E6 !important;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease !important;
+}
+@keyframes tdSyncPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 115, 230, 0.52); }
+  70%  { box-shadow: 0 0 0 8px rgba(0, 115, 230, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 115, 230, 0); }
+}
+.td-sync-pulse {
+  animation: tdSyncPulse 0.65s ease-out 1;
+}
+
+
+/* === M4 INCOME FLOW SANKEY · MATERIAL UI (MUI) REWRITE === */
+.ab-sankey-wrap.mui-sk-paper {
+  --sk-surface: #FFFFFF;
+  --sk-surface-sub: #F8FAFC;
+  --sk-border: #E2E8F0;
+  --sk-text: #0F1924;
+  --sk-text-sec: #475569;
+  --sk-text-muted: #64748B;
+  --sk-blue: #0073E6;
+  --sk-green: #16A34A;
+  --sk-red: #DC2626;
+  --sk-amber: #B45309;
+  --sk-indigo: #6366F1;
+  --sk-divider: #E2E8F0;
+  background: var(--sk-surface) !important;
+  border: 1px solid var(--sk-border) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px 16px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+  color: var(--sk-text) !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+html[data-inspira-theme="dark"] .ab-sankey-wrap.mui-sk-paper,
+[data-inspira-theme="dark"] .ab-sankey-wrap.mui-sk-paper,
+html.dark .ab-sankey-wrap.mui-sk-paper {
+  --sk-surface: #0F172A;
+  --sk-surface-sub: #131C31;
+  --sk-border: rgba(148, 163, 184, 0.16);
+  --sk-text: #F1F5F9;
+  --sk-text-sec: #CBD5E1;
+  --sk-text-muted: #94A3B8;
+  --sk-blue: #5B9BF0;
+  --sk-green: #4ADE80;
+  --sk-red: #F87171;
+  --sk-amber: #FBBF24;
+  --sk-indigo: #818CF8;
+  --sk-divider: rgba(148, 163, 184, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 34px rgba(0, 0, 0, 0.32) !important;
+}
+.mui-sk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--sk-divider);
+}
+.mui-sk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mui-sk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sk-text-sec);
+  background: var(--sk-surface-sub);
+  border: 1px solid var(--sk-border);
+}
+.mui-sk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mui-sk-hint {
+  font-size: 11.5px;
+  color: var(--sk-text-muted);
+}
+.ab-sankey-svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+/* CRITICAL: Override old .ab-sk-path { fill: none } so ribbons ALWAYS render! */
+.mui-sk-ribbon {
+  stroke: none !important;
+  cursor: pointer;
+  transition: fill-opacity 0.18s ease, opacity 0.18s ease;
+}
+.ab-sankey-wrap.has-hover .mui-sk-ribbon { opacity: 0.16 !important; }
+.ab-sankey-wrap.has-hover .mui-sk-ribbon.is-hot { opacity: 0.96 !important; fill-opacity: 0.56 !important; }
+.mui-sk-ribbon:hover { fill-opacity: 0.54 !important; }
+.mui-sk-bar {
+  cursor: pointer;
+  transition: filter 0.16s ease, opacity 0.16s ease;
+}
+.mui-sk-bar:hover { filter: brightness(1.14); }
+.mui-sk-lbl-main { fill: var(--sk-text); }
+.mui-sk-lbl-sec  { fill: var(--sk-text-sec); }
+.mui-sk-lbl-mut  { fill: var(--sk-text-muted); }
+.mui-sk-lbl-blue { fill: var(--sk-blue); }
+.mui-sk-lbl-grn  { fill: var(--sk-green); }
+.mui-sk-lbl-red  { fill: var(--sk-red); }
+.mui-sk-lbl-amb  { fill: var(--sk-amber); }
+
+.ab-sankey-focus.mui-sk-footer {
+  margin-top: 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--sk-border) !important;
+  background: var(--sk-surface-sub) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 16px !important;
+  font-size: 12.2px !important;
+  color: var(--sk-text-sec) !important;
+}
+.ab-sankey-focus.mui-sk-footer strong { color: var(--sk-text) !important; }
+.mui-sk-kpis {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mui-sk-kpi-pill {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  color: var(--sk-text);
+}
+.mui-sk-kpi-pill.is-grn { color: var(--sk-green); }
+.mui-sk-kpi-pill.is-blue { color: var(--sk-blue); }
+.mui-sk-kpi-pill.is-amb { color: var(--sk-amber); }
+@media (max-width: 780px) {
+  .ab-sankey-wrap.mui-sk-paper {
+    padding: 14px 12px !important;
+    overflow-x: auto !important;
+  }
+  .ab-sankey-svg { min-width: 820px !important; }
+}
+
+
+/* === M4 SANKEY FLOATING MOUSE TOOLTIP (MUI POPOVER STYLE) === */
+.mui-sk-floating-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-9999px, -9999px);
+  transition: opacity 0.14s ease;
+  max-width: 340px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+  color: #0F1924;
+  font-size: 12.2px;
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html[data-inspira-theme="dark"] .mui-sk-floating-tip,
+[data-inspira-theme="dark"] .mui-sk-floating-tip,
+html.dark .mui-sk-floating-tip {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  color: #F1F5F9;
+}
+.mui-sk-floating-tip.is-visible {
+  opacity: 1;
+}
+.mui-sk-tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.mui-sk-tip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.mui-sk-tip-title {
+  font-weight: 700;
+  color: inherit;
+}
+.mui-sk-tip-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.6px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.mui-sk-tip-kpis .is-grn { color: #16A34A; }
+.mui-sk-tip-kpis .is-blue { color: #0073E6; }
+.mui-sk-tip-kpis .is-amb { color: #B45309; }
+html[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-grn,
+[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-grn { color: #4ADE80; }
+html[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-blue,
+[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-blue { color: #60A5FA; }
+html[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-amb,
+[data-inspira-theme="dark"] .mui-sk-tip-kpis .is-amb { color: #FBBF24; }
+/* Hide static bottom focus bar since tooltip now floats with mouse */
+.ab-sankey-focus.mui-sk-footer {
+  display: none !important;
+}
+
+
+/* === M5 SYMMETRIC LEFT-RIGHT ALIGNMENT POLISH === */
+.ab-m5-split {
+  display: grid !important;
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+.ab-m5-split > .ab-radar-box {
+  position: static !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+.ab-radar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ab-radar-head strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--fg, #0F1924);
+}
+.ab-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-secondary, #475569);
+}
+.ab-radar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ab-m5-split > .ab-radar-box svg {
+  width: 100% !important;
+  max-width: 310px !important;
+  height: auto !important;
+  max-height: 290px !important;
+  margin: 0 auto !important;
+}
+.ab-peer-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.2px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--bg-card-solid, #FFFFFF);
+}
+.ab-peer-mini-table th,
+.ab-peer-mini-table td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border, #E2E8F0);
+}
+.ab-peer-mini-table th:first-child,
+.ab-peer-mini-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: var(--fg, #0F1924);
+}
+.ab-peer-mini-table thead th {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: var(--fg-secondary, #475569);
+  background: var(--bg-subtle, #F8FAFC);
+}
+.ab-peer-mini-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.ab-peer-mini-table .is-aapl {
+  color: #16A34A;
+  font-weight: 800;
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+.ab-peer-mini-table .is-msft {
+  color: #0073E6;
+  font-weight: 600;
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+.ab-peer-mini-table .is-goog {
+  color: #B45309;
+  font-weight: 600;
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+[data-inspira-theme="dark"] .ab-peer-mini-table,
+html.dark .ab-peer-mini-table {
+  background: rgba(15, 25, 36, 0.85);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+[data-inspira-theme="dark"] .ab-peer-mini-table thead th,
+html.dark .ab-peer-mini-table thead th {
+  background: rgba(148, 163, 184, 0.08);
+}
+[data-inspira-theme="dark"] .ab-peer-mini-table .is-aapl { color: #4ADE80; }
+[data-inspira-theme="dark"] .ab-peer-mini-table .is-msft { color: #60A5FA; }
+[data-inspira-theme="dark"] .ab-peer-mini-table .is-goog { color: #FBBF24; }
+.ab-radar-foot-note {
+  margin: 0 !important;
+  font-size: 11.4px !important;
+  line-height: 1.55 !important;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #F8FAFC);
+  border: 1px solid var(--border, #E2E8F0);
+}
+[data-inspira-theme="dark"] .ab-radar-foot-note,
+html.dark .ab-radar-foot-note {
+  background: rgba(148, 163, 184, 0.06);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+.ab-m5-split > .ab-audit-table {
+  justify-content: space-between !important;
+  height: 100% !important;
+}
+@media (min-width: 821px) {
+  .ab-audit-val-pill {
+    min-width: 176px !important;
+    text-align: center !important;
+  }
+}
+@media (max-width: 1024px) {
+  .ab-m5-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+
+/* === MOBILE SINGLE-ROW HEADER (LOGO + MENU + THEME TOGGLE) === */
+@media (max-width: 899px) {
+  .inspira-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    height: auto !important;
+    min-height: 54px !important;
+  }
+  .inspira-header > #home {
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .inspira-header > #home .inspira-brand-text {
+    display: none !important;
+  }
+  .inspira-header > #home .inspira-brand-orb {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+  .inspira-header > #view-tabs {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    height: 36px !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+  }
+  .inspira-header > #view-tabs button {
+    padding: 0 4px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .inspira-header > .header-right {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+  .inspira-header > .header-right #inventory {
+    display: none !important;
+  }
+  .inspira-header > .header-right #theme-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+}
+
+
+/* === HEADER ZH / EN LANGUAGE TOGGLE BUTTON === */
+#lang-toggle.inspira-lang-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; min-width: 44px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--bg-card-solid, #FFFFFF);
+  color: var(--fg, #0F1924);
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+#lang-toggle.inspira-lang-btn:hover { border-color: var(--accent, #0073E6); color: var(--accent, #0073E6); }
+html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn,
+[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn {
+  background: rgba(15, 25, 36, 0.85); border-color: rgba(148, 163, 184, 0.22); color: #F1F5F9;
+}
+html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
+[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover { border-color: #60A5FA; color: #60A5FA; }
+.header-right { display: inline-flex !important; align-items: center !important; gap: 8px !important; }
+@media (max-width: 899px) {
+  #lang-toggle.inspira-lang-btn { height: 36px !important; min-width: 38px !important; padding: 0 7px !important; font-size: 11px !important; }
+  .inspira-header > .header-right { gap: 5px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -10541,7 +12019,7 @@ html[data-theme="dark"] .td-eco-back-btn {
   <button id="home" class="inspira-brand" type="button">
     <span class="inspira-brand-orb mui-monogram" aria-hidden="true"><svg class="apple-logo-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></span>
     <span class="inspira-brand-text">
-      <span class="inspira-brand-title">苹果公司 (Apple) 12 大业务与高管权责图谱</span>
+      <span class="inspira-brand-title">苹果</span>
       <span class="inspira-brand-pill">NASDAQ: AAPL</span>
       <span class="inspira-brand-pill mui-pill-success">FY2026 10-K · $478.8B</span>
     </span>
@@ -10549,16 +12027,15 @@ html[data-theme="dark"] .td-eco-back-btn {
 
   <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
     <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
-    <button type="button" data-layout="facility" aria-pressed="true">2D 业务与拆解</button>
-    <button type="button" data-layout="linked" aria-pressed="false">联动视图</button>
+    <button type="button" data-layout="facility" aria-pressed="true">业务</button>
+    <button type="button" data-layout="linked" aria-pressed="false">联动</button>
+    <button type="button" data-layout="management" aria-pressed="false">高管</button>
+    <button type="button" data-layout="culture" aria-pressed="false">财报</button>
   </nav>
 
   <div class="header-right">
     <span id="inventory"></span>
-    <button id="fin-drawer-trigger" class="mui-fin-trigger-btn" type="button" aria-haspopup="dialog" aria-controls="fin-report-drawer" aria-expanded="false">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>企业文化与财报研究</span>
-    </button>
+    <button id="lang-toggle" class="inspira-lang-btn" type="button" aria-label="Switch Language / 切换中英文" title="切换中英文 / Switch ZH-EN">EN</button>
     <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
       <svg id="theme-icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -10622,30 +12099,15 @@ html[data-theme="dark"] .td-eco-back-btn {
     </div>
   </section>
 
-</main>
+  <section id="management-panel" aria-label="苹果公司管理人员与公司治理深度分析">
+    <div id="mgmt-root"></div>
+  </section>
 
-<div id="fin-drawer-backdrop" class="fin-drawer-backdrop" hidden></div>
-<aside id="fin-report-drawer" class="fin-report-drawer" role="dialog" aria-modal="true" aria-label="苹果公司企业文化与组织架构深度研究报告" aria-hidden="true">
-  <div class="fin-drawer-head">
-    <div class="fin-drawer-head-brand">
-      <span class="fin-drawer-avatar" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      </span>
-      <div class="fin-drawer-head-left">
-        <span class="fin-drawer-kicker">MUI · APPLE INC. CORPORATE CULTURE &amp; FINANCIALS</span>
-        <div class="fin-drawer-title-row">
-          <h2>企业文化与财报深度研究</h2>
-          <span class="ab-tag is-green">FY2026 10-K · $478.8B</span>
-        </div>
-      </div>
-    </div>
-    <button id="fin-drawer-close" class="fin-drawer-close" type="button" aria-label="关闭研究报告抽屉" title="关闭 (Esc)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <div class="fin-drawer-progress" aria-hidden="true"><div id="fin-drawer-progress-fill" class="fin-drawer-progress-fill"></div></div>
-  </div>
-  <div id="fin-drawer-body" class="fin-drawer-body td-overview-fin"></div>
-</aside>
+  <section id="culture-panel" aria-label="苹果公司企业文化与十年财报深度研究">
+    <div id="culture-root" class="fin-drawer-body td-overview-fin"></div>
+  </section>
+
+</main>
 
 
 
@@ -12390,7 +13852,18 @@ class AppleStackScene {
       }
       const openProd = e.target.closest('[data-td-product]');
       if (openProd) {
-        this.openProduct(openProd.dataset.tdProduct, true);
+        const pid = openProd.dataset.tdProduct;
+        this.openProduct(pid, true);
+        if (typeof graph !== 'undefined' && graph && graph.activeProductId !== undefined) {
+          graph.activeProductId = pid;
+          graph.selectedPartIdx = null;
+          graph.selectedSupplierKey = null;
+          graph.render();
+          requestAnimationFrame(() => {
+            const el = graph.colProd && graph.colProd.querySelector('[data-mf-prod="' + pid + '"]');
+            if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        }
         return;
       }
       const fsBtn = e.target.closest('[data-td-fullscreen]');
@@ -12415,9 +13888,25 @@ class AppleStackScene {
       }
       const partBtn = e.target.closest('[data-td-part]');
       if (partBtn) {
-        this.activePartIdx = Number(partBtn.dataset.tdPart) || 0;
+        const idx = Number(partBtn.dataset.tdPart) || 0;
+        this.activePartIdx = idx;
         this.showAllSuppliers = false;
         this.render();
+        if (typeof graph !== 'undefined' && graph && graph.colPart && this.activeProductId) {
+          graph.activeProductId = this.activeProductId;
+          graph.selectedPartIdx = idx;
+          graph.selectedSupplierKey = null;
+          graph.render();
+          requestAnimationFrame(() => {
+            const el = graph.colPart.querySelector('[data-mf-part="' + idx + '"]');
+            if (el) {
+              el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+              el.classList.remove('td-sync-pulse');
+              void el.offsetWidth;
+              el.classList.add('td-sync-pulse');
+            }
+          });
+        }
         return;
       }
       const modeBtn = e.target.closest('[data-td-supmode]');
@@ -13202,6 +14691,17 @@ class OrgGraph {
           scene.activePartIdx = this.selectedPartIdx;
           scene.showAllSuppliers = false;
           scene.render();
+          requestAnimationFrame(() => {
+            const stageEl = document.getElementById('stage');
+            if (!stageEl) return;
+            stageEl.querySelectorAll('[data-td-part="' + this.selectedPartIdx + '"]').forEach(el => {
+              el.classList.remove('td-sync-pulse');
+              void el.offsetWidth;
+              el.classList.add('td-sync-pulse');
+            });
+            const pill = stageEl.querySelector('.td-part-pill[data-td-part="' + this.selectedPartIdx + '"]');
+            if (pill) pill.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+          });
         }
         return;
       }
@@ -14042,65 +15542,111 @@ function entityDetailHTML(c) {
   }
 
   function buildSankeySVG() {
+    const _esc = (typeof esc === 'function') ? esc : (s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'));
+    const ribbon = (x0, y0a, y0b, x1, y1a, y1b) => {
+      const mx = (x0 + x1) / 2;
+      return `M ${x0} ${y0a} C ${mx} ${y0a}, ${mx} ${y1a}, ${x1} ${y1a} L ${x1} ${y1b} C ${mx} ${y1b}, ${mx} ${y0b}, ${x0} ${y0b} Z`;
+    };
     const flows = [
-      { id:'f-iph', d:'M 96 42 C 138 42, 138 72, 180 72', w:34, c:'#3B82F6', label:'iPhone 营收 $254.10B (▲21.24%) → 占总营收 53.1%' },
-      { id:'f-srv', d:'M 96 96 C 138 96, 138 112, 180 112', w:20, c:'#16A34A', label:'Services 服务 $123.30B (▲12.96%) → 76.2% 超高毛利核心引擎' },
-      { id:'f-mac', d:'M 96 132 C 138 132, 138 134, 180 134', w:8, c:'#0891B2', label:'Mac 业务 $37.93B (▲12.52%) → 自研 M5 芯片换机潮驱动' },
-      { id:'f-wr',  d:'M 96 150 C 138 150, 138 146, 180 146', w:7, c:'#DB2777', label:'可穿戴与家居 $35.58B (▼0.31%) → 稳健现金流入口' },
-      { id:'f-ipd', d:'M 96 168 C 138 168, 138 156, 180 156', w:6, c:'#7C3AED', label:'iPad 业务 $27.93B (▼0.34%) → Tandem OLED 高端渗透' },
-      { id:'f-gp',  d:'M 190 80 C 232 80, 232 62, 274 62', w:32, c:'#16A34A', label:'毛利润 $233.60B (▲19.67%) · 综合毛利率 48.79%' },
-      { id:'f-cogs',d:'M 190 130 C 232 130, 232 152, 274 152', w:34, c:'#EF4444', label:'营业成本 $245.23B (▲10.98%) · 增速低于营收带来毛利率扩张' },
-      { id:'f-op',  d:'M 284 54 C 326 54, 326 48, 368 48', w:24, c:'#16A34A', label:'营业利润 $158.06B (▲18.80%) · 营业利润率 33.01%' },
-      { id:'f-opx', d:'M 284 78 C 326 78, 326 124, 368 124', w:14, c:'#EF4444', label:'总营业费用 $75.54B (▲21.54%) → 研发 $45.77B + 销管 $29.77B' },
-      { id:'f-ni',  d:'M 378 44 C 414 44, 414 38, 450 38', w:20, c:'#16A34A', label:'归母净利润 $132.18B (▲18.00%) · 净利率 27.60%' },
-      { id:'f-tax', d:'M 378 60 C 414 60, 414 78, 450 78', w:7, c:'#F87171', label:'所得税及其他 $25.89B (▲23.04%)' },
-      { id:'f-sga', d:'M 378 118 C 414 118, 414 114, 450 114', w:7, c:'#D97706', label:'销管费用 $29.77B (▲7.87%) · 费用纪律极度克制' },
-      { id:'f-rd',  d:'M 378 130 C 414 130, 414 148, 450 148', w:10, c:'#EF4444', label:'研发费用 $45.77B (▲32.46%) · 核心费用增量，重仓 AI 与 2nm 芯片' }
+      // Col 1 (x=240..250) -> Col 2 Total Revenue ($478.83B, x=412..424, y=118..264, h=146)
+      { id:'f-iph',  d:ribbon(250,  58, 135, 412, 118, 195), c:'#3B82F6', op:'0.30', label:'iPhone 营收 $254.10B (▲21.24%) · 占总营收 53.07%' },
+      { id:'f-srv',  d:ribbon(250, 168, 206, 412, 195, 233), c:'#10B981', op:'0.32', label:'Services 服务 $123.30B (▲12.96%) · 毛利率高达 76.0%–76.2%' },
+      { id:'f-mac',  d:ribbon(250, 234, 246, 412, 233, 245), c:'#6366F1', op:'0.28', label:'Mac 业务 $37.93B (▲12.52%) · 自研 M5 芯片换机周期拉动' },
+      { id:'f-wr',   d:ribbon(250, 266, 276, 412, 245, 255), c:'#6366F1', op:'0.24', label:'可穿戴与家居 $35.58B (▼0.31%) · 稳健现金流与生态入口' },
+      { id:'f-ipd',  d:ribbon(250, 296, 305, 412, 255, 264), c:'#6366F1', op:'0.24', label:'iPad 业务 $27.93B (▼0.34%) · Tandem OLED 高端渗透' },
+
+      // Col 2 -> Col 3 (Gross Profit $233.60B y=98..169, COGS $245.23B y=252..327)
+      { id:'f-gp',   d:ribbon(424, 118, 189, 586,  98, 169), c:'#10B981', op:'0.30', label:'毛利润 $233.60B (▲19.67%) · 综合毛利率 48.79%' },
+      { id:'f-cogs', d:ribbon(424, 189, 264, 586, 252, 327), c:'#EF4444', op:'0.26', label:'营业成本 $245.23B (▲10.98%) · 增速低于营收带来毛利率扩张' },
+
+      // Col 3 -> Col 4 (Operating Income $158.06B y=98..146, OpEx $75.54B y=218..241)
+      { id:'f-op',   d:ribbon(598,  98, 146, 756,  98, 146), c:'#10B981', op:'0.32', label:'营业利润 $158.06B (▲18.80%) · 营业利润率 33.01%' },
+      { id:'f-opx',  d:ribbon(598, 146, 169, 756, 218, 241), c:'#EF4444', op:'0.26', label:'总营业费用 $75.54B (▲21.54%) → 研发 $45.77B + 销管 $29.77B' },
+
+      // Col 4 -> Col 5 (NI $132.18B y=84..124, Tax $25.89B y=166..174, SG&A $29.77B y=218..227, R&D $45.77B y=276..290)
+      { id:'f-ni',   d:ribbon(768,  98, 138, 916,  84, 124), c:'#10B981', op:'0.36', label:'归母净利润 $132.18B (▲18.00%) · 净利率 27.60%' },
+      { id:'f-tax',  d:ribbon(768, 138, 146, 916, 166, 174), c:'#EF4444', op:'0.28', label:'所得税及其他 $25.89B (▲23.04%)' },
+      { id:'f-sga',  d:ribbon(768, 218, 227, 916, 218, 227), c:'#F59E0B', op:'0.28', label:'销管费用 $29.77B (▲7.87%) · 费率纪律极度克制' },
+      { id:'f-rd',   d:ribbon(768, 227, 241, 916, 276, 290), c:'#EF4444', op:'0.32', label:'研发费用 $45.77B (▲32.46%) · 核心费用增量，重仓 AI 与 2nm 芯片' }
     ];
-    const pathsHTML = flows.map(f =>
-      `<path class="ab-sk-path" data-sk-id="${f.id}" data-sk-label="${esc(f.label)}" d="${f.d}" stroke="${f.c}" stroke-width="${f.w}" stroke-opacity="0.34"/>`
+
+    const ribbonsHTML = flows.map(f =>
+      `<path class="mui-sk-ribbon ab-sk-path" data-sk-id="${f.id}" data-sk-label="${_esc(f.label)}" d="${f.d}" fill="${f.c}" fill-opacity="${f.op}" style="fill:${f.c} !important;fill-opacity:${f.op};stroke:none !important;"/>`
     ).join('');
-    return `<svg viewBox="0 0 560 192" class="ab-sankey-svg" role="img" aria-label="FY2026收入细分与利润流向桑基图">
-      ${pathsHTML}
-      <rect x="88" y="25" width="8" height="34" rx="3" fill="#3B82F6"/>
-      <rect x="88" y="86" width="8" height="20" rx="3" fill="#16A34A"/>
-      <rect x="88" y="128" width="8" height="8" rx="2" fill="#0891B2"/>
-      <rect x="88" y="146" width="8" height="8" rx="2" fill="#DB2777"/>
-      <rect x="88" y="164" width="8" height="7" rx="2" fill="#7C3AED"/>
 
-      <rect x="180" y="54" width="10" height="106" rx="4" fill="#3B82F6"/>
-      <rect x="274" y="45" width="10" height="44" rx="4" fill="#16A34A"/>
-      <rect x="274" y="135" width="10" height="36" rx="4" fill="#EF4444"/>
-      <rect x="368" y="34" width="10" height="32" rx="4" fill="#16A34A"/>
-      <rect x="368" y="114" width="10" height="22" rx="4" fill="#EF4444"/>
-      <rect x="450" y="27" width="10" height="24" rx="4" fill="#16A34A"/>
-      <rect x="450" y="73" width="10" height="9" rx="3" fill="#F87171"/>
-      <rect x="450" y="110" width="10" height="9" rx="3" fill="#D97706"/>
-      <rect x="450" y="142" width="10" height="13" rx="3" fill="#EF4444"/>
+    return `<svg viewBox="0 0 1200 374" class="ab-sankey-svg" role="img" aria-label="FY2026收入细分与利润流向桑基图">
+      ${ribbonsHTML}
 
-      <g font-size="9.5" font-weight="700" fill="var(--fg)">
-        <text x="83" y="39" text-anchor="end">iPhone</text>
-        <text x="83" y="50" text-anchor="end" font-size="8.5" fill="var(--fg-secondary)">$254.1B</text>
-        <text x="83" y="95" text-anchor="end">Services</text>
-        <text x="83" y="106" text-anchor="end" font-size="8.5" fill="#16A34A">$123.3B</text>
-        <text x="83" y="135" text-anchor="end" font-size="8.5">Mac $37.9B</text>
-        <text x="83" y="153" text-anchor="end" font-size="8.5">穿戴 $35.6B</text>
-        <text x="83" y="171" text-anchor="end" font-size="8.5">iPad $27.9B</text>
+      <!-- Col 1: Revenue Source Bars -->
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-iph" x="239" y="58"  width="11" height="77" rx="4" fill="#3B82F6"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-srv" x="239" y="168" width="11" height="38" rx="4" fill="#10B981"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-mac" x="239" y="234" width="11" height="12" rx="4" fill="#6366F1"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-wr"  x="239" y="266" width="11" height="10" rx="4" fill="#6366F1"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-ipd" x="239" y="296" width="11" height="9"  rx="4" fill="#6366F1"/>
 
-        <text x="185" y="46" text-anchor="middle" fill="var(--accent)">总营收 $478.83B</text>
-        <text x="185" y="174" text-anchor="middle" font-size="8.5" fill="#16A34A">▲15.06%</text>
+      <!-- Col 2: Total Revenue Bar -->
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-gp" x="412" y="118" width="12" height="146" rx="4" fill="#3B82F6"/>
 
-        <text x="279" y="37" text-anchor="middle" fill="#16A34A">毛利 $233.60B</text>
-        <text x="279" y="183" text-anchor="middle" fill="#EF4444">成本 $245.23B</text>
+      <!-- Col 3: Gross Profit & COGS Bars -->
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-gp"   x="586" y="98"  width="12" height="71" rx="4" fill="#10B981"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-cogs" x="586" y="252" width="12" height="75" rx="4" fill="#EF4444"/>
 
-        <text x="373" y="26" text-anchor="middle" fill="#16A34A">营业利润 $158.1B</text>
-        <text x="373" y="149" text-anchor="middle" fill="#EF4444">费用 $75.54B</text>
+      <!-- Col 4: Operating Income & OpEx Bars -->
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-op"  x="756" y="98"  width="12" height="48" rx="4" fill="#10B981"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-opx" x="756" y="218" width="12" height="23" rx="4" fill="#EF4444"/>
 
-        <text x="466" y="38" text-anchor="start" fill="#16A34A">归母净利 $132.2B</text>
-        <text x="466" y="49" text-anchor="start" font-size="8.2" fill="var(--fg-secondary)">净利率 27.6%</text>
-        <text x="466" y="81" text-anchor="start" font-size="8.5" fill="#F87171">税项 $25.89B</text>
-        <text x="466" y="118" text-anchor="start" font-size="8.5" fill="#D97706">销管 $29.77B</text>
-        <text x="466" y="152" text-anchor="start" font-size="8.5" fill="#EF4444">研发 $45.77B</text>
+      <!-- Col 5: Net Income, Tax, SG&A, R&D Bars -->
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-ni"  x="916" y="84"  width="12" height="40" rx="4" fill="#10B981"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-tax" x="916" y="166" width="12" height="8"  rx="3" fill="#EF4444"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-sga" x="916" y="218" width="12" height="9"  rx="3" fill="#F59E0B"/>
+      <rect class="mui-sk-bar ab-sk-node" data-sk-target="f-rd"  x="916" y="276" width="12" height="14" rx="4" fill="#EF4444"/>
+
+      <!-- Col 1 Labels -->
+      <g font-family="Plus Jakarta Sans, Inter, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="end">
+        <text class="mui-sk-lbl-blue" x="226" y="93"  font-size="14.5" font-weight="700">iPhone</text>
+        <text class="mui-sk-lbl-grn"  x="226" y="114" font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">$254.10B (▲21.24%)</text>
+
+        <text class="mui-sk-lbl-grn"  x="226" y="185" font-size="14"   font-weight="700">Services 服务</text>
+        <text class="mui-sk-lbl-grn"  x="226" y="205" font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">$123.30B (▲12.96%)</text>
+
+        <text class="mui-sk-lbl-sec"  x="226" y="245" font-size="12.5" font-weight="600">Mac $37.93B (▲12.52%)</text>
+        <text class="mui-sk-lbl-sec"  x="226" y="276" font-size="12.5" font-weight="600">可穿戴与家居 $35.58B (▼0.31%)</text>
+        <text class="mui-sk-lbl-sec"  x="226" y="305" font-size="12.5" font-weight="600">iPad $27.93B (▼0.34%)</text>
+      </g>
+
+      <!-- Col 2 Labels -->
+      <g font-family="Plus Jakarta Sans, Inter, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+        <text class="mui-sk-lbl-blue" x="418" y="102" font-size="14"   font-weight="700">营业收入 $478.83B</text>
+        <text class="mui-sk-lbl-grn"  x="418" y="286" font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲15.06%</text>
+      </g>
+
+      <!-- Col 3 Labels -->
+      <g font-family="Plus Jakarta Sans, Inter, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+        <text class="mui-sk-lbl-grn"  x="592" y="64"  font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲19.67%</text>
+        <text class="mui-sk-lbl-main" x="592" y="84"  font-size="14"   font-weight="700">毛利润 $233.60B</text>
+        <text class="mui-sk-lbl-red"  x="592" y="346" font-size="13.5" font-weight="700">营业成本 $245.23B</text>
+        <text class="mui-sk-lbl-mut"  x="592" y="364" font-size="12"   font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲10.98%</text>
+      </g>
+
+      <!-- Col 4 Labels -->
+      <g font-family="Plus Jakarta Sans, Inter, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+        <text class="mui-sk-lbl-grn"  x="762" y="64"  font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲18.80%</text>
+        <text class="mui-sk-lbl-main" x="762" y="84"  font-size="14"   font-weight="700">营业利润 $158.06B</text>
+        <text class="mui-sk-lbl-red"  x="762" y="264" font-size="13.5" font-weight="700">费用 $75.54B</text>
+        <text class="mui-sk-lbl-mut"  x="762" y="282" font-size="12"   font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲21.54%</text>
+      </g>
+
+      <!-- Col 5 Labels (Ample right padding inside viewBox=1200) -->
+      <g font-family="Plus Jakarta Sans, Inter, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="start">
+        <text class="mui-sk-lbl-main" x="940" y="99"  font-size="14.5" font-weight="700">归母净利润 $132.18B</text>
+        <text class="mui-sk-lbl-grn"  x="940" y="119" font-size="12.5" font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲18.00% · 净利率 27.6%</text>
+
+        <text class="mui-sk-lbl-red"  x="940" y="175" font-size="12.8" font-weight="600">所得税及其他 $25.89B (▲23.04%)</text>
+
+        <text class="mui-sk-lbl-amb"  x="940" y="227" font-size="12.8" font-weight="600">销管费用 $29.77B (▲7.87%)</text>
+
+        <text class="mui-sk-lbl-red"  x="940" y="280" font-size="13.5" font-weight="700">研发费用 $45.77B</text>
+        <text class="mui-sk-lbl-mut"  x="940" y="299" font-size="12"   font-weight="600" font-family="JetBrains Mono, IBM Plex Mono, monospace">▲32.46% (核心费用增量)</text>
       </g>
     </svg>`;
   }
@@ -14136,12 +15682,19 @@ function entityDetailHTML(c) {
   function renderAuditRowsHTML() {
     const f = AB_STATE.auditFilter;
     const rows = AUDIT_ROWS.filter(r => f === 'all' ? true : (f === 'A' ? r.g === 'A' : r.g !== 'A'));
-    return rows.map(r => `
-      <div class="ab-audit-row">
-        <span class="ab-audit-dim">${r.dim}</span>
-        <span class="ab-audit-metric" title="${r.m}">${r.m}</span>
-        <span class="ab-audit-val">${r.val}</span>
-        <span class="ab-grade-chip g-${r.g}">${r.g}</span>
+    return rows.map((r, i) => `
+      <div class="ab-audit-row ab-audit-row-v2">
+        <div class="ab-audit-grade-lead">
+          <span class="ab-grade-chip g-${r.g}">${r.g}</span>
+        </div>
+        <div class="ab-audit-body">
+          <div class="ab-audit-head-line">
+            <span class="ab-audit-idx">${String(i + 1).padStart(2, '0')}</span>
+            <span class="ab-audit-dim-v2">${r.dim}</span>
+          </div>
+          <p class="ab-audit-note-v2">${r.m}</p>
+        </div>
+        <span class="ab-audit-val-pill">${r.val}</span>
       </div>`).join('');
   }
 
@@ -14380,12 +15933,28 @@ function entityDetailHTML(c) {
           </div>
           <span class="ab-tag is-amber">总营收 $478.83B</span>
         </div>
-        <p class="ab-sub">悬停或点击任意流向高亮聚焦，实时查看对应收入来源、成本费用与利润率。</p>
-        <div class="ab-sankey-wrap" data-ab-role="sankey-wrap">
+        
+        <div class="ab-sankey-wrap mui-sk-paper" data-ab-role="sankey-wrap">
+          <div class="mui-sk-toolbar">
+            <div class="mui-sk-legend">
+              <span class="mui-sk-chip"><i class="mui-sk-dot" style="background:#3B82F6"></i>收入来源</span>
+              <span class="mui-sk-chip"><i class="mui-sk-dot" style="background:#10B981"></i>毛利 / 营业 / 归母净利润</span>
+              <span class="mui-sk-chip"><i class="mui-sk-dot" style="background:#EF4444"></i>成本、费用与税项</span>
+            </div>
+            <span class="mui-sk-kpis">
+              <span class="mui-sk-kpi-pill is-grn">毛利率 48.79%</span>
+              <span class="mui-sk-kpi-pill is-blue">营业率 33.01%</span>
+              <span class="mui-sk-kpi-pill is-amb">净利率 27.60%</span>
+            </span>
+          </div>
           ${buildSankeySVG()}
-          <div class="ab-sankey-focus">
-            <span data-ab-role="sankey-msg"><strong>当前焦点：</strong>研发费用 $45.77B (+32.5%) 与 Services $123.30B (+13.0%) 是影响 FY2026 盈利弹性的关键变量。</span>
-            <span class="ab-sankey-ratios">毛利率 48.79% · 营业率 33.01% · 净利率 27.60%</span>
+          <div class="ab-sankey-focus mui-sk-footer">
+            <span data-ab-role="sankey-msg"><strong>当前焦点：</strong>研发费用 $45.77B (+32.5%) 与 Services $123.30B (+13.0%) 是影响 FY2026 盈利弹性与利润率结构的关键变量。</span>
+            <span class="mui-sk-kpis">
+              <span class="mui-sk-kpi-pill is-grn">毛利率 48.79%</span>
+              <span class="mui-sk-kpi-pill is-blue">营业率 33.01%</span>
+              <span class="mui-sk-kpi-pill is-amb">净利率 27.60%</span>
+            </span>
           </div>
         </div>
       </section>
@@ -14413,8 +15982,8 @@ function entityDetailHTML(c) {
             <p class="ab-sub">盈利 (A)、服务 (A)、现金转化 (A)、资本配置 (A) 全面领先；仅地缘/反垄断敞口需持续监控 (C)。</p>
           </div>
         </div>
-        <div class="ab-audit-table" data-ab-role="audit-table">${renderAuditRowsHTML()}</div>
-        <div class="ab-radar-box">
+        <div class="ab-m5-split">
+          <div class="ab-radar-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
             <strong style="font-size:12px;">五维商业质量同行对比雷达</strong>
             <div style="display:flex;gap:8px;font-size:10px;color:var(--fg-secondary);">
@@ -14424,7 +15993,21 @@ function entityDetailHTML(c) {
             </div>
           </div>
           ${buildRadarSVG()}
-          <p class="ab-sub" style="margin-top:6px;"><strong>同行形态对比：</strong>Microsoft 凭云生态领跑毛利率 (68.8%) 与营业率 (45.6%)；Alphabet 受 $91.4B AI CapEx 影响 FCF 转化降至 55.4%；<strong>Apple (FY26)</strong> 在营收规模 ($478.8B)、FCF 转化 (102.9%) 与股东回报 ($102.1B) 三大维度全面占优。</p>
+          <table class="ab-peer-mini-table" aria-label="五维同行核心指标对照表">
+            <thead>
+              <tr><th>维度</th><th>Apple (FY26)</th><th>MSFT (FY25)</th><th>GOOG (FY25)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>营收规模</td><td class="is-aapl">$478.8B</td><td class="is-msft">云生态领跑</td><td class="is-goog">AI 高投入</td></tr>
+              <tr><td>综合毛利率</td><td class="is-aapl">48.79%</td><td class="is-msft">68.8%</td><td class="is-goog">—</td></tr>
+              <tr><td>营业利润率</td><td class="is-aapl">33.01%</td><td class="is-msft">45.6%</td><td class="is-goog">—</td></tr>
+              <tr><td>FCF 转化率</td><td class="is-aapl">102.9%</td><td class="is-msft">—</td><td class="is-goog">55.4%</td></tr>
+              <tr><td>股东回报</td><td class="is-aapl">$102.1B</td><td class="is-msft">稳健分红</td><td class="is-goog">回购加速</td></tr>
+            </tbody>
+          </table>
+          <p class="ab-sub ab-radar-foot-note"><strong>同行形态对比：</strong>Microsoft 凭云生态领跑毛利率 (68.8%) 与营业率 (45.6%)；Alphabet 受 $91.4B AI CapEx 影响 FCF 转化降至 55.4%；<strong>Apple (FY26)</strong> 在营收规模 ($478.8B)、FCF 转化 (102.9%) 与股东回报 ($102.1B) 三大维度全面占优。</p>
+        </div>
+          <div class="ab-audit-table" data-ab-role="audit-table">${renderAuditRowsHTML()}</div>
         </div>
       </section>
 
@@ -14722,9 +16305,7 @@ function chooseTopic(tid) {
 function selectEntity(id, opts = {}) {
   const c = byId.get(id);
   if (!c) return;
-  if (selected !== id) {
-    hoverRivalIdx = 0;
-  }
+
   query = '';
   execOnly = false;
   selected = id;
@@ -14736,9 +16317,9 @@ function selectEntity(id, opts = {}) {
     scene?.focusEntityGroups(entityGroups(c).map(g => g.id));
   }
   updateUI();
-  $('sidebar').scrollTop = 0;
+  if ($('sidebar')) $('sidebar').scrollTop = 0;
   if (window.innerWidth <= 980) {
-    $('sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('sidebar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
@@ -14894,7 +16475,7 @@ function openCompare() {
 /* =========================================================
    5. INITIALIZATION & EVENT BINDING
    ========================================================= */
-graph = new OrgGraph($('network-host'), {
+graph = window.__appleGraph = new OrgGraph($('network-host'), {
   entities: ENTITIES,
   relations: RELATIONS,
   onEntity: selectEntity,
@@ -14974,12 +16555,22 @@ document.addEventListener('click', e => {
 
   const l = e.target.closest('button[data-layout]');
   if (l) {
-    $('workspace').dataset.layout = l.dataset.layout;
+    const layout = l.dataset.layout;
+    $('workspace').dataset.layout = layout;
     document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
-    setTimeout(() => {
-      if (l.dataset.layout !== 'network') scene?.ensureInitialized();
-      scene?.resize();
-    }, 30);
+    if (layout === 'management') {
+      if (typeof window.__renderAppleManagementPanel === 'function') window.__renderAppleManagementPanel();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (layout === 'culture') {
+      if (typeof window.__mountAppleCulturePanel === 'function') window.__mountAppleCulturePanel();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      setTimeout(() => {
+        if (layout === 'facility') scene?.ensureInitialized();
+        scene?.resize();
+      }, 30);
+    }
+    requestAnimationFrame(updateMorphIndicator);
     return;
   }
 
@@ -15070,75 +16661,553 @@ document.addEventListener('keydown', (e) => {
 })();
 
 
-/* === 60FPS FIN REPORT DRAWER CONTROLLER === */
-(function initFinReportDrawer() {
-  const trigger = document.getElementById('fin-drawer-trigger');
-  const drawer = document.getElementById('fin-report-drawer');
-  const backdrop = document.getElementById('fin-drawer-backdrop');
-  const closeBtn = document.getElementById('fin-drawer-close');
-  const body = document.getElementById('fin-drawer-body');
-  if (!trigger || !drawer || !backdrop || !body) return;
+/* === APPLE STANDALONE CULTURE PANEL & MANAGEMENT GOVERNANCE VIEW === */
+(function initAppleStandalonePanels() {
+  let cultureMounted = false;
 
-  let mounted = false;
-  function ensureMounted() {
-    if (mounted) return;
-    if (typeof window.__renderAllBusinessDrawer === 'function') {
-      body.innerHTML = window.__renderAllBusinessDrawer();
-      if (typeof window.__bindAllBusinessDrawer === 'function') {
-        window.__bindAllBusinessDrawer(body);
-      }
-      mounted = true;
+  function redrawAbChart() {
+    if (typeof window.__drawAbTotalChart === 'function') {
+      window.__drawAbTotalChart();
+    } else {
+      window.dispatchEvent(new Event('resize'));
     }
   }
 
-  function openDrawer() {
-    ensureMounted();
-    backdrop.hidden = false;
-    requestAnimationFrame(() => {
-      backdrop.classList.add('is-open');
-      drawer.classList.add('is-open');
+  window.__mountAppleCulturePanel = function() {
+    const root = document.getElementById('culture-root');
+    if (!root) return;
+    if (!cultureMounted && typeof window.__renderAllBusinessDrawer === 'function') {
+      root.innerHTML = window.__renderAllBusinessDrawer();
+      if (typeof window.__bindAllBusinessDrawer === 'function') {
+        window.__bindAllBusinessDrawer(root);
+      }
+      cultureMounted = true;
+    }
+    setTimeout(redrawAbChart, 40);
+    setTimeout(redrawAbChart, 180);
+  };
+
+  // Re-draw charts when theme changes while on culture tab
+  if (typeof MutationObserver !== 'undefined') {
+    const tmo = new MutationObserver(() => {
+      const ws = document.getElementById('workspace');
+      if (ws && ws.dataset.layout === 'culture') {
+        requestAnimationFrame(redrawAbChart);
+      }
     });
-    drawer.setAttribute('aria-hidden', 'false');
-    trigger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    tmo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme'] });
   }
 
-  function closeDrawer() {
-    backdrop.classList.remove('is-open');
-    drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    trigger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-    setTimeout(() => {
-      if (!drawer.classList.contains('is-open')) backdrop.hidden = true;
-    }, 240);
+  const APPLE_EXECUTIVES = [
+    {
+      id: 'ternus', initials: 'JT', name: '约翰·特努斯 (John Ternus)',
+      role: '首席执行官 (CEO · 2026年9月1日接任)', badge: '2001年加入 · 25年', badgeTone: 'blue',
+      desc: '硬件工程出身，自 2001 年加入苹果，主导 Mac、iPad、iPhone 历代工业与结构工程演进。2026 年 9 月 1 日正式接替 Tim Cook 出任苹果 CEO，直管全产品路线图与 AI 硬件化落地。',
+      committees: ['单一损益表 (Single P&L)', '硬件与AI融合'], tags: ['FY26 营收 $478.8B', '接棒 Tim Cook'],
+      signal: '库克之后的首位纯工程背景 CEO，在保持极简产品矩阵的同时将 FY26 研发投入拉升 +32.5% 至 $45.8B。'
+    },
+    {
+      id: 'cook', initials: 'TC', name: '蒂姆·库克 (Tim Cook)',
+      role: '董事会执行主席 (Executive Chair)', badge: '15年 CEO 任期', badgeTone: 'green',
+      desc: '执掌苹果 15 年间将市值推升超 11 倍、打造全球最高效供应链与服务生态飞轮。2026 年 9 月转任执行主席，继续护航政商合规、战略伙伴关系与大中华/印度产线平衡。',
+      committees: ['董事会执行主席', '战略与合规护航'], tags: ['市值 $4.93T', '平稳权力交接'],
+      signal: '主动制度化退居执行主席，避免创始人/核心高管突然离任带来的战略断层。'
+    },
+    {
+      id: 'parekh', initials: 'KP', name: '凯文·帕雷克 (Kevan Parekh)',
+      role: '高级副总裁兼首席财务官 (SVP & CFO)', badge: '2025年初履新', badgeTone: 'green',
+      desc: '接替 Luca Maestri 执掌苹果全球财务、税务、投资者关系与资本配置。FY26 推动毛利率升至 48.8%、经营现金流达 $145.1B（+30%），同时偿债 $18.3B 并维持千亿级回购。',
+      committees: ['资本配置', '去杠杆与回购'], tags: ['$145.1B OCF', '毛利率 48.8%'],
+      signal: '延续极度自律的资产负债表管理，十年 FCF 净利转化率稳守 105.4%。'
+    },
+    {
+      id: 'srouji', initials: 'JS', name: '乔尼·斯鲁吉 (Johny Srouji)',
+      role: '首席硬件官 (Chief Hardware Officer)', badge: '自研芯片总帅', badgeTone: 'blue',
+      desc: 'Apple Silicon 体系缔造者，2026 年由 SVP 升任首席硬件官（CHO）。统领 A/M/S/W/C/N 全系自研芯片与底层硬件架构，构筑台积电 2nm 独占产能与能效比护城河。',
+      committees: ['Apple Silicon', '硬件平台架构'], tags: ['2nm 工艺领先', '硬件垂直整合'],
+      signal: '芯片与整机工程高度协同，将算力与功耗主权牢牢锁在苹果内部。'
+    },
+    {
+      id: 'khan', initials: 'SK', name: '萨比赫·汗 (Sabih Khan)',
+      role: '首席运营官 (COO)', badge: '全球供应链掌舵', badgeTone: 'blue',
+      desc: '库克长期得力干将，全面统筹全球供应链采购、制造基地迁移、物流交付与供应商 ESG 合规，支撑 iPhone 18、MacBook 等亿级出货量与极端关税波动下的弹性调度。',
+      committees: ['全球供应链', '制造与交付'], tags: ['大中华+印越协同', '极致周转纪律'],
+      signal: '在复杂地缘与存储涨价周期中稳住 48.8% 综合毛利率的核心幕后引擎。'
+    },
+    {
+      id: 'federighi', initials: 'CF', name: '克雷格·费德里吉 (Craig Federighi)',
+      role: '软件工程高级副总裁 (SVP, Software Engineering)', badge: '五大 OS 总负责人', badgeTone: 'blue',
+      desc: '统领 iOS、macOS、iPadOS、watchOS 与 visionOS 全平台软件工程及隐私安全体系，通过连续互通（Continuity）与统一开发框架锁死全球超 25 亿台活跃设备生态黏性。',
+      committees: ['操作系统工程', '端侧隐私架构'], tags: ['>25亿活跃设备', '跨端无缝协同'],
+      signal: '端侧优先与隐私保护准则形成区别于云端广告巨头的核心品牌信任。'
+    },
+    {
+      id: 'cue', initials: 'EC', name: '艾迪·库伊 (Eddy Cue)',
+      role: '服务与健康高级副总裁 (SVP, Services & Health)', badge: '76% 超高毛利', badgeTone: 'green',
+      desc: '掌管 App Store、iCloud+、Apple Pay、Apple Music、TV+ 及数字健康生态。FY26 服务业务营收达 $123.3B，毛利率约 76.0%–76.2%，是苹果利润中枢跃升的最大引擎。',
+      committees: ['Services 飞轮', '健康生态'], tags: ['$123.3B 营收', '76.0% GM'],
+      signal: '服务与健康合并统筹，加速从订阅变现向高频个人健康服务纵深拓展。'
+    },
+    {
+      id: 'joswiak', initials: 'GJ', name: '格雷格·乔斯维亚克 (Greg Joswiak)',
+      role: '全球营销高级副总裁 (SVP, Worldwide Marketing)', badge: '品牌叙事核心', badgeTone: 'blue',
+      desc: '负责苹果全球产品营销、定价策略、发布会叙事与品牌调性维护，精准掌控 iPhone、Mac、iPad 与穿戴产品的代际卡位与高端溢价能力。',
+      committees: ['产品定位与定价', '全球品牌传播'], tags: ['高端心智壁垒', '全线 ASP 提升'],
+      signal: '在全行业换机周期拉长背景下，凭借 Pro/Ultra 层级锚定持续推高单机价值量。'
+    },
+    {
+      id: 'obrien', initials: 'DO', name: '迪尔德丽·奥布莱恩 (Deirdre O\'Brien)',
+      role: '零售与人力高级副总裁 (SVP, Retail + People)', badge: '16.7万员工组织', badgeTone: 'blue',
+      desc: '同时执掌全球 530+ 家 Apple Store 直营零售网络与 16.7 万名员工的组织人才体系，保持科技巨头中极罕见的人效密度（人均创收 $2.87M、人均净利 $791.5K）。',
+      committees: ['全球直营零售', '组织与人才'], tags: ['530+ 旗舰店', '$2.87M 人均创收'],
+      signal: '零售与人力合一，确保全球一线门店体验与总部工程文化高度同频。'
+    },
+    {
+      id: 'newstead', initials: 'JN', name: '詹妮弗·纽斯泰德 (Jennifer Newstead)',
+      role: '高级副总裁兼总法律顾问 (SVP & General Counsel · 2026.3.1)', badge: '反垄断与合规', badgeTone: 'amber',
+      desc: '2026 年 3 月 1 日履新苹果总法律顾问，执掌全球法务、政府事务、欧盟 DMA/美国 DOJ 反垄断应对及 AI 数据合规护栏。',
+      committees: ['法务与监管', '反垄断抗辩'], tags: ['2026.3 履新', 'DMA / DOJ 应对'],
+      signal: '面对全球应用商店开放监管收紧，引入资深法务主帅加固长期制度防线。'
+    },
+    {
+      id: 'rockwell', initials: 'MR', name: '迈克·洛克威尔 (Mike Rockwell)',
+      role: 'Siri 工程与视觉产品副总裁 (VP, Siri Eng & Vision Products)', badge: 'AI 与空间计算', badgeTone: 'amber',
+      desc: 'Vision Pro 空间计算系统缔造者，2026 年兼任 Siri 工程负责人，直接攻坚新一代 Apple Intelligence 基础体验重构与端云协同交互。',
+      committees: ['Apple Intelligence', '空间计算'], tags: ['Siri 重构攻坚', 'VisionOS 生态'],
+      signal: '将高执行力硬件产品负责人委以 Siri 重任，直击苹果短期最受关注的 AI 节奏短板。'
+    }
+  ];
+
+  const APPLE_BOARD = [
+    {
+      id: 'levinson', initials: 'AL', name: '亚瑟·莱文森 (Arthur Levinson)',
+      role: '首席独立董事 (Lead Independent Director)', badge: '15年董事会掌舵', badgeTone: 'green',
+      desc: '曾任非执行董事长长达 15 年，于 2026 年 9 月随治理架构升级转任首席独立董事，全程主导苹果 CEO 继任规划、高管绩效审计与董事会独立监督。',
+      committees: ['首席独立董事', 'CEO 继任治理'], tags: ['2026.9 制度升级', '独立监督核心'],
+      signal: '配合 Tim Cook 转任执行主席，设立首席独立董事以维系董事会制衡透明。'
+    },
+    {
+      id: 'maestri', initials: 'LM', name: '卢卡·梅斯特里 (Luca Maestri)',
+      role: '企业服务副总裁 (VP, Corporate Services · 前任 CFO)', badge: '资本纪律奠基者', badgeTone: 'green',
+      desc: '担任苹果 CFO 十年间奠定了“净现金中性”、激进股票回购缩股（10年缩减 31.3% 股本）与稳健股息增长的教科书级资本配置框架，现统筹企业服务与不动产设施。',
+      committees: ['企业服务设施', '历史资本框架'], tags: ['10年回购 $769.9B', '股本缩减 31.3%'],
+      signal: '老 CFO 留任过渡与内部传承，保证苹果财务纪律不因管理层换代而松动。'
+    }
+  ];
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  const progFill = document.getElementById('fin-drawer-progress-fill');
-  let progRaf = 0;
-  if (progFill) {
-    body.addEventListener('scroll', () => {
-      if (progRaf) return;
-      progRaf = requestAnimationFrame(() => {
-        progRaf = 0;
-        const max = body.scrollHeight - body.clientHeight;
-        const pct = max > 0 ? Math.min(100, Math.max(0, (body.scrollTop / max) * 100)) : 0;
-        progFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
-      });
-    }, { passive: true });
-  }
+  window.__renderAppleManagementPanel = function() {
+    const root = document.getElementById('mgmt-root');
+    if (!root) return;
 
-  trigger.addEventListener('click', () => {
-    if (drawer.classList.contains('is-open')) closeDrawer();
-    else openDrawer();
+    const toneToChip = tone => {
+      if (tone === 'green') return 'mc-chip-success';
+      if (tone === 'amber') return 'mc-chip-warning';
+      if (tone === 'red') return 'mc-chip-error';
+      return 'mc-chip-primary';
+    };
+
+    const renderPersonCard = (person, isExec) => {
+      const m = person.name.match(/^([^()]+?)\s*\(([^)]+)\)$/);
+      const mainName = m ? m[1].trim() : person.name;
+      const enName = m ? m[2].trim() : '';
+      return `
+        <article class="mc-matrix-card" tabindex="0">
+          <div class="mc-matrix-head">
+            <div class="mc-person-id">
+              <span class="mc-avatar-icon ${isExec ? 'is-exec' : 'is-board'} mc-mono">${esc(person.initials)}</span>
+              <div class="mc-person-titles">
+                <div class="mc-person-name-row">
+                  <span class="mc-matrix-title">${esc(mainName)}</span>
+                  ${enName ? `<span class="mc-person-en">${esc(enName)}</span>` : ''}
+                </div>
+                <div class="mc-person-role">${esc(person.role)}</div>
+              </div>
+            </div>
+            <span class="mc-chip ${toneToChip(person.badgeTone)} mc-mono">${esc(person.badge)}</span>
+          </div>
+          <p class="mc-matrix-body">${esc(person.desc)}</p>
+          <div class="mc-tag-row">
+            ${(person.committees || []).map(c => `<span class="mc-chip mc-chip-primary">${esc(c)}</span>`).join('')}
+            ${(person.tags || []).map(t => `<span class="mc-chip">${esc(t)}</span>`).join('')}
+          </div>
+          ${person.signal ? `
+            <div class="mc-signal-strip">
+              <strong>治理信号：</strong>${esc(person.signal)}
+            </div>
+          ` : ''}
+        </article>`;
+    };
+
+    root.innerHTML = `
+      <div class="mc-stack">
+        <!-- 00 执行摘要与核心指标 (1:1 Nintendo / Apple Culture Hero Blueprint Card) -->
+        <section class="mc-paper mc-hero-card mc-section">
+          <div class="mc-status-strip">
+            <span class="mc-chip mc-chip-primary">组织治理定评：全球科技史独有的“单一损益表 (Single P&amp;L) + 纯职能型高管矩阵”范式</span>
+            <span class="mc-chip">研究基准：FY2026 10-K 与 2026年9月1日 CEO 交接公告</span>
+            <span class="mc-chip mc-chip-success mc-mono">10年 FCF 转化 105.4%</span>
+          </div>
+
+          <div class="mc-hero-overline mc-mono">
+            <span>CORE THESIS · 单一损益表职能制 × 2026 制度化接棒 × 极简人效与千亿回购纪律</span>
+          </div>
+
+          <h1 class="mc-hero-h1">
+            苹果 (Apple) 管理人员与公司治理深度分析：<span class="mc-gradient-accent">单一损益表、2026 工程派接棒与极致资本回报纪律</span>
+          </h1>
+
+          <p class="mc-lead-prose">
+            基于苹果 <strong>FY2026 10-K 年报</strong>及 <strong>2026 年 9 月 1 日历史性权力交接公告</strong>构建。不同于多数科技巨头的事业部制（BU）割据，苹果坚持由 <strong>单一损益表 (Single P&amp;L)</strong> 驱动的纯职能型组织：硬件、芯片、软件、营销、服务与零售高管围绕同一用户体验协作。执掌 15 年的 Tim Cook 平稳转任执行主席，工程老将 John Ternus 正式出任 CEO，在 FY26 营收达 <strong>$478.83B</strong> 的同时保持 <strong>167,000 人</strong>极简规模与十年 <strong>$769.9B</strong> 回购纪律。
+          </p>
+
+          <!-- 3 Core Thesis Feature Cards -->
+          <div class="mc-grid-3" style="margin-bottom: 18px;">
+            <div class="mc-feature-card">
+              <div class="mc-avatar-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <h3>单一损益表职能型架构</h3>
+              <p>拒绝事业部 CEO 墙垣，唯一汇总损益归于 CEO 与 CFO 办公室，让硬件、自研芯片、五大 OS 与服务生态为同一体验协同。</p>
+            </div>
+
+            <div class="mc-feature-card">
+              <div class="mc-avatar-icon is-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h3>2026 制度化内部工程派接棒</h3>
+              <p>Tim Cook 转任执行主席、Arthur Levinson 转任首席独立董事，25 年硬件工程老将 John Ternus 出任 CEO，实现零战略震荡过渡。</p>
+            </div>
+
+            <div class="mc-feature-card">
+              <div class="mc-avatar-icon is-warning">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>极致人效与千亿回购纪律</h3>
+              <p>仅 16.7 万名员工撬动 $478.8B 营收（人均创收 $2.87M），十年累计自由现金流 $895.8B，持续缩股 31.3% 驱动 EPS 复利。</p>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="mc-grid-4">
+            <div class="mc-paper mc-card-interactive mc-kpi-card">
+              <div class="mc-kpi-top">
+                <span class="mc-kpi-label">FY26 总营收规模</span>
+                <span class="mc-chip mc-chip-primary mc-mono">+15.1% YoY</span>
+              </div>
+              <div class="mc-kpi-value mc-mono">$478.83B</div>
+              <p class="mc-kpi-desc">大中华区强势反弹至 $82.4B (+28%) · 服务业务营收 $123.3B (76.0% 毛利)。</p>
+            </div>
+
+            <div class="mc-paper mc-card-interactive mc-kpi-card">
+              <div class="mc-kpi-top">
+                <span class="mc-kpi-label">营业利润与盈利能力</span>
+                <span class="mc-chip mc-chip-success mc-mono">33.0% OPM</span>
+              </div>
+              <div class="mc-kpi-value mc-mono">$158.06B</div>
+              <p class="mc-kpi-desc">FY26 综合毛利率达 48.8% · 净利润 $132.18B · 经营现金流 $145.1B (+30%)。</p>
+            </div>
+
+            <div class="mc-paper mc-card-interactive mc-kpi-card">
+              <div class="mc-kpi-top">
+                <span class="mc-kpi-label">全球组织人效密度</span>
+                <span class="mc-chip mc-chip-warning mc-mono">167,000 人</span>
+              </div>
+              <div class="mc-kpi-value mc-mono">$2.87M/人</div>
+              <p class="mc-kpi-desc">人均创收 $2.87M、人均净利 $791.5K，保持极度克制的扩招与极简产品线纪律。</p>
+            </div>
+
+            <div class="mc-paper mc-card-interactive mc-kpi-card">
+              <div class="mc-kpi-top">
+                <span class="mc-kpi-label">十年股东回报总额</span>
+                <span class="mc-chip mc-chip-violet mc-mono">缩股 -31.3%</span>
+              </div>
+              <div class="mc-kpi-value mc-mono">$915.3B</div>
+              <p class="mc-kpi-desc">累计回购 $769.87B + 分红 $145.39B，超过十年累计 FCF ($895.77B) 的 100%。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01 核心执行高管团队与 Single P&L 蓝图 -->
+        <section class="mc-paper mc-section">
+          <div class="mc-sec-header">
+            <div>
+              <div class="mc-sec-eyebrow mc-mono">CHAPTER 01 · EXECUTIVE LEADERSHIP TEAM &amp; SINGLE P&amp;L ARCHITECTURE</div>
+              <h2 class="mc-sec-h2">一、核心执行高管团队与单一损益表权责矩阵</h2>
+              <p class="mc-sec-sub">覆盖 2026 年 9 月交接后的 CEO、执行主席、CFO、CHO、COO、软件/服务/营销/零售/法务及 Siri 核心负责人</p>
+            </div>
+            <span class="mc-chip mc-chip-primary mc-mono">11 位核心高管 · 纯职能型协同</span>
+          </div>
+
+          <!-- Architectural Blueprint Diagram (1:1 Nintendo / Apple Culture Blueprint) -->
+          <div class="mc-arch-blueprint">
+            <div class="mc-arch-hub">
+              <div class="mc-arch-hub-title">Apple Inc. 单一损益表与高管中枢（Cupertino Apple Park · Single P&amp;L · 纯职能型协作）</div>
+              <div class="mc-arch-hub-sub">2026 历史性交棒后铁四角：John Ternus (CEO) × Tim Cook (执行主席) × Kevan Parekh (CFO) × Johny Srouji (CHO)</div>
+            </div>
+            <div class="mc-arch-nodes">
+              <div class="mc-arch-node">
+                <div class="mc-arch-node-tag mc-mono">HARDWARE &amp; SILICON</div>
+                <div class="mc-arch-node-name">硬件与自研芯片</div>
+                <div class="mc-arch-node-desc">John Ternus（CEO）与 Johny Srouji（CHO）垂直整合 A/M/S/C/N 芯片与整机工业工程。</div>
+              </div>
+              <div class="mc-arch-node">
+                <div class="mc-arch-node-tag mc-mono">OS &amp; AI PLATFORM</div>
+                <div class="mc-arch-node-name">操作系统与 AI 平台</div>
+                <div class="mc-arch-node-desc">Craig Federighi 与 Mike Rockwell 统筹五大 OS、端侧隐私架构与新一代 Siri 攻坚。</div>
+              </div>
+              <div class="mc-arch-node">
+                <div class="mc-arch-node-tag mc-mono">SERVICES &amp; HEALTH</div>
+                <div class="mc-arch-node-name">服务飞轮与健康</div>
+                <div class="mc-arch-node-desc">Eddy Cue 执掌 $123.3B 高毛利服务（76.0% GM），承接超 25 亿活跃设备订阅留存。</div>
+              </div>
+              <div class="mc-arch-node">
+                <div class="mc-arch-node-tag mc-mono">OPS, RETAIL &amp; CAPITAL</div>
+                <div class="mc-arch-node-name">全球运营与资本纪律</div>
+                <div class="mc-arch-node-desc">Sabih Khan（COO）、Kevan Parekh（CFO）、Deirdre O'Brien（零售与人力）稳固执行底盘。</div>
+              </div>
+            </div>
+            <div class="mc-arch-platform-bar">
+              <div class="mc-arch-platform">
+                <strong>研发强度跃升 × 极简产品线（FY26 研发 $45.77B，同比 +32.5%）</strong>
+                <span>CapEx 仅占营收 1.89%（$9.04B），以轻资产研发杠杆锁定台积电 2nm 独占产能与高毛利生态。</span>
+              </div>
+              <div class="mc-arch-platform">
+                <strong>法务与 AI 合规双重加固（2026.3 新任总法律顾问 · Mike Rockwell 兼管 Siri）</strong>
+                <span>引入 Jennifer Newstead 应对全球 DMA/DOJ 反垄断压力，同时由硬件干将直抓 AI 体验落地。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-grid-3">
+            ${APPLE_EXECUTIVES.map(p => renderPersonCard(p, true)).join('')}
+          </div>
+        </section>
+
+        <!-- 02 董事会独立监督与历史资本框架 -->
+        <section class="mc-paper mc-section">
+          <div class="mc-sec-header">
+            <div>
+              <div class="mc-sec-eyebrow mc-mono">CHAPTER 02 · BOARD OVERSIGHT &amp; CAPITAL GOVERNANCE ANCHORS</div>
+              <h2 class="mc-sec-h2">二、董事会独立制衡与资本配置基石</h2>
+              <p class="mc-sec-sub">首席独立董事制衡执行主席架构，叠加前 CFO 留任保障十年资本纪律无缝延续</p>
+            </div>
+            <span class="mc-chip mc-chip-success mc-mono">2 位核心治理压舱石 · 制度化衔接</span>
+          </div>
+
+          <div class="mc-grid-2">
+            ${APPLE_BOARD.map(p => renderPersonCard(p, false)).join('')}
+          </div>
+        </section>
+
+        <!-- 03 治理特色、关键指标对照表与正反双视角评估 -->
+        <section class="mc-paper mc-section">
+          <div class="mc-sec-header">
+            <div>
+              <div class="mc-sec-eyebrow mc-mono">CHAPTER 03 · GOVERNANCE BENCHMARKING &amp; SHAREHOLDER RETURNS (FY2026)</div>
+              <h2 class="mc-sec-h2">三、苹果治理特色与股东回报机制评估（FY2026）</h2>
+              <p class="mc-sec-sub">对比传统科技巨头事业部制的独特“单一损益表 + 净现金中性回购”范式与潜在风险权衡</p>
+            </div>
+            <span class="mc-chip mc-chip-warning mc-mono">市值 $4.93T · 10年 FCF $895.8B</span>
+          </div>
+
+          <div class="mc-table-wrap" style="margin-bottom: 20px;">
+            <table class="mc-table" aria-label="苹果关键治理指标与 2026 人事变迁一览">
+              <thead>
+                <tr>
+                  <th>治理维度</th>
+                  <th>苹果现行机制 (FY2026)</th>
+                  <th>对股东的实际意义</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="mc-benchmark-row">
+                  <td><strong>组织损益机制</strong></td>
+                  <td class="mc-mono" style="color:var(--mc-primary-lighter);font-weight:700;">单一损益表 (Single P&amp;L) · 纯职能型分工</td>
+                  <td>杜绝事业部之间争夺资源与局部 KPI 博弈，确保硬件/芯片/OS/服务利润率协同最大化。</td>
+                </tr>
+                <tr>
+                  <td><strong>CEO 继任与制衡</strong></td>
+                  <td class="mc-mono">2026.9.1 Tim Cook → 执行主席 · John Ternus → CEO</td>
+                  <td>25 年内部工程老将平稳接棒，配合 Arthur Levinson 首席独立董事形成双层治理制衡。</td>
+                </tr>
+                <tr>
+                  <td><strong>资本回报纪律</strong></td>
+                  <td class="mc-mono" style="color:var(--mc-success-text);font-weight:700;">净现金中性 + 10年回购 $769.87B / 分红 $145.39B</td>
+                  <td>十年累计缩减稀释股本 31.3%，EPS 增速长期跑赢净利润增速（FY26 EPS +20.4%）。</td>
+                </tr>
+                <tr>
+                  <td><strong>人效与成本管控</strong></td>
+                  <td class="mc-mono">167,000 人支撑 $478.83B 营收（$2.87M/人）</td>
+                  <td>克制扩张与极简产品矩阵带来极高营业杠杆，FY26 营业利润率跃升至 33.01%。</td>
+                </tr>
+                <tr>
+                  <td><strong>监管与 AI 转型</strong></td>
+                  <td>2026.3 新任总法律顾问 + Mike Rockwell 攻坚 Siri</td>
+                  <td>应对欧盟 DMA 与美国 DOJ 反垄断压力，直击市场最关心的生成式 AI 体验追赶节奏。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Positive vs Critical Lens Dual Alert Cards (1:1 Nintendo / Apple Section 04) -->
+          <div class="mc-grid-2">
+            <div class="mc-alert mc-alert-success" style="flex-direction:column; gap:10px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="mc-chip mc-chip-success mc-mono">ENDURING MOAT</span>
+                <strong>核心管理优势与文化壁垒（Strengths）</strong>
+              </div>
+              <div class="mc-alert-list">
+                <p><strong>1. 单一损益表极强协同力：</strong>硬件、自研芯片、OS 与服务团队共享同一利润池，成就 48.8% 综合毛利率与 76.0% 服务毛利率的罕见组合。</p>
+                <p><strong>2. 制度化内部继任范式：</strong>Tim Cook、Kevan Parekh 与 John Ternus 均由内部长期培养接棒，无空降高管文化冲突与战略断层。</p>
+                <p><strong>3. 教科书级自由现金流与缩股复利：</strong>十年 FCF 净利转化率 105.4%，通过回购持续缩减股本 31.3%，股东长期复合回报极为扎实。</p>
+                <p><strong>4. 全球顶级组织人效：</strong>16.7 万名员工创造 $132.2B 净利润，人均净利高达 $791.5K，展现无与伦比的经营效率。</p>
+              </div>
+            </div>
+
+            <div class="mc-alert mc-alert-warning" style="flex-direction:column; gap:10px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="mc-chip mc-chip-warning mc-mono">CRITICAL LENS</span>
+                <strong>关键审视清单与潜在风险（Watchlist）</strong>
+              </div>
+              <div class="mc-alert-list">
+                <p><strong>1. Siri 与 AI 生态兑现节奏：</strong>FY26 研发大增 +32.5% 至 $45.8B，Mike Rockwell 接手 Siri 后能否在 FY27 带动实质性换机周期仍待验证。</p>
+                <p><strong>2. 反垄断监管长期侵蚀风险：</strong>欧盟 DMA 与美国 DOJ 持续施压应用商店抽成与默认搜索合作，可能边际压制 $123.3B 服务板块毛利。</p>
+                <p><strong>3. 大中华区与供应链地缘敞口：</strong>大中华区占比 17.2%（$82.4B），关税波动与印越产能爬坡良率对硬件利润率构成外部扰动。</p>
+                <p><strong>4. 后库克时代新形态产品突破：</strong>Vision Pro 等空间计算与可折叠新形态能否接棒 iPhone 成为下一代百亿美元级增长极，考验 John Ternus 的产品定义魄力。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  };
+})();
+
+
+
+(function initBidirectionalHoverSync() {
+  const clearAll = () => {
+    document.querySelectorAll('.is-hover-sync').forEach(el => el.classList.remove('is-hover-sync'));
+  };
+  document.addEventListener('pointerover', e => {
+    const ws = document.getElementById('workspace');
+    if (!ws || ws.dataset.layout !== 'linked') return;
+    const leftPart = e.target.closest('#stage [data-td-part]');
+    if (leftPart) {
+      const idx = Number(leftPart.dataset.tdPart);
+      clearAll();
+      document.querySelectorAll('#stage [data-td-part="' + idx + '"]').forEach(el => el.classList.add('is-hover-sync'));
+      if (window.__appleGraph && window.__appleGraph.colPart) {
+        const rightCard = window.__appleGraph.colPart.querySelector('[data-mf-part="' + idx + '"]');
+        if (rightCard) rightCard.classList.add('is-hover-sync');
+        if (window.__appleGraph.hoverType !== 'part' || window.__appleGraph.hoverKey !== idx) {
+          window.__appleGraph.hoverType = 'part';
+          window.__appleGraph.hoverKey = idx;
+          if (typeof window.__appleGraph.drawLines === 'function') window.__appleGraph.drawLines();
+        }
+      }
+      return;
+    }
+    const rightPart = e.target.closest('#network-panel [data-mf-part]');
+    if (rightPart) {
+      const idx = Number(rightPart.dataset.mfPart);
+      clearAll();
+      rightPart.classList.add('is-hover-sync');
+      document.querySelectorAll('#stage [data-td-part="' + idx + '"]').forEach(el => el.classList.add('is-hover-sync'));
+    }
   });
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-  backdrop.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  document.addEventListener('pointerout', e => {
+    const leaving = e.target.closest && e.target.closest('#stage [data-td-part], #network-panel [data-mf-part]');
+    if (!leaving) return;
+    const rel = e.relatedTarget;
+    if (rel && rel.closest && rel.closest('#stage [data-td-part], #network-panel [data-mf-part]')) return;
+    clearAll();
+    if (window.__appleGraph && window.__appleGraph.hoverType === 'part') {
+      window.__appleGraph.hoverType = null;
+      window.__appleGraph.hoverKey = null;
+      if (typeof window.__appleGraph.drawLines === 'function') window.__appleGraph.drawLines();
+    }
   });
 })();
-/* === END 60FPS FIN REPORT DRAWER CONTROLLER === */
+
+
+(function initSankeyFloatingTooltip() {
+  let tip = null;
+  function ensureTip() {
+    if (tip) return tip;
+    tip = document.createElement('div');
+    tip.className = 'mui-sk-floating-tip';
+    tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+    return tip;
+  }
+  function positionTip(e) {
+    if (!tip) return;
+    const pad = 16;
+    const w = tip.offsetWidth || 280;
+    const h = tip.offsetHeight || 72;
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    if (x + w + 12 > window.innerWidth) x = e.clientX - w - pad;
+    if (y + h + 12 > window.innerHeight) y = e.clientY - h - pad;
+    if (x < 8) x = 8;
+    if (y < 8) y = 8;
+    tip.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+  }
+  function showForEl(el, e) {
+    const wrap = el.closest('[data-ab-role="sankey-wrap"]');
+    if (!wrap) return;
+    let label = el.getAttribute('data-sk-label');
+    let color = el.getAttribute('fill') || '#0073E6';
+    if (!label && el.hasAttribute('data-sk-target')) {
+      const targetId = el.getAttribute('data-sk-target');
+      const targetPath = wrap.querySelector('[data-sk-id="' + targetId + '"]');
+      if (targetPath) {
+        label = targetPath.getAttribute('data-sk-label');
+        color = targetPath.getAttribute('fill') || color;
+      }
+    }
+    if (!label) return;
+    const t = ensureTip();
+    const safeLabel = label.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    t.innerHTML =
+      '<div class="mui-sk-tip-row">' +
+        '<i class="mui-sk-tip-dot" style="background:' + color + '"></i>' +
+        '<div><span class="mui-sk-tip-title">当前聚焦：</span>' + safeLabel + '</div>' +
+      '</div>' +
+      '<div class="mui-sk-tip-kpis">' +
+        '<span class="is-grn">毛利率 48.79%</span>' +
+        '<span class="is-blue">营业率 33.01%</span>' +
+        '<span class="is-amb">净利率 27.60%</span>' +
+      '</div>';
+    positionTip(e);
+    t.classList.add('is-visible');
+  }
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest && e.target.closest('.mui-sk-ribbon, .mui-sk-bar');
+    if (el) showForEl(el, e);
+  });
+  document.addEventListener('pointermove', e => {
+    if (!tip || !tip.classList.contains('is-visible')) return;
+    const el = e.target.closest && e.target.closest('.mui-sk-ribbon, .mui-sk-bar');
+    if (!el) {
+      tip.classList.remove('is-visible');
+      return;
+    }
+    positionTip(e);
+  });
+  document.addEventListener('pointerout', e => {
+    const leaving = e.target.closest && e.target.closest('.mui-sk-ribbon, .mui-sk-bar');
+    if (!leaving) return;
+    const rel = e.relatedTarget;
+    if (rel && rel.closest && rel.closest('.mui-sk-ribbon, .mui-sk-bar')) return;
+    if (tip) tip.classList.remove('is-visible');
+  });
+})();
 
 </script>
 
@@ -16560,20 +18629,20 @@ document.addEventListener('keydown', (e) => {
       }
       return;
     }
-    if (e.target.closest && e.target.closest('#fin-drawer-trigger')) {
+    if (e.target.closest && e.target.closest('button[data-layout="culture"]')) {
       setTimeout(mountIfPresent, 60);
-      setTimeout(drawAbTotalChart, 280);
+      setTimeout(drawAbTotalChart, 220);
     }
   });
 
-  var drawerEl = document.getElementById('fin-report-drawer');
+  var drawerEl = document.getElementById('culture-root');
   if (drawerEl && typeof MutationObserver !== 'undefined') {
     var dmo = new MutationObserver(function() {
       var c = document.getElementById('abTotalChartCanvas');
       if (c && c.dataset.abTotalBound !== '1') {
         st.hoverIdx = -1;
         mountIfPresent();
-      } else if (c && drawerEl.classList.contains('is-open')) {
+      } else if (c && document.getElementById('workspace')?.dataset.layout === 'culture') {
         requestAnimationFrame(drawAbTotalChart);
       }
     });
@@ -16582,7 +18651,7 @@ document.addEventListener('keydown', (e) => {
 
   if (typeof MutationObserver !== 'undefined') {
     var tmo = new MutationObserver(function() {
-      if (document.getElementById('abTotalChartCanvas')) drawAbTotalChart();
+      window.__drawAbTotalChart = drawAbTotalChart; if (document.getElementById('abTotalChartCanvas')) drawAbTotalChart();
     });
     tmo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme'] });
   }
@@ -16596,6 +18665,428 @@ document.addEventListener('keydown', (e) => {
   });
 
   mountIfPresent();
+})();
+</script>
+
+
+<script>
+/* === APPLE ATLAS FULL 4-TAB REVERSIBLE ZH / EN SWITCHER === */
+(function initAppleI18n() {
+  const EXACT_MAP = {
+    // Header & Navigation
+    '苹果': 'Apple',
+    '自研芯片': 'Apple Silicon',
+    '服务端与云': 'Services & Cloud',
+    '零售门店': 'Retail Stores',
+    '← 返回全业务总览': '← Back to Matrix',
+    '⛶ 沉浸全屏': '⛶ Fullscreen',
+    '✕ 退出沉浸全屏': '✕ Exit Fullscreen',
+    '← 返回业务视图': '← Back to Business',
+    '视图A: 近十月': 'View A: 10M',
+    '视图B: 近十年': 'View B: 10Y',
+    '视图A: 近十季': 'View A: 10Q',
+    '销售额 ($B)': 'Revenue ($B)',
+    '净利润率 (%)': 'Net Margin (%)',
+    '销售额增长率 (%)': 'Rev Growth (%)',
+    '毛利率 (%)': 'Gross Margin (%)',
+    '营业利润率 (%)': 'Op Margin (%)',
+    '正式发布 · RELEASE & BOM': 'RELEASE & BOM',
+    '硬件架构 · ARCHITECTURE': 'ARCHITECTURE',
+    '供应商深度分析': 'Supplier Deep Dive',
+    '核心供应商': 'Core Suppliers',
+    '家': ' Suppliers',
+    '业务': 'Business',
+    '联动': 'Graph',
+    '高管': 'Execs',
+    '财报': 'Financials',
+    // Business tab filters & headers
+    '全部业务': 'All',
+    '6 大硬件拆解': '6 Hardware',
+    '芯片·AI·服务': 'Silicon·AI·Svc',
+    '返回总览': 'Back to Matrix',
+    '全部供应商': 'All Suppliers',
+    '当前部件': 'Selected Part',
+    // Linked Graph tabs & filters
+    '全部': 'All',
+    '大陆': 'CN',
+    '台湾': 'TW',
+    '美国': 'US',
+    '韩国': 'KR',
+    '日本': 'JP',
+    '印/越': 'IN/VN',
+    '欧洲': 'EU',
+    '重置高亮': 'Reset',
+    '共供': 'Shared',
+    '无匹配零件': 'No matching parts',
+    '无匹配供应商': 'No matching suppliers',
+    // Financials M4 Sankey
+    '收入细分与利润流向拆解（FY2026 全年）': 'FY2026 Income Breakdown & Profit Flow',
+    '收入来源': 'Revenue Sources',
+    '毛利 / 营业 / 归母净利润': 'Gross / Op / Net Income',
+    '成本、费用与税项': 'Costs, OpEx & Tax',
+    'Services 服务': 'Services',
+    '可穿戴与家居': 'Wearables & Home',
+    // Financials M5 Radar & Audit
+    '五维商业质量雷达与十年基本面评级': '5D Business Quality Radar & 10-Year Audit',
+    '五维商业质量同行对比雷达': '5D Peer Quality Radar',
+    '全部 9 项': 'All 9',
+    '仅看 A 级': 'Grade A',
+    'B/C 风险': 'B/C Watch',
+    '十年基本面综合评级 · FY26 基准': '10-Year Composite Grade · FY26 Base',
+    '▲ 较 FY17 跨越式抬升': '▲ Major Upgrade vs. FY17',
+    '营收规模': 'Revenue',
+    '综合毛利率': 'Gross Margin',
+    '营业利润率': 'Op. Margin',
+    'FCF 转化': 'FCF Conv.',
+    'FCF 转化率': 'FCF Conv.',
+    '股东回报': 'Shareholder Return',
+    '维度': 'Metric',
+    '稳健分红': 'Steady Div',
+    '回购加速': 'Buybacks+',
+    '云生态领跑': 'Cloud Lead',
+    'AI 高投入': 'Heavy AI CapEx',
+    '盈利能力': 'Profitability',
+    '生态质量': 'Ecosystem Quality',
+    '现金质量': 'Cash Quality',
+    '资本纪律': 'Capital Discipline',
+    '研发投入': 'R&D Intensity',
+    '区域敞口': 'Regional Exposure',
+    '监管与税负': 'Regulation & Tax',
+    'FY26 综合毛利率': 'FY26 Consolidated Gross Margin',
+    'FY26 营业利润率': 'FY26 Operating Margin',
+    '服务业务收入 & 毛利率': 'Services Revenue & Gross Margin',
+    '十年 FCF / 净利转化': '10Y FCF / Net Income Conversion',
+    'FY26 CapEx / 营收占比': 'FY26 CapEx / Revenue Ratio',
+    '十年稀释股本缩减幅度': '10Y Diluted Share Reduction',
+    'Q4 FY26 研发费用率': 'Q4 FY26 R&D / Revenue Ratio',
+    'FY26 大中华区营收占比': 'FY26 Greater China Revenue Share',
+    '反垄断抽成 / 关税敞口': 'Antitrust / Tariff Exposure',
+    '欧盟税案 & 关税波动': 'EU Tax & Tariff Volatility',
+    // Buffett Checklist
+    '沃伦·巴菲特 24 条投资核查清单': 'Warren Buffett 24-Point Investment Checklist',
+    '全部 24 条': 'All 24',
+    '未勾选': 'Unchecked',
+    '商业模式 (1–9)': 'Model (1–9)',
+    '管理层 (10–18)': 'Mgmt (10–18)',
+    '财务状况 (19–24)': 'Financials (19–24)',
+    '苹果预置': 'Apple Preset',
+    '全选': 'Check All',
+    '清空': 'Clear',
+    // Management & Governance tab
+    '组织治理定评：全球科技史独有的“单一损益表 (Single P&L) + 纯职能型高管矩阵”范式': 'Governance Verdict: Iconic Single P&L Functional Leadership Model',
+    '研究基准：FY2026 10-K 与 2026年9月1日 CEO 交接公告': 'Basis: FY2026 10-K & Sep 1, 2026 CEO Transition',
+    '10年 FCF 转化 105.4%': '10Y FCF Conv. 105.4%',
+    'CORE THESIS · 单一损益表职能制 × 2026 制度化接棒 × 极简人效与千亿回购纪律': 'CORE THESIS · Single P&L × 2026 Succession × Lean Scale & Buyback Discipline',
+    '单一损益表职能型架构': 'Single P&L Functional Model',
+    '2026 制度化内部工程派接棒': '2026 Engineering Succession',
+    '极致人效与千亿回购纪律': 'Lean Scale & Buyback Discipline',
+    'FY26 总营收规模': 'FY26 Total Revenue',
+    '营业利润与盈利能力': 'Operating Income & Margin',
+    '全球组织人效密度': 'Revenue per Employee',
+    '十年股东回报总额': '10Y Shareholder Return',
+    '167,000 人': '167,000 Emp',
+    '缩股 -31.3%': 'Shares -31.3%',
+    '核心执行高管团队与单一损益表权责矩阵': 'Executive Leadership & Single P&L Matrix',
+    '11 位核心高管 · 纯职能型协同': '11 Executives · Functional Alignment',
+    '硬件与自研芯片': 'Hardware & Silicon',
+    '操作系统与 AI 平台': 'OS & AI Platform',
+    '服务飞轮与健康': 'Services & Health',
+    '全球运营与资本纪律': 'Ops, Retail & Capital',
+    '董事会独立制衡与资本配置基石': 'Board Oversight & Capital Governance Anchors',
+    '2 位核心治理压舱石 · 制度化衔接': '2 Governance Anchors · Seamless Continuity',
+    '苹果治理特色与股东回报机制评估（FY2026）': 'Governance Benchmarking & Capital Return (FY2026)',
+    '市值 $4.93T · 10年 FCF $895.8B': 'Mkt Cap $4.93T · 10Y FCF $895.8B',
+    '治理维度': 'Governance Dimension',
+    '苹果现行机制 (FY2026)': 'Apple Mechanism (FY2026)',
+    '对股东的实际意义': 'Impact on Shareholders',
+    '组织损益机制': 'P&L Structure',
+    'CEO 继任与制衡': 'CEO Succession & Checks',
+    '资本回报纪律': 'Capital Return Discipline',
+    '人效与成本管控': 'Headcount Discipline',
+    '监管与 AI 转型': 'Regulation & AI Pivot',
+    '核心管理优势与文化壁垒（Strengths）': 'Core Strengths & Cultural Moat',
+    '关键审视清单与潜在风险（Watchlist）': 'Critical Lens & Risk Watchlist',
+    '2001年加入 · 25年': 'Since 2001 · 25 yrs',
+    '15年 CEO 任期': '15 yrs as CEO',
+    '2025年初履新': 'Appointed 2025',
+    '自研芯片总帅': 'Apple Silicon Lead',
+    '全球供应链掌舵': 'Global Ops Lead',
+    '五大 OS 总负责人': '5 OS Platforms Lead',
+    '76% 超高毛利': '76% Gross Margin',
+    '品牌叙事核心': 'Brand Lead',
+    '16.7万员工组织': '167k Workforce',
+    '反垄断与合规': 'Antitrust & Legal',
+    'AI 与空间计算': 'AI & Spatial',
+    '15年董事会掌舵': '15 yrs Board Chair',
+    '资本纪律奠基者': 'Capital Discipline',
+    '约翰·特努斯': 'John Ternus',
+    '蒂姆·库克': 'Tim Cook',
+    '凯文·帕雷克': 'Kevan Parekh',
+    '乔尼·斯鲁吉': 'Johny Srouji',
+    '萨比赫·汗': 'Sabih Khan',
+    '克雷格·费德里吉': 'Craig Federighi',
+    '艾迪·库伊': 'Eddy Cue',
+    '格雷格·乔斯维亚克': 'Greg Joswiak',
+    "迪尔德丽·奥布莱恩": "Deirdre O'Brien",
+    '詹妮弗·纽斯泰德': 'Jennifer Newstead',
+    '迈克·洛克威尔': 'Mike Rockwell',
+    '亚瑟·莱文森': 'Arthur Levinson',
+    '卢卡·梅斯特里': 'Luca Maestri'
+  };
+
+  // Ordered longest-first phrase substitutions
+  const PHRASE_MAP = [
+    // Business tab
+    ['点击画框内任意拆解硬件部件或编号标签，实时展开对应核心供应商深度分析', 'Click any hardware component or badge to inspect its core suppliers'],
+    ['上市公司财务 · 近十月累计营收约 ', 'Public Financials · 10M Revenue ~'],
+    ['近十月累计营收约 ', '10M Revenue ~'],
+    ['近十季累计营收约 ', '10Q Revenue ~'],
+    ['最新净利率 ', 'Latest Net Margin '],
+    ['· 近十月销售额、', ' · 10M Revenue, '],
+    ['净利润率与增长率', 'Net Margin & Growth'],
+    ['销售额与利润率趋势', 'Revenue & Margin Trend'],
+    ['整机估算 BOM', 'Est. BOM'],
+    ['主力基地：', 'Primary Hub: '],
+    ['空间计算旗舰', 'Spatial Flagship'],
+    ['中国大陆', 'Mainland China'],
+    ['中国台湾', 'Taiwan'],
+    ['供应商深度分析', 'Supplier Deep Dive'],
+    ['供应链价值占比超 ', 'Supply Chain Share >'],
+    [' 模组', ' Mod'],
+    ['模组', 'Mod'],
+    ['双芯协同', 'Dual-Chip'],
+    ['左轴：', 'Left Axis: '],
+    ['右轴：', 'Right Axis: '],
+    ['销售额 ($B)', 'Revenue ($B)'],
+    ['净利润率 (%)', 'Net Margin (%)'],
+    ['销售额增长率 (%)', 'Rev Growth (%)'],
+    ['同比 ', 'YoY '],
+    ['营收 ', 'Rev '],
+    ['净利 ', 'NI '],
+    [' · 独占', ' · Exclusive'],
+    [' · 主供', ' · Primary'],
+    [' · 二供', ' · Secondary'],
+    ['独家总装', 'Exclusive Assembly'],
+    [' — 供应商深度分析', ' — Supplier Deep Dive'],
+    ['返回业务视图', 'Back to Business'],
+    ['返回全业务总览', 'Back to Matrix'],
+    ['退出沉浸全屏', 'Exit Fullscreen'],
+    ['沉浸全屏', 'Fullscreen'],
+    ['台积电', 'TSMC'],
+    ['立讯精密', 'Luxshare'],
+    ['索尼半导体', 'Sony Semi'],
+    ['索尼', 'Sony'],
+    ['高伟电子', 'Cowell'],
+    ['蓝思科技', 'Lens Tech'],
+    ['玉晶光电', 'GSEO'],
+    ['领益智造', 'Lingyi iTech'],
+    ['富士康', 'Foxconn'],
+    ['鸿海', 'Foxconn'],
+    ['三星', 'Samsung'],
+    ['SK 海力士', 'SK hynix'],
+    ['美光', 'Micron'],
+    ['博通', 'Broadcom'],
+    ['高通', 'Qualcomm'],
+    ['日月光投控', 'ASE'],
+    ['欣兴电子', 'Unimicron'],
+    ['村田制作所', 'Murata'],
+    ['TDK 株式会社', 'TDK'],
+    ['德赛电池', 'Desay'],
+    ['欣旺达', 'Sunwoda'],
+    ['京东方', 'BOE'],
+    ['瑞声科技', 'AAC Tech'],
+    ['歌尔股份', 'Goertek'],
+    ['比亚迪电子', 'BYD Electronic'],
+    ['工业富联', 'FII'],
+    ['鹏鼎控股', 'Avary'],
+    ['东山精密', 'DSBJ'],
+    ['大立光', 'Largan'],
+    ['舜宇光学', 'Sunny Optical'],
+    ['安费诺', 'Amphenol'],
+    ['康宁', 'Corning'],
+    ['1 家', '1 Co'],
+    ['2 家', '2 Co'],
+    ['3 家', '3 Co'],
+    ['4 家', '4 Co'],
+    ['5 家', '5 Co'],
+    ['6 家', '6 Co'],
+    ['家', ' Co'],
+    ['近十月', '10M'],
+    ['近十季', '10Q'],
+    ['近十年', '10Y'],
+    ['视图A:', 'View A:'],
+    ['视图B:', 'View B:'],
+    ['苹果全业务 2D 矩阵 · 点击硬件进入装裱拆解与供应链剖析', 'Apple Business 2D Matrix · Click hardware for teardown & supply chain'],
+    ['核心硬件产品线（点击任意产品展开平面装裱拆解图谱）', 'Core Hardware Lines (Click any product to open specimen teardown)'],
+    ['生态基建、自研芯片、AI 与零售服务（点击展开专项拆解）', 'Silicon, AI, Services & Retail (Click to inspect)'],
+    ['覆盖 6 大旗舰硬件 + 4 大生态专项拆解 · 共 246 项核心供应与基建关系', '6 flagship hardware + 4 ecosystem teardowns · 246 supplier & infra links'],
+    ['悬停或点击任意业务线、零件或供应商，实时高亮跨业务连线并同步左右视图', 'Hover or click any line, part, or supplier to highlight cross-line links in sync'],
+    ['业务线 ↔ 零件 ↔ 供应商联动', 'Business ↔ Parts ↔ Suppliers Graph'],
+    ['大拆解模组', ' Modules'],
+    ['家核心供应商', ' Core Suppliers'],
+    ['级精细硬件拆解', ' Hardware Modules'],
+    ['级精细拆解', ' Modules'],
+    ['2D 拆解 ↗', '2D View ↗'],
+    ['2D 拆解', '2D View'],
+    ['1. 业务线', '1. Lines'],
+    ['3. 供应商', '3. Suppliers'],
+    ['零件', 'Parts'],
+    ['12 业务', '12 Lines'],
+    ['13 高管', '13 Execs'],
+    ['32 连线', '32 Links'],
+    // Sankey labels
+    ['总营收 $478.83B', 'Revenue $478.83B'],
+    ['营业收入 $478.83B', 'Revenue $478.83B'],
+    ['毛利润 $233.60B', 'Gross Profit $233.60B'],
+    ['营业成本 $245.23B', 'Cost of Sales $245.23B'],
+    ['营业利润 $158.06B', 'Op. Income $158.06B'],
+    ['归母净利润 $132.18B', 'Net Income $132.18B'],
+    ['所得税及其他 $25.89B', 'Tax & Other $25.89B'],
+    ['销管费用 $29.77B', 'SG&A $29.77B'],
+    ['研发费用 $45.77B', 'R&D $45.77B'],
+    ['费用 $75.54B', 'OpEx $75.54B'],
+    ['(核心费用增量)', '(Core OpEx Driver)'],
+    ['净利率 27.6%', 'NM 27.6%'],
+    ['净利率 27.60%', 'NM 27.60%'],
+    ['毛利率 48.79%', 'GM 48.79%'],
+    ['营业率 33.01%', 'OPM 33.01%'],
+    ['当前焦点：', 'Focus: '],
+    // M5 radar prose
+    ['盈利 (A)、服务 (A)、现金转化 (A)、资本配置 (A) 全面领先；仅地缘/反垄断敞口需持续监控 (C)。', 'Profitability (A), Services (A), Cash Conv. (A), and Capital Return (A) lead peers; watch antitrust & regional risk (C).'],
+    ['同行形态对比：', 'Peer Comparison: '],
+    ['凭云生态领跑毛利率 (68.8%) 与营业率 (45.6%)；', 'leads gross margin (68.8%) and op. margin (45.6%) via cloud; '],
+    ['影响 FCF 转化降至 55.4%；', 'lowers FCF conversion to 55.4%; '],
+    ['在营收规模 ($478.8B)、FCF 转化 (102.9%) 与股东回报 ($102.1B) 三大维度全面占优。', 'leads in revenue ($478.8B), FCF conversion (102.9%), and shareholder return ($102.1B).'],
+    // Buffett counters
+    ['红旗警示', 'Red Flags'],
+    ['已通过', 'Passed'],
+    ['已核验', 'Verified'],
+    ['项警示', ' Flags'],
+    // Management page prose & roles
+    ['苹果 (Apple) 管理人员与公司治理深度分析：', 'Apple Leadership & Governance Analysis: '],
+    ['单一损益表、2026 工程派接棒与极致资本回报纪律', 'Single P&L, 2026 CEO Transition & Capital Return Discipline'],
+    ['拒绝事业部 CEO 墙垣，唯一汇总损益归于 CEO 与 CFO 办公室，让硬件、自研芯片、五大 OS 与服务生态为同一体验协同。', 'No siloed BU CEOs; one P&L sits with the CEO/CFO office aligning silicon, OS, hardware, and services around one experience.'],
+    ['Tim Cook 转任执行主席、Arthur Levinson 转任首席独立董事，25 年硬件工程老将 John Ternus 出任 CEO，实现零战略震荡过渡。', 'Tim Cook becomes Executive Chair and Arthur Levinson Lead Independent Director as 25-year veteran John Ternus takes the CEO helm smoothly.'],
+    ['仅 16.7 万名员工撬动 $478.8B 营收（人均创收 $2.87M），十年累计自由现金流 $895.8B，持续缩股 31.3% 驱动 EPS 复利。', '167k employees generate $478.8B revenue ($2.87M/emp); 10Y FCF of $895.8B funds a 31.3% share reduction driving EPS compounding.'],
+    ['覆盖 2026 年 9 月交接后的 CEO、执行主席、CFO、CHO、COO、软件/服务/营销/零售/法务及 Siri 核心负责人', 'Covers post-Sep 2026 CEO, Executive Chair, CFO, CHO, COO, Software, Services, Marketing, Retail, Legal, and Siri leads'],
+    ['单一损益表 (Single P&L) · 纯职能型分工', 'Single P&L · Functional Division'],
+    ['首席执行官 (CEO · 2026年9月1日接任)', 'CEO (Effective Sep 1, 2026)'],
+    ['董事会执行主席 (Executive Chair)', 'Executive Chair'],
+    ['高级副总裁兼首席财务官 (SVP & CFO)', 'SVP & CFO'],
+    ['首席硬件官 (Chief Hardware Officer)', 'Chief Hardware Officer (CHO)'],
+    ['首席运营官 (COO)', 'Chief Operating Officer (COO)'],
+    ['软件工程高级副总裁 (SVP, Software Engineering)', 'SVP, Software Engineering'],
+    ['服务与健康高级副总裁 (SVP, Services & Health)', 'SVP, Services & Health'],
+    ['全球营销高级副总裁 (SVP, Worldwide Marketing)', 'SVP, Worldwide Marketing'],
+    ['零售与人力高级副总裁 (SVP, Retail + People)', 'SVP, Retail + People'],
+    ['高级副总裁兼总法律顾问 (SVP & General Counsel · 2026.3.1)', 'SVP & General Counsel (Effective Mar 1, 2026)'],
+    ['Siri 工程与视觉产品副总裁 (VP, Siri Eng & Vision Products)', 'VP, Siri Engineering & Vision Products'],
+    ['首席独立董事 (Lead Independent Director)', 'Lead Independent Director'],
+    ['企业服务副总裁 (VP, Corporate Services · 前任 CFO)', 'VP, Corporate Services (Former CFO)'],
+    ['治理信号：', 'Signal: '],
+    ['大中华区强势反弹至 $82.4B (+28%) · 服务业务营收 $123.3B (76.0% 毛利)。', 'Greater China rebounded to $82.4B (+28%); Services reached $123.3B (76.0% GM).'],
+    ['FY26 综合毛利率达 48.8% · 净利润 $132.18B · 经营现金流 $145.1B (+30%)。', 'FY26 GM 48.8% · Net Income $132.18B · Operating Cash Flow $145.1B (+30%).'],
+    ['人均创收 $2.87M、人均净利 $791.5K，保持极度克制的扩招与极简产品线纪律。', '$2.87M revenue and $791.5K net income per employee with strict hiring discipline.'],
+    ['累计回购 $769.87B + 分红 $145.39B，超过十年累计 FCF ($895.77B) 的 100%。', '10Y buybacks $769.87B + dividends $145.39B exceed 100% of $895.77B 10Y FCF.'],
+    ['单一损益表极强协同力：', 'Single P&L Synergy: '],
+    ['制度化内部继任范式：', 'Internal Succession: '],
+    ['教科书级自由现金流与缩股复利：', 'FCF & Buyback Compounding: '],
+    ['全球顶级组织人效：', 'Best-in-Class Efficiency: '],
+    ['Siri 与 AI 生态兑现节奏：', 'Siri & AI Execution: '],
+    ['反垄断监管长期侵蚀风险：', 'Antitrust Margin Pressure: '],
+    ['大中华区与供应链地缘敞口：', 'China & Supply Chain Risk: '],
+    ['后库克时代新形态产品突破：', 'Post-Cook New Form Factors: ']
+  ];
+
+  const ATTR_MAP = {
+    '筛零件/供应商/代码（如 TSMC、索尼、立讯、三星）…': 'Filter parts / suppliers / tickers (TSMC, Sony, Luxshare, Samsung)...'
+  };
+
+  let currentLang = 'zh';
+  try {
+    if (localStorage.getItem('apple_atlas_lang') === 'en') currentLang = 'en';
+  } catch (e) {}
+
+  let translating = false;
+  function translateText(orig) {
+    if (!orig || !orig.trim()) return orig;
+    const lead = orig.match(/^\s*/)[0];
+    const trail = orig.match(/\s*$/)[0];
+    const core = orig.trim();
+    if (EXACT_MAP[core]) return lead + EXACT_MAP[core] + trail;
+    let out = core;
+    for (let i = 0; i < PHRASE_MAP.length; i++) {
+      const pair = PHRASE_MAP[i];
+      if (out.indexOf(pair[0]) !== -1) out = out.split(pair[0]).join(pair[1]);
+    }
+    return lead + out + trail;
+  }
+
+  function applyAttrs(root, lang) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('input[placeholder]').forEach(el => {
+      if (el.__origPh === undefined) el.__origPh = el.getAttribute('placeholder');
+      const target = lang === 'en' ? (ATTR_MAP[el.__origPh] || translateText(el.__origPh)) : el.__origPh;
+      if (el.getAttribute('placeholder') !== target) el.setAttribute('placeholder', target);
+    });
+  }
+
+  function walkAndApply(root, lang) {
+    if (!root) return;
+    applyAttrs(root, lang);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.__appleOrigZh === undefined) node.__appleOrigZh = node.nodeValue;
+      const targetVal = lang === 'en' ? translateText(node.__appleOrigZh) : node.__appleOrigZh;
+      if (node.nodeValue !== targetVal) node.nodeValue = targetVal;
+    }
+  }
+
+  function applyLang(lang) {
+    translating = true;
+    currentLang = lang;
+    window.__appleLang = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    try { localStorage.setItem('apple_atlas_lang', lang); } catch (e) {}
+    const btn = document.getElementById('lang-toggle');
+    if (btn) {
+      btn.textContent = lang === 'en' ? '中' : 'EN';
+      btn.title = lang === 'en' ? '切换为中文' : 'Switch to English';
+    }
+    walkAndApply(document.body, lang);
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    translating = false;
+  }
+
+  function bind() {
+    const btn = document.getElementById('lang-toggle');
+    if (btn) btn.addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => {
+        if (translating || currentLang !== 'en') return;
+        translating = true;
+        walkAndApply(document.body, 'en');
+        translating = false;
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    if (currentLang === 'en') applyLang('en');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else {
+    bind();
+  }
 })();
 </script>
 
