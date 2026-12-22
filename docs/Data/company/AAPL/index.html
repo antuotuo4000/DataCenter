@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-inspira-theme="dark">
+<html lang="zh-CN" data-inspira-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10210,6 +10210,20 @@ html[data-theme="dark"] .fin-drawer-body .ab-tl-item::before {
 
 
 /* === START DETAIL RIGHT COLUMN & PIXEL-IDENTICAL ECO REVENUE CANVAS CHART === */
+.td-detail-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  width: 100%;
+}
+.td-detail-left-col > .td-gallery-frame {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 6px rgba(15, 25, 36, 0.08), 0 12px 32px rgba(15, 25, 36, 0.12) !important;
+}
+.td-detail-left-col > .td-eco-chart-card .td-eco-stage {
+  height: 310px;
+}
 .td-detail-right {
   display: flex;
   flex-direction: column;
@@ -10511,7 +10525,14 @@ html[data-theme="dark"] .td-eco-legend-pill {
   border-color: #93C5FD;
 }
 .td-eco-legend-pill.muted {
-  opacity: 0.42;
+  opacity: 0.48;
+  text-decoration: line-through;
+  border-style: dashed;
+  background: transparent;
+}
+[data-inspira-theme="dark"] .td-eco-legend-pill.muted,
+html[data-theme="dark"] .td-eco-legend-pill.muted {
+  background: transparent;
 }
 .td-eco-legend-dot {
   width: 9px;
@@ -12058,7 +12079,7 @@ html.dark .ab-radar-foot-note {
     max-width: none !important;
     margin: 0 !important;
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     height: 36px !important;
     padding: 3px !important;
     overflow: hidden !important;
@@ -12113,6 +12134,833 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   .inspira-header > .header-right { gap: 5px !important; }
 }
 
+
+/* =========================================================================
+   STANDALONE TAB 5: APPLE INC. (AAPL) QUARTERLY FINANCIAL ANALYSIS (#quarterly-panel)
+   MUI Official Branding Design System + Apple-Style High-DPI Canvas Chart
+   ========================================================================= */
+#workspace:not([data-layout="quarterly"]) #quarterly-panel {
+  display: none !important;
+}
+#workspace[data-layout="quarterly"] #stage,
+#workspace[data-layout="quarterly"] #network-panel,
+#workspace[data-layout="quarterly"] #management-panel,
+#workspace[data-layout="quarterly"] #culture-panel {
+  display: none !important;
+}
+main#workspace[data-layout="quarterly"] {
+  display: block !important;
+  max-width: 1560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  padding: 18px 24px 48px !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+main#workspace[data-layout="quarterly"] #quarterly-panel {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#quarterly-panel {
+  --gq-bg: transparent;
+  --gq-surface: rgba(255, 255, 255, 0.96);
+  --gq-surface-solid: #FFFFFF;
+  --gq-surface-subtle: #F1F5F9;
+  --gq-surface-hover: #F8FAFC;
+  --gq-sticky-sel: #EEF6FF;
+  --gq-border: #E2E8F0;
+  --gq-border-strong: #CBD5E1;
+  --gq-text: #0F1924;
+  --gq-text-2: #334155;
+  --gq-text-3: #5B6B7C;
+  --gq-blue: #0073E6;
+  --gq-blue-hover: #0059B2;
+  --gq-blue-50: rgba(0, 115, 230, 0.09);
+  --gq-blue-100: rgba(0, 115, 230, 0.28);
+  --gq-green: #15803D;
+  --gq-green-bg: rgba(21, 128, 61, 0.09);
+  --gq-red: #C62828;
+  --gq-red-bg: rgba(198, 40, 40, 0.08);
+  --gq-amber: #B45309;
+  --gq-amber-bg: rgba(180, 83, 9, 0.09);
+  --gq-shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+  --gq-shadow-hover: 0 10px 26px rgba(0, 115, 230, 0.10), 0 2px 6px rgba(15, 25, 36, 0.04);
+  --gq-font-sans: var(--font-sans, "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif);
+  --gq-font-mono: var(--font-mono, "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace);
+  font-family: var(--gq-font-sans);
+  font-size: 14px;
+  color: var(--gq-text);
+  line-height: 1.55;
+  background: transparent;
+}
+[data-inspira-theme="dark"] #quarterly-panel,
+[data-theme="dark"] #quarterly-panel {
+  --gq-bg: transparent;
+  --gq-surface: #0F1924;
+  --gq-surface-solid: #0F1924;
+  --gq-surface-subtle: #0C1320;
+  --gq-surface-hover: #152334;
+  --gq-sticky-sel: #132B47;
+  --gq-border: rgba(51, 153, 255, 0.14);
+  --gq-border-strong: rgba(51, 153, 255, 0.28);
+  --gq-text: #F3F6F9;
+  --gq-text-2: #B0B8C4;
+  --gq-text-3: #8796A5;
+  --gq-blue: #3399FF;
+  --gq-blue-hover: #66B2FF;
+  --gq-blue-50: rgba(0, 115, 230, 0.16);
+  --gq-blue-100: rgba(51, 153, 255, 0.35);
+  --gq-green: #66BB6A;
+  --gq-green-bg: rgba(26, 162, 81, 0.14);
+  --gq-red: #FF6B6B;
+  --gq-red-bg: rgba(235, 0, 20, 0.14);
+  --gq-amber: #FFB74D;
+  --gq-amber-bg: rgba(255, 183, 77, 0.14);
+  --gq-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+  --gq-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Hero Showcase — Matched to Financials (.ab-sec.ab-hero-card) */
+#quarterly-panel .gq-hero {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background-color: var(--gq-surface);
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.16) 0%, transparent 72%),
+    linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 280px, 28px 28px, 28px 28px;
+  padding: 26px 28px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--gq-shadow-card);
+  overflow: hidden;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-hero,
+[data-theme="dark"] #quarterly-panel .gq-hero {
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.24) 0%, transparent 72%),
+    linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+}
+#quarterly-panel .gq-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+#quarterly-panel .gq-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gq-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gq-blue);
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-blue-100);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+#quarterly-panel .gq-hero h1 {
+  margin: 6px 0 6px;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.36rem, 2.0vw, 1.82rem);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--gq-text);
+}
+#quarterly-panel .gq-hero-sub {
+  margin: 0;
+  font-family: var(--gq-font-sans);
+  font-size: 0.89rem;
+  line-height: 1.74;
+  color: var(--gq-text-2);
+  max-width: 820px;
+}
+#quarterly-panel .gq-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 4 Headline KPI Cards */
+#quarterly-panel .gq-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#quarterly-panel .gq-kpi-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  padding: 15px 15px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: var(--gq-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#quarterly-panel .gq-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gq-blue);
+  box-shadow: var(--gq-shadow-hover);
+}
+#quarterly-panel .gq-kpi-card.is-active {
+  border-color: var(--gq-blue);
+  box-shadow: 0 0 0 2px var(--gq-blue-100), var(--gq-shadow-hover);
+}
+#quarterly-panel .gq-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#quarterly-panel .gq-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gq-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#quarterly-panel .gq-kpi-badge {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#quarterly-panel .gq-kpi-badge.pos { color: var(--gq-green); background: var(--gq-green-bg); }
+#quarterly-panel .gq-kpi-badge.neg { color: var(--gq-red); background: var(--gq-red-bg); }
+#quarterly-panel .gq-kpi-badge.warn { color: var(--gq-amber); background: var(--gq-amber-bg); }
+#quarterly-panel .gq-kpi-val {
+  font-family: var(--gq-font-mono);
+  font-size: clamp(1.32rem, 2vw, 1.68rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gq-text);
+  line-height: 1.18;
+}
+#quarterly-panel .gq-kpi-sub {
+  font-size: 0.77rem;
+  color: var(--gq-text-3);
+  line-height: 1.4;
+}
+
+/* Section Paper Cards */
+#quarterly-panel .gq-card {
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  box-shadow: var(--gq-shadow-card);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+#quarterly-panel .gq-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--gq-border);
+}
+#quarterly-panel .gq-chap-kicker {
+  font-family: var(--gq-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gq-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+#quarterly-panel .gq-card-title {
+  margin: 4px 0 0;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.14rem, 1.55vw, 1.36rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--gq-text);
+  letter-spacing: -0.015em;
+}
+#quarterly-panel .gq-card-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--gq-text-3);
+}
+#quarterly-panel .gq-card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#quarterly-panel .gq-pill-tag {
+  font-family: var(--gq-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gq-blue);
+  background: var(--gq-blue-50);
+  border: 1px solid var(--gq-blue-100);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Polished .mui-tool-btn Outlined Action Buttons (matching Turn 6 spec) */
+#quarterly-panel .gq-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+#quarterly-panel .gq-tool-btn:hover {
+  background: var(--gq-blue-50);
+  border-color: var(--gq-blue);
+  color: var(--gq-blue);
+  box-shadow: 0 2px 8px rgba(0, 115, 230, 0.10);
+}
+#quarterly-panel .gq-tool-btn[aria-expanded="false"] .gq-chev {
+  transform: rotate(180deg);
+}
+#quarterly-panel .gq-tool-btn .gq-chev {
+  transition: transform 200ms ease;
+}
+
+/* Apple-Style Chart Surface */
+#quarterly-panel .gq-chart-body {
+  padding: 18px 22px 22px;
+}
+#quarterly-panel .gq-chart-surface {
+  border-radius: 16px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-subtle);
+  padding: 18px 20px 18px;
+}
+#quarterly-panel .gq-chart-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#quarterly-panel .gq-chart-h {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--gq-text);
+  margin: 0 0 3px;
+}
+#quarterly-panel .gq-chart-cap {
+  font-size: 0.81rem;
+  color: var(--gq-text-2);
+  margin: 0;
+}
+#quarterly-panel .gq-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#quarterly-panel .gq-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+#quarterly-panel .gq-seg button {
+  border: none;
+  background: transparent;
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+#quarterly-panel .gq-seg button.is-active {
+  background: var(--gq-blue-50);
+  color: var(--gq-blue);
+  font-weight: 700;
+}
+#quarterly-panel .gq-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#quarterly-panel .gq-preset-btn {
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-preset-btn:hover,
+#quarterly-panel .gq-preset-btn.is-active {
+  border-color: var(--gq-blue);
+  background: var(--gq-blue-50);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-axis-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+#quarterly-panel .gq-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  cursor: crosshair;
+}
+#quarterly-panel .gq-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#quarterly-panel .gq-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+#quarterly-panel .gq-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-legend-pill:hover {
+  border-color: var(--gq-blue);
+}
+#quarterly-panel .gq-legend-pill.is-muted {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+#quarterly-panel .gq-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#quarterly-panel .gq-insight {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--gq-blue-100);
+  background: var(--gq-blue-50);
+  color: var(--gq-text);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+#quarterly-panel .gq-insight-tag {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gq-blue);
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-blue-100);
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Floating Glass Chart Tooltip */
+#gq-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  min-width: 210px;
+  max-width: 300px;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #1c2025;
+  padding: 10px 13px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 12px;
+}
+[data-theme="dark"] #gq-tooltip {
+  background: rgba(20, 25, 30, 0.94);
+  color: #f3f6f9;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+#gq-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#gq-tooltip .gq-tt-q {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 800;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+#gq-tooltip .gq-tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0;
+}
+#gq-tooltip .gq-tt-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+#quarterly-panel .gq-chart-body.is-collapsed {
+  display: none;
+}
+#gq-tooltip .gq-tt-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#gq-tooltip .gq-tt-val {
+  font-family: var(--gq-font-mono);
+  font-weight: 700;
+}
+
+/* Interactive Financial Table */
+#quarterly-panel .gq-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--gq-border);
+  background: var(--gq-surface-solid);
+}
+#quarterly-panel .gq-table-tools-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#quarterly-panel .gq-search {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface);
+  color: var(--gq-text);
+  font-family: var(--gq-font-sans);
+  font-size: 0.8rem;
+  width: 205px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#quarterly-panel .gq-search:focus {
+  border-color: var(--gq-blue);
+  box-shadow: 0 0 0 3px var(--gq-blue-50);
+}
+#quarterly-panel .gq-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#quarterly-panel table.gq-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  min-width: 1020px;
+}
+#quarterly-panel table.gq-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--gq-surface-subtle);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gq-border);
+  white-space: nowrap;
+}
+#quarterly-panel table.gq-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  text-align: left;
+  padding-left: 20px;
+  min-width: 242px;
+  font-family: var(--gq-font-sans);
+  font-weight: 600;
+  color: var(--gq-text-3);
+  border-right: 1px solid var(--gq-border);
+}
+#quarterly-panel table.gq-table tbody tr {
+  cursor: pointer;
+  transition: background 130ms ease;
+}
+#quarterly-panel table.gq-table thead th.is-latest {
+  color: var(--gq-text);
+}
+#quarterly-panel table.gq-table tbody td {
+  padding: 13px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--gq-border);
+  background: var(--gq-surface-solid);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+#quarterly-panel table.gq-table tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  padding-left: 20px;
+  background: var(--gq-surface-solid);
+  border-right: 1px solid var(--gq-border);
+}
+#quarterly-panel table.gq-table tbody tr:hover td {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr:hover td:first-child {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td {
+  background: var(--gq-blue-50);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td:first-child {
+  background: var(--gq-sticky-sel);
+  box-shadow: inset 3px 0 0 var(--gq-blue);
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider td {
+  position: static;
+  background: var(--gq-surface-solid);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  padding: 12px 14px 10px 20px;
+  cursor: default;
+  border-bottom: 1px solid var(--gq-border);
+  border-right: none;
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider:hover td {
+  background: var(--gq-surface-solid);
+}
+#quarterly-panel .gq-metric-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#quarterly-panel tr.is-child .gq-metric-cell {
+  padding-left: 20px;
+}
+#quarterly-panel .gq-metric-name {
+  font-family: var(--gq-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gq-text);
+  line-height: 1.35;
+}
+#quarterly-panel tr.is-major .gq-metric-name {
+  font-weight: 700;
+}
+#quarterly-panel tr.is-child .gq-metric-name {
+  font-weight: 500;
+  color: var(--gq-text-2);
+}
+#quarterly-panel .gq-add-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface-solid);
+  color: var(--gq-text-3);
+  font-family: var(--gq-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+#quarterly-panel .gq-add-btn:hover {
+  border-color: var(--gq-blue);
+  color: var(--gq-blue);
+  background: var(--gq-blue-50);
+}
+#quarterly-panel .gq-add-btn.is-added {
+  border-color: var(--gq-blue-100);
+  background: var(--gq-surface-solid);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-cell-v,
+#quarterly-panel .gq-cell-val {
+  display: block;
+  font-family: var(--gq-font-mono);
+  font-weight: 700;
+  color: var(--gq-text);
+  font-size: 0.83rem;
+  line-height: 1.3;
+}
+#quarterly-panel .gq-cell-yoy {
+  display: block;
+  font-family: var(--gq-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+#quarterly-panel .gq-cell-yoy.pos { color: var(--gq-green); }
+#quarterly-panel .gq-cell-yoy.neg { color: var(--gq-red); }
+#quarterly-panel .gq-cell-yoy.flat,
+#quarterly-panel .gq-cell-yoy.na { color: var(--gq-text-3); }
+
+/* Chapter 03 Solvency Diagnostic */
+#quarterly-panel .gq-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 22px;
+}
+#quarterly-panel .gq-diag-box {
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  padding: 16px 18px;
+  background: var(--gq-surface-subtle);
+}
+#quarterly-panel .gq-diag-box.good { border-left: 4px solid var(--gq-green); }
+#quarterly-panel .gq-diag-box.warn { border-left: 4px solid var(--gq-amber); }
+#quarterly-panel .gq-diag-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--gq-text);
+}
+#quarterly-panel .gq-diag-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--gq-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Chapter 04 SEC Sources */
+#quarterly-panel .gq-sources {
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#quarterly-panel .gq-src-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-subtle);
+  color: var(--gq-blue);
+  font-family: var(--gq-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-src-link:hover {
+  border-color: var(--gq-blue);
+  background: var(--gq-blue-50);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  #quarterly-panel .gq-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #quarterly-panel .gq-diag-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  main#workspace[data-layout="quarterly"] { padding: 12px 10px 44px !important; }
+  #quarterly-panel .gq-hero { padding: 18px 16px; }
+  #quarterly-panel .gq-kpi-grid { grid-template-columns: 1fr; }
+  #quarterly-panel .gq-card-head, #quarterly-panel .gq-chart-body, #quarterly-panel .gq-table-toolbar { padding-left: 14px; padding-right: 14px; }
+  #quarterly-panel .gq-search { width: 100%; }
+  #quarterly-panel .gq-canvas-wrap { height: 290px; }
+}
+
+
+
+
+
 </style>
 </head>
 <body>
@@ -12128,20 +12976,21 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
 
   <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
     <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
-    <button type="button" data-layout="facility" aria-pressed="true">业务</button>
+    <button type="button" data-layout="facility" aria-pressed="false">业务</button>
     <button type="button" data-layout="linked" aria-pressed="false">联动</button>
     <button type="button" data-layout="management" aria-pressed="false">高管</button>
     <button type="button" data-layout="culture" aria-pressed="false">财报</button>
+    <button type="button" data-layout="quarterly" aria-pressed="true">年季报</button>
   </nav>
 
   <div class="header-right">
     <span id="inventory"></span>
     <button id="lang-toggle" class="inspira-lang-btn" type="button" aria-label="Switch Language / 切换中英文" title="切换中英文 / Switch ZH-EN">EN</button>
     <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
-      <svg id="theme-icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
       </svg>
-      <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="5"/>
         <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
         <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
@@ -12152,7 +13001,7 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   </div>
 </header>
 
-<main id="workspace" data-layout="facility">
+<main id="workspace" data-layout="quarterly">
   <section id="stage" aria-label="苹果全业务 2D 展示与产品平面装裱拆解供应链图谱">
     <div id="stage-2d-root" class="td-root"></div>
     <div id="scene-loading" class="hidden" role="status"></div>
@@ -12207,6 +13056,208 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   <section id="culture-panel" aria-label="苹果公司企业文化与十年财报深度研究">
     <div id="culture-root" class="fin-drawer-body td-overview-fin"></div>
   </section>
+
+
+  <section id="quarterly-panel" data-i18n-managed="1" aria-label="苹果 Apple Inc. (AAPL) 年季报交互分析">
+    <!-- Hero Showcase & 4 Clickable Headline KPI Cards -->
+    <div class="gq-hero">
+      <div class="gq-hero-top">
+        <div>
+          <div class="gq-overline" id="gq-hero-overline">SEC FORM 10-K · NASDAQ: AAPL · FY2017 – FY2026 (10-YEAR ANNUAL)</div>
+          <h1 id="gq-hero-title">Apple Inc. (AAPL) 十年年报与复利周期交互分析</h1>
+          <p class="gq-hero-sub" id="gq-hero-sub">点击下方任意 FY26 核心指标卡片或十年财报科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加，并可一键切换 9 个单季 SEC 财报明细。</p>
+        </div>
+        <div class="gq-hero-actions">
+          <div class="gq-seg" role="group" aria-label="报告周期切换" id="gq-period-seg">
+            <button type="button" class="is-active" data-gq-period="annual">10 年年报 (FY17–FY26)</button>
+            <button type="button" data-gq-period="quarterly">单季财报 (9 季)</button>
+          </div>
+          <button type="button" class="gq-tool-btn" id="gq-unit-btn" title="切换数值单位">单位：亿 / 万</button>
+          <button type="button" class="gq-tool-btn" id="gq-export-btn" title="导出 CSV">导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="gq-kpi-grid">
+        <button type="button" class="gq-kpi-card is-active" id="gq-kpi-rev" data-gq-kpi="rev">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" data-gq-i18n="kpi1_lbl">FY26 年度总营收</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-rev-badge">YoY +15.06%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-rev-val">4,788.34亿</div>
+          <div class="gq-kpi-sub" id="gq-kpi-rev-sub">十年 CAGR +8.5% · 累计营收 3.46万亿 · 服务 1,233.01亿</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-margin" data-gq-kpi="ni">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" data-gq-i18n="kpi2_lbl">FY26 归母净利润（GAAP）</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-margin-badge">YoY +18.00%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-margin-val">1,321.75亿</div>
+          <div class="gq-kpi-sub" id="gq-kpi-margin-sub">净利率 27.60% (+0.68%) · 营业利润率 33.01% · 毛利率 48.79%</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-sga" data-gq-kpi="fcf">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" data-gq-i18n="kpi3_lbl">FY26 自由现金流（FCF）</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-sga-badge">YoY +37.76%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-sga-val">1,360.56亿</div>
+          <div class="gq-kpi-sub" id="gq-kpi-sga-sub">经营现金流 1,450.97亿 (+30.1%) · 资本开支 90.41亿 (-28.9%)</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-debt" data-gq-kpi="cash_st">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" data-gq-i18n="kpi4_lbl">FY26 流动现金与资产负债</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-debt-badge">现金 +3.70%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-debt-val">567.22亿</div>
+          <div class="gq-kpi-sub" id="gq-kpi-debt-sub">长期债务 682.08亿 · 股东权益 1,120.93亿 · 负债率 72.29%</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter 01: High-DPI Interactive Canvas Chart -->
+    <div class="gq-card" id="gq-sec-chart">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</div>
+          <h2 class="gq-card-title" id="gq-ch1-title">联动财报趋势图表（点击下方任意科目实时切换）</h2>
+          <p class="gq-card-sub" id="gq-ch1-sub">渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐</p>
+        </div>
+        <div class="gq-card-head-right">
+          <span class="gq-pill-tag" id="gq-active-cat-pill">利润表</span>
+          <button type="button" class="gq-tool-btn" id="gq-collapse-chart-btn" aria-expanded="true">
+            <span id="gq-collapse-chart-txt">收起图表</span>
+            <svg class="gq-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gq-chart-body" id="gq-chart-panel-body">
+        <div class="gq-chart-surface">
+          <div class="gq-chart-topbar">
+            <div>
+              <h3 class="gq-chart-h" id="gq-chart-title">总营收（Total Net Sales）</h3>
+              <p class="gq-chart-cap" id="gq-chart-caption">单位：USD · FY17 – FY26 · 悬停查看精确数值与同比增速</p>
+            </div>
+            <div class="gq-chart-controls">
+              <div class="gq-seg" role="group" aria-label="图表模式">
+                <button type="button" class="is-active" data-gq-mode="combo" id="gq-mode-combo">柱状+同比</button>
+                <button type="button" data-gq-mode="line" id="gq-mode-line">折线趋势</button>
+              </div>
+              <div class="gq-seg" role="group" aria-label="时间窗口" id="gq-win-seg">
+                <button type="button" class="is-active" data-gq-win="10">全部 10 年</button>
+                <button type="button" data-gq-win="6">近 6 年</button>
+                <button type="button" data-gq-win="4">近 4 年</button>
+              </div>
+              <div class="gq-seg" role="group" aria-label="同比曲线">
+                <button type="button" class="is-active" data-gq-yoy="1">显示同比</button>
+                <button type="button" data-gq-yoy="0">仅数值</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gq-presets" id="gq-presets"></div>
+
+          <div class="gq-axis-meta" id="gq-axis-meta"></div>
+
+          <div class="gq-canvas-wrap" id="gq-canvas-wrap">
+            <canvas id="gq-canvas"></canvas>
+          </div>
+
+          <div class="gq-legend" id="gq-legend"></div>
+
+          <div class="gq-insight" id="gq-insight">
+            <span class="gq-insight-tag">INSIGHT</span>
+            <span id="gq-insight-text"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 02: Full Interactive Financial Statement Table -->
+    <div class="gq-card" id="gq-sec-table">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker" id="gq-ch2-kicker">CHAPTER 02 · 10-YEAR ANNUAL FINANCIAL STATEMENTS (FY17 – FY26)</div>
+          <h2 class="gq-card-title" id="gq-ch2-title">Apple (AAPL) 十年年报明细表（利润表 · 产品分部 · 资产负债 · 现金流）</h2>
+          <p class="gq-card-sub" id="gq-ch2-sub">点击任意行切换图表主科目；点击行内「+」按钮最多叠加 3 个科目同屏对比</p>
+        </div>
+        <div class="gq-card-head-right">
+          <span class="gq-pill-tag" id="gq-row-count-pill">35 项已核验科目</span>
+        </div>
+      </div>
+
+      <div class="gq-table-toolbar">
+        <div class="gq-seg" role="tablist" id="gq-cat-tabs">
+          <button type="button" class="is-active" data-gq-cat="all">全部科目</button>
+          <button type="button" data-gq-cat="income">利润表</button>
+          <button type="button" data-gq-cat="segment">分部营收</button>
+          <button type="button" data-gq-cat="balance">资产与负债</button>
+          <button type="button" data-gq-cat="cashflow">现金流</button>
+          <button type="button" data-gq-cat="ratio">比率指标</button>
+        </div>
+        <div class="gq-table-tools-right">
+          <input type="search" class="gq-search" id="gq-search-input" placeholder="搜索科目名称 (中/EN)..." aria-label="搜索财报科目" />
+          <button type="button" class="gq-tool-btn" id="gq-toggle-sub-btn" aria-pressed="false">折叠子项</button>
+        </div>
+      </div>
+
+      <div class="gq-table-scroll">
+        <table class="gq-table" id="gq-table">
+          <thead>
+            <tr id="gq-thead-row"></tr>
+          </thead>
+          <tbody id="gq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chapter 03: Compounding Quality & Capital Efficiency Diagnostic -->
+    <div class="gq-card" id="gq-sec-diag">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker" id="gq-ch3-kicker">CHAPTER 03 · 10-YEAR CYCLE &amp; CAPITAL ALLOCATION DIAGNOSTIC</div>
+          <h2 class="gq-card-title" id="gq-ch3-title">十年复利质量与轻资产现金流双维诊断（FY17–FY26）</h2>
+          <p class="gq-card-sub" id="gq-ch3-sub">基于 Apple FY2017–FY2026 历年 SEC Form 10-K 合并财务报表交叉核验</p>
+        </div>
+      </div>
+      <div class="gq-diag-grid">
+        <div class="gq-diag-box good">
+          <h4 id="gq-diag-good-h">结构性优势 · 48.79% 历史级毛利率与轻资产现金奶牛</h4>
+          <ul id="gq-diag-good-ul"></ul>
+        </div>
+        <div class="gq-diag-box warn">
+          <h4 id="gq-diag-warn-h">核心观察项 · AI 研发提速、硬件集中度与资产负债结构</h4>
+          <ul id="gq-diag-warn-ul"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 04: Verified Official SEC EDGAR Sources -->
+    <div class="gq-card" id="gq-sec-src">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker">CHAPTER 04 · VERIFIED SEC EDGAR FILINGS</div>
+          <h2 class="gq-card-title" id="gq-ch4-title">官方数据溯源（SEC EDGAR Form 10-K 年报与 Form 10-Q 季报原文）</h2>
+          <p class="gq-card-sub" id="gq-ch4-sub">本页全部 10 个财年（FY17–FY26）及 9 个单季（2024/Q4–2026/Q4）数据均逐项核验自 Apple Inc. 官方 SEC 公告</p>
+        </div>
+      </div>
+      <div class="gq-sources">
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2026 (Sep 26, 2026) ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm" target="_blank" rel="noopener">SEC Form 10-Q · Q3 FY2026 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm" target="_blank" rel="noopener">SEC Form 10-Q · Q2 FY2026 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm" target="_blank" rel="noopener">SEC Form 10-Q · Q1 FY2026 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000005/a8-kex991q1202612272025.htm" target="_blank" rel="noopener">SEC EX-99.1 · Q1 FY2026 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2025 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/aapl-20220924.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2022 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019321000105/aapl-20210925.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2021 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019319000119/a10-k20199282019.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2019 ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/Archives/edgar/data/320193/000032019318000145/a10-k20189292018.htm" target="_blank" rel="noopener">SEC Form 10-K · FY2018 ↗</a>
+      </div>
+    </div>
+  </section>
+  <div id="gq-tooltip" data-i18n-managed="1" role="tooltip" aria-hidden="true"></div>
 
 </main>
 
@@ -14704,7 +15755,8 @@ class AppleStackScene {
       </div>
 
       <div class="td-detail-stage">
-      <div class="td-gallery-frame" style="--td-c:${prod.accent}">
+      <div class="td-detail-left-col">
+        <div class="td-gallery-frame" style="--td-c:${prod.accent}">
         <div class="td-poster-paper">
           <div class="td-poster-head">
             <div class="td-poster-col">
@@ -14728,10 +15780,8 @@ class AppleStackScene {
           <div class="td-flatlay-wrap">${this.buildFlatLaySVG(prod, partIdx)}</div>
           <div class="td-part-pill-bar">${partPillsHTML}</div>
         </div>
-      </div>
+        </div>
 
-      <div class="td-detail-right">
-        ${renderBizAnalysisCard(prod.id, window.__appleLang || 'zh')}
         <div class="td-eco-chart-card" id="tdEcoChartCard" data-prod-id="${prod.id}">
           <div class="td-eco-toolbar">
             <div class="td-eco-head">
@@ -14753,9 +15803,13 @@ class AppleStackScene {
           <div class="td-eco-legend" id="tdEcoLegend">
             <button type="button" class="td-eco-legend-pill" data-tdeco-series="s1"><span id="tdEcoDot1" class="td-eco-legend-dot" style="background:#0073E6;"></span><span id="tdEcoLeg1">销售额 ($B)</span></button>
             <button type="button" class="td-eco-legend-pill" data-tdeco-series="s2"><span id="tdEcoDot2" class="td-eco-legend-dot" style="background:#16A34A;"></span><span id="tdEcoLeg2">净利润率 (%)</span></button>
-            <button type="button" class="td-eco-legend-pill" data-tdeco-series="s3"><span id="tdEcoDot3" class="td-eco-legend-dot" style="background:#EA580C;"></span><span id="tdEcoLeg3">销售额增长率 (%)</span></button>
+            <button type="button" class="td-eco-legend-pill" data-tdeco-series="s3" style="display:none;" aria-hidden="true"><span id="tdEcoDot3" class="td-eco-legend-dot" style="background:#EA580C;"></span><span id="tdEcoLeg3">销售额增长率 (%)</span></button><span id="tdEcoPeerLegendPills" style="display:contents;" data-i18n-managed="1"></span>
           </div>
         </div>
+      </div>
+
+      <div class="td-detail-right">
+        ${renderBizAnalysisCard(prod.id, window.__appleLang || 'zh')}
 
         <div class="td-supplier-panel">
           <div class="td-sup-panel-head">
@@ -15328,7 +16382,7 @@ let query = '';
 let execOnly = false;
 let compare = [];
 let lastControlSig = '';
-let isDark = true;
+let isDark = false;
 let mobileGraphMode = 'focus';
 
 function applyTheme(dark) {
@@ -16153,7 +17207,7 @@ function entityDetailHTML(c) {
           <div class="td-eco-chart-card" id="abTotalChartCard">
             <div class="td-eco-toolbar">
               <div class="td-eco-head">
-                <div id="abTotalChartTitle" class="td-eco-title">苹果全集团合并 · 近十月销售额、净利润率与增长率（2026.03–12）</div>
+                <div id="abTotalChartTitle" class="td-eco-title">苹果全集团合并 · 近十月销售额与竞品净利润率对比（2026.03–12）</div>
                 <div id="abTotalChartSub" class="td-eco-caption">近十月全集团合并销售额累计 $420.3B · 估算 GAAP 净利 $117.8B · 12月假日季峰值 $56.2B (+19.6% YoY)</div>
               </div>
               <div class="td-eco-segmented" role="tablist" aria-label="苹果全集团近十月与近十年视图切换">
@@ -17888,12 +18942,66 @@ document.addEventListener('keydown', (e) => {
     return obj;
   }
 
+  var PEER_BENCHMARKS = {"iphone": [{"name": "三星电子 Samsung", "enName": "Samsung Electronics", "ticker": "005930.KS", "product": "Galaxy S26 / Z 折叠旗舰 (MX 移动)", "enProduct": "Galaxy S26 / Z Series (MX Mobile)", "desc": "全球出货量第一（~19% 份额），靠折叠屏与 Galaxy AI 守住安卓超高端阵地", "enDesc": "#1 global unit share (~19%); defends premium Android via Galaxy AI & foldables", "m": {"sales": [7.4, 7.2, 7.1, 7.3, 7.8, 8.2, 8.5, 8.1, 8.4, 8.8], "margin": [10.4, 10.2, 10.1, 10.3, 10.8, 11.2, 11.4, 11.0, 11.2, 11.6], "growth": [3.2, 2.8, 2.5, 3.4, 5.1, 6.2, 6.8, 5.4, 6.0, 6.9], "profit": [0.77, 0.73, 0.72, 0.75, 0.84, 0.92, 0.97, 0.89, 0.94, 1.02]}, "y": {"sales": [88.2, 86.5, 89.4, 81.2, 91.5, 92.8, 84.6, 86.2, 90.4, 94.8], "margin": [10.8, 10.1, 8.9, 11.4, 12.2, 9.6, 10.8, 10.2, 10.6, 11.1], "growth": [4.2, -1.9, 3.4, -9.2, 12.7, 1.4, -8.8, 1.9, 4.9, 4.9], "profit": [9.53, 8.74, 7.96, 9.26, 11.16, 8.91, 9.14, 8.79, 9.58, 10.52]}}, {"name": "华为 Huawei", "enName": "Huawei", "ticker": "未上市", "product": "Mate 80 / Pura 90 鸿蒙旗舰", "enProduct": "Mate 80 / Pura 90 HarmonyOS", "desc": "中国高端机核心劲敌，麒麟自研芯片+原生鸿蒙生态强势回流高端份额", "enDesc": "Top China premium rival; Kirin silicon & HarmonyOS driving high-end share gains", "m": {"sales": [3.9, 4.0, 4.2, 4.3, 4.4, 4.6, 4.9, 5.2, 5.5, 5.8], "margin": [12.2, 12.4, 12.6, 12.8, 13.0, 13.2, 13.5, 13.8, 14.0, 14.2], "growth": [18.5, 19.2, 20.4, 21.0, 21.8, 22.5, 24.0, 25.2, 26.4, 27.8], "profit": [0.48, 0.5, 0.53, 0.55, 0.57, 0.61, 0.66, 0.72, 0.77, 0.82]}, "y": {"sales": [34.8, 52.0, 67.1, 69.8, 37.6, 31.8, 35.4, 44.2, 51.8, 58.6], "margin": [9.5, 10.2, 10.8, 11.0, 8.4, 7.6, 9.8, 11.6, 12.8, 13.6], "growth": [31.9, 49.4, 29.0, 4.0, -46.1, -15.4, 11.3, 24.9, 17.2, 13.1], "profit": [3.31, 5.3, 7.25, 7.68, 3.16, 2.42, 3.47, 5.13, 6.63, 7.97]}}], "mac": [{"name": "联想集团 Lenovo", "enName": "Lenovo Group", "ticker": "0992.HK", "product": "ThinkPad / Yoga AI PC (IDG 业务)", "enProduct": "ThinkPad / Yoga AI PC (IDG)", "desc": "全球 PC 出货量第一（~24% 份额），FY25/26 AI PC 渗透率提升带动商用换机", "enDesc": "#1 global PC share (~24%); commercial AI PC refresh lifts FY25/26 margins", "m": {"sales": [4.1, 4.0, 4.2, 4.3, 4.4, 4.6, 4.7, 4.8, 4.9, 5.1], "margin": [6.8, 6.9, 7.0, 7.1, 7.2, 7.3, 7.4, 7.4, 7.5, 7.6], "growth": [9.2, 9.8, 10.4, 11.0, 11.4, 12.1, 12.6, 13.0, 13.5, 14.2], "profit": [0.28, 0.28, 0.29, 0.31, 0.32, 0.34, 0.35, 0.36, 0.37, 0.39]}, "y": {"sales": [38.5, 41.2, 45.8, 48.2, 56.4, 62.3, 49.4, 44.6, 50.5, 55.2], "margin": [4.2, 4.5, 5.1, 5.6, 6.4, 7.1, 6.8, 6.6, 7.0, 7.3], "growth": [2.4, 7.0, 11.2, 5.2, 17.0, 10.5, -20.7, -9.7, 13.2, 9.3], "profit": [1.62, 1.85, 2.34, 2.7, 3.61, 4.42, 3.36, 2.94, 3.54, 4.03]}}, {"name": "惠普 HP Inc.", "enName": "HP Inc.", "ticker": "HPQ", "product": "EliteBook / OmniBook 个人系统", "enProduct": "EliteBook / OmniBook (Personal Systems)", "desc": "全球 PC 第二（~21% 份额），商用笔记本与工作站结构稳健，净利率低于 Mac", "enDesc": "#2 global PC share (~21%); steady commercial notebooks with thinner hardware margins", "m": {"sales": [3.0, 3.0, 3.1, 3.1, 3.2, 3.3, 3.3, 3.4, 3.5, 3.6], "margin": [6.1, 6.2, 6.2, 6.3, 6.4, 6.4, 6.5, 6.5, 6.6, 6.7], "growth": [3.4, 3.8, 4.1, 4.5, 4.8, 5.2, 5.6, 5.8, 6.1, 6.5], "profit": [0.18, 0.19, 0.19, 0.2, 0.2, 0.21, 0.21, 0.22, 0.23, 0.24]}, "y": {"sales": [33.4, 37.7, 38.7, 39.0, 43.4, 44.1, 36.0, 36.2, 38.0, 39.6], "margin": [4.0, 4.2, 4.8, 5.5, 6.8, 6.5, 6.0, 6.1, 6.3, 6.4], "growth": [11.3, 12.9, 2.7, 0.8, 11.3, 1.6, -18.4, 0.6, 5.0, 4.2], "profit": [1.34, 1.58, 1.86, 2.15, 2.95, 2.87, 2.16, 2.21, 2.39, 2.53]}}], "ipad": [{"name": "三星电子 Samsung", "enName": "Samsung Electronics", "ticker": "005930.KS", "product": "Galaxy Tab S11 / A 系列平板", "enProduct": "Galaxy Tab S11 / A Series", "desc": "全球安卓平板第一（~19% 份额），OLED 大屏与 S Pen 覆盖中高端市场", "enDesc": "#1 Android tablet vendor (~19% share); OLED + S Pen spans mid-to-premium tiers", "m": {"sales": [0.82, 0.8, 0.84, 0.86, 0.89, 0.92, 0.95, 0.91, 0.96, 1.02], "margin": [9.4, 9.2, 9.5, 9.6, 9.8, 9.9, 10.1, 10.0, 10.2, 10.4], "growth": [1.8, 2.1, 2.6, 3.0, 3.4, 4.0, 4.5, 3.8, 4.6, 5.2], "profit": [0.08, 0.07, 0.08, 0.08, 0.09, 0.09, 0.1, 0.09, 0.1, 0.11]}, "y": {"sales": [7.8, 7.4, 7.2, 8.9, 10.4, 10.1, 9.2, 9.5, 10.1, 10.6], "margin": [8.2, 8.0, 8.1, 9.2, 10.0, 9.4, 9.1, 9.4, 9.7, 9.9], "growth": [-5.2, -5.1, -2.7, 23.6, 16.9, -2.9, -8.9, 3.3, 6.3, 5.0], "profit": [0.64, 0.59, 0.58, 0.82, 1.04, 0.95, 0.84, 0.89, 0.98, 1.05]}}, {"name": "华为 Huawei", "enName": "Huawei", "ticker": "未上市", "product": "MatePad Pro 柔光屏 / 鸿蒙平板", "enProduct": "MatePad Pro HarmonyOS Tablets", "desc": "中国平板出货份额领先，多屏协同与柔光护眼屏推动学习/轻办公渗透", "enDesc": "Leading China tablet share; PaperMatte displays & HarmonyOS multi-screen synergy", "m": {"sales": [0.54, 0.56, 0.58, 0.6, 0.63, 0.66, 0.69, 0.68, 0.72, 0.76], "margin": [11.0, 11.2, 11.4, 11.6, 11.8, 12.0, 12.2, 12.1, 12.4, 12.6], "growth": [16.4, 17.2, 18.0, 18.8, 19.5, 20.2, 21.0, 19.8, 21.5, 22.4], "profit": [0.06, 0.06, 0.07, 0.07, 0.07, 0.08, 0.08, 0.08, 0.09, 0.1]}, "y": {"sales": [2.8, 3.4, 4.1, 4.8, 3.6, 3.4, 4.2, 5.4, 6.5, 7.6], "margin": [8.5, 9.0, 9.4, 9.8, 8.2, 8.0, 9.6, 10.8, 11.5, 12.0], "growth": [22.0, 21.4, 20.6, 17.1, -25.0, -5.6, 23.5, 28.6, 20.4, 16.9], "profit": [0.24, 0.31, 0.39, 0.47, 0.3, 0.27, 0.4, 0.58, 0.75, 0.91]}}], "vision": [{"name": "Meta Platforms", "enName": "Meta Platforms", "ticker": "META", "product": "Quest 3/3S & Ray-Ban AI (Reality Labs)", "enProduct": "Quest 3/3S & Ray-Ban AI (Reality Labs)", "desc": "消费级 XR 份额第一（>70%），低价走量但部门仍处高额研发亏损期", "enDesc": ">70% consumer XR share via Quest & Ray-Ban Meta; heavy R&D losses persist", "m": {"sales": [0.18, 0.19, 0.2, 0.21, 0.22, 0.24, 0.26, 0.29, 0.34, 0.42], "margin": [-580, -560, -540, -520, -500, -480, -460, -440, -410, -380], "growth": [14.2, 15.8, 17.4, 19.0, 20.6, 22.4, 24.8, 27.5, 31.0, 35.4], "profit": [-1.04, -1.06, -1.08, -1.09, -1.1, -1.15, -1.2, -1.28, -1.39, -1.6]}, "y": {"sales": [0.32, 0.48, 0.5, 1.14, 2.27, 2.16, 1.9, 2.15, 2.48, 2.95], "margin": [-420, -450, -520, -580, -448, -635, -848, -820, -680, -510], "growth": [45.0, 50.0, 4.2, 128.0, 99.1, -4.8, -12.0, 13.2, 15.3, 19.0], "profit": [-1.34, -2.16, -2.6, -6.61, -10.17, -13.72, -16.11, -17.63, -16.86, -15.04]}}, {"name": "索尼 Sony", "enName": "Sony Group", "ticker": "6758.T", "product": "PS VR2 & 专业空间显示设备", "enProduct": "PS VR2 & Spatial Content Display", "desc": "依托 PlayStation 主机与 Micro-OLED 光学供应链深耕游戏及专业 XR", "enDesc": "Leverages PlayStation ecosystem & Micro-OLED optics for gaming & pro XR", "m": {"sales": [0.06, 0.06, 0.07, 0.07, 0.07, 0.08, 0.08, 0.09, 0.1, 0.11], "margin": [6.5, 6.8, 7.0, 7.2, 7.4, 7.6, 7.8, 8.0, 8.2, 8.5], "growth": [-4.2, -3.5, -2.0, -0.5, 1.2, 2.8, 4.0, 5.4, 6.8, 8.2], "profit": [0.0, 0.0, 0.0, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]}, "y": {"sales": [0.42, 0.54, 0.62, 0.58, 0.45, 0.38, 0.85, 0.78, 0.82, 0.9], "margin": [5.2, 6.0, 6.5, 6.2, 5.5, 4.8, 7.0, 6.8, 7.4, 7.9], "growth": [35.0, 28.6, 14.8, -6.5, -22.4, -15.6, 123.7, -8.2, 5.1, 9.8], "profit": [0.02, 0.03, 0.04, 0.04, 0.02, 0.02, 0.06, 0.05, 0.06, 0.07]}}], "watch": [{"name": "佳明 Garmin", "enName": "Garmin Ltd.", "ticker": "GRMN", "product": "Fenix / Forerunner 专业运动手表", "enProduct": "Fenix / Forerunner Sport Watches", "desc": "户外与专业运动表高壁垒龙头，营业利润率超 25%，直接对标 Apple Watch Ultra", "enDesc": "Pro outdoor & fitness watch leader (>25% margin), direct Apple Watch Ultra rival", "m": {"sales": [0.56, 0.58, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.73, 0.76], "margin": [23.8, 24.0, 24.2, 24.4, 24.6, 24.8, 25.0, 25.2, 25.4, 25.6], "growth": [14.5, 15.0, 15.6, 16.2, 16.8, 17.4, 18.0, 18.4, 19.0, 19.6], "profit": [0.13, 0.14, 0.15, 0.15, 0.16, 0.16, 0.17, 0.18, 0.19, 0.19]}, "y": {"sales": [3.12, 3.35, 3.76, 4.19, 4.98, 4.86, 5.23, 6.3, 7.18, 7.85], "margin": [22.1, 20.8, 25.3, 23.7, 21.7, 20.0, 24.6, 22.4, 24.2, 25.0], "growth": [3.3, 7.4, 12.2, 11.4, 18.9, -2.4, 7.6, 20.5, 14.0, 9.3], "profit": [0.69, 0.7, 0.95, 0.99, 1.08, 0.97, 1.29, 1.41, 1.74, 1.96]}}, {"name": "华为 Huawei", "enName": "Huawei", "ticker": "未上市", "product": "Watch GT 6 / Ultimate 非凡大师", "enProduct": "Watch GT 6 / Ultimate Series", "desc": "长续航与玄玑健康监测发力，全球腕戴出货量跃居前列并持续蚕食中高端份额", "enDesc": "Long-battery & TruSense health tech driving top global wrist-wearable shipments", "m": {"sales": [0.48, 0.5, 0.52, 0.54, 0.56, 0.59, 0.62, 0.65, 0.68, 0.72], "margin": [16.2, 16.4, 16.6, 16.8, 17.0, 17.2, 17.4, 17.6, 17.8, 18.0], "growth": [22.0, 23.4, 24.6, 25.8, 26.5, 27.2, 28.0, 28.8, 29.5, 30.4], "profit": [0.08, 0.08, 0.09, 0.09, 0.1, 0.1, 0.11, 0.11, 0.12, 0.13]}, "y": {"sales": [1.4, 1.9, 2.5, 3.1, 3.4, 3.6, 4.3, 5.4, 6.6, 7.8], "margin": [13.0, 13.5, 14.0, 14.5, 14.8, 15.0, 15.6, 16.4, 17.0, 17.6], "growth": [40.0, 35.7, 31.6, 24.0, 9.7, 5.9, 19.4, 25.6, 22.2, 18.2], "profit": [0.18, 0.26, 0.35, 0.45, 0.5, 0.54, 0.67, 0.89, 1.12, 1.37]}}], "airpods": [{"name": "索尼 Sony", "enName": "Sony Group", "ticker": "6758.T", "product": "WF-1000XM6 / WH-1000XM6 降噪耳机", "enProduct": "WF/WH-1000XM6 Noise-Canceling Audio", "desc": "主动降噪与 LDAC 高解析音频标杆，在高端头戴与 TWS 细分市场稳居前列", "enDesc": "ANC & hi-res LDAC benchmark across flagship over-ear and TWS headphones", "m": {"sales": [0.42, 0.41, 0.43, 0.44, 0.45, 0.47, 0.48, 0.49, 0.51, 0.54], "margin": [12.4, 12.2, 12.5, 12.6, 12.8, 13.0, 13.2, 13.3, 13.5, 13.8], "growth": [4.5, 4.8, 5.2, 5.6, 6.0, 6.4, 6.8, 7.1, 7.5, 8.0], "profit": [0.05, 0.05, 0.05, 0.06, 0.06, 0.06, 0.06, 0.07, 0.07, 0.07]}, "y": {"sales": [3.6, 3.8, 4.1, 4.4, 4.8, 4.9, 5.0, 5.2, 5.5, 5.8], "margin": [10.5, 10.8, 11.2, 11.6, 12.0, 12.2, 12.4, 12.6, 12.9, 13.2], "growth": [6.0, 5.6, 7.9, 7.3, 9.1, 2.1, 2.0, 4.0, 5.8, 5.5], "profit": [0.38, 0.41, 0.46, 0.51, 0.58, 0.6, 0.62, 0.66, 0.71, 0.77]}}, {"name": "三星 / 哈曼 Harman", "enName": "Samsung / Harman Audio", "ticker": "005930.KS", "product": "Galaxy Buds 3 Pro & JBL 声学", "enProduct": "Galaxy Buds 3 Pro & JBL Audio", "desc": "覆盖安卓手机生态与全球大众无线音频，JBL 品牌带动规模化出货", "enDesc": "Spans Galaxy ecosystem & mass wireless audio led by JBL global scale", "m": {"sales": [0.86, 0.85, 0.88, 0.9, 0.92, 0.95, 0.97, 0.99, 1.02, 1.06], "margin": [9.2, 9.1, 9.3, 9.4, 9.6, 9.8, 10.0, 10.1, 10.3, 10.5], "growth": [5.2, 5.4, 5.8, 6.1, 6.5, 7.0, 7.4, 7.8, 8.2, 8.6], "profit": [0.08, 0.08, 0.08, 0.08, 0.09, 0.09, 0.1, 0.1, 0.11, 0.11]}, "y": {"sales": [7.4, 8.0, 8.6, 7.9, 8.8, 9.8, 10.6, 10.9, 11.4, 12.0], "margin": [6.8, 7.2, 7.8, 7.4, 8.2, 8.6, 9.0, 9.3, 9.6, 9.9], "growth": [12.0, 8.1, 7.5, -8.1, 11.4, 11.4, 8.2, 2.8, 4.6, 5.3], "profit": [0.5, 0.58, 0.67, 0.58, 0.72, 0.84, 0.95, 1.01, 1.09, 1.19]}}], "silicon": [{"name": "高通 Qualcomm", "enName": "Qualcomm", "ticker": "QCOM", "product": "骁龙 8 Elite / X Elite (QCT 芯片)", "enProduct": "Snapdragon 8 & X Elite (QCT)", "desc": "安卓旗舰手机与 Windows on Arm 核心芯片龙头，QCT 年营收超 $40B、利润率 ~30%", "enDesc": "Flagship Android & Windows-on-Arm silicon leader (~$40B+ QCT revenue, ~30% margin)", "m": {"sales": [3.25, 3.3, 3.38, 3.45, 3.52, 3.6, 3.68, 3.74, 3.82, 3.92], "margin": [28.4, 28.6, 28.8, 29.0, 29.2, 29.5, 29.8, 30.0, 30.2, 30.5], "growth": [11.2, 11.8, 12.4, 13.0, 13.5, 14.0, 14.5, 15.0, 15.4, 16.0], "profit": [0.92, 0.94, 0.97, 1.0, 1.03, 1.06, 1.1, 1.12, 1.15, 1.2]}, "y": {"sales": [16.5, 17.3, 14.6, 16.5, 27.0, 37.7, 30.4, 33.2, 38.4, 42.6], "margin": [18.5, 19.2, 17.8, 20.4, 27.8, 31.2, 26.4, 28.2, 29.6, 30.2], "growth": [6.5, 4.8, -15.6, 13.0, 63.6, 39.6, -19.4, 9.2, 15.7, 10.9], "profit": [3.05, 3.32, 2.6, 3.37, 7.51, 11.76, 8.03, 9.36, 11.37, 12.87]}}, {"name": "AMD", "enName": "AMD", "ticker": "AMD", "product": "Ryzen AI / EPYC / Instinct 芯片", "enProduct": "Ryzen AI / EPYC / Instinct Silicon", "desc": "x86 笔记本与数据中心双线发力，2026 Q3 单季营收 $13.4B，数据中心占比 63.9%", "enDesc": "Scaling across AI PCs & data centers ($13.4B Q3'26 rev, 63.9% Data Center mix)", "m": {"sales": [3.65, 3.78, 3.92, 4.05, 4.2, 4.35, 4.48, 4.62, 4.78, 4.95], "margin": [21.5, 22.0, 22.4, 22.8, 23.2, 23.6, 24.0, 24.4, 24.8, 25.2], "growth": [28.4, 30.2, 32.0, 34.5, 36.8, 39.0, 41.2, 43.0, 44.8, 46.5], "profit": [0.78, 0.83, 0.88, 0.92, 0.97, 1.03, 1.08, 1.13, 1.19, 1.25]}, "y": {"sales": [5.3, 6.5, 6.7, 9.8, 16.4, 23.6, 22.7, 25.8, 34.2, 48.6], "margin": [4.2, 7.8, 9.4, 15.2, 21.8, 22.4, 18.5, 20.4, 22.6, 24.5], "growth": [24.0, 22.6, 3.1, 46.3, 67.3, 43.9, -3.8, 13.7, 32.6, 42.1], "profit": [0.22, 0.51, 0.63, 1.49, 3.58, 5.29, 4.2, 5.26, 7.73, 11.91]}}], "ai": [{"name": "OpenAI", "enName": "OpenAI", "ticker": "未上市", "product": "ChatGPT & GPT-5 / API 生态", "enProduct": "ChatGPT & GPT-5 / API Platform", "desc": "2025 ARR 破 $20B，2026 年中运行率超 $40B；月活与付费订阅遥遥领先，但算力投入高", "enDesc": "$20B+ 2025 ARR & $40B+ mid-2026 run-rate; leading consumer & API AI adoption", "m": {"sales": [2.0, 2.2, 2.45, 2.75, 3.05, 3.35, 3.6, 3.85, 4.1, 4.4], "margin": [-24.0, -22.5, -21.0, -19.5, -18.0, -16.5, -15.0, -14.0, -13.0, -12.0], "growth": [195.0, 188.0, 182.0, 176.0, 170.0, 165.0, 158.0, 152.0, 146.0, 140.0], "profit": [-0.48, -0.5, -0.51, -0.54, -0.55, -0.55, -0.54, -0.54, -0.53, -0.53]}, "y": {"sales": [0.01, 0.02, 0.03, 0.05, 0.08, 0.2, 1.6, 4.0, 13.5, 36.0], "margin": [-180, -160, -150, -140, -130, -120, -65.0, -48.0, -32.0, -18.0], "growth": [100.0, 100.0, 50.0, 66.7, 60.0, 150.0, 700.0, 150.0, 237.5, 166.7], "profit": [-0.02, -0.03, -0.04, -0.07, -0.1, -0.24, -1.04, -1.92, -4.32, -6.48]}}, {"name": "微软 Microsoft", "enName": "Microsoft", "ticker": "MSFT", "product": "Microsoft 365 Copilot & Azure AI", "enProduct": "Microsoft 365 Copilot & Azure AI", "desc": "FY26 微软云单季 $59.3B (+27%)、Azure +43%，企业办公 Copilot 与云 AI 商业化领跑", "enDesc": "Microsoft Cloud $59.3B/Q (+27%) & Azure +43% in FY26; leads enterprise AI seats", "m": {"sales": [2.6, 2.75, 2.92, 3.1, 3.28, 3.48, 3.7, 3.92, 4.15, 4.42], "margin": [38.0, 38.4, 38.8, 39.2, 39.5, 39.8, 40.2, 40.5, 40.8, 41.2], "growth": [68.0, 70.5, 72.0, 74.2, 76.0, 78.5, 80.2, 82.0, 84.5, 86.0], "profit": [0.99, 1.06, 1.13, 1.22, 1.3, 1.39, 1.49, 1.59, 1.69, 1.82]}, "y": {"sales": [0.4, 0.7, 1.2, 2.0, 3.4, 5.2, 8.5, 14.2, 24.8, 42.5], "margin": [24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 35.5, 37.0, 38.5, 40.2], "growth": [70.0, 75.0, 71.4, 66.7, 70.0, 52.9, 63.5, 67.1, 74.6, 71.4], "profit": [0.1, 0.18, 0.34, 0.6, 1.09, 1.77, 3.02, 5.25, 9.55, 17.09]}}], "services": [{"name": "Alphabet (Google)", "enName": "Alphabet (Google)", "ticker": "GOOGL", "product": "Google Play / YouTube 订阅与云服务", "enProduct": "Play, Subscriptions, Devices & Cloud", "desc": "Google 订阅平台与 Cloud 双轮高增，2026/Q3 单季云营收 $30.7B (+102.6%)", "enDesc": "Play/One subscriptions + Google Cloud ($30.7B Q3'26, +102.6% YoY)", "m": {"sales": [10.2, 10.6, 11.0, 11.4, 11.9, 12.4, 13.0, 13.5, 14.1, 14.8], "margin": [31.5, 32.0, 32.4, 32.8, 33.2, 33.6, 34.0, 34.4, 34.8, 35.2], "growth": [32.0, 34.5, 36.8, 39.0, 41.5, 44.0, 46.8, 49.2, 51.5, 54.0], "profit": [3.21, 3.39, 3.56, 3.74, 3.95, 4.17, 4.42, 4.64, 4.91, 5.21]}, "y": {"sales": [14.2, 18.6, 25.9, 34.8, 47.2, 55.4, 67.8, 83.6, 106.7, 148.5], "margin": [10.2, 12.4, 14.8, 16.5, 19.2, 21.4, 24.6, 27.8, 30.5, 33.8], "growth": [28.0, 31.0, 39.2, 34.4, 35.6, 17.4, 22.4, 23.3, 27.6, 39.2], "profit": [1.45, 2.31, 3.83, 5.74, 9.06, 11.86, 16.68, 23.24, 32.54, 50.19]}}, {"name": "亚马逊 Amazon", "enName": "Amazon", "ticker": "AMZN", "product": "Prime 订阅服务 & 数字媒体生态", "enProduct": "Prime Subscriptions & Digital Media", "desc": "全球 2 亿+ Prime 付费会员贡献高黏性经常性收入，叠加 Prime Video 广告变现", "enDesc": "200M+ Prime members driving recurring subscription & Prime Video ad growth", "m": {"sales": [4.15, 4.2, 4.26, 4.32, 4.38, 4.44, 4.5, 4.56, 4.62, 4.7], "margin": [24.0, 24.2, 24.5, 24.8, 25.0, 25.2, 25.5, 25.8, 26.0, 26.2], "growth": [11.2, 11.5, 11.8, 12.0, 12.2, 12.4, 12.6, 12.8, 13.0, 13.2], "profit": [1.0, 1.02, 1.04, 1.07, 1.09, 1.12, 1.15, 1.18, 1.2, 1.23]}, "y": {"sales": [9.7, 14.2, 19.2, 25.2, 31.8, 35.2, 40.2, 44.4, 49.6, 54.8], "margin": [16.5, 17.8, 19.0, 20.4, 21.6, 22.2, 23.0, 23.8, 24.6, 25.4], "growth": [52.0, 46.4, 35.2, 31.3, 26.2, 10.7, 14.2, 10.4, 11.7, 10.5], "profit": [1.6, 2.53, 3.65, 5.14, 6.87, 7.81, 9.25, 10.57, 12.2, 13.92]}}], "retail": [{"name": "百思买 Best Buy", "enName": "Best Buy", "ticker": "BBY", "product": "消费电子全渠道零售门店", "enProduct": "Consumer Electronics Omnichannel Retail", "desc": "北美最大消费电子零售商（FY26 营收 $42.8B），但多品牌分销净利率仅 ~3.5%", "enDesc": "Top US CE retailer ($42.8B FY26 rev), but multi-brand retail net margin is ~3.5%", "m": {"sales": [3.18, 3.12, 3.24, 3.3, 3.36, 3.45, 3.52, 3.6, 4.25, 4.85], "margin": [3.2, 3.1, 3.3, 3.4, 3.4, 3.5, 3.5, 3.6, 3.8, 4.1], "growth": [-1.2, -0.8, 0.4, 0.9, 1.4, 1.8, 2.2, 2.5, 3.0, 3.4], "profit": [0.1, 0.1, 0.11, 0.11, 0.11, 0.12, 0.12, 0.13, 0.16, 0.2]}, "y": {"sales": [39.4, 42.2, 42.9, 43.6, 47.3, 51.8, 46.3, 43.5, 41.6, 42.8], "margin": [3.1, 2.4, 3.4, 3.5, 3.8, 4.7, 3.1, 2.9, 3.2, 3.5], "growth": [-0.3, 7.1, 1.7, 1.6, 8.5, 9.5, -10.6, -6.0, -4.4, 2.9], "profit": [1.22, 1.01, 1.46, 1.53, 1.8, 2.43, 1.44, 1.26, 1.33, 1.5]}}, {"name": "小米之家 Xiaomi", "enName": "Xiaomi Home Retail", "ticker": "1810.HK", "product": "人车家全生态线下直营/授权店", "enProduct": "Human x Car x Home Retail Stores", "desc": "全球超 1.5 万家门店融合手机、IoT 与智能电动车展销，坪效与复购快速爬升", "enDesc": "15,000+ stores blending smartphones, IoT & EV showrooms with rising store productivity", "m": {"sales": [1.45, 1.5, 1.56, 1.62, 1.68, 1.75, 1.82, 1.9, 2.02, 2.15], "margin": [7.2, 7.4, 7.5, 7.6, 7.8, 8.0, 8.1, 8.2, 8.4, 8.6], "growth": [19.5, 20.8, 22.0, 23.2, 24.5, 25.8, 27.0, 28.4, 29.8, 31.2], "profit": [0.1, 0.11, 0.12, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18]}, "y": {"sales": [4.2, 6.5, 8.4, 10.2, 13.8, 12.6, 13.4, 15.8, 18.6, 22.4], "margin": [4.5, 5.0, 5.4, 5.8, 6.4, 5.8, 6.6, 7.2, 7.6, 8.1], "growth": [65.0, 54.8, 29.2, 21.4, 35.3, -8.7, 6.3, 17.9, 17.7, 20.4], "profit": [0.19, 0.33, 0.45, 0.59, 0.88, 0.73, 0.88, 1.14, 1.41, 1.81]}}]};
+  var PEER_COLORS = [
+    { stroke: '#7C3AED', bg: 'rgba(124, 58, 237, 0.08)', ring: 'rgba(124, 58, 237, 0.18)' },
+    { stroke: '#E11D48', bg: 'rgba(225, 29, 72, 0.08)',  ring: 'rgba(225, 29, 72, 0.18)' }
+  ];
+  var SELF_PROFIT_COLOR = '#0EA5E9';
+
   var ecoState = {
     view: 'viewA',
     series: { s1: true, s2: true, s3: false },
+    peers: { p0: true, p1: true },
     hoverIdx: -1,
     selectedSupplierKey: null
   };
+
+  function getActivePeers() {
+    if (ecoState.selectedSupplierKey) return [];
+    var card = document.getElementById('tdEcoChartCard');
+    var pid = (card && card.getAttribute('data-prod-id')) || 'iphone';
+    return PEER_BENCHMARKS[pid] || [];
+  }
+
+  function isEcoEn() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  }
+
+  function fmtProfitVal(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    var sign = v < 0 ? '-' : '';
+    var a = Math.abs(v);
+    if (a >= 100) return sign + '$' + a.toFixed(0) + 'B';
+    if (a >= 10) return sign + '$' + a.toFixed(1) + 'B';
+    if (a >= 0.05) return sign + '$' + a.toFixed(2) + 'B';
+    return sign + '$' + (a * 1000).toFixed(0) + 'M';
+  }
+
+  function renderPeersPanel() {
+    var legPeersWrap = document.getElementById('tdEcoPeerLegendPills');
+    var peers = getActivePeers();
+    if (!peers.length) {
+      if (legPeersWrap) legPeersWrap.innerHTML = '';
+      return;
+    }
+    var enLeg = isEcoEn();
+    if (legPeersWrap) {
+      legPeersWrap.innerHTML = peers.map(function(peer, idx) {
+        var pKey = idx === 0 ? 'p0' : 'p1';
+        var isOn = Boolean(ecoState.peers[pKey]);
+        var col = (PEER_COLORS[idx] || PEER_COLORS[0]).stroke;
+        var shortName = enLeg ? peer.enName.split(' ')[0] : peer.name.split(' ')[0];
+        var lbl = shortName + (enLeg ? ' Net Margin (%)' : ' 净利润率 (%)');
+        return '<button type="button" class="td-eco-legend-pill' + (isOn ? '' : ' muted') + '" data-tdeco-peer="' + pKey + '" title="' + (enLeg ? 'Toggle competitor net profit margin curve' : '点击显隐该竞品净利润率曲线') + '">' +
+          '<span class="td-eco-legend-dot" style="background:' + col + ';"></span>' +
+          '<span>' + lbl + '</span>' +
+          '</button>';
+      }).join('');
+    }
+  }
+
+
   var hitRegions = [];
   var tooltipEl = null;
 
@@ -18066,8 +19174,8 @@ document.addEventListener('keydown', (e) => {
     var ds = ecoState.view === 'viewA' ? biz.m : biz.y;
     if (titleEl) {
       titleEl.textContent = ecoState.view === 'viewA'
-        ? (biz.label + ' · 近十月销售额、净利润率与增长率（2026.03–12）')
-        : (biz.label + ' · 近十年销售额、净利润率与增长率（FY17–FY26）');
+        ? (biz.label + ' · 近十月销售额与竞品净利润率对比（2026.03–12）')
+        : (biz.label + ' · 近十年销售额与竞品净利润率对比（FY17–FY26）');
     }
     if (subEl) subEl.textContent = ds.sub;
 
@@ -18075,7 +19183,7 @@ document.addEventListener('keydown', (e) => {
     if (metaEl) {
       var nextMeta =
         '<span style="color:' + pal.c1 + ';">■ 左轴：' + biz.label + '销售额 ($B)</span>' +
-        '<span><span style="color:' + pal.c2 + ';">● 净利润率 (%)</span> &nbsp;<span style="color:' + pal.c3 + ';">● 销售额增长率 (%)</span></span>';
+        '<span><span style="color:' + pal.c2 + ';">● 净利润率 (%)</span></span>';
       if (metaEl.dataset.lastMeta !== nextMeta) {
         metaEl.dataset.lastMeta = nextMeta;
         metaEl.innerHTML = nextMeta;
@@ -18094,7 +19202,29 @@ document.addEventListener('keydown', (e) => {
       var sKey = pills[i].getAttribute('data-tdeco-series');
       if (sKey) pills[i].classList.toggle('muted', !ecoState.series[sKey]);
     }
+    if (metaEl) {
+      var actPeers = getActivePeers();
+      var anyPeerOn = actPeers.length && (ecoState.peers.p0 || ecoState.peers.p1);
+      if (anyPeerOn) {
+        var en = isEcoEn();
+        var rightMeta = '<span style="color:' + pal.c2 + ';">● ' + (en ? 'Apple Net Margin (%)' : '苹果净利润率 (%)') + '</span>';
+        if (ecoState.peers.p0 && actPeers[0]) {
+          rightMeta += ' &nbsp;<span style="color:' + PEER_COLORS[0].stroke + ';">● ' + (en ? actPeers[0].enName.split(' ')[0] : actPeers[0].name.split(' ')[0]) + (en ? ' Margin' : '净利率') + '</span>';
+        }
+        if (ecoState.peers.p1 && actPeers[1]) {
+          rightMeta += ' &nbsp;<span style="color:' + PEER_COLORS[1].stroke + ';">● ' + (en ? actPeers[1].enName.split(' ')[0] : actPeers[1].name.split(' ')[0]) + (en ? ' Margin' : '净利率') + '</span>';
+        }
+        var comboMeta =
+          '<span><span style="color:' + pal.c1 + ';">■ ' + (en ? 'Left Axis: Sales ($B)' : '左轴：销售额 ($B)') + '</span></span>' +
+          '<span>' + rightMeta + '</span>';
+        if (metaEl.dataset.lastMeta !== comboMeta) {
+          metaEl.dataset.lastMeta = comboMeta;
+          metaEl.innerHTML = comboMeta;
+        }
+      }
+    }
     syncSupplierCardHighlights();
+    renderPeersPanel();
   }
 
   function drawDetailEcoChart() {
@@ -18135,13 +19265,27 @@ document.addEventListener('keydown', (e) => {
     var ph = h - pad.top - pad.bottom;
 
     // Left Y-axis scale (Sales $B)
-    var rawMaxSales = Math.max.apply(null, ds.sales);
+    var activePeers = getActivePeers();
+    var anyPeerOn = activePeers.length > 0 && (ecoState.peers.p0 || ecoState.peers.p1);
+    var allLeftVals = ds.sales.slice();
+    var rawMaxSales = Math.max.apply(null, allLeftVals.concat([0.1]));
     var maxSales = niceMax(rawMaxSales * 1.18);
+    var minSales = 0;
 
     // Right Y-axis scale (% for Net Profit Margin & Sales Growth Rate)
     var pctVals = [];
     if (ecoState.series.s2) pctVals = pctVals.concat(ds.margin);
     if (ecoState.series.s3) pctVals = pctVals.concat(ds.growth);
+    if (anyPeerOn) {
+      for (var pm = 0; pm < activePeers.length; pm++) {
+        var pmk = pm === 0 ? 'p0' : 'p1';
+        if (ecoState.peers[pmk]) {
+          var pmArr = isMonthly ? activePeers[pm].m.margin : activePeers[pm].y.margin;
+          // Clamp extreme XR/AI startup margins (<-100%) only for axis scaling readability? Keep exact values!
+          pctVals = pctVals.concat(pmArr);
+        }
+      }
+    }
     if (!pctVals.length) pctVals = ds.margin.concat(ds.growth);
     var rawMinPct = Math.min.apply(null, pctVals);
     var rawMaxPct = Math.max.apply(null, pctVals);
@@ -18150,7 +19294,8 @@ document.addEventListener('keydown', (e) => {
     if (maxPct - minPct < 20) maxPct = minPct + 20;
 
     function ySales(v) {
-      return pad.top + ph - (v / maxSales) * ph;
+      var span = (maxSales - minSales) || 1;
+      return pad.top + ph - ((v - minSales) / span) * ph;
     }
     function yPct(v) {
       return pad.top + ph - ((v - minPct) / (maxPct - minPct)) * ph;
@@ -18172,7 +19317,8 @@ document.addEventListener('keydown', (e) => {
 
       ctx.fillStyle = pal.tick;
       ctx.textAlign = 'right';
-      ctx.fillText(fmtSalesAxis(maxSales * ratio, maxSales), pad.left - 7, gy);
+      var sTick = minSales + ratio * (maxSales - minSales);
+      ctx.fillText((sTick < -0.001 ? '-' : '') + fmtSalesAxis(Math.abs(sTick), Math.max(maxSales, Math.abs(minSales))), pad.left - 7, gy);
 
       var pctTick = minPct + ratio * (maxPct - minPct);
       ctx.fillStyle = pal.c2;
@@ -18214,7 +19360,8 @@ document.addEventListener('keydown', (e) => {
       // Series 1: Sales bars
       if (ecoState.series.s1 && ds.sales[i] > 0) {
         var bY = ySales(ds.sales[i]);
-        var bH = Math.max(2, pad.top + ph - bY);
+        var zeroY = ySales(0);
+        var bH = Math.max(2, zeroY - bY);
         var bX = cx - barW / 2;
         var grad = ctx.createLinearGradient(0, bY, 0, pad.top + ph);
         if (ecoState.hoverIdx === i) {
@@ -18257,8 +19404,87 @@ document.addEventListener('keydown', (e) => {
           '• 销售额：<strong>' + fmtSalesVal(ds.sales[i]) + '</strong>（估算净利 <strong>' + fmtSalesVal(profit) + '</strong>）<br/>' +
           '• 净利润率：<strong>' + ds.margin[i].toFixed(1) + '%</strong><br/>' +
           '• 销售额增长率：<strong>' + gSign + ds.growth[i].toFixed(1) + '% YoY</strong><br/>' +
-          '• ' + biz.unitDesc + '：<strong>' + ds.vol[i] + '</strong>'
+          '• ' + biz.unitDesc + '：<strong>' + ds.vol[i] + '</strong>' +
+          (activePeers.length ? (
+            '<div style="margin-top:6px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.35);font-size:11px;">' +
+            '<div style="font-weight:700;opacity:0.8;margin-bottom:3px;">' + (isEcoEn() ? 'Net Profit Margin Comparison (%)' : '净利润率同期对比 (%)') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;gap:10px;line-height:1.45;">' +
+              '<span style="color:' + SELF_PROFIT_COLOR + ';font-weight:700;">● ' + (isEcoEn() ? 'Apple Net Profit' : '苹果净利润') + '</span>' +
+              '<span><strong>' + fmtProfitVal(profit) + '</strong> (' + ds.margin[i].toFixed(1) + '%)</span>' +
+            '</div>' +
+            activePeers.map(function(pr, pidx) {
+              var pds = isMonthly ? pr.m : pr.y;
+              var col = (PEER_COLORS[pidx] || PEER_COLORS[0]).stroke;
+              var pp = pds.profit[i];
+              return '<div style="display:flex;justify-content:space-between;gap:10px;line-height:1.45;">' +
+                '<span style="color:' + col + ';font-weight:700;">● ' + (isEcoEn() ? pr.enName : pr.name) + '</span>' +
+                '<span><strong>' + fmtProfitVal(pp) + '</strong> (' + pds.margin[i].toFixed(1) + '%)</span>' +
+                '</div>';
+            }).join('') +
+            '</div>'
+          ) : '')
       });
+    }
+
+    // Zero % baseline if negative net profit margin is present
+    if (minPct < 0) {
+      ctx.save();
+      ctx.strokeStyle = pal.isDark ? 'rgba(148,163,184,0.45)' : 'rgba(71,85,105,0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yPct(0));
+      ctx.lineTo(W - pad.right, yPct(0));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw Competitor Net Profit Margin (%) Curves (Right % Axis, Violet & Rose Dashed)
+    if (anyPeerOn) {
+      var placedEndBadgeYs = [];
+      for (var pj = 0; pj < activePeers.length; pj++) {
+        var pKey = pj === 0 ? 'p0' : 'p1';
+        if (!ecoState.peers[pKey]) continue;
+        var pSeries = isMonthly ? activePeers[pj].m.margin : activePeers[pj].y.margin;
+        var pCol = (PEER_COLORS[pj] || PEER_COLORS[0]).stroke;
+        var pPts = [];
+        for (var px = 0; px < n; px++) {
+          pPts.push({ x: pad.left + step * (px + 0.5), y: yPct(pSeries[px]), val: pSeries[px] });
+        }
+        if (pPts.length) {
+          ctx.save();
+          drawSmoothLine(ctx, pPts);
+          ctx.strokeStyle = pCol;
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          for (var pk2 = 0; pk2 < pPts.length; pk2++) {
+            ctx.beginPath();
+            ctx.arc(pPts[pk2].x, pPts[pk2].y, ecoState.hoverIdx === pk2 ? 4.8 : 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = pCol;
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = pal.isDark ? '#0F1924' : '#FFFFFF';
+            ctx.stroke();
+            if (ecoState.hoverIdx === pk2 || pk2 === n - 1) {
+              var pShort = (isEcoEn() ? activePeers[pj].enName.split(' ')[0] : activePeers[pj].name.split(' ')[0]);
+              var pLabel = pShort + ' ' + pPts[pk2].val.toFixed(1) + '%';
+              var pBy = pPts[pk2].y - 13;
+              // Prevent overlapping X-axis tick labels or previous peer badge
+              for (var bi = 0; bi < placedEndBadgeYs.length; bi++) {
+                if (pk2 === n - 1 && Math.abs(pBy - placedEndBadgeYs[bi]) < 19) {
+                  pBy = placedEndBadgeYs[bi] - 20;
+                }
+              }
+              pBy = Math.min(pad.top + ph - 14, Math.max(pad.top + 11, pBy));
+              if (pk2 === n - 1) placedEndBadgeYs.push(pBy);
+              drawValueBadge(ctx, pLabel, pPts[pk2].x, pBy, pCol, pal);
+            }
+          }
+          ctx.restore();
+        }
+      }
     }
 
     // Series 3: Sales YoY Growth Rate curve (amber dashed smooth curve)
@@ -18382,6 +19608,18 @@ document.addEventListener('keydown', (e) => {
     var prodSwitch = e.target.closest && e.target.closest('[data-td-product]');
     if (prodSwitch) {
       ecoState.selectedSupplierKey = null;
+      ecoState.peers.p0 = true;
+      ecoState.peers.p1 = true;
+    }
+
+    var peerBtn = e.target.closest && e.target.closest('[data-tdeco-peer]');
+    if (peerBtn) {
+      var pKey = peerBtn.getAttribute('data-tdeco-peer');
+      if (pKey && typeof ecoState.peers[pKey] === 'boolean') {
+        ecoState.peers[pKey] = !ecoState.peers[pKey];
+        drawDetailEcoChart();
+      }
+      return;
     }
 
     var resetBtn = e.target.closest && e.target.closest('[data-tdeco-reset]');
@@ -18451,7 +19689,7 @@ document.addEventListener('keydown', (e) => {
     var themeMo = new MutationObserver(function() {
       if (document.getElementById('tdEcoChartCanvas')) drawDetailEcoChart();
     });
-    themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme'] });
+    themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme', 'lang'] });
   }
 
   // Redraw on resize
@@ -18478,7 +19716,7 @@ document.addEventListener('keydown', (e) => {
 
   var TOTAL_DATA = {
     m: {
-      title: '苹果全集团合并 · 近十月销售额、净利润率与增长率（2026.03–12）',
+      title: '苹果全集团合并 · 近十月销售额与竞品净利润率对比（2026.03–12）',
       sub: '近十月全集团合并销售额累计 $420.3B · 估算 GAAP 净利 $117.8B · 12月假日季峰值 $56.2B (+19.6% YoY)',
       sales:  [35.2, 34.4, 34.8, 35.6, 36.4, 37.8, 46.5, 49.8, 53.6, 56.2],
       ni:     [9.43, 9.18, 9.33, 9.61, 9.90, 10.36, 13.16, 14.34, 15.65, 16.52],
@@ -18487,7 +19725,7 @@ document.addEventListener('keydown', (e) => {
       note:   ['全集团合并口径', '全集团合并口径', '全集团合并口径', '全集团合并口径', '全集团合并口径', '全集团合并口径', '新品发布放量', '新品发布放量', '假日季旺季', '假日季峰值']
     },
     y: {
-      title: '苹果全集团合并 · 近十年销售额、净利润率与增长率（FY17–FY26）',
+      title: '苹果全集团合并 · 近十年销售额与竞品净利润率对比（FY17–FY26）',
       sub: 'SEC 10-K 口径 · 十年累计合并营收 $3,458.98B (9Y CAGR +8.5%) · 累计 GAAP 净利 $849.95B · FY26 净利率 27.6%',
       sales:  [229.23, 265.60, 260.17, 274.52, 365.82, 394.33, 383.29, 391.04, 416.16, 478.83],
       ni:     [48.35, 59.53, 55.26, 57.41, 94.68, 99.80, 97.00, 93.74, 112.01, 132.18],
@@ -19004,6 +20242,7 @@ document.addEventListener('keydown', (e) => {
     '联动': 'Graph',
     '高管': 'Execs',
     '财报': 'Financials',
+    '年季报': 'Filings',
     // Business tab filters & headers
     '全部业务': 'All',
     '6 大硬件拆解': '6 Hardware',
@@ -19330,6 +20569,7 @@ document.addEventListener('keydown', (e) => {
   function applyAttrs(root, lang) {
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll('input[placeholder]').forEach(el => {
+      if (el.closest && el.closest('[data-i18n-managed="1"]')) return;
       if (el.__origPh === undefined) el.__origPh = el.getAttribute('placeholder');
       const target = lang === 'en' ? (ATTR_MAP[el.__origPh] || translateText(el.__origPh)) : el.__origPh;
       if (el.getAttribute('placeholder') !== target) el.setAttribute('placeholder', target);
@@ -19395,6 +20635,1399 @@ document.addEventListener('keydown', (e) => {
     bind();
   }
 })();
+</script>
+
+
+<script>
+/* ============================================================================
+ * APPLE INC. (NASDAQ: AAPL) — 10-YEAR ANNUAL (FY17–FY26) & 9-QUARTER (2024/Q4–2026/Q4)
+ * INTERACTIVE SEC FINANCIALS ENGINE (1:1 Layout & Design Parity with Google Atlas)
+ * ============================================================================ */
+(function initAppleQuarterlyFinancials() {
+  // 1. VERIFIED 10-YEAR ANNUAL DATASET (FY2017–FY2026, USD Millions, EPS in USD)
+  const YEARS = ['FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'];
+
+  const A_RAW_ROWS = [
+    // Income Statement
+    { id:'rev',   cat:'income', major:true,  unit:'usd', zh:'总营收（净销售额）',         en:'Total Net Sales',
+      v:[229234,265595,260174,274515,365817,394328,383285,391035,416161,478834], prior16:215639 },
+    { id:'cor',   cat:'income', major:false, unit:'usd', zh:'营业成本',                   en:'Cost of Sales',
+      v:[141048,163756,161782,169559,212981,223546,214137,210352,220960,245232], prior16:131376 },
+    { id:'gp',    cat:'income', major:true,  unit:'usd', zh:'毛利润',                     en:'Gross Profit',
+      v:[88186,101839,98392,104956,152836,170782,169148,180683,195201,233602], prior16:84263 },
+    { id:'opex',  cat:'income', major:false, unit:'usd', zh:'总运营费用',                 en:'Total Operating Expenses',
+      v:[26842,30941,34462,38668,43887,51345,54847,57467,62151,75539], prior16:24239 },
+    { id:'rd',    cat:'income', major:true,  unit:'usd', zh:'研发费用（R&D）',            en:'Research & Development (R&D)',
+      v:[11581,14236,16217,18752,21914,26251,29915,31370,34550,45765], prior16:10045 },
+    { id:'sga',   cat:'income', major:true,  unit:'usd', zh:'销售与管理费用（SG&A）',     en:'Selling, General & Admin (SG&A)',
+      v:[15261,16705,18245,19916,21973,25094,24932,26097,27601,29774], prior16:14194 },
+    { id:'opinc', cat:'income', major:true,  unit:'usd', zh:'营业利润（Operating Income）', en:'Operating Income',
+      v:[61344,70898,63930,66288,108949,119437,114301,123216,133050,158063], prior16:60024 },
+    { id:'ebitda',cat:'income', major:false, unit:'usd', zh:'息税折旧摊销前利润（EBITDA）', en:'EBITDA',
+      v:[76570,87050,81860,81020,123140,133140,129190,134930,144430,172660], prior16:73330 },
+    { id:'oie',   cat:'income', major:false, unit:'usd', zh:'其他收支净额（OI&E）',       en:'Other Income / Expense, Net',
+      v:[2745,2005,1807,803,258,-334,-565,269,-321,1174], prior16:1348 },
+    { id:'ebt',   cat:'income', major:false, unit:'usd', zh:'税前利润（EBT）',            en:'Income Before Taxes',
+      v:[64089,72903,65737,67091,109207,119103,113736,123485,132729,159237], prior16:61372 },
+    { id:'tax',   cat:'income', major:false, unit:'usd', zh:'所得税费用',                 en:'Provision for Income Taxes',
+      v:[15738,13372,10481,9680,14527,19300,16741,29749,20719,27062], prior16:15685 },
+    { id:'ni',    cat:'income', major:true,  unit:'usd', zh:'归母净利润（GAAP）',         en:'Net Income (GAAP)',
+      v:[48351,59531,55256,57411,94680,99803,96995,93736,112010,132175], prior16:45687 },
+    { id:'eps',   cat:'income', major:true,  unit:'eps', zh:'稀释每股收益（Diluted EPS）', en:'Diluted EPS (USD)',
+      v:[2.30,2.98,2.97,3.28,5.61,6.11,6.13,6.08,7.46,8.98], prior16:2.08 },
+
+    // Product Segments
+    { id:'rev_iphone',    cat:'segment', major:true,  unit:'usd', zh:'iPhone 智能手机营收',          en:'iPhone Revenue',
+      v:[141319,166699,142381,137781,191973,205489,200583,201183,209586,254098], prior16:136700 },
+    { id:'rev_services',  cat:'segment', major:true,  unit:'usd', zh:'服务业务营收（Services）',     en:'Services Revenue',
+      v:[32700,39748,46291,53768,68425,78129,85200,96169,109158,123301], prior16:null },
+    { id:'rev_mac',       cat:'segment', major:true,  unit:'usd', zh:'Mac 电脑营收',                 en:'Mac Revenue',
+      v:[25850,25484,25740,28622,35190,40177,29357,29984,33708,37929], prior16:null },
+    { id:'rev_wearables', cat:'segment', major:false, unit:'usd', zh:'可穿戴、家居及配件营收',       en:'Wearables, Home & Accessories',
+      v:[12863,17381,24482,30620,38367,41241,39845,37005,35686,35577], prior16:null },
+    { id:'rev_ipad',      cat:'segment', major:false, unit:'usd', zh:'iPad 平板电脑营收',            en:'iPad Revenue',
+      v:[19222,18805,21280,23724,31862,29292,28300,26694,28023,27929], prior16:null },
+
+    // Balance Sheet
+    { id:'cash_st',      cat:'balance', major:true,  unit:'usd', zh:'现金及短期有价证券',       en:'Cash & ST Marketable Securities',
+      v:[74181,66301,100557,90943,62639,48304,61555,65171,54697,56722], prior16:67155 },
+    { id:'curr_assets',  cat:'balance', major:false, unit:'usd', zh:'流动资产合计',             en:'Total Current Assets',
+      v:[128645,131339,162819,143713,134836,135405,143566,152987,147957,173857], prior16:106869 },
+    { id:'total_assets', cat:'balance', major:true,  unit:'usd', zh:'总资产',                   en:'Total Assets',
+      v:[375319,365725,338516,323888,351002,352755,352583,364980,359241,404548], prior16:321686 },
+    { id:'curr_liab',    cat:'balance', major:false, unit:'usd', zh:'流动负债合计',             en:'Total Current Liabilities',
+      v:[100814,115929,105718,105392,125481,153982,145308,176392,165631,169915], prior16:79006 },
+    { id:'lt_debt',      cat:'balance', major:true,  unit:'usd', zh:'长期债务（非流动）',       en:'Long-Term Debt (Term Debt)',
+      v:[97207,93735,91807,98667,109106,98959,95281,85750,78328,68208], prior16:75427 },
+    { id:'total_liab',   cat:'balance', major:true,  unit:'usd', zh:'总负债',                   en:'Total Liabilities',
+      v:[241272,258578,248028,258549,287912,302083,290437,308030,285508,292455], prior16:193437 },
+    { id:'equity',       cat:'balance', major:true,  unit:'usd', zh:'股东权益合计',             en:"Total Shareholders' Equity",
+      v:[134047,107147,90488,65339,63090,50672,62146,56950,73733,112093], prior16:128249 },
+
+    // Cash Flow
+    { id:'ocf',   cat:'cashflow', major:true, unit:'usd', zh:'经营活动现金流（OCF）', en:'Operating Cash Flow (OCF)',
+      v:[64225,77434,69391,80674,104038,122151,110543,118254,111482,145097], prior16:65824 },
+    { id:'capex', cat:'cashflow', major:true, unit:'usd', zh:'资本开支（CapEx）',     en:'Capital Expenditures (CapEx)',
+      v:[12451,13313,10495,7309,11085,10708,10959,9447,12715,9041], prior16:12734 },
+    { id:'fcf',   cat:'cashflow', major:true, unit:'usd', zh:'自由现金流（FCF）',     en:'Free Cash Flow (FCF)',
+      v:[51774,64121,58896,73365,92953,111443,99584,108807,98767,136056], prior16:53090 },
+  ];
+
+  // 2. VERIFIED 9-QUARTER DATASET (FY24/Q4 – FY26/Q4, Apple Fiscal Quarters, USD Millions)
+  const QUARTERS = ['2024/Q4','2025/Q1','2025/Q2','2025/Q3','2025/Q4','2026/Q1','2026/Q2','2026/Q3','2026/Q4'];
+
+  const Q_RAW_ROWS = [
+    // Income Statement
+    { id:'rev',   cat:'income', major:true,  unit:'usd', zh:'单季总营收（净销售额）',      en:'Total Net Sales',
+      v:[94930,124300,95359,94036,102466,143756,111184,109417,114477], prior:[89498,119575,90753,85777] },
+    { id:'cor',   cat:'income', major:false, unit:'usd', zh:'营业成本',                    en:'Cost of Sales',
+      v:[51051,66025,50492,50318,54125,74525,56403,54647,59657], prior:[49071,64720,48482,46099] },
+    { id:'gp',    cat:'income', major:true,  unit:'usd', zh:'毛利润',                      en:'Gross Profit',
+      v:[43879,58275,44867,43718,48341,69231,54781,54770,54820], prior:[40427,54855,42271,39678] },
+    { id:'opex',  cat:'income', major:false, unit:'usd', zh:'总运营费用',                  en:'Total Operating Expenses',
+      v:[14288,15443,15278,15516,15914,18379,18896,19075,19189], prior:[13458,14482,14371,14326] },
+    { id:'rd',    cat:'income', major:true,  unit:'usd', zh:'研发费用（R&D）',             en:'Research & Development (R&D)',
+      v:[7765,8268,8550,8866,8866,10887,11420,11730,11728], prior:[7307,7696,7903,8006] },
+    { id:'sga',   cat:'income', major:true,  unit:'usd', zh:'销售与管理费用（SG&A）',      en:'Selling, General & Admin (SG&A)',
+      v:[6523,7175,6728,6650,7048,7492,7476,7345,7461], prior:[6151,6786,6468,6320] },
+    { id:'opinc', cat:'income', major:true,  unit:'usd', zh:'营业利润（Operating Income）', en:'Operating Income',
+      v:[29591,42832,29589,28202,32427,50852,35885,35695,35631], prior:[26969,40373,27900,25352] },
+    { id:'oie',   cat:'income', major:false, unit:'usd', zh:'其他收支净额（OI&E）',        en:'Other Income / Expense, Net',
+      v:[19,-248,-279,-171,377,150,-52,572,504], prior:[29,-50,158,142] },
+    { id:'ebt',   cat:'income', major:false, unit:'usd', zh:'税前利润（EBT）',             en:'Income Before Taxes',
+      v:[29610,42584,29310,28031,32804,51002,35833,36267,36135], prior:[26998,40323,28058,25494] },
+    { id:'tax',   cat:'income', major:false, unit:'usd', zh:'所得税费用',                  en:'Provision for Income Taxes',
+      v:[14874,6254,4530,4597,5338,8905,6255,6478,5424], prior:[4042,6407,4422,4046] },
+    { id:'ni',    cat:'income', major:true,  unit:'usd', zh:'归母净利润（GAAP）',          en:'Net Income (GAAP)',
+      v:[14736,36330,24780,23434,27466,42097,29578,29789,30711], prior:[22956,33916,23636,21448] },
+    { id:'eps',   cat:'income', major:true,  unit:'eps', zh:'稀释每股收益（Diluted EPS）', en:'Diluted EPS (USD)',
+      v:[0.97,2.40,1.65,1.57,1.85,2.84,2.01,2.02,2.10], prior:[1.46,2.18,1.53,1.40] },
+
+    // Product Segments
+    { id:'rev_iphone',    cat:'segment', major:true,  unit:'usd', zh:'iPhone 智能手机营收',          en:'iPhone Revenue',
+      v:[46222,69138,46841,44582,49025,85269,56994,54252,57583], prior:[43805,69702,45963,39296] },
+    { id:'rev_services',  cat:'segment', major:true,  unit:'usd', zh:'服务业务营收（Services）',     en:'Services Revenue',
+      v:[24972,26340,26645,27423,28750,30013,30976,30739,31573], prior:[22314,23117,23867,24213] },
+    { id:'rev_mac',       cat:'segment', major:true,  unit:'usd', zh:'Mac 电脑营收',                 en:'Mac Revenue',
+      v:[7744,8987,7949,8046,8726,8386,8399,10352,10792], prior:[7614,7780,7451,7009] },
+    { id:'rev_wearables', cat:'segment', major:false, unit:'usd', zh:'可穿戴、家居及配件营收',       en:'Wearables, Home & Accessories',
+      v:[9042,11747,7522,7404,9013,11493,7901,7883,8300], prior:[9322,13482,7913,8097] },
+    { id:'rev_ipad',      cat:'segment', major:false, unit:'usd', zh:'iPad 平板电脑营收',            en:'iPad Revenue',
+      v:[6950,8088,6402,6581,6952,8595,6914,6191,6229], prior:[6443,7023,5559,7162] },
+
+    // Balance Sheet
+    { id:'cash_eq',      cat:'balance', major:true,  unit:'usd', zh:'现金及现金等价物',       en:'Cash & Cash Equivalents',
+      v:[29943,30299,28162,36269,35934,45317,45570,39540,36305], prior:[29965,40760,32695,25565] },
+    { id:'total_assets', cat:'balance', major:true,  unit:'usd', zh:'总资产',                 en:'Total Assets',
+      v:[364980,344085,331233,331495,359241,379297,371080,383270,404548], prior:[352583,353514,337411,331612] },
+    { id:'total_liab',   cat:'balance', major:true,  unit:'usd', zh:'总负债',                 en:'Total Liabilities',
+      v:[308030,277327,264437,265665,285508,291107,264590,275750,292455], prior:[290437,279414,263217,264904] },
+    { id:'total_debt',   cat:'balance', major:true,  unit:'usd', zh:'有息总债务（Total Debt）', en:'Total Debt',
+      v:[106629,96799,98186,101698,98657,90510,84710,84340,80111], prior:[111088,108040,104590,101304] },
+    { id:'equity',       cat:'balance', major:true,  unit:'usd', zh:'股东权益合计',           en:"Total Shareholders' Equity",
+      v:[56950,66758,66796,65830,73733,88190,106490,107520,112093], prior:[62146,74100,74194,66708] },
+
+    // Cash Flow
+    { id:'ocf',       cat:'cashflow', major:true,  unit:'usd', zh:'经营活动现金流（OCF）',   en:'Operating Cash Flow (OCF)',
+      v:[26811,29935,23952,27867,29728,53925,28700,34372,28100], prior:[21598,39895,22690,28858] },
+    { id:'capex',     cat:'cashflow', major:true,  unit:'usd', zh:'资本开支（CapEx）',       en:'Capital Expenditures (CapEx)',
+      v:[2908,2940,3071,3462,3242,2373,1970,2457,2241], prior:[2163,2392,1996,2151] },
+    { id:'fcf',       cat:'cashflow', major:true,  unit:'usd', zh:'自由现金流（FCF）',       en:'Free Cash Flow (FCF)',
+      v:[23903,26995,20881,24405,26486,51552,26730,31915,25859], prior:[19435,37503,20694,26707] },
+    { id:'buyback',   cat:'cashflow', major:false, unit:'usd', zh:'股票回购支出',            en:'Share Repurchases',
+      v:[25080,23606,25898,21075,20132,24700,12290,25100,24300], prior:[21003,20139,23205,26522] },
+    { id:'dividends', cat:'cashflow', major:false, unit:'usd', zh:'现金股息派发',            en:'Cash Dividends Paid',
+      v:[3804,3856,3758,3945,3862,3920,3820,4040,3941], prior:[3758,3825,3710,3895] },
+  ];
+
+  function divPct(a, b) { return a.map((x, i) => (b[i] && x !== null ? +(x / b[i] * 100).toFixed(2) : null)); }
+  function divX(a, b) { return a.map((x, i) => (b[i] && x !== null ? +(x / b[i]).toFixed(2) : null)); }
+
+  function buildQuarterlyDataset() {
+    const byId = id => Q_RAW_ROWS.find(r => r.id === id);
+    const rRev = byId('rev'), rGp = byId('gp'), rOp = byId('opinc'), rNi = byId('ni'), rRd = byId('rd'), rSga = byId('sga');
+    const rLiab = byId('total_liab'), rAss = byId('total_assets'), rFcf = byId('fcf');
+    const ratios = [
+      { id:'gm_pct', cat:'ratio', major:true, unit:'pct', zh:'毛利率 (%)', en:'Gross Margin (%)',
+        v:divPct(rGp.v, rRev.v), prior:divPct(rGp.prior, rRev.prior) },
+      { id:'om_pct', cat:'ratio', major:true, unit:'pct', zh:'营业利润率 (%)', en:'Operating Margin (%)',
+        v:divPct(rOp.v, rRev.v), prior:divPct(rOp.prior, rRev.prior) },
+      { id:'nm_pct', cat:'ratio', major:true, unit:'pct', zh:'净利润率 (%)', en:'Net Profit Margin (%)',
+        v:divPct(rNi.v, rRev.v), prior:divPct(rNi.prior, rRev.prior) },
+      { id:'rd_pct', cat:'ratio', major:false, unit:'pct', zh:'研发费用率 (%)', en:'R&D % of Revenue',
+        v:divPct(rRd.v, rRev.v), prior:divPct(rRd.prior, rRev.prior) },
+      { id:'sga_pct', cat:'ratio', major:false, unit:'pct', zh:'销管费用率 (%)', en:'SG&A % of Revenue',
+        v:divPct(rSga.v, rRev.v), prior:divPct(rSga.prior, rRev.prior) },
+      { id:'liab_ratio', cat:'ratio', major:false, unit:'pct', zh:'资产负债率 (%)', en:'Debt-to-Assets Ratio (%)',
+        v:divPct(rLiab.v, rAss.v), prior:divPct(rLiab.prior, rAss.prior) },
+      { id:'fcf_m', cat:'ratio', major:false, unit:'pct', zh:'自由现金流率 (%)', en:'FCF Margin (%)',
+        v:divPct(rFcf.v, rRev.v), prior:divPct(rFcf.prior, rRev.prior) },
+    ];
+    const rows = [...Q_RAW_ROWS, ...ratios];
+    rows.forEach(row => {
+      row.yoy = row.v.map((cur, i) => {
+        const prev = i < 4 ? (row.prior ? row.prior[i] : null) : row.v[i - 4];
+        if (prev === null || prev === undefined || prev === 0 || cur === null) return null;
+        if (row.unit === 'pct' || row.unit === 'ratio') return +(cur - prev).toFixed(2);
+        return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(2);
+      });
+    });
+    return {
+      periods: QUARTERS,
+      rows,
+      map: Object.fromEntries(rows.map(r => [r.id, r])),
+      presets: [
+        { key:'rev',        ids:['rev'],                               zh:'单季总营收与增长',                      en:'Quarterly Total Net Sales' },
+        { key:'segments',   ids:['rev_iphone','rev_services','rev_mac'], zh:'iPhone vs 服务 vs Mac 季度对比',      en:'iPhone vs Services vs Mac' },
+        { key:'rev_op_ni',  ids:['rev','opinc','ni'],                  zh:'营收 vs 营业利润 vs 净利润',            en:'Rev vs OpInc vs NetInc' },
+        { key:'margins',    ids:['gm_pct','om_pct','nm_pct'],          zh:'毛利率 vs 营业利润率 vs 净利率',        en:'Gross / Op / Net Margins' },
+        { key:'ocf_capex',  ids:['ocf','capex','fcf'],                 zh:'经营现金流 vs 资本开支 vs 自由现金流',  en:'OCF vs CapEx vs FCF' },
+        { key:'cash_debt',  ids:['total_assets','total_liab','total_debt'], zh:'总资产 vs 总负债 vs 有息债务',     en:'Assets vs Liabilities vs Debt' },
+      ],
+    };
+  }
+
+  function buildAnnualDataset() {
+    const byId = id => A_RAW_ROWS.find(r => r.id === id);
+    const rRev = byId('rev'), rGp = byId('gp'), rOp = byId('opinc'), rNi = byId('ni'), rRd = byId('rd'), rSga = byId('sga');
+    const rLiab = byId('total_liab'), rAss = byId('total_assets'), rCA = byId('curr_assets'), rCL = byId('curr_liab'), rFcf = byId('fcf');
+    const ratios = [
+      { id:'gm_pct', cat:'ratio', major:true, unit:'pct', zh:'毛利率 (%)', en:'Gross Margin (%)',
+        v:divPct(rGp.v, rRev.v), prior16:+(rGp.prior16 / rRev.prior16 * 100).toFixed(2) },
+      { id:'om_pct', cat:'ratio', major:true, unit:'pct', zh:'营业利润率 (%)', en:'Operating Margin (%)',
+        v:divPct(rOp.v, rRev.v), prior16:+(rOp.prior16 / rRev.prior16 * 100).toFixed(2) },
+      { id:'nm_pct', cat:'ratio', major:true, unit:'pct', zh:'净利润率 (%)', en:'Net Profit Margin (%)',
+        v:divPct(rNi.v, rRev.v), prior16:+(rNi.prior16 / rRev.prior16 * 100).toFixed(2) },
+      { id:'rd_pct', cat:'ratio', major:false, unit:'pct', zh:'研发费用率 (%)', en:'R&D % of Revenue',
+        v:divPct(rRd.v, rRev.v), prior16:+(rRd.prior16 / rRev.prior16 * 100).toFixed(2) },
+      { id:'sga_pct', cat:'ratio', major:false, unit:'pct', zh:'销管费用率 (%)', en:'SG&A % of Revenue',
+        v:divPct(rSga.v, rRev.v), prior16:+(rSga.prior16 / rRev.prior16 * 100).toFixed(2) },
+      { id:'liab_ratio', cat:'ratio', major:false, unit:'pct', zh:'资产负债率 (%)', en:'Debt-to-Assets Ratio (%)',
+        v:divPct(rLiab.v, rAss.v), prior16:+(rLiab.prior16 / rAss.prior16 * 100).toFixed(2) },
+      { id:'curr_ratio', cat:'ratio', major:false, unit:'ratio', zh:'流动比率 (x)', en:'Current Ratio (x)',
+        v:divX(rCA.v, rCL.v), prior16:+(rCA.prior16 / rCL.prior16).toFixed(2) },
+      { id:'fcf_m', cat:'ratio', major:false, unit:'pct', zh:'自由现金流率 (%)', en:'FCF Margin (%)',
+        v:divPct(rFcf.v, rRev.v), prior16:+(rFcf.prior16 / rRev.prior16 * 100).toFixed(2) },
+    ];
+    const rows = [...A_RAW_ROWS, ...ratios];
+    rows.forEach(row => {
+      row.yoy = row.v.map((cur, i) => {
+        const prev = i === 0 ? row.prior16 : row.v[i - 1];
+        if (prev === null || prev === undefined || prev === 0 || cur === null) return null;
+        if (row.unit === 'pct' || row.unit === 'ratio') return +(cur - prev).toFixed(2);
+        return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(2);
+      });
+    });
+    return {
+      periods: YEARS,
+      rows,
+      map: Object.fromEntries(rows.map(r => [r.id, r])),
+      presets: [
+        { key:'rev',        ids:['rev'],                               zh:'十年总营收与增长',                      en:'10Y Total Net Sales' },
+        { key:'segments',   ids:['rev_iphone','rev_services','rev_mac'], zh:'iPhone vs 服务 vs Mac 十年跃迁',      en:'iPhone vs Services vs Mac' },
+        { key:'rev_op_ni',  ids:['rev','opinc','ni'],                  zh:'营收 vs 营业利润 vs 净利润',            en:'Rev vs OpInc vs NetInc' },
+        { key:'margins',    ids:['gm_pct','om_pct','nm_pct'],          zh:'毛利率 vs 营业利润率 vs 净利率',        en:'Gross / Op / Net Margins' },
+        { key:'ocf_capex',  ids:['ocf','capex','fcf'],                 zh:'经营现金流 vs 资本开支 vs 自由现金流',  en:'OCF vs CapEx vs FCF' },
+        { key:'cash_eq',    ids:['cash_st','lt_debt','equity'],        zh:'流动现金 vs 长期债务 vs 股东权益',      en:'Cash vs LT Debt vs Equity' },
+      ],
+    };
+  }
+
+  const DATASETS = {
+    annual: buildAnnualDataset(),
+    quarterly: buildQuarterlyDataset(),
+  };
+
+  const CAT_LABELS = {
+    income:   { zh:'利润表',     en:'Income Statement' },
+    segment:  { zh:'分部营收',   en:'Segments' },
+    balance:  { zh:'资产与负债', en:'Balance Sheet' },
+    cashflow: { zh:'现金流',     en:'Cash Flow' },
+    ratio:    { zh:'比率指标',   en:'Ratios' },
+  };
+
+  // Original MUI Blue / Emerald / Amber palette
+  const PALETTE = [
+    { top:'#3399ff', bot:'#0059b3', stroke:'#0073e6', soft:'rgba(0,115,230,0.14)' },
+    { top:'#22c55e', bot:'#15803d', stroke:'#16a34a', soft:'rgba(22,163,74,0.14)' },
+    { top:'#f59e0b', bot:'#b45309', stroke:'#d97706', soft:'rgba(217,119,6,0.14)' },
+  ];
+
+  const state = {
+    period: 'annual', // 'annual' (10Y FY17-FY26) | 'quarterly' (9Q 2024/Q4-2026/Q4)
+    selected: ['rev'],
+    hidden: {},
+    mode: 'combo',
+    win: 10,
+    showYoy: true,
+    cat: 'all',
+    search: '',
+    unitMode: 'yi',
+    collapseSub: false,
+    chartCollapsed: false,
+    hoverIdx: -1,
+    activePreset: 'rev',
+  };
+
+  function ds() { return DATASETS[state.period]; }
+  function isEn() { return (document.documentElement.lang || '').toLowerCase().startsWith('en'); }
+  function isDark() {
+    const t = document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-inspira-theme');
+    return t === 'dark';
+  }
+  function labelOf(row) { return isEn() ? row.en : row.zh; }
+  function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function fmtVal(val, unit, compact) {
+    if (val === null || val === undefined || isNaN(val)) return '—';
+    if (unit === 'pct') return val.toFixed(2) + '%';
+    if (unit === 'ratio') return val.toFixed(2) + 'x';
+    if (unit === 'eps') return '$' + val.toFixed(2);
+    const sign = val < 0 ? '-' : '';
+    const abs = Math.abs(val);
+    if (state.unitMode === 'usd' || isEn()) {
+      if (abs >= 1000) return sign + '$' + (abs / 1000).toLocaleString('en-US', { minimumFractionDigits: compact ? 1 : 2, maximumFractionDigits: compact ? 1 : 2 }) + 'B';
+      return sign + '$' + abs.toLocaleString('en-US', { maximumFractionDigits: 0 }) + 'M';
+    }
+    if (abs >= 100) {
+      const yi = abs / 100;
+      return sign + yi.toLocaleString('en-US', { minimumFractionDigits: compact ? 1 : 2, maximumFractionDigits: compact ? 1 : 2 }) + '亿';
+    }
+    return sign + (abs * 100).toLocaleString('en-US', { maximumFractionDigits: 0 }) + '万';
+  }
+
+  function fmtAxisVal(val, unit) {
+    if (unit === 'pct') return val.toFixed(1) + '%';
+    if (unit === 'ratio') return val.toFixed(2) + 'x';
+    if (unit === 'eps') return '$' + val.toFixed(1);
+    const sign = val < 0 ? '-' : '';
+    const abs = Math.abs(val);
+    if (state.unitMode === 'usd' || isEn()) {
+      if (abs >= 1000) return sign + '$' + (abs / 1000).toFixed(abs >= 10000 ? 0 : 1) + 'B';
+      return sign + '$' + abs.toFixed(0) + 'M';
+    }
+    if (abs >= 100) return sign + (abs / 100).toFixed(abs >= 10000 ? 0 : 1) + '亿';
+    return sign + (abs * 100).toFixed(0) + '万';
+  }
+
+  // Zero 'pp' units: percentage changes always use '%'
+  function fmtYoy(yoy, unit) {
+    if (yoy === null || yoy === undefined || isNaN(yoy)) return '—';
+    const sign = yoy > 0 ? '+' : '';
+    if (unit === 'ratio') return sign + yoy.toFixed(2) + 'x';
+    return sign + yoy.toFixed(2) + '%';
+  }
+
+  function getSlice() {
+    const periods = ds().periods;
+    const total = periods.length;
+    const win = Math.min(state.win, total);
+    const start = Math.max(0, total - win);
+    return { start, end: total, labels: periods.slice(start) };
+  }
+
+  // =========================================================================
+  // 3. HERO KPI CARDS & CHAPTER 03 DIAGNOSTIC (Period-Aware)
+  // =========================================================================
+
+  function updateKpiCards() {
+    const isAnn = state.period === 'annual';
+    const cur = ds();
+    const lastIdx = cur.periods.length - 1;
+    const en = isEn();
+
+    const k1 = document.getElementById('gq-kpi-rev');
+    const k2 = document.getElementById('gq-kpi-margin');
+    const k3 = document.getElementById('gq-kpi-sga');
+    const k4 = document.getElementById('gq-kpi-debt');
+
+    if (isAnn) {
+      const rRev = cur.map.rev, rNi = cur.map.ni, rFcf = cur.map.fcf, rCash = cur.map.cash_st;
+      const rOm = cur.map.om_pct, rGm = cur.map.gm_pct, rNm = cur.map.nm_pct;
+      const rCapex = cur.map.capex, rOcf = cur.map.ocf, rDebt = cur.map.lt_debt, rEq = cur.map.equity;
+
+      if (k1) k1.setAttribute('data-gq-kpi', 'rev');
+      if (k2) k2.setAttribute('data-gq-kpi', 'ni');
+      if (k3) k3.setAttribute('data-gq-kpi', 'fcf');
+      if (k4) k4.setAttribute('data-gq-kpi', 'cash_st');
+
+      // Card 1: FY26 Total Net Sales
+      const rev10y = rRev.v.reduce((a, b) => a + b, 0);
+      const revCagr = ((Math.pow(rRev.v[lastIdx] / rRev.v[0], 1 / 9) - 1) * 100).toFixed(1);
+      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? 'FY26 Total Net Sales (10Y)' : 'FY26 年度总营收';
+      const b1 = document.getElementById('gq-kpi-rev-badge');
+      if (b1) { b1.className = 'gq-kpi-badge pos'; b1.textContent = 'YoY ' + fmtYoy(rRev.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-rev-val', fmtVal(rRev.v[lastIdx], 'usd', false));
+      setText('gq-kpi-rev-sub', en
+        ? `10Y CAGR +${revCagr}% · 10Y Cum. ${fmtVal(rev10y, 'usd', true)} · Services ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`
+        : `十年 CAGR +${revCagr}% · 累计营收 ${fmtVal(rev10y, 'usd', true)} · 服务 ${fmtVal(cur.map.rev_services.v[lastIdx], 'usd', true)}`);
+
+      // Card 2: FY26 GAAP Net Income & Margin
+      if (k2) k2.querySelector('.gq-kpi-label').textContent = en ? 'FY26 GAAP Net Income' : 'FY26 归母净利润（GAAP）';
+      const b2 = document.getElementById('gq-kpi-margin-badge');
+      if (b2) { b2.className = 'gq-kpi-badge pos'; b2.textContent = 'YoY ' + fmtYoy(rNi.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-margin-val', fmtVal(rNi.v[lastIdx], 'usd', false));
+      setText('gq-kpi-margin-sub', en
+        ? `Net Margin ${rNm.v[lastIdx].toFixed(2)}% (${fmtYoy(rNm.yoy[lastIdx], 'pct')}) · Op Margin ${rOm.v[lastIdx].toFixed(2)}% · GM ${rGm.v[lastIdx].toFixed(2)}%`
+        : `净利率 ${rNm.v[lastIdx].toFixed(2)}% (${fmtYoy(rNm.yoy[lastIdx], 'pct')}) · 营业利润率 ${rOm.v[lastIdx].toFixed(2)}% · 毛利率 ${rGm.v[lastIdx].toFixed(2)}%`);
+
+      // Card 3: FY26 Free Cash Flow & CapEx
+      if (k3) k3.querySelector('.gq-kpi-label').textContent = en ? 'FY26 Free Cash Flow' : 'FY26 自由现金流（FCF）';
+      const b3 = document.getElementById('gq-kpi-sga-badge');
+      if (b3) { b3.className = 'gq-kpi-badge pos'; b3.textContent = 'YoY ' + fmtYoy(rFcf.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-sga-val', fmtVal(rFcf.v[lastIdx], 'usd', false));
+      setText('gq-kpi-sga-sub', en
+        ? `OCF ${fmtVal(rOcf.v[lastIdx], 'usd', true)} (${fmtYoy(rOcf.yoy[lastIdx], 'usd')}) · CapEx ${fmtVal(rCapex.v[lastIdx], 'usd', true)} (${fmtYoy(rCapex.yoy[lastIdx], 'usd')})`
+        : `经营现金流 ${fmtVal(rOcf.v[lastIdx], 'usd', true)} (${fmtYoy(rOcf.yoy[lastIdx], 'usd')}) · 资本开支 ${fmtVal(rCapex.v[lastIdx], 'usd', true)} (${fmtYoy(rCapex.yoy[lastIdx], 'usd')})`);
+
+      // Card 4: FY26 Cash & Balance Sheet
+      if (k4) k4.querySelector('.gq-kpi-label').textContent = en ? 'FY26 Cash & Balance Sheet' : 'FY26 流动现金与资产负债';
+      const b4 = document.getElementById('gq-kpi-debt-badge');
+      if (b4) { b4.className = 'gq-kpi-badge pos'; b4.textContent = (en ? 'Cash ' : '现金 ') + fmtYoy(rCash.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-debt-val', fmtVal(rCash.v[lastIdx], 'usd', false));
+      setText('gq-kpi-debt-sub', en
+        ? `LT Debt ${fmtVal(rDebt.v[lastIdx], 'usd', true)} · Equity ${fmtVal(rEq.v[lastIdx], 'usd', true)} · Debt/Assets ${cur.map.liab_ratio.v[lastIdx].toFixed(2)}%`
+        : `长期债务 ${fmtVal(rDebt.v[lastIdx], 'usd', true)} · 股东权益 ${fmtVal(rEq.v[lastIdx], 'usd', true)} · 负债率 ${cur.map.liab_ratio.v[lastIdx].toFixed(2)}%`);
+    } else {
+      // Quarterly 2026/Q4 KPIs (exact SEC 10-K Q4 FY26, zero 'pp')
+      const rRev = cur.map.rev, rNm = cur.map.nm_pct, rNi = cur.map.ni, rOm = cur.map.om_pct;
+      const rSga = cur.map.sga, rRd = cur.map.rd;
+      const rLiab = cur.map.total_liab, rCash = cur.map.cash_eq, rOcf = cur.map.ocf;
+
+      if (k1) k1.setAttribute('data-gq-kpi', 'rev');
+      if (k2) k2.setAttribute('data-gq-kpi', 'nm_pct');
+      if (k3) k3.setAttribute('data-gq-kpi', 'sga');
+      if (k4) k4.setAttribute('data-gq-kpi', 'total_liab');
+
+      const ttmRev = rRev.v.slice(-4).reduce((a, b) => a + b, 0);
+      const qoqRev = ((rRev.v[lastIdx] - rRev.v[lastIdx - 1]) / rRev.v[lastIdx - 1] * 100);
+      const qoqStr = (qoqRev >= 0 ? '+' : '') + qoqRev.toFixed(2) + '%';
+      if (k1) k1.querySelector('.gq-kpi-label').textContent = en ? 'Latest Quarterly Revenue' : '最新季度销售额（增长率）';
+      const b1 = document.getElementById('gq-kpi-rev-badge');
+      if (b1) { b1.className = 'gq-kpi-badge pos'; b1.textContent = 'YoY ' + fmtYoy(rRev.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-rev-val', fmtVal(rRev.v[lastIdx], 'usd', false));
+      setText('gq-kpi-rev-sub', en
+        ? `2026/Q4 · QoQ ${qoqStr} · TTM ${fmtVal(ttmRev, 'usd', false)}`
+        : `2026/Q4 · 环比 ${qoqStr} · TTM ${fmtVal(ttmRev, 'usd', false)}`);
+
+      if (k2) k2.querySelector('.gq-kpi-label').textContent = en ? 'Net Profit Margin (YoY)' : '净利润率（增长率）';
+      const b2 = document.getElementById('gq-kpi-margin-badge');
+      if (b2) {
+        const nmDelta = rNm.yoy[lastIdx];
+        b2.className = 'gq-kpi-badge ' + (nmDelta >= 0 ? 'pos' : 'neg');
+        b2.textContent = 'YoY ' + fmtYoy(nmDelta, 'pct');
+      }
+      setText('gq-kpi-margin-val', rNm.v[lastIdx].toFixed(2) + '%');
+      setText('gq-kpi-margin-sub', en
+        ? `Net Inc ${fmtVal(rNi.v[lastIdx], 'usd', false)} (${fmtYoy(rNi.yoy[lastIdx], 'usd')}) · Op Margin ${rOm.v[lastIdx].toFixed(2)}% (${fmtYoy(rOm.yoy[lastIdx], 'pct')})`
+        : `净利 ${fmtVal(rNi.v[lastIdx], 'usd', false)} (${fmtYoy(rNi.yoy[lastIdx], 'usd')}) · 营业利润率 ${rOm.v[lastIdx].toFixed(2)}% (${fmtYoy(rOm.yoy[lastIdx], 'pct')})`);
+
+      const sgaRatio = (rSga.v[lastIdx] / rRev.v[lastIdx] * 100).toFixed(2);
+      const sgaRatioPrev = (rSga.v[lastIdx - 4] / rRev.v[lastIdx - 4] * 100);
+      const sgaDiff = (parseFloat(sgaRatio) - sgaRatioPrev);
+      const sgaDiffStr = (sgaDiff >= 0 ? '+' : '') + sgaDiff.toFixed(2) + '%';
+      if (k3) k3.querySelector('.gq-kpi-label').textContent = en ? 'SG&A Expense (YoY)' : '销售管理成本（增长率）';
+      const b3 = document.getElementById('gq-kpi-sga-badge');
+      if (b3) { b3.className = 'gq-kpi-badge pos'; b3.textContent = 'YoY ' + fmtYoy(rSga.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-sga-val', fmtVal(rSga.v[lastIdx], 'usd', false));
+      setText('gq-kpi-sga-sub', en
+        ? `R&D ${fmtVal(rRd.v[lastIdx], 'usd', false)} (${fmtYoy(rRd.yoy[lastIdx], 'usd')}) · SG&A Ratio ${sgaRatio}% (${sgaDiffStr})`
+        : `研发 ${fmtVal(rRd.v[lastIdx], 'usd', false)} (${fmtYoy(rRd.yoy[lastIdx], 'usd')}) · 销管率 ${sgaRatio}% (${sgaDiffStr})`);
+
+      if (k4) k4.querySelector('.gq-kpi-label').textContent = en ? 'Liabilities & Cash Flow' : '负债和现金流（增长率）';
+      const b4 = document.getElementById('gq-kpi-debt-badge');
+      if (b4) { b4.className = 'gq-kpi-badge warn'; b4.textContent = (en ? 'Liab ' : '负债 ') + fmtYoy(rLiab.yoy[lastIdx], 'usd'); }
+      setText('gq-kpi-debt-val', fmtVal(rLiab.v[lastIdx], 'usd', false));
+      setText('gq-kpi-debt-sub', en
+        ? `Cash ${fmtVal(rCash.v[lastIdx], 'usd', false)} (${fmtYoy(rCash.yoy[lastIdx], 'usd')}) · OCF ${fmtVal(rOcf.v[lastIdx], 'usd', false)} (${fmtYoy(rOcf.yoy[lastIdx], 'usd')})`
+        : `现金等价物 ${fmtVal(rCash.v[lastIdx], 'usd', false)} (${fmtYoy(rCash.yoy[lastIdx], 'usd')}) · 经营现金流 ${fmtVal(rOcf.v[lastIdx], 'usd', false)} (${fmtYoy(rOcf.yoy[lastIdx], 'usd')})`);
+    }
+  }
+
+  function updateChapter03() {
+    const isAnn = state.period === 'annual';
+    const en = isEn();
+    const goodUl = document.getElementById('gq-diag-good-ul');
+    const warnUl = document.getElementById('gq-diag-warn-ul');
+    if (isAnn) {
+      setText('gq-ch3-kicker', 'CHAPTER 03 · 10-YEAR CYCLE & CAPITAL ALLOCATION DIAGNOSTIC');
+      setText('gq-ch3-title', en ? '10-Year Compounding Quality & Asset-Light FCF Diagnostic (FY17–FY26)' : '十年复利质量与轻资产现金流双维诊断（FY17–FY26）');
+      setText('gq-ch3-sub', en ? 'Cross-verified from Apple Inc. FY2017–FY2026 SEC Form 10-K Consolidated Financial Statements' : '基于 Apple Inc. FY2017–FY2026 历年 SEC Form 10-K 合并财务报表交叉核验');
+      setText('gq-diag-good-h', en ? 'Structural Strengths · 48.79% Record Gross Margin & Asset-Light FCF Engine' : '结构性优势 · 48.79% 历史级毛利率与轻资产现金奶牛');
+      setText('gq-diag-warn-h', en ? 'Key Watchpoints · AI R&D Acceleration, iPhone Mix & Liability Structure' : '核心观察项 · AI 研发提速、硬件集中度与资产负债结构');
+      if (goodUl) {
+        goodUl.innerHTML = en ? `
+          <li><strong>Margin Expansion Across a Decade</strong>: Annual revenue grew from $229.23B (FY17) to <strong>$478.83B (FY26)</strong> (+15.06% YoY), while Gross Margin expanded 10.32% over 10 years to <strong>48.79%</strong> and GAAP Net Income hit <strong>$132.18B</strong> (Diluted EPS $8.98, +20.38% YoY).</li>
+          <li><strong>Services 3.77x Compounding Engine</strong>: High-margin Services climbed from $32.70B (FY17) to <strong>$123.30B (FY26, +12.96% YoY)</strong>, now contributing 25.75% of total sales and smoothing hardware upgrade cycles.</li>
+          <li><strong>Asset-Light Cash Conversion</strong>: Unlike hyperscalers spending $90B+ on AI CapEx, Apple kept FY26 CapEx at just <strong>$9.04B (-28.90% YoY)</strong>, converting $145.10B OCF into <strong>$136.06B Free Cash Flow</strong> (28.41% FCF Margin) to fund buybacks and dividends.</li>
+        ` : `
+          <li><strong>十年毛利率跃升 10.32% 的高壁垒复利</strong>：年度总营收由 FY17 的 $229.23B 增至 FY26 的 <strong>$478.83B（+15.06% YoY）</strong>，毛利率由 38.47% 攀升至 <strong>48.79%</strong>，归母净利润达 <strong>$132.18B</strong>（稀释 EPS $8.98，+20.38% YoY）。</li>
+          <li><strong>服务业务十年 3.77 倍跃迁</strong>：高毛利 Services 营收由 $32.70B 增至 <strong>$123.30B（+12.96% YoY）</strong>，占总营收比重升至 25.75%，成为跨越硬件周期的利润压舱石。</li>
+          <li><strong>极致轻资产现金转化率</strong>：区别于云巨头动辄近千亿美元 AI CapEx，Apple FY26 资本开支仅 <strong>$9.04B（-28.90% YoY）</strong>，将 $145.10B 经营现金流高效转化为 <strong>$136.06B 自由现金流</strong>（FCF 率 28.41%）。</li>
+        `;
+      }
+      if (warnUl) {
+        warnUl.innerHTML = en ? `
+          <li><strong>AI &amp; Silicon R&amp;D Step-Up</strong>: FY26 R&amp;D surged <strong>+32.46% YoY to $45.77B</strong> (9.56% of revenue, up from 5.05% in FY17) as Apple invests heavily in Apple Intelligence, Private Cloud Compute, and custom silicon.</li>
+          <li><strong>iPhone Revenue Concentration</strong>: iPhone rebounded strongly (+21.24% YoY to $254.10B in FY26) and still represents <strong>53.07% of total revenue</strong>, while Wearables ($35.58B) and iPad ($27.93B) remained roughly flat YoY.</li>
+          <li><strong>High Headline Leverage from Buybacks</strong>: Decade-long share repurchases keep Total Liabilities at $292.46B (<strong>72.29% Debt-to-Assets</strong>), though Long-Term Debt has steadily declined to <strong>$68.21B</strong> and Equity rebuilt to $112.09B (+52.03% YoY).</li>
+        ` : `
+          <li><strong>端侧 AI 与自研芯片研发大幅提速</strong>：FY26 研发费用同比飙升 <strong>+32.46% 至 $45.77B</strong>（研发费用率升至 9.56%，较 FY17 的 5.05% 近乎翻倍），反映 Apple Intelligence 与私有云计算持续重投。</li>
+          <li><strong>iPhone 营收集中度仍超半壁江山</strong>：FY26 iPhone 强势反弹 +21.24% 至 $254.10B，占比达 <strong>53.07%</strong>；而可穿戴（$35.58B）与 iPad（$27.93B）增速趋缓，硬件第二曲线仍需培育。</li>
+          <li><strong>高回购下的账面负债率特征</strong>：持续大额回购使总负债维持在 $292.46B（<strong>资产负债率 72.29%</strong>），但长期债务已连续 5 年压降至 <strong>$68.21B</strong>，股东权益回升至 $112.09B（+52.03% YoY）。</li>
+        `;
+      }
+    } else {
+      setText('gq-ch3-kicker', 'CHAPTER 03 · QUARTERLY QUALITY & CAPITAL RETURN DIAGNOSTIC');
+      setText('gq-ch3-title', en ? 'Quarterly Margin, Deleveraging & Capital Return Diagnostic (as of 2026/Q4)' : '季度盈利质量、去杠杆与股东回报双维诊断（截至 2026/Q4）');
+      setText('gq-ch3-sub', en ? 'Cross-verified from Apple Inc. Sep 26, 2026 SEC Form 10-K / Q4 FY26 Quarterly Statements' : '基于 2026 年 9 月 26 日 Apple 官方 SEC Form 10-K 及 Q4 FY26 单季财报交叉核验');
+      setText('gq-diag-good-h', en ? 'Structural Strengths · Double-Digit Revenue Growth & $80.11B Debt Reduction' : '结构性优势 · 双位数营收增速与有息债务稳步压降');
+      setText('gq-diag-warn-h', en ? 'Key Watchpoints · R&D Run-Rate, Seasonal Q1 Peak & Buyback Cadence' : '核心观察项 · 单季研发高水位、季节性波动与资本回报节奏');
+      if (goodUl) {
+        goodUl.innerHTML = en ? `
+          <li><strong>Broad-Based Q4 FY26 Acceleration</strong>: Q4 FY26 revenue reached <strong>$114.48B (+11.72% YoY)</strong>, led by iPhone ($57.58B, +17.46%), Mac ($10.79B, +23.68%), and record Services ($31.57B, +9.82%).</li>
+          <li><strong>Consistent Deleveraging &amp; Equity Rebuild</strong>: Total Debt fell <strong>-18.80% YoY to $80.11B</strong> (down from $106.63B in 2024/Q4), lifting Shareholders' Equity to <strong>$112.09B (+52.03% YoY)</strong> and bringing Debt-to-Assets down to 72.29%.</li>
+          <li><strong>Disciplined CapEx &amp; Steady Cash Returns</strong>: Q4 FY26 CapEx was only <strong>$2.24B (-30.88% YoY)</strong>, yielding $25.86B FCF while returning <strong>$28.24B</strong> to shareholders ($24.30B buybacks + $3.94B dividends).</li>
+        ` : `
+          <li><strong>Q4 FY26 多业务线协同提速</strong>：单季营收达 <strong>$114.48B（+11.72% YoY）</strong>，其中 iPhone 同比 +17.46% 至 $57.58B、Mac 同比 +23.68% 至 $10.79B，服务业务创历史单季新高 $31.57B（+9.82%）。</li>
+          <li><strong>有息债务持续压降与权益修复</strong>：总债务由 2024/Q4 的 $106.63B 稳步降至 <strong>$80.11B（同比 -18.80%）</strong>，推动股东权益增至 <strong>$112.09B（+52.03% YoY）</strong>，财务安全垫显著增厚。</li>
+          <li><strong>低资本开支叠加高股东回报</strong>：Q4 FY26 单季 CapEx 仅 <strong>$2.24B（-30.88% YoY）</strong>，录得 $25.86B 自由现金流，单季向股东回馈 <strong>$28.24B</strong>（$24.30B 回购 + $3.94B 股息）。</li>
+        `;
+      }
+      if (warnUl) {
+        warnUl.innerHTML = en ? `
+          <li><strong>R&amp;D Run-Rate Exceeds $11.7B/Quarter</strong>: Q4 FY26 R&amp;D jumped <strong>+32.28% YoY to $11.73B</strong> (10.24% of revenue), slightly trimming operating margin to 31.13% (-0.52% YoY) despite 47.89% gross margin (+0.71% YoY).</li>
+          <li><strong>Strong Holiday Q1 Seasonality</strong>: Q1 FY26 spiked to $143.76B revenue and $51.55B FCF before normalizing in Q2–Q4; YoY comparisons remain the cleanest lens for underlying demand.</li>
+          <li><strong>Wearables &amp; iPad Softness</strong>: Q4 FY26 Wearables ($8.30B, -7.91% YoY) and iPad ($6.23B, -10.40% YoY) contracted YoY, highlighting reliance on iPhone 17/18 cycles and Services expansion.</li>
+        ` : `
+          <li><strong>单季研发维持 $11.7B 以上高水位</strong>：Q4 FY26 研发费用同比大增 <strong>+32.28% 至 $11.73B</strong>（占比 10.24%），在毛利率提升至 47.89%（+0.71%）的背景下使营业利润率微调至 31.13%（-0.52%）。</li>
+          <li><strong>Q1 假日季显著季节性波动</strong>：2026/Q1 单季营收冲高至 $143.76B、FCF 达 $51.55B，Q2–Q4 回落至常态区间，跟踪需求景气度应重点观察同比增速（YoY）。</li>
+          <li><strong>可穿戴与 iPad 单季同比承压</strong>：Q4 FY26 可穿戴营收 $8.30B（-7.91% YoY）、iPad 营收 $6.23B（-10.40% YoY），非核心硬件仍待新品周期催化。</li>
+        `;
+      }
+    }
+  }
+
+  function renderPresets() {
+    const wrap = document.getElementById('gq-presets');
+    if (!wrap) return;
+    const en = isEn();
+    const list = ds().presets;
+    wrap.innerHTML = list.map(p => {
+      const act = state.activePreset === p.key ? ' is-active' : '';
+      return `<button type="button" class="gq-preset-btn${act}" data-gq-preset="${p.key}">${en ? p.en : p.zh}</button>`;
+    }).join('');
+    wrap.querySelectorAll('.gq-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-gq-preset');
+        const p = ds().presets.find(x => x.key === key);
+        if (!p) return;
+        state.selected = p.ids.slice();
+        state.hidden = {};
+        state.activePreset = key;
+        if (p.ids.length > 1 && p.ids.every(id => ds().map[id] && ds().map[id].unit === 'pct')) {
+          state.mode = 'line';
+          document.querySelectorAll('[data-gq-mode]').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-mode') === 'line'));
+        }
+        refreshAll();
+      });
+    });
+  }
+
+  function syncWindowButtons() {
+    const seg = document.getElementById('gq-win-seg');
+    if (!seg) return;
+    const isAnn = state.period === 'annual';
+    const en = isEn();
+    const maxW = isAnn ? 10 : 9;
+    const btns = seg.querySelectorAll('button');
+    if (btns.length >= 3) {
+      btns[0].setAttribute('data-gq-win', String(maxW));
+      btns[0].textContent = isAnn ? (en ? 'All 10Y' : '全部 10 年') : (en ? 'All 9Q' : '全部 9 季');
+      btns[1].setAttribute('data-gq-win', '6');
+      btns[1].textContent = isAnn ? (en ? 'Last 6Y' : '近 6 年') : (en ? 'Last 6Q' : '近 6 季');
+      btns[2].setAttribute('data-gq-win', '4');
+      btns[2].textContent = isAnn ? (en ? 'Last 4Y' : '近 4 年') : (en ? 'Last 4Q' : '近 4 季');
+    }
+    btns.forEach(b => {
+      b.classList.toggle('is-active', Number(b.getAttribute('data-gq-win')) === state.win);
+    });
+  }
+
+  function syncI18n() {
+    const en = isEn();
+    const isAnn = state.period === 'annual';
+
+    document.querySelectorAll('#gq-period-seg button').forEach(b => {
+      const p = b.getAttribute('data-gq-period');
+      b.classList.toggle('is-active', p === state.period);
+      if (p === 'annual') b.textContent = en ? '10Y Annual (FY17–FY26)' : '10 年年报 (FY17–FY26)';
+      if (p === 'quarterly') b.textContent = en ? 'Quarterly (9Q)' : '单季财报 (9 季)';
+    });
+
+    if (isAnn) {
+      setText('gq-hero-overline', 'SEC FORM 10-K · NASDAQ: AAPL · FY2017 – FY2026 (10-YEAR ANNUAL)');
+      setText('gq-hero-title', en ? 'Apple Inc. (AAPL) 10-Year Annual Financials & Cycle Analysis' : 'Apple Inc. (AAPL) 十年年报与复利周期交互分析');
+      setText('gq-hero-sub', en
+        ? 'Click any FY26 headline card or 10-year financial line item to update the dual-axis chart; supports up to 3-series comparison, YoY curve overlay, and instant switch to 9-quarter SEC 10-Q/10-K detail.'
+        : '点击下方任意 FY26 核心指标卡片或十年财报科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加，并可一键切换 9 个单季 SEC 财报明细。');
+      setText('gq-ch2-kicker', 'CHAPTER 02 · 10-YEAR ANNUAL FINANCIAL STATEMENTS (FY17 – FY26)');
+      setText('gq-ch2-title', en ? 'Apple (AAPL) 10-Year Annual Statements (Income · Segments · Balance Sheet · Cash Flow)' : 'Apple (AAPL) 十年年报明细表（利润表 · 产品分部 · 资产负债 · 现金流）');
+    } else {
+      setText('gq-hero-overline', 'SEC FORM 10-Q / 10-K · NASDAQ: AAPL · 2024/Q4 – 2026/Q4');
+      setText('gq-hero-title', en ? 'Apple Inc. (AAPL) Quarterly Financials, Liabilities & Cash Flow Analysis' : 'Apple Inc. (AAPL) 季度财报与负债现金流交互分析');
+      setText('gq-hero-sub', en
+        ? 'Click any KPI card or table line item to dynamically update the dual-axis chart; compare up to 3 metrics simultaneously with YoY curves and official SEC filing links.'
+        : '点击下方任意核心指标卡片或财报表格科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加与原始 SEC 季报溯源。');
+      setText('gq-ch2-kicker', 'CHAPTER 02 · INTERACTIVE QUARTERLY STATEMENTS (2024/Q4 – 2026/Q4)');
+      setText('gq-ch2-title', en ? 'Apple (AAPL) Quarterly Statements (Income · Segments · Balance Sheet · Cash Flow)' : 'Apple (AAPL) 单季财报明细表（利润表 · 产品分部 · 资产负债 · 现金流）');
+    }
+
+    setText('gq-ch1-title', en ? 'Interactive Dual-Axis Financial Chart (Click Any Line Item Below)' : '联动财报趋势图表（点击下方任意科目实时切换）');
+    setText('gq-ch1-sub', en ? 'Gradient rounded-top bars + smooth YoY growth curve + interactive capsule legend' : '渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐');
+    setText('gq-ch2-sub', en ? 'Click any row to focus chart; click "+" inside a row to overlay up to 3 metrics simultaneously' : '点击任意行切换图表主科目；点击行内「+」按钮最多叠加 3 个科目同屏对比');
+    setText('gq-ch4-title', en ? 'Official SEC EDGAR Filing Sources (Form 10-K & Form 10-Q)' : '官方数据溯源（SEC EDGAR Form 10-K 年报与 Form 10-Q 季报原文）');
+    setText('gq-ch4-sub', en ? 'All 10 annual periods (FY17–FY26) and 9 quarterly periods (2024/Q4–2026/Q4) verified from Apple Inc. official SEC filings' : '本页全部 10 个财年（FY17–FY26）及 9 个单季（2024/Q4–2026/Q4）数据均逐项核验自 Apple Inc. 官方 SEC 公告');
+
+    setText('gq-unit-btn', en ? (state.unitMode === 'usd' ? 'Unit: $B / $M' : 'Unit: 亿 / 万') : (state.unitMode === 'yi' ? '单位：亿 / 万' : '单位：$B / $M'));
+    setText('gq-export-btn', en ? 'Export CSV' : '导出 CSV');
+    setText('gq-collapse-chart-txt', state.chartCollapsed ? (en ? 'Expand Chart' : '展开图表') : (en ? 'Collapse Chart' : '收起图表'));
+    setText('gq-mode-combo', en ? 'Bar + YoY' : '柱状+同比');
+    setText('gq-mode-line', en ? 'Line Trend' : '折线趋势');
+    setText('gq-toggle-sub-btn', state.collapseSub ? (en ? 'Expand Sub-items' : '展开子项') : (en ? 'Collapse Sub-items' : '折叠子项'));
+
+    const searchEl = document.getElementById('gq-search-input');
+    if (searchEl) searchEl.placeholder = en ? 'Search line items (EN / 中文)...' : '搜索科目名称 (中/EN)...';
+
+    const catMap = {
+      all: en ? 'All Items' : '全部科目',
+      income: en ? 'Income Stmt' : '利润表',
+      segment: en ? 'Segments' : '分部营收',
+      balance: en ? 'Balance Sheet' : '资产与负债',
+      cashflow: en ? 'Cash Flow' : '现金流',
+      ratio: en ? 'Ratios' : '比率指标',
+    };
+    document.querySelectorAll('#gq-cat-tabs button').forEach(b => {
+      const c = b.getAttribute('data-gq-cat');
+      if (catMap[c]) b.textContent = catMap[c];
+    });
+    document.querySelectorAll('[data-gq-yoy]').forEach(b => {
+      b.textContent = b.getAttribute('data-gq-yoy') === '1' ? (en ? 'Show YoY' : '显示同比') : (en ? 'Values Only' : '仅数值');
+    });
+
+    syncWindowButtons();
+    renderPresets();
+    updateKpiCards();
+    updateChapter03();
+  }
+
+  function renderChartMeta() {
+    const cur = ds();
+    const rows = state.selected.map(id => cur.map[id]).filter(Boolean);
+    if (!rows.length) return;
+    const primary = rows[0];
+    const lastIdx = cur.periods.length - 1;
+    const { labels } = getSlice();
+
+    const titleEl = document.getElementById('gq-chart-title');
+    if (titleEl) {
+      titleEl.textContent = rows.length === 1
+        ? (isEn() ? `${primary.en} (${primary.zh})` : `${primary.zh}（${primary.en}）`)
+        : rows.map(r => labelOf(r)).join('  vs  ');
+    }
+    const capEl = document.getElementById('gq-chart-caption');
+    if (capEl) {
+      const unitStr = primary.unit === 'pct' ? '%' : primary.unit === 'ratio' ? 'x' : primary.unit === 'eps' ? 'USD / Share' : (state.unitMode === 'yi' && !isEn() ? 'USD（亿 / 万）' : 'USD ($B / $M)');
+      capEl.textContent = `${isEn() ? 'Unit' : '单位'}：${unitStr} · ${labels[0]} – ${labels[labels.length - 1]} · ${isEn() ? 'Hover to inspect exact values & YoY' : '悬停查看精确数值与同比增速'}`;
+    }
+    const catPill = document.getElementById('gq-active-cat-pill');
+    if (catPill) {
+      const c = CAT_LABELS[primary.cat];
+      catPill.textContent = c ? (isEn() ? c.en : c.zh) : primary.cat;
+    }
+
+    const axisMeta = document.getElementById('gq-axis-meta');
+    if (axisMeta) {
+      const leftItems = rows.map((r, i) => {
+        const pal = PALETTE[i % PALETTE.length];
+        return `<span style="color:${pal.stroke}">■ ${labelOf(r)} (${fmtVal(r.v[lastIdx], r.unit, false)})</span>`;
+      }).join('<span style="opacity:.35">·</span>');
+      const yoyHtml = (rows.length === 1 && state.showYoy && !state.hidden['__yoy'])
+        ? `<span style="color:#16a34a">● ${isEn() ? 'YoY Growth (Right Axis)' : '同比增长率 YoY (右轴)'} · ${fmtYoy(primary.yoy[lastIdx], primary.unit)}</span>`
+        : '';
+      axisMeta.innerHTML = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${leftItems}</div><div>${yoyHtml}</div>`;
+    }
+
+    const legEl = document.getElementById('gq-legend');
+    if (legEl) {
+      let html = rows.map((r, i) => {
+        const pal = PALETTE[i % PALETTE.length];
+        const off = state.hidden[r.id] ? ' is-muted' : '';
+        return `<button type="button" class="gq-legend-pill${off}" data-gq-toggle="${r.id}"><span class="gq-legend-dot" style="background:${pal.stroke}"></span>${labelOf(r)} · ${fmtVal(r.v[lastIdx], r.unit, false)}</button>`;
+      }).join('');
+      if (rows.length === 1 && state.showYoy) {
+        const off = state.hidden['__yoy'] ? ' is-muted' : '';
+        html += `<button type="button" class="gq-legend-pill${off}" data-gq-toggle="__yoy"><span class="gq-legend-dot" style="background:#16a34a"></span>${isEn() ? 'YoY Curve' : '同比增速曲线'} (${fmtYoy(primary.yoy[lastIdx], primary.unit)})</button>`;
+      }
+      legEl.innerHTML = html;
+      legEl.querySelectorAll('[data-gq-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-gq-toggle');
+          if (k !== '__yoy' && !state.hidden[k]) {
+            const visibleCount = rows.filter(r => !state.hidden[r.id]).length;
+            if (visibleCount <= 1) return;
+          }
+          state.hidden[k] = !state.hidden[k];
+          renderChartMeta();
+          drawCanvas();
+        });
+      });
+    }
+
+    // Dynamic Insight Banner (null-safe, zero 'pp')
+    const insightEl = document.getElementById('gq-insight-text');
+    if (insightEl) {
+      const { start } = getSlice();
+      const validPairs = primary.v.slice(start).map((v, idx) => ({ v, idx: start + idx })).filter(o => o.v !== null && !isNaN(o.v));
+      if (validPairs.length) {
+        const firstP = validPairs[0];
+        const lastP = validPairs[validPairs.length - 1];
+        let peakP = validPairs[0];
+        validPairs.forEach(p => { if (p.v > peakP.v) peakP = p; });
+        const latestLbl = cur.periods[lastP.idx];
+        const firstLbl = cur.periods[firstP.idx];
+        const peakLbl = cur.periods[peakP.idx];
+        const yoyStr = fmtYoy(primary.yoy[lastP.idx], primary.unit);
+
+        let deltaText = '';
+        if (primary.unit === 'pct') {
+          const diff = lastP.v - firstP.v;
+          deltaText = (diff >= 0 ? '+' : '') + diff.toFixed(2) + '%';
+        } else if (primary.unit === 'ratio') {
+          const diff = lastP.v - firstP.v;
+          deltaText = (diff >= 0 ? '+' : '') + diff.toFixed(2) + 'x';
+        } else if (firstP.v > 0 && lastP.v > 0) {
+          const mult = lastP.v / firstP.v;
+          if (state.period === 'annual' && (lastP.idx - firstP.idx) >= 3) {
+            const cagr = ((Math.pow(mult, 1 / (lastP.idx - firstP.idx)) - 1) * 100).toFixed(1);
+            deltaText = isEn() ? `${mult.toFixed(2)}x (CAGR +${cagr}%)` : `${mult.toFixed(2)} 倍（复合年增 +${cagr}%）`;
+          } else {
+            const chg = ((lastP.v - firstP.v) / Math.abs(firstP.v) * 100).toFixed(1);
+            deltaText = (Number(chg) >= 0 ? '+' : '') + chg + '%';
+          }
+        } else {
+          deltaText = fmtVal(lastP.v - firstP.v, primary.unit, false);
+        }
+
+        if (isEn()) {
+          insightEl.innerHTML = `<strong>${primary.en}</strong> reached <strong>${fmtVal(lastP.v, primary.unit, false)}</strong> in ${latestLbl} (YoY <strong>${yoyStr}</strong>), peaking at ${fmtVal(peakP.v, primary.unit, false)} in ${peakLbl}; cumulative change since ${firstLbl}: <strong>${deltaText}</strong>.`;
+        } else {
+          const periodWord = state.period === 'annual' ? '财年' : '单季';
+          insightEl.innerHTML = `<strong>${primary.zh}</strong> 在最新${periodWord} ${latestLbl} 录得 <strong>${fmtVal(lastP.v, primary.unit, false)}</strong>（同比 <strong>${yoyStr}</strong>），区间峰值为 ${peakLbl} 的 <strong>${fmtVal(peakP.v, primary.unit, false)}</strong>，较 ${firstLbl} 累计变动 <strong>${deltaText}</strong>。`;
+        }
+      }
+    }
+
+    document.querySelectorAll('.gq-kpi-card').forEach(c => {
+      const k = c.getAttribute('data-gq-kpi');
+      c.classList.toggle('is-active', state.selected.length === 1 && state.selected[0] === k);
+    });
+  }
+
+  let chartGeometry = null;
+
+  function drawCanvas() {
+    const canvas = document.getElementById('gq-canvas');
+    const wrap = document.getElementById('gq-canvas-wrap');
+    if (!canvas || !wrap || state.chartCollapsed) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width < 40 || rect.height < 40) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.round(rect.width);
+    const H = Math.round(rect.height);
+    if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const cur = ds();
+    const { start, end, labels } = getSlice();
+    const count = labels.length;
+    const rows = state.selected.map(id => cur.map[id]).filter(Boolean);
+    const visibleRows = rows.filter(r => !state.hidden[r.id]);
+    const showYoyCurve = rows.length === 1 && state.showYoy && !state.hidden['__yoy'];
+    const primary = rows[0];
+    const dark = isDark();
+
+    const padL = W < 520 ? 54 : 68;
+    const padR = showYoyCurve ? (W < 520 ? 48 : 62) : 24;
+    const padT = 34;
+    const padB = showYoyCurve ? 50 : 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const stepX = plotW / count;
+
+    let minV = 0, maxV = 0;
+    visibleRows.forEach(r => {
+      for (let i = start; i < end; i++) {
+        const val = r.v[i];
+        if (val !== null && val !== undefined && !isNaN(val)) {
+          if (val > maxV) maxV = val;
+          if (val < minV) minV = val;
+        }
+      }
+    });
+    if (maxV === 0 && minV === 0) maxV = 100;
+    const spanV = (maxV - minV) || 1;
+    maxV = maxV + spanV * 0.14;
+    minV = minV < 0 ? minV - spanV * 0.14 : 0;
+
+    let minY = 0, maxY = 0, hasYoy = false;
+    if (showYoyCurve) {
+      for (let i = start; i < end; i++) {
+        const y = primary.yoy[i];
+        if (y !== null && y !== undefined && !isNaN(y)) {
+          if (!hasYoy) { minY = y; maxY = y; hasYoy = true; }
+          else { if (y > maxY) maxY = y; if (y < minY) minY = y; }
+        }
+      }
+      if (hasYoy) {
+        const sp = Math.max(Math.abs(maxY - minY), 8);
+        maxY = maxY + sp * 0.22;
+        minY = minY - sp * 0.22;
+      }
+    }
+
+    const yPos = v => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+    const yoyPos = y => padT + plotH - ((y - minY) / (maxY - minY)) * plotH;
+    const xCenter = idx => padL + stepX * (idx + 0.5);
+
+    chartGeometry = { padL, padR, padT, padB, plotW, plotH, stepX, count, start, labels, rows, showYoyCurve, xCenter };
+
+    // Gridlines & left Y-axis
+    const gridN = 4;
+    ctx.font = '500 11px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
+    ctx.textBaseline = 'middle';
+    for (let g = 0; g <= gridN; g++) {
+      const ratio = g / gridN;
+      const y = padT + plotH * (1 - ratio);
+      const val = minV + (maxV - minV) * ratio;
+
+      ctx.beginPath();
+      ctx.setLineDash(g === 0 ? [] : [3, 4]);
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+      ctx.lineWidth = 1;
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtAxisVal(val, primary.unit), padL - 10, y);
+
+      if (showYoyCurve && hasYoy) {
+        const yv = minY + (maxY - minY) * ratio;
+        ctx.fillStyle = '#16a34a';
+        ctx.textAlign = 'left';
+        const suffix = primary.unit === 'ratio' ? 'x' : '%';
+        ctx.fillText((yv > 0 ? '+' : '') + yv.toFixed(0) + suffix, W - padR + 8, y);
+      }
+    }
+    ctx.setLineDash([]);
+
+    // Zero baseline if negative values exist
+    if (minV < 0 && maxV > 0) {
+      const zy = yPos(0);
+      ctx.beginPath();
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.moveTo(padL, zy);
+      ctx.lineTo(W - padR, zy);
+      ctx.stroke();
+    }
+
+    // Hover highlight band
+    if (state.hoverIdx >= 0 && state.hoverIdx < count) {
+      const hx = padL + stepX * state.hoverIdx;
+      ctx.fillStyle = dark ? 'rgba(51,153,255,0.08)' : 'rgba(0,115,230,0.05)';
+      ctx.fillRect(hx + 2, padT, stepX - 4, plotH);
+    }
+
+    const zeroY = yPos(0);
+
+    // Draw Bars or Lines
+    if (state.mode === 'combo') {
+      const nSeries = Math.max(visibleRows.length, 1);
+      const groupW = Math.min(stepX * (nSeries === 1 ? 0.44 : 0.68), nSeries === 1 ? 46 : 76);
+      const gap = nSeries > 1 ? 4 : 0;
+      const barW = Math.max(8, (groupW - gap * (nSeries - 1)) / nSeries);
+
+      visibleRows.forEach((r, sIdx) => {
+        const pal = PALETTE[rows.indexOf(r) % PALETTE.length];
+        for (let i = 0; i < count; i++) {
+          const val = r.v[start + i];
+          if (val === null || val === undefined || isNaN(val)) continue;
+          const cx = xCenter(i);
+          const bx = cx - groupW / 2 + sIdx * (barW + gap);
+          const vy = yPos(val);
+          const topY = Math.min(vy, zeroY);
+          const bh = Math.max(2, Math.abs(zeroY - vy));
+          const rad = Math.min(6, barW / 2, bh / 2);
+
+          const grad = ctx.createLinearGradient(0, topY, 0, topY + bh);
+          grad.addColorStop(0, pal.top);
+          grad.addColorStop(1, pal.bot);
+          ctx.fillStyle = grad;
+
+          ctx.beginPath();
+          if (val >= 0) {
+            ctx.moveTo(bx, topY + bh);
+            ctx.lineTo(bx, topY + rad);
+            ctx.quadraticCurveTo(bx, topY, bx + rad, topY);
+            ctx.lineTo(bx + barW - rad, topY);
+            ctx.quadraticCurveTo(bx + barW, topY, bx + barW, topY + rad);
+            ctx.lineTo(bx + barW, topY + bh);
+          } else {
+            ctx.moveTo(bx, topY);
+            ctx.lineTo(bx + barW, topY);
+            ctx.lineTo(bx + barW, topY + bh - rad);
+            ctx.quadraticCurveTo(bx + barW, topY + bh, bx + barW - rad, topY + bh);
+            ctx.lineTo(bx + rad, topY + bh);
+            ctx.quadraticCurveTo(bx, topY + bh, bx, topY + bh - rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+
+          // Value pill above bar (single series)
+          if (visibleRows.length === 1 && (W > 460 || i === count - 1 || i === state.hoverIdx)) {
+            const lbl = fmtVal(val, r.unit, count >= 9);
+            ctx.font = '700 10.5px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
+            const tw = ctx.measureText(lbl).width + 10;
+            const py = val >= 0 ? Math.max(12, topY - 14) : Math.min(padT + plotH - 6, topY + bh + 12);
+            ctx.fillStyle = dark ? 'rgba(15,23,42,0.92)' : 'rgba(255,255,255,0.94)';
+            ctx.strokeStyle = dark ? 'rgba(51,153,255,0.35)' : 'rgba(0,115,230,0.22)';
+            ctx.lineWidth = 1;
+            const px = cx - tw / 2;
+            ctx.beginPath();
+            ctx.roundRect(px, py - 9, tw, 18, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = dark ? '#93c5fd' : '#0059b3';
+            ctx.textAlign = 'center';
+            ctx.fillText(lbl, cx, py);
+          }
+        }
+      });
+    } else {
+      visibleRows.forEach(r => {
+        const pal = PALETTE[rows.indexOf(r) % PALETTE.length];
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          const val = r.v[start + i];
+          if (val !== null && val !== undefined && !isNaN(val)) {
+            pts.push({ x: xCenter(i), y: yPos(val), val, i });
+          }
+        }
+        if (!pts.length) return;
+        if (visibleRows.length === 1 && pts.length > 1) {
+          const ag = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+          ag.addColorStop(0, pal.soft);
+          ag.addColorStop(1, 'rgba(0,115,230,0)');
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, padT + plotH);
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.lineTo(p.x, p.y);
+            else {
+              const prev = pts[idx - 1];
+              const mx = (prev.x + p.x) / 2;
+              ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
+            }
+          });
+          ctx.lineTo(pts[pts.length - 1].x, padT + plotH);
+          ctx.closePath();
+          ctx.fillStyle = ag;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else {
+            const prev = pts[idx - 1];
+            const mx = (prev.x + p.x) / 2;
+            ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
+          }
+        });
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = pal.stroke;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = dark ? '#0f172a' : '#ffffff';
+          ctx.stroke();
+        });
+      });
+    }
+
+    // Smooth YoY Curve (Green)
+    if (showYoyCurve && hasYoy) {
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const yv = primary.yoy[start + i];
+        if (yv !== null && yv !== undefined && !isNaN(yv)) {
+          pts.push({ x: xCenter(i), y: yoyPos(yv), yv, i });
+        }
+      }
+      if (pts.length >= 2) {
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else {
+            const prev = pts[idx - 1];
+            const mx = (prev.x + p.x) / 2;
+            ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
+          }
+        });
+        ctx.strokeStyle = '#16a34a';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, state.hoverIdx === p.i ? 5.5 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#16a34a';
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = dark ? '#0f172a' : '#ffffff';
+        ctx.stroke();
+      });
+    }
+
+    // X-axis Period Labels & YoY Sub-labels
+    ctx.textAlign = 'center';
+    for (let i = 0; i < count; i++) {
+      const cx = xCenter(i);
+      ctx.font = (state.hoverIdx === i ? '800 ' : '600 ') + '11px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
+      ctx.fillStyle = state.hoverIdx === i ? (dark ? '#ffffff' : '#0f172a') : (dark ? '#cbd5e1' : '#334155');
+      ctx.fillText(labels[i], cx, padT + plotH + 16);
+
+      if (showYoyCurve) {
+        const yv = primary.yoy[start + i];
+        ctx.font = '600 10px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
+        if (yv === null || yv === undefined) {
+          ctx.fillStyle = dark ? '#64748b' : '#94a3b8';
+          ctx.fillText('—', cx, padT + plotH + 32);
+        } else {
+          ctx.fillStyle = yv >= 0 ? '#16a34a' : '#dc2626';
+          ctx.fillText(fmtYoy(yv, primary.unit), cx, padT + plotH + 32);
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 6. INTERACTIVE FINANCIAL STATEMENT TABLE (Newest Period on Left!)
+  // =========================================================================
+  function renderTable() {
+    const theadRow = document.getElementById('gq-thead-row');
+    const tbody = document.getElementById('gq-tbody');
+    if (!theadRow || !tbody) return;
+
+    const cur = ds();
+    const { start, labels } = getSlice();
+    const revIndices = [];
+    for (let i = labels.length - 1; i >= 0; i--) revIndices.push(start + i);
+
+    const thCols = revIndices.map((pIdx, colPos) => {
+      const isLatest = colPos === 0;
+      const lbl = isLatest ? `${cur.periods[pIdx]} ${isEn() ? 'Latest' : '最新'}` : cur.periods[pIdx];
+      return `<th class="${isLatest ? 'is-latest' : ''}">${lbl}</th>`;
+    }).join('');
+    const currLbl = isEn()
+      ? (state.unitMode === 'yi' ? 'Currency: USD (100M)' : 'Currency: USD ($B/$M)')
+      : (state.unitMode === 'yi' ? '币种：USD（亿/万）' : '币种：USD（$B/$M）');
+    theadRow.innerHTML = `<th>${currLbl}</th>${thCols}`;
+
+    const q = state.search.trim().toLowerCase();
+    const filtered = cur.rows.filter(r => {
+      if (state.cat !== 'all' && r.cat !== state.cat) return false;
+      if (state.collapseSub && r.child) return false;
+      if (q && !(r.zh.toLowerCase().includes(q) || r.en.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const countPill = document.getElementById('gq-row-count-pill');
+    if (countPill) {
+      countPill.textContent = isEn() ? `${filtered.length} Verified Items` : `${filtered.length} 项已核验科目`;
+    }
+
+    let html = '';
+    let lastCat = '';
+    filtered.forEach(r => {
+      if (state.cat === 'all' && r.cat !== lastCat) {
+        lastCat = r.cat;
+        const cl = CAT_LABELS[r.cat];
+        html += `<tr class="gq-cat-divider"><td colspan="${revIndices.length + 1}">${cl.zh} · ${cl.en}</td></tr>`;
+      }
+      const isSel = state.selected.includes(r.id);
+      const trCls = [
+        r.major ? 'is-major' : '',
+        r.child ? 'is-child' : '',
+        isSel ? 'is-selected' : '',
+      ].filter(Boolean).join(' ');
+
+      const cells = revIndices.map((pIdx, colPos) => {
+        const val = r.v[pIdx];
+        const yoy = r.yoy[pIdx];
+        const yoyCls = yoy === null ? 'na' : (yoy >= 0 ? 'pos' : 'neg');
+        const tdCls = colPos === 0 ? 'is-latest' : '';
+        return `<td class="${tdCls}"><span class="gq-cell-v">${fmtVal(val, r.unit, false)}</span><span class="gq-cell-yoy ${yoyCls}">${fmtYoy(yoy, r.unit)}</span></td>`;
+      }).join('');
+
+      const addLabel = isSel ? '✓' : '+';
+      const addTitle = isSel
+        ? (isEn() ? 'Remove from comparison' : '移出同屏对比')
+        : (isEn() ? 'Add to chart comparison (max 3)' : '叠加到图表对比（最多 3 项）');
+
+      html += `<tr class="${trCls}" data-gq-row="${r.id}">
+        <td>
+          <div class="gq-metric-cell">
+            <button type="button" class="gq-add-btn${isSel ? ' is-added' : ''}" data-gq-add="${r.id}" title="${addTitle}">${addLabel}</button>
+            <span class="gq-metric-name">${labelOf(r)}</span>
+          </div>
+        </td>
+        ${cells}
+      </tr>`;
+    });
+
+    tbody.innerHTML = html || `<tr><td colspan="${revIndices.length + 1}" style="text-align:center;padding:28px;color:var(--gq-text-3)">${isEn() ? 'No matching line items' : '未找到匹配的财报科目'}</td></tr>`;
+
+    tbody.querySelectorAll('tr[data-gq-row]').forEach(tr => {
+      tr.addEventListener('click', e => {
+        const addBtn = e.target.closest('[data-gq-add]');
+        const id = tr.getAttribute('data-gq-row');
+        if (addBtn) {
+          e.stopPropagation();
+          toggleCompare(id);
+        } else {
+          selectSingle(id);
+        }
+      });
+    });
+  }
+
+  function selectSingle(id) {
+    if (!ds().map[id]) return;
+    state.selected = [id];
+    state.hidden = {};
+    state.activePreset = '';
+    const matchP = ds().presets.find(p => p.ids.length === 1 && p.ids[0] === id);
+    if (matchP) state.activePreset = matchP.key;
+    refreshAll();
+  }
+
+  function toggleCompare(id) {
+    if (!ds().map[id]) return;
+    const idx = state.selected.indexOf(id);
+    if (idx >= 0) {
+      if (state.selected.length > 1) state.selected.splice(idx, 1);
+    } else {
+      if (state.selected.length >= 3) state.selected.shift();
+      state.selected.push(id);
+    }
+    state.hidden = {};
+    state.activePreset = '';
+    refreshAll();
+  }
+
+  function refreshAll() {
+    syncI18n();
+    renderChartMeta();
+    renderTable();
+    requestAnimationFrame(drawCanvas);
+  }
+
+  // =========================================================================
+  // 7. TOOLTIP & CSV EXPORT
+  // =========================================================================
+  function updateTooltip(clientX, clientY) {
+    const tt = document.getElementById('gq-tooltip');
+    if (!tt || !chartGeometry || state.hoverIdx < 0) {
+      if (tt) tt.classList.remove('is-visible');
+      return;
+    }
+    const { start, labels, rows } = chartGeometry;
+    const pIdx = start + state.hoverIdx;
+    let body = `<div class="gq-tt-q">${labels[state.hoverIdx]}</div>`;
+    rows.forEach((r, i) => {
+      if (state.hidden[r.id]) return;
+      const pal = PALETTE[i % PALETTE.length];
+      const val = r.v[pIdx];
+      const yoy = r.yoy[pIdx];
+      body += `<div class="gq-tt-row">
+        <span class="gq-tt-lbl"><span style="width:8px;height:8px;border-radius:50%;background:${pal.stroke};display:inline-block"></span>${labelOf(r)}</span>
+        <span class="gq-tt-val">${fmtVal(val, r.unit, false)}</span>
+      </div>`;
+      if (yoy !== null && yoy !== undefined) {
+        const color = yoy >= 0 ? '#4ade80' : '#f87171';
+        body += `<div class="gq-tt-row" style="font-size:11px;opacity:.9">
+          <span class="gq-tt-lbl" style="padding-left:14px">${isEn() ? 'YoY' : '同比增速'}</span>
+          <span style="font-weight:700;color:${color}">${fmtYoy(yoy, r.unit)}</span>
+        </div>`;
+      }
+    });
+    tt.innerHTML = body;
+    tt.classList.add('is-visible');
+    const tw = tt.offsetWidth || 230;
+    const th = tt.offsetHeight || 100;
+    let left = clientX + 16;
+    let top = clientY - th / 2;
+    if (left + tw > window.innerWidth - 14) left = clientX - tw - 16;
+    if (top < 12) top = 12;
+    if (top + th > window.innerHeight - 12) top = window.innerHeight - th - 12;
+    tt.style.left = left + 'px';
+    tt.style.top = top + 'px';
+  }
+
+  function exportCSV() {
+    const cur = ds();
+    const header = ['Category', 'Metric (ZH)', 'Metric (EN)', 'Unit', ...cur.periods];
+    const lines = [header.join(',')];
+    cur.rows.forEach(r => {
+      const unitStr = r.unit === 'usd' ? 'USD_M' : r.unit;
+      const vals = r.v.map(v => (v === null || v === undefined ? '' : v));
+      lines.push([r.cat, `"${r.zh}"`, `"${r.en}"`, unitStr, ...vals].join(','));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = state.period === 'annual'
+      ? 'Apple_AAPL_10Y_Annual_Financials_FY17-FY26.csv'
+      : 'Apple_AAPL_Quarterly_Financials_FY24Q4-FY26Q4.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // =========================================================================
+  // 8. EVENT BINDINGS
+  // =========================================================================
+  // Period switcher (10Y Annual <-> 9Q Quarterly)
+  document.querySelectorAll('#gq-period-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextPeriod = btn.getAttribute('data-gq-period');
+      if (nextPeriod === state.period) return;
+      state.period = nextPeriod;
+      state.win = nextPeriod === 'annual' ? 10 : 9;
+      state.selected = ['rev'];
+      state.hidden = {};
+      state.activePreset = 'rev';
+      state.mode = 'combo';
+      state.hoverIdx = -1;
+      document.querySelectorAll('[data-gq-mode]').forEach(x => x.classList.toggle('is-active', x.getAttribute('data-gq-mode') === 'combo'));
+      refreshAll();
+    });
+  });
+
+  // KPI cards click -> focus chart
+  document.querySelectorAll('.gq-kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('data-gq-kpi');
+      selectSingle(id);
+      const sec = document.getElementById('gq-sec-chart');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  // Chart mode
+  document.querySelectorAll('[data-gq-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.getAttribute('data-gq-mode');
+      document.querySelectorAll('[data-gq-mode]').forEach(x => x.classList.toggle('is-active', x === btn));
+      drawCanvas();
+    });
+  });
+
+  // Time window
+  document.querySelectorAll('#gq-win-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.win = Number(btn.getAttribute('data-gq-win'));
+      state.hoverIdx = -1;
+      refreshAll();
+    });
+  });
+
+  // YoY toggle
+  document.querySelectorAll('[data-gq-yoy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.showYoy = btn.getAttribute('data-gq-yoy') === '1';
+      document.querySelectorAll('[data-gq-yoy]').forEach(x => x.classList.toggle('is-active', x === btn));
+      renderChartMeta();
+      drawCanvas();
+    });
+  });
+
+  // Category tabs
+  document.querySelectorAll('#gq-cat-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cat = btn.getAttribute('data-gq-cat');
+      document.querySelectorAll('#gq-cat-tabs button').forEach(x => x.classList.toggle('is-active', x === btn));
+      renderTable();
+    });
+  });
+
+  // Search input
+  const searchInput = document.getElementById('gq-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      renderTable();
+    });
+  }
+
+  // Collapse sub-items
+  const subBtn = document.getElementById('gq-toggle-sub-btn');
+  if (subBtn) {
+    subBtn.addEventListener('click', () => {
+      state.collapseSub = !state.collapseSub;
+      subBtn.setAttribute('aria-pressed', String(state.collapseSub));
+      syncI18n();
+      renderTable();
+    });
+  }
+
+  // Collapse chart panel
+  const colBtn = document.getElementById('gq-collapse-chart-btn');
+  const chartBody = document.getElementById('gq-chart-panel-body');
+  if (colBtn && chartBody) {
+    colBtn.addEventListener('click', () => {
+      state.chartCollapsed = !state.chartCollapsed;
+      colBtn.setAttribute('aria-expanded', String(!state.chartCollapsed));
+      chartBody.classList.toggle('is-collapsed', state.chartCollapsed);
+      syncI18n();
+      if (!state.chartCollapsed) setTimeout(drawCanvas, 260);
+    });
+  }
+
+  // Unit toggle
+  const unitBtn = document.getElementById('gq-unit-btn');
+  if (unitBtn) {
+    unitBtn.addEventListener('click', () => {
+      state.unitMode = state.unitMode === 'yi' ? 'usd' : 'yi';
+      refreshAll();
+    });
+  }
+
+  // Export CSV
+  const expBtn = document.getElementById('gq-export-btn');
+  if (expBtn) expBtn.addEventListener('click', exportCSV);
+
+  // Canvas hover
+  const canvas = document.getElementById('gq-canvas');
+  if (canvas) {
+    canvas.addEventListener('mousemove', e => {
+      if (!chartGeometry) return;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const idx = Math.floor((x - chartGeometry.padL) / chartGeometry.stepX);
+      const next = (idx >= 0 && idx < chartGeometry.count) ? idx : -1;
+      if (next !== state.hoverIdx) {
+        state.hoverIdx = next;
+        drawCanvas();
+      }
+      updateTooltip(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('mouseleave', () => {
+      state.hoverIdx = -1;
+      drawCanvas();
+      const tt = document.getElementById('gq-tooltip');
+      if (tt) tt.classList.remove('is-visible');
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('workspace')?.dataset.layout === 'quarterly') {
+      requestAnimationFrame(drawCanvas);
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('button[data-layout="quarterly"]')) {
+      setTimeout(() => { refreshAll(); }, 40);
+    }
+  });
+
+  const attrObs = new MutationObserver(() => {
+    refreshAll();
+  });
+  attrObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-inspira-theme', 'lang'] });
+
+  // Initial mount
+  requestAnimationFrame(() => {
+    refreshAll();
+    const nav = document.getElementById('view-tabs');
+    const ind = document.getElementById('morph-indicator');
+    const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+    if (nav && ind && activeBtn) {
+      const nr = nav.getBoundingClientRect();
+      const br = activeBtn.getBoundingClientRect();
+      const baseLeft = parseFloat(getComputedStyle(ind).left) || 0;
+      ind.style.width = br.width + 'px';
+      ind.style.transform = 'translateX(' + (br.left - nr.left - baseLeft) + 'px)';
+    }
+  });
+})();
+
 </script>
 
 </body>

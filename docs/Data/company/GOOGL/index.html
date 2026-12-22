@@ -12946,6 +12946,9 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   #quarterly-panel .gq-canvas-wrap { height: 290px; }
 }
 
+
+
+
 </style>
 
 </head>
@@ -15127,7 +15130,7 @@ class GoogleStackScene {
           <div class="td-eco-legend" id="tdEcoLegend">
             <button type="button" class="td-eco-legend-pill" data-tdeco-series="s1"><span id="tdEcoDot1" class="td-eco-legend-dot" style="background:#0073E6;"></span><span id="tdEcoLeg1">销售额 ($B)</span></button>
             <button type="button" class="td-eco-legend-pill" data-tdeco-series="s2"><span id="tdEcoDot2" class="td-eco-legend-dot" style="background:#16A34A;"></span><span id="tdEcoLeg2">净利润率 (%)</span></button>
-            <button type="button" class="td-eco-legend-pill" data-tdeco-series="s3"><span id="tdEcoDot3" class="td-eco-legend-dot" style="background:#EA580C;"></span><span id="tdEcoLeg3">销售额增长率 (%)</span></button>
+            <button type="button" class="td-eco-legend-pill" data-tdeco-series="s3" style="display:none;" aria-hidden="true"><span id="tdEcoDot3" class="td-eco-legend-dot" style="background:#EA580C;"></span><span id="tdEcoLeg3">销售额增长率 (%)</span></button><span id="tdEcoPeerLegendPills" style="display:contents;" data-i18n-managed="1"></span>
           </div>
         </div>
       </div>
@@ -17795,7 +17798,66 @@ document.addEventListener('keydown', (e) => {
     return obj;
   }
 
-  var ecoState = { view: 'viewA', series: { s1: true, s2: true, s3: true }, hoverIdx: -1, selectedSupplierKey: null };
+  var PEER_BENCHMARKS = {"tpu": [{"name": "英伟达 NVIDIA", "enName": "NVIDIA", "ticker": "NVDA", "product": "Blackwell / Rubin 数据中心 GPU", "enProduct": "Blackwell / Rubin Data Center GPU", "desc": "商用 AI 算力绝对霸主（>80% 份额），2026/Q3 数据中心单季破 $107.6B、毛利率超 70%", "enDesc": ">80% commercial AI GPU share; Data Center hit $107.6B in Q3 FY27 with >70% GM", "m": {"sales": [26.3, 30.8, 35.6, 39.1, 46.8, 56.4, 68.2, 82.5, 95.4, 107.6], "margin": [55.2, 55.8, 56.0, 55.4, 56.2, 56.8, 57.1, 57.4, 57.0, 56.8], "growth": [154.0, 112.0, 93.3, 73.2, 77.9, 83.1, 91.6, 111.0, 103.8, 90.8], "profit": [14.52, 17.19, 19.94, 21.66, 26.3, 32.04, 38.94, 47.35, 54.38, 61.12]}, "y": {"sales": [0.83, 1.93, 2.93, 2.98, 6.7, 10.61, 15.01, 47.53, 115.2, 198.4], "margin": [24.1, 31.4, 35.3, 25.6, 26.0, 36.2, 16.2, 48.8, 55.8, 56.4], "growth": [145.0, 132.5, 51.8, 1.7, 124.8, 58.4, 41.5, 216.7, 142.4, 72.2], "profit": [0.2, 0.61, 1.03, 0.76, 1.74, 3.84, 2.43, 23.19, 64.28, 111.9]}}, {"name": "AMD", "enName": "AMD", "ticker": "AMD", "product": "Instinct MI325X / MI350 AI 加速器", "enProduct": "Instinct MI325X / MI350 Accelerators", "desc": "商用 GPU 第二选择，2026/Q3 数据中心单季达 $8.55B（占公司营收 63.9%）", "enDesc": "#2 merchant AI GPU challenger; Data Center hit $8.55B in Q3'26 (63.9% of revenue)", "m": {"sales": [2.83, 3.55, 3.86, 4.12, 4.65, 5.4, 6.25, 7.1, 7.85, 8.55], "margin": [26.2, 29.3, 29.8, 30.2, 31.0, 31.8, 32.4, 33.0, 33.5, 34.0], "growth": [115.0, 122.0, 69.0, 76.2, 64.3, 52.1, 61.9, 72.3, 68.8, 58.3], "profit": [0.74, 1.04, 1.15, 1.24, 1.44, 1.72, 2.02, 2.34, 2.63, 2.91]}, "y": {"sales": [0.5, 0.8, 1.2, 1.6, 2.4, 3.8, 6.0, 6.5, 12.6, 21.8], "margin": [8.0, 12.0, 15.0, 18.0, 22.0, 26.0, 30.5, 19.5, 27.6, 31.4], "growth": [35.0, 60.0, 50.0, 33.3, 50.0, 58.3, 57.9, 8.3, 93.8, 73.0], "profit": [0.04, 0.1, 0.18, 0.29, 0.53, 0.99, 1.83, 1.27, 3.48, 6.85]}}], "datacenter": [{"name": "微软 Microsoft", "enName": "Microsoft", "ticker": "MSFT", "product": "Azure AI 全球数据中心资本开支", "enProduct": "Azure AI Global Data Center CapEx", "desc": "与 Google 同处超大规模 AI 基建第一梯队，2026 单季资本开支迈向 $30B+ 级别", "enDesc": "Co-leader in hyperscale AI buildout; quarterly CapEx scaling past $30B+ in 2026", "m": {"sales": [19.0, 20.0, 22.6, 21.4, 24.2, 27.5, 30.8, 32.4, 35.0, 37.8], "margin": [35.6, 36.2, 35.8, 36.5, 36.8, 36.4, 36.2, 36.0, 36.4, 36.1], "growth": [77.6, 78.6, 96.5, 52.9, 27.4, 37.5, 36.3, 51.4, 44.6, 37.5], "profit": [6.76, 7.24, 8.09, 7.81, 8.91, 10.01, 11.15, 11.66, 12.74, 13.65]}, "y": {"sales": [8.3, 8.1, 11.6, 13.9, 15.4, 20.6, 23.9, 28.1, 44.5, 88.2], "margin": [25.4, 26.8, 27.4, 31.2, 31.0, 36.5, 36.7, 34.1, 36.0, 36.1], "growth": [40.7, -2.4, 43.2, 19.8, 10.8, 33.8, 16.0, 17.6, 58.4, 98.2], "profit": [2.11, 2.17, 3.18, 4.34, 4.77, 7.52, 8.77, 9.58, 16.02, 31.84]}}, {"name": "Meta Platforms", "enName": "Meta Platforms", "ticker": "META", "product": "Llama / AI 算力集群资本开支", "enProduct": "Llama & AI Compute Cluster CapEx", "desc": "全力扩建百万卡级 AI 集群，2026 年 CapEx 持续翻倍推动推荐与生成式广告变现", "enDesc": "Scaling multi-GW AI compute clusters; surging 2026 CapEx powers ad ranking & Llama", "m": {"sales": [8.5, 9.2, 14.8, 13.7, 17.0, 19.8, 23.5, 26.8, 30.4, 34.9], "margin": [34.5, 38.7, 43.0, 39.2, 38.8, 35.4, 36.8, 37.2, 36.5, 35.4], "growth": [33.8, 36.1, 87.3, 104.5, 100.0, 115.2, 58.8, 95.6, 78.8, 76.3], "profit": [2.93, 3.56, 6.36, 5.37, 6.6, 7.01, 8.65, 9.97, 11.1, 12.35]}, "y": {"sales": [4.5, 6.7, 13.9, 15.1, 15.1, 18.6, 31.4, 27.3, 39.2, 72.0], "margin": [37.0, 39.2, 39.6, 26.1, 33.9, 33.4, 19.9, 29.0, 37.9, 38.2], "growth": [78.0, 48.9, 107.5, 8.6, 0.0, 23.2, 68.8, -13.1, 43.6, 83.7], "profit": [1.67, 2.63, 5.5, 3.94, 5.12, 6.21, 6.25, 7.92, 14.86, 27.5]}}], "search": [{"name": "Meta Platforms", "enName": "Meta Platforms", "ticker": "META", "product": "Family of Apps 信息流与 Reels 广告", "enProduct": "Family of Apps Social & Reels Ads", "desc": "2026/Q3 单季总营收 $64.6B (+26% YoY)，AI 推荐算法驱动广告展示与转化双升", "enDesc": "$64.6B Q3'26 revenue (+26% YoY); AI ad ranking drives impressions & pricing gains", "m": {"sales": [38.3, 39.9, 46.8, 41.4, 46.5, 50.1, 58.4, 54.8, 60.2, 63.4], "margin": [34.5, 38.7, 43.0, 39.2, 38.8, 35.4, 36.8, 37.2, 36.5, 35.4], "growth": [21.7, 18.7, 20.9, 16.2, 21.4, 25.6, 24.8, 32.4, 29.5, 26.5], "profit": [13.21, 15.44, 20.12, 16.23, 18.04, 17.74, 21.49, 20.39, 21.97, 22.44]}, "y": {"sales": [26.9, 39.9, 55.0, 69.7, 84.2, 114.9, 113.6, 131.9, 160.6, 196.4], "margin": [37.0, 39.2, 39.6, 26.1, 33.9, 33.4, 19.9, 29.0, 37.9, 38.2], "growth": [57.3, 48.3, 37.8, 26.7, 20.8, 36.5, -1.1, 16.1, 21.8, 22.3], "profit": [9.95, 15.64, 21.78, 18.19, 28.54, 38.38, 22.61, 38.25, 60.87, 75.02]}}, {"name": "亚马逊 Amazon", "enName": "Amazon", "ticker": "AMZN", "product": "Amazon Advertising 零售站内广告", "enProduct": "Amazon Retail & Sponsored Ads", "desc": "高转化商业意图广告第三极，2026 单季站内+Prime Video 广告稳步迈向 $18B+", "enDesc": "#3 digital ad giant capturing high-intent retail search & Prime Video ad budgets", "m": {"sales": [12.8, 14.3, 17.3, 13.9, 15.7, 16.8, 20.2, 16.5, 18.4, 18.8], "margin": [42.0, 42.5, 43.0, 42.8, 43.2, 43.5, 44.0, 43.8, 44.2, 44.5], "growth": [19.8, 18.8, 18.0, 17.6, 22.9, 17.5, 16.8, 18.7, 17.2, 12.0], "profit": [5.38, 6.08, 7.44, 5.95, 6.78, 7.31, 8.89, 7.23, 8.13, 8.37]}, "y": {"sales": [2.8, 4.6, 10.1, 14.1, 21.5, 31.2, 37.7, 46.9, 56.2, 66.6], "margin": [34.0, 35.5, 37.0, 38.5, 40.0, 41.0, 41.5, 42.2, 42.8, 43.5], "growth": [60.0, 64.3, 119.6, 39.6, 52.5, 45.1, 20.8, 24.4, 19.8, 18.5], "profit": [0.95, 1.63, 3.74, 5.43, 8.6, 12.79, 15.65, 19.79, 24.05, 28.97]}}], "cloud": [{"name": "亚马逊 AWS", "enName": "Amazon AWS", "ticker": "AMZN", "product": "AWS 云计算与 Bedrock AI 基础设施", "enProduct": "AWS Cloud & Bedrock AI Infra", "desc": "全球云份额第一，2026/Q3 单季营收 $46.0B (+39.3% YoY)、营业利润率 38.7%", "enDesc": "#1 global cloud share; Q3'26 revenue surged +39.3% YoY to $46.0B (38.7% op margin)", "m": {"sales": [26.3, 27.5, 28.8, 29.3, 30.9, 33.0, 36.2, 39.4, 42.6, 46.0], "margin": [35.5, 38.1, 36.9, 39.5, 32.9, 34.5, 36.2, 37.0, 37.8, 38.7], "growth": [18.8, 19.1, 18.9, 16.9, 17.5, 20.0, 25.7, 34.5, 37.9, 39.3], "profit": [9.34, 10.48, 10.63, 11.57, 10.17, 11.38, 13.1, 14.58, 16.1, 17.8]}, "y": {"sales": [12.2, 17.5, 25.7, 35.0, 45.4, 62.2, 80.1, 90.8, 107.6, 129.4], "margin": [25.4, 24.8, 28.4, 26.3, 29.8, 29.8, 28.5, 27.1, 37.0, 35.8], "growth": [55.0, 43.4, 46.9, 36.2, 29.7, 37.0, 28.8, 13.4, 18.5, 20.3], "profit": [3.1, 4.34, 7.3, 9.21, 13.53, 18.54, 22.83, 24.61, 39.81, 46.33]}}, {"name": "微软 Microsoft", "enName": "Microsoft", "ticker": "MSFT", "product": "Intelligent Cloud / Azure 云平台", "enProduct": "Intelligent Cloud & Azure", "desc": "企业云与 OpenAI 托管核心底座，FY26 Q4 智能云单季 $39.3B (+32%)、Azure +43%", "enDesc": "Enterprise cloud powerhouse; Intelligent Cloud hit $39.3B (+32%) & Azure +43%", "m": {"sales": [28.5, 24.1, 25.5, 26.8, 29.9, 31.8, 34.2, 36.5, 39.3, 41.8], "margin": [43.2, 43.6, 43.0, 43.8, 44.2, 44.5, 44.8, 45.0, 45.2, 45.5], "growth": [18.9, 20.4, 18.7, 20.8, 25.6, 32.0, 34.1, 36.2, 31.4, 31.4], "profit": [12.31, 10.51, 10.96, 11.74, 13.22, 14.15, 15.32, 16.43, 17.76, 19.02]}, "y": {"sales": [25.0, 27.4, 32.2, 39.0, 48.4, 60.1, 75.3, 87.9, 105.4, 126.8], "margin": [37.2, 33.4, 35.7, 35.7, 37.9, 43.5, 43.5, 43.1, 46.9, 44.8], "growth": [5.5, 9.6, 17.5, 21.1, 24.1, 24.2, 25.3, 16.7, 19.9, 20.3], "profit": [9.3, 9.15, 11.5, 13.92, 18.34, 26.14, 32.76, 37.88, 49.43, 56.81]}}], "youtube": [{"name": "奈飞 Netflix", "enName": "Netflix", "ticker": "NFLX", "product": "全球流媒体订阅与广告套餐", "enProduct": "Global Streaming & Ad-Supported Tier", "desc": "长视频流媒体盈利标杆，2026 年化营收近 $50B、净利率跃升至 29.7%", "enDesc": "Streaming profitability leader (~$49.7B TTM revenue, 29.7% net margin in 2026)", "m": {"sales": [9.56, 9.82, 10.25, 10.54, 11.12, 11.65, 12.1, 12.45, 12.78, 13.15], "margin": [22.5, 24.1, 18.2, 27.4, 28.0, 28.6, 26.8, 29.2, 29.7, 30.1], "growth": [16.8, 15.0, 16.0, 12.5, 16.3, 18.6, 18.0, 18.1, 14.9, 12.9], "profit": [2.15, 2.37, 1.87, 2.89, 3.11, 3.33, 3.24, 3.64, 3.8, 3.96]}, "y": {"sales": [8.83, 11.69, 15.79, 20.16, 25.0, 29.7, 31.62, 33.72, 39.0, 45.4], "margin": [2.1, 4.8, 7.7, 9.3, 11.0, 17.2, 14.2, 16.0, 22.3, 27.8], "growth": [30.2, 32.4, 35.1, 27.7, 24.0, 18.8, 6.5, 6.6, 15.7, 16.4], "profit": [0.19, 0.56, 1.22, 1.87, 2.75, 5.11, 4.49, 5.4, 8.7, 12.62]}}, {"name": "字节跳动 TikTok", "enName": "ByteDance TikTok", "ticker": "未上市", "product": "TikTok 全球短视频广告与电商", "enProduct": "TikTok Short Video Ads & Shop", "desc": "YouTube Shorts 最大全球劲敌，短视频时长与 TikTok Shop 直播电商双线高增", "enDesc": "Primary YouTube Shorts rival; scaling global short-video ads & TikTok Shop GMV", "m": {"sales": [6.4, 6.9, 7.6, 7.4, 8.1, 8.8, 9.6, 9.4, 10.2, 11.0], "margin": [16.0, 16.5, 17.0, 17.2, 17.6, 18.0, 18.5, 18.8, 19.2, 19.6], "growth": [38.0, 36.5, 34.0, 32.5, 26.6, 27.5, 26.3, 27.0, 25.9, 25.0], "profit": [1.02, 1.14, 1.29, 1.27, 1.43, 1.58, 1.78, 1.77, 1.96, 2.16]}, "y": {"sales": [0.2, 0.8, 2.2, 4.5, 9.8, 14.5, 18.8, 23.4, 28.5, 35.8], "margin": [-40.0, -30.0, -18.0, -8.0, 4.0, 9.5, 12.4, 14.8, 16.8, 18.2], "growth": [200.0, 300.0, 175.0, 104.5, 117.8, 48.0, 29.7, 24.5, 21.8, 25.6], "profit": [-0.08, -0.24, -0.4, -0.36, 0.39, 1.38, 2.33, 3.46, 4.79, 6.52]}}], "gemini": [{"name": "OpenAI", "enName": "OpenAI", "ticker": "未上市", "product": "GPT-5 / ChatGPT 订阅与企业 API", "enProduct": "GPT-5 / ChatGPT & API Platform", "desc": "大模型消费端心智第一，2025 ARR 破 $20B、2026 年中运行率超 $40B", "enDesc": "#1 consumer AI brand; $20B+ 2025 ARR & $40B+ mid-2026 annualized run-rate", "m": {"sales": [0.85, 1.0, 1.35, 2.1, 3.0, 4.1, 5.4, 6.6, 8.4, 10.5], "margin": [-48.0, -45.0, -40.0, -36.0, -32.0, -28.0, -24.0, -20.0, -16.0, -13.0], "growth": [180.0, 175.0, 190.0, 210.0, 252.9, 310.0, 300.0, 214.3, 180.0, 156.1], "profit": [-0.41, -0.45, -0.54, -0.76, -0.96, -1.15, -1.3, -1.32, -1.34, -1.36]}, "y": {"sales": [0.01, 0.01, 0.02, 0.03, 0.05, 0.08, 0.2, 1.6, 4.0, 13.5], "margin": [-200, -180, -160, -150, -140, -130, -120, -65.0, -48.0, -32.0], "growth": [100.0, 50.0, 100.0, 50.0, 66.7, 60.0, 150.0, 700.0, 150.0, 237.5], "profit": [-0.02, -0.02, -0.03, -0.04, -0.07, -0.1, -0.24, -1.04, -1.92, -4.32]}}, {"name": "Anthropic", "enName": "Anthropic", "ticker": "未上市", "product": "Claude 模型家族与编程/企业 API", "enProduct": "Claude Models & Enterprise Coding API", "desc": "企业与开发者 API 爆发式增长，2026 前三季 GAAP 营收 $33.24B（Q3 单季 $16.96B）", "enDesc": "Explosive enterprise & coding API growth; $33.24B 9M'26 GAAP rev ($16.96B Q3'26)", "m": {"sales": [0.08, 0.11, 0.16, 0.38, 0.85, 1.28, 2.08, 6.42, 9.86, 16.96], "margin": [-140, -120, -95, -75, -55, -42, -30, -22, -16, -11], "growth": [600.0, 720.0, 840.0, 950.0, 962.5, 1063.6, 1200.0, 1589.5, 1060.0, 1225.0], "profit": [-0.11, -0.13, -0.15, -0.28, -0.47, -0.54, -0.62, -1.41, -1.58, -1.87]}, "y": {"sales": [0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.04, 0.39, 4.59], "margin": [-200, -200, -200, -200, -200, -200, -180, -160, -110, -45.0], "growth": [0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 50.0, 310.0, 841.5, 1087.8], "profit": [-0.0, -0.0, -0.0, -0.0, -0.0, -0.02, -0.02, -0.06, -0.43, -2.07]}}], "android": [{"name": "苹果 Apple", "enName": "Apple Inc.", "ticker": "AAPL", "product": "iOS / App Store / Services 生态", "enProduct": "iOS / App Store / Services", "desc": "全球移动生态变现之王，FY26 Services 营收 $123.3B（Q4 单季 $31.6B），毛利率超 70%", "enDesc": "Mobile ecosystem monetization leader; $123.3B FY26 Services rev (>70% GM)", "m": {"sales": [24.2, 25.0, 26.3, 26.6, 27.4, 28.8, 30.0, 31.0, 30.7, 31.6], "margin": [44.2, 44.6, 45.0, 45.4, 45.8, 46.0, 46.4, 46.6, 46.8, 47.0], "growth": [14.1, 11.9, 13.9, 11.6, 13.3, 15.1, 13.9, 16.3, 12.1, 9.8], "profit": [10.7, 11.15, 11.84, 12.08, 12.55, 13.25, 13.92, 14.45, 14.37, 14.85]}, "y": {"sales": [24.3, 32.7, 39.7, 46.3, 53.8, 68.4, 78.1, 85.2, 96.2, 109.2], "margin": [38.0, 39.2, 40.5, 41.2, 42.0, 43.2, 44.0, 44.5, 45.2, 46.0], "growth": [22.1, 34.6, 21.4, 16.6, 16.2, 27.1, 14.2, 9.1, 12.9, 13.5], "profit": [9.23, 12.82, 16.08, 19.08, 22.6, 29.55, 34.36, 37.91, 43.48, 50.23]}}, {"name": "微软 Microsoft", "enName": "Microsoft", "ticker": "MSFT", "product": "Microsoft 365 & Windows 生产力生态", "enProduct": "Microsoft 365 & Productivity Suite", "desc": "直接对标 Google Workspace 与 ChromeOS，FY26 Q4 生产力部门单季 $37.8B (+14%)", "enDesc": "Direct Workspace & ChromeOS rival; Productivity segment hit $37.8B (+14% YoY)", "m": {"sales": [20.3, 28.3, 29.4, 29.9, 33.1, 34.4, 35.6, 36.2, 37.8, 39.1], "margin": [49.8, 52.0, 52.4, 53.0, 53.5, 53.8, 54.0, 54.2, 54.5, 54.8], "growth": [11.0, 12.1, 13.9, 10.4, 16.0, 21.6, 21.1, 21.1, 14.2, 13.7], "profit": [10.11, 14.72, 15.41, 15.85, 17.71, 18.51, 19.22, 19.62, 20.6, 21.43]}, "y": {"sales": [26.5, 29.9, 35.9, 41.2, 46.4, 53.9, 63.4, 69.3, 77.7, 120.8], "margin": [44.2, 38.0, 36.0, 39.4, 40.4, 45.2, 46.8, 49.3, 52.2, 53.2], "growth": [0.4, 12.8, 20.1, 14.8, 12.6, 16.2, 17.6, 9.3, 12.1, 14.0], "profit": [11.71, 11.36, 12.92, 16.23, 18.75, 24.36, 29.67, 34.16, 40.56, 64.27]}}], "pixel": [{"name": "苹果 Apple", "enName": "Apple Inc.", "ticker": "AAPL", "product": "iPhone 旗舰智能手机系列", "enProduct": "iPhone Flagship Series", "desc": "高端手机绝对标杆，FY26 全年营收 $254.1B (+21.2%)，Q4 单季 $57.6B (+17.5%)", "enDesc": "Premium smartphone benchmark; $254.1B FY26 revenue (+21.2% YoY), $57.6B Q4'26", "m": {"sales": [39.3, 46.2, 69.1, 46.8, 44.6, 49.0, 85.3, 57.0, 54.3, 57.6], "margin": [28.4, 28.8, 30.2, 28.6, 28.5, 29.0, 31.2, 29.8, 29.6, 30.0], "growth": [-0.9, 5.5, -0.8, 1.9, 13.5, 6.1, 23.3, 21.7, 21.7, 17.5], "profit": [11.16, 13.31, 20.87, 13.38, 12.71, 14.21, 26.61, 16.99, 16.07, 17.28]}, "y": {"sales": [136.7, 141.3, 166.7, 142.4, 137.8, 192.0, 205.5, 200.6, 201.2, 209.6], "margin": [24.2, 24.0, 24.8, 24.1, 24.5, 28.0, 28.4, 28.2, 28.6, 29.2], "growth": [-11.8, 3.4, 18.0, -14.6, -3.2, 39.3, 7.0, -2.4, 0.3, 4.2], "profit": [33.08, 33.91, 41.34, 34.32, 33.76, 53.76, 58.36, 56.57, 57.54, 61.2]}}, {"name": "三星电子 Samsung", "enName": "Samsung Electronics", "ticker": "005930.KS", "product": "Galaxy S26 / Z 旗舰手机 (MX 移动)", "enProduct": "Galaxy S26 / Z Series (MX Mobile)", "desc": "全球安卓手机第一大厂，与 Pixel 共享 Android 底座但在高端机规模遥遥领先", "enDesc": "#1 Android OEM globally; leads scale across flagship S & foldable Z lines", "m": {"sales": [20.2, 22.4, 21.8, 24.6, 21.5, 23.2, 22.8, 25.4, 23.6, 24.8], "margin": [9.8, 10.2, 9.6, 11.4, 10.4, 10.8, 10.2, 11.8, 11.0, 11.4], "growth": [5.4, 3.2, 1.8, 6.5, 6.4, 3.6, 4.6, 3.3, 9.8, 6.9], "profit": [1.98, 2.28, 2.09, 2.8, 2.24, 2.51, 2.33, 3.0, 2.6, 2.83]}, "y": {"sales": [84.6, 88.2, 86.5, 89.4, 81.2, 91.5, 92.8, 84.6, 86.2, 90.4], "margin": [10.4, 10.8, 10.1, 8.9, 11.4, 12.2, 9.6, 10.8, 10.2, 10.6], "growth": [-3.0, 4.2, -1.9, 3.4, -9.2, 12.7, 1.4, -8.8, 1.9, 4.9], "profit": [8.8, 9.53, 8.74, 7.96, 9.26, 11.16, 8.91, 9.14, 8.79, 9.58]}}], "devices": [{"name": "苹果 Apple", "enName": "Apple Inc.", "ticker": "AAPL", "product": "Watch / AirPods / Vision 穿戴家居", "enProduct": "Wearables, Home & Accessories", "desc": "消费级穿戴与空间计算标杆，FY26 全年营收 $35.6B，生态协同壁垒极高", "enDesc": "Consumer wearables & spatial benchmark ($35.6B FY26 rev) with deep ecosystem lock-in", "m": {"sales": [8.1, 9.0, 11.7, 7.5, 7.4, 9.0, 11.5, 7.9, 7.9, 8.3], "margin": [22.0, 22.4, 23.5, 21.8, 21.6, 22.2, 23.2, 22.0, 22.1, 22.4], "growth": [-2.3, -3.0, -12.9, -4.9, -8.6, -0.3, -2.2, 5.0, 6.5, -7.9], "profit": [1.78, 2.02, 2.75, 1.64, 1.6, 2.0, 2.67, 1.74, 1.75, 1.86]}, "y": {"sales": [11.1, 12.9, 17.4, 24.5, 30.6, 38.4, 41.2, 39.8, 37.0, 35.7], "margin": [19.0, 19.5, 20.2, 21.0, 21.8, 22.8, 23.2, 22.6, 22.2, 22.0], "growth": [10.2, 16.2, 34.9, 40.8, 24.9, 25.5, 7.3, -3.4, -7.0, -3.5], "profit": [2.11, 2.52, 3.51, 5.14, 6.67, 8.76, 9.56, 8.99, 8.21, 7.85]}}, {"name": "Meta Platforms", "enName": "Meta Platforms", "ticker": "META", "product": "Quest XR & Ray-Ban Meta AI 眼镜", "enProduct": "Quest XR & Ray-Ban Meta AI Glasses", "desc": "Android XR 与智能眼镜最直接对手，AI 眼镜出货爆发但硬件部门仍处战略投入期", "enDesc": "Direct Android XR & AI glasses rival; surging Ray-Ban Meta shipments amid R&D burn", "m": {"sales": [0.35, 0.27, 1.08, 0.44, 0.48, 0.56, 1.24, 0.62, 0.72, 0.86], "margin": [-820, -900, -420, -760, -690, -610, -360, -540, -470, -410], "growth": [27.7, 28.6, 1.0, 0.0, 37.1, 107.4, 14.8, 40.9, 50.0, 53.6], "profit": [-2.87, -2.43, -4.54, -3.34, -3.31, -3.42, -4.46, -3.35, -3.38, -3.53]}, "y": {"sales": [0.2, 0.32, 0.48, 0.5, 1.14, 2.27, 2.16, 1.9, 2.15, 2.48], "margin": [-400, -420, -450, -520, -580, -448, -635, -848, -820, -680], "growth": [50.0, 60.0, 50.0, 4.2, 128.0, 99.1, -4.8, -12.0, 13.2, 15.3], "profit": [-0.8, -1.34, -2.16, -2.6, -6.61, -10.17, -13.72, -16.11, -17.63, -16.86]}}], "waymo": [{"name": "百度 Baidu", "enName": "Baidu", "ticker": "BIDU", "product": "萝卜快跑 Apollo Go 无人出行", "enProduct": "Apollo Go Autonomous Ride-Hailing", "desc": "全球单量规模领先的 L4 无人网约车平台，RT6 整车成本下探至 $3 万美元内", "enDesc": "High-volume L4 robotaxi leader in China; RT6 vehicle BOM cut below $30K", "m": {"sales": [0.09, 0.11, 0.13, 0.15, 0.18, 0.21, 0.25, 0.29, 0.34, 0.39], "margin": [-85, -78, -70, -62, -55, -48, -40, -34, -28, -22], "growth": [42.0, 48.0, 55.0, 62.0, 100.0, 90.9, 92.3, 93.3, 88.9, 85.7], "profit": [-0.08, -0.09, -0.09, -0.09, -0.1, -0.1, -0.1, -0.1, -0.1, -0.09]}, "y": {"sales": [0.02, 0.03, 0.05, 0.08, 0.12, 0.18, 0.24, 0.32, 0.45, 0.79], "margin": [-260, -240, -220, -190, -160, -140, -120, -100, -76, -52], "growth": [50.0, 50.0, 66.7, 60.0, 50.0, 50.0, 33.3, 33.3, 40.6, 75.6], "profit": [-0.05, -0.07, -0.11, -0.15, -0.19, -0.25, -0.29, -0.32, -0.34, -0.41]}}, {"name": "特斯拉 Tesla", "enName": "Tesla", "ticker": "TSLA", "product": "FSD 纯视觉智驾 & Cybercab 车队", "enProduct": "FSD Pure-Vision & Cybercab Robotaxi", "desc": "端到端纯视觉路线代表，依托全球数百万存量车队数据与软件订阅高毛利变现", "enDesc": "End-to-end vision leader leveraging millions of fleet vehicles & high-margin FSD subs", "m": {"sales": [0.42, 0.48, 0.54, 0.6, 0.68, 0.76, 0.85, 0.94, 1.05, 1.18], "margin": [38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0], "growth": [28.0, 32.0, 36.0, 42.0, 61.9, 58.3, 57.4, 56.7, 54.4, 55.3], "profit": [0.16, 0.19, 0.23, 0.26, 0.31, 0.36, 0.42, 0.49, 0.57, 0.66]}, "y": {"sales": [0.1, 0.18, 0.3, 0.48, 0.72, 1.05, 1.35, 1.62, 1.98, 2.89], "margin": [12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 35.0, 38.0, 42.0, 48.0], "growth": [80.0, 80.0, 66.7, 60.0, 50.0, 45.8, 28.6, 20.0, 22.2, 46.0], "profit": [0.01, 0.03, 0.06, 0.12, 0.2, 0.34, 0.47, 0.62, 0.83, 1.39]}}]};
+  var PEER_COLORS = [
+    { stroke: '#7C3AED', bg: 'rgba(124, 58, 237, 0.08)', ring: 'rgba(124, 58, 237, 0.18)' },
+    { stroke: '#E11D48', bg: 'rgba(225, 29, 72, 0.08)',  ring: 'rgba(225, 29, 72, 0.18)' }
+  ];
+  var SELF_PROFIT_COLOR = '#0EA5E9';
+
+  var ecoState = {
+    view: 'viewA',
+    series: { s1: true, s2: true, s3: false },
+    peers: { p0: true, p1: true },
+    hoverIdx: -1,
+    selectedSupplierKey: null
+  };
+
+  function getActivePeers() {
+    if (ecoState.selectedSupplierKey) return [];
+    var card = document.getElementById('tdEcoChartCard');
+    var pid = (card && card.getAttribute('data-prod-id')) || 'tpu';
+    return PEER_BENCHMARKS[pid] || [];
+  }
+
+  function isEcoEn() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  }
+
+  function fmtProfitVal(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    var sign = v < 0 ? '-' : '';
+    var a = Math.abs(v);
+    if (a >= 100) return sign + '$' + a.toFixed(0) + 'B';
+    if (a >= 10) return sign + '$' + a.toFixed(1) + 'B';
+    if (a >= 0.05) return sign + '$' + a.toFixed(2) + 'B';
+    return sign + '$' + (a * 1000).toFixed(0) + 'M';
+  }
+
+  function renderPeersPanel() {
+    var legPeersWrap = document.getElementById('tdEcoPeerLegendPills');
+    var peers = getActivePeers();
+    if (!peers.length) {
+      if (legPeersWrap) legPeersWrap.innerHTML = '';
+      return;
+    }
+    var enLeg = isEcoEn();
+    if (legPeersWrap) {
+      legPeersWrap.innerHTML = peers.map(function(peer, idx) {
+        var pKey = idx === 0 ? 'p0' : 'p1';
+        var isOn = Boolean(ecoState.peers[pKey]);
+        var col = (PEER_COLORS[idx] || PEER_COLORS[0]).stroke;
+        var shortName = enLeg ? peer.enName.split(' ')[0] : peer.name.split(' ')[0];
+        var lbl = shortName + (enLeg ? ' Net Margin (%)' : ' 净利润率 (%)');
+        return '<button type="button" class="td-eco-legend-pill' + (isOn ? '' : ' muted') + '" data-tdeco-peer="' + pKey + '" title="' + (enLeg ? 'Toggle competitor net profit margin curve' : '点击显隐该竞品净利润率曲线') + '">' +
+          '<span class="td-eco-legend-dot" style="background:' + col + ';"></span>' +
+          '<span>' + lbl + '</span>' +
+          '</button>';
+      }).join('');
+    }
+  }
+
+
   var hitRegions = [];
   var tooltipEl = null;
 
@@ -17968,8 +18030,8 @@ document.addEventListener('keydown', (e) => {
     var ds = ecoState.view === 'viewA' ? biz.m : biz.y;
     if (titleEl) {
       titleEl.textContent = ecoState.view === 'viewA'
-        ? (biz.label + ' · 近十季销售额、净利润率与增长率（24Q2–26Q3）')
-        : (biz.label + ' · 近十年销售额、净利润率与增长率（FY16–FY25）');
+        ? (biz.label + ' · 近十季销售额与竞品净利润率对比（24Q2–26Q3）')
+        : (biz.label + ' · 近十年销售额与竞品净利润率对比（FY16–FY25）');
     }
     if (subEl) subEl.textContent = ds.sub;
 
@@ -17980,7 +18042,7 @@ document.addEventListener('keydown', (e) => {
       var s3Style = 'color:' + pal.c3 + ';' + (ecoState.series.s3 ? '' : 'opacity:0.35;text-decoration:line-through;');
       var nextMeta =
         '<span style="' + s1Style + '">■ 左轴：' + biz.label + '销售额 ($B)</span>' +
-        '<span><span style="' + s2Style + '">● 净利润率 (%)</span> &nbsp;<span style="' + s3Style + '">● 销售额增长率 (%)</span></span>';
+        '<span><span style="' + s2Style + '">● 净利润率 (%)</span></span>';
       if (metaEl.dataset.lastMeta !== nextMeta) {
         metaEl.dataset.lastMeta = nextMeta;
         metaEl.innerHTML = nextMeta;
@@ -17999,7 +18061,29 @@ document.addEventListener('keydown', (e) => {
       var sKey = pills[i].getAttribute('data-tdeco-series');
       if (sKey) pills[i].classList.toggle('muted', !ecoState.series[sKey]);
     }
+    if (metaEl) {
+      var actPeers = getActivePeers();
+      var anyPeerOn = actPeers.length && (ecoState.peers.p0 || ecoState.peers.p1);
+      if (anyPeerOn) {
+        var en = isEcoEn();
+        var rightMeta = '<span style="color:' + pal.c2 + ';">● ' + (en ? 'Google Net Margin (%)' : '谷歌净利润率 (%)') + '</span>';
+        if (ecoState.peers.p0 && actPeers[0]) {
+          rightMeta += ' &nbsp;<span style="color:' + PEER_COLORS[0].stroke + ';">● ' + (en ? actPeers[0].enName.split(' ')[0] : actPeers[0].name.split(' ')[0]) + (en ? ' Margin' : '净利率') + '</span>';
+        }
+        if (ecoState.peers.p1 && actPeers[1]) {
+          rightMeta += ' &nbsp;<span style="color:' + PEER_COLORS[1].stroke + ';">● ' + (en ? actPeers[1].enName.split(' ')[0] : actPeers[1].name.split(' ')[0]) + (en ? ' Margin' : '净利率') + '</span>';
+        }
+        var comboMeta =
+          '<span><span style="color:' + pal.c1 + ';">■ ' + (en ? 'Left Axis: Sales ($B)' : '左轴：销售额 ($B)') + '</span></span>' +
+          '<span>' + rightMeta + '</span>';
+        if (metaEl.dataset.lastMeta !== comboMeta) {
+          metaEl.dataset.lastMeta = comboMeta;
+          metaEl.innerHTML = comboMeta;
+        }
+      }
+    }
     syncSupplierCardHighlights();
+    renderPeersPanel();
   }
 
   function drawDetailEcoChart() {
@@ -18040,13 +18124,27 @@ document.addEventListener('keydown', (e) => {
     var ph = h - pad.top - pad.bottom;
 
     // Left Y-axis scale (Sales $B)
-    var rawMaxSales = Math.max.apply(null, ds.sales);
+    var activePeers = getActivePeers();
+    var anyPeerOn = activePeers.length > 0 && (ecoState.peers.p0 || ecoState.peers.p1);
+    var allLeftVals = ds.sales.slice();
+    var rawMaxSales = Math.max.apply(null, allLeftVals.concat([0.1]));
     var maxSales = niceMax(rawMaxSales * 1.18);
+    var minSales = 0;
 
     // Right Y-axis scale (% for Net Profit Margin & Sales Growth Rate)
     var pctVals = [];
     if (ecoState.series.s2) pctVals = pctVals.concat(ds.margin);
     if (ecoState.series.s3) pctVals = pctVals.concat(ds.growth);
+    if (anyPeerOn) {
+      for (var pm = 0; pm < activePeers.length; pm++) {
+        var pmk = pm === 0 ? 'p0' : 'p1';
+        if (ecoState.peers[pmk]) {
+          var pmArr = isMonthly ? activePeers[pm].m.margin : activePeers[pm].y.margin;
+          // Clamp extreme XR/AI startup margins (<-100%) only for axis scaling readability? Keep exact values!
+          pctVals = pctVals.concat(pmArr);
+        }
+      }
+    }
     if (!pctVals.length) pctVals = ds.margin.concat(ds.growth);
     var rawMinPct = Math.min.apply(null, pctVals);
     var rawMaxPct = Math.max.apply(null, pctVals);
@@ -18055,7 +18153,8 @@ document.addEventListener('keydown', (e) => {
     if (maxPct - minPct < 20) maxPct = minPct + 20;
 
     function ySales(v) {
-      return pad.top + ph - (v / maxSales) * ph;
+      var span = (maxSales - minSales) || 1;
+      return pad.top + ph - ((v - minSales) / span) * ph;
     }
     function yPct(v) {
       return pad.top + ph - ((v - minPct) / (maxPct - minPct)) * ph;
@@ -18077,7 +18176,8 @@ document.addEventListener('keydown', (e) => {
 
       ctx.fillStyle = pal.tick;
       ctx.textAlign = 'right';
-      ctx.fillText(fmtSalesAxis(maxSales * ratio, maxSales), pad.left - 7, gy);
+      var sTick = minSales + ratio * (maxSales - minSales);
+      ctx.fillText((sTick < -0.001 ? '-' : '') + fmtSalesAxis(Math.abs(sTick), Math.max(maxSales, Math.abs(minSales))), pad.left - 7, gy);
 
       var pctTick = minPct + ratio * (maxPct - minPct);
       ctx.fillStyle = pal.c2;
@@ -18119,7 +18219,8 @@ document.addEventListener('keydown', (e) => {
       // Series 1: Sales bars
       if (ecoState.series.s1 && ds.sales[i] > 0) {
         var bY = ySales(ds.sales[i]);
-        var bH = Math.max(2, pad.top + ph - bY);
+        var zeroY = ySales(0);
+        var bH = Math.max(2, zeroY - bY);
         var bX = cx - barW / 2;
         var grad = ctx.createLinearGradient(0, bY, 0, pad.top + ph);
         if (ecoState.hoverIdx === i) {
@@ -18162,8 +18263,87 @@ document.addEventListener('keydown', (e) => {
           '• 销售额：<strong>' + fmtSalesVal(ds.sales[i]) + '</strong>（估算净利 <strong>' + fmtSalesVal(profit) + '</strong>）<br/>' +
           '• 净利润率：<strong>' + ds.margin[i].toFixed(1) + '%</strong><br/>' +
           '• 销售额增长率：<strong>' + gSign + ds.growth[i].toFixed(1) + '% YoY</strong><br/>' +
-          '• ' + biz.unitDesc + '：<strong>' + ds.vol[i] + '</strong>'
+          '• ' + biz.unitDesc + '：<strong>' + ds.vol[i] + '</strong>' +
+          (activePeers.length ? (
+            '<div style="margin-top:6px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.35);font-size:11px;">' +
+            '<div style="font-weight:700;opacity:0.8;margin-bottom:3px;">' + (isEcoEn() ? 'Net Profit Margin Comparison (%)' : '净利润率同期对比 (%)') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;gap:10px;line-height:1.45;">' +
+              '<span style="color:' + SELF_PROFIT_COLOR + ';font-weight:700;">● ' + (isEcoEn() ? 'Google Net Profit' : '谷歌净利润') + '</span>' +
+              '<span><strong>' + fmtProfitVal(profit) + '</strong> (' + ds.margin[i].toFixed(1) + '%)</span>' +
+            '</div>' +
+            activePeers.map(function(pr, pidx) {
+              var pds = isMonthly ? pr.m : pr.y;
+              var col = (PEER_COLORS[pidx] || PEER_COLORS[0]).stroke;
+              var pp = pds.profit[i];
+              return '<div style="display:flex;justify-content:space-between;gap:10px;line-height:1.45;">' +
+                '<span style="color:' + col + ';font-weight:700;">● ' + (isEcoEn() ? pr.enName : pr.name) + '</span>' +
+                '<span><strong>' + fmtProfitVal(pp) + '</strong> (' + pds.margin[i].toFixed(1) + '%)</span>' +
+                '</div>';
+            }).join('') +
+            '</div>'
+          ) : '')
       });
+    }
+
+    // Zero % baseline if negative net profit margin is present
+    if (minPct < 0) {
+      ctx.save();
+      ctx.strokeStyle = pal.isDark ? 'rgba(148,163,184,0.45)' : 'rgba(71,85,105,0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yPct(0));
+      ctx.lineTo(W - pad.right, yPct(0));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw Competitor Net Profit Margin (%) Curves (Right % Axis, Violet & Rose Dashed)
+    if (anyPeerOn) {
+      var placedEndBadgeYs = [];
+      for (var pj = 0; pj < activePeers.length; pj++) {
+        var pKey = pj === 0 ? 'p0' : 'p1';
+        if (!ecoState.peers[pKey]) continue;
+        var pSeries = isMonthly ? activePeers[pj].m.margin : activePeers[pj].y.margin;
+        var pCol = (PEER_COLORS[pj] || PEER_COLORS[0]).stroke;
+        var pPts = [];
+        for (var px = 0; px < n; px++) {
+          pPts.push({ x: pad.left + step * (px + 0.5), y: yPct(pSeries[px]), val: pSeries[px] });
+        }
+        if (pPts.length) {
+          ctx.save();
+          drawSmoothLine(ctx, pPts);
+          ctx.strokeStyle = pCol;
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          for (var pk2 = 0; pk2 < pPts.length; pk2++) {
+            ctx.beginPath();
+            ctx.arc(pPts[pk2].x, pPts[pk2].y, ecoState.hoverIdx === pk2 ? 4.8 : 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = pCol;
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = pal.isDark ? '#0F1924' : '#FFFFFF';
+            ctx.stroke();
+            if (ecoState.hoverIdx === pk2 || pk2 === n - 1) {
+              var pShort = (isEcoEn() ? activePeers[pj].enName.split(' ')[0] : activePeers[pj].name.split(' ')[0]);
+              var pLabel = pShort + ' ' + pPts[pk2].val.toFixed(1) + '%';
+              var pBy = pPts[pk2].y - 13;
+              // Prevent overlapping X-axis tick labels or previous peer badge
+              for (var bi = 0; bi < placedEndBadgeYs.length; bi++) {
+                if (pk2 === n - 1 && Math.abs(pBy - placedEndBadgeYs[bi]) < 19) {
+                  pBy = placedEndBadgeYs[bi] - 20;
+                }
+              }
+              pBy = Math.min(pad.top + ph - 14, Math.max(pad.top + 11, pBy));
+              if (pk2 === n - 1) placedEndBadgeYs.push(pBy);
+              drawValueBadge(ctx, pLabel, pPts[pk2].x, pBy, pCol, pal);
+            }
+          }
+          ctx.restore();
+        }
+      }
     }
 
     // Series 3: Sales YoY Growth Rate curve (amber dashed smooth curve)
@@ -18287,6 +18467,18 @@ document.addEventListener('keydown', (e) => {
     var prodSwitch = e.target.closest && e.target.closest('[data-td-product]');
     if (prodSwitch) {
       ecoState.selectedSupplierKey = null;
+      ecoState.peers.p0 = true;
+      ecoState.peers.p1 = true;
+    }
+
+    var peerBtn = e.target.closest && e.target.closest('[data-tdeco-peer]');
+    if (peerBtn) {
+      var pKey = peerBtn.getAttribute('data-tdeco-peer');
+      if (pKey && typeof ecoState.peers[pKey] === 'boolean') {
+        ecoState.peers[pKey] = !ecoState.peers[pKey];
+        drawDetailEcoChart();
+      }
+      return;
     }
 
     var resetBtn = e.target.closest && e.target.closest('[data-tdeco-reset]');
@@ -18356,7 +18548,7 @@ document.addEventListener('keydown', (e) => {
     var themeMo = new MutationObserver(function() {
       if (document.getElementById('tdEcoChartCanvas')) drawDetailEcoChart();
     });
-    themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme'] });
+    themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-inspira-theme', 'data-theme', 'lang'] });
   }
 
   // Redraw on resize
@@ -18393,7 +18585,7 @@ document.addEventListener('keydown', (e) => {
       note:   ['全集团合并', '全集团合并', '全集团合并', '全集团合并', '全集团合并', '首破千亿季', 'FY25 收官', '含股权浮盈', '含股权浮盈', '云 +103% 爆发']
     },
     y: {
-      title: 'Alphabet 全集团合并 · 近十年销售额、净利润率与增长率（FY16–FY25）',
+      title: 'Alphabet 全集团合并 · 近十年销售额与竞品净利润率对比（FY16–FY25）',
       sub: 'SEC 10-K 口径 · 十年累计营收 $2,283.05B (9Y CAGR +18.1%) · 累计 GAAP 净利 $579.58B · FY25 净利率 32.8%',
       sales:  [90.27, 110.86, 136.82, 161.86, 182.53, 257.64, 282.84, 307.39, 350.02, 402.84],
       ni:     [19.48, 12.66, 30.74, 34.34, 40.27, 76.03, 59.97, 73.80, 100.12, 132.17],
@@ -18403,7 +18595,7 @@ document.addEventListener('keydown', (e) => {
     }
   };
 
-  var st = { view: 'viewA', series: { s1: true, s2: true, s3: true }, hoverIdx: -1 };
+  var st = { view: 'viewA', series: { s1: true, s2: true, s3: false }, hoverIdx: -1 };
   var hitRegions = [];
 
   function getTooltip() {
@@ -18934,7 +19126,7 @@ document.addEventListener('keydown', (e) => {
     ['业务线 ⟷ 拆解模块 ⟷ 供应商 · 实时联动导图', 'Business Lines ⟷ Modules ⟷ Suppliers · Live Flow Graph'],
     ['悬停或点击任意业务、核心模块或供应商，三栏实时高亮跨业务连线并同步左右视图', 'Hover or click any business, module, or supplier to highlight cross-line flows in real time'],
     ['Alphabet 全集团合并 · 近十季销售额、营业/净利润率与增长率（24Q2–26Q3）', 'Alphabet Consolidated · Last 10Q Revenue, Margin & YoY Growth (24Q2–26Q3)'],
-    ['Alphabet 全集团合并 · 近十年销售额、净利润率与增长率（FY16–FY25）', 'Alphabet Consolidated · 10-Year Revenue, Net Margin & YoY Growth (FY16–FY25)'],
+    ['Alphabet 全集团合并 · 近十年销售额与竞品净利润率对比（FY16–FY25）', 'Alphabet Consolidated · 10-Year Revenue, Net Margin & YoY Growth (FY16–FY25)'],
     ['谷歌 (Alphabet) 管理人员与公司治理深度分析：', 'Alphabet (Google) Leadership & Corporate Governance Analysis: '],
     ['谷歌 Alphabet Inc. 企业文化与十年财报深度研究报告：', 'Alphabet Inc. (Google) Corporate Culture & 10-Year Financial Report: '],
     ['核心高管团队与权责版图（12 位核心掌门人）', 'Executive Leadership Team (12 Key Leaders)'],
@@ -18976,6 +19168,7 @@ document.addEventListener('keydown', (e) => {
         if (!p) return NodeFilter.FILTER_REJECT;
         const tag = p.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('[data-i18n-managed="1"]')) return NodeFilter.FILTER_REJECT;
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }

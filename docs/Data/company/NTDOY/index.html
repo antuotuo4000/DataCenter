@@ -10210,6 +10210,20 @@ html[data-theme="dark"] .fin-drawer-body .ab-tl-item::before {
 
 
 /* === START DETAIL RIGHT COLUMN & PIXEL-IDENTICAL ECO REVENUE CANVAS CHART === */
+.td-detail-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  width: 100%;
+}
+.td-detail-left-col > .td-gallery-frame {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 6px rgba(15, 25, 36, 0.08), 0 12px 32px rgba(15, 25, 36, 0.12) !important;
+}
+.td-detail-left-col > .td-eco-chart-card .td-eco-stage {
+  height: 310px;
+}
 .td-detail-right {
   display: flex;
   flex-direction: column;
@@ -10410,7 +10424,14 @@ html[data-theme="dark"] .td-eco-legend-pill {
   border-color: #93C5FD;
 }
 .td-eco-legend-pill.muted {
-  opacity: 0.42;
+  opacity: 0.48;
+  text-decoration: line-through;
+  border-style: dashed;
+  background: transparent;
+}
+[data-inspira-theme="dark"] .td-eco-legend-pill.muted,
+html[data-theme="dark"] .td-eco-legend-pill.muted {
+  background: transparent;
 }
 .td-eco-legend-dot {
   width: 9px;
@@ -12445,72 +12466,92 @@ main#workspace[data-layout="quarterly"] {
 main#workspace[data-layout="quarterly"] #quarterly-panel {
   display: block !important;
   width: 100% !important;
-  max-width: 1320px !important;
+  max-width: 100% !important;
   margin: 0 auto !important;
 }
 
 #quarterly-panel {
-  --gq-bg: #ffffff;
-  --gq-surface: #ffffff;
-  --gq-surface-subtle: #f6f8fa;
-  --gq-surface-hover: #f3f6f9;
-  --gq-border: #e5eaf2;
-  --gq-border-strong: #dae2ed;
-  --gq-text: #1c2025;
-  --gq-text-2: #434d5b;
-  --gq-text-3: #6b7a90;
-  --gq-blue: #0073e6;
-  --gq-blue-hover: #0059b3;
-  --gq-blue-50: #f0f7ff;
-  --gq-blue-100: #c2e0ff;
-  --gq-green: #16a34a;
-  --gq-green-bg: #eafaf0;
-  --gq-red: #dc2626;
-  --gq-red-bg: #fef2f2;
-  --gq-amber: #d97706;
-  --gq-amber-bg: #fffbeb;
-  --gq-shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --gq-shadow-hover: 0 10px 26px rgba(0, 115, 230, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --gq-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --gq-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gq-bg: transparent;
+  --gq-surface: rgba(255, 255, 255, 0.96);
+  --gq-surface-solid: #FFFFFF;
+  --gq-surface-subtle: #F1F5F9;
+  --gq-surface-hover: #F8FAFC;
+  --gq-sticky-sel: #EEF6FF;
+  --gq-border: #E2E8F0;
+  --gq-border-strong: #CBD5E1;
+  --gq-text: #0F1924;
+  --gq-text-2: #334155;
+  --gq-text-3: #5B6B7C;
+  --gq-blue: #0073E6;
+  --gq-blue-hover: #0059B2;
+  --gq-blue-50: rgba(0, 115, 230, 0.09);
+  --gq-blue-100: rgba(0, 115, 230, 0.28);
+  --gq-green: #15803D;
+  --gq-green-bg: rgba(21, 128, 61, 0.09);
+  --gq-red: #C62828;
+  --gq-red-bg: rgba(198, 40, 40, 0.08);
+  --gq-amber: #B45309;
+  --gq-amber-bg: rgba(180, 83, 9, 0.09);
+  --gq-shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+  --gq-shadow-hover: 0 10px 26px rgba(0, 115, 230, 0.10), 0 2px 6px rgba(15, 25, 36, 0.04);
+  --gq-font-sans: var(--font-sans, "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif);
+  --gq-font-mono: var(--font-mono, "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace);
   font-family: var(--gq-font-sans);
+  font-size: 14px;
   color: var(--gq-text);
   line-height: 1.55;
+  background: transparent;
 }
+[data-inspira-theme="dark"] #quarterly-panel,
 [data-theme="dark"] #quarterly-panel {
-  --gq-bg: #0f1214;
-  --gq-surface: #14191e;
-  --gq-surface-subtle: #1a2129;
-  --gq-surface-hover: #1e2731;
-  --gq-border: #26303c;
-  --gq-border-strong: #32404f;
-  --gq-text: #f3f6f9;
-  --gq-text-2: #b0b8c4;
-  --gq-text-3: #8796a5;
-  --gq-blue: #3399ff;
-  --gq-blue-hover: #66b2ff;
+  --gq-bg: transparent;
+  --gq-surface: #0F1924;
+  --gq-surface-solid: #0F1924;
+  --gq-surface-subtle: #0C1320;
+  --gq-surface-hover: #152334;
+  --gq-sticky-sel: #132B47;
+  --gq-border: rgba(51, 153, 255, 0.14);
+  --gq-border-strong: rgba(51, 153, 255, 0.28);
+  --gq-text: #F3F6F9;
+  --gq-text-2: #B0B8C4;
+  --gq-text-3: #8796A5;
+  --gq-blue: #3399FF;
+  --gq-blue-hover: #66B2FF;
   --gq-blue-50: rgba(0, 115, 230, 0.16);
-  --gq-blue-100: rgba(51, 153, 255, 0.34);
-  --gq-green: #4ade80;
-  --gq-green-bg: rgba(22, 163, 74, 0.16);
-  --gq-red: #f87171;
-  --gq-red-bg: rgba(220, 38, 38, 0.18);
-  --gq-amber: #fbbf24;
-  --gq-amber-bg: rgba(217, 119, 6, 0.16);
-  --gq-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --gq-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --gq-blue-100: rgba(51, 153, 255, 0.35);
+  --gq-green: #66BB6A;
+  --gq-green-bg: rgba(26, 162, 81, 0.14);
+  --gq-red: #FF6B6B;
+  --gq-red-bg: rgba(235, 0, 20, 0.14);
+  --gq-amber: #FFB74D;
+  --gq-amber-bg: rgba(255, 183, 77, 0.14);
+  --gq-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+  --gq-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
-/* Hero Showcase */
+/* Hero Showcase — Matched to Financials (.ab-sec.ab-hero-card) */
 #quarterly-panel .gq-hero {
   position: relative;
-  border-radius: 20px;
+  border-radius: 14px;
   border: 1px solid var(--gq-border);
-  background: linear-gradient(135deg, var(--gq-surface) 0%, var(--gq-blue-50) 100%);
+  background-color: var(--gq-surface);
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.16) 0%, transparent 72%),
+    linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 280px, 28px 28px, 28px 28px;
   padding: 26px 28px 24px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   box-shadow: var(--gq-shadow-card);
   overflow: hidden;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-hero,
+[data-theme="dark"] #quarterly-panel .gq-hero {
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.24) 0%, transparent 72%),
+    linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
 }
 #quarterly-panel .gq-hero-top {
   display: flex;
@@ -12537,17 +12578,21 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   margin-bottom: 10px;
 }
 #quarterly-panel .gq-hero h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+  margin: 6px 0 6px;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.36rem, 2.0vw, 1.82rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
   color: var(--gq-text);
 }
 #quarterly-panel .gq-hero-sub {
   margin: 0;
-  font-size: 0.9rem;
+  font-family: var(--gq-font-sans);
+  font-size: 0.89rem;
+  line-height: 1.74;
   color: var(--gq-text-2);
-  max-width: 780px;
+  max-width: 820px;
 }
 #quarterly-panel .gq-hero-actions {
   display: flex;
@@ -12628,11 +12673,11 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
 
 /* Section Paper Cards */
 #quarterly-panel .gq-card {
-  border-radius: 18px;
+  border-radius: 14px;
   border: 1px solid var(--gq-border);
   background: var(--gq-surface);
   box-shadow: var(--gq-shadow-card);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   overflow: hidden;
 }
 #quarterly-panel .gq-card-head {
@@ -12654,9 +12699,11 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   margin-bottom: 2px;
 }
 #quarterly-panel .gq-card-title {
-  margin: 0;
-  font-size: 1.1rem;
+  margin: 4px 0 0;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.14rem, 1.55vw, 1.36rem);
   font-weight: 800;
+  line-height: 1.35;
   color: var(--gq-text);
   letter-spacing: -0.015em;
 }
@@ -12932,8 +12979,16 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   gap: 6px;
   font-weight: 600;
 }
+#quarterly-panel .gq-chart-body.is-collapsed {
+  display: none;
+}
+#gq-tooltip .gq-tt-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 #gq-tooltip .gq-tt-val {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--gq-font-mono);
   font-weight: 700;
 }
 
@@ -12946,7 +13001,7 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   gap: 10px;
   padding: 14px 22px;
   border-bottom: 1px solid var(--gq-border);
-  background: var(--gq-surface-subtle);
+  background: var(--gq-surface-solid);
 }
 #quarterly-panel .gq-table-tools-right {
   display: flex;
@@ -12981,7 +13036,7 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.82rem;
-  min-width: 960px;
+  min-width: 1020px;
 }
 #quarterly-panel table.gq-table thead th {
   position: sticky;
@@ -12990,11 +13045,11 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   background: var(--gq-surface-subtle);
   color: var(--gq-text-2);
   font-family: var(--gq-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-align: right;
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--gq-border-strong);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gq-border);
   white-space: nowrap;
 }
 #quarterly-panel table.gq-table thead th:first-child {
@@ -13003,40 +13058,24 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   z-index: 4;
   text-align: left;
   padding-left: 20px;
-  min-width: 248px;
+  min-width: 242px;
+  font-family: var(--gq-font-sans);
+  font-weight: 600;
+  color: var(--gq-text-3);
   border-right: 1px solid var(--gq-border);
 }
 #quarterly-panel table.gq-table tbody tr {
   cursor: pointer;
   transition: background 130ms ease;
 }
-#quarterly-panel table.gq-table tbody tr:hover td {
-  background: var(--gq-surface-hover);
-}
-#quarterly-panel table.gq-table tbody tr.is-selected td {
-  background: var(--gq-blue-50);
-}
-#quarterly-panel table.gq-table tbody tr.is-selected td:first-child {
-  box-shadow: inset 3px 0 0 var(--gq-blue);
-}
-#quarterly-panel table.gq-table tbody tr.is-group-row td {
-  background: var(--gq-surface-subtle);
-  color: var(--gq-blue);
-  font-family: var(--gq-font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 8px 12px 8px 20px;
-  cursor: default;
-  border-top: 1px solid var(--gq-border);
-  border-bottom: 1px solid var(--gq-border);
+#quarterly-panel table.gq-table thead th.is-latest {
+  color: var(--gq-text);
 }
 #quarterly-panel table.gq-table tbody td {
-  padding: 9px 12px;
+  padding: 13px 14px;
   text-align: right;
   border-bottom: 1px solid var(--gq-border);
-  background: var(--gq-surface);
+  background: var(--gq-surface-solid);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -13046,69 +13085,111 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   z-index: 1;
   text-align: left;
   padding-left: 20px;
+  background: var(--gq-surface-solid);
   border-right: 1px solid var(--gq-border);
 }
-#quarterly-panel .gq-row-name-wrap {
+#quarterly-panel table.gq-table tbody tr:hover td {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr:hover td:first-child {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td {
+  background: var(--gq-blue-50);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td:first-child {
+  background: var(--gq-sticky-sel);
+  box-shadow: inset 3px 0 0 var(--gq-blue);
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider td {
+  position: static;
+  background: var(--gq-surface-solid);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  padding: 12px 14px 10px 20px;
+  cursor: default;
+  border-bottom: 1px solid var(--gq-border);
+  border-right: none;
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider:hover td {
+  background: var(--gq-surface-solid);
+}
+#quarterly-panel .gq-metric-cell {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
-#quarterly-panel .gq-row-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+#quarterly-panel tr.is-child .gq-metric-cell {
+  padding-left: 20px;
+}
+#quarterly-panel .gq-metric-name {
+  font-family: var(--gq-font-sans);
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--gq-text);
+  line-height: 1.35;
 }
-#quarterly-panel .gq-row-label.is-major {
-  font-weight: 800;
+#quarterly-panel tr.is-major .gq-metric-name {
+  font-weight: 700;
 }
-#quarterly-panel .gq-row-label.is-child {
-  padding-left: 16px;
+#quarterly-panel tr.is-child .gq-metric-name {
   font-weight: 500;
   color: var(--gq-text-2);
 }
-#quarterly-panel .gq-cmp-btn {
+#quarterly-panel .gq-add-btn {
+  flex: 0 0 22px;
   width: 22px;
   height: 22px;
+  padding: 0;
   border-radius: 6px;
   border: 1px solid var(--gq-border-strong);
-  background: var(--gq-surface);
+  background: var(--gq-surface-solid);
   color: var(--gq-text-3);
   font-family: var(--gq-font-mono);
-  font-size: 13px;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  flex-shrink: 0;
-  transition: all 140ms ease;
+  transition: all 130ms ease;
 }
-#quarterly-panel .gq-cmp-btn:hover,
-#quarterly-panel .gq-cmp-btn.is-in {
+#quarterly-panel .gq-add-btn:hover {
   border-color: var(--gq-blue);
-  background: var(--gq-blue);
-  color: #ffffff;
+  color: var(--gq-blue);
+  background: var(--gq-blue-50);
 }
+#quarterly-panel .gq-add-btn.is-added {
+  border-color: var(--gq-blue-100);
+  background: var(--gq-surface-solid);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-cell-v,
 #quarterly-panel .gq-cell-val {
+  display: block;
   font-family: var(--gq-font-mono);
   font-weight: 700;
   color: var(--gq-text);
-  font-size: 0.81rem;
+  font-size: 0.83rem;
+  line-height: 1.3;
 }
 #quarterly-panel .gq-cell-yoy {
   display: block;
   font-family: var(--gq-font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  margin-top: 1px;
+  line-height: 1.25;
+  margin-top: 3px;
 }
 #quarterly-panel .gq-cell-yoy.pos { color: var(--gq-green); }
 #quarterly-panel .gq-cell-yoy.neg { color: var(--gq-red); }
-#quarterly-panel .gq-cell-yoy.flat { color: var(--gq-text-3); }
+#quarterly-panel .gq-cell-yoy.flat,
+#quarterly-panel .gq-cell-yoy.na { color: var(--gq-text-3); }
 
 /* Chapter 03 Solvency Diagnostic */
 #quarterly-panel .gq-diag-grid {
@@ -13181,7 +13262,6 @@ main#workspace[data-layout="quarterly"] #quarterly-panel {
   #quarterly-panel .gq-search { width: 100%; }
   #quarterly-panel .gq-canvas-wrap { height: 290px; }
 }
-
 
 </style>
 
@@ -13667,7 +13747,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '2025年6月发售创四天 350 万台纪录，定制 NVIDIA T239 + 三星 8N + 12GB LPDDR5X + 120Hz 1080p 屏幕，驱动 FY26 营收翻倍至 ¥2.31T',
     releaseMeta: '截至 2026.09 累计硬件 2,635 万台 / 软件 7,321 万份 · FY27 指引 1,650 万台',
     specsRight: 'NVIDIA T239 · 12GB LPDDR5X · 256GB UFS 3.1 · 120Hz IPS',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="10" y="14" width="16" height="48" rx="6" fill="#0073E6"/><rect x="84" y="14" width="16" height="48" rx="6" fill="#E60012"/><rect x="26" y="14" width="58" height="48" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1.5"/><rect x="31" y="19" width="48" height="38" rx="2" fill="#1E293B"/><circle cx="18" cy="27" r="3.2" fill="#E2E8F0"/><circle cx="92" cy="45" r="3.2" fill="#E2E8F0"/><text x="55" y="42" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="800" fill="#FFFFFF">SW2</text></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="9" y="13" width="17" height="50" rx="7" fill="#0073E6"/><rect x="84" y="13" width="17" height="50" rx="7" fill="#E60012"/><rect x="26" y="13" width="58" height="50" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1.4"/><rect x="30" y="17" width="50" height="42" rx="3" fill="#1E293B"/><circle cx="17.5" cy="27" r="3.2" fill="#FFFFFF"/><circle cx="17.5" cy="40" r="1.5" fill="#BFDBFE"/><circle cx="17.5" cy="46" r="1.5" fill="#BFDBFE"/><circle cx="92.5" cy="47" r="3.2" fill="#FFFFFF"/><circle cx="92.5" cy="28" r="1.5" fill="#FECACA"/><circle cx="92.5" cy="34" r="1.5" fill="#FECACA"/><text x="55" y="42" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="system-ui,sans-serif">SW 2</text></svg>`,
     parts: [
       {
         code: '01', slot: 'soc', name: '定制 NVIDIA Tegra T239 (GMLX30-A1) SoC', en: 'NVIDIA T239 + Samsung 8N Foundry',
@@ -13732,7 +13812,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '彻底革新滑轨结构改用强磁吸快拆，新增侧边光学鼠标传感器与 C 键语音社交，延续任天堂标志性体感与高清触觉震动体验',
     releaseMeta: '每台主机标配 1 对 · 独立零售与 Pro 手柄拉动硬件板块毛利率',
     specsRight: 'Magnetic Lock · Optical Mouse · ST MEMS · MediaTek BT',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="24" y="10" width="24" height="56" rx="10" fill="#0073E6" stroke="#93C5FD" stroke-width="1.5"/><rect x="62" y="10" width="24" height="56" rx="10" fill="#E60012" stroke="#FCA5A5" stroke-width="1.5"/><circle cx="36" cy="26" r="4.5" fill="#0F172A"/><circle cx="74" cy="46" r="4.5" fill="#0F172A"/><circle cx="74" cy="24" r="2" fill="#FFFFFF"/><circle cx="69" cy="29" r="2" fill="#FFFFFF"/><circle cx="79" cy="29" r="2" fill="#FFFFFF"/><circle cx="74" cy="34" r="2" fill="#FFFFFF"/><path d="M51 34h8M51 42h8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="24" y="9" width="26" height="58" rx="11" fill="#0073E6"/><rect x="60" y="9" width="26" height="58" rx="11" fill="#E60012"/><circle cx="37" cy="25" r="5" fill="#0F172A" stroke="#BFDBFE" stroke-width="1.5"/><circle cx="37" cy="42" r="2" fill="#FFFFFF"/><circle cx="37" cy="51" r="2" fill="#FFFFFF"/><circle cx="32.5" cy="46.5" r="2" fill="#FFFFFF"/><circle cx="41.5" cy="46.5" r="2" fill="#FFFFFF"/><circle cx="73" cy="48" r="5" fill="#0F172A" stroke="#FECACA" stroke-width="1.5"/><circle cx="73" cy="23" r="2" fill="#FFFFFF"/><circle cx="73" cy="32" r="2" fill="#FFFFFF"/><circle cx="68.5" cy="27.5" r="2" fill="#FFFFFF"/><circle cx="77.5" cy="27.5" r="2" fill="#FFFFFF"/></svg>`,
     parts: [
       {
         code: '01', slot: 'soc', name: '联发科低延迟蓝牙 SoC (内置存储)', en: 'MediaTek Bluetooth SoC w/ Memory',
@@ -13786,7 +13866,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: 'Switch 2 混合形态的客厅核心：集成主动散热风道、Realtek 千兆网口与 DP-to-HDMI 4K 转换、Infineon USB-C PD 供电，实现一秒切入客厅大屏',
     releaseMeta: '支持 4K/60fps HDR 与 1080p/120fps 输出 · 原生千兆有线网络',
     specsRight: 'Realtek DP-HDMI · GbE · Infineon USB-C PD · Active Fan',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="18" y="22" width="74" height="40" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="2"/><rect x="28" y="14" width="54" height="10" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1.2"/><circle cx="55" cy="42" r="9" fill="none" stroke="#14B8A6" stroke-width="2"/><path d="M55 36v12M49 42h12" stroke="#14B8A6" stroke-width="1.6" stroke-linecap="round"/><rect x="26" y="54" width="12" height="3" rx="1.5" fill="#10B981"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="28" y="11" width="54" height="16" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/><rect x="17" y="23" width="76" height="41" rx="9" fill="#0F172A" stroke="#334155" stroke-width="1.8"/><rect x="22" y="28" width="66" height="31" rx="6" fill="#1E293B"/><text x="55" y="48" text-anchor="middle" fill="#38BDF8" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">4K DOCK</text><circle cx="27" cy="54" r="2.6" fill="#22C55E"/><rect x="70" y="52.5" width="12" height="3" rx="1.5" fill="#0EA5E9"/></svg>`,
     parts: [
       {
         code: '01', slot: 'network', name: 'Realtek DP-to-HDMI 4K 转换与千兆网口', en: 'DP-to-HDMI 2.1 Converter & GbE',
@@ -13840,7 +13920,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '游戏史最具传奇色彩的混合主机家族，截至 2026 年 9 月底累计硬件 1.572 亿台、软件 15.94 亿份，向下兼容策略延续超高毛利长尾现金流',
     releaseMeta: 'FY26 仍售出 380 万台硬件 / 1.37 亿份软件 · FY27 预计仍售 1.05 亿份软件',
     specsRight: '157.2M Installed Base · 1.59B Software · Backward Compatible',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="14" y="18" width="14" height="40" rx="5" fill="#38BDF8"/><rect x="82" y="18" width="14" height="40" rx="5" fill="#FB7185"/><rect x="28" y="18" width="54" height="40" rx="2" fill="#1E293B" stroke="#6366F1" stroke-width="1.6"/><text x="55" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="800" fill="#E0E7FF">157.2M</text></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="13" y="17" width="15" height="42" rx="6" fill="#0EA5E9"/><rect x="82" y="17" width="15" height="42" rx="6" fill="#F43F5E"/><rect x="28" y="17" width="54" height="42" rx="2" fill="#0F172A"/><rect x="32" y="21" width="46" height="34" rx="2.5" fill="#1E293B"/><circle cx="20.5" cy="29" r="2.6" fill="#FFFFFF"/><circle cx="89.5" cy="46" r="2.6" fill="#FFFFFF"/><text x="55" y="42" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="800" font-family="system-ui,sans-serif">155M+</text></svg>`,
     parts: [
       {
         code: '01', slot: 'soc', name: 'NVIDIA Tegra X1+ 成熟芯片与 OLED 屏', en: 'Tegra X1+ & Samsung 7" OLED',
@@ -13886,7 +13966,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '任天堂盈利结构质变引擎：H1 FY27 数字销售额同比暴增 +60.5% 至 ¥249.6B，数字占比跃升至 60.7%–64.1%，驱动营业利润逆势大涨 +49.1%',
     releaseMeta: '年度活跃游玩用户 (APU) 稳定超 1 亿 · Nintendo Account 跨世代平滑迁移',
     specsRight: '¥407.6B FY26 Digital · 60.7%+ Mix · Nintendo Systems',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="25" y="14" width="60" height="48" rx="10" fill="#059669" opacity="0.14" stroke="#059669" stroke-width="2"/><path d="M42 26v-4a13 13 0 0 1 26 0v4" fill="none" stroke="#059669" stroke-width="2.2"/><rect x="37" y="26" width="36" height="28" rx="5" fill="#059669"/><text x="55" y="44" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="800" fill="#FFFFFF">61%</text></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="28" fill="#FF7A00"/><path d="M45 31v-3a10 10 0 0120 0v3" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><rect x="38" y="30" width="34" height="24" rx="5" fill="#FFFFFF"/><circle cx="48" cy="39" r="2.2" fill="#FF7A00"/><circle cx="62" cy="39" r="2.2" fill="#FF7A00"/><path d="M48 46c2.5 2.5 11.5 2.5 14 0" fill="none" stroke="#FF7A00" stroke-width="2.4" stroke-linecap="round"/></svg>`,
     parts: [
       {
         code: '01', slot: 'cloud', name: 'Nintendo Account 与数字系统底座', en: 'Nintendo Systems Cloud & Account JV',
@@ -13932,7 +14012,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '全球游戏史上最具号召力的国民级 IP：《Mario Kart World》发售 16 个月突破 1,648 万份，前作《MK8D》累计 7,153 万份持续长卖',
     releaseMeta: '《超级马力欧银河大电影》2026年4月全球热映 · 影游联动拉动老作回春',
     specsRight: 'Mario Kart World 16.48M · MK8D 71.53M · EPD Kyoto/Tokyo',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="24" fill="#E60012"/><circle cx="55" cy="38" r="14" fill="#FFFFFF"/><path d="M48 44V32l7 7 7-7v12" fill="none" stroke="#E60012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="28" fill="#E60012"/><circle cx="55" cy="38" r="17" fill="#FFFFFF"/><path d="M46 46V30l9 9 9-9v16" fill="none" stroke="#E60012" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     parts: [
       {
         code: '01', slot: 'epd', name: '京都/东京 EPD 第一方核心研发', en: 'Nintendo EPD Internal Studios',
@@ -13969,7 +14049,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '全球商业价值第一的跨媒体 IP 帝国：任天堂持股 32% 分享游戏、集换式卡牌 (TCG) 与授权红利，FY26 权益法收益飙升至 ¥82.8B',
     releaseMeta: 'Pokémon Legends: Z-A 双平台 1,331 万份 · Pokémon Pokopia 全球 530 万份',
     specsRight: '32% Stake · ¥82.8B Equity Profit · Legends Z-A 13.31M',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="23" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/><path d="M32 38a23 23 0 0 1 46 0Z" fill="#E60012" stroke="#0F172A" stroke-width="2"/><line x1="32" y1="38" x2="78" y2="38" stroke="#0F172A" stroke-width="3"/><circle cx="55" cy="38" r="6.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="27" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/><path d="M28 38a27 27 0 0154 0Z" fill="#EF4444" stroke="#0F172A" stroke-width="2.6"/><line x1="28" y1="38" x2="82" y2="38" stroke="#0F172A" stroke-width="3.4"/><circle cx="55" cy="38" r="8.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.2"/><circle cx="55" cy="38" r="3.4" fill="#CBD5E1"/></svg>`,
     parts: [
       {
         code: '01', slot: 'epd', name: 'The Pokémon Company 权益法联营', en: '32% Equity-Method Affiliate (TPC)',
@@ -14006,7 +14086,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '代表电子游戏工业设计天花板的第一方矩阵：《塞尔达传说》《火焰纹章》《星之卡比》《咚奇刚 Bananza》(452万) 持续定义主机口碑',
     releaseMeta: 'FY26 研发费用升至 ¥177.8B · Q1 FY27 单季研发 ¥49.1B (+26.0%)',
     specsRight: 'BotW 32.6M+ · DK Bananza 4.52M · Monolith Soft',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><polygon points="55,14 43,36 67,36" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/><polygon points="43,36 31,58 55,58" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/><polygon points="67,36 55,58 79,58" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="28" fill="#0F172A"/><polygon points="55,15 44,36 66,36" fill="#FBBF24" stroke="#FDE68A" stroke-width="1"/><polygon points="44,36 33,57 55,57" fill="#F59E0B" stroke="#FDE68A" stroke-width="1"/><polygon points="66,36 55,57 77,57" fill="#F59E0B" stroke="#FDE68A" stroke-width="1"/></svg>`,
     parts: [
       {
         code: '01', slot: 'epd', name: '京都 EPD 与 Monolith Soft 技术协同', en: 'Open-World Engine & Art Support',
@@ -14043,7 +14123,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '任天堂独一无二的非硬核蓝海护城河：《动物森友会》逼近 5,000 万份，2026 年《朋友收集》《节奏天国》《斯普拉遁》新品接力引爆社交传播',
     releaseMeta: 'H1 FY27 三款中体量新品全破百万：朋友收集 881 万 · 节奏天国 289 万 · 斯普拉遁 Raiders 242 万',
     specsRight: 'ACNH ~50M · Tomodachi Life 8.81M · Splatoon Raiders 2.42M',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><path d="M55 15c16 0 26 12 26 25 0 14-12 22-26 22-14 0-26-8-26-22 0-13 10-25 26-25z" fill="#10B981" opacity="0.2" stroke="#10B981" stroke-width="2.2"/><path d="M55 24v30M55 34l9-6M55 42l-9-6" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/><circle cx="72" cy="24" r="5" fill="#7C3AED"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><circle cx="55" cy="38" r="28" fill="#10B981"/><path d="M55 18c13 0 20 10 20 20 0 11-9 18-20 18s-20-7-20-18c0-10 7-20 20-20z" fill="#FFFFFF"/><path d="M55 24v28M55 37l-8-6M55 43l9-6" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round"/><circle cx="67" cy="27" r="4.5" fill="#10B981"/></svg>`,
     parts: [
       {
         code: '01', slot: 'epd', name: '社交常青与中体量高 ROI 矩阵', en: 'High-ROI Social & Lifestyle Franchises',
@@ -14072,7 +14152,7 @@ const APPLE_TEARDOWN_PRODUCTS = [
     tagline: '从“卖游戏机”进化为“任天堂 IP 娱乐帝国”：2026 年 4 月《超级马力欧银河大电影》四周全球票房破 $8 亿，叠加全球超级任天堂世界园区打开第二增长曲线',
     releaseMeta: 'Nintendo Pictures 自研动画布局 · 塞尔达真人电影筹拍中 · 京都任天堂博物馆常态满客',
     specsRight: 'Galaxy Movie >$800M · Super Nintendo World · Nintendo Pictures',
-    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><rect x="20" y="16" width="70" height="44" rx="7" fill="#0284C7" opacity="0.16" stroke="#0284C7" stroke-width="2"/><polygon points="48,28 48,48 66,38" fill="#0284C7"/><circle cx="30" cy="24" r="2.2" fill="#F59E0B"/><circle cx="80" cy="24" r="2.2" fill="#E60012"/></svg>`,
+    svgIcon: `<svg viewBox="0 0 110 76" class="td-card-art"><defs><linearGradient id="ntParkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><circle cx="55" cy="38" r="28" fill="url(#ntParkGrad)"/><polygon points="55,19 60.5,31.5 74,33 63.8,42 66.8,55 55,48.2 43.2,55 46.2,42 36,33 49.5,31.5" fill="#FDE047"/><circle cx="55" cy="39" r="4" fill="#FFFFFF"/></svg>`,
     parts: [
       {
         code: '01', slot: 'movie', name: '照明娱乐与索尼影业影视宇宙', en: 'Illumination & Sony Pictures Films',
@@ -14846,7 +14926,8 @@ class GoogleStackScene {
       </div>
 
       <div class="td-detail-stage">
-      <div class="td-gallery-frame" style="--td-c:${prod.accent}">
+      <div class="td-detail-left-col">
+        <div class="td-gallery-frame" style="--td-c:${prod.accent}">
         <div class="td-poster-paper">
           <div class="td-poster-head">
             <div class="td-poster-col">
@@ -14871,22 +14952,6 @@ class GoogleStackScene {
           <div class="td-part-pill-bar">${partPillsHTML}</div>
         </div>
       </div>
-
-      <div class="td-detail-right">
-        ${(() => {
-          const b = NINTENDO_BIZ_BRIEF[prod.id];
-          if (!b) return '';
-          return `<div class="td-biz-brief" id="tdBizBriefCard">
-            <div class="td-biz-brief-kicker">PRICING · CUSTOMERS · PEERS</div>
-            <h3 class="td-biz-brief-title">${esc(prod.name)} — 定价策略与行业对比</h3>
-            <div class="td-biz-brief-grid">
-              <div class="td-biz-brief-k">业务做什么</div><div class="td-biz-brief-v">${b.what}</div>
-              <div class="td-biz-brief-k">定价策略</div><div class="td-biz-brief-v">${b.pricing}</div>
-              <div class="td-biz-brief-k">卖给哪些人</div><div class="td-biz-brief-v">${b.customers}</div>
-              <div class="td-biz-brief-k">行业对比</div><div class="td-biz-brief-v">${b.peers}</div>
-            </div>
-          </div>`;
-        })()}
         <div class="td-eco-chart-card" id="tdEcoChartCard" data-prod-id="${prod.id}">
           <div class="td-eco-toolbar">
             <div class="td-eco-head">
@@ -14911,7 +14976,23 @@ class GoogleStackScene {
             <button type="button" class="td-eco-legend-pill" data-tdeco-series="s3"><span id="tdEcoDot3" class="td-eco-legend-dot" style="background:#EA580C;"></span><span id="tdEcoLeg3">销售额增长率 (%)</span></button>
           </div>
         </div>
+      </div>
 
+      <div class="td-detail-right">
+        ${(() => {
+          const b = NINTENDO_BIZ_BRIEF[prod.id];
+          if (!b) return '';
+          return `<div class="td-biz-brief" id="tdBizBriefCard">
+            <div class="td-biz-brief-kicker">PRICING · CUSTOMERS · PEERS</div>
+            <h3 class="td-biz-brief-title">${esc(prod.name)} — 定价策略与行业对比</h3>
+            <div class="td-biz-brief-grid">
+              <div class="td-biz-brief-k">业务做什么</div><div class="td-biz-brief-v">${b.what}</div>
+              <div class="td-biz-brief-k">定价策略</div><div class="td-biz-brief-v">${b.pricing}</div>
+              <div class="td-biz-brief-k">卖给哪些人</div><div class="td-biz-brief-v">${b.customers}</div>
+              <div class="td-biz-brief-k">行业对比</div><div class="td-biz-brief-v">${b.peers}</div>
+            </div>
+          </div>`;
+        })()}
         <div class="td-supplier-panel">
           <div class="td-sup-panel-head">
             <div>
@@ -17321,7 +17402,7 @@ document.addEventListener('keydown', (e) => {
     SUPPLIER_SERIES_CACHE[key] = obj;
     return obj;
   }
-  var ecoState = { view: 'viewA', series: { s1: true, s2: true, s3: false }, hoverIdx: -1, selectedSupplierKey: null };
+  var ecoState = { view: 'viewA', series: { s1: true, s2: true, s3: true }, hoverIdx: -1, selectedSupplierKey: null };
   var hitRegions = [];
   var tooltipEl = null;
   function ensureTooltip() {
@@ -17502,9 +17583,12 @@ document.addEventListener('keydown', (e) => {
 
     var metaEl = document.getElementById('tdEcoAxisMeta');
     if (metaEl) {
+      var s1Style = 'color:' + pal.c1 + ';' + (ecoState.series.s1 ? '' : 'opacity:0.35;text-decoration:line-through;');
+      var s2Style = 'color:' + pal.c2 + ';' + (ecoState.series.s2 ? '' : 'opacity:0.35;text-decoration:line-through;');
+      var s3Style = 'color:' + pal.c3 + ';' + (ecoState.series.s3 ? '' : 'opacity:0.35;text-decoration:line-through;');
       var nextMeta =
-        '<span style="color:' + pal.c1 + ';">■ 左轴：' + biz.label + '销售额 (' + (biz.sym || '¥') + 'B)</span>' +
-        '<span><span style="color:' + pal.c2 + ';">● 净利润率 (%)</span> &nbsp;<span style="color:' + pal.c3 + ';">● 销售额增长率 (%)</span></span>';
+        '<span style="' + s1Style + '">■ 左轴：' + biz.label + '销售额 (' + (biz.sym || '¥') + 'B)</span>' +
+        '<span><span style="' + s2Style + '">● 净利润率 (%)</span> &nbsp;<span style="' + s3Style + '">● 销售额增长率 (%)</span></span>';
       if (metaEl.dataset.lastMeta !== nextMeta) {
         metaEl.dataset.lastMeta = nextMeta;
         metaEl.innerHTML = nextMeta;
@@ -17926,7 +18010,7 @@ document.addEventListener('keydown', (e) => {
       note:   ['SW1 首发月', 'SW1 首年翻倍', '稳健扩张', '动森前夜', '疫情居家高峰', 'OLED 稳态', '王国之泪', '大电影+高息', '换代过渡年', 'SW2 历史新高']
     }
   };
-  var st = { view: 'viewA', series: { s1: true, s2: true, s3: false }, hoverIdx: -1 };
+  var st = { view: 'viewA', series: { s1: true, s2: true, s3: true }, hoverIdx: -1 };
   var hitRegions = [];
   function getTooltip() {
     var tip = document.getElementById('tdEcoChartTooltip');
@@ -18055,9 +18139,12 @@ document.addEventListener('keydown', (e) => {
 
     var metaEl = document.getElementById('abTotalAxisMeta');
     if (metaEl) {
+      var s1Style = 'color:' + pal.c1 + ';' + (st.series.s1 ? '' : 'opacity:0.35;text-decoration:line-through;');
+      var s2Style = 'color:' + pal.c2 + ';' + (st.series.s2 ? '' : 'opacity:0.35;text-decoration:line-through;');
+      var s3Style = 'color:' + pal.c3 + ';' + (st.series.s3 ? '' : 'opacity:0.35;text-decoration:line-through;');
       var nextMeta =
-        '<span style="color:' + pal.c1 + ';">■ 左轴：任天堂合并营收 (¥B)</span>' +
-        '<span><span style="color:' + pal.c2 + ';">● 净利润率 (%)</span> &nbsp;<span style="color:' + pal.c3 + ';">● 销售额增长率 (%)</span></span>';
+        '<span style="' + s1Style + '">■ 左轴：任天堂合并营收 (¥B)</span>' +
+        '<span><span style="' + s2Style + '">● 净利润率 (%)</span> &nbsp;<span style="' + s3Style + '">● 销售额增长率 (%)</span></span>';
       if (metaEl.dataset.lastMeta !== nextMeta) {
         metaEl.dataset.lastMeta = nextMeta;
         metaEl.innerHTML = nextMeta;
@@ -19225,16 +19312,16 @@ document.addEventListener('keydown', (e) => {
     if (legendEl) {
       const pills = activeRows.map((r, idx) => {
         const muted = state.hiddenSeries.has(r.id);
-        return `<button type="button" class="gq-leg-pill${muted ? ' is-muted' : ''}" data-gq-toggle-series="${r.id}">` +
-          `<span class="gq-leg-dot" style="background:${PALETTE[idx % 3].stroke}"></span>` +
+        return `<button type="button" class="gq-legend-pill${muted ? ' is-muted' : ''}" data-gq-toggle-series="${r.id}">` +
+          `<span class="gq-legend-dot" style="background:${PALETTE[idx % 3].stroke}"></span>` +
           `<span>${rowName(r)} · ${fmtVal(r.v[r.v.length - 1], r.unit, true)}</span>` +
         `</button>`;
       });
       if (state.showYoY && activeRows.length === 1 && state.mode === 'combo') {
         const muted = state.hiddenSeries.has('__yoy__');
         pills.push(
-          `<button type="button" class="gq-leg-pill${muted ? ' is-muted' : ''}" data-gq-toggle-series="__yoy__">` +
-            `<span class="gq-leg-dot" style="background:#16a34a"></span>` +
+          `<button type="button" class="gq-legend-pill${muted ? ' is-muted' : ''}" data-gq-toggle-series="__yoy__">` +
+            `<span class="gq-legend-dot" style="background:#16a34a"></span>` +
             `<span>${isEn() ? 'YoY Growth Curve' : '同比增速曲线'} (${fmtYoY(primary.yoy[primary.yoy.length - 1], primary.unit)})</span>` +
           `</button>`
         );

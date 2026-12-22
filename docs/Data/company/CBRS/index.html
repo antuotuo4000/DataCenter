@@ -10,7 +10,7 @@
 <style>
 
 /* =========================================================================
-   INSPIRA UI DESIGN SYSTEM TOKENS — ALPHABET / GOOGLE EDITION
+   INSPIRA UI DESIGN SYSTEM TOKENS — CEREBRAS SYSTEMS (CBRS) EDITION
    Obsidian Dark & Alabaster Light · Google Blue + Emerald + Amber + Red ·
    Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
    ========================================================================= */
@@ -563,7 +563,7 @@ main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 416px; }
 main[data-layout="facility"] #network-panel { display: none; }
 
 /* =========================================================================
-   PANE 1: 3D STAGE (GOOGLE FULL-STACK AI TOWER)
+   PANE 1: 3D STAGE (CEREBRAS FULL-STACK AI WAFER)
    ========================================================================= */
 #stage {
   position: relative;
@@ -11957,7 +11957,7 @@ html.dark .ab-radar-foot-note {
     max-width: none !important;
     margin: 0 !important;
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     height: 36px !important;
     padding: 3px !important;
     overflow: hidden !important;
@@ -12028,6 +12028,830 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   object-fit: cover !important;
   border-radius: 4px !important;
 }
+
+
+/* =========================================================================
+   STANDALONE TAB 5: CEREBRAS SYSTEMS (CBRS) QUARTERLY FINANCIAL ANALYSIS (#quarterly-panel)
+   MUI Official Branding Design System + Apple-Style High-DPI Canvas Chart
+   ========================================================================= */
+#workspace:not([data-layout="quarterly"]) #quarterly-panel {
+  display: none !important;
+}
+#workspace[data-layout="quarterly"] #stage,
+#workspace[data-layout="quarterly"] #network-panel,
+#workspace[data-layout="quarterly"] #management-panel,
+#workspace[data-layout="quarterly"] #culture-panel {
+  display: none !important;
+}
+main#workspace[data-layout="quarterly"] {
+  display: block !important;
+  max-width: 1560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  padding: 18px 24px 48px !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+main#workspace[data-layout="quarterly"] #quarterly-panel {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#quarterly-panel {
+  --gq-bg: transparent;
+  --gq-surface: rgba(255, 255, 255, 0.96);
+  --gq-surface-solid: #FFFFFF;
+  --gq-surface-subtle: #F1F5F9;
+  --gq-surface-hover: #F8FAFC;
+  --gq-sticky-sel: #EEF6FF;
+  --gq-border: #E2E8F0;
+  --gq-border-strong: #CBD5E1;
+  --gq-text: #0F1924;
+  --gq-text-2: #334155;
+  --gq-text-3: #5B6B7C;
+  --gq-blue: #0073E6;
+  --gq-blue-hover: #0059B2;
+  --gq-blue-50: rgba(0, 115, 230, 0.09);
+  --gq-blue-100: rgba(0, 115, 230, 0.28);
+  --gq-green: #15803D;
+  --gq-green-bg: rgba(21, 128, 61, 0.09);
+  --gq-red: #C62828;
+  --gq-red-bg: rgba(198, 40, 40, 0.08);
+  --gq-amber: #B45309;
+  --gq-amber-bg: rgba(180, 83, 9, 0.09);
+  --gq-shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+  --gq-shadow-hover: 0 10px 26px rgba(0, 115, 230, 0.10), 0 2px 6px rgba(15, 25, 36, 0.04);
+  --gq-font-sans: var(--font-sans, "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif);
+  --gq-font-mono: var(--font-mono, "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace);
+  font-family: var(--gq-font-sans);
+  font-size: 14px;
+  color: var(--gq-text);
+  line-height: 1.55;
+  background: transparent;
+}
+[data-inspira-theme="dark"] #quarterly-panel,
+[data-theme="dark"] #quarterly-panel {
+  --gq-bg: transparent;
+  --gq-surface: #0F1924;
+  --gq-surface-solid: #0F1924;
+  --gq-surface-subtle: #0C1320;
+  --gq-surface-hover: #152334;
+  --gq-sticky-sel: #132B47;
+  --gq-border: rgba(51, 153, 255, 0.14);
+  --gq-border-strong: rgba(51, 153, 255, 0.28);
+  --gq-text: #F3F6F9;
+  --gq-text-2: #B0B8C4;
+  --gq-text-3: #8796A5;
+  --gq-blue: #3399FF;
+  --gq-blue-hover: #66B2FF;
+  --gq-blue-50: rgba(0, 115, 230, 0.16);
+  --gq-blue-100: rgba(51, 153, 255, 0.35);
+  --gq-green: #66BB6A;
+  --gq-green-bg: rgba(26, 162, 81, 0.14);
+  --gq-red: #FF6B6B;
+  --gq-red-bg: rgba(235, 0, 20, 0.14);
+  --gq-amber: #FFB74D;
+  --gq-amber-bg: rgba(255, 183, 77, 0.14);
+  --gq-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+  --gq-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Hero Showcase — Matched to Financials (.ab-sec.ab-hero-card) */
+#quarterly-panel .gq-hero {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background-color: var(--gq-surface);
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.16) 0%, transparent 72%),
+    linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 280px, 28px 28px, 28px 28px;
+  padding: 26px 28px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--gq-shadow-card);
+  overflow: hidden;
+}
+[data-inspira-theme="dark"] #quarterly-panel .gq-hero,
+[data-theme="dark"] #quarterly-panel .gq-hero {
+  background-image:
+    radial-gradient(460px 260px at 96% 0%, rgba(0, 115, 230, 0.24) 0%, transparent 72%),
+    linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+}
+#quarterly-panel .gq-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+#quarterly-panel .gq-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gq-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gq-blue);
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-blue-100);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+#quarterly-panel .gq-hero h1 {
+  margin: 6px 0 6px;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.36rem, 2.0vw, 1.82rem);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--gq-text);
+}
+#quarterly-panel .gq-hero-sub {
+  margin: 0;
+  font-family: var(--gq-font-sans);
+  font-size: 0.89rem;
+  line-height: 1.74;
+  color: var(--gq-text-2);
+  max-width: 820px;
+}
+#quarterly-panel .gq-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 4 Headline KPI Cards */
+#quarterly-panel .gq-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#quarterly-panel .gq-kpi-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  padding: 15px 15px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: var(--gq-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#quarterly-panel .gq-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gq-blue);
+  box-shadow: var(--gq-shadow-hover);
+}
+#quarterly-panel .gq-kpi-card.is-active {
+  border-color: var(--gq-blue);
+  box-shadow: 0 0 0 2px var(--gq-blue-100), var(--gq-shadow-hover);
+}
+#quarterly-panel .gq-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#quarterly-panel .gq-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gq-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#quarterly-panel .gq-kpi-badge {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#quarterly-panel .gq-kpi-badge.pos { color: var(--gq-green); background: var(--gq-green-bg); }
+#quarterly-panel .gq-kpi-badge.neg { color: var(--gq-red); background: var(--gq-red-bg); }
+#quarterly-panel .gq-kpi-badge.warn { color: var(--gq-amber); background: var(--gq-amber-bg); }
+#quarterly-panel .gq-kpi-val {
+  font-family: var(--gq-font-mono);
+  font-size: clamp(1.32rem, 2vw, 1.68rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gq-text);
+  line-height: 1.18;
+}
+#quarterly-panel .gq-kpi-sub {
+  font-size: 0.77rem;
+  color: var(--gq-text-3);
+  line-height: 1.4;
+}
+
+/* Section Paper Cards */
+#quarterly-panel .gq-card {
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  box-shadow: var(--gq-shadow-card);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+#quarterly-panel .gq-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--gq-border);
+}
+#quarterly-panel .gq-chap-kicker {
+  font-family: var(--gq-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gq-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+#quarterly-panel .gq-card-title {
+  margin: 4px 0 0;
+  font-family: var(--gq-font-sans);
+  font-size: clamp(1.14rem, 1.55vw, 1.36rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--gq-text);
+  letter-spacing: -0.015em;
+}
+#quarterly-panel .gq-card-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--gq-text-3);
+}
+#quarterly-panel .gq-card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#quarterly-panel .gq-pill-tag {
+  font-family: var(--gq-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gq-blue);
+  background: var(--gq-blue-50);
+  border: 1px solid var(--gq-blue-100);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Polished .mui-tool-btn Outlined Action Buttons (matching Turn 6 spec) */
+#quarterly-panel .gq-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+#quarterly-panel .gq-tool-btn:hover {
+  background: var(--gq-blue-50);
+  border-color: var(--gq-blue);
+  color: var(--gq-blue);
+  box-shadow: 0 2px 8px rgba(0, 115, 230, 0.10);
+}
+#quarterly-panel .gq-tool-btn[aria-expanded="false"] .gq-chev {
+  transform: rotate(180deg);
+}
+#quarterly-panel .gq-tool-btn .gq-chev {
+  transition: transform 200ms ease;
+}
+
+/* Apple-Style Chart Surface */
+#quarterly-panel .gq-chart-body {
+  padding: 18px 22px 22px;
+}
+#quarterly-panel .gq-chart-surface {
+  border-radius: 16px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-subtle);
+  padding: 18px 20px 18px;
+}
+#quarterly-panel .gq-chart-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#quarterly-panel .gq-chart-h {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--gq-text);
+  margin: 0 0 3px;
+}
+#quarterly-panel .gq-chart-cap {
+  font-size: 0.81rem;
+  color: var(--gq-text-2);
+  margin: 0;
+}
+#quarterly-panel .gq-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#quarterly-panel .gq-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+#quarterly-panel .gq-seg button {
+  border: none;
+  background: transparent;
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+#quarterly-panel .gq-seg button.is-active {
+  background: var(--gq-blue-50);
+  color: var(--gq-blue);
+  font-weight: 700;
+}
+#quarterly-panel .gq-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#quarterly-panel .gq-preset-btn {
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-preset-btn:hover,
+#quarterly-panel .gq-preset-btn.is-active {
+  border-color: var(--gq-blue);
+  background: var(--gq-blue-50);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-axis-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+#quarterly-panel .gq-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  cursor: crosshair;
+}
+#quarterly-panel .gq-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#quarterly-panel .gq-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+#quarterly-panel .gq-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface);
+  color: var(--gq-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-legend-pill:hover {
+  border-color: var(--gq-blue);
+}
+#quarterly-panel .gq-legend-pill.is-muted {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+#quarterly-panel .gq-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#quarterly-panel .gq-insight {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--gq-blue-100);
+  background: var(--gq-blue-50);
+  color: var(--gq-text);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+#quarterly-panel .gq-insight-tag {
+  font-family: var(--gq-font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gq-blue);
+  background: var(--gq-surface);
+  border: 1px solid var(--gq-blue-100);
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Floating Glass Chart Tooltip */
+#gq-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  min-width: 210px;
+  max-width: 300px;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #1c2025;
+  padding: 10px 13px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 12px;
+}
+[data-theme="dark"] #gq-tooltip {
+  background: rgba(20, 25, 30, 0.94);
+  color: #f3f6f9;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+#gq-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#gq-tooltip .gq-tt-q {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 800;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+#gq-tooltip .gq-tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0;
+}
+#gq-tooltip .gq-tt-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+#quarterly-panel .gq-chart-body.is-collapsed {
+  display: none;
+}
+#gq-tooltip .gq-tt-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#gq-tooltip .gq-tt-val {
+  font-family: var(--gq-font-mono);
+  font-weight: 700;
+}
+
+/* Interactive Financial Table */
+#quarterly-panel .gq-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--gq-border);
+  background: var(--gq-surface-solid);
+}
+#quarterly-panel .gq-table-tools-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#quarterly-panel .gq-search {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface);
+  color: var(--gq-text);
+  font-family: var(--gq-font-sans);
+  font-size: 0.8rem;
+  width: 205px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#quarterly-panel .gq-search:focus {
+  border-color: var(--gq-blue);
+  box-shadow: 0 0 0 3px var(--gq-blue-50);
+}
+#quarterly-panel .gq-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#quarterly-panel table.gq-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  min-width: 1020px;
+}
+#quarterly-panel table.gq-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--gq-surface-subtle);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gq-border);
+  white-space: nowrap;
+}
+#quarterly-panel table.gq-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  text-align: left;
+  padding-left: 20px;
+  min-width: 242px;
+  font-family: var(--gq-font-sans);
+  font-weight: 600;
+  color: var(--gq-text-3);
+  border-right: 1px solid var(--gq-border);
+}
+#quarterly-panel table.gq-table tbody tr {
+  cursor: pointer;
+  transition: background 130ms ease;
+}
+#quarterly-panel table.gq-table thead th.is-latest {
+  color: var(--gq-text);
+}
+#quarterly-panel table.gq-table tbody td {
+  padding: 13px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--gq-border);
+  background: var(--gq-surface-solid);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+#quarterly-panel table.gq-table tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  padding-left: 20px;
+  background: var(--gq-surface-solid);
+  border-right: 1px solid var(--gq-border);
+}
+#quarterly-panel table.gq-table tbody tr:hover td {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr:hover td:first-child {
+  background: var(--gq-surface-hover);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td {
+  background: var(--gq-blue-50);
+}
+#quarterly-panel table.gq-table tbody tr.is-selected td:first-child {
+  background: var(--gq-sticky-sel);
+  box-shadow: inset 3px 0 0 var(--gq-blue);
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider td {
+  position: static;
+  background: var(--gq-surface-solid);
+  color: var(--gq-text-2);
+  font-family: var(--gq-font-sans);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  padding: 12px 14px 10px 20px;
+  cursor: default;
+  border-bottom: 1px solid var(--gq-border);
+  border-right: none;
+}
+#quarterly-panel table.gq-table tbody tr.gq-cat-divider:hover td {
+  background: var(--gq-surface-solid);
+}
+#quarterly-panel .gq-metric-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#quarterly-panel tr.is-child .gq-metric-cell {
+  padding-left: 20px;
+}
+#quarterly-panel .gq-metric-name {
+  font-family: var(--gq-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gq-text);
+  line-height: 1.35;
+}
+#quarterly-panel tr.is-major .gq-metric-name {
+  font-weight: 700;
+}
+#quarterly-panel tr.is-child .gq-metric-name {
+  font-weight: 500;
+  color: var(--gq-text-2);
+}
+#quarterly-panel .gq-add-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--gq-border-strong);
+  background: var(--gq-surface-solid);
+  color: var(--gq-text-3);
+  font-family: var(--gq-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+#quarterly-panel .gq-add-btn:hover {
+  border-color: var(--gq-blue);
+  color: var(--gq-blue);
+  background: var(--gq-blue-50);
+}
+#quarterly-panel .gq-add-btn.is-added {
+  border-color: var(--gq-blue-100);
+  background: var(--gq-surface-solid);
+  color: var(--gq-blue);
+}
+#quarterly-panel .gq-cell-v,
+#quarterly-panel .gq-cell-val {
+  display: block;
+  font-family: var(--gq-font-mono);
+  font-weight: 700;
+  color: var(--gq-text);
+  font-size: 0.83rem;
+  line-height: 1.3;
+}
+#quarterly-panel .gq-cell-yoy {
+  display: block;
+  font-family: var(--gq-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+#quarterly-panel .gq-cell-yoy.pos { color: var(--gq-green); }
+#quarterly-panel .gq-cell-yoy.neg { color: var(--gq-red); }
+#quarterly-panel .gq-cell-yoy.flat,
+#quarterly-panel .gq-cell-yoy.na { color: var(--gq-text-3); }
+
+/* Chapter 03 Solvency Diagnostic */
+#quarterly-panel .gq-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 22px;
+}
+#quarterly-panel .gq-diag-box {
+  border-radius: 14px;
+  border: 1px solid var(--gq-border);
+  padding: 16px 18px;
+  background: var(--gq-surface-subtle);
+}
+#quarterly-panel .gq-diag-box.good { border-left: 4px solid var(--gq-green); }
+#quarterly-panel .gq-diag-box.warn { border-left: 4px solid var(--gq-amber); }
+#quarterly-panel .gq-diag-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--gq-text);
+}
+#quarterly-panel .gq-diag-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--gq-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Chapter 04 SEC Sources */
+#quarterly-panel .gq-sources {
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#quarterly-panel .gq-src-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gq-border);
+  background: var(--gq-surface-subtle);
+  color: var(--gq-blue);
+  font-family: var(--gq-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
+#quarterly-panel .gq-src-link:hover {
+  border-color: var(--gq-blue);
+  background: var(--gq-blue-50);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  #quarterly-panel .gq-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #quarterly-panel .gq-diag-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  main#workspace[data-layout="quarterly"] { padding: 12px 10px 44px !important; }
+  #quarterly-panel .gq-hero { padding: 18px 16px; }
+  #quarterly-panel .gq-kpi-grid { grid-template-columns: 1fr; }
+  #quarterly-panel .gq-card-head, #quarterly-panel .gq-chart-body, #quarterly-panel .gq-table-toolbar { padding-left: 14px; padding-right: 14px; }
+  #quarterly-panel .gq-search { width: 100%; }
+  #quarterly-panel .gq-canvas-wrap { height: 290px; }
+}
+
 </style>
 
 </head>
@@ -12045,10 +12869,11 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
 
   <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
     <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
-    <button type="button" data-layout="facility" aria-pressed="true">业务</button>
+    <button type="button" data-layout="facility" aria-pressed="false">业务</button>
     <button type="button" data-layout="linked" aria-pressed="false">联动</button>
     <button type="button" data-layout="management" aria-pressed="false">高管</button>
     <button type="button" data-layout="culture" aria-pressed="false">财报</button>
+    <button type="button" data-layout="quarterly" aria-pressed="true">年季报</button>
   </nav>
 
   <div class="header-right">
@@ -12069,7 +12894,7 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   </div>
 </header>
 
-<main id="workspace" data-layout="facility">
+<main id="workspace" data-layout="quarterly">
   <section id="stage" aria-label="Cerebras Systems 全业务 2D 展示与晶圆级 AI 硬件拆解供应链图谱">
     <div id="stage-2d-root" class="td-root"></div>
     <div id="scene-loading" class="hidden" role="status"></div>
@@ -12122,6 +12947,210 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   <section id="culture-panel" aria-label="Cerebras Systems 企业文化与财报深度研究">
     <div id="culture-root" class="fin-drawer-body td-overview-fin"></div>
   </section>
+
+  <section id="quarterly-panel" aria-label="Cerebras Systems (CBRS) 年度与季度财报交互分析">
+    <!-- Hero Showcase & 4 Clickable Headline KPI Cards -->
+    <div class="gq-hero">
+      <div class="gq-hero-top">
+        <div>
+          <div class="gq-overline" id="gq-hero-overline">SEC EDGAR &amp; EARNINGS · NASDAQ: CBRS · FY22 – FY26E / 25Q1 – 26Q4E</div>
+          <h1 id="gq-hero-title">Cerebras (CBRS) 年度与季度财报交互分析</h1>
+          <p class="gq-hero-sub" id="gq-hero-sub">点击下方任意核心指标卡片或财报表格科目，即可联动刷新顶部双轴趋势图表；支持多科目（最多 3 项）同屏对比、同比增速叠加与 GAAP / Core 口径对照。</p>
+        </div>
+        <div class="gq-hero-actions">
+          <div class="gq-seg" role="group" aria-label="报告周期切换" id="gq-period-seg">
+            <button type="button" class="is-active" data-gq-period="annual">5 年年报 (FY22–FY26E)</button>
+            <button type="button" data-gq-period="quarterly">单季财报 (8 季)</button>
+          </div>
+          <button type="button" class="gq-tool-btn" id="gq-unit-btn" title="切换数值单位">单位：$M / $B</button>
+          <button type="button" class="gq-tool-btn" id="gq-export-btn" title="导出 CSV">导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="gq-kpi-grid">
+        <button type="button" class="gq-kpi-card is-active" id="gq-kpi-rev" data-gq-kpi="rev">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" id="gq-kpi1-lbl">最新季度营收（GAAP）</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-rev-badge">YoY +55%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-rev-val">$210.8M</div>
+          <div class="gq-kpi-sub" id="gq-kpi-rev-sub">2026/Q3 · Core $230.9M (+70%)</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-margin" data-gq-kpi="rev_cloud">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" id="gq-kpi2-lbl">Cloud 推理云营收</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-margin-badge">YoY +265%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-margin-val">$141.9M</div>
+          <div class="gq-kpi-sub" id="gq-kpi-margin-sub">占总营收 67.3% · Core $144.9M (+272%)</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-sga" data-gq-kpi="gm_pct">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" id="gq-kpi3-lbl">毛利率（Core Non-GAAP）</span>
+            <span class="gq-kpi-badge warn" id="gq-kpi-sga-badge">Q4E 48.0%</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-sga-val">41.0%</div>
+          <div class="gq-kpi-sub" id="gq-kpi-sga-sub">2026/Q3 GAAP 毛利率 20.0% · 权证冲抵影响</div>
+        </button>
+
+        <button type="button" class="gq-kpi-card" id="gq-kpi-debt" data-gq-kpi="rpo">
+          <div class="gq-kpi-head">
+            <span class="gq-kpi-label" id="gq-kpi4-lbl">现金储备与 RPO 积压订单</span>
+            <span class="gq-kpi-badge pos" id="gq-kpi-debt-badge">净现金 $5.91B</span>
+          </div>
+          <div class="gq-kpi-val" id="gq-kpi-debt-val">$26.1B</div>
+          <div class="gq-kpi-sub" id="gq-kpi-debt-sub">现金 $7.80B · 债务 $1.45B · OpenAI &gt;$20B</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter 01: High-DPI Interactive Canvas Chart -->
+    <div class="gq-card" id="gq-sec-chart">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART</div>
+          <h2 class="gq-card-title" id="gq-ch1-title">联动财报趋势图表（点击下方任意科目实时切换）</h2>
+          <p class="gq-card-sub" id="gq-ch1-sub">渐变圆顶柱状图 + 同比增速平滑曲线 + 底部胶囊图例点击显隐</p>
+        </div>
+        <div class="gq-card-head-right">
+          <span class="gq-pill-tag" id="gq-active-cat-pill">利润表</span>
+          <button type="button" class="gq-tool-btn" id="gq-collapse-chart-btn" aria-expanded="true">
+            <span id="gq-collapse-chart-txt">收起图表</span>
+            <svg class="gq-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gq-chart-body" id="gq-chart-panel-body">
+        <div class="gq-chart-surface">
+          <div class="gq-chart-topbar">
+            <div>
+              <h3 class="gq-chart-h" id="gq-chart-title">总营收（Total Revenue）</h3>
+              <p class="gq-chart-cap" id="gq-chart-caption">单位：USD ($M / $B) · FY22 – FY26E · 悬停查看精确数值与同比增速</p>
+            </div>
+            <div class="gq-chart-controls">
+              <div class="gq-seg" role="group" aria-label="图表模式">
+                <button type="button" class="is-active" data-gq-mode="combo" id="gq-mode-combo">柱状+同比</button>
+                <button type="button" data-gq-mode="line" id="gq-mode-line">折线趋势</button>
+              </div>
+              <div class="gq-seg" role="group" aria-label="时间窗口" id="gq-win-seg">
+                <button type="button" class="is-active" data-gq-win="8">全部周期</button>
+                <button type="button" data-gq-win="4">近 4 期</button>
+              </div>
+              <div class="gq-seg" role="group" aria-label="同比曲线">
+                <button type="button" class="is-active" data-gq-yoy="1">显示同比</button>
+                <button type="button" data-gq-yoy="0">仅数值</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gq-presets" id="gq-presets"></div>
+
+          <div class="gq-axis-meta" id="gq-axis-meta"></div>
+
+          <div class="gq-canvas-wrap" id="gq-canvas-wrap">
+            <canvas id="gq-canvas"></canvas>
+          </div>
+
+          <div class="gq-legend" id="gq-legend"></div>
+
+          <div class="gq-insight" id="gq-insight">
+            <span class="gq-insight-tag">INSIGHT</span>
+            <span id="gq-insight-text"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 02: Full Interactive Financial Statement Table -->
+    <div class="gq-card" id="gq-sec-table">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker" id="gq-ch2-kicker">CHAPTER 02 · ANNUAL &amp; QUARTERLY FINANCIAL STATEMENTS</div>
+          <h2 class="gq-card-title" id="gq-ch2-title">Cerebras (CBRS) 财报明细表（利润表 · 分部 · 资产负债 · 现金流）</h2>
+          <p class="gq-card-sub" id="gq-ch2-sub">点击任意行切换图表主科目；点击行内「+」按钮最多叠加 3 个科目同屏对比</p>
+        </div>
+        <div class="gq-card-head-right">
+          <span class="gq-pill-tag" id="gq-row-count-pill">已核验科目</span>
+        </div>
+      </div>
+
+      <div class="gq-table-toolbar">
+        <div class="gq-seg" role="tablist" id="gq-cat-tabs">
+          <button type="button" class="is-active" data-gq-cat="all">全部科目</button>
+          <button type="button" data-gq-cat="income">利润表</button>
+          <button type="button" data-gq-cat="segment">分部营收</button>
+          <button type="button" data-gq-cat="balance">资产与负债</button>
+          <button type="button" data-gq-cat="cashflow">现金流</button>
+          <button type="button" data-gq-cat="ratio">比率指标</button>
+        </div>
+        <div class="gq-table-tools-right">
+          <input type="search" class="gq-search" id="gq-search-input" placeholder="搜索科目名称 (中/EN)..." aria-label="搜索财报科目" />
+          <button type="button" class="gq-tool-btn" id="gq-toggle-sub-btn" aria-pressed="false">折叠子项</button>
+        </div>
+      </div>
+
+      <div class="gq-table-scroll">
+        <table class="gq-table" id="gq-table">
+          <thead>
+            <tr id="gq-thead-row"></tr>
+          </thead>
+          <tbody id="gq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chapter 03: Balance Sheet & AI CapEx Diagnostic -->
+    <div class="gq-card" id="gq-sec-diag">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker" id="gq-ch3-kicker">CHAPTER 03 · BALANCE SHEET &amp; AI CAPEX DIAGNOSTIC</div>
+          <h2 class="gq-card-title" id="gq-ch3-title">资产负债质量与商业化转型双维诊断（截至 2026/Q3）</h2>
+          <p class="gq-card-sub" id="gq-ch3-sub">基于 2026 年 5 月 IPO 招股书、2026 年 11 月 12 日 Q3 财报及管理层 Core 指引交叉核验</p>
+        </div>
+      </div>
+      <div class="gq-diag-grid">
+        <div class="gq-diag-box good">
+          <h4 id="gq-diag-good-h">结构性优势 · 充沛净现金堡垒与 $26.1B 积压订单</h4>
+          <ul id="gq-diag-good-ul">
+            <li><strong>现金及短期投资达 $7.80B</strong>（2026/Q3 末），IPO 募资 $5.55B 后净现金高达 <strong>$5.91B</strong>，另有 $850M 循环信贷额度，足以支撑 2027 年 700MW 电力扩建。</li>
+            <li><strong>RPO 履约义务跃升至 $26.1B</strong>（较 IPO 招股书 $24.6B 再增 $1.5B），其中 OpenAI 占 &gt;$20B / 750MW 协议，叠加 AWS Bedrock 与 Oracle OCI 渠道拓展。</li>
+            <li><strong>推理云 (Cloud) 成为第一引擎</strong>：2026/Q3 Cloud 营收达 <strong>$141.9M（+265% YoY）</strong>，占比跃升至 67.3%，Q4 2026E Core 营业利润率指引逼近盈亏平衡（-1% 至 +1%）。</li>
+          </ul>
+        </div>
+        <div class="gq-diag-box warn">
+          <h4 id="gq-diag-warn-h">核心观察项 · 客户集中度、权证冲抵与 CapEx 现金流消耗</h4>
+          <ul id="gq-diag-warn-ul">
+            <li><strong>客户高度集中</strong>：FY25 前两大关联客户（G42/MBZUAI）占总营收 86%；2026/Q3 已稀释为 MBZUAI 38%、OpenAI 34%、G42 7%，但前三大仍合计达 <strong>79%</strong>。</li>
+            <li><strong>GAAP 与 Core 盈利差额显著</strong>：2026/Q3 因 OpenAI 33.4M 认股权证按公允价值冲抵营收（-$20.1M），GAAP 毛利率被压低至 20.0%（Core 为 41.0%），GAAP 净亏损 -$161.2M。</li>
+            <li><strong>自建算力拉升资本开支</strong>：FY25 自由现金流为 <strong>-$392.8M</strong>（对比 FY24 受 $640.3M G42 预付款推动 OCF +$452.0M），需持续追踪 2027 年云产能爬坡后的现金回收节奏。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 04: Official Disclosure References -->
+    <div class="gq-card" id="gq-sec-src">
+      <div class="gq-card-head">
+        <div>
+          <div class="gq-chap-kicker">CHAPTER 04 · OFFICIAL DISCLOSURES &amp; DATA NOTES</div>
+          <h2 class="gq-card-title" id="gq-ch4-title">官方数据口径与披露溯源</h2>
+          <p class="gq-card-sub" id="gq-ch4-sub">FY26E 与 Q4 2026E 为管理层 Core 口径指引中值，图中以 (E) 明确标注；其余历史数值均取自公开财报与招股书</p>
+        </div>
+      </div>
+      <div class="gq-sources">
+        <a class="gq-src-link" href="https://investors.cerebras.net/" target="_blank" rel="noopener">Cerebras 投资者关系 (IR) ↗</a>
+        <a class="gq-src-link" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener">SEC EDGAR 官方检索 (NASDAQ: CBRS) ↗</a>
+        <span class="gq-src-link" style="cursor:default;opacity:0.9">IPO 招股书 (S-1) · 2026-05-14</span>
+        <span class="gq-src-link" style="cursor:default;opacity:0.9">Q3 2026 季报 (10-Q) · 2026-11-12</span>
+        <span class="gq-src-link" style="cursor:default;opacity:0.9">Q4 / FY26E Core 指引中值</span>
+      </div>
+    </div>
+  </section>
+  <div id="gq-tooltip" role="tooltip" aria-hidden="true"></div>
+
 </main>
 
 <dialog id="company-dialog">
@@ -16220,5 +17249,770 @@ setTimeout(updateMorphIndicator, 50);
   if (curLang === 'en') setTimeout(() => applyLang('en'), 80);
 })();
 </script>
+
+<script>
+(function initCbrsQuarterlyFinancials() {
+  'use strict';
+
+  // =========================================================================
+  // 1. ANNUAL DATASET (FY22 - FY26E, USD Millions)
+  //    100% aligned with Tab 4 TOTAL_DATA.y (SEC S-1 / Q3 2026 10-Q / Core Guide)
+  // =========================================================================
+  const ANNUAL_PERIODS = ['FY22','FY23','FY24','FY25','FY26E'];
+  const A_ROWS = [
+    // Income Statement
+    { id:'rev', cat:'income', major:true, unit:'usd', zh:'总营收（GAAP / FY26E Core 中值）', en:'Total Revenue (GAAP / FY26E Core Mid)',
+      v:[24.6, 78.7, 290.3, 510.0, 950.0], yoyOverride:[140.0, 219.9, 268.9, 75.7, 86.3] },
+    { id:'gp', cat:'income', major:true, unit:'usd', zh:'毛利润', en:'Gross Profit',
+      v:[4.6, 26.3, 122.8, 198.9, 408.5] },
+    { id:'ni', cat:'income', major:true, unit:'usd', zh:'净利润 (GAAP)', en:'Net Income (GAAP)',
+      v:[-177.7, -127.2, -162.4, 237.8, -85.0] },
+    { id:'ni_nongaap', cat:'income', major:false, child:true, unit:'usd', zh:'Non-GAAP 净利润（剔除非现金收益）', en:'Non-GAAP Net Income',
+      v:[null, null, null, -75.7, null] },
+
+    // Segments (sum matches Total Revenue)
+    { id:'rev_hw', cat:'segment', major:true, unit:'usd', zh:'系统硬件销售 (CS-3 / WSE-3)', en:'Hardware Systems (CS-3 / WSE-3)',
+      v:[24.6, 76.2, 260.0, 358.0, 385.0] },
+    { id:'rev_cloud', cat:'segment', major:true, unit:'usd', zh:'Cerebras Cloud 推理云', en:'Cerebras Cloud Inference',
+      v:[0.0, 2.5, 30.3, 152.0, 565.0] },
+
+    // Balance Sheet (FY25 / 9M26 disclosed anchors)
+    { id:'cash_total', cat:'balance', major:true, unit:'usd', zh:'现金及短期投资', en:'Cash & Short-Term Investments',
+      v:[null, null, 515.0, 1180.0, 7800.0] },
+    { id:'lt_debt', cat:'balance', major:false, child:true, unit:'usd', zh:'有息债务合计', en:'Total Debt',
+      v:[null, null, null, null, 1450.0] },
+    { id:'rpo', cat:'balance', major:true, unit:'usd', zh:'RPO 积压订单 (含 OpenAI)', en:'Remaining Performance Obligations (RPO)',
+      v:[null, null, null, 24600.0, 26100.0] },
+
+    // Cash Flow (aligned with TOTAL_DATA.y notes & cbrs_spec.md)
+    { id:'ocf', cat:'cashflow', major:true, unit:'usd', zh:'经营活动现金流 (OCF)', en:'Operating Cash Flow (OCF)',
+      v:[-164.4, -79.0, 452.0, -10.0, null] },
+    { id:'capex', cat:'cashflow', major:false, child:true, unit:'usd', zh:'资本开支 (CapEx)', en:'Capital Expenditures (CapEx)',
+      v:[null, null, null, 382.8, null] },
+    { id:'fcf', cat:'cashflow', major:true, unit:'usd', zh:'自由现金流 (FCF)', en:'Free Cash Flow (FCF)',
+      v:[null, null, null, -392.8, null] },
+
+    // Ratios (aligned with TOTAL_DATA.y)
+    { id:'gm_pct', cat:'ratio', major:true, unit:'pct', zh:'综合毛利率 (%)', en:'Gross Margin (%)',
+      v:[18.5, 33.4, 42.3, 39.0, 43.0] },
+    { id:'hw_gm_pct', cat:'ratio', major:false, child:true, unit:'pct', zh:'硬件业务毛利率 (%)', en:'Hardware Gross Margin (%)',
+      v:[null, null, null, 43.0, null] },
+    { id:'cloud_gm_pct', cat:'ratio', major:false, child:true, unit:'pct', zh:'Cloud 云业务毛利率 (%)', en:'Cloud Gross Margin (%)',
+      v:[null, null, null, 30.0, null] },
+    { id:'cloud_share_pct', cat:'ratio', major:false, child:true, unit:'pct', zh:'Cloud 营收占比 (%)', en:'Cloud Revenue Share (%)',
+      v:[0.0, 3.2, 10.4, 29.8, 59.5] },
+  ];
+
+  // =========================================================================
+  // 2. QUARTERLY DATASET (25Q1 - 26Q4E, USD Millions)
+  //    100% aligned with Tab 1 & Tab 4 TOTAL_DATA.m:
+  //    FY25 Q1..Q4 Rev: 99.5 + 103.4 + 135.7 + 171.4 = 510.0 (EXACT!)
+  //    FY25 Q1..Q4 Cloud: 24.0 + 32.1 + 38.9 + 57.0 = 152.0 (EXACT!)
+  //    FY25 Q1..Q4 HW:    75.5 + 71.3 + 96.8 + 114.4 = 358.0 (EXACT!)
+  //    Q3 2026: GAAP Rev $210.8M (+55.3% YoY), Core Rev $230.9M (+70% YoY),
+  //             Cloud $141.9M (+264.8% YoY), GAAP GM 20.0%, Core GM 41.0%, GAAP NI -$161.2M.
+  //    Q4 2026E Core Guide: Rev $320.0M (mid of $310-330M), Core GM 48.0%, Core OM 0.0%.
+  // =========================================================================
+  const QUARTERS = ['25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3','26Q4E'];
+  const Q_ROWS = [
+    // Income Statement
+    { id:'rev', cat:'income', major:true, unit:'usd', zh:'总营收（GAAP / 26Q4E Core 中值）', en:'Total Revenue (GAAP / 26Q4E Core Mid)',
+      v:[99.5, 103.4, 135.7, 171.4, 193.4, 180.1, 210.8, 320.0],
+      yoyOverride:[65.0, 72.0, 78.0, 82.0, 94.4, 74.2, 55.3, 86.7] },
+    { id:'rev_core', cat:'income', major:false, child:true, unit:'usd', zh:'Core 调整后营收（剔除权证冲抵）', en:'Core Revenue (ex-Warrant Contra)',
+      v:[99.5, 103.4, 135.7, 171.4, 193.4, 180.1, 230.9, 320.0],
+      yoyOverride:[65.0, 72.0, 78.0, 82.0, 94.4, 74.2, 70.2, 86.7] },
+    { id:'gp', cat:'income', major:true, unit:'usd', zh:'毛利润 (GAAP / 26Q4E Core)', en:'Gross Profit (GAAP / 26Q4E Core)',
+      v:[41.8, 39.3, 55.1, 70.3, 86.3, 25.6, 42.2, 153.6] },
+    { id:'ni', cat:'income', major:true, unit:'usd', zh:'净利润 (GAAP)', en:'Net Income (GAAP)',
+      v:[-23.7, 290.0, -22.2, -25.6, -14.0, -450.5, -161.2, 0.0] },
+
+    // Segments (sum === Total Revenue every single quarter)
+    { id:'rev_cloud', cat:'segment', major:true, unit:'usd', zh:'Cerebras Cloud 推理云 (GAAP)', en:'Cerebras Cloud Revenue (GAAP)',
+      v:[24.0, 32.1, 38.9, 57.0, 81.0, 105.0, 141.9, 237.1] },
+    { id:'rev_hw', cat:'segment', major:true, unit:'usd', zh:'系统硬件销售 (CS-3 / WSE-3)', en:'Hardware Systems Revenue',
+      v:[75.5, 71.3, 96.8, 114.4, 112.4, 75.1, 68.9, 82.9] },
+
+    // Balance Sheet (disclosed checkpoints)
+    { id:'cash_total', cat:'balance', major:true, unit:'usd', zh:'现金及短期投资', en:'Cash & Short-Term Investments',
+      v:[null, null, null, 1180.0, null, 8150.0, 7800.0, null] },
+    { id:'lt_debt', cat:'balance', major:false, child:true, unit:'usd', zh:'有息债务合计', en:'Total Debt',
+      v:[null, null, null, null, null, null, 1450.0, null] },
+    { id:'rpo', cat:'balance', major:true, unit:'usd', zh:'RPO 积压订单', en:'RPO Backlog',
+      v:[null, null, null, null, null, 24600.0, 26100.0, null] },
+
+    // Ratios
+    { id:'gaap_gm_pct', cat:'ratio', major:true, unit:'pct', zh:'GAAP 毛利率 (%)', en:'GAAP Gross Margin (%)',
+      v:[42.0, 38.0, 40.6, 41.0, 44.6, 14.2, 20.0, 48.0] },
+    { id:'gm_pct', cat:'ratio', major:true, unit:'pct', zh:'Core 毛利率 (%)', en:'Core Gross Margin (%)',
+      v:[42.0, 38.0, 40.6, 41.0, 44.6, 40.5, 41.0, 48.0] },
+    { id:'opm_pct', cat:'ratio', major:false, child:true, unit:'pct', zh:'Core 营业利润率 (%)', en:'Core Operating Margin (%)',
+      v:[null, null, null, null, null, null, -14.0, 0.0] },
+    { id:'cloud_share_pct', cat:'ratio', major:false, child:true, unit:'pct', zh:'Cloud 营收占比 (%)', en:'Cloud Revenue Share (%)',
+      v:[24.1, 31.0, 28.7, 33.3, 41.9, 58.3, 67.3, 74.1] },
+  ];
+
+  function computeYoy(rows, step) {
+    return rows.map(r => {
+      if (Array.isArray(r.yoyOverride)) {
+        return { ...r, yoy: r.yoyOverride.slice() };
+      }
+      const yoy = r.v.map((val, i) => {
+        if (val === null || i < step) return null;
+        const prev = r.v[i - step];
+        if (prev === null || prev === 0) return null;
+        if (r.unit === 'pct') return +(val - prev).toFixed(1);
+        if (prev < 0) return null;
+        return +(((val - prev) / Math.abs(prev)) * 100).toFixed(1);
+      });
+      return { ...r, yoy };
+    });
+  }
+
+  const DATASETS = {
+    annual: { periods: ANNUAL_PERIODS, rows: computeYoy(A_ROWS, 1), isAnnual: true },
+    quarterly: { periods: QUARTERS, rows: computeYoy(Q_ROWS, 4), isAnnual: false },
+  };
+
+  const PALETTE = ['#0073E6', '#10B981', '#F59E0B', '#EF4444'];
+
+  const PRESETS_BY_PERIOD = {
+    annual: [
+      { key: 'rev', zh: '总营收与增长', en: 'Total Revenue & Growth', ids: ['rev'], mode: 'combo' },
+      { key: 'cloud', zh: 'Cloud 推理云 vs 硬件', en: 'Cloud vs Hardware', ids: ['rev_cloud', 'rev_hw'], mode: 'combo' },
+      { key: 'profit', zh: '营收 vs 毛利 vs 净利', en: 'Rev vs GP vs NI', ids: ['rev', 'gp', 'ni'], mode: 'line' },
+      { key: 'cf', zh: '经营现金流 (OCF)', en: 'Operating Cash Flow', ids: ['ocf'], mode: 'combo' },
+      { key: 'margins', zh: '毛利率 vs Cloud 占比', en: 'GM% vs Cloud Share%', ids: ['gm_pct', 'cloud_share_pct'], mode: 'line' },
+    ],
+    quarterly: [
+      { key: 'rev', zh: '总营收与增长', en: 'Total Revenue & Growth', ids: ['rev'], mode: 'combo' },
+      { key: 'cloud', zh: 'Cloud 推理云爆发', en: 'Cloud Inference Surge', ids: ['rev_cloud', 'rev_hw'], mode: 'combo' },
+      { key: 'core', zh: 'GAAP vs Core 营收', en: 'GAAP vs Core Revenue', ids: ['rev', 'rev_core'], mode: 'combo' },
+      { key: 'profit', zh: '营收 vs 毛利 vs 净利', en: 'Rev vs GP vs NI', ids: ['rev', 'gp', 'ni'], mode: 'line' },
+      { key: 'margins', zh: 'Core 毛利率 vs GAAP 毛利率', en: 'Core GM% vs GAAP GM%', ids: ['gm_pct', 'gaap_gm_pct'], mode: 'line' },
+    ],
+  };
+
+  const state = {
+    period: 'annual',
+    unitMode: 'usd',
+    cat: 'all',
+    search: '',
+    hideSub: false,
+    mode: 'combo',
+    win: 8,
+    showYoy: true,
+    selected: ['rev'],
+    hidden: {},
+    preset: 'rev',
+    chartCollapsed: false,
+    hoverIdx: -1,
+  };
+
+  let chartGeometry = null;
+
+  function ds() { return DATASETS[state.period]; }
+  function isEn() { return (document.documentElement.lang || '').toLowerCase().startsWith('en'); }
+  function isDark() {
+    const h = document.documentElement;
+    return h.getAttribute('data-inspira-theme') === 'dark' || h.getAttribute('data-theme') === 'dark';
+  }
+  function labelOf(row) { return isEn() ? row.en : row.zh; }
+  function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function fmtVal(val, unit, compact) {
+    if (val === null || val === undefined || isNaN(val)) return '—';
+    if (unit === 'pct') return val.toFixed(1) + '%';
+    const abs = Math.abs(val);
+    const sign = val < 0 ? '-' : '';
+    if (state.unitMode === 'yi') {
+      if (abs >= 100) return sign + (abs / 100).toFixed(compact ? 1 : 2) + '亿';
+      return sign + (abs * 100).toFixed(0) + '万';
+    }
+    if (abs >= 1000) return sign + '$' + (abs / 1000).toFixed(compact ? 1 : 2) + 'B';
+    return sign + '$' + abs.toFixed(compact ? 0 : 1) + 'M';
+  }
+
+  function fmtYoy(yoy, unit) {
+    if (yoy === null || yoy === undefined || isNaN(yoy)) return '';
+    const s = yoy >= 0 ? '+' : '';
+    return unit === 'pct' ? s + yoy.toFixed(1) + 'pp' : s + yoy.toFixed(1) + '%';
+  }
+
+  function getSlice() {
+    const d = ds();
+    const len = d.periods.length;
+    const w = Math.min(state.win, len);
+    const start = len - w;
+    return { periods: d.periods.slice(start), start, rows: d.rows };
+  }
+
+  function updateKpiCards() {
+    const en = isEn();
+    const setBadge = (id, txt, cls) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = txt;
+      el.className = 'gq-kpi-badge ' + cls;
+    };
+
+    if (state.period === 'annual') {
+      setText('gq-hero-overline', en ? 'SEC S-1 & EARNINGS · NASDAQ: CBRS · ANNUAL (FY22 – FY26E)' : 'SEC S-1 & 财报披露 · NASDAQ: CBRS · 5 年年报 (FY22 – FY26E)');
+      setText('gq-ch2-kicker', 'CHAPTER 02 · 5-YEAR ANNUAL FINANCIAL STATEMENTS (FY22 – FY26E)');
+      setText('gq-ch2-title', en ? 'Cerebras (CBRS) Annual Financial Statements' : 'Cerebras (CBRS) 年度财报明细表（利润表 · 分部 · 资产负债 · 现金流）');
+
+      setText('gq-kpi1-lbl', en ? 'FY26E Core Revenue Guide' : 'FY26E 营收指引中值');
+      setText('gq-kpi-rev-val', fmtVal(950.0, 'usd'));
+      setBadge('gq-kpi-rev-badge', 'YoY +86.3%', 'pos');
+      setText('gq-kpi-rev-sub', en ? 'FY25 Actual: ' + fmtVal(510.0, 'usd') + ' (+75.7%)' : 'FY25 实际 ' + fmtVal(510.0, 'usd') + '（+75.7%）');
+
+      setText('gq-kpi2-lbl', en ? 'FY25 Cloud Inference Rev' : 'FY25 Cloud 推理云营收');
+      setText('gq-kpi-margin-val', fmtVal(152.0, 'usd'));
+      setBadge('gq-kpi-margin-badge', en ? 'Share 29.8%' : '占比 29.8%', 'pos');
+      setText('gq-kpi-margin-sub', en ? 'Hardware: ' + fmtVal(358.0, 'usd') + ' · FY26E Cloud Est.' : '硬件 ' + fmtVal(358.0, 'usd') + ' · FY26E 云业务领跑');
+
+      setText('gq-kpi3-lbl', en ? 'FY26E Core Gross Margin' : 'FY26E Core 毛利率指引');
+      setText('gq-kpi-sga-val', '43.0%');
+      setBadge('gq-kpi-sga-badge', en ? 'FY25: 39.0%' : 'FY25 39.0%', 'pos');
+      setText('gq-kpi-sga-sub', en ? 'Guide range 42%–44% · HW 43% / Cloud 30% (FY25)' : '指引区间 42%–44% · FY25 硬件 43% / 云 30%');
+
+      setText('gq-kpi4-lbl', en ? 'Cash & RPO Backlog (Q3 26)' : '现金储备与 RPO（截至 26Q3）');
+      setText('gq-kpi-debt-val', fmtVal(26100.0, 'usd'));
+      setBadge('gq-kpi-debt-badge', en ? 'Net Cash $5.91B' : '净现金 $5.91B', 'pos');
+      setText('gq-kpi-debt-sub', en ? 'Cash ' + fmtVal(7800.0, 'usd') + ' · Debt ' + fmtVal(1450.0, 'usd') : '现金 ' + fmtVal(7800.0, 'usd') + ' · 债务 ' + fmtVal(1450.0, 'usd'));
+    } else {
+      setText('gq-hero-overline', en ? 'SEC S-1 & 10-Q · NASDAQ: CBRS · QUARTERLY (25Q1 – 26Q4E)' : 'SEC S-1 & 10-Q · NASDAQ: CBRS · 单季财报 (25Q1 – 26Q4E)');
+      setText('gq-ch2-kicker', 'CHAPTER 02 · 8-QUARTER FINANCIAL STATEMENTS (25Q1 – 26Q4E)');
+      setText('gq-ch2-title', en ? 'Cerebras (CBRS) Quarterly Financial Statements' : 'Cerebras (CBRS) 单季财报明细表（FY25 季度合计 = $510.0M）');
+
+      setText('gq-kpi1-lbl', en ? 'Q3 2026 GAAP Revenue' : '最新单季营收（26Q3 GAAP）');
+      setText('gq-kpi-rev-val', fmtVal(210.8, 'usd'));
+      setBadge('gq-kpi-rev-badge', 'YoY +55.3%', 'pos');
+      setText('gq-kpi-rev-sub', en ? 'Core ' + fmtVal(230.9, 'usd') + ' (+70%) · Q4E ' + fmtVal(320.0, 'usd') : 'Core ' + fmtVal(230.9, 'usd') + '（+70%）· 26Q4E ' + fmtVal(320.0, 'usd'));
+
+      setText('gq-kpi2-lbl', en ? 'Q3 2026 Cloud Inference Rev' : '26Q3 Cloud 推理云营收');
+      setText('gq-kpi-margin-val', fmtVal(141.9, 'usd'));
+      setBadge('gq-kpi-margin-badge', 'YoY +264.8%', 'pos');
+      setText('gq-kpi-margin-sub', en ? '67.3% share · Core ' + fmtVal(144.9, 'usd') + ' (+272%)' : '占总营收 67.3% · Core ' + fmtVal(144.9, 'usd') + '（+272%）');
+
+      setText('gq-kpi3-lbl', en ? 'Q3 2026 Core Gross Margin' : '26Q3 毛利率（Core 口径）');
+      setText('gq-kpi-sga-val', '41.0%');
+      setBadge('gq-kpi-sga-badge', 'Q4E 48.0%', 'warn');
+      setText('gq-kpi-sga-sub', en ? 'GAAP GM 20.0% · Warrant contra-rev impact' : 'GAAP 毛利率 20.0% · 权证公允价值冲抵影响');
+
+      setText('gq-kpi4-lbl', en ? 'Cash & RPO Backlog (Q3 26)' : '现金储备与 RPO 积压订单');
+      setText('gq-kpi-debt-val', fmtVal(26100.0, 'usd'));
+      setBadge('gq-kpi-debt-badge', en ? 'Net Cash $5.91B' : '净现金 $5.91B', 'pos');
+      setText('gq-kpi-debt-sub', en ? 'Cash ' + fmtVal(7800.0, 'usd') + ' · Debt ' + fmtVal(1450.0, 'usd') : '现金 ' + fmtVal(7800.0, 'usd') + ' · 债务 ' + fmtVal(1450.0, 'usd'));
+    }
+  }
+
+  function renderPresets() {
+    const host = document.getElementById('gq-presets');
+    if (!host) return;
+    const list = PRESETS_BY_PERIOD[state.period] || [];
+    host.innerHTML = list.map(p =>
+      `<button type="button" class="gq-preset-btn${state.preset === p.key ? ' is-active' : ''}" data-gq-preset="${p.key}">${isEn() ? p.en : p.zh}</button>`
+    ).join('');
+    host.querySelectorAll('.gq-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = list.find(x => x.key === btn.dataset.gqPreset);
+        if (!p) return;
+        state.preset = p.key;
+        state.selected = p.ids.slice();
+        state.hidden = {};
+        state.mode = p.mode;
+        refreshAll();
+      });
+    });
+  }
+
+  function syncButtons() {
+    document.querySelectorAll('#gq-period-seg button').forEach(b => {
+      b.classList.toggle('is-active', b.dataset.gqPeriod === state.period);
+      if (b.dataset.gqPeriod === 'annual') b.textContent = isEn() ? '5Y Annual (FY22–FY26E)' : '5 年年报 (FY22–FY26E)';
+      if (b.dataset.gqPeriod === 'quarterly') b.textContent = isEn() ? 'Quarterly (8Q)' : '单季财报 (8 季)';
+    });
+    document.querySelectorAll('[data-gq-mode]').forEach(b => {
+      b.classList.toggle('is-active', b.dataset.gqMode === state.mode);
+    });
+    document.querySelectorAll('#gq-win-seg button').forEach(b => {
+      b.classList.toggle('is-active', Number(b.dataset.gqWin) === state.win);
+    });
+    document.querySelectorAll('[data-gq-yoy]').forEach(b => {
+      b.classList.toggle('is-active', (b.dataset.gqYoy === '1') === state.showYoy);
+    });
+    const unitBtn = document.getElementById('gq-unit-btn');
+    if (unitBtn) {
+      unitBtn.textContent = state.unitMode === 'yi'
+        ? (isEn() ? 'Unit: 亿 / 万' : '单位：亿 / 万')
+        : (isEn() ? 'Unit: $M / $B' : '单位：$M / $B');
+    }
+    const colTxt = document.getElementById('gq-collapse-chart-txt');
+    if (colTxt) {
+      colTxt.textContent = state.chartCollapsed
+        ? (isEn() ? 'Expand Chart' : '展开图表')
+        : (isEn() ? 'Collapse Chart' : '收起图表');
+    }
+    document.querySelectorAll('#gq-kpi-rev,#gq-kpi-margin,#gq-kpi-sga,#gq-kpi-debt').forEach(el => {
+      el.classList.toggle('is-active', state.selected.length === 1 && state.selected[0] === el.dataset.gqKpi);
+    });
+  }
+
+  function renderChartMeta() {
+    const rows = state.selected.map(id => ds().rows.find(r => r.id === id)).filter(Boolean);
+    if (!rows.length) return;
+    const primary = rows[0];
+    setText('gq-chart-title', rows.length === 1 ? labelOf(primary) : rows.map(labelOf).join(' vs '));
+    const sl = getSlice();
+    setText('gq-chart-caption',
+      `${isEn() ? 'Period' : '区间'}：${sl.periods[0]} – ${sl.periods[sl.periods.length - 1]} · ${isEn() ? 'Exact match with Overview Tab' : '与「业务」「财报」标签页口径完全一致'}`
+    );
+    const catMap = { income: isEn() ? 'Income' : '利润表', segment: isEn() ? 'Segment' : '分部营收', balance: isEn() ? 'Balance' : '资产负债', cashflow: isEn() ? 'Cash Flow' : '现金流', ratio: isEn() ? 'Ratio' : '比率指标' };
+    setText('gq-active-cat-pill', catMap[primary.cat] || primary.cat);
+
+    const leg = document.getElementById('gq-legend');
+    if (leg) {
+      leg.innerHTML = rows.map((r, i) => {
+        const col = PALETTE[i % PALETTE.length];
+        const off = !!state.hidden[r.id];
+        return `<button type="button" class="gq-leg-pill${off ? ' is-off' : ''}" data-leg-id="${r.id}"><span class="gq-leg-dot" style="background:${col}"></span><span>${labelOf(r)}</span></button>`;
+      }).join('');
+      leg.querySelectorAll('.gq-leg-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.legId;
+          state.hidden[id] = !state.hidden[id];
+          refreshAll();
+        });
+      });
+    }
+
+    const vals = primary.v.slice(sl.start);
+    let latestIdx = vals.length - 1;
+    while (latestIdx >= 0 && vals[latestIdx] === null) latestIdx--;
+    const ins = document.getElementById('gq-insight-text');
+    if (ins && latestIdx >= 0) {
+      const latest = vals[latestIdx];
+      const latestP = sl.periods[latestIdx];
+      const latestYoy = primary.yoy[sl.start + latestIdx];
+      const yoyTxt = fmtYoy(latestYoy, primary.unit);
+      ins.textContent = isEn()
+        ? `${labelOf(primary)}: ${fmtVal(latest, primary.unit)} in ${latestP}${yoyTxt ? ` (YoY ${yoyTxt})` : ''}. FY26E / 26Q4E denote management Core guidance midpoints; "—" denotes undisplayed quarters.`
+        : `${labelOf(primary)}在 ${latestP} 为 ${fmtVal(latest, primary.unit)}${yoyTxt ? `（同比 ${yoyTxt}）` : ''}。FY26E 与 26Q4E 为管理层 Core 口径指引中值；「—」表示未单独披露的期间。`;
+    }
+  }
+
+  function drawCanvas() {
+    const canvas = document.getElementById('gq-canvas');
+    const wrap = document.getElementById('gq-canvas-wrap');
+    if (!canvas || !wrap || state.chartCollapsed) return;
+    const rect = wrap.getBoundingClientRect();
+    const W = Math.max(300, Math.floor(rect.width));
+    const H = Math.max(240, Math.floor(rect.height || 310));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const dark = isDark();
+    const gridCol = dark ? 'rgba(148,163,184,0.14)' : 'rgba(15,25,36,0.08)';
+    const textCol = dark ? '#94A3B8' : '#64748B';
+    const axisCol = dark ? '#CBD5E1' : '#334155';
+
+    const sl = getSlice();
+    const activeRows = state.selected
+      .map((id, i) => ({ row: ds().rows.find(r => r.id === id), color: PALETTE[i % PALETTE.length] }))
+      .filter(x => x.row && !state.hidden[x.row.id]);
+    if (!activeRows.length) return;
+
+    const primary = activeRows[0].row;
+    const isSingleCombo = state.mode === 'combo' && activeRows.length === 1;
+    const hasYoy = isSingleCombo && state.showYoy && primary.yoy.slice(sl.start).some(v => v !== null);
+
+    const padL = 64, padR = hasYoy ? 56 : 20, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const n = sl.periods.length;
+    const stepX = plotW / n;
+
+    let minV = 0, maxV = 0;
+    activeRows.forEach(({ row }) => {
+      row.v.slice(sl.start).forEach(v => {
+        if (v !== null && !isNaN(v)) { if (v < minV) minV = v; if (v > maxV) maxV = v; }
+      });
+    });
+    if (minV === 0 && maxV === 0) maxV = 100;
+    const padV = (maxV - minV) * 0.14 || 10;
+    maxV = maxV > 0 ? maxV + padV : 0;
+    minV = minV < 0 ? minV - padV * 0.5 : 0;
+    const yOf = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+
+    let yoyMin = 0, yoyMax = 0;
+    if (hasYoy) {
+      primary.yoy.slice(sl.start).forEach(v => {
+        if (v !== null) { if (v < yoyMin) yoyMin = v; if (v > yoyMax) yoyMax = v; }
+      });
+      const py = (yoyMax - yoyMin) * 0.18 || 15;
+      yoyMax += py;
+      if (yoyMin < 0) yoyMin -= py;
+    }
+    const yYoy = v => padT + ((yoyMax - v) / ((yoyMax - yoyMin) || 1)) * plotH;
+
+    chartGeometry = { padL, padR, padT, padB, plotW, plotH, stepX, count: n, sl, activeRows, hasYoy };
+
+    ctx.font = '11px "JetBrains Mono", ui-monospace, monospace';
+    ctx.lineWidth = 1;
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = minV + ((maxV - minV) * t) / ticks;
+      const y = yOf(val);
+      ctx.strokeStyle = gridCol;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillStyle = textCol; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(fmtVal(val, primary.unit, true), padL - 8, y);
+
+      if (hasYoy) {
+        const yv = yoyMin + ((yoyMax - yoyMin) * t) / ticks;
+        ctx.fillStyle = '#F59E0B'; ctx.textAlign = 'left';
+        ctx.fillText((yv >= 0 ? '+' : '') + yv.toFixed(0) + (primary.unit === 'pct' ? 'pp' : '%'), W - padR + 8, y);
+      }
+    }
+
+    const y0 = yOf(0);
+    ctx.strokeStyle = dark ? 'rgba(203,213,225,0.28)' : 'rgba(15,25,36,0.22)';
+    ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(W - padR, y0); ctx.stroke();
+
+    if (state.hoverIdx >= 0 && state.hoverIdx < n) {
+      ctx.fillStyle = dark ? 'rgba(96,165,250,0.08)' : 'rgba(0,115,230,0.06)';
+      ctx.fillRect(padL + state.hoverIdx * stepX, padT, stepX, plotH);
+    }
+
+    if (state.mode === 'combo') {
+      const barCount = activeRows.length;
+      const groupW = Math.min(stepX * 0.66, barCount * 36 + (barCount - 1) * 6);
+      const bw = Math.max(8, (groupW - (barCount - 1) * 4) / barCount);
+
+      activeRows.forEach(({ row, color }, si) => {
+        row.v.slice(sl.start).forEach((v, i) => {
+          if (v === null || isNaN(v)) return;
+          const cx = padL + i * stepX + stepX / 2;
+          const x = cx - groupW / 2 + si * (bw + 4);
+          const yTop = yOf(Math.max(0, v));
+          const yBot = yOf(Math.min(0, v));
+          const bh = Math.max(2, yBot - yTop);
+          const grad = ctx.createLinearGradient(0, yTop, 0, yBot);
+          grad.addColorStop(0, color); grad.addColorStop(1, color + '55');
+          ctx.fillStyle = grad;
+          const r = Math.min(5, bw / 2, bh / 2);
+          ctx.beginPath();
+          if (v >= 0) {
+            ctx.moveTo(x, yBot); ctx.lineTo(x, yTop + r);
+            ctx.quadraticCurveTo(x, yTop, x + r, yTop);
+            ctx.lineTo(x + bw - r, yTop);
+            ctx.quadraticCurveTo(x + bw, yTop, x + bw, yTop + r);
+            ctx.lineTo(x + bw, yBot);
+          } else {
+            ctx.moveTo(x, yTop); ctx.lineTo(x + bw, yTop);
+            ctx.lineTo(x + bw, yBot - r);
+            ctx.quadraticCurveTo(x + bw, yBot, x + bw - r, yBot);
+            ctx.lineTo(x + r, yBot);
+            ctx.quadraticCurveTo(x, yBot, x, yBot - r);
+          }
+          ctx.closePath(); ctx.fill();
+        });
+      });
+
+      if (hasYoy) {
+        const pts = [];
+        primary.yoy.slice(sl.start).forEach((v, i) => {
+          if (v !== null) pts.push({ x: padL + i * stepX + stepX / 2, y: yYoy(v) });
+        });
+        if (pts.length > 1) {
+          ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.4; ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) {
+            const mx = (pts[i - 1].x + pts[i].x) / 2;
+            ctx.bezierCurveTo(mx, pts[i - 1].y, mx, pts[i].y, pts[i].x, pts[i].y);
+          }
+          ctx.stroke();
+        }
+        pts.forEach(p => {
+          ctx.fillStyle = dark ? '#0F172A' : '#FFFFFF';
+          ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      }
+    } else {
+      activeRows.forEach(({ row, color }) => {
+        const pts = [];
+        row.v.slice(sl.start).forEach((v, i) => {
+          if (v !== null && !isNaN(v)) pts.push({ x: padL + i * stepX + stepX / 2, y: yOf(v) });
+        });
+        if (pts.length > 1) {
+          ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) {
+            const mx = (pts[i - 1].x + pts[i].x) / 2;
+            ctx.bezierCurveTo(mx, pts[i - 1].y, mx, pts[i].y, pts[i].x, pts[i].y);
+          }
+          ctx.stroke();
+        }
+        pts.forEach(p => {
+          ctx.fillStyle = dark ? '#0F172A' : '#FFFFFF';
+          ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      });
+    }
+
+    ctx.fillStyle = axisCol;
+    ctx.font = '600 11px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    sl.periods.forEach((p, i) => ctx.fillText(p, padL + i * stepX + stepX / 2, H - padB + 10));
+  }
+
+  function renderTable() {
+    const d = ds();
+    const thead = document.getElementById('gq-thead-row');
+    const tbody = document.getElementById('gq-tbody');
+    if (!thead || !tbody) return;
+
+    const idxs = d.periods.map((_, i) => i).reverse();
+    thead.innerHTML = `<th class="gq-sticky-col">${isEn() ? 'Line Item (Click to Chart)' : '财报科目（点击联动图表）'}</th>` +
+      idxs.map(i => `<th>${d.periods[i]}</th>`).join('') +
+      `<th>${isEn() ? 'Latest YoY' : '最新同比'}</th>`;
+
+    const q = state.search.trim().toLowerCase();
+    const filtered = d.rows.filter(r => {
+      if (state.cat !== 'all' && r.cat !== state.cat) return false;
+      if (state.hideSub && r.child) return false;
+      if (q && !(r.zh.toLowerCase().includes(q) || r.en.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    setText('gq-row-count-pill', isEn() ? `${filtered.length} Verified Items` : `${filtered.length} 项已核验科目`);
+
+    tbody.innerHTML = filtered.map(r => {
+      const selIdx = state.selected.indexOf(r.id);
+      const isActive = selIdx >= 0;
+      let li = r.yoy.length - 1;
+      while (li >= 0 && r.yoy[li] === null) li--;
+      const latestYoy = li >= 0 ? r.yoy[li] : null;
+      const yoyTxt = fmtYoy(latestYoy, r.unit) || '—';
+      const yoyCls = latestYoy > 0 ? 'pos' : latestYoy < 0 ? 'neg' : '';
+      const dot = isActive ? `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${PALETTE[selIdx % PALETTE.length]};margin-right:6px"></span>` : '';
+      return `<tr class="${isActive ? 'is-selected' : ''}${r.child ? ' is-child' : ''}${r.major ? ' is-major' : ''}" data-row-id="${r.id}">
+        <td class="gq-sticky-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span style="padding-left:${r.child ? 14 : 0}px">${dot}${labelOf(r)}</span>
+            <button type="button" class="gq-add-btn${isActive ? ' is-added' : ''}" data-add-id="${r.id}" title="${isEn() ? 'Overlay (max 3)' : '叠加对比（最多3项）'}">${isActive ? '✓' : '+'}</button>
+          </div>
+        </td>
+        ${idxs.map(i => `<td>${fmtVal(r.v[i], r.unit)}</td>`).join('')}
+        <td class="${yoyCls}">${yoyTxt}</td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('tr').forEach(tr => {
+      tr.addEventListener('click', e => {
+        if (e.target.closest('.gq-add-btn')) return;
+        state.selected = [tr.dataset.rowId];
+        state.hidden = {};
+        state.preset = '';
+        refreshAll();
+      });
+    });
+    tbody.querySelectorAll('.gq-add-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.addId;
+        const i = state.selected.indexOf(id);
+        if (i >= 0) { if (state.selected.length > 1) state.selected.splice(i, 1); }
+        else if (state.selected.length < 3) state.selected.push(id);
+        else { state.selected.shift(); state.selected.push(id); }
+        state.preset = '';
+        refreshAll();
+      });
+    });
+  }
+
+  function updateTooltip(clientX, clientY) {
+    const tt = document.getElementById('gq-tooltip');
+    if (!tt || !chartGeometry || state.hoverIdx < 0) { if (tt) tt.classList.remove('is-visible'); return; }
+    const { sl, activeRows, hasYoy } = chartGeometry;
+    const i = state.hoverIdx;
+    const period = sl.periods[i];
+    const absIdx = sl.start + i;
+    let html = `<div style="font-weight:700;margin-bottom:4px;font-family:JetBrains Mono,monospace">${period}</div>`;
+    activeRows.forEach(({ row, color }) => {
+      const val = fmtVal(row.v[absIdx], row.unit);
+      const yoy = fmtYoy(row.yoy[absIdx], row.unit);
+      html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin:2px 0">
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};margin-right:5px"></span>${labelOf(row)}</span>
+        <strong style="font-family:JetBrains Mono,monospace">${val}${yoy ? ` (${yoy})` : ''}</strong>
+      </div>`;
+    });
+    if (hasYoy && activeRows.length === 1) {
+      const yoy = fmtYoy(activeRows[0].row.yoy[absIdx], activeRows[0].row.unit);
+      if (yoy) html += `<div style="font-size:11px;color:#F59E0B;margin-top:3px">YoY: ${yoy}</div>`;
+    }
+    tt.innerHTML = html;
+    tt.style.left = Math.min(window.innerWidth - 260, clientX + 14) + 'px';
+    tt.style.top = Math.max(12, clientY - 12) + 'px';
+    tt.classList.add('is-visible');
+  }
+
+  function exportCSV() {
+    const d = ds();
+    const header = ['Metric_ZH', 'Metric_EN', ...d.periods].join(',');
+    const lines = d.rows.map(r => [
+      `"${r.zh.replace(/"/g, '""')}"`,
+      `"${r.en.replace(/"/g, '""')}"`,
+      ...r.v.map(v => v === null ? '' : v)
+    ].join(','));
+    const csv = '\uFEFF' + [header, ...lines].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `CBRS_Financials_${state.period === 'annual' ? 'Annual' : 'Quarterly'}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function refreshAll() {
+    syncButtons();
+    updateKpiCards();
+    renderPresets();
+    renderChartMeta();
+    renderTable();
+    requestAnimationFrame(drawCanvas);
+  }
+
+  // Bind controls
+  document.querySelectorAll('#gq-period-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.period = btn.dataset.gqPeriod;
+      state.win = 8;
+      state.hidden = {};
+      state.selected = state.selected.filter(id => ds().rows.some(r => r.id === id));
+      if (!state.selected.length) {
+        state.selected = ['rev'];
+        state.preset = 'rev';
+        state.mode = 'combo';
+      }
+      refreshAll();
+    });
+  });
+
+  document.querySelectorAll('#gq-kpi-rev,#gq-kpi-margin,#gq-kpi-sga,#gq-kpi-debt').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.gqKpi;
+      if (ds().rows.some(r => r.id === id)) {
+        state.selected = [id];
+        state.hidden = {};
+        state.preset = '';
+        refreshAll();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-gq-mode]').forEach(btn => {
+    btn.addEventListener('click', () => { state.mode = btn.dataset.gqMode; refreshAll(); });
+  });
+  document.querySelectorAll('#gq-win-seg button').forEach(btn => {
+    btn.addEventListener('click', () => { state.win = Number(btn.dataset.gqWin); refreshAll(); });
+  });
+  document.querySelectorAll('[data-gq-yoy]').forEach(btn => {
+    btn.addEventListener('click', () => { state.showYoy = btn.dataset.gqYoy === '1'; refreshAll(); });
+  });
+
+  document.querySelectorAll('#gq-cat-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#gq-cat-tabs button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.cat = btn.dataset.gqCat;
+      renderTable();
+    });
+  });
+
+  const searchEl = document.getElementById('gq-search-input');
+  if (searchEl) searchEl.addEventListener('input', () => { state.search = searchEl.value; renderTable(); });
+
+  const subBtn = document.getElementById('gq-toggle-sub-btn');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.hideSub = !state.hideSub;
+    subBtn.setAttribute('aria-pressed', String(state.hideSub));
+    subBtn.textContent = state.hideSub ? (isEn() ? 'Show Sub-items' : '展开子项') : (isEn() ? 'Hide Sub-items' : '折叠子项');
+    renderTable();
+  });
+
+  const colBtn = document.getElementById('gq-collapse-chart-btn');
+  const chartBody = document.getElementById('gq-chart-panel-body');
+  if (colBtn && chartBody) colBtn.addEventListener('click', () => {
+    state.chartCollapsed = !state.chartCollapsed;
+    colBtn.setAttribute('aria-expanded', String(!state.chartCollapsed));
+    chartBody.classList.toggle('is-collapsed', state.chartCollapsed);
+    syncButtons();
+    if (!state.chartCollapsed) setTimeout(drawCanvas, 260);
+  });
+
+  const unitBtn = document.getElementById('gq-unit-btn');
+  if (unitBtn) unitBtn.addEventListener('click', () => {
+    state.unitMode = state.unitMode === 'usd' ? 'yi' : 'usd';
+    refreshAll();
+  });
+
+  const expBtn = document.getElementById('gq-export-btn');
+  if (expBtn) expBtn.addEventListener('click', exportCSV);
+
+  const canvas = document.getElementById('gq-canvas');
+  if (canvas) {
+    canvas.addEventListener('mousemove', e => {
+      if (!chartGeometry) return;
+      const r = canvas.getBoundingClientRect();
+      const idx = Math.floor((e.clientX - r.left - chartGeometry.padL) / chartGeometry.stepX);
+      const next = (idx >= 0 && idx < chartGeometry.count) ? idx : -1;
+      if (next !== state.hoverIdx) { state.hoverIdx = next; drawCanvas(); }
+      updateTooltip(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('mouseleave', () => {
+      state.hoverIdx = -1;
+      drawCanvas();
+      const tt = document.getElementById('gq-tooltip');
+      if (tt) tt.classList.remove('is-visible');
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('workspace')?.dataset.layout === 'quarterly') requestAnimationFrame(drawCanvas);
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('button[data-layout="quarterly"]')) setTimeout(refreshAll, 40);
+  });
+
+  const attrObs = new MutationObserver(() => refreshAll());
+  attrObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-inspira-theme', 'lang'] });
+
+  requestAnimationFrame(() => {
+    refreshAll();
+    const nav = document.getElementById('view-tabs');
+    const ind = document.getElementById('morph-indicator');
+    const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+    if (nav && ind && activeBtn) {
+      const nr = nav.getBoundingClientRect();
+      const br = activeBtn.getBoundingClientRect();
+      const baseLeft = parseFloat(getComputedStyle(ind).left) || 0;
+      ind.style.width = br.width + 'px';
+      ind.style.transform = 'translateX(' + (br.left - nr.left - baseLeft) + 'px)';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
