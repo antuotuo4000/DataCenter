@@ -10244,6 +10244,107 @@ html[data-theme="dark"] .td-detail-right > .td-supplier-panel {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* === BUSINESS ANALYSIS CARD (PRICING · CUSTOMERS · PEERS) === */
+.td-biz-analysis-card {
+  padding: 20px 22px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  min-width: 0;
+}
+[data-inspira-theme="dark"] .td-biz-analysis-card,
+html[data-theme="dark"] .td-biz-analysis-card {
+  background: #0F1924;
+  border-color: rgba(51, 153, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.td-ba-kicker {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0073E6;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+[data-inspira-theme="dark"] .td-ba-kicker,
+html[data-theme="dark"] .td-ba-kicker {
+  color: #38BDF8;
+}
+.td-ba-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.38;
+  color: #0F1924;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+[data-inspira-theme="dark"] .td-ba-title,
+html[data-theme="dark"] .td-ba-title {
+  color: #F3F6F9;
+}
+.td-ba-grid {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 11px 16px;
+  align-items: baseline;
+}
+html[lang="en"] .td-ba-grid {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.td-ba-k {
+  font-size: 0.80rem;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #64748B;
+  white-space: nowrap;
+}
+[data-inspira-theme="dark"] .td-ba-k,
+html[data-theme="dark"] .td-ba-k {
+  color: #94A3B8;
+}
+.td-ba-v {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #1E293B;
+  min-width: 0;
+  word-break: break-word;
+}
+[data-inspira-theme="dark"] .td-ba-v,
+html[data-theme="dark"] .td-ba-v {
+  color: #CBD5E1;
+}
+.td-ba-v strong {
+  font-weight: 700;
+  color: #0F1924;
+}
+[data-inspira-theme="dark"] .td-ba-v strong,
+html[data-theme="dark"] .td-ba-v strong {
+  color: #F8FAFC;
+}
+@media (max-width: 560px) {
+  .td-biz-analysis-card {
+    padding: 16px 16px 15px;
+  }
+  .td-ba-grid,
+  html[lang="en"] .td-ba-grid {
+    grid-template-columns: 1fr;
+    gap: 3px 0;
+  }
+  .td-ba-k {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .td-ba-k:first-child {
+    margin-top: 0;
+  }
+}
+
 /* Pixel-identical #chartCh1 Card directly below .td-supplier-panel */
 .td-eco-chart-card {
   padding: 18px 18px 16px;
@@ -13820,6 +13921,209 @@ const APPLE_ECOSYSTEM_BLOCKS = [
   }
 })();
 
+
+/* =========================================================
+   BUSINESS PRICING · CUSTOMERS · PEERS ANALYSIS MODULE
+   ========================================================= */
+const APPLE_BIZ_ANALYSIS = {
+  iphone: {
+    zh: {
+      title: 'iPhone 18 Pro / Duo — 定价策略与行业对比',
+      what: '覆盖标准版、Pro 旗舰与首款折叠屏 iPhone Duo，贡献 FY26 全年 $254.0B (+21%)、Q4 $57.58B (占总营收 50.3%)，是苹果生态装机量与服务变现的核心入口。',
+      pricing: '“阶梯锚定 + 存储溢价 + 折抵分期”：整机估算 BOM 仅 ~$520–560，通过 256GB–2TB 存储跳档、Pro/Duo 双旗舰上探 ASP，并叠加运营商合约与 Trade-In 降低换机门槛。',
+      customers: '高留存 iOS 存量换机群体、欧美日高净值商务与影像创作者，以及大中华区（Q4 +21%）与印度新兴中产首购用户。',
+      peers: '<strong>vs 三星 / 华为：</strong>苹果占据全球高端手机超 70% 利润份额，A20 Pro 2nm 与 iOS 生态锁定远强于安卓阵营；<strong>vs 小米 / OPPO：</strong>安卓旗舰硬件参数内卷，但苹果在二手残值与服务 ARPU 上具备代际优势。'
+    },
+    en: {
+      title: 'iPhone 18 Pro / Duo — Pricing Strategy & Peer Comparison',
+      what: 'Spans standard, Pro flagship, and the debut foldable iPhone Duo, generating $254.0B in FY26 (+21%) and $57.58B in Q4 (50.3% of revenue) as the anchor of Apple’s installed base.',
+      pricing: '“Tiered Anchoring + Storage Upsell + Trade-In”: With an estimated BOM of ~$520–560, Apple lifts ASP via 256GB–2TB storage tiers and Pro/Duo models while easing upfront cost through carrier subsidies and Trade-In.',
+      customers: 'High-retention iOS upgraders, premium creators and professionals in North America/Europe/Japan, plus rebounding Greater China (Q4 +21%) and rising Indian middle-class buyers.',
+      peers: '<strong>vs Samsung / Huawei:</strong> Apple captures >70% of global smartphone profits with A20 Pro 2nm and iOS lock-in; <strong>vs Xiaomi / OPPO:</strong> Android rivals compete on spec sheets, whereas Apple leads in resale value and Services ARPU.'
+    }
+  },
+  mac: {
+    zh: {
+      title: 'MacBook Pro (M5 Pro) — 定价策略与行业对比',
+      what: '以 M5 Pro 2.5D SoIC 融合架构与 PROLED XDR 屏幕为核心，Q4 营收 $10.79B (+23.7%) 成为增速第一的硬件板块，形成 MacBook Air / Neo 到 Pro 的全价位算力矩阵。',
+      pricing: '“统一内存高溢价 + 自研芯片降本”：估算 BOM ~$680–820，起售价锚定主流专业本，通过统一内存（Unified Memory）与 SSD 选配实现超高边际毛利，摆脱 Intel 外购分成。',
+      customers: 'AI/软件开发者、影视与音频后期创作者、高校师生（教育优惠），以及加速转向本地端侧大模型推理的企业研发团队。',
+      peers: '<strong>vs 戴尔 / 联想 / 惠普：</strong>Windows OEM 仍受限于 x86 能效与同质化价格战，MacBook Pro 凭每瓦性能与静音续航稳居高端盈利王；<strong>vs Surface / ThinkPad：</strong>政企传统采购仍偏向 Windows，但开发者与创意人群向 macOS 迁移趋势显著。'
+    },
+    en: {
+      title: 'MacBook Pro (M5 Pro) — Pricing Strategy & Peer Comparison',
+      what: 'Powered by M5 Pro 2.5D SoIC Fusion silicon and PROLED XDR displays, Mac reached $10.79B in Q4 (+23.7%) as Apple’s fastest-growing hardware line across Air, Neo, and Pro.',
+      pricing: '“Unified Memory Upsell + In-House Silicon Margin”: On an estimated ~$680–820 BOM, Apple anchors base SKUs and captures high incremental margin via unified memory and SSD upgrades without Intel silicon royalties.',
+      customers: 'AI/software engineers, video and audio pros, university students (education pricing), and enterprise teams running local LLM workloads.',
+      peers: '<strong>vs Dell / Lenovo / HP:</strong> Windows OEMs face x86 efficiency limits and commoditized pricing, while Apple leads premium PC profitability; <strong>vs Surface / ThinkPad:</strong> Legacy enterprise IT stays Windows-heavy, yet developer adoption favors macOS.'
+    }
+  },
+  ipad: {
+    zh: {
+      title: 'iPad Pro (Tandem OLED) — 定价策略与行业对比',
+      what: '涵盖 5.1mm 极薄双层串联 OLED iPad Pro (M5)、iPad Air、入门款与 OLED iPad mini，Q4 营收 $6.23B（占比 5.4%），卡位手机与笔记本之间的移动创作与内容消费屏。',
+      pricing: '“主机分层 + 高毛利配件闭环”：估算 BOM ~$430–490，入门款守住教育与家庭心智，Pro 版以 Tandem OLED 与 M5 拉高定位，并叠加 Apple Pencil Pro 与妙控键盘提升客单价。',
+      customers: '数字插画与笔记人群、K12/高校教育机构、轻办公差旅人士，以及医疗/航空/零售等一线商用终端客户。',
+      peers: '<strong>vs 三星 Galaxy Tab / 华为 MatePad：</strong>硬件屏幕与快充紧追，但 iPadOS 在专业创意软件（Procreate、Logic、Final Cut）与配件生态仍具明显壁垒；<strong>vs 廉价安卓平板：</strong>苹果主动让出低端走量市场，牢牢掌控全球平板利润池。'
+    },
+    en: {
+      title: 'iPad Pro (Tandem OLED) — Pricing Strategy & Peer Comparison',
+      what: 'Spans the 5.1mm Tandem OLED iPad Pro (M5), iPad Air, entry iPad, and OLED iPad mini, posting $6.23B in Q4 (5.4% of revenue) between smartphone and laptop workflows.',
+      pricing: '“Tiered Lineup + High-Margin Accessories”: With a ~$430–490 BOM, entry models defend education and family demand while Pro pushes ASP higher alongside Apple Pencil Pro and Magic Keyboard attach.',
+      customers: 'Digital illustrators and note-takers, K12/higher-ed buyers, mobile professionals, and commercial deployments in aviation, healthcare, and retail.',
+      peers: '<strong>vs Samsung Galaxy Tab / Huawei MatePad:</strong> Rivals match display specs, yet iPadOS retains a deep moat in pro creative apps; <strong>vs Budget Android Tablets:</strong> Apple cedes low-margin volume while dominating global tablet profits.'
+    }
+  },
+  vision: {
+    zh: {
+      title: 'Apple Vision Pro (M5) — 定价策略与行业对比',
+      what: '苹果下一代空间计算旗舰，集成索尼双 4K 硅基 OLED、M5+R1（12ms 低延迟）双芯与 visionOS，当前以技术定义与开发者生态孵化为核心，而非短期走量。',
+      pricing: '“旗舰技术锚定 + 成本下探路线”：整机估算 BOM 高达 ~$1,500–1,980（日系屏与光学占比高），现阶段以高定价筛选核心极客与 B 端客户，待产业链成熟后再向轻量化主流价位下沉。',
+      customers: '空间计算开发者、高端影音发烧友，以及医疗影像、工业设计、航空仿真和高端零售展示等企业级客户。',
+      peers: '<strong>vs Meta Quest 系列：</strong>Meta 以硬件补贴换取千万级游戏装机量，苹果则聚焦超高像素密度、眼手自然交互与 Mac 虚拟巨幕生产力；<strong>vs 雷鸟 / XREAL 轻量化眼镜：</strong>竞品胜在便携与低价，但算力与全沉浸空间生态仍远弱于 visionOS。'
+    },
+    en: {
+      title: 'Apple Vision Pro (M5) — Pricing Strategy & Peer Comparison',
+      what: 'Apple’s spatial computing flagship pairing Sony dual-4K Micro-OLED, M5+R1 (12ms latency) silicon, and visionOS—focused on platform definition and developer incubation over near-term volume.',
+      pricing: '“Flagship Tech Anchor + Cost Curve Path”: With a ~$1,500–1,980 BOM driven by optical and display costs, Apple prices high for early adopters and enterprise while maturing the supply chain for lighter mainstream tiers.',
+      customers: 'Spatial app developers, cinema enthusiasts, and enterprise users in medical imaging, industrial CAD, aviation training, and luxury retail.',
+      peers: '<strong>vs Meta Quest:</strong> Meta subsidizes hardware for mass-market gaming volume, whereas Apple leads in display clarity, eye-hand UX, and Mac virtual display productivity; <strong>vs Lightweight AR Glasses:</strong> Rivals are lighter and cheaper but lack full spatial compute.'
+    }
+  },
+  watch: {
+    zh: {
+      title: 'Apple Watch S12 / Ultra 4 — 定价策略与行业对比',
+      what: '以 Series 12、Ultra 4 与 SE 3 构成穿戴核心，隶属 Q4 $8.30B 穿戴与家居板块，正从消息通知配件全面演进为医疗级连续健康与运动监测中枢。',
+      pricing: '“三档表壳分层 + 表带高频复购”：估算 BOM ~$125–210，SE 3 负责拉新，S12 承接主力，Ultra 4 以钛金属与户外属性拉升 ASP，并通过季节限定表带与 AppleCare+ 增厚毛利。',
+      customers: '重度 iPhone 生态用户、日常健身与马拉松/潜水户外爱好者，以及关注心率、ECG、睡眠与跌倒检测的中老年及家庭健康人群。',
+      peers: '<strong>vs Garmin 佳明：</strong>佳明在多日超长续航与专业铁三/航海数据上更深，但 Apple Watch 的 iOS 无缝联动与医疗健康认证覆盖面更广；<strong>vs 华为 / 三星手表：</strong>竞品性价比突出且跨平台兼容，但苹果牢牢锁定高净值 iOS 用户的腕上入口。'
+    },
+    en: {
+      title: 'Apple Watch S12 / Ultra 4 — Pricing Strategy & Peer Comparison',
+      what: 'Anchor of Apple’s $8.30B Q4 Wearables segment across Series 12, Ultra 4, and SE 3, evolving from notification accessory into a continuous health and fitness hub.',
+      pricing: '“Three-Tier Case Ladder + Band Repeat Sales”: On a ~$125–210 BOM, SE 3 drives entry adoption, S12 captures the core, and titanium Ultra 4 lifts ASP alongside seasonal bands and AppleCare+.',
+      customers: 'Core iPhone owners, fitness and endurance athletes, and health-conscious or older users relying on ECG, sleep, and fall-detection alerts.',
+      peers: '<strong>vs Garmin:</strong> Garmin wins on multi-week battery and niche endurance telemetry, while Apple leads in iOS integration and broad health features; <strong>vs Huawei / Samsung:</strong> Rivals offer lower prices and Android support, but Apple owns premium iOS wrists.'
+    }
+  },
+  airpods: {
+    zh: {
+      title: 'AirPods Pro & 声学穿戴 — 定价策略与行业对比',
+      what: '覆盖 AirPods 4、AirPods Pro 与 AirPods Max，年销近亿副，凭借 H 系列 SiP 与 48kHz 自适应降噪，成为苹果普及率最高的高粘性配件及端侧 Siri/听力健康入口。',
+      pricing: '“极低 BOM 高毛利 + 全生态无缝切换”：估算 BOM 仅 ~$55–68，靠开盖即连、空间音频与临床级助听功能支撑数倍溢价，几乎无需大幅降价即可维持全球 TWS 销量与利润双第一。',
+      customers: '几乎全量 iPhone/Mac/iPad 用户（通勤、办公、运动刚需），以及对轻中度听力辅助与私密语音交互有需求的新增人群。',
+      peers: '<strong>vs 索尼 WF-1000X / Bose：</strong>传统声学大厂在发烧音质与纯降噪参数上各有千秋，但跨设备自动切换与佩戴生态体验逊于 AirPods；<strong>vs 华强北白牌 / 安卓 TWS：</strong>低价竞品蚕食入门份额，但无法复制 H 芯片低延迟生态锁定。'
+    },
+    en: {
+      title: 'AirPods Pro & Audio Wearables — Pricing Strategy & Peer Comparison',
+      what: 'Spans AirPods 4, AirPods Pro, and AirPods Max at ~100M annual units, combining H-Series SiP and 48kHz adaptive ANC as Apple’s most pervasive voice and hearing-health gateway.',
+      pricing: '“Lean BOM, High Margin + Ecosystem Seamlessness”: With an estimated ~$55–68 BOM, instant pairing, spatial audio, and clinical hearing features sustain strong pricing power with minimal discounting.',
+      customers: 'Virtually the entire iPhone, Mac, and iPad user base for commuting, work, and workouts, plus new mild-to-moderate hearing-aid adopters.',
+      peers: '<strong>vs Sony WF-1000X / Bose:</strong> Legacy audio brands rival raw sound and ANC, yet trail AirPods in multi-device switching; <strong>vs Budget Android TWS:</strong> Low-cost rivals take entry volume without matching Apple’s low-latency ecosystem lock-in.'
+    }
+  },
+  silicon: {
+    zh: {
+      title: 'Apple Silicon 自研芯片全链 — 定价策略与行业对比',
+      what: '由首席硬件官 Johny Srouji 掌舵，统领 A20 / M5 / R1 / S12 / C-Modem 全栈自研芯片，依托 Arm v9 与台积电 N2/SoIC-MH 先进制程，是驱动集团综合毛利率攀升至 47.9% 的底层引擎。',
+      pricing: '“不对外单售 + 内部垂直降本增效”：芯片只供给自家终端，提前锁定台积电 2nm 首发产能以摊薄研发与流片成本，将原本流向 Intel/高通的芯片毛利全部内化为整机利润。',
+      customers: '内部服务于全系 iPhone、Mac、iPad、Watch、Vision Pro 及 Private Cloud Compute 私有云服务器，直接决定终端用户的续航、静音与端侧 AI 体验。',
+      peers: '<strong>vs 高通 / 联发科：</strong>商用芯片厂需兼顾多家 OEM 通用需求并收取对外溢价，苹果软硬一体定向优化使单核与能效常年领先 1–2 代；<strong>vs Intel / AMD：</strong>x86 阵营在桌面游戏与通用生态仍有优势，但在轻薄本能效比与统一内存架构上已被苹果拉开差距。'
+    },
+    en: {
+      title: 'Apple Silicon Full Stack — Pricing Strategy & Peer Comparison',
+      what: 'Led by CHO Johny Srouji across A20, M5, R1, S12, and C-Modem on Arm v9 and TSMC N2/SoIC-MH, Apple Silicon is the foundational engine lifting consolidated gross margin to 47.9%.',
+      pricing: '“Captive-Only + Vertical Margin Capture”: Never sold externally; Apple prepays for leading-edge TSMC 2nm capacity, amortizes R&D across hundreds of millions of units, and internalizes margins formerly paid to Intel and Qualcomm.',
+      customers: 'Powers every internal Apple product line—iPhone, Mac, iPad, Watch, Vision Pro, and Private Cloud Compute servers—directly driving battery life and on-device AI speed.',
+      peers: '<strong>vs Qualcomm / MediaTek:</strong> Merchant chipmakers serve fragmented OEMs with external markups, whereas Apple co-designs silicon and OS for a 1–2 generation efficiency lead; <strong>vs Intel / AMD:</strong> x86 retains legacy PC gaming reach, but trails in performance-per-watt and unified memory.'
+    }
+  },
+  ai: {
+    zh: {
+      title: 'Apple Intelligence & Siri AI — 定价策略与行业对比',
+      what: '基于 WWDC 2026 重构的五大基础模型与三层路由架构（端侧 20B AFM 3 + 自研私有云 PCC + Google 1.2T Gemini 合作），支撑 FY26 $45.8B (+32%) 研发投入下的全系统跨应用代理能力。',
+      pricing: '“基础 AI 免费内嵌 + 硬件换机变现”：不向终端用户单独收取 AI 月费，而是以端侧算力与统一内存门槛拉动 iPhone 18/MacBook M5 换机周期，同时通过约 $1B/年外部模型合作控制重资产 CapEx。',
+      customers: '全球 22 亿+ 活跃设备上的日常消费者、重视数据不出本地的隐私敏感用户，以及需要跨应用自动执行日程/邮件/文档任务的高效办公人群。',
+      peers: '<strong>vs OpenAI / Google Gemini / Anthropic：</strong>前沿云端大模型在通用深度推理与多模态上限更强，但苹果拥有操作系统级上下文入口与隐私架构优势；<strong>vs 微软 Copilot：</strong>微软主打 B 端付费席位订阅，苹果则通过“免费 AI + 硬件升级 + 服务留存”闭环变现。'
+    },
+    en: {
+      title: 'Apple Intelligence & Siri AI — Pricing Strategy & Peer Comparison',
+      what: 'Re-architected at WWDC 2026 around five foundation models and three-tier routing (on-device 20B AFM 3 + Private Cloud Compute + Google 1.2T Gemini partnership), backed by $45.8B (+32%) FY26 R&D.',
+      pricing: '“Free OS-Bundled AI + Hardware Upgrade Monetization”: Rather than charging a separate AI subscription, Apple uses local compute/RAM requirements to accelerate hardware upgrades while capping CapEx via external model licensing.',
+      customers: 'Everyday users across 2.2B+ active devices, privacy-conscious consumers wanting on-device processing, and productivity users automating cross-app tasks.',
+      peers: '<strong>vs OpenAI / Google Gemini / Anthropic:</strong> Frontier cloud labs lead raw reasoning scale, while Apple controls OS-level context and hardware-enforced privacy; <strong>vs Microsoft Copilot:</strong> Microsoft monetizes via enterprise seat fees, whereas Apple monetizes through device upgrades and ecosystem retention.'
+    }
+  },
+  services: {
+    zh: {
+      title: 'Services 数据中心与开发者生态 — 定价策略与行业对比',
+      what: '涵盖 App Store、iCloud+、Apple Pay、Apple Music/TV+、广告与授权分成，Q4 营收 $31.57B（FY26 $123.3B），以约 76% 超高毛利率贡献集团近 44% 的总毛利。',
+      pricing: '“生态抽成 + 订阅捆绑（Apple One）+ 流量变现”：依托 22 亿+ 活跃设备低获客成本，按 15%–30% 抽取数字分发佣金，并以 iCloud+ 存储阶梯与 Apple One 家庭套餐持续拉升单用户 ARPU。',
+      customers: '全球 iOS/macOS 存量高频付费用户、数千万依赖 App Store 分发与支付工具的开发者，以及寻求高净值 iOS 流量入口的品牌广告主与搜索合作伙伴。',
+      peers: '<strong>vs Google Play / Google Cloud：</strong>谷歌在公有云与开放安卓装机量领先，但苹果单设备付费意愿与 76% 服务毛利率显著更高；<strong>vs Amazon Prime / Spotify / Netflix：</strong>垂直巨头在单一内容或电商履约占优，但苹果凭借软硬预装入口实现极低获客成本与极高净利率。'
+    },
+    en: {
+      title: 'Services, Cloud & Developer Ecosystem — Pricing Strategy & Peer Comparison',
+      what: 'Encompasses App Store, iCloud+, Apple Pay, Music/TV+, ads, and licensing—generating $31.57B in Q4 ($123.3B FY26) at ~76% gross margin, contributing ~44% of total gross profit.',
+      pricing: '“Platform Take-Rate + Apple One Bundling + Licensing”: Monetizes 2.2B+ active devices at near-zero CAC via 15%–30% App Store fees, tiered iCloud+ storage, and Apple One family bundles that steadily lift ARPU.',
+      customers: 'High-spending iOS/macOS subscribers, millions of global app developers relying on App Store distribution, and high-intent advertisers and search partners.',
+      peers: '<strong>vs Google Play / Google Cloud:</strong> Google leads in public cloud and Android reach, yet Apple achieves far higher spend per user and 76% Services margins; <strong>vs Amazon Prime / Spotify / Netflix:</strong> Vertical leaders dominate single categories, while Apple wins on zero-CAC pre-installed distribution.'
+    }
+  },
+  retail: {
+    zh: {
+      title: 'Apple Store 零售门店与空间体验 — 定价策略与行业对比',
+      what: '全球 530+ 家由 Foster + Partners 操刀的标志性旗舰店（含上海静安、新加坡滨海湾、迪拜等），融合直营销售、Genius Bar 售后与 Today at Apple 社区课程，助力大中华区 FY26 达 $82.4B (+28%)。',
+      pricing: '“官方统一定价 + 零折扣体验溢价”：门店几乎不打价格战，通过无收银台移动 POS、24 期免息分期、现场 Trade-In 以旧换新与企业直采服务维持全球零售业最高坪效。',
+      customers: '追求首发真机上手与沉浸式品牌体验的消费者、需要官方硬件维修与数据迁移的存量用户，以及参加免费摄影/编程/艺术工作坊的社区家庭与学生。',
+      peers: '<strong>vs 三星体验店 / 华为旗舰店：</strong>竞品近年来大幅升级核心商圈直营大店，但 Apple Store 在建筑地标辨识度、单店坪效与软硬一体服务标准化上仍为行业标杆；<strong>vs 京东 / Best Buy 第三方渠道：</strong>电商与大卖场胜在促销补贴与下沉触达，直营店则承担品牌心智锚定与高客单转化。'
+    },
+    en: {
+      title: 'Apple Store Retail & Architecture — Pricing Strategy & Peer Comparison',
+      what: '530+ global flagship stores designed with Foster + Partners (Shanghai Jing’an, Marina Bay Sands, Dubai), uniting direct sales, Genius Bar support, and Today at Apple—supporting $82.4B (+28%) FY26 Greater China revenue.',
+      pricing: '“Unified MSRP + Experience-Led Premium”: Avoids discounting, driving the industry’s highest sales per square foot via zero-cashier mobile POS, 0% installment plans, instant Trade-In, and SMB direct sales.',
+      customers: 'Launch-day and hands-on shoppers, existing owners seeking official Genius Bar support and setup, plus families and students attending free creative workshops.',
+      peers: '<strong>vs Samsung / Huawei Flagships:</strong> Rivals have expanded prime-location flagships, yet Apple Store remains the benchmark in architectural prestige, sales density, and service consistency; <strong>vs Amazon / Best Buy / JD:</strong> Third-party channels lead on discounts and reach, while Apple Stores anchor brand equity and high-ticket conversion.'
+    }
+  }
+};
+
+function renderBizAnalysisCard(prodId, lang) {
+  const entry = APPLE_BIZ_ANALYSIS[prodId];
+  if (!entry) return '';
+  const isEn = lang === 'en';
+  const d = isEn ? entry.en : entry.zh;
+  const labels = isEn
+    ? { what: 'What It Does', pricing: 'Pricing', customers: 'Customers', peers: 'Peers' }
+    : { what: '业务做什么', pricing: '定价策略', customers: '卖给哪些人', peers: '行业对比' };
+  return `<section class="td-biz-analysis-card" id="tdBizAnalysisCard" data-prod-id="${esc(prodId)}" data-i18n-managed="1">
+    <div class="td-ba-kicker">PRICING · CUSTOMERS · PEERS</div>
+    <h3 class="td-ba-title">${esc(d.title)}</h3>
+    <div class="td-ba-grid">
+      <div class="td-ba-k">${labels.what}</div>
+      <div class="td-ba-v">${d.what}</div>
+      <div class="td-ba-k">${labels.pricing}</div>
+      <div class="td-ba-v">${d.pricing}</div>
+      <div class="td-ba-k">${labels.customers}</div>
+      <div class="td-ba-v">${d.customers}</div>
+      <div class="td-ba-k">${labels.peers}</div>
+      <div class="td-ba-v">${d.peers}</div>
+    </div>
+  </section>`;
+}
+
+window.__syncBizAnalysisLang = function(lang) {
+  const card = document.getElementById('tdBizAnalysisCard');
+  if (!card) return;
+  const prodId = card.getAttribute('data-prod-id');
+  if (!prodId || !APPLE_BIZ_ANALYSIS[prodId]) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = renderBizAnalysisCard(prodId, lang);
+  if (tmp.firstElementChild) {
+    card.replaceWith(tmp.firstElementChild);
+  }
+};
+
 class AppleStackScene {
   constructor(stage, opts = {}) {
     this.stage = stage;
@@ -14427,6 +14731,7 @@ class AppleStackScene {
       </div>
 
       <div class="td-detail-right">
+        ${renderBizAnalysisCard(prod.id, window.__appleLang || 'zh')}
         <div class="td-eco-chart-card" id="tdEcoChartCard" data-prod-id="${prod.id}">
           <div class="td-eco-toolbar">
             <div class="td-eco-head">
@@ -19040,6 +19345,7 @@ document.addEventListener('keydown', (e) => {
         if (!p) return NodeFilter.FILTER_REJECT;
         const tag = p.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('[data-i18n-managed="1"]')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -19063,6 +19369,7 @@ document.addEventListener('keydown', (e) => {
       btn.title = lang === 'en' ? '切换为中文' : 'Switch to English';
     }
     walkAndApply(document.body, lang);
+    if (typeof window.__syncBizAnalysisLang === 'function') window.__syncBizAnalysisLang(lang);
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     translating = false;
   }

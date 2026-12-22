@@ -1,0 +1,3845 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BERKSHIRE ATLAS · 伯克希尔哈撒韦 (BRK.B) 复利堡垒与后巴菲特时代全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — BERKSHIRE EDITION
+   Obsidian Dark & Alabaster Light · Omaha Royal Gold + Treasury Emerald ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #090A0E;
+  --bg-elevated: #11131A;
+  --bg-card: rgba(20, 22, 30, 0.88);
+  --bg-card-solid: #141720;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 14, 20, 0.84);
+  --bg-canvas: #090A0E;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C9D1;
+  --fg-muted: #8E92A0;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(212, 175, 55, 0.50);
+
+  --accent: #D4AF37;
+  --accent-2: #10B981;
+  --accent-3: #60A5FA;
+  --accent-contrast: #0B0D12;
+  --accent-tint: rgba(212, 175, 55, 0.15);
+  --accent-tint-hover: rgba(212, 175, 55, 0.24);
+
+  --spotlight-color: rgba(212, 175, 55, 0.15);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #090A0E;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(180, 137, 23, 0.40);
+
+  --accent: #B48917;
+  --accent-2: #059669;
+  --accent-3: #2563EB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(180, 137, 23, 0.10);
+  --accent-tint-hover: rgba(180, 137, 23, 0.16);
+
+  --spotlight-color: rgba(180, 137, 23, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #997410 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(212, 175, 55, 0.45);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(212, 175, 55, 0.62);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(212, 175, 55, 0.18), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8F6B10 0%, #D4AF37 52%, #10B981 100%);
+  display: grid;
+  place-items: center;
+  color: #0B0D12;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(212, 175, 55, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(212, 175, 55, 0.50);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 240px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (BERKSHIRE COMPOUNDING FORTRESS CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #997410);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #997410);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(212, 175, 55, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #997410);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(212, 175, 55, 0.45);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 8px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile th, .profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+.profile th { background: var(--bg-subtle); color: var(--fg); font-weight: 700; font-size: 12px; }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 150px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 21h18"/>
+        <path d="M5 21V7l7-4 7 4v14"/>
+        <path d="M9 21v-6h6v6"/>
+        <path d="M9 10h.01"/><path d="M15 10h.01"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">BERKSHIRE ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · BRK.B 复利堡垒与 2026 后巴菲特时代全维图谱</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="业务板块筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找子公司、重仓股、GEICO、OxyChem 或 Abel" aria-label="搜索子公司、重仓股代码、业务板块或管理层">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的伯克希尔复利堡垒四层资本架构三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / COMPOUNDING FORTRESS</span>
+      <span id="configuration-label" class="pane-badge">$352B 现金 · $179B 浮存金</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">全景视角</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建伯克希尔“复利堡垒”四层资本架构与浮存金飞轮模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选复利堡垒层级或业务热点，查看保险浮存金、BNSF/BHE、重仓股与 2026 新掌舵层</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / CONGLOMERATE &amp; CAPITAL ALLOCATION NETWORK</div>
+      <h1 id="network-title">一座 $1.2T 复利堡垒，串联 $178.5B 浮存金、实体基建与 $335.5B 股票帝国</h1>
+      <p id="network-subtitle">保险零成本浮存金 × BNSF/BHE 实体底座 × OxyChem/Taylor Morrison 2026 并购 × 美日核心重仓 × Greg Abel 新时代</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="资本与业务关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>板块归属</label>
+      <label><input id="relation-edges" type="checkbox" checked>资本连接</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>BERKSHIRE ATLAS · INSPIRA UI / 深度档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED BERKSHIRE HATHAWAY (BRK.B) FY2025 & Q3 2026 DATA
+      (7 Groups, 14 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',             name:'伯克希尔本体与资本配置', color:'#D4AF37', topics:['brk_core','cash_buybacks'],                  anchor:[ 0.00, 0.72,  0.30], hotspotOffset:[  24,  122], view:'front'},
+  {id:'insurance',        name:'保险浮存金帝国',         color:'#10B981', topics:['insurance_underwriting','float_flywheel'],   anchor:[-0.85, 1.38,  0.32], hotspotOffset:[-118,   56], view:'front'},
+  {id:'rail_energy',      name:'BNSF 铁路与 BHE 能源',   color:'#38BDF8', topics:['bnsf_rail','bhe_energy'],                    anchor:[ 0.85, 1.82,  0.28], hotspotOffset:[ 118,   34], view:'front'},
+  {id:'msr_acquisitions', name:'工业零售与 2026 并购',   color:'#F59E0B', topics:['msr_industrial','deals_2026'],               anchor:[-0.68, 2.25, -0.35], hotspotOffset:[-115,  -28], view:'rear'},
+  {id:'us_equities',      name:'美股核心重仓组合',       color:'#A855F7', topics:['top5_equities','value_energy_fins'],         anchor:[ 0.58, 2.86,  0.26], hotspotOffset:[ 116,  -72], view:'front'},
+  {id:'japan_global',     name:'日本五大商社与全球布局', color:'#F43F5E', topics:['japan_sogo','tokio_marine_global'],          anchor:[-0.56, 3.05,  0.24], hotspotOffset:[-110, -108], view:'front'},
+  {id:'leadership',       name:'2026 后巴菲特管理层',    color:'#60A5FA', topics:['post_buffett_era','ops_finance_leaders'],    anchor:[ 0.00, 3.82,  0.15], hotspotOffset:[  38, -148], view:'front'}
+];
+
+const TOPICS = {
+  brk_core: {
+    id:'brk_core', group:'core', name:'BRK.B 复利架构与估值',
+    characteristic:'市值约 $1.2T（2026 年 12 月初）；FY2025 营业利润 $44.5B、总营收 ~$371.4B、经营现金流 $46.0B；9M 2026 营业利润 $37.03B（+8.0%）。1965–2025 年化复利 ~19.7%，累计回报 60,992 倍。',
+    labels:[
+      {text:'市值 ~$1.2T · P/B ~1.60x', point:[0.0, 0.95, 0.56]},
+      {text:'FY25 营业利润 $44.5B', point:[0.0, 0.45, 0.56]}
+    ]
+  },
+  cash_buybacks: {
+    id:'cash_buybacks', group:'core', name:'$352.3B 国债堡垒与重启回购',
+    characteristic:'2026 年 9 月底现金及美债达 $352.3B（10-Q 净口径；毛口径 $377.4B），在完成 ~$16.2B 并购后依然充沛。2026 年 3 月 4 日重启回购，9M 2026 累计回购 $14.4B（Q3 单季加速至 $9.6B）。',
+    labels:[
+      {text:'现金+美债 $352.3B', point:[0.52, 0.72, 0.58]},
+      {text:'9M26 回购 $14.4B', point:[-0.52, 0.72, 0.58]}
+    ]
+  },
+  insurance_underwriting: {
+    id:'insurance_underwriting', group:'insurance', name:'GEICO、再保与承保周期',
+    characteristic:'FY2025 财险综合成本率 87.1%（税后承保利润 ~$7.3B）；2026 Q3 行业费率趋缓，GEICO 综合成本率回升至 91.4%（同比 +7.1pct），集团单季税后承保利润 $1.35B（-42.9%）。',
+    labels:[
+      {text:'GEICO Q3 CR 91.4%', point:[-0.85, 1.55, 0.42]},
+      {text:'BHRG / BH Primary', point:[-0.85, 1.12, 0.42]}
+    ]
+  },
+  float_flywheel: {
+    id:'float_flywheel', group:'insurance', name:'$178.5B 零成本浮存金飞轮',
+    characteristic:'保险浮存金从 2015 年 $88B、2025 年底 $176B 增至 2026 年 9 月底 $178.5B（每股 A 类股浮存金 $125,802）。FY2025 保险投资收益 $12.51B，为全集团并购与重仓提供长期低成本弹药。',
+    labels:[
+      {text:'浮存金 $178.5B', point:[-0.45, 1.38, 0.52]}
+    ]
+  },
+  bnsf_rail: {
+    id:'bnsf_rail', group:'rail_energy', name:'BNSF 北美西部铁路动脉',
+    characteristic:'不可复制的北美西部货运铁路网：FY2025 税后盈利 ~$5.5B；2026 Q3 净利润跃升至 $1.73B（同比 +19.3%），运量 +3.9%、单车收入 +10.5%，营业比率改善至 63.9%。',
+    labels:[
+      {text:'BNSF Q3 $1.73B (+19.3%)', point:[0.85, 1.98, 0.44]}
+    ]
+  },
+  bhe_energy: {
+    id:'bhe_energy', group:'rail_energy', name:'BHE 电网、风电与野火诉讼',
+    characteristic:'涵盖 PacifiCorp、MidAmerican、NV Energy 与管道业务：FY2025 盈利 ~$4.0B，9M 2026 净利润 $3.62B（+10.0%）；AI 负荷拉动美区公用事业 Q3 盈利 +22.8%，同时需跟踪 PacifiCorp 约 $1.25B 野火诉讼判决。',
+    labels:[
+      {text:'BHE 9M26 $3.62B (+10%)', point:[0.85, 1.58, 0.44]}
+    ]
+  },
+  msr_industrial: {
+    id:'msr_industrial', group:'msr_acquisitions', name:'MSR 工业制造与消费零售集群',
+    characteristic:'伯克希尔最大实业利润池：FY2025 营收 $136.47B，Q3 2026 净利润 $4.04B（+11.8%）。Precision Castparts（航发与燃气轮机，税前 +29.6%）与 IMC（+29.8%）领跑工业端。',
+    labels:[
+      {text:'MSR Q3 $4.04B (+11.8%)', point:[-0.68, 2.38, -0.35]}
+    ]
+  },
+  deals_2026: {
+    id:'deals_2026', group:'msr_acquisitions', name:'Greg Abel 首年 $16.2B 实业并购',
+    characteristic:'2026 年 1 月 2 日以 ~$9.4B 收购西方石油旗下化工资产 OxyChem；7 月 24 日以 ~$6.8B 现金（企业价值 ~$8.5B）收购美国住宅建商 Taylor Morrison，展现阿贝尔实业并购风格。',
+    labels:[
+      {text:'OxyChem (~$9.4B)', point:[-0.82, 2.05, -0.32]},
+      {text:'Taylor Morrison (~$6.8B)', point:[-0.25, 2.05, -0.32]}
+    ]
+  },
+  top5_equities: {
+    id:'top5_equities', group:'us_equities', name:'$335.5B 股票组合与前五大重仓',
+    characteristic:'截至 2026 年 9 月底权益证券公允价值 $335.5B（成本 $108.5B，浮盈 $227.1B）。13F 前五大发行人合计占比 71.5%：苹果 24.9%、美国运通 15.2%、可口可乐 11.3%、Alphabet 11.9%（新晋前五）、美银 8.2%。',
+    labels:[
+      {text:'AAPL 24.9% · AXP 15.2%', point:[0.58, 3.05, 0.40]},
+      {text:'GOOGL/G 11.9% 晋级前五', point:[0.58, 2.65, 0.40]}
+    ]
+  },
+  value_energy_fins: {
+    id:'value_energy_fins', group:'us_equities', name:'能源、金融与 2026 Q3 调仓',
+    characteristic:'能源双核雪佛龙（5.7%）与西方石油（4.8%），金融基石穆迪（3.7%）与安达保险（3.7%）。2026 Q3 13F 增持 Lennar（+$1.1B，+98.6%）、达美航空并新建仓 Bending Spoons（$689M），小幅减持美银（-5.7%）。',
+    labels:[
+      {text:'CVX 5.7% · OXY 4.8%', point:[0.85, 2.85, 0.25]}
+    ]
+  },
+  japan_sogo: {
+    id:'japan_sogo', group:'japan_global', name:'日本五大综合商社持股全线破 10%',
+    characteristic:'2026 年 5 月增持丸红至 10.10%、住友商事至 10.05%，连同已超 10% 的三菱商事、三井物产与伊藤忠，五大商社持股全部突破 10% 大关，Greg Abel 明确表态“超长期持有”。',
+    labels:[
+      {text:'五大商社持股全部 >10%', point:[-0.56, 3.18, 0.35]}
+    ]
+  },
+  tokio_marine_global: {
+    id:'tokio_marine_global', group:'japan_global', name:'东京海上战略入股与再保协同',
+    characteristic:'2026 年 3 月宣布向日本东京海上控股（Tokio Marine）投资约 $1.8B，并落地成数再保险合作（截至 Q3 已承保约 $700M 保费），将日本布局从商社延伸至保险主业。',
+    labels:[
+      {text:'Tokio Marine ~$1.8B', point:[-0.56, 2.80, 0.35]}
+    ]
+  },
+  post_buffett_era: {
+    id:'post_buffett_era', group:'leadership', name:'后巴菲特时代的平稳交接',
+    characteristic:'Greg Abel 于 2026 年 1 月 1 日接任 CEO；Howard Buffett 于 9 月 18 日出任董事长；传奇创始人 Warren Buffett 于 2026 年 12 月 1 日安详辞世（享年 96 岁），其剩余 ~12.9% 股权（~$157.5B）将在 2034 年底前捐予四大家族基金会。',
+    labels:[
+      {text:'CEO Greg Abel · 董事长 Howard', point:[0.0, 3.92, 0.28]}
+    ]
+  },
+  ops_finance_leaders: {
+    id:'ops_finance_leaders', group:'leadership', name:'2026 新一代核心高管矩阵',
+    characteristic:'Ajit Jain 续任保险业务副董事长；前 BHE 财务掌门 Charles Chang 于 2026 年 6 月接任 CFO；Nancy Pierce 升任 GEICO CEO（接棒赴摩根大通的 Todd Combs）；Adam Johnson 统管消费零售；Michael O’Sullivan 出任首位总法律顾问。',
+    labels:[
+      {text:'Ajit Jain · Charles Chang CFO', point:[0.0, 3.55, 0.28]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (2)
+  {id:'berkshire_core', abbr:'BRK.B', hq:'美国·奥马哈', capabilityLabels:['市值 ~$1.2T','FY25 营业利润 $44.5B','9M26 $37.03B (+8%)'], products:['保险浮存金 + 铁路能源 + 工业零售 + 股票组合','NYSE: BRK.A / BRK.B 双层股权架构','去中心化自治文化与长期复利资本配置'], name:'Berkshire Hathaway 本体', groupId:'core', topics:['brk_core','cash_buybacks'], listed:true, exchange:'NYSE', ticker:'BRK.B / BRK.A', country:'美国',
+   one:'市值 ~$1.2T 的全球超级复利堡垒，1965–2025 年化复利 ~19.7%，2026 正式迈入 Greg Abel 时代',
+   route:'以保险承保与 $178.5B 零成本浮存金为资本底座，持续将自由现金流配置于 BNSF/BHE 实体基建、全资工业子公司、美日核心蓝筹股及机会型回购，不派息而专注每股内在价值复利。',
+   metric:'FY2025 总营收 ~$371.4B、营业利润 $44.5B、净利润 $66.97B、经营现金流 $46.0B；Q3 2026 营收 $105.6B（+11.2%）、营业利润 $12.71B；2026 年 11 月股价 ~$573.50（约 1.60× 每股账面价值 $357.73）。'},
+  {id:'cash_fortress', abbr:'CASH', hq:'美国·奥马哈', capabilityLabels:['现金+美债 $352.3B','9M26 回购 $14.4B','安全底线 $30B'], products:['短期美国国债 (U.S. Treasury Bills) 流动性金库','2026 年重启的动态股票回购引擎','极端危机期“最后贷款人”期权价值'], name:'$352.3B 国债堡垒与回购引擎', groupId:'core', topics:['cash_buybacks','brk_core'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'坐拥 $352.3B 现金及短期美债（毛口径 $377.4B），2026 年重启回购并完成 $16.2B 实业并购',
+   route:'在完成 OxyChem 与 Taylor Morrison 合计 ~$16.2B 并购以及 9M 2026 合计 $14.4B 回购后，现金占总资产比例仍高达 ~28.9%，既赚取无风险国债票息，又保留随时鲸吞大型优质资产的干火药。',
+   metric:'2026 年 3 月 4 日重启回购：Q1 $0.3B、Q2 $4.5B、Q3 加速至 $9.6B（Q4 初续购 ~$2B），A 类等效股本年内缩减 1.3% 至 1,418,900 股；承诺现金不低于 $30B 安全线。'},
+
+  // 2. Insurance Empire (4)
+  {id:'geico', abbr:'GEICO', hq:'美国·马里兰州', capabilityLabels:['Q3 2026 CR 91.4%','Q3 承保 $982M','新 CEO Nancy Pierce'], products:['美国个人汽车保险直销巨头','精准风险定价与远程信息处理 (Telematics)','低成本直客承保体系'], name:'GEICO 政府雇员保险', groupId:'insurance', topics:['insurance_underwriting','float_flywheel'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'伯克希尔消费级车险王牌，2026 年由 40 年老将 Nancy Pierce 接任 CEO，承保利润步入常态化',
+   route:'历经 2023–2025 年费率重估与核保技术升级后盈利大幅修复；2026 年随行业竞争回暖、单均保费微降及赔付频次上升，Q3 综合成本率从 84.3% 升至 91.4%，但仍显著优于行业常态区间。',
+   metric:'Q3 2026 税前承保利润 $982M（同比 -44.6%），赔付率 76.6%、费用率 14.8%、综合成本率 91.4%；Todd Combs 离任赴摩根大通后由原 COO Nancy Pierce 平稳接棒。'},
+  {id:'bhrg', abbr:'BHRG', hq:'美国·康涅狄格', capabilityLabels:['全球巨灾/特种再保','Q3 承保 $582M','东京海上 $700M 合作'], products:['全球巨灾超赔与特种再保险','追溯性再保险 (Retroactive Reinsurance)','General Re 通用再保全球网络'], name:'BHRG & General Re 再保险集团', groupId:'insurance', topics:['insurance_underwriting','float_flywheel'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'全球资本实力最雄厚的再保险霸主，依托超强资产负债表承接全球超级风险并携手东京海上',
+   route:'在 Ajit Jain 长期督导下严守承保纪律：费率不足时果断收缩保费规模，费率高企时大举承保；2026 年与东京海上落地成数再保协议，进一步扩充优质国际浮存金来源。',
+   metric:'Q3 2026 税前承保利润 $582M（同比 -34.2%），财险签单保费增长 +7.0%（受益于东京海上协议已贡献约 $700M 保费）；2026 前三季度未遭遇重大巨灾冲击。'},
+  {id:'bh_primary', abbr:'BHPG', hq:'美国·奥马哈', capabilityLabels:['商业财险/Specialty','Alleghany 协同','Q3 承保 $119M'], products:['BH Specialty Insurance (BHSI) 商业特险','National Indemnity / GUARD / MedPro','Alleghany (TransRe / RSUI) 保险矩阵'], name:'BH Primary 商业主险集群', groupId:'insurance', topics:['insurance_underwriting'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'由 BHSI、National Indemnity 与 Alleghany 构成的商业特种主险矩阵，严守宁缺毋滥定价纪律',
+   route:'覆盖商业财产、医疗责任、工伤及高净值特种险种；2026 年面对商业险市场新资本涌入与费率趋缓，主动收缩低利润保单，优先守住长期承保质量。',
+   metric:'Q3 2026 税前承保利润 $119M（同比 -76.5%），签单保费同比下降 -7.9%，体现“只做有利可图生意”的典型伯克希尔承保文化。'},
+  {id:'float_engine', abbr:'FLOAT', hq:'美国·奥马哈', capabilityLabels:['浮存金 $178.5B','FY25 投资收益 $12.5B','近三年负成本资金'], products:['先收保费、后付理赔的 $178.5B 永续资金池','FY2025 财险综合成本率 87.1%','保险子公司年均向母公司上缴 $29B 股息'], name:'$178.5B 保险浮存金飞轮', groupId:'insurance', topics:['float_flywheel','insurance_underwriting'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'伯克希尔商业模式的“秘密武器”：规模高达 $178.5B 且连续三年实现负资金成本的永续弹药库',
+   route:'保险客户预先缴纳保费形成庞大浮存金，只要综合成本率低于 100%，这笔资金不仅“免费”还倒赚承保利润，随后由总部配置至高收益美债、蓝筹股与实体收购。',
+   metric:'浮存金十年翻倍（2015 年 $88B → 2025 年 $176B → 2026.09 $178.5B，每股 A 股 $125,802）；FY2025 保险投资收益 $12.51B，2025 年保险板块向母公司分红 $29B。'},
+
+  // 3. BNSF & BHE (2)
+  {id:'bnsf', abbr:'BNSF', hq:'美国·得克萨斯', capabilityLabels:['FY25 盈利 ~$5.5B','Q3 2026 $1.73B (+19.3%)','营业比率 63.9%'], products:['覆盖北美西部 32,500 英里核心货运铁路网','消费品联运、煤炭、农产品与工业品货运','高壁垒百年不可复制实体基础设施'], name:'BNSF Railway 北美铁路', groupId:'rail_energy', topics:['bnsf_rail'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'“车轮上的美国经济”，2026 Q3 净利润劲增 +19.3% 至 $1.73B，成为非保险增长头号引擎',
+   route:'与联合太平洋构成美国西部货运铁路双寡头，任何竞争对手都无法重新征地建网；2026 年在人工成本受控背景下，凭借货运量回升与定价/燃油附加费提振，利润率持续修复。',
+   metric:'FY2025 税后盈利 ~$5.5B；Q3 2026 净利润 $1.73B（+19.3%），运量 +3.9%、单车收入 +10.5%，营业比率 63.9%（对比 Union Pacific 59.1%、CSX 60.9%）。'},
+  {id:'bhe', abbr:'BHE', hq:'美国·爱荷华', capabilityLabels:['FY25 盈利 ~$4.0B','9M26 $3.62B (+10%)','AI 负荷拉动用电 +5.5%'], products:['MidAmerican / NV Energy / PacifiCorp 公用电网','风电与新能源发电（享税收抵免 PTC）','BHE GT&S 天然气管道与英国 Northern Powergrid'], name:'BHE 伯克希尔能源', groupId:'rail_energy', topics:['bhe_energy'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'北美能源与电网巨头，9M 2026 净利润 $3.62B（+10%），受益 AI 数据中心负荷增长但面临野火诉讼',
+   route:'Greg Abel 的发家大本营，掌控西部电网、天然气管道与大规模风电资产（享显著负有效税率 PTC 抵免）；2026 年美区公用事业与管道盈利均录得超 20% 增长，但 PacifiCorp 野火赔偿仍为估值压制项。',
+   metric:'Q3 2026 净利润 $1.61B（+8.3%）、9M 2026 $3.62B（+10.0%），美区零售电量 9M +5.5%；截至 2026.09 债务 $61.5B，PacifiCorp James 集体诉讼累计净裁决约 $1.25B。'},
+
+  // 4. MSR & 2026 Acquisitions (4)
+  {id:'pcc_imc', abbr:'PCC', hq:'美国·俄勒冈', capabilityLabels:['PCC Q3 税前 +29.6%','IMC Q3 税前 +29.8%','航空航天+燃气轮机'], products:['Precision Castparts 航发涡轮叶片与结构件','AI 数据中心燃气轮机高温精密铸件','IMC (ISCAR) 全球高端金属切削刀具'], name:'Precision Castparts & IMC', groupId:'msr_acquisitions', topics:['msr_industrial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'伯克希尔高端精密制造双璧，2026 Q3 乘航空复苏与燃气轮机发电潮录得近 30% 利润猛增',
+   route:'PCC 是全球波音/空客航发及电力燃气轮机核心精密铸件供应商，直接受益全球航空交付回暖与 AI 数据中心燃气轮机缺电潮；IMC 凭定价权驱动盈利大增（提示 2027 原材料成本压力）。',
+   metric:'Q3 2026 PCC 税前利润同比飙升 +29.6%，IMC 税前利润同比大增 +29.8%，成为拉动 MSR 板块业绩超预期的核心工业引擎。'},
+  {id:'oxychem', abbr:'OXYC', hq:'美国·得克萨斯', capabilityLabels:['2026.01.02 交割','收购价 ~$9.4B','Q3 营收 $1.3B'], products:['氯碱化工 (Chlor-Alkali) 与烧碱核心产能','PVC 乙烯基塑料与水处理化学品','从西方石油剥离的全资化工资产'], name:'OxyChem (2026 新并购)', groupId:'msr_acquisitions', topics:['deals_2026','msr_industrial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Greg Abel 上任次日（2026.01.02）落地的 ~$9.4B 化工大并购，强化伯克希尔实体化工版图',
+   route:'从重仓股西方石油（OXY）手中全资收购其高壁垒基础化工业务 OxyChem，既助西方石油降杠杆，又为伯克希尔增添与 Lubrizol 互补的长期现金流化工平台。',
+   metric:'2026 年 1 月 2 日完成交割（作价 ~$9.4B）；Q3 2026 贡献营收 $1.3B、税前利润 $71M（受收购会计额外折旧压制，YTD 年化账面回报约 2.7%，静待周期回暖与折旧消化）。'},
+  {id:'taylor_morrison', abbr:'TMHC', hq:'美国·亚利桑那', capabilityLabels:['2026.07.24 交割','现金 ~$6.8B / EV ~$8.5B','协同 Clayton Homes'], products:['美国全国性住宅开发与社区建设','首置、改善及活跃长者住宅产品线','与 Clayton Homes / Shaw / Johns Manville 协同'], name:'Taylor Morrison Home (2026 并购)', groupId:'msr_acquisitions', topics:['deals_2026','msr_industrial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Greg Abel 任内首笔自主主导的大型并购，2026 年 7 月斥资 ~$6.8B 现金鲸吞美国头部住宅建商',
+   route:'精准卡位美国长期住房供给缺口，与伯克希尔旗下 Clayton Homes（预制装配式住宅）、Shaw 地毯、Benjamin Moore 涂料及 13F 重仓的 Lennar 形成强大地产产业链共振。',
+   metric:'2026 年 7 月 24 日完成交割（现金对价 ~$6.8B，总企业价值 ~$8.5B），推动 Q3 2026 建材板块营收同比大增 +19.3%。'},
+  {id:'pilot_marmon', abbr:'MSR', hq:'美国·多州', capabilityLabels:['FY25 MSR $136.5B','Q3 MSR 净利 $4.04B','Adam Johnson 统管'], products:['Pilot Travel Centers 北美最大卡车服务站网络','Marmon 工业控股 / Lubrizol / McLane 供应链','NetJets 公务机 / See’s Candies / Brooks / Dairy Queen'], name:'Pilot / Marmon / NetJets 集群', groupId:'msr_acquisitions', topics:['msr_industrial'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'涵盖数十家行业隐形冠军的实体商业帝国，FY2025 营收 $136.47B、Q3 2026 净利润 $4.04B（+11.8%）',
+   route:'从北美公路燃油补给站 Pilot、全球公务机霸主 NetJets 到消费品牌喜诗糖果与 Brooks 跑鞋，2026 年由 NetJets CEO Adam Johnson 升任消费、服务与零售板块总裁统筹管理。',
+   metric:'FY2025 MSR 板块营收 $136.47B（+4.4%）；Q3 2026 板块净利润 $4.04B（同比 +11.8%），展现出穿越宏观周期的强韧实体现金流。'},
+
+  // 5. US Public Equity Portfolio (7)
+  {id:'apple', abbr:'AAPL', hq:'美国·加州', capabilityLabels:['第一大重仓 24.9%','13F 核心基石','超高消费生态粘性'], products:['iPhone / Mac / iPad 全球生态硬件','高毛利 Services 服务与 Apple Intelligence'], name:'Apple 苹果公司', groupId:'us_equities', topics:['top5_equities'], listed:true, exchange:'NASDAQ', ticker:'AAPL', country:'美国',
+   one:'伯克希尔 13F 稳居第一的头号重仓股，截至 2026 Q3 占 $304.2B 13F 组合比重达 24.9%',
+   route:'尽管 2024–2025 年曾基于估值与税务考量减仓锁利，苹果仍以近四分之一的 13F 权重稳坐头把交椅，代表巴菲特晚年最成功的“消费品科技护城河”投资杰作。',
+   metric:'2026 Q3 13F 占比 24.9%（约 $75.7B），持续为伯克希尔贡献巨额账面浮盈与稳定的回购每股盈利增长。'},
+  {id:'amex', abbr:'AXP', hq:'美国·纽约', capabilityLabels:['第二大重仓 15.2%','持股逾 30 年','“永不卖出”核心'], products:['高端商旅与消费信用卡闭环支付网络','全球高净值会员年费与商户折扣生态'], name:'American Express 美国运通', groupId:'us_equities', topics:['top5_equities'], listed:true, exchange:'NYSE', ticker:'AXP', country:'美国',
+   one:'伯克希尔持有逾三十年的“永不卖出”传家宝，2026 Q3 以 15.2% 权重稳居第二大重仓',
+   route:'依托不可复制的高端品牌心智与闭环支付网络，通过自身持续回购让伯克希尔在不投入一分新资金的情况下持股比例自然攀升，股息回报远超原始成本。',
+   metric:'2026 Q3 13F 占比 15.2%（约 $46.2B），与可口可乐并列为伯克希尔最经典的长期复利印钞机。'},
+  {id:'coca_cola', abbr:'KO', hq:'美国·亚特兰大', capabilityLabels:['第三大重仓 11.3%','持股 38 年','全球消费品牌壁垒'], products:['Coca-Cola / Sprite / Minute Maid 全球饮料矩阵','轻资产浓缩液特许装瓶分销网络'], name:'Coca-Cola 可口可乐', groupId:'us_equities', topics:['top5_equities'], listed:true, exchange:'NYSE', ticker:'KO', country:'美国',
+   one:'1988 年建仓至今的全球消费品护城河教科书，2026 Q3 占 13F 组合 11.3% 居第三位',
+   route:'凭借全球分销霸权与抗通胀定价能力，每年向伯克希尔稳定输送巨额现金股息，且连续六十余年提高股息，构成股票组合最坚固的防御压舱石。',
+   metric:'2026 Q3 13F 占比 11.3%（约 $34.4B），13F 前五大发行人合计占整个美股组合高达 71.5%（$217.6B）。'},
+  {id:'alphabet', abbr:'GOOGL', hq:'美国·加州', capabilityLabels:['新晋前五大 11.9%','GOOGL 8.9% + GOOG 3.0%','Q3 持股零减持'], products:['Google Search / YouTube / Android 全球数字垄断','Google Cloud AI 算力与 Gemini 大模型'], name:'Alphabet 谷歌母公司', groupId:'us_equities', topics:['top5_equities'], listed:true, exchange:'NASDAQ', ticker:'GOOGL / GOOG', country:'美国',
+   one:'2026 年重磅晋级伯克希尔前五大重仓（取代雪佛龙），A/C 类股合计占 13F 比重高达 11.9%',
+   route:'在 2026 年上半年大举建仓后，Q3 13F 显示伯克希尔一股未卖（7,879 万股 GOOGL + 2,719 万股 GOOG），标志阿贝尔时代对高护城河、合理估值 AI 现金流巨头的果断拥抱。',
+   metric:'2026 Q3 13F 持有 GOOGL 8.9% + GOOG 3.0% = 11.9%（约 $36.2B），成为继苹果之后伯克希尔第二大科技巨头核心押注。'},
+  {id:'bofa', abbr:'BAC', hq:'美国·北卡', capabilityLabels:['第五大重仓 8.2%','Q3 减持 -5.7%','剩 4.56 亿股'], products:['美国零售存款与商业银行巨头','美林财富管理与全球投资银行'], name:'Bank of America 美国银行', groupId:'us_equities', topics:['top5_equities'], listed:true, exchange:'NYSE', ticker:'BAC', country:'美国',
+   one:'伯克希尔美股银行业压舱石，2026 Q3 续小幅减持 -5.7% 后仍占 13F 组合 8.2%',
+   route:'源自 2011 年危机期优先股+认股权证经典抄底交易；2024–2026 年伯克希尔持续有序兑现部分浮盈以优化银行敞口与税务结构，同时保留第五大核心仓位。',
+   metric:'2026 Q3 减持约 $1.5B（-5.7%），期末仍持有 455,860,908 股，占 13F 组合 8.2%（约 $24.9B）。'},
+  {id:'chevron_oxy', abbr:'CVX/OXY', hq:'美国·得克萨斯', capabilityLabels:['CVX 5.7% · OXY 4.8%','能源抗通胀双核','买断 OXY 旗下化工'], products:['Chevron 全球一体化油气与高股息分红','Occidental 二叠纪盆地油气 + 碳捕集 + 8% 优先股'], name:'Chevron & Occidental 能源双核', groupId:'us_equities', topics:['value_energy_fins'], listed:true, exchange:'NYSE', ticker:'CVX / OXY', country:'美国',
+   one:'伯克希尔北美能源安全与抗通胀双引擎，2026 Q3 合计占 13F 比重 10.5% 并买断 OXY 化工资产',
+   route:'雪佛龙提供高股息与全球油气现金流；西方石油则通过普通股 + 高息优先股 + 2026 年初 ~$9.4B 收购其 OxyChem 形成深度资本绑定（2025 年曾对 OXY/KHC 计提账面减值）。',
+   metric:'2026 Q3 13F 中雪佛龙占 5.7%（第 6 大）、西方石油占 4.8%（第 7 大），合计公允价值超 $31.9B。'},
+  {id:'chubb_moodys', abbr:'CB/MCO', hq:'瑞士 / 美国', capabilityLabels:['MCO 3.7% · CB 3.7%','Q3 加仓 LEN +98.6%','新买 BSP $689M'], products:['Moody’s 信用评级双寡头 / Chubb 全球顶级财险','Lennar (LEN) 住宅建商 · Delta Air Lines (DAL)','Bending Spoons (BSP) 2026 Q3 新建仓软件'], name:'Moody’s / Chubb & Q3 新调仓', groupId:'us_equities', topics:['value_energy_fins'], listed:true, exchange:'NYSE', ticker:'MCO / CB / LEN', country:'美国',
+   one:'高护城河金融基石（穆迪、安达）叠加 2026 Q3 精准加仓 Lennar（+$1.1B）与新进 Bending Spoons',
+   route:'穆迪（3.7%）与安达保险（3.7%）提供长期稳健复利；Q3 2026 13F 同步加仓 Lennar 近翻倍（呼应 Taylor Morrison 收购）、增持达美航空并破例新建仓欧洲软件公司 Bending Spoons（$689M）。',
+   metric:'Q3 2026 13F 合计 30 只持股总值 $304.2B（+1.7%），单季净卖出 $0.4B（买 $2.4B / 卖 $2.8B），调仓精准聚焦地产与高壁垒现金流。'},
+
+  // 6. Japan Trading Houses & Global (3)
+  {id:'mitsubishi_mitsui', abbr:'JP-2', hq:'日本·东京', capabilityLabels:['持股均已 >10%','日元低息债套利','资源+商贸巨头'], products:['三菱商事 (8058.T) 全球综合商贸与能源金属','三井物产 (8031.T) LNG/铁矿/基建与医疗消费'], name:'三菱商事 & 三井物产', groupId:'japan_global', topics:['japan_sogo'], listed:true, exchange:'TSE', ticker:'8058.T / 8031.T', country:'日本',
+   one:'日本五大商社双龙头，伯克希尔持股比例均已突破 10% 并作为超长期战略核心持有',
+   route:'伯克希尔发行超低利率日元债融资买入高股息、低估值、类似“迷你伯克希尔”的日本综合商社，享受股息覆盖利息的完美利差与日经牛市双击红利。',
+   metric:'2026 年初持股即已突破 10% 上限（获商社放宽持股上限许可），Greg Abel 于 2026 股东大会重申将“持有数十年并寻求联合并购”。'},
+  {id:'itochu_marubeni_sumitomo', abbr:'JP-3', hq:'日本·东京', capabilityLabels:['丸红 10.10% · 住友 10.05%','伊藤忠 >10%','全线破 10% 大关'], products:['伊藤忠商事 (8001.T) 非资源消费与全家便利','丸红 (8002.T) 粮农电力 · 住友商事 (8053.T) 传媒基建'], name:'伊藤忠 / 丸红 / 住友商事', groupId:'japan_global', topics:['japan_sogo'], listed:true, exchange:'TSE', ticker:'8001.T / 8002.T / 8053.T', country:'日本',
+   one:'2026 年 5 月齐步跨越 10% 持股里程碑，完善伯克希尔日本五大商社全线超 10% 版图',
+   route:'2026 年 5 月监管文件披露伯克希尔将丸红持股从 9.32% 增至 10.10%、住友商事从 9.30% 增至 10.05%，连同已超 10% 的伊藤忠，五家商社全部突破双位数持股。',
+   metric:'2026 年 5 月 6–7 日最新披露：丸红 10.10%、住友商事 10.05%、伊藤忠 >10%，五大商社成为伯克希尔美国本土之外最成功的价值投资战役。'},
+  {id:'tokio_marine', abbr:'TMHD', hq:'日本·东京', capabilityLabels:['2026.03 投资 ~$1.8B','再保合作 ~$700M','拓展亚洲保险版图'], products:['日本第一大财险与全球特种保险集团','与 BHRG 落地的成数再保险 (Quota Share) 协议'], name:'Tokio Marine 东京海上', groupId:'japan_global', topics:['tokio_marine_global'], listed:true, exchange:'TSE', ticker:'8766.T', country:'日本',
+   one:'2026 年日本新战略棋子：斥资 ~$1.8B 入股东京海上，并同步落地 ~$700M 再保险业务协同',
+   route:'将伯克希尔在日本的投资从综合商社延伸至自身最擅长的财险/再保主业，既获取优质保险股权收益，又直接为 BHRG 带来高质量国际签单保费。',
+   metric:'2026 年 3 月宣布约 $1.8B 投资计划；截至 Q3 2026，双方成数再保险合作已累计承保约 $700M 保费，助推 BHRG 财险保费增长 +7.0%。'},
+
+  // 7. 2026 Post-Buffett Leadership & Governance (6)
+  {id:'greg_abel', abbr:'CEO', hq:'美国·奥马哈', capabilityLabels:['2026.01.01 任 CEO','自购 $15.3M BRK.A','首年并购 $16.2B'], products:['执掌全集团资本配置与实业运营','主导 OxyChem / Taylor Morrison 并购与 $14.4B 回购'], name:'Greg Abel (格雷格·阿贝尔)', groupId:'leadership', topics:['post_buffett_era'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'伯克希尔新任 CEO（2026.01.01 履新），首年果断重启 $14.4B 回购并落地 $16.2B 实业并购',
+   route:'出身 BHE 能源掌门，深谙基础设施与实业资本配置；2026 年 3 月 4 日在重启公司回购当天个人斥资 ~$15.3M 买入 21 股 A 类股，以真金白银与股东利益深度绑定。',
+   metric:'首封致股东信明确聚焦“易懂、高壁垒、强管理层”目标；9M 2026 带领非保险业务营业利润劲增 +17.9%，稳健接棒后巴菲特时代。'},
+  {id:'warren_buffett', abbr:'FOUNDER', hq:'美国·奥马哈', capabilityLabels:['1930–2026 (享年 96)','60 年复利 60,992 倍','99%+ 股权归慈善'], products:['1965–2025 缔造 $1.2T 复利帝国与价值投资圣经','2026.09 转任名誉董事长 · 2026.12.01 安详辞世'], name:'Warren E. Buffett (沃伦·巴菲特)', groupId:'leadership', topics:['post_buffett_era'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'奥马哈先知与伯克希尔精神图腾（1930–2026），生前已完成全套 CEO 与董事长平稳交接',
+   route:'1965 年接手濒危纺织厂并将其打造成 $1.2T 商业帝国；2025 年底卸任 CEO、2026 年 9 月卸任董事长，于 2026 年 12 月 1 日安详辞世，留下制度化的自治文化与投资哲学。',
+   metric:'辞世时仍持有 182,140 股 A 股及 1,162 股 B 股（约 12.9% 股权，价值 ~$157.5B–$160B），遗嘱交由三名子女在 2034 年底前全数捐予四大家族基金会。'},
+  {id:'howard_buffett', abbr:'CHAIR', hq:'美国·伊利诺伊', capabilityLabels:['2026.09.18 任董事长','伯克希尔文化守护者','遗嘱执行人之一'], products:['非执行董事会主席职责','守护去中心化自治文化与股东长期利益'], name:'Howard G. Buffett (霍华德·巴菲特)', groupId:'leadership', topics:['post_buffett_era'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 9 月 18 日出任伯克希尔董事会主席，担任公司自治文化与长期价值观的终极守护者',
+   route:'沃伦·巴菲特长子，早在多年以前即被指定为非执行董事长接班人，不干预日常经营而专注董事会治理与文化传承，确保伯克希尔不被华尔街短期主义拆解。',
+   metric:'2026 年 9 月履新董事长，12 月 1 日代表董事会宣布父亲辞世并重申“公司已交托最优秀团队手中”，同步担任家族慈善信托核心执行人。'},
+  {id:'ajit_jain', abbr:'INS-VC', hq:'美国·康涅狄格', capabilityLabels:['保险业务副董事长','全球再保定价泰斗','守卫 $178.5B 浮存金'], products:['统领 GEICO、BHRG、General Re 与 BH Primary','全球巨灾定价与承保纪律终极把关人'], name:'Ajit Jain (阿吉特·贾恩)', groupId:'leadership', topics:['ops_finance_leaders'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'伯克希尔保险帝国定海神针，续任保险业务副董事长并把关 $178.5B 浮存金质量',
+   route:'1986 年加盟伯克希尔，被巴菲特誉为“再保险界无可替代的天才”；2026 年继续统领全球保险与再保险条线，并力挺原 COO Nancy Pierce 升任 GEICO CEO。',
+   metric:'2025 年带领财险板块创下 87.1% 优异综合成本率并向母公司输送 $29B 股息；2026 年 9 月其名下基金例行减持约 $20M B 类股。'},
+  {id:'charles_chang', abbr:'CFO', hq:'美国·奥马哈', capabilityLabels:['2026.06.01 任 CFO','前 BHE 财务掌门','增持至 10 股 BRK.A'], products:['全集团财报审计、流动性与国债资产管理','接棒 34 年功勋 CFO Marc Hamburg'], name:'Charles (Chuck) Chang', groupId:'leadership', topics:['ops_finance_leaders'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 6 月履新的伯克希尔新任 CFO，前 PwC 合伙人及 BHE 财务总监，自购增持至 10 股 A 股',
+   route:'从 Greg Abel 曾执掌的 BHE 体系晋升总部 CFO，接替服务近 40 年的元老 Marc Hamburg；上任后于 2026 年 8 月与 11 月两次斥资自购 A 类股，彰显对内在价值的坚定信心。',
+   metric:'年薪 $8M；2026 年 6 月上任时持股 6 股 BRK.A，8 月与 11 月再各购 2 股（11 月均价 $888,870/股），累计持有 10 股 BRK.A。'},
+  {id:'nancy_adam_michael', abbr:'OPS', hq:'美国·多州', capabilityLabels:['GEICO CEO Nancy Pierce','消费零售总裁 Adam Johnson','首位总法务 O’Sullivan'], products:['GEICO 车险运营 (Nancy Pierce)','消费/服务/零售板块统筹 (Adam Johnson)','集团总法律顾问 (Michael O’Sullivan)'], name:'2026 运营与法务新铁三角', groupId:'leadership', topics:['ops_finance_leaders'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'阿贝尔时代全新升级的专业化管理梯队：车险、消费零售与集团法务全面制度化接班',
+   route:'Todd Combs 赴摩根大通后，40 年老将 Nancy Pierce 执掌 GEICO；NetJets CEO Adam Johnson 升任消费零售总裁减轻 CEO 管理跨度；前 Snap 总法务 Michael O’Sullivan 出任伯克希尔史上首位内部总法律顾问。',
+   metric:'标志着伯克希尔从“巴菲特个人超级总部”平滑进化为更现代化、专业分工清晰的百年制度化集团。'}
+];
+
+const RELATIONS = [
+  {id:'r01', source:'berkshire_core', target:'cash_fortress', type:'资本配置', label:'$352.3B 国债金库 + $14.4B 回购', detail:'总部统筹全集团盈余现金，在保持 $30B 安全底线之上灵活开展股票回购与危机期大型并购。'},
+  {id:'r02', source:'float_engine', target:'berkshire_core', type:'保险浮存金', label:'输送 $178.5B 零成本浮存金', detail:'保险子公司提供 $178.5B 永续浮存金，2025 年向母公司分红 $29B，构成复利机器核心燃料。'},
+  {id:'r03', source:'geico', target:'float_engine', type:'保险浮存金', label:'车险保费沉淀核心浮存金', detail:'GEICO Q3 2026 综合成本率 91.4%、承保利润 $982M，持续贡献大规模个人车险浮存金。'},
+  {id:'r04', source:'bhrg', target:'float_engine', type:'保险浮存金', label:'全球巨灾与特种再保浮存金', detail:'BHRG 与 General Re 提供超长久期再保险浮存金，Q3 2026 承保利润 $582M。'},
+  {id:'r05', source:'bh_primary', target:'float_engine', type:'保险浮存金', label:'商业特险承保与浮存金补充', detail:'BHSI 与 Alleghany 严守承保纪律，宁愿收缩保费也不牺牲承保质量。'},
+  {id:'r06', source:'cash_fortress', target:'oxychem', type:'实业并购', label:'2026.01.02 ~$9.4B 全资收购', detail:'Greg Abel 上任次日动用现金库从西方石油买断 OxyChem 化工资产。'},
+  {id:'r07', source:'cash_fortress', target:'taylor_morrison', type:'实业并购', label:'2026.07.24 ~$6.8B 现金收购', detail:'阿贝尔首笔主导的大型并购，以 ~$6.8B 现金（EV ~$8.5B）收编美国头部住宅建商。'},
+  {id:'r08', source:'bnsf', target:'berkshire_core', type:'实体现金牛', label:'Q3 2026 净利 $1.73B (+19.3%)', detail:'北美西部铁路双寡头，FY2025 盈利 ~$5.5B，2026 年靠效率与运量实现强劲反弹。'},
+  {id:'r09', source:'bhe', target:'berkshire_core', type:'实体现金牛', label:'9M 2026 净利 $3.62B (+10%)', detail:'电网、风电与管道实体底座，受益 AI 数据中心负荷增长，但需消化 PacifiCorp 野火诉讼。'},
+  {id:'r10', source:'pcc_imc', target:'pilot_marmon', type:'工业协同', label:'领跑 MSR 板块 (+29.6% / +29.8%)', detail:'PCC（航发与燃气轮机）与 IMC 精密刀具驱动 MSR 板块 Q3 2026 净利润增至 $4.04B。'},
+  {id:'r11', source:'pilot_marmon', target:'berkshire_core', type:'实体现金牛', label:'FY25 $136.5B 营收实体底座', detail:'Pilot、Marmon、NetJets 与消费零售集群构成伯克希尔最稳健的实业利润池。'},
+  {id:'r12', source:'taylor_morrison', target:'chubb_moodys', type:'工业协同', label:'与 13F 重仓 Lennar 地产共振', detail:'全资收购 Taylor Morrison 的同时，Q3 13F 加仓 Lennar 近翻倍（+$1.1B），双线押注美国住房需求。'},
+  {id:'r13', source:'float_engine', target:'apple', type:'美股重仓', label:'第一大重仓 24.9% (~$75.7B)', detail:'伯克希尔 13F 压舱石，代表超高用户粘性与强现金流回报的科技消费帝国。'},
+  {id:'r14', source:'float_engine', target:'amex', type:'美股重仓', label:'第二大重仓 15.2% (~$46.2B)', detail:'持有逾 30 年的闭环支付巨头，靠持续回购自然提升伯克希尔持股比例。'},
+  {id:'r15', source:'float_engine', target:'coca_cola', type:'美股重仓', label:'第三大重仓 11.3% (~$34.4B)', detail:'持有 38 年的全球饮料霸主，每年贡献源源不断且持续增长的现金股息。'},
+  {id:'r16', source:'cash_fortress', target:'alphabet', type:'美股重仓', label:'2026 新晋前五大 11.9% (~$36.2B)', detail:'2026 上半年重仓建仓 GOOGL (8.9%) + GOOG (3.0%)，Q3 一股未卖，取代雪佛龙跻身前五。'},
+  {id:'r17', source:'float_engine', target:'bofa', type:'美股重仓', label:'第五大重仓 8.2% (Q3 减持 5.7%)', detail:'2026 Q3 有序减持约 $1.5B 后仍持有 4.56 亿股，稳居前五大重仓。'},
+  {id:'r18', source:'chevron_oxy', target:'oxychem', type:'实业并购', label:'从重仓股 OXY 收购化工子公司', detail:'伯克希尔既是西方石油 4.8% 13F 股东及优先股持有人，又于 2026 年初买断其 OxyChem。'},
+  {id:'r19', source:'float_engine', target:'chevron_oxy', type:'美股重仓', label:'能源双核合计占比 10.5%', detail:'雪佛龙（5.7%）与西方石油（4.8%）构成对冲通胀与能源周期的硬资产组合。'},
+  {id:'r20', source:'float_engine', target:'chubb_moodys', type:'美股重仓', label:'MCO 3.7% · CB 3.7% · BSP 新建仓', detail:'穆迪与安达提供金融护城河，Q3 同步加仓 Lennar、达美航空并新建仓 Bending Spoons。'},
+  {id:'r21', source:'berkshire_core', target:'mitsubishi_mitsui', type:'全球布局', label:'日元债融资 · 持股均破 10%', detail:'发行低息日元债长期持有三菱商事与三井物产，股息显著覆盖融资成本。'},
+  {id:'r22', source:'berkshire_core', target:'itochu_marubeni_sumitomo', type:'全球布局', label:'2026.05 增持全线破 10%', detail:'丸红增至 10.10%、住友商事增至 10.05%，连同伊藤忠全部突破 10% 长期持股。'},
+  {id:'r23', source:'tokio_marine', target:'bhrg', type:'全球布局', label:'~$1.8B 入股 + ~$700M 成数再保', detail:'2026 年 3 月投资东京海上并达成再保协议，助推 BHRG 财险签单保费增长 +7.0%。'},
+  {id:'r24', source:'greg_abel', target:'berkshire_core', type:'治理接班', label:'2026.01.01 履新 CEO · 掌舵资本配置', detail:'主导重启 $14.4B 回购与 $16.2B 实业并购，并个人斥资 $15.3M 买入 21 股 A 类股。'},
+  {id:'r25', source:'greg_abel', target:'bhe', type:'治理接班', label:'深耕 20 余年的能源大本营', detail:'阿贝尔曾长期执掌 BHE 并将严谨的资本回报与基础设施管理基因带入总部。'},
+  {id:'r26', source:'warren_buffett', target:'howard_buffett', type:'治理接班', label:'2026.09 交棒董事长 · 遗嘱慈善传承', detail:'沃伦·巴菲特于 2026.09 卸任董事长由霍华德接任，12.01 辞世后 12.9% 股权交予子女捐予四大家族基金会。'},
+  {id:'r27', source:'howard_buffett', target:'berkshire_core', type:'治理接班', label:'非执行董事长守护自治文化', detail:'作为董事会主席防止短期主义拆解，确保伯克希尔去中心化文化长期延续。'},
+  {id:'r28', source:'ajit_jain', target:'geico', type:'治理接班', label:'督导全球保险并力挺 Nancy Pierce', detail:'续任保险业务副董事长，统领 GEICO、BHRG 与 BH Primary 承保风控体系。'},
+  {id:'r29', source:'charles_chang', target:'cash_fortress', type:'治理接班', label:'2026.06 任 CFO · 管治 $352B 现金库', detail:'前 BHE 财务总监接棒 Marc Hamburg，上任后自购增持至 10 股 BRK.A。'},
+  {id:'r30', source:'nancy_adam_michael', target:'pilot_marmon', type:'治理接班', label:'Adam Johnson 统管消费零售板块', detail:'NetJets CEO Adam Johnson 升任消费、服务与零售总裁，与 Nancy Pierce 及总法务组成新铁三角。'}
+];
+
+const RELATION_COLORS = {
+  '资本配置':   '#D4AF37',
+  '保险浮存金': '#10B981',
+  '实体现金牛': '#38BDF8',
+  '实业并购':   '#F59E0B',
+  '工业协同':   '#FB923C',
+  '美股重仓':   '#A855F7',
+  '全球布局':   '#F43F5E',
+  '治理接班':   '#60A5FA'
+};
+
+const PRIORITY = [
+  'berkshire_core','cash_fortress',
+  'float_engine','geico','bhrg','bh_primary',
+  'bnsf','bhe',
+  'oxychem','taylor_morrison','pcc_imc','pilot_marmon',
+  'apple','amex','coca_cola','alphabet','bofa','chevron_oxy','chubb_moodys',
+  'mitsubishi_mitsui','itochu_marubeni_sumitomo','tokio_marine',
+  'greg_abel','warren_buffett','howard_buffett','ajit_jain','charles_chang','nancy_adam_michael'
+];
+
+const ENTITY_META = {
+  berkshire_core: {
+    tag:'NYSE: BRK.B · ~$1.2T 市值',
+    stats:[
+      {label:'FY25 营业利润', value:'$44.5B', sub:'5 年均值 $37.5B'},
+      {label:'9M26 营业利润', value:'$37.03B', sub:'同比 +8.0%'},
+      {label:'BRK.B 估值', value:'~1.60× P/B', sub:'$573.5 / 账面 $357.7'},
+      {label:'60 年复利', value:'~19.7%', sub:'1965–2025 年化回报'}
+    ]
+  },
+  cash_fortress: {
+    tag:'现金+美债 $352.3B · 回购重启',
+    stats:[
+      {label:'10-Q 净现金', value:'$352.3B', sub:'毛口径 $377.4B (Sep 26)'},
+      {label:'9M26 回购', value:'$14.4B', sub:'Q3 单季 $9.6B 加速'},
+      {label:'2026 并购支出', value:'~$16.2B', sub:'OxyChem + Taylor Morrison'},
+      {label:'安全底线', value:'$30.0B', sub:'永不触碰的流动性红线'}
+    ]
+  },
+  geico: {
+    tag:'Q3 CR 91.4% · 新帅 Nancy Pierce',
+    stats:[
+      {label:'Q3 综合成本率', value:'91.4%', sub:'vs Q3 25 的 84.3%'},
+      {label:'Q3 税前承保', value:'$982M', sub:'同比 -44.6% 趋于常态'},
+      {label:'赔付率 / 费用率', value:'76.6%', sub:'费用率 14.8%'},
+      {label:'2026 新帅', value:'Nancy Pierce', sub:'40 年老将原 COO 升任'}
+    ]
+  },
+  bhrg: {
+    tag:'全球再保龙头 · Q3 $582M',
+    stats:[
+      {label:'Q3 税前承保', value:'$582M', sub:'同比 -34.2%'},
+      {label:'财险签单保费', value:'+7.0%', sub:'逆势稳健增长'},
+      {label:'东京海上合作', value:'~$700M', sub:'成数再保已落地规模'},
+      {label:'2026 巨灾', value:'温和', sub:'前三季无重大巨灾'}
+    ]
+  },
+  bh_primary: {
+    tag:'商业特险 · 严守定价纪律',
+    stats:[
+      {label:'Q3 税前承保', value:'$119M', sub:'同比 -76.5%'},
+      {label:'签单保费', value:'-7.9%', sub:'费率趋缓主动收缩'},
+      {label:'核心矩阵', value:'BHSI / NICO', sub:'含 Alleghany 商业险'},
+      {label:'核心原则', value:'宁缺毋滥', sub:'绝不为份额亏本承保'}
+    ]
+  },
+  float_engine: {
+    tag:'浮存金 $178.5B · 负资金成本',
+    stats:[
+      {label:'2026.09 浮存金', value:'$178.5B', sub:'较 2025 底 +$2.5B'},
+      {label:'每股 A 股浮存金', value:'$125,802', sub:'回购增厚每股含金量'},
+      {label:'FY25 投资收益', value:'$12.51B', sub:'Q3 26 单季 $2.73B'},
+      {label:'FY25 综合成本率', value:'87.1%', sub:'连续三年负成本资金'}
+    ]
+  },
+  bnsf: {
+    tag:'Q3 净利 $1.73B (+19.3%)',
+    stats:[
+      {label:'Q3 26 净利润', value:'$1.73B', sub:'同比劲增 +19.3%'},
+      {label:'FY25 税后盈利', value:'~$5.5B', sub:'不可复制西部铁路网'},
+      {label:'Q3 营业比率', value:'63.9%', sub:'同比改善 0.2pct'},
+      {label:'量价表现', value:'+3.9% 量', sub:'单车收入 +10.5%'}
+    ]
+  },
+  bhe: {
+    tag:'9M26 $3.62B (+10%) · AI 负荷',
+    stats:[
+      {label:'9M26 净利润', value:'$3.62B', sub:'同比 +10.0%'},
+      {label:'Q3 26 净利润', value:'$1.61B', sub:'美区公用事业 +22.8%'},
+      {label:'有效税率', value:'-53.2%', sub:'受益风电 PTC 抵免'},
+      {label:'野火诉讼风险', value:'~$1.25B', sub:'PacifiCorp 累计裁决'}
+    ]
+  },
+  pcc_imc: {
+    tag:'PCC +29.6% · IMC +29.8%',
+    stats:[
+      {label:'PCC Q3 税前', value:'+29.6%', sub:'航发 + 燃气轮机热销'},
+      {label:'IMC Q3 税前', value:'+29.8%', sub:'定价权驱动利润大增'},
+      {label:'行业催化', value:'航空+AI电力', sub:'燃气轮机铸件高景气'},
+      {label:'风险提示', value:'原材料', sub:'IMC 预警 2027 成本'}
+    ]
+  },
+  oxychem: {
+    tag:'2026.01 并购 · ~$9.4B',
+    stats:[
+      {label:'交割日期', value:'2026.01.02', sub:'阿贝尔上任次日落地'},
+      {label:'收购对价', value:'~$9.4B', sub:'自西方石油全资买断'},
+      {label:'Q3 26 营收', value:'$1.3B', sub:'税前 $71M (~5% 利润率)'},
+      {label:'账面压制', value:'收购折旧', sub:'YTD 年化账面回报 ~2.7%'}
+    ]
+  },
+  taylor_morrison: {
+    tag:'2026.07 并购 · ~$6.8B 现金',
+    stats:[
+      {label:'交割日期', value:'2026.07.24', sub:'阿贝尔首笔自主大并购'},
+      {label:'收购对价', value:'~$6.8B 现金', sub:'总企业价值 ~$8.5B'},
+      {label:'营收拉动', value:'+19.3%', sub:'推动 Q3 建材营收大增'},
+      {label:'生态协同', value:'Clayton/LEN', sub:'强化美国住宅全链条'}
+    ]
+  },
+  pilot_marmon: {
+    tag:'FY25 $136.5B · Q3 $4.04B',
+    stats:[
+      {label:'FY25 MSR 营收', value:'$136.47B', sub:'实体商业最大底座'},
+      {label:'Q3 26 MSR 净利', value:'$4.04B', sub:'同比稳健增长 +11.8%'},
+      {label:'核心引擎', value:'Pilot/NetJets', sub:'叠加 Marmon/Lubrizol'},
+      {label:'2026 新帅', value:'Adam Johnson', sub:'NetJets CEO 升任总裁'}
+    ]
+  },
+  apple: {
+    tag:'NASDAQ: AAPL · 13F 第 1 (24.9%)',
+    stats:[
+      {label:'13F 权重', value:'24.9%', sub:'稳居第一大重仓股'},
+      {label:'估算市值', value:'~$75.7B', sub:'基于 $304.2B 13F 总值'},
+      {label:'投资属性', value:'消费科技', sub:'极强生态锁定与现金流'},
+      {label:'持股定位', value:'核心基石', sub:'贡献巨额长期未实现浮盈'}
+    ]
+  },
+  amex: {
+    tag:'NYSE: AXP · 13F 第 2 (15.2%)',
+    stats:[
+      {label:'13F 权重', value:'15.2%', sub:'稳居第二大重仓股'},
+      {label:'估算市值', value:'~$46.2B', sub:'持有逾三十年不卖'},
+      {label:'护城河', value:'闭环支付', sub:'高端商旅品牌定价权'},
+      {label:'复利机制', value:'股息+回购', sub:'股权比例自然被动提升'}
+    ]
+  },
+  coca_cola: {
+    tag:'NYSE: KO · 13F 第 3 (11.3%)',
+    stats:[
+      {label:'13F 权重', value:'11.3%', sub:'稳居第三大重仓股'},
+      {label:'估算市值', value:'~$34.4B', sub:'1988 年建仓至今 38 年'},
+      {label:'护城河', value:'全球装瓶网', sub:'抗通胀消费品标杆'},
+      {label:'前五集中度', value:'71.5%', sub:'前五大发行人 $217.6B'}
+    ]
+  },
+  alphabet: {
+    tag:'NASDAQ: GOOGL · 新晋前五 (11.9%)',
+    stats:[
+      {label:'合并权重', value:'11.9%', sub:'GOOGL 8.9% + GOOG 3.0%'},
+      {label:'Q3 持股数', value:'1.06 亿股', sub:'7,879万 A + 2,719万 C'},
+      {label:'Q3 变动', value:'0.0%', sub:'一股未卖坚定持有'},
+      {label:'战略意义', value:'取代雪佛龙', sub:'晋级伯克希尔前五大'}
+    ]
+  },
+  bofa: {
+    tag:'NYSE: BAC · 13F 第 5 (8.2%)',
+    stats:[
+      {label:'13F 权重', value:'8.2%', sub:'第五大美股重仓'},
+      {label:'期末持股', value:'4.56 亿股', sub:'455,860,908 股'},
+      {label:'Q3 26 调仓', value:'-5.7%', sub:'小幅减持约 $1.5B'},
+      {label:'历史渊源', value:'2011 抄底', sub:'危机期优先股经典战例'}
+    ]
+  },
+  chevron_oxy: {
+    tag:'CVX 5.7% · OXY 4.8%',
+    stats:[
+      {label:'Chevron 权重', value:'5.7%', sub:'13F 第 6 大重仓'},
+      {label:'Occidental', value:'4.8%', sub:'13F 第 7 大 + 优先股'},
+      {label:'合计权重', value:'10.5%', sub:'北美能源硬资产双核'},
+      {label:'深度绑定', value:'买断化工', sub:'2026.01 收购 OxyChem'}
+    ]
+  },
+  chubb_moodys: {
+    tag:'MCO 3.7% · CB 3.7% · LEN 加仓',
+    stats:[
+      {label:'穆迪 / 安达', value:'3.7% / 3.7%', sub:'第 8、第 9 大重仓'},
+      {label:'Q3 加仓 LEN', value:'+$1.1B', sub:'持股暴增 +98.6%'},
+      {label:'Q3 新建仓', value:'BSP $689M', sub:'Bending Spoons 首入'},
+      {label:'13F 总规模', value:'$304.2B', sub:'30 只持股 · 浮盈丰厚'}
+    ]
+  },
+  mitsubishi_mitsui: {
+    tag:'8058.T / 8031.T · 持股 >10%',
+    stats:[
+      {label:'持股比例', value:'>10%', sub:'双双突破 10% 上限'},
+      {label:'融资方式', value:'低息日元债', sub:'股息远超债息正套利'},
+      {label:'资产特质', value:'类伯克希尔', sub:'多元资源与商贸现金流'},
+      {label:'持有周期', value:'数十年', sub:'Abel 重申超长期持有'}
+    ]
+  },
+  itochu_marubeni_sumitomo: {
+    tag:'丸红 10.10% · 住友 10.05%',
+    stats:[
+      {label:'丸红持股', value:'10.10%', sub:'2026.05 自 9.32% 增持'},
+      {label:'住友商事', value:'10.05%', sub:'2026.05 自 9.30% 增持'},
+      {label:'伊藤忠商事', value:'>10%', sub:'五大商社全线破 10%'},
+      {label:'区域地位', value:'海外核心', sub:'本土外最大价值战役'}
+    ]
+  },
+  tokio_marine: {
+    tag:'8766.T · ~$1.8B 入股 + 再保',
+    stats:[
+      {label:'股权投资', value:'~$1.8B', sub:'2026 年 3 月官宣'},
+      {label:'业务协同', value:'~$700M', sub:'BHRG 成数再保已承保'},
+      {label:'战略逻辑', value:'产融结合', sub:'延伸日本布局至保险主业'},
+      {label:'对手地位', value:'日本第一', sub:'顶级全球财险特险巨头'}
+    ]
+  },
+  greg_abel: {
+    tag:'CEO (2026.01.01) · 自购 $15.3M',
+    stats:[
+      {label:'履新日期', value:'2026.01.01', sub:'正式接棒巴菲特任 CEO'},
+      {label:'利益绑定', value:'21 股 BRK.A', sub:'3 月 4 日自购 ~$15.3M'},
+      {label:'资本配置', value:'$30.6B', sub:'并购 $16.2B + 回购 $14.4B'},
+      {label:'首年战绩', value:'+17.9%', sub:'非保险营业利润同比劲增'}
+    ]
+  },
+  warren_buffett: {
+    tag:'1930–2026 · 奥马哈先知',
+    stats:[
+      {label:'传奇谢幕', value:'2026.12.01', sub:'安详辞世 · 享年 96 岁'},
+      {label:'60 年战绩', value:'60,992×', sub:'1965–2025 市值增长'},
+      {label:'遗留股权', value:'~12.9%', sub:'182,140 A 股 (~$157.5B)'},
+      {label:'慈善遗嘱', value:'2034 年底', sub:'全数捐予四大家族基金会'}
+    ]
+  },
+  howard_buffett: {
+    tag:'董事会主席 (2026.09.18)',
+    stats:[
+      {label:'履新日期', value:'2026.09.18', sub:'接任非执行董事会主席'},
+      {label:'核心使命', value:'文化守护', sub:'捍卫去中心化自治基因'},
+      {label:'家族重托', value:'遗嘱执行人', sub:'与 Susie/Peter 共管慈善'},
+      {label:'治理边界', value:'不干预经营', sub:'全力支持 Greg Abel 团队'}
+    ]
+  },
+  ajit_jain: {
+    tag:'保险副董事长 · 承保泰斗',
+    stats:[
+      {label:'核心职务', value:'保险副董事长', sub:'1986 年加盟至今 40 年'},
+      {label:'管辖资产', value:'$178.5B', sub:'全球顶级保险浮存金池'},
+      {label:'2025 战绩', value:'87.1% CR', sub:'上缴母公司 $29B 股息'},
+      {label:'接班培养', value:'Nancy Pierce', sub:'力挺升任 GEICO CEO'}
+    ]
+  },
+  charles_chang: {
+    tag:'CFO (2026.06.01) · 持 10 股 BRK.A',
+    stats:[
+      {label:'履新日期', value:'2026.06.01', sub:'接棒 34 年功勋 Marc Hamburg'},
+      {label:'履历背景', value:'PwC / BHE', sub:'前 BHE 财务掌门'},
+      {label:'年度薪酬', value:'$8.0M', sub:'全现金薪酬机制'},
+      {label:'真金白银', value:'10 股 BRK.A', sub:'8 月/11 月两次增持'}
+    ]
+  },
+  nancy_adam_michael: {
+    tag:'2026 新一代高管铁三角',
+    stats:[
+      {label:'GEICO CEO', value:'Nancy Pierce', sub:'接棒赴摩根大通的 Combs'},
+      {label:'消费零售总裁', value:'Adam Johnson', sub:'NetJets CEO 兼任统筹'},
+      {label:'总法律顾问', value:'M. O’Sullivan', sub:'前 Snap 法务 · 史上首位'},
+      {label:'治理升级', value:'制度化', sub:'降低总部单点依赖'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D BERKSHIRE COMPOUNDING FORTRESS (Three.js r128)
+   ========================================================= */
+class BerkshireFortressScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.56;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧伯克希尔生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧伯克希尔生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x090a0e);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xfff6e0, 0.98);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x7dd3fc, 0.54);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0x34d399, 0.36);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildFortress();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x090a0e : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.74 : 0.86;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x12151e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.frameMat) this.frameMat.color.setHex(isDark ? 0x2a3140 : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.35,
+      metalness: opts.metalness ?? 0.40,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 32), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.058, speed = 0.28, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildFortress() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with Royal Gold Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x12151e, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x222836, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.6; x <= 2.6; x += 0.65) {
+      this.addBox(baseGroup, 0.015, 0.014, 5.0, x, 0.01, 0, this.gridMat);
+    }
+    for (let z = -2.2; z <= 2.2; z += 0.55) {
+      this.addBox(baseGroup, 5.6, 0.014, 0.015, 0, 0.01, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.02, 0.025, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xd4af37, transparent: true, opacity: 0.52})
+    );
+    plinthRing.position.set(0, 0.03, 0);
+    plinthRing.rotation.x = Math.PI / 2;
+    baseGroup.add(plinthRing);
+
+    this.frameMat  = this.mat(0x2a3140, {roughness: 0.34, metalness: 0.70});
+    const glassMat = this.mat(0x0f1626, {transparent: true, opacity: 0.72, roughness: 0.14, metalness: 0.25, emissive: 0x1a1508, emissiveIntensity: 0.35});
+    const goldMat  = this.mat(0xd4af37, {emissive: 0xd4af37, emissiveIntensity: 0.68, roughness: 0.22, metalness: 0.78});
+    const emMat    = this.mat(0x10b981, {emissive: 0x10b981, emissiveIntensity: 0.62, roughness: 0.24, metalness: 0.45});
+    const skyMat   = this.mat(0x38bdf8, {emissive: 0x38bdf8, emissiveIntensity: 0.62, roughness: 0.24, metalness: 0.45});
+    const amberMat = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.58, roughness: 0.26, metalness: 0.48});
+    const purpMat  = this.mat(0xa855f7, {emissive: 0xa855f7, emissiveIntensity: 0.62, roughness: 0.22, metalness: 0.42});
+    const roseMat  = this.mat(0xf43f5e, {emissive: 0xf43f5e, emissiveIntensity: 0.60, roughness: 0.24, metalness: 0.42});
+    const blueMat  = this.mat(0x60a5fa, {emissive: 0x60a5fa, emissiveIntensity: 0.65, roughness: 0.22, metalness: 0.55});
+    const slabMat  = this.mat(0x1a202e, {roughness: 0.42, metalness: 0.52});
+
+    // Outer Architectural Glass Fortress Shell (fades on X-ray)
+    const shellGroup = new THREE.Group();
+    root.add(shellGroup);
+    this.explodeLayers.push({group: shellGroup, dy: 0.0, dz: 1.05});
+    const frontGlass = this.addBox(shellGroup, 2.38, 3.86, 0.04, 0, 2.15, 0.92, glassMat);
+    const backGlass  = this.addBox(shellGroup, 2.38, 3.86, 0.04, 0, 2.15, -0.92, glassMat);
+    this.shellMeshes.push(frontGlass, backGlass);
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        this.addBox(root, 0.09, 3.92, 0.09, sx * 1.18, 2.15, sz * 0.88, this.frameMat);
+      }
+      this.addBox(root, 0.025, 3.72, 0.025, sx * 1.21, 2.15, 0.90, goldMat);
+    }
+
+    // TIER 1 (Foundation Y = 0.55): $352.3B Treasury Vault & Cash Fortress
+    const tier1 = new THREE.Group();
+    root.add(tier1);
+    this.explodeLayers.push({group: tier1, dy: -0.35, dz: 0});
+    this.addBox(tier1, 2.24, 0.52, 1.62, 0, 0.52, 0, slabMat);
+    // 5 Gold Bullion / T-Bill Bars inside Vault
+    for (let i = -2; i <= 2; i++) {
+      this.addBox(tier1, 0.34, 0.24, 1.24, i * 0.42, 0.62, 0.04, goldMat);
+    }
+    this.addBox(tier1, 2.08, 0.06, 0.06, 0, 0.28, 0.82, goldMat);
+
+    // TIER 2 (Lower-Mid Y = 1.38): $178.5B Insurance Float Reservoir (Left) + BNSF/BHE Spine (Right)
+    const tier2 = new THREE.Group();
+    root.add(tier2);
+    this.explodeLayers.push({group: tier2, dy: 0.10, dz: 0});
+    this.addBox(tier2, 2.20, 0.14, 1.56, 0, 1.08, 0, slabMat);
+    // Insurance Float Emerald Cylinders (GEICO, BHRG, BH Primary)
+    this.addCyl(tier2, 0.24, 0.24, 0.64, -0.72, 1.48,  0.22, emMat);
+    this.addCyl(tier2, 0.20, 0.20, 0.58, -0.72, 1.45, -0.34, emMat);
+    this.addCyl(tier2, 0.16, 0.16, 0.52, -0.26, 1.42,  0.10, emMat);
+    // BNSF Rail & BHE Energy Modules (Right)
+    this.addBox(tier2, 0.88, 0.26, 0.52, 0.54, 1.36,  0.28, skyMat);
+    this.addBox(tier2, 0.88, 0.26, 0.52, 0.54, 1.72,  0.28, skyMat);
+    this.addBox(tier2, 0.88, 0.58, 0.48, 0.54, 1.52, -0.34, this.mat(0x0c4a6e, {roughness: 0.32, metalness: 0.55}));
+
+    // TIER 3 (Upper-Mid Y = 2.25): MSR Industrial & 2026 Acquisitions (OxyChem, Taylor Morrison, PCC, Pilot)
+    const tier3 = new THREE.Group();
+    root.add(tier3);
+    this.explodeLayers.push({group: tier3, dy: 0.55, dz: 0});
+    this.addBox(tier3, 2.16, 0.14, 1.50, 0, 2.02, 0, slabMat);
+    // Amber Industrial Blocks
+    this.addBox(tier3, 0.56, 0.42, 0.56, -0.64, 2.30,  0.24, amberMat);
+    this.addBox(tier3, 0.56, 0.42, 0.56, -0.64, 2.30, -0.38, amberMat);
+    this.addBox(tier3, 0.52, 0.34, 1.14,  0.02, 2.26, -0.06, this.mat(0x78350f, {roughness: 0.36, metalness: 0.52}));
+    this.addBox(tier3, 0.54, 0.38, 0.96,  0.66, 2.28, -0.08, amberMat);
+
+    // TIER 4 (Upper Y = 2.95): Public Equity Monoliths ($335.5B US Equities Right + Japan 5 Trading Houses Left)
+    const tier4 = new THREE.Group();
+    root.add(tier4);
+    this.explodeLayers.push({group: tier4, dy: 1.00, dz: 0});
+    this.addBox(tier4, 2.10, 0.14, 1.44, 0, 2.66, 0, slabMat);
+    // US Top 5 Equity Towers (Purple crystal bars proportional to weight)
+    const usHeights = [0.84, 0.66, 0.56, 0.58, 0.46];
+    usHeights.forEach((h, i) => {
+      this.addBox(tier4, 0.18, h, 0.44, 0.08 + i * 0.22, 2.73 + h / 2, 0.22, purpMat);
+    });
+    // Japan 5 Trading Houses + Tokio Marine Pillars (Rose crystal bars)
+    const jpHeights = [0.54, 0.54, 0.52, 0.50, 0.48];
+    jpHeights.forEach((h, i) => {
+      this.addBox(tier4, 0.16, h, 0.38, -0.94 + i * 0.20, 2.73 + h / 2, 0.18, roseMat);
+    });
+
+    // TIER 5 (Crown Y = 3.82): Omaha HQ & Post-Buffett Governance Ring (Greg Abel / Howard Buffett)
+    const tier5 = new THREE.Group();
+    root.add(tier5);
+    this.explodeLayers.push({group: tier5, dy: 1.40, dz: 0});
+    this.addCyl(tier5, 0.62, 0.72, 0.22, 0, 3.74, 0, slabMat);
+    this.addCyl(tier5, 0.32, 0.38, 0.28, 0, 3.96, 0, blueMat);
+    const crownRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.92, 0.032, 12, 64),
+      new THREE.MeshBasicMaterial({color: 0xd4af37, transparent: true, opacity: 0.85})
+    );
+    crownRing.position.set(0, 3.86, 0);
+    crownRing.rotation.x = Math.PI / 2;
+    tier5.add(crownRing);
+
+    // 6. Compounding Capital Flywheel Halos & Pulsing Liquidity Streams
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.22, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xd4af37, transparent: true, opacity: 0.42})
+    );
+    halo1.position.set(0, 2.15, 0);
+    halo1.rotation.x = Math.PI / 2.25;
+    halo1.rotation.y = 0.24;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.96, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.36})
+    );
+    halo2.position.set(0, 1.92, 0);
+    halo2.rotation.x = Math.PI / 1.82;
+    halo2.rotation.y = -0.26;
+    flowGroup.add(halo2);
+
+    // Float-to-Investments-to-Vault Compounding Loop
+    const floatLoop = this.addTube(flowGroup, [[-0.85, 1.45, 0.65], [-0.85, 2.85, 0.65], [0.65, 3.10, 0.65], [0.85, 1.65, 0.65], [0.0, 0.60, 0.72]], 0.019, 0x10b981, 0.74);
+    const cashLoop  = this.addTube(flowGroup, [[0.0, 0.60, -0.70], [-0.72, 2.25, -0.70], [0.0, 3.78, -0.58], [0.72, 2.25, -0.70], [0.0, 0.60, -0.70]], 0.018, 0xd4af37, 0.70);
+    this.addPulse(flowGroup, floatLoop.curve, 0x10b981, 0.062, 0.28, 0.0);
+    this.addPulse(flowGroup, floatLoop.curve, 0xa855f7, 0.056, 0.28, 0.5);
+    this.addPulse(flowGroup, cashLoop.curve,  0xd4af37, 0.060, 0.26, 0.2);
+    this.addPulse(flowGroup, cashLoop.curve,  0x60a5fa, 0.056, 0.26, 0.7);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.56;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.45, ay, az);
+    const presets = {
+      core:             {theta: 0.34, phi: 1.10, zoom: 1.42},
+      insurance:        {theta: -0.35, phi: 1.12, zoom: 1.54},
+      rail_energy:      {theta: 0.48, phi: 1.12, zoom: 1.52},
+      msr_acquisitions: {theta: 2.58, phi: 1.08, zoom: 1.48},
+      us_equities:      {theta: 0.36, phi: 1.14, zoom: 1.54},
+      japan_global:     {theta: -0.44, phi: 1.14, zoom: 1.54},
+      leadership:       {theta: 0.26, phi: 1.05, zoom: 1.46}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['insurance','us_equities','japan_global'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      item.group.position.y = this.explode * (item.dy || 0);
+      item.group.position.z = this.explode * (item.dz || 0);
+    }
+
+    for (const m of this.shellMeshes) {
+      m.material.opacity = 0.72 * (1 - this.interiorBlend * 0.88);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="伯克希尔资本配置与业务生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 82}" y="${y - 20}" width="164" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#D4AF37';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D4AF37';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('berkshire_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D4AF37';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '保险浮存金') return r.source === cid ? '浮存金输送 →' : '← 浮存金来源';
+    if (r.type === '实业并购' || r.type === '资本配置') return r.source === cid ? '资本配置 →' : '← 总部赋能';
+    if (r.type === '实体现金牛' || r.type === '工业协同') return r.source === cid ? '现金流贡献 →' : '← 实体底座';
+    if (r.type === '美股重仓' || r.type === '全球布局') return r.source === cid ? '权益配置 →' : '← 核心持仓';
+    return '治理与传承';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 资本与业务连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'insurance',        matches:['insurance','core'],              label:'第 1/4 步 · 保险浮存金与国债堡垒', desc:'$178.5B 零成本浮存金 + $352.3B 现金美债 + $14.4B 2026 回购'},
+  {gid:'rail_energy',      matches:['rail_energy','msr_acquisitions'],label:'第 2/4 步 · 实体基建与 2026 新并购', desc:'BNSF +19.3% · BHE +10% · OxyChem ($9.4B) & Taylor Morrison ($6.8B)'},
+  {gid:'us_equities',      matches:['us_equities','japan_global'],    label:'第 3/4 步 · 美日核心重仓帝国',     desc:'AAPL / AXP / KO / Alphabet 晋级前五 + 日本五大商社全线破 10%'},
+  {gid:'leadership',       matches:['leadership'],                    label:'第 4/4 步 · 2026 后巴菲特治理架构', desc:'Greg Abel CEO × Howard Buffett 董事长 × Ajit Jain × Charles Chang'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || '伯克希尔生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与复利逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function openScorecardModal() {
+  showDialog(`<article class="profile">
+    <div class="eyebrow">BERKSHIRE HATHAWAY · FY2025 &amp; 9M 2026 FINANCIAL SCORECARD</div>
+    <h1>伯克希尔 (BRK.B) 营业利润与资产负债表透视</h1>
+    <p>遵循巴菲特“剥离股票账面波动、聚焦营业利润（Operating Earnings）”的评估框架：FY2025 营业利润 $44.5B（总营收 ~$371.4B、经营现金流 $46.0B）；9M 2026 营业利润 $37.03B（同比 +8.0%），其中 Q3 2026 保险承保受周期常态化拖累，但非保险实业利润同比大增 +17.9%。</p>
+    <table>
+      <thead>
+        <tr><th>核心财务维度</th><th>FY2025 全年</th><th>Q3 2026 / 截至 2026.09</th><th>核心洞察</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>营业利润 (税后)</td><td>$44.5B</td><td>Q3 $12.71B (-5.8%) · 9M $37.03B (+8.0%)</td><td>剔除汇率后 Q3 仅微降 0.8%，实业韧性极强</td></tr>
+        <tr><td>保险承保利润</td><td>~$7.3B (CR 87.1%)</td><td>Q3 $1.35B (-42.9%) · GEICO CR 91.4%</td><td>连续三年负成本浮存金，2026 回归周期常态</td></tr>
+        <tr><td>保险投资收益</td><td>$12.51B</td><td>Q3 $2.73B (-14.1%)</td><td>受短期美债利率回落小幅承压</td></tr>
+        <tr><td>BNSF 铁路</td><td>~$5.5B</td><td>Q3 $1.73B (+19.3%) · OR 63.9%</td><td>运量 +3.9%、单车收入 +10.5%，效率显著改善</td></tr>
+        <tr><td>BHE 能源</td><td>~$4.0B</td><td>Q3 $1.61B (+8.3%) · 9M $3.62B (+10%)</td><td>AI 用电负荷拉动美区公用事业 +22.8%</td></tr>
+        <tr><td>MSR 工业与零售</td><td>营收 $136.47B</td><td>Q3 净利 $4.04B (+11.8%)</td><td>PCC +29.6%、IMC +29.8%，叠加新并购贡献</td></tr>
+        <tr><td>现金与短期美债</td><td>$373.3B</td><td>$352.3B (10-Q 净) / $377.4B (毛)</td><td>并购 $16.2B + 回购 $14.4B 后仍占资产 28.9%</td></tr>
+        <tr><td>保险浮存金</td><td>$176.0B</td><td>$178.5B ($125,802 / A 股)</td><td>十年翻倍（2015 年 $88B），每股含金量持续走高</td></tr>
+        <tr><td>股票投资组合</td><td>净卖出股票</td><td>公允 $335.5B vs 成本 $108.5B</td><td>浮盈 $227.1B；Alphabet 11.9% 晋级前五大</td></tr>
+        <tr><td>估值与回购锚</td><td>2025 零回购</td><td>9M26 回购 $14.4B (Q3 $9.6B)</td><td>2026.11 股价 ~$573.50（~1.60× P/B，25.8× TTM 营利）</td></tr>
+      </tbody>
+    </table>
+    <section>
+      <h2>2026 后巴菲特时代关键里程碑</h2>
+      <ul>
+        <li><strong>2026.01.01–01.02</strong>：Greg Abel 正式接任 CEO，次日以 ~$9.4B 完成收购西方石油旗下化工资产 OxyChem。</li>
+        <li><strong>2026.03.04</strong>：重启股票回购（全年 9M 达 $14.4B），同日 Greg Abel 个人斥资 ~$15.3M 买入 21 股 BRK.A。</li>
+        <li><strong>2026.05–07</strong>：日本五大商社持股全线突破 10%；Charles Chang 接任 CFO；以 ~$6.8B 现金收购住宅建商 Taylor Morrison。</li>
+        <li><strong>2026.09.18 &amp; 12.01</strong>：Howard Buffett 接任董事会主席；12 月 1 日沃伦·巴菲特安详辞世（享年 96 岁），其约 12.9% 股权（~$157.5B）将按遗嘱于 2034 年底前捐予四大家族基金会。</li>
+      </ul>
+    </section>
+  </article>`);
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的资本与业务连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一座 $1.2T 复利堡垒，串联 $178.5B 浮存金、实体基建与 $335.5B 股票帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看保险浮存金、BNSF/BHE、2026 并购、美日重仓或新掌舵层`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D 伯克希尔“复利堡垒”模型中定位对应层级，并查看核心子公司、重仓股与 2026 财务指标。</p>`;
+  } else {
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2025 &amp; Q3 2026 核心财报速览</div>
+      <h2>一图看懂伯克希尔复利帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">FY25 营业利润</span><span class="kpi-val">$44.5<small>B</small></span><span class="kpi-sub">9M26 $37.0B (+8.0%)</span></div>
+        <div class="kpi-item"><span class="kpi-label">现金与短期美债</span><span class="kpi-val">$352.3<small>B</small></span><span class="kpi-sub">毛口径 $377.4B · 回购 $14.4B</span></div>
+        <div class="kpi-item"><span class="kpi-label">保险浮存金</span><span class="kpi-val">$178.5<small>B</small></span><span class="kpi-sub">FY25 CR 87.1% 负成本</span></div>
+        <div class="kpi-item"><span class="kpi-label">股票组合公允值</span><span class="kpi-val">$335.5<small>B</small></span><span class="kpi-sub">成本 $108.5B · 浮盈 $227B</span></div>
+      </div>
+      <button type="button" class="mix-card mix-card-link spotlight-card" data-scorecard="1" aria-label="打开伯克希尔 FY2025 与 9M 2026 完整财务计分卡">
+        <div class="mix-header">
+          <strong>钱从哪来？FY25 营业利润结构</strong>
+          <span>合计 $44.5B<em class="mix-report-cue">计分卡 ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:34.1%;background:#F59E0B" title="MSR 与其他 34.1%"></div>
+          <div class="mix-seg" style="width:28.1%;background:#D4AF37" title="保险投资收益 28.1%"></div>
+          <div class="mix-seg" style="width:16.4%;background:#10B981" title="保险承保利润 16.4%"></div>
+          <div class="mix-seg" style="width:12.4%;background:#38BDF8" title="BNSF 铁路 12.4%"></div>
+          <div class="mix-seg" style="width:9.0%;background:#60A5FA" title="BHE 能源 9.0%"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>MSR/其他</span><span class="mix-legend-val">$15.2B (34%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#D4AF37"></i>保险投资</span><span class="mix-legend-val">$12.5B (28%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#10B981"></i>保险承保</span><span class="mix-legend-val">$7.3B (16%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>BNSF+BHE</span><span class="mix-legend-val">$9.5B (21%)</span></div>
+        </div>
+      </button>
+      <div class="detail-section-label">🧭 按顺序拆解伯克希尔帝国 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="insurance" style="--p-color:#10B981">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>保险浮存金 · 钱从哪来？</strong><span>GEICO + BHRG + $178.5B 负成本浮存金 + $352B 美债库</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="rail_energy" style="--p-color:#38BDF8">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>实体基建与并购 · 买什么实业？</strong><span>BNSF +19.3% · BHE AI 用电 · OxyChem &amp; Taylor Morrison</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="us_equities" style="--p-color:#A855F7">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>美日重仓帝国 · 持有哪些蓝筹？</strong><span>AAPL / AXP / KO / Alphabet 晋级前五 + 日本商社全破 10%</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="leadership" style="--p-color:#60A5FA">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>2026 后巴菲特时代 · 谁来掌舵？</strong><span>Greg Abel CEO × Howard Buffett 董事长 × Charles Chang CFO</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同板块与直接关联方' : topicId ? '该环节核心节点' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 BRK.B、AAPL、GOOGL、AXP、8058.T）或关键词（如 GEICO、浮存金、OxyChem、Abel）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与层级拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视堡垒外壳</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>复利资金流 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选复利堡垒层级或业务热点，查看保险浮存金、BNSF/BHE、重仓股与 2026 新掌舵层';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '外壳闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属板块</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '伯克希尔全资子公司 / 资金池 / 核心管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心财务指标</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在伯克希尔复利体系中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>核心业务、资产或职责</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>伯克希尔生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>复利逻辑与角色</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联板块环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new BerkshireFortressScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('berkshire_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+  if (e.target.closest('[data-scorecard]')) { openScorecardModal(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

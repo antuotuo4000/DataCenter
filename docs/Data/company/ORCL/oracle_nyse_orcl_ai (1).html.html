@@ -1,0 +1,4164 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ORACLE ATLAS · 甲骨文 AI 云与数据库全生态 3D 图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+ INSPIRA UI DESIGN SYSTEM TOKENS — GOOGLE / ALPHABET FULL ECOSYSTEM EDITION
+ Obsidian Dark & Alabaster Light · Google Core Blue (#4285F4) + Gemini Violet + Google Green
+ ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+ --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+ --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+ --bg: #09090C;
+ --bg-elevated: #111216;
+ --bg-card: rgba(20, 22, 28, 0.86);
+ --bg-card-solid: #14161D;
+ --bg-subtle: rgba(255, 255, 255, 0.045);
+ --bg-glass: rgba(12, 13, 18, 0.82);
+ --bg-canvas: #09090C;
+
+ --fg: #F5F5F7;
+ --fg-secondary: #C7C7CC;
+ --fg-muted: #8E8E93;
+
+ --border: rgba(255, 255, 255, 0.09);
+ --border-strong: rgba(255, 255, 255, 0.16);
+ --border-glow: rgba(66, 133, 244, 0.52);
+
+ --accent: #4285F4;
+ --accent-2: #34A853;
+ --accent-3: #A855F7;
+ --accent-contrast: #FFFFFF;
+ --accent-tint: rgba(66, 133, 244, 0.15);
+ --accent-tint-hover: rgba(66, 133, 244, 0.24);
+
+ --spotlight-color: rgba(66, 133, 244, 0.16);
+ --grid-dot: rgba(255, 255, 255, 0.075);
+ --grid-line: rgba(255, 255, 255, 0.04);
+ --svg-stroke-bg: #09090C;
+
+ --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+ --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+ --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+ --radius-sm: 8px;
+ --radius-md: 12px;
+ --radius-lg: 16px;
+ --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+ --bg: #F5F5F7;
+ --bg-elevated: #FFFFFF;
+ --bg-card: rgba(255, 255, 255, 0.92);
+ --bg-card-solid: #FFFFFF;
+ --bg-subtle: rgba(9, 9, 11, 0.038);
+ --bg-glass: rgba(255, 255, 255, 0.84);
+ --bg-canvas: #EEF1F6;
+
+ --fg: #1D1D1F;
+ --fg-secondary: #515154;
+ --fg-muted: #6E6E73;
+
+ --border: rgba(9, 9, 11, 0.09);
+ --border-strong: rgba(9, 9, 11, 0.17);
+ --border-glow: rgba(26, 115, 232, 0.38);
+
+ --accent: #C74634;
+ --accent-2: #1E8E3E;
+ --accent-3: #8944AB;
+ --accent-contrast: #FFFFFF;
+ --accent-tint: rgba(26, 115, 232, 0.09);
+ --accent-tint-hover: rgba(26, 115, 232, 0.15);
+
+ --spotlight-color: rgba(26, 115, 232, 0.11);
+ --grid-dot: rgba(9, 9, 11, 0.09);
+ --grid-line: rgba(9, 9, 11, 0.045);
+ --svg-stroke-bg: #F5F5F7;
+
+ --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+ --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+ --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: var(--font-sans);
+ font-size: 14px;
+ line-height: 1.5;
+ color: var(--fg);
+ background: var(--bg);
+ -webkit-font-smoothing: antialiased;
+ font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+ cursor: pointer;
+ background: transparent;
+ border: 0;
+ border-radius: var(--radius-sm);
+ padding: 6px 12px;
+ font-size: 13px;
+ font-weight: 500;
+ line-height: 1.4;
+ transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+ transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+ outline: 2px solid var(--accent);
+ outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+ INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+ ========================================================================= */
+@keyframes inspira-aurora {
+ 0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+ 50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+ 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+ 0% { background-position: 0% 50%; }
+ 100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+ 0% { transform: translateX(-140%) skewX(-20deg); }
+ 100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+ from { stroke-dashoffset: 28; }
+ to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+ 0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+ 100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+ position: relative;
+ overflow: hidden;
+ isolation: isolate;
+}
+.inspira-beam-box::before {
+ content: "";
+ position: absolute;
+ inset: -1px;
+ border-radius: inherit;
+ padding: 1.25px;
+ background: conic-gradient(
+ from 0deg at 50% 50%,
+ transparent 0deg,
+ transparent 245deg,
+ #34A853 285deg,
+ #4285F4 322deg,
+ #FBBC05 344deg,
+ #EA4335 356deg,
+ transparent 360deg
+ );
+ -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ pointer-events: none;
+ opacity: 0.78;
+ z-index: 1;
+}
+
+.spotlight-card {
+ position: relative;
+ overflow: hidden;
+}
+.spotlight-card::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ background: radial-gradient(
+ 240px circle at var(--mx, -200px) var(--my, -200px),
+ var(--spotlight-color),
+ transparent 68%
+ );
+ opacity: 0;
+ transition: opacity 220ms ease;
+ pointer-events: none;
+ z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+ position: relative;
+ overflow: hidden;
+ background: linear-gradient(135deg, var(--accent) 0%, #174EA6 100%);
+ color: var(--accent-contrast);
+ font-size: 12.5px;
+ font-weight: 700;
+ padding: 7px 14px;
+ border-radius: var(--radius-md);
+ border: 1px solid rgba(255, 255, 255, 0.22);
+ box-shadow: 0 4px 16px -4px rgba(66, 133, 244, 0.50);
+ white-space: nowrap;
+}
+.mui-btn-contained::after {
+ content: "";
+ position: absolute;
+ top: 0; bottom: 0; left: 0;
+ width: 45%;
+ background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+ transform: translateX(-140%) skewX(-20deg);
+ animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+ pointer-events: none;
+}
+.mui-btn-contained:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 8px 22px -4px rgba(66, 133, 244, 0.62);
+ filter: brightness(1.06);
+}
+.mui-btn-outlined {
+ border: 1px solid var(--border-strong);
+ background: var(--bg-subtle);
+ color: var(--fg);
+ font-size: 12.5px;
+ font-weight: 600;
+ padding: 6px 12px;
+ border-radius: var(--radius-md);
+ white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+ border-color: var(--border-glow);
+ background: var(--accent-tint);
+ color: var(--accent);
+}
+
+/* =========================================================================
+ AURORA HEADER BAR + MORPHING TABS
+ ========================================================================= */
+.inspira-header {
+ height: 60px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 14px;
+ padding: 0 20px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(18px) saturate(160%);
+ -webkit-backdrop-filter: blur(18px) saturate(160%);
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 20;
+ overflow: hidden;
+}
+.inspira-header::before {
+ content: "";
+ position: absolute;
+ inset: -60% -10%;
+ background:
+ radial-gradient(ellipse 34% 120% at 14% 50%, rgba(66, 133, 244, 0.22), transparent 70%),
+ radial-gradient(ellipse 30% 110% at 50% 20%, rgba(52, 168, 83, 0.16), transparent 70%),
+ radial-gradient(ellipse 30% 110% at 86% 60%, rgba(168, 85, 247, 0.16), transparent 70%);
+ animation: inspira-aurora 16s ease-in-out infinite;
+ pointer-events: none;
+ z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+ display: inline-flex;
+ align-items: center;
+ gap: 11px;
+ padding: 4px 8px 4px 2px;
+ border-radius: var(--radius-md);
+ white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+ width: 32px;
+ height: 32px;
+ border-radius: 10px;
+ background: linear-gradient(135deg, #C74634 0%, #E85D04 58%, #F59E0B 100%);
+ display: grid;
+ place-items: center;
+ color: #FFFFFF;
+ box-shadow: 0 0 20px rgba(66, 133, 244, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+ flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+ font-size: 14px;
+ font-weight: 800;
+ letter-spacing: 0.06em;
+ background: linear-gradient(110deg, var(--fg) 20%, #4285F4 44%, #34A853 58%, #A855F7 70%, var(--fg) 85%);
+ background-size: 200% auto;
+ -webkit-background-clip: text;
+ background-clip: text;
+ color: transparent;
+ animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+ font-size: 11px;
+ font-weight: 600;
+ padding: 2px 9px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent);
+ border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ gap: 2px;
+ padding: 4px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+ position: absolute;
+ top: 4px; bottom: 4px; left: 4px;
+ width: 84px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-elevated);
+ border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-sm), 0 0 12px rgba(66, 133, 244, 0.24);
+ transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+ pointer-events: none;
+ z-index: 0;
+}
+.morph-tabs button {
+ position: relative;
+ z-index: 1;
+ padding: 5px 14px;
+ font-size: 12.5px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+ white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+ font-family: var(--font-mono);
+ font-size: 11.5px;
+ font-variant-numeric: tabular-nums;
+ color: var(--fg-secondary);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ white-space: nowrap;
+}
+.inspira-icon-btn {
+ width: 34px;
+ height: 34px;
+ padding: 0;
+ display: inline-grid;
+ place-items: center;
+ border-radius: var(--radius-md);
+ border: 1px solid var(--border);
+ background: var(--bg-subtle);
+ color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+ border-color: var(--border-glow);
+ color: var(--accent);
+ background: var(--accent-tint);
+ transform: translateY(-1px);
+}
+
+/* =========================================================================
+ FILTER TOOLBAR (4 PILLARS + SUB-FILTERS + HALO SEARCH + SWITCH)
+ ========================================================================= */
+.inspira-toolbar {
+ min-height: 52px;
+ padding: 8px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ background: var(--bg-elevated);
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 15;
+}
+#group-list {
+ display: flex;
+ gap: 6px;
+ flex-wrap: wrap;
+ align-items: center;
+}
+.mui-chip,
+#group-list button {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ font-size: 12px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+ border-color: var(--border-strong);
+ color: var(--fg);
+ background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+ width: 7px;
+ height: 7px;
+ border-radius: 50%;
+ background: var(--group-color, var(--accent));
+ box-shadow: 0 0 8px var(--group-color, var(--accent));
+ flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+ background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+ border-color: var(--group-color, var(--accent));
+ color: var(--fg);
+ font-weight: 600;
+ box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+ position: relative;
+ display: flex;
+ align-items: center;
+ border-radius: var(--radius-md);
+ padding: 1px;
+ background: var(--border);
+ transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+ background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+ box-shadow: 0 0 20px -4px rgba(66, 133, 244, 0.55);
+}
+.halo-search-inner {
+ position: relative;
+ display: flex;
+ align-items: center;
+ width: 100%;
+ border-radius: calc(var(--radius-md) - 1px);
+ background: var(--bg-elevated);
+}
+.halo-search svg {
+ position: absolute;
+ left: 10px;
+ width: 14px;
+ height: 14px;
+ color: var(--fg-muted);
+ pointer-events: none;
+ transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+ width: 228px;
+ height: 32px;
+ padding: 0 42px 0 31px;
+ border: 0;
+ border-radius: inherit;
+ background: transparent;
+ font-size: 12.5px;
+ color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+ position: absolute;
+ right: 7px;
+ font-family: var(--font-mono);
+ font-size: 10px;
+ font-weight: 600;
+ padding: 1px 5px;
+ border-radius: 5px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-muted);
+ pointer-events: none;
+}
+
+.mui-switch-label {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ font-size: 12px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ cursor: pointer;
+ white-space: nowrap;
+ user-select: none;
+}
+.mui-switch {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 32px;
+ height: 18px;
+ border-radius: 99px;
+ background: var(--border-strong);
+ position: relative;
+ cursor: pointer;
+ margin: 0;
+ transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+ content: "";
+ position: absolute;
+ top: 2px; left: 2px;
+ width: 14px; height: 14px;
+ border-radius: 50%;
+ background: #fff;
+ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+ transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+ background: var(--accent);
+ box-shadow: 0 0 12px rgba(66, 133, 244, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+ MAIN 3-PANE WORKSPACE
+ ========================================================================= */
+main {
+ height: calc(100dvh - 112px);
+ min-height: 520px;
+ display: grid;
+ grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+ overflow: hidden;
+ background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+ PANE 1: 3D STAGE (GOOGLE TPU v7 IRONWOOD 64-CHIP LIQUID-COOLED RACK)
+ ========================================================================= */
+#stage {
+ position: relative;
+ min-width: 0;
+ background: var(--bg-canvas);
+ overflow: hidden;
+ border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ letter-spacing: 0.10em;
+ color: var(--accent);
+ text-transform: uppercase;
+}
+#stage > .pane-label {
+ position: absolute;
+ top: 14px; left: 14px; right: 14px;
+ z-index: 3;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ pointer-events: none;
+}
+.pane-badge {
+ white-space: nowrap;
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ padding: 4px 11px;
+ border-radius: var(--radius-pill);
+ box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+ font-family: var(--font-sans);
+ font-size: 11.5px;
+ font-weight: 500;
+ letter-spacing: 0;
+ text-transform: none;
+ color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+ position: absolute;
+ top: 50px; left: 14px;
+ z-index: 3;
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+ padding: 5px 11px;
+ font-size: 12px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+ background: var(--accent-tint);
+ color: var(--accent);
+ transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+ position: absolute;
+ bottom: 10px; left: 14px; right: 14px;
+ font-size: 11px;
+ color: var(--fg-muted);
+ display: flex;
+ justify-content: space-between;
+ gap: 10px;
+ pointer-events: none;
+ z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+ position: absolute;
+ transform: translate(-50%, -50%);
+ pointer-events: auto;
+ background: var(--bg-glass);
+ backdrop-filter: blur(10px);
+ -webkit-backdrop-filter: blur(10px);
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-pill);
+ font-size: 11.5px;
+ font-weight: 600;
+ padding: 4px 11px;
+ white-space: nowrap;
+ color: var(--fg);
+ box-shadow: var(--shadow-md);
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+}
+.hotspot::before {
+ content: "";
+ width: 7px; height: 7px;
+ border-radius: 50%;
+ background: var(--hs-color, var(--accent));
+ box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+ border-color: var(--hs-color, var(--accent));
+ transform: translate(-50%, -50%) scale(1.06);
+ box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ border-color: transparent;
+ box-shadow: 0 6px 20px rgba(66, 133, 244, 0.48);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+ position: absolute;
+ transform: translate(-50%, -100%);
+ background: var(--bg-glass);
+ backdrop-filter: blur(10px);
+ padding: 5px 10px;
+ border: 1px solid var(--border-glow);
+ border-radius: var(--radius-sm);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--fg);
+ max-width: 196px;
+ text-align: center;
+ line-height: 1.4;
+ box-shadow: var(--shadow-md);
+}
+.part-label::after {
+ content: "";
+ position: absolute;
+ bottom: -10px; left: 50%;
+ height: 10px; width: 1.5px;
+ background: var(--accent);
+}
+#scene-loading {
+ position: absolute;
+ top: 50%; left: 50%;
+ transform: translate(-50%, -50%);
+ padding: 12px 18px;
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ font-size: 13px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ box-shadow: var(--shadow-md);
+ z-index: 4;
+}
+#scene-error {
+ position: absolute;
+ bottom: 56px; left: 14px; right: 14px;
+ background: var(--bg-card-solid);
+ border: 1px solid #EF4444;
+ border-radius: var(--radius-md);
+ padding: 12px 14px;
+ font-size: 13px;
+ color: var(--fg);
+ z-index: 10;
+}
+
+#scene-controls {
+ position: absolute;
+ bottom: 34px; left: 14px; right: 14px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 12px 14px;
+ box-shadow: var(--shadow-lg);
+ z-index: 3;
+}
+.control-title {
+ font-size: 12.5px;
+ font-weight: 700;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 8px;
+ color: var(--fg);
+}
+.control-title span {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ color: var(--accent);
+ font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ font-size: 12px;
+ font-weight: 500;
+ white-space: nowrap;
+ color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 110px;
+ height: 4px;
+ background: var(--border-strong);
+ border-radius: 99px;
+ cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+ appearance: none;
+ -webkit-appearance: none;
+ width: 15px; height: 15px;
+ border-radius: 50%;
+ background: var(--accent);
+ border: 2px solid var(--bg-elevated);
+ box-shadow: 0 0 10px rgba(66, 133, 244, 0.7);
+}
+#play {
+ min-width: 72px;
+ height: 30px;
+ padding: 0 12px;
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ font-size: 12px;
+ font-weight: 700;
+ border-radius: var(--radius-sm);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+}
+.playback select {
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-sm);
+ background: var(--bg-elevated);
+ padding: 4px 8px;
+ font-size: 12px;
+ color: var(--fg);
+}
+#readouts {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ color: var(--accent);
+ margin-left: auto;
+}
+
+/* =========================================================================
+ PANE 2: ECOSYSTEM NETWORK
+ ========================================================================= */
+#network-panel {
+ position: relative;
+ min-width: 0;
+ overflow: hidden;
+ background-color: var(--bg);
+ background-image:
+ linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+ linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+ radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+ background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(66, 133, 244, 0.09), transparent 65%);
+ z-index: 0;
+}
+.network-heading {
+ position: absolute;
+ top: 16px; left: 20px; right: 20px;
+ pointer-events: none;
+ z-index: 2;
+}
+.network-heading h1 {
+ font-size: 19px;
+ line-height: 1.35;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ margin: 4px 0 2px;
+ color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.92; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+ fill: var(--accent-tint);
+ stroke: var(--accent);
+ stroke-width: 2;
+ filter: drop-shadow(0 0 10px rgba(66, 133, 244, 0.38));
+}
+.node-abbr {
+ font: 700 10px var(--font-mono);
+ text-anchor: middle;
+ letter-spacing: 0.02em;
+ fill: var(--fg);
+ pointer-events: none;
+}
+.node-name {
+ font: 500 12px var(--font-sans);
+ text-anchor: middle;
+ fill: var(--fg);
+ opacity: 0.88;
+ paint-order: stroke;
+ stroke: var(--svg-stroke-bg);
+ stroke-width: 4px;
+ stroke-linejoin: round;
+ pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); opacity: 1; }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.22; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+ stroke-width: 2.5;
+ opacity: 0.96;
+ stroke-dasharray: 6 4;
+ animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+ font: 600 11px var(--font-sans);
+ text-anchor: middle;
+ paint-order: stroke;
+ stroke: var(--svg-stroke-bg);
+ stroke-width: 4.5px;
+ stroke-linejoin: round;
+ pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+ position: absolute;
+ bottom: 12px; left: 12px;
+ max-width: calc(100% - 148px);
+ overflow-x: auto;
+ scrollbar-width: none;
+ white-space: nowrap;
+ display: inline-flex;
+ gap: 7px;
+ align-items: center;
+ padding: 5px 9px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ font-size: 11px;
+ font-weight: 500;
+ color: var(--fg-secondary);
+ box-shadow: var(--shadow-sm);
+ z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+ content: "";
+ width: 7px; height: 7px;
+ background: var(--accent-2);
+ box-shadow: 0 0 8px var(--accent-2);
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 5px;
+}
+
+.network-tools {
+ position: absolute;
+ right: 16px; bottom: 12px;
+ display: inline-flex;
+ align-items: center;
+ gap: 3px;
+ padding: 3px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ box-shadow: var(--shadow-md);
+ z-index: 2;
+}
+.network-tools button {
+ padding: 5px 11px;
+ font-size: 12px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+ position: absolute;
+ z-index: 6;
+ left: 18px; right: 18px; bottom: 56px;
+ padding: 16px 18px;
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-glow);
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-lg);
+ font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+ display: inline-block;
+ margin-top: 6px;
+ font-size: 11px;
+ font-weight: 700;
+ padding: 2px 9px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent);
+ border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+ float: right;
+ width: 28px; height: 28px;
+ padding: 0;
+ display: inline-grid;
+ place-items: center;
+ border-radius: var(--radius-sm);
+ color: var(--fg-muted);
+ font-size: 17px;
+ line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+ PANE 3: INSPECTOR SIDEBAR
+ ========================================================================= */
+#sidebar {
+ overflow-y: auto;
+ padding: 20px 20px 26px;
+ border-left: 1px solid var(--border);
+ background: var(--bg-elevated);
+ position: relative;
+}
+.eyebrow {
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ letter-spacing: 0.09em;
+ color: var(--accent);
+ text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+ font-size: 11.5px;
+ font-weight: 500;
+ padding: 4px 10px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-pill);
+ color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+ border-color: var(--border-glow);
+ background: var(--accent-tint);
+ color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+ background: linear-gradient(135deg, var(--accent), #174EA6);
+ color: var(--accent-contrast);
+ border-color: transparent;
+ font-weight: 700;
+}
+
+.section-heading {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-top: 1px solid var(--border);
+ padding-top: 14px;
+ margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+ font-family: var(--font-mono);
+ font-size: 11px;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-muted);
+}
+
+.company {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ text-align: left;
+ padding: 12px 13px;
+ margin-bottom: 8px;
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+ width: 36px; height: 36px;
+ border-radius: 10px;
+ border: 1px solid var(--border-strong);
+ background: var(--bg-subtle);
+ color: var(--fg);
+ display: grid;
+ place-items: center;
+ flex-shrink: 0;
+ font: 700 10px var(--font-mono);
+ letter-spacing: 0.02em;
+ position: relative;
+ overflow: hidden;
+}
+.badge::after {
+ content: "";
+ position: absolute;
+ left: 0; right: 0; bottom: 0;
+ height: 3px;
+ background: var(--badge-color, var(--accent));
+ box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+}
+.company strong {
+ font-size: 13.5px;
+ font-weight: 700;
+ line-height: 1.4;
+ display: block;
+ color: var(--fg);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+.company-kpi-pill {
+ flex-shrink: 0;
+ font-family: var(--font-mono);
+ font-size: 10.5px;
+ font-weight: 600;
+ padding: 2px 7px;
+ border-radius: var(--radius-pill);
+ background: var(--accent-tint);
+ color: var(--accent-2);
+ border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+ font-size: 12.5px !important;
+ line-height: 1.5 !important;
+ margin: 4px 0 0 !important;
+ color: var(--fg-secondary);
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+ background: var(--accent-tint);
+ border-color: var(--accent);
+ box-shadow: 0 0 18px -6px rgba(66, 133, 244, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.analogy-box {
+ background: rgba(52, 168, 83, 0.08);
+ border: 1px solid rgba(52, 168, 83, 0.28);
+ border-radius: var(--radius-md);
+ padding: 11px 13px;
+ margin: 10px 0 12px;
+ font-size: 13.5px;
+ color: var(--fg);
+ line-height: 1.68;
+}
+.analogy-box strong { color: var(--accent-2); font-weight: 700; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+ padding: 10px;
+ margin-bottom: 8px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+ margin-left: auto;
+ font-size: 10.5px;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border);
+ color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+ position: sticky;
+ bottom: -26px;
+ margin: 14px -20px -26px;
+ background: var(--bg-glass);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border-top: 1px solid var(--border-glow);
+ box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+ padding: 12px 20px;
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ font-size: 12.5px;
+ z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* =========================================================================
+ ANIMATED MODAL DIALOG
+ ========================================================================= */
+dialog {
+ border: 1px solid var(--border-strong);
+ border-radius: var(--radius-lg);
+ background: var(--bg-card-solid);
+ color: var(--fg);
+ width: min(920px, calc(100% - 32px));
+ max-height: calc(100dvh - 44px);
+ padding: 0;
+ box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+ position: sticky;
+ top: 0;
+ background: var(--bg-glass);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ border-bottom: 1px solid var(--border);
+ padding: 13px 22px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-family: var(--font-mono);
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: 0.08em;
+ color: var(--accent);
+ z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+ width: 100%;
+ border-collapse: collapse;
+ font-size: 13.5px;
+ margin-top: 14px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+ min-width: 0;
+ border-top: 0;
+ margin-top: 0;
+ padding: 16px;
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--accent);
+ margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+ COMPREHENSION & CLARITY UPGRADES
+ ========================================================================= */
+.zone-panel {
+ fill: var(--bg-subtle);
+ stroke: var(--border);
+ stroke-width: 1.2;
+ stroke-dasharray: 4 3;
+ rx: 18;
+ transition: fill 180ms, stroke 180ms;
+}
+.zone-panel.active {
+ fill: color-mix(in srgb, var(--zone-color, var(--accent)) 8%, transparent);
+ stroke: color-mix(in srgb, var(--zone-color, var(--accent)) 55%, transparent);
+ stroke-dasharray: none;
+}
+.zone-tag {
+ font: 600 10px var(--font-mono);
+ fill: var(--fg-muted);
+ letter-spacing: 0.06em;
+ pointer-events: none;
+}
+.company-node.core-node .node-card {
+ stroke: var(--accent);
+ stroke-width: 2;
+ filter: drop-shadow(0 0 12px rgba(66, 133, 244, 0.35));
+}
+.company-node.core-node .node-name { font-weight: 700; fill: var(--fg); }
+
+.legend-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--fg-secondary); }
+.legend-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.scene-toolbar button[aria-pressed="true"] {
+ background: var(--accent);
+ color: var(--accent-contrast);
+ box-shadow: 0 2px 10px rgba(66, 133, 244, 0.4);
+}
+.stage-color-key {
+ position: absolute;
+ left: 14px;
+ bottom: 36px;
+ z-index: 2;
+ display: inline-flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ padding: 5px 10px;
+ border-radius: var(--radius-pill);
+ background: var(--bg-glass);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid var(--border);
+ font-size: 10.5px;
+ color: var(--fg-secondary);
+ pointer-events: none;
+ transition: opacity 200ms ease;
+}
+.stage-color-key.shifted { bottom: 158px; }
+.stage-color-key span { display: inline-flex; align-items: center; gap: 4px; }
+.stage-color-key i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+
+.kpi-strip {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 9px;
+ margin: 12px 0 14px;
+}
+.kpi-item {
+ padding: 11px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+ font-family: var(--font-mono);
+ font-size: 18px;
+ font-weight: 700;
+ color: var(--fg);
+ letter-spacing: -0.02em;
+ line-height: 1.25;
+ font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+/* Clickable Revenue Mix Card */
+.mix-card {
+ display: block;
+ padding: 12px 13px;
+ margin: 0 0 14px;
+ border-radius: var(--radius-md);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: inherit;
+ text-decoration: none;
+}
+.mix-card-link {
+ cursor: pointer;
+ transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+ transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+ box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+ text-decoration: none;
+ border-color: var(--border-glow);
+ background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+ transform: translateY(-1px);
+ box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+ display: inline-flex;
+ align-items: center;
+ font-style: normal;
+ font-family: var(--font-sans);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--accent);
+ margin-left: 5px;
+ transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 8px;
+ margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+ display: flex;
+ height: 10px;
+ border-radius: 99px;
+ overflow: hidden;
+ gap: 2px;
+ margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 5px 10px;
+ font-size: 11.5px;
+ color: var(--fg-secondary);
+}
+.mix-legend-item {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 4px; }
+.pillar-row {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ text-align: left;
+ padding: 10px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+}
+.pillar-row:hover {
+ border-color: var(--p-color, var(--accent));
+ background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+ transform: translateY(-1px);
+}
+.pillar-num {
+ width: 28px;
+ height: 28px;
+ border-radius: 8px;
+ display: grid;
+ place-items: center;
+ flex-shrink: 0;
+ font-family: var(--font-mono);
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--p-color, var(--accent));
+ background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+ border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ padding: 8px 10px;
+ margin: 0 0 12px;
+ border-radius: var(--radius-md);
+ background: var(--accent-tint);
+ border: 1px solid var(--border-glow);
+ font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+ padding: 4px 9px;
+ font-size: 11.5px;
+ font-weight: 600;
+ border-radius: var(--radius-sm);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-strong);
+ color: var(--fg);
+ white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.back-overview-btn {
+ padding: 3px 9px;
+ font-size: 11.5px;
+ font-weight: 600;
+ border-radius: var(--radius-pill);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ color: var(--fg-secondary);
+}
+.back-overview-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
+.stat-card {
+ padding: 10px 11px;
+ border-radius: var(--radius-md);
+ background: var(--bg-subtle);
+ border: 1px solid var(--border);
+ border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+ display: block;
+ font-family: var(--font-mono);
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--fg);
+ margin: 3px 0 1px;
+ line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section { margin: 14px 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.detail-section-label {
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--fg-muted);
+ letter-spacing: 0.04em;
+ margin-bottom: 7px;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+}
+.logic-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+.logic-bullets li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.65; color: var(--fg-secondary); }
+.logic-bullets li::before {
+ content: "";
+ position: absolute;
+ left: 0;
+ top: 9px;
+ width: 5px;
+ height: 5px;
+ border-radius: 50%;
+ background: var(--accent);
+}
+.rel-dir-tag {
+ font-size: 10px;
+ font-weight: 700;
+ padding: 1px 6px;
+ border-radius: 4px;
+ margin-right: 4px;
+ background: var(--accent-tint);
+ color: var(--accent-2);
+}
+
+/* =========================================================================
+ RESPONSIVE BREAKPOINTS
+ ========================================================================= */
+@media (min-width: 981px) {
+ body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+ .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+ main { flex: 1; height: auto; }
+}
+.mobile-bottom-nav { display: none; }
+.mobile-toast { display: none; }
+
+@media (max-width: 980px) {
+ html, body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+ .inspira-header { flex-shrink: 0; height: auto; min-height: 52px; padding: 8px 14px; gap: 8px; }
+ .inspira-brand-pill, #inventory, #view-tabs { display: none !important; }
+ .header-right { display: flex !important; gap: 6px; margin-left: auto; }
+ #btn-primer-modal { padding: 5px 10px; font-size: 12px; }
+ .inspira-icon-btn { width: 32px; height: 32px; }
+
+ .inspira-toolbar { flex-shrink: 0; min-height: 0; padding: 8px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
+ #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding: 1px 0; }
+ #group-list::-webkit-scrollbar { display: none; }
+ .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 6px 11px; min-height: 32px; }
+ .search-tools { width: 100%; gap: 7px; }
+ .halo-search { flex: 1; min-width: 0; }
+ .halo-search input[type="search"] { width: 100%; height: 36px; padding-right: 10px; font-size: 14px; }
+ .inspira-kbd { display: none; }
+ .mui-switch-label { gap: 5px; font-size: 12px; }
+ #clear-filters { padding: 6px 11px; min-height: 36px; font-size: 12px; }
+
+ main { flex: 1; min-height: 0; height: auto; display: block !important; position: relative; overflow: hidden; }
+ main #stage, main #network-panel, main #sidebar { display: none !important; width: 100%; height: 100%; border: 0; }
+ main[data-mobile-tab="overview"] #sidebar { display: block !important; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 26px; }
+ main[data-mobile-tab="network"] #network-panel { display: block !important; }
+ main[data-mobile-tab="stage"] #stage { display: block !important; }
+
+ #stage > .pane-label { top: 10px; left: 10px; right: 10px; }
+ #configuration-label { display: none; }
+ .scene-toolbar { top: 44px; left: 10px; max-width: calc(100% - 20px); overflow-x: auto; scrollbar-width: none; gap: 3px; padding: 3px; }
+ .scene-toolbar::-webkit-scrollbar { display: none; }
+ .scene-toolbar button { flex-shrink: 0; padding: 6px 11px; min-height: 32px; font-size: 12px; }
+ .hotspot { font-size: 10.5px; padding: 4px 8px; gap: 5px; }
+ .part-label { font-size: 10.5px; padding: 4px 8px; max-width: 156px; }
+ .stage-color-key { left: 10px; right: 10px; bottom: 32px; justify-content: center; font-size: 10px; gap: 6px; padding: 4px 8px; }
+ .stage-color-key.shifted { bottom: 152px; }
+ #scene-controls { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; border-radius: var(--radius-md); }
+ #scene-footer { bottom: 8px; left: 10px; right: 10px; font-size: 10.5px; }
+ #scene-footer > span:last-child { display: none; }
+ #scene-caption { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+ .network-heading { top: 10px; left: 12px; right: 12px; }
+ .network-heading h1 { font-size: 15.5px; line-height: 1.3; margin: 2px 0; }
+ .network-heading p { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ #network-host { inset: 66px 0 56px; }
+ .network-legend { left: 10px; right: 112px; bottom: 10px; padding: 5px 10px; gap: 8px; overflow-x: auto; white-space: nowrap; }
+ .network-tools { right: 10px; bottom: 10px; padding: 2px; }
+ .network-tools button { padding: 6px 9px; min-height: 30px; font-size: 12px; }
+ #relation-popover { left: 10px; right: 10px; bottom: 54px; padding: 13px 14px; max-height: 44%; overflow-y: auto; }
+
+ .mobile-bottom-nav {
+ flex-shrink: 0;
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 6px;
+ padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+ background: var(--bg-glass);
+ backdrop-filter: blur(18px) saturate(160%);
+ -webkit-backdrop-filter: blur(18px) saturate(160%);
+ border-top: 1px solid var(--border);
+ z-index: 25;
+ }
+ .mobile-bottom-nav button {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 2px;
+ padding: 6px 4px;
+ min-height: 44px;
+ border-radius: var(--radius-md);
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--fg-secondary);
+ position: relative;
+ }
+ .mobile-bottom-nav button svg { width: 17px; height: 17px; }
+ .mobile-bottom-nav button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); box-shadow: inset 0 0 0 1px var(--border-glow); }
+ .mobile-nav-dot {
+ position: absolute;
+ top: 5px;
+ right: calc(50% - 16px);
+ width: 6px; height: 6px;
+ border-radius: 50%;
+ background: var(--accent-2);
+ box-shadow: 0 0 6px var(--accent-2);
+ display: none;
+ }
+ .mobile-bottom-nav button.has-badge .mobile-nav-dot { display: block; }
+
+ .mobile-toast {
+ position: fixed;
+ left: 12px; right: 12px;
+ bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+ z-index: 30;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ padding: 10px 12px;
+ border-radius: var(--radius-md);
+ background: var(--bg-card-solid);
+ border: 1px solid var(--border-glow);
+ box-shadow: var(--shadow-lg);
+ font-size: 12.5px;
+ color: var(--fg);
+ }
+ .mobile-toast-text { min-width: 0; flex: 1; }
+ .mobile-toast-text strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .mobile-toast-text span { display: block; font-size: 11px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+ dialog { width: 100%; max-width: 100%; max-height: 86dvh; margin: auto 0 0 0; border-radius: 18px 18px 0 0; border-bottom: 0; }
+ .dialog-top { padding: 12px 16px; }
+ #dialog-content { padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+ .profile h1 { font-size: 19px; }
+ .profile td:first-child { width: 88px; }
+ #compare-bar { bottom: -26px; margin: 14px -14px -26px; padding: 10px 14px; }
+}
+</style>
+</head>
+<body>
+<header class="inspira-header">
+ <button id="home" class="inspira-brand" type="button">
+ <span class="inspira-brand-orb" aria-hidden="true">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="4" y="3" width="16" height="6" rx="1.5"/>
+ <rect x="4" y="15" width="16" height="6" rx="1.5"/>
+ <line x1="8" y1="9" x2="8" y2="15"/>
+ <line x1="16" y1="9" x2="16" y2="15"/>
+ <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+ </svg>
+ </span>
+ <span class="inspira-brand-text">
+ <span class="inspira-brand-title">ORACLE ATLAS</span>
+ <span class="inspira-brand-pill">AI云与数据库帝国：Zettascale超算 × 吉瓦能源 × 四大壁垒 × 双CEO铁军</span>
+ </span>
+ </button>
+
+ <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+ <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+ <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+ <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+ <button type="button" data-layout="facility" aria-pressed="false">3D 硬件拆解</button>
+ </nav>
+
+ <div class="header-right">
+ <span id="inventory"></span>
+ <button id="btn-primer-modal" class="mui-btn-outlined" type="button">3分钟速览</button>
+ <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+ <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+ </svg>
+ <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="12" r="5"/>
+ <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+ <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+ <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+ <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+ </svg>
+ </button>
+ </div>
+</header>
+
+<div class="inspira-toolbar">
+ <div id="group-list" role="toolbar" aria-label="四大维度与生态环节筛选"></div>
+ <div class="search-tools">
+ <div class="halo-search"><div class="halo-search-inner">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+ </svg>
+ <input id="global-search" type="search" placeholder="搜英伟达、Bloom、OpenAI、埃里森或马古尔克" aria-label="搜索供应商、全球市场、AI壁垒或管理层">
+ <span class="inspira-kbd">⌘K</span>
+ </div></div>
+ <label class="mui-switch-label">
+ <input id="listed-only" class="mui-switch" type="checkbox">
+ <span>仅看上市公司</span>
+ </label>
+ <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+ </div>
+</div>
+
+<main id="workspace" data-layout="linked" data-mobile-tab="overview">
+ <section id="stage" aria-label="可旋转的 Oracle OCI Zettascale10 液冷超级计算机柜三维拆解图谱">
+ <div class="pane-label">
+ <span class="pane-badge">01 / OCI ZETTASCALE10</span>
+ <span id="configuration-label" class="pane-badge">80万GPU · 17 ZFLOPS</span>
+ </div>
+ <svg id="hotspot-lines" aria-hidden="true"></svg>
+ <div id="hotspots"></div>
+ <div class="scene-toolbar">
+ <button id="back" type="button">机柜全景</button>
+ <button id="quick-xray" type="button" aria-pressed="false">透视</button>
+ <button id="quick-explode" type="button" aria-pressed="false">一键拆解</button>
+ <button id="reset" type="button">复位视角</button>
+ <button id="front" type="button">正面</button>
+ </div>
+ <div id="stage-color-key" class="stage-color-key hidden" aria-hidden="true">
+ <span><i style="background:#C74634"></i>Vera Rubin NVL72</span>
+ <span><i style="background:#0EA5E9"></i>Acceleron RoCE 光网</span>
+ <span><i style="background:#F59E0B"></i>Bloom 800V DC 供能</span>
+ <span><i style="background:#10B981"></i>闭环零蒸发液冷 CDU</span>
+ </div>
+ <div id="part-labels"></div>
+ <div id="scene-loading" role="status">正在构建 Oracle OCI Zettascale10 液冷机柜、Acceleron 光网与吉瓦能源光环…</div>
+ <div id="scene-error" class="hidden" role="alert"></div>
+ <div id="scene-controls" class="inspira-beam-box hidden"></div>
+ <div id="scene-footer">
+ <span id="scene-caption">点选机柜模块或四大支柱热点，一键拆解 AI 算力供应链、吉瓦能源、多云护城河与双CEO铁军</span>
+ <span>拖动旋转 · 滚轮缩放</span>
+ </div>
+ </section>
+
+ <section id="network-panel">
+ <div id="network-glow" aria-hidden="true"></div>
+ <div class="network-heading">
+ <div class="pane-label">02 / AI CLOUD &amp; DATABASE NETWORK</div>
+ <h1 id="network-title">一座吉瓦级 OCI 液冷超算，撬动 $6,380 亿 RPO 与全球企业数据库帝国</h1>
+ <p id="network-subtitle">英伟达/AMD/英特尔多芯片 × Bloom 2.8GW燃料电池与Acceleron光网 × 四大壁垒 × Stargate巨鲸 × 创始人双CEO铁军</p>
+ </div>
+ <div id="network-host"></div>
+ <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="生态连接详情"></div>
+ <div class="network-legend">
+ <label><input id="technology-edges" type="checkbox" checked>维度归属</label>
+ <label><input id="relation-edges" type="checkbox" checked>生态连线</label>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#C74634"></i>供应</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#10B981"></i>壁垒</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#F59E0B"></i>市场</span>
+ <span class="legend-chip"><i class="legend-swatch" style="background:#8B5CF6"></i>人才</span>
+ <span class="legend-dot">上市</span>
+ </div>
+ <div class="network-tools">
+ <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+ <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+ <button id="zoom-fit" type="button">全景</button>
+ </div>
+ </section>
+
+ <aside id="sidebar">
+ <div id="selection-info"></div>
+ <div id="topic-tabs"></div>
+ <div id="company-detail"></div>
+ <div class="section-heading">
+ <h2 id="company-list-title">从四大维度读懂甲骨文 AI 云与数据库护城河</h2>
+ <span id="related-count"></span>
+ </div>
+ <div id="companies"></div>
+ <div id="compare-bar" class="hidden"></div>
+ </aside>
+
+</main>
+
+<div id="mobile-toast" class="mobile-toast hidden" role="status" aria-live="polite">
+ <div class="mobile-toast-text">
+ <strong id="mobile-toast-title"></strong>
+ <span id="mobile-toast-sub"></span>
+ </div>
+ <button id="mobile-toast-go" class="mui-btn-contained" type="button">看详情 →</button>
+</div>
+
+<nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="移动端视图切换">
+ <button type="button" data-mobile-tab="overview" aria-pressed="true">
+ <span class="mobile-nav-dot" aria-hidden="true"></span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+ <span>概览与节点</span>
+ </button>
+ <button type="button" data-mobile-tab="network" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.2" y2="16.8"/><line x1="12" y1="7.5" x2="17.8" y2="16.8"/></svg>
+ <span>生态图谱</span>
+ </button>
+ <button type="button" data-mobile-tab="stage" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+ <span>3D 拆解</span>
+ </button>
+</nav>
+
+<dialog id="company-dialog">
+ <div class="dialog-top">
+ <span>GOOGLE ATLAS · TPU供应链 / 全球市场 / AI护城河 / 核心团队深度档案</span>
+ <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+ </div>
+ <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+ 1. GROUNDED GOOGLE / ALPHABET 4-PILLAR DATA (FY2025 & Q3 2026)
+ ========================================================= */
+const GROUPS = [
+  {
+    id:'suppliers_semi',
+    pillar:'01 算力供应链 · 芯片与整柜',
+    name:'算力芯片与机柜',
+    color:'#C74634',
+    anchor:[-0.45, 2.75, 0.25],
+    hotspotOffset:[-102, -48],
+    topics:['sup.multi_silicon','sup.liquid_racks']
+  },
+  {
+    id:'suppliers_sys',
+    pillar:'01 算力供应链 · 光网与吉瓦能源',
+    name:'光互连与吉瓦能源',
+    color:'#0EA5E9',
+    anchor:[-0.20, 1.35, -0.20],
+    hotspotOffset:[-98, 86],
+    topics:['sup.acceleron_net','sup.gw_power']
+  },
+  {
+    id:'tech_moats',
+    pillar:'03 四大AI云与数据库壁垒',
+    name:'四大AI云护城河',
+    color:'#10B981',
+    anchor:[ 0.05, 3.35, 0.35],
+    hotspotOffset:[ 0, -125],
+    topics:['moat.oci_zetta','moat.db_multicloud','moat.saas_health','moat.rpo_prepaid']
+  },
+  {
+    id:'customers',
+    pillar:'02 全球市场与AI巨鲸客户',
+    name:'全球市场与AI巨鲸',
+    color:'#F59E0B',
+    anchor:[ 1.15, 2.95, 0.05],
+    hotspotOffset:[ 112, -64],
+    topics:['cust.global_regions','cust.ai_whales']
+  },
+  {
+    id:'talent_org',
+    pillar:'04 创始人与双CEO铁军',
+    name:'创始人与双CEO',
+    color:'#8B5CF6',
+    anchor:[ 1.15, 1.45, -0.15],
+    hotspotOffset:[ 96, 84],
+    topics:['talent.founders_coceo','talent.oci_product']
+  }
+];
+
+const TOPICS = {
+  // 1. Suppliers - Compute & Racks
+  'sup.multi_silicon': {
+    id:'sup.multi_silicon', name:'英伟达 Vera Rubin × AMD EPYC/MI450 × 英特尔 X14 多芯片超算', group:'suppliers_semi',
+    characteristic:'甲骨文在 AI World 2026 确立多架构可互换（Fungibility）超算路线：率先上线 NVIDIA Vera Rubin NVL72 与 40 万颗 GB200，同时引入第六代 AMD EPYC E7 / Pensando DPU 与 Intel Diamond Rapids X14，满足前沿训练与 Agent 工具调度。',
+    labels:[
+      {text:'NVIDIA Vera Rubin NVL72 · 最高80万GPU', point:[-0.28, 2.65, 0.30]},
+      {text:'AMD E7 + Pensando / Intel X14 多芯片', point:[0.28, 2.65, 0.30]}
+    ]
+  },
+  'sup.liquid_racks': {
+    id:'sup.liquid_racks', name:'超微电脑 SMCI × 戴尔科技 AI Factory 液冷整机柜交付', group:'suppliers_semi',
+    characteristic:'面对吉瓦级 AI 数据中心紧迫交付期，Supermicro 的直接液冷（DLC）积木式整柜与 Dell AI Factory 的高可靠企业级交付体系，共同保障 OCI 旗舰园区实现机柜级快速通电上线。',
+    labels:[
+      {text:'Supermicro DLC 液冷整机柜集成', point:[0.35, 2.05, 0.30]},
+      {text:'Dell AI Factory 超算与混合云交付', point:[-0.25, 1.05, 0.28]}
+    ]
+  },
+  // 2. Suppliers - Optical Networking & GW Power
+  'sup.acceleron_net': {
+    id:'sup.acceleron_net', name:'Oracle Acceleron RoCEv2 × Arista & 博通 800G 扁平光网', group:'suppliers_sys',
+    characteristic:'自研 Oracle Acceleron 将 GPU 网卡化为微型交换机并连接多条独立网络平面，结合 Arista 400G/800G 以太网交换机与博通高密交换芯片、LPO 省电光模块，实现 2.1 Eb/s RDMA 吞吐与 <10 微秒极低延迟。',
+    labels:[
+      {text:'Arista + 博通 800G 开放以太网交换', point:[0.0, 3.62, 0.35]},
+      {text:'Acceleron 多平面 RoCEv2 (<10μs)', point:[0.0, 2.95, 0.42]}
+    ]
+  },
+  'sup.gw_power': {
+    id:'sup.gw_power', name:'Bloom Energy 2.8GW 燃料电池 × Crusoe 吉瓦园区 × 维谛闭环液冷', group:'suppliers_sys',
+    characteristic:'破解 AI 时代最大电网排队瓶颈：与 Bloom Energy 签下最高 2.8 GW 燃料电池（55 天极速通电、支持原生 800V DC 直供），携手 Crusoe 提前建成德州阿比林 1.2 GW 旗舰基地，并采用 Vertiv 2.3 MW 闭环零蒸发冷却系统。',
+    labels:[
+      {text:'Bloom Energy 最高 2.8GW 800V DC 直供', point:[0.88, 1.55, 0.15]},
+      {text:'Vertiv 2.3MW 闭环零蒸发液冷 CDU', point:[-0.88, 1.55, 0.15]}
+    ]
+  },
+  // 3. Four Moats
+  'moat.oci_zetta': {
+    id:'moat.oci_zetta', name:'壁垒①：OCI Zettascale10 超算与 IaaS 暴涨 146%', group:'tech_moats',
+    characteristic:'单集群最高 80 万颗 GPU、峰值超 17 ZettaFLOPS，依托 Acceleron 多平面故障自愈网络大幅减少大模型训练中断。Q2 FY27 云基建（IaaS）单季飙升 146% 至 100 亿美元，成为全球增速最快的超大规模云。',
+    labels:[{text:'Q2 FY27 IaaS $100亿 (+146% YoY)', point:[0.0, 3.10, 0.55]}]
+  },
+  'moat.db_multicloud': {
+    id:'moat.db_multicloud', name:'壁垒②：Oracle AI Database 多云渗透（AWS/Azure/GCP）', group:'tech_moats',
+    characteristic:'把甲骨文 Exadata 机柜直接部署进 AWS、Microsoft Azure 与 Google Cloud 机房，叠加内置向量索引与 NVIDIA cuVS GPU 加速，企业核心数据无需迁出即可无缝接入各大云大模型。',
+    labels:[{text:'Database@AWS / Azure / GCP 全互通', point:[0.0, 2.35, 0.55]}]
+  },
+  'moat.saas_health': {
+    id:'moat.saas_health', name:'壁垒③：Fusion ERP + NetSuite + Oracle Health 行业云', group:'tech_moats',
+    characteristic:'Q2 FY27 云应用（SaaS）稳增 10% 至 43 亿美元（FY26 全年 159 亿美元）。通过内嵌行业 AI Agent，甲骨文行业 SaaS 中按消费/业务结果计费的收入占比已达 25%，打破传统按席位收费上限。',
+    labels:[{text:'Q2 SaaS $43亿 · 25% 消费/结果计费', point:[0.0, 1.65, 0.55]}]
+  },
+  'moat.rpo_prepaid': {
+    id:'moat.rpo_prepaid', name:'壁垒④：$6,380 亿在手订单（RPO）与 $750 亿客户预付硬件', group:'tech_moats',
+    characteristic:'截至 2026 年 11 月末 RPO 高达 6,380 亿美元（同比 +$1,150 亿），其中客户预付或自带 GPU 硬件达 750 亿美元，大幅压缩前期现金流压力；本轮最后 200 亿美元融资已完成，预计 2H FY28 自由现金流转正。',
+    labels:[{text:'RPO $6,380亿 · 预付/自带硬件 $750亿', point:[0.0, 0.95, 0.55]}]
+  },
+  // 4. Global Markets & AI Whales
+  'cust.global_regions': {
+    id:'cust.global_regions', name:'全球区域版图：美洲 72% 压舱 × EMEA 主权云 × 亚太金融上云', group:'customers',
+    characteristic:'TTM 口径下美洲贡献 485.3 亿美元（~72%），坐拥阿比林 1.2 GW 与新墨西哥 Project Jupiter 等超级基地；EMEA（123.1 亿美元，~18%）凭欧盟主权云合规领跑；亚太（68.0 亿美元，~10%）加速日本与新加坡金融核心迁移。',
+    labels:[{text:'美洲 ~72% · EMEA ~18% · 亚太 ~10%', point:[0.95, 2.75, 0.20]}]
+  },
+  'cust.ai_whales': {
+    id:'cust.ai_whales', name:'顶级 AI 巨鲸联盟：OpenAI $3,000亿 + Google/Meta 单季 $420亿', group:'customers',
+    characteristic:'不仅是 OpenAI 5 年 3,000 亿美元（4.5 GW）星际之门头号算力底座，Q2 FY27 单季又与 Google、Meta 等签下 420 亿美元新云合同，并将于 2027 年外部首发吉瓦级 Google TPU 及原生引入 Snowflake。',
+    labels:[{text:'OpenAI $3,000亿 + Q2 新签 $420亿', point:[0.95, 1.95, 0.20]}]
+  },
+  // 5. Leadership
+  'talent.founders_coceo': {
+    id:'talent.founders_coceo', name:'82岁埃里森 CTO 掌舵 × 卡茨护航 × 马古尔克 & 西西里亚双 CEO', group:'talent_org',
+    characteristic:'2025 年 9 月甲骨文完成完美权力交接：创始人 Larry Ellison 继续坐镇董事会主席兼 CTO，Safra Catz 转任执行副主席守住 42% 营利率与资本纪律，OCI 缔造者 Clay Magouyrk 与行业老将 Mike Sicilia 联席出任 CEO。',
+    labels:[{text:'埃里森 CTO × 卡茨执行副主席 × 双CEO', point:[0.85, 1.25, 0.15]}]
+  },
+  'talent.oci_product': {
+    id:'talent.oci_product', name:'Karan Batta 多芯片战略与 FY30 $2,250 亿+ 远征蓝图', group:'talent_org',
+    characteristic:'OCI 产品高级副总裁 Karan Batta 操盘多芯片可互换架构（NVIDIA + AMD + Intel + Google TPU + Cerebras + 量子计算），支撑管理层重申 FY27 900 亿美元+、FY30 2,250 亿美元+（CAGR 35%+）的宏伟目标。',
+    labels:[{text:'FY27 $900亿+ → FY30 $2,250亿+ 蓝图', point:[0.85, 0.72, 0.15]}]
+  }
+};
+
+const COMPANIES = [
+  // Core Anchor Entity
+  {
+    id:'oracle', name:'Oracle 甲骨文公司（AI 超算基建黑马与全球数据库霸主）', abbr:'ORCL', exchange:'NYSE', ticker:'ORCL', groupId:'tech_moats',
+    one:'从企业级关系数据库绝对霸主，华丽蜕变为全球增速最快的吉瓦级 AI 超算云（IaaS +146%）与多云数据枢纽',
+    analogy:'如果英伟达在卖 AI 时代的“内燃机”，甲骨文就是在全美建起吉瓦级“超级发电厂 + 高速公路 + 银行金库”：把百万张 GPU 拧成超算租给 OpenAI 和 Meta，同时让全球企业数据库死死长在自家多云底座上。',
+    topics:['moat.oci_zetta','moat.db_multicloud','moat.saas_health','moat.rpo_prepaid'],
+    capabilityLabels:['Q2 FY27 营收 $221亿 (+38%)','IaaS 暴涨 146% 至 $100亿','RPO $6,380亿 · FY30 $2,250亿+'],
+    route:'以 42% Non-GAAP 营业利润率与 $750 亿客户预付/自带硬件机制撬动 $900–950 亿 FY27 CapEx 超级扩张，完成本轮最后 $200 亿股债融资，预计 2H FY28 自由现金流转正、FY29 突破 $300 亿。',
+    metric:'Q2 FY27（截至 2026.11.30）营收 $22.1B（+38%）、云营收 $14.3B（+80%，IaaS $10.0B +146%、SaaS $4.3B +10%）、Non-GAAP EPS $2.04（剔除上年一次性收益 +33%）；FY26 全年营收 $67.4B（+17%）。',
+    hq:'美国得克萨斯州奥斯汀', products:['OCI Zettascale10 AI 超算','Oracle AI Database 多云版','Fusion Cloud ERP & NetSuite','Oracle Health 医疗云']
+  },
+
+  // 01 Suppliers - Compute Silicon & Racks (5)
+  {
+    id:'nvidia', name:'NVIDIA 英伟达（OCI Zettascale10 与 Stargate 核心 GPU 引擎）', abbr:'NVDA', exchange:'NASDAQ', ticker:'NVDA', groupId:'suppliers_semi',
+    one:'甲骨文吉瓦级超算集群最核心的算力心脏，双方从 Vera Rubin NVL72 整柜到 cuVS 向量数据库全面深度协同',
+    analogy:'甲骨文超算机柜里的“核反应堆”——阿比林旗舰园区豪掷约 400 亿美元采购 40 万颗 GB200，并在 2026 年率先跑通最新 Vera Rubin 整柜。',
+    topics:['sup.multi_silicon'],
+    capabilityLabels:['Vera Rubin NVL72 首批上线','阿比林 ~40万颗 GB200 采购','单集群最高 80万颗 GPU'],
+    route:'为 OCI Zettascale10 提供 GB200/GB300 与 Vera Rubin NVL72 液冷超算节点及 BlueField-4 DPU，并借助 NVIDIA cuVS 与 NIM 容器直接加速 Oracle AI Database 向量索引与企业 RAG 推理。',
+    metric:'2026 年 10 月 Vera Rubin NVL72 与 Vera CPU 在 OCI 正式全面可用（GA），支撑单集群峰值超 17 ZettaFLOPS 算力。',
+    hq:'美国加州圣克拉拉', products:['Vera Rubin NVL72 / Vera CPU','Blackwell GB200/GB300 GPU','BlueField-4 DPU & cuVS 加速']
+  },
+  {
+    id:'amd', name:'AMD 超威半导体（EPYC E7 + Pensando DPU + MI450 第二引擎）', abbr:'AMD', exchange:'NASDAQ', ticker:'AMD', groupId:'suppliers_semi',
+    one:'打破单一芯片依赖的核心多架构伙伴，同时切入 OCI 通用算力 CPU、Acceleron 融合网卡 DPU 与 AI 推理 GPU',
+    analogy:'甲骨文多芯片超算的“第二引擎”——既帮企业省下通用算力成本，又用 Pensando DPU 帮甲骨文卸载高速网络流量。',
+    topics:['sup.multi_silicon'],
+    capabilityLabels:['第六代 EPYC 驱动 OCI E7','Pensando DPU 赋能 Acceleron','承接 MI450 多元推理'],
+    route:'即将上线的 OCI Compute E7 实例全面搭载第六代 AMD EPYC 处理器，并以 AMD Pensando DPU 支撑 Oracle Acceleron NIC；同时顺应 OpenAI 6 GW AMD MI450 协议拓展推理集群容量。',
+    metric:'2026 年 10 月推出 Helion 机柜级 Agentic AI 架构，成为 OCI 多芯片可互换（Fungibility）战略中不可或缺的核心力量。',
+    hq:'美国加州圣克拉拉', products:['第6代 AMD EPYC 处理器','AMD Pensando DPU','Instinct MI450 AI 加速器']
+  },
+  {
+    id:'intel', name:'Intel 英特尔（Diamond Rapids 驱动 Agent 时代 X14 实例）', abbr:'INTC', exchange:'NASDAQ', ticker:'INTC', groupId:'suppliers_semi',
+    one:'与甲骨文签署多年期深度合作，为企业级数据库事务与 AI Agent 工具执行提供高性能 X14 CPU 底座',
+    analogy:'AI 智能体干活时大部分时间都在调用外部工具和查数据库，最吃高性能 CPU 调度，英特尔仍是甲骨文企业负载的老搭档。',
+    topics:['sup.multi_silicon'],
+    capabilityLabels:['OCI X14 搭载 Diamond Rapids','多年期 CPU 深度协同','赋能 Agent 工具调用与 DB'],
+    route:'随着推理与 Agent 工作流把 CPU 重新拉回数据中心核心，甲骨文同步采购 NVIDIA Vera、AMD EPYC、Intel Diamond Rapids 与 Ampere 形成四源 CPU 矩阵，确保企业核心数据库平滑升级。',
+    metric:'2026 年 AI World 正式官宣多年期 Intel 合作及 OCI X14 路线图，覆盖金融、ERP 与高并发数据库场景。',
+    hq:'美国加州圣克拉拉', products:['Intel Xeon Diamond Rapids','OCI Compute X14 定制实例']
+  },
+  {
+    id:'supermicro', name:'Supermicro 超微电脑（Vera Rubin/GB200 直接液冷整柜先锋）', abbr:'SMCI', exchange:'NASDAQ', ticker:'SMCI', groupId:'suppliers_semi',
+    one:'模块化积木架构与直接液冷（DLC）整机柜核心制造商，助力 OCI 超算园区实现机柜级快速交付',
+    analogy:'把昂贵的 GPU、主板和液冷板像乐高一样提前在工厂拼装调测好，拉到甲骨文机房插电接水就能直接跑模型。',
+    topics:['sup.liquid_racks'],
+    capabilityLabels:['Vera Rubin 液冷整柜扩产','DLC 直接液冷工程领先','模块化机柜极速上线'],
+    route:'围绕英伟达 Blackwell 与 Vera Rubin 平台全面扩充液冷整机柜产线，缩短超大规模 AI 集群从下单到通电的交付周期，直接匹配甲骨文 FY27 $900–950 亿资本开支节奏。',
+    metric:'2026 年持续扩大 Vera Rubin AI 系统与全液冷方案出货，是吉瓦级 AI 数据中心高密度整柜的关键集成商。',
+    hq:'美国加州圣何塞', products:['DLC 直接液冷 AI 整机柜','NVIDIA Vera Rubin / GB200 服务器']
+  },
+  {
+    id:'dell', name:'Dell Technologies 戴尔科技（AI Factory 整柜与企业混合云伙伴）', abbr:'DELL', exchange:'NYSE', ticker:'DELL', groupId:'suppliers_semi',
+    one:'全球供应链最稳健的企业级 AI 服务器与液冷整机柜巨擘，兼顾超大规模云基建与私有混合云交付',
+    analogy:'拥有全球最稳健供应链和现场维保网络的“重装基建工程队”，确保金融与政企客户的大规模集群稳如泰山。',
+    topics:['sup.liquid_racks'],
+    capabilityLabels:['Dell AI Factory 全面升级','PowerEdge XE 液冷整柜','全球供应链与现场维保'],
+    route:'2026 年 5 月携手英伟达全面升级 Dell AI Factory 整柜方案，既向超大规模云与 AI 实验室交付高密算力机柜，也深度协同甲骨文企业私有云与边缘计算部署。',
+    metric:'凭借全球交付网络与企业级金融/政企客户基础，成为超大规模 AI 服务器与液冷整柜的核心双寡头之一。',
+    hq:'美国得克萨斯州圆石城', products:['Dell AI Factory with NVIDIA','PowerEdge XE 液冷服务器机柜']
+  },
+
+  // 02 Suppliers - Optical Networking & GW Power (5)
+  {
+    id:'bloom-energy', name:'Bloom Energy（最高 2.8GW 固体氧化物燃料电池现场主电源）', abbr:'BE', exchange:'NYSE', ticker:'BE', groupId:'suppliers_sys',
+    one:'甲骨文绕开 2 年电网排队瓶颈的终极能源王牌，55 天极速通电并支持 800V DC 原生直流直供超算机柜',
+    analogy:'别人建数据中心光等电力局批复就要 2 年，甲骨文直接把 Bloom 燃料电池阵列摆在园区门口，55 天就能通电跑 GPU！',
+    topics:['sup.gw_power'],
+    capabilityLabels:['框架扩容至最高 2.8 GW','首批 1.2 GW 已签约部署','55天极速通电 · 原生 800V DC'],
+    route:'2026 年 4 月双方将战略协议扩大至最高 2.8 GW（覆盖新墨西哥 Project Jupiter 等旗舰园区）。其天然气燃料电池运行几乎不耗水、NOx 排放较燃机骤降 92%，且原生 800V DC 输出可削减 1 GW 园区非算力 CapEx 约 27%。',
+    metric:'曾创下 55 天完成甲骨文首个燃料电池系统交付通电纪录（快于 90 天承诺），将燃料电池从备用电源推升至吉瓦级主电源。',
+    hq:'美国加州圣何塞', products:['325kW 固体氧化物燃料电池','原生 800V DC AI 数据中心微电网']
+  },
+  {
+    id:'arista', name:'Arista Networks（800G 超低延迟 AI 以太网交换领军者）', abbr:'ANET', exchange:'NYSE', ticker:'ANET', groupId:'suppliers_sys',
+    one:'开放以太网 AI 骨干网核心交换机巨头，深度契合甲骨文 Oracle Acceleron RoCEv2 多平面超算网络',
+    analogy:'让几十万颗 GPU 像大脑神经元一样毫秒级协同工作的“超高速立交桥”，既快又省电还不被封闭协议卡脖子。',
+    topics:['sup.acceleron_net'],
+    capabilityLabels:['2026.10 推出机柜级 AI 以太网','Q2 26 营收 $30.4亿 (+37.7%)','GAAP 营业利润率 45.4%'],
+    route:'将高性能交换硬件与 EOS 网络操作系统结合，全面支持 400G/800G RoCEv2 无损以太网与 LPO 省电光模块，帮助 OCI 扁平化多平面网络实现十万卡级稳定低延迟扩展。',
+    metric:'2026 年 Q2 营收同比大增 37.7% 至 $30.4 亿，GAAP 营业利润率高达 45.4%，是 AI 物理基建链中盈利质量最强的网络核心。',
+    hq:'美国加州圣克拉拉', products:['7800R4 / 7060X6 800G AI 交换机','Arista EOS 智能网络操作系统']
+  },
+  {
+    id:'broadcom', name:'Broadcom 博通（高密以太网交换芯片与光互连硅片霸主）', abbr:'AVGO', exchange:'NASDAQ', ticker:'AVGO', groupId:'suppliers_sys',
+    one:'全球超大规模 AI 以太网交换芯片与高速 SerDes/光互连绝对霸主，支撑百万卡级开放以太网扩展',
+    analogy:'藏在每一台 800G 交换机里的“交通指挥总芯片”，正是靠它开放以太网才能正面叫板封闭的 InfiniBand。',
+    topics:['sup.acceleron_net'],
+    capabilityLabels:['Q3 26 AI芯片营收 $167亿','Tomahawk 高密以太网芯片','LPO/LRO 省电光互连硅片'],
+    route:'为 Arista 等网络设备商及超大规模云提供核心高密度交换 ASIC 与高速 SerDes/光互连 DSP，同时联手 OpenAI 推进 10 GW 全以太网定制芯片部署，深度受益于 OCI 与 Stargate 以太网扩建。',
+    metric:'2026 年 Q3 单季 AI 半导体营收跃升至 $167 亿美元，稳居 AI 网络互连与定制芯片双料龙头。',
+    hq:'美国加州帕洛阿尔托', products:['Tomahawk 系列以太网交换芯片','高速 SerDes 与 800G/1.6T 光 DSP']
+  },
+  {
+    id:'vertiv', name:'Vertiv 维谛技术（2.3MW 液冷 CDU 与闭环散热配电领军者）', abbr:'VRT', exchange:'NYSE', ticker:'VRT', groupId:'suppliers_sys',
+    one:'高密度液冷冷却分配单元（CDU）与 800V 关键电源方案龙头，保障吉瓦级超算园区全年零蒸发冷却',
+    analogy:'给动辄上百千瓦的超算机柜装上“工业级心脏水冷循环”，在德州荒漠里既能压住 GPU 高温又几乎不浪费一滴水。',
+    topics:['sup.gw_power'],
+    capabilityLabels:['2.3MW 冷却单元获 DSX 认证','闭环零蒸发液冷适配','高密配电与热管理龙头'],
+    route:'全面适配甲骨文 AI 数据中心推行的闭环冷却（Closed-loop Cooling）与高密度液冷机柜架构，解决高功率 Vera Rubin 机柜的散热与水资源社区合规难题。',
+    metric:'2026 年其 2.3 MW 级冷却单元正式通过 NVIDIA DSX 认证，成为北美吉瓦级液冷机房的核心基础设施标配。',
+    hq:'美国俄亥俄州韦斯特维尔', products:['2.3MW 液冷 CDU 散热系统','高密 800V DC 供配电方案']
+  },
+  {
+    id:'crusoe', name:'Crusoe Energy（德州阿比林 1.2GW Stargate 旗舰园区承建商）', abbr:'Crusoe', exchange:'非上市', ticker:'', groupId:'suppliers_sys',
+    one:'专攻吉瓦级 AI 数据中心与现场能源工程的特种基建商，提前竣工交付甲骨文与 OpenAI 德州阿比林旗舰城',
+    analogy:'专门在荒漠与油气能源带旁“平地起吉瓦超算城”的特种基建狂魔，把原本要盖三年的超级机房硬生生提前交付。',
+    topics:['sup.gw_power'],
+    capabilityLabels:['阿比林 1.2GW 8栋机房完工','2026年 $39亿 E轮融资','燃机+清洁能源现场供电'],
+    route:'主导德州阿比林 1.2 GW Stargate 旗舰园区（8 栋液冷数据中心、约 150 亿美元融资）的设计施工，并组合 GE Vernova 航改燃机与 Caterpillar 机组保障现场电力；2026 年 12 月甲骨文宣布阿比林吉瓦园区提前竣工。',
+    metric:'2026 年 12 月 Q2 FY27 财报正式确认阿比林吉瓦级 AI 数据中心提前完工交付，Crusoe 同步完成 $39 亿 E 轮首期融资。',
+    hq:'美国科罗拉多州丹佛', products:['阿比林 1.2GW 旗舰 AI 园区','现场多元发电与液冷机房工程']
+  },
+
+  // 03 Four Core Moats (4)
+  {
+    id:'moat-oci-zetta', name:'壁垒①：OCI Zettascale10 超算与 Acceleron 多平面网络', abbr:'OCI-AI', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'用自研多平面 RoCEv2 网络把最多 80 万颗 GPU 拧成一台 17+ ZettaFLOPS 超算，引爆云基建同比狂飙 146%',
+    analogy:'把每张 GPU 网卡变成微型交换机、拆成多条独立快车道——哪条路拥堵立刻无感切换，万卡大模型训练再也不怕掉线重跑。',
+    topics:['moat.oci_zetta'],
+    capabilityLabels:['Q2 IaaS $100亿 (+146%)','峰值 17+ ZettaFLOPS','2.1 Eb/s RDMA (<10μs)'],
+    route:'通过 Oracle Acceleron 减少一层传统网络层级、全面兼容 LPO/LRO 省电光模块，大幅降低集群网络与散热成本，让 OCI 成为 OpenAI、Meta、Google 竞相抢购的最高性价比训练与推理底座。',
+    metric:'Q2 FY27 OCI（IaaS）营收达 $10.0B（同比 +146%，远超市场预期约 $9B），带动总云营收大涨 80% 至 $14.3B。',
+    hq:'OCI 核心工程部', products:['OCI Zettascale10 超算集群','Oracle Acceleron RoCEv2 网络']
+  },
+  {
+    id:'moat-db-multi', name:'壁垒②：Oracle AI Database 多云渗透（AWS/Azure/GCP）', abbr:'DB-MULTI', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'打破云厂商围墙，直接把甲骨文数据库机柜搬进三大竞争对手的机房里，叠加向量 RAG 锁死全球企业核心数据',
+    analogy:'既然大企业的银行账本和 ERP 数据离不开甲骨文，那就干脆把自家机柜直接插进微软、亚马逊和谷歌机房，让所有云都帮甲骨文收数据库过路费。',
+    topics:['moat.db_multicloud'],
+    capabilityLabels:['AWS / Azure / GCP 全互通','内置向量索引 + cuVS 加速','Snowflake 原生入驻 OCI'],
+    route:'Oracle AI Database@AWS、@Azure 与 @Google Cloud 全面开花（2026 年扩展至墨西哥并推进 FedRAMP Class D 最高政府合规认证），同时与 Snowflake 结盟实现 OCI 原生第一方统一计费。',
+    metric:'传统软件许可与支持单季仍贡献 $5.6B 高毛利现金流，并加速转化为高粘性多云数据库订阅增量。',
+    hq:'甲骨文数据库核心部', products:['Oracle AI Database 23ai/多云版','Database@AWS / Azure / GCP']
+  },
+  {
+    id:'moat-saas-health', name:'壁垒③：Fusion ERP + NetSuite + Oracle Health 行业云', abbr:'SAAS-AI', exchange:'核心护城河', ticker:'', groupId:'tech_moats',
+    one:'横跨财务、供应链与全美医疗电子病历的垂直行业软件帝国，率先通过 AI Agent 将 25% 行业 SaaS 转为按结果计费',
+    analogy:'如果数据库是企业心脏，Fusion 与医疗云就是遍布医院、银行和工厂的毛细血管——AI 干完活直接按业务结果收费，彻底摆脱“裁员就少买账号”的 SaaS 魔咒。',
+    topics:['moat.saas_health'],
+    capabilityLabels:['Q2 SaaS $43亿 (+10%)','FY26 全年 SaaS $159亿','25% 消费/结果导向计费'],
+    route:'在 Fusion Cloud ERP/HCM、NetSuite 与 Oracle Health（原 Cerner）中深度内嵌数百个行业 AI Agent，将企业海量私有业务数据直接转化为自动化决策与持续增长的云订阅收入。',
+    metric:'Q2 FY27 云应用（SaaS）达 $4.3B（+10% YoY），消费/结果计费占行业 SaaS 收入比例已跃升至 25%。',
+    hq:'甲骨文行业应用事业部', products:['Fusion Cloud ERP / SCM / HCM','NetSuite & Oracle Health']
+  },
+  {
+    id:'moat-rpo-prepaid', name:'壁垒④：$6,380 亿在手订单（RPO）与 $750 亿预付硬件模式', abbr:'RPO-638B', exchange:'商业护城河', ticker:'', groupId:'tech_moats',
+    one:'坐拥 6,380 亿美元超高确定性在手订单，叠加 750 亿客户预付/自带硬件机制，以更轻的现金消耗撬动史诗级扩张',
+    analogy:'机房还没完全盖好，AI 巨鲸客户就先打来 750 亿买显卡的预付款或自带 GPU 入场，帮甲骨文硬生生砍掉近一半的前期现金压力！',
+    topics:['moat.rpo_prepaid'],
+    capabilityLabels:['总 RPO $6,380亿 (+$1,150亿)','预付/自带硬件达 $750亿','$200亿最终融资已完成'],
+    route:'借助 $750 亿客户预付/自带硬件与 5.5% 固定利率 $157 亿供应商设备信贷（DDTL），大幅降低前端资金占用；公司宣布本轮周期最后 $200 亿融资（100 亿股权 + 100 亿债务）已全部完成，无需再融资。',
+    metric:'预计 2H FY27 自由现金流收窄至约 -$5B，2H FY28 正式转正，FY29 自由现金流将突破 $300 亿美元且净债/EBITDA 低于 3.5x。',
+    hq:'甲骨文全球资本规划', products:['$6,380亿长期云合约池','客户预付/自带硬件轻现金模式']
+  },
+
+  // 04 Global Markets & AI Whales (5)
+  {
+    id:'market-americas', name:'美洲大本营（贡献 ~72% 营收与吉瓦级 AI 算力走廊）', abbr:'AMERICAS', exchange:'第一大市场', ticker:'', groupId:'customers',
+    one:'甲骨文最核心的营收与利润引擎，德州阿比林、新墨西哥 Project Jupiter 与密歇根构成北美最密集 AI 超算带',
+    analogy:'全美超过七成的核心大单都在这里落地——从华尔街银行数据库到德州荒漠里的吉瓦级超算城，美洲是甲骨文腾飞的绝对主场。',
+    topics:['cust.global_regions'],
+    capabilityLabels:['TTM 区域营收 $485.3亿 (~72%)','德州阿比林 1.2GW 提前完工','1.7GW+ 德州风电绿电配套'],
+    route:'依托美国本土丰富的天然气微电网与风电资源，在德州阿比林、新墨西哥多纳安娜县（Project Jupiter）、威斯康星与密歇根密集部署吉瓦级清洁能源 AI 园区，并同步投资 1.7 GW+ 德州风电反哺 ERCOT 电网。',
+    metric:'截至 2026 年 9 月 TTM 营收达 $48.53B，占甲骨文全球总营收约 72%，随 Stargate 与北美大厂上量占比仍在走高。',
+    hq:'美国得州 / 新墨西哥 / 密歇根', products:['阿比林 1.2GW 旗舰基地','Project Jupiter 燃料电池园区']
+  },
+  {
+    id:'market-emea', name:'欧洲、中东与非洲（EMEA 主权云与分布式合规高地）', abbr:'EMEA', exchange:'第二大市场', ticker:'', groupId:'customers',
+    one:'凭借欧盟主权云（EU Sovereign Cloud）与轻量化 Alloy 专属云，在严监管欧洲金融与中东国家级 AI 基建中胜率极高',
+    analogy:'欧洲政府和银行最怕核心数据出境，甲骨文能把一整套独立自治的云机房直接建在客户国土甚至自家大楼里，精准卡位合规刚需。',
+    topics:['cust.global_regions'],
+    capabilityLabels:['TTM 区域营收 $123.1亿 (~18%)','欧盟主权云独立合规运营','中东国家级 AI 基建扩张'],
+    route:'区别于传统超大规模云的“巨型单区域”模式，OCI 支持从小型专属云（Dedicated Region）到全自主 EU Sovereign Cloud 的灵活落子，精准切中欧洲与中东数据主权红利。',
+    metric:'截至 2026 年 9 月 TTM 营收达 $12.31B，占全球营收约 18%，是海外最稳健的高毛利企业云市场。',
+    hq:'欧洲 / 中东 / 非洲', products:['EU Sovereign Cloud 欧盟主权云','OCI Alloy 伙伴专属云']
+  },
+  {
+    id:'market-apac', name:'亚太市场（日本 Alloy 专属云与新加坡/印度金融枢纽）', abbr:'APAC', exchange:'第三大市场', ticker:'', groupId:'customers',
+    one:'深耕日本、新加坡、印度与澳洲金融及制造业核心系统，借力本土巨头伙伴加速大型机与本地数据库云化',
+    analogy:'在日本联手野村综研、富士通等本土巨头开出“贴牌专属云”，让最保守的亚洲大银行也能放心把核心账本搬上 OCI。',
+    topics:['cust.global_regions'],
+    capabilityLabels:['TTM 区域营收 $68.0亿 (~10%)','日本本土 Alloy 深度渗透','亚太金融与政务云升级'],
+    route:'在东京、大阪、新加坡、孟买与悉尼建立高可用双活云区，结合多云 Database@Azure/Google Cloud 互联通道，持续承接亚太制造与金融机构核心 ERP 和数据库升级。',
+    metric:'截至 2026 年 9 月 TTM 营收达 $6.80B，占全球营收约 10%，日本与印度为最活跃增长双极。',
+    hq:'东京 / 新加坡 / 孟买', products:['日本 Alloy 金融专属云','亚太双活云区与多云数据库']
+  },
+  {
+    id:'openai-stargate', name:'OpenAI & Stargate 星际之门（5年 $3,000亿世纪算力盟友）', abbr:'OPENAI', exchange:'头号AI大客', ticker:'', groupId:'customers',
+    one:'甲骨文头号锚定 AI 客户，双方签下 5 年 3,000 亿美元（4.5 GW）世纪云大单，并联手软银推进 5,000 亿星际之门',
+    analogy:'OpenAI 急需摆脱单一云厂商的产能天花板，甲骨文成了它最敢重注、建得最快的“国家级超级算力军火库”。',
+    topics:['cust.ai_whales'],
+    capabilityLabels:['5年 $3,000亿 / 4.5GW 大单','Stargate 总盘 $5,000亿/10GW','阿比林旗舰园区已跑模型'],
+    route:'2025 年 1 月联合白宫启动 5,000 亿美元 / 10 GW Stargate 计划，9 月再增 5 座美国 AI 基地提前冲刺 7 GW 规划容量；德州阿比林旗舰园区已率先上线 GB200 与新一代机柜支撑 OpenAI 前沿训练与推理。',
+    metric:'单一合作规模超 $3,000 亿美元，是推动甲骨文 RPO 飙升至 $6,380 亿美元并迈向 FY30 $2,250 亿+ 营收的核心基石。',
+    hq:'美国加州旧金山 / 德州阿比林', products:['Stargate 10GW 国家 AI 基建','阿比林 1.2GW 专属超算集群']
+  },
+  {
+    id:'google-meta-snow', name:'Google / Meta / Snowflake（单季新签 $420亿大厂云联盟）', abbr:'BIG-TECH', exchange:'NASDAQ', ticker:'GOOGL / META', groupId:'customers',
+    one:'彻底打破“过度依赖 OpenAI”质疑：Q2 FY27 单季与 Google、Meta 等新签 $420 亿云大单，并引入 Google TPU 与 Snowflake',
+    analogy:'既是对手也是盟友——Google 和 Meta 直接找甲骨文租超算机房，甲骨文还反手把谷歌 TPU 和 Snowflake 请进自家生态一起做大蛋糕。',
+    topics:['cust.ai_whales'],
+    capabilityLabels:['Q2 单季新签 $420亿云合同','2027 外部首发吉瓦级 TPU','Snowflake 原生入驻 OCI'],
+    route:'2026 年 Q2 单季来自 Google、Meta 等顶级客户的 $420 亿新合同印证了 OCI 的全行业通用吸引力；同时甲骨文宣布 2027 年成为谷歌之外首家提供吉瓦级 Google TPU 的云厂商，并让客户用 Oracle Universal Credits 直接购买原生 Snowflake。',
+    metric:'单季新增 $420 亿高质量大厂合同，大幅优化 RPO 客户结构，同时打通多芯片与多数据云护城河。',
+    hq:'硅谷顶级科技生态圈', products:['$420亿超大规模云基建合约','外部首发 Google TPU + 原生 Snowflake']
+  },
+
+  // 05 Leadership & Founders (5)
+  {
+    id:'larry-ellison', name:'Larry Ellison 拉里·埃里森（创始人 · 董事会主席兼 CTO）', abbr:'ELLISON', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'82 岁仍亲掌技术帅印的硅谷传奇战神，一手拍板 Gen2 云重写、多云开放握手与 5,000 亿美元星际之门豪赌',
+    analogy:'整个科技界极少数年过八旬还能带队完成“二次创业”的创始人：敢把数据库开放给宿敌，也敢举债千亿押注吉瓦级 AI 超算。',
+    topics:['talent.founders_coceo'],
+    capabilityLabels:['1977年创立 · 董事会主席/CTO','亲自拍板星际之门与多云战略','持股约四成强意志掌舵'],
+    route:'在 2025 年平稳完成双 CEO 梯队交班后，埃里森以 CTO 身份持续聚焦最前沿的 Zettascale 超算架构、燃料电池清洁能源微电网与 Oracle Health 国家医疗数据平台。',
+    metric:'带领甲骨文市值与订单跨越式跃升，推动公司在 2026 年实现单季云基建同比暴涨 146% 的历史级逆袭。',
+    hq:'甲骨文奥斯汀总部', products:['星际之门与多云顶层战略','AI 数据库与医疗云总架构']
+  },
+  {
+    id:'safra-catz', name:'Safra Catz 萨弗拉·卡茨（董事会执行副主席 · 资本定海神针）', abbr:'CATZ', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'掌舵甲骨文十余年的并购与利润铁娘子，2025 年 9 月高位交棒 CEO 转任执行副主席，护航千亿资本扩张纪律',
+    analogy:'帮甲骨文守住 42% 营业利润率、并巧妙设计出“客户预付 750 亿 + 供应商低息信贷”打法的超级财务大脑。',
+    topics:['talent.founders_coceo'],
+    capabilityLabels:['2025.09 功成转任执行副主席','守住 42% Non-GAAP 营利率','主导 $200亿周期收官融资'],
+    route:'在公司增速创历史新高之际亲自将 CEO 接力棒交给新一代业务干将，并在董事会层面把关债务结构（目标净债/EBITDA <3.5x）与 FY28 自由现金流转正路径。',
+    metric:'在其奠定的资本框架下，甲骨文已完成本轮投资周期最后 $200 亿融资，兼顾史诗级扩产与 40%+ 长期营业利润率目标。',
+    hq:'甲骨文董事会', products:['千亿级 CapEx 资本与融资架构','40%+ 高利润率财务纪律']
+  },
+  {
+    id:'clay-magouyrk', name:'Clay Magouyrk 克莱·马古尔克（联席 CEO · OCI 云基建缔造者）', abbr:'CO-CEO', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'2014 年从 AWS 加盟白手起家造出 OCI，2025 年 9 月晋升联席 CEO，率领云基建杀出单季百亿、暴涨 146% 的神话',
+    analogy:'当年在西雅图一间小办公室从零写起 OCI 代码的王牌架构师，如今执掌全公司最狂飙的千亿级 AI 算力引擎。',
+    topics:['talent.founders_coceo'],
+    capabilityLabels:['2025.09 晋升甲骨文联席 CEO','OCI 单季首破 $100亿 (+146%)','Zettascale10 总架构推手'],
+    route:'凭借对裸金属虚拟化卸载与高性能集群网络的深刻工程洞察，主导打造了 Gen2 云、Oracle Acceleron 与阿比林吉瓦级旗舰园区，赢得了 OpenAI、Google、Meta 等顶级技术团队的信任。',
+    metric:'推动 OCI IaaS 从行业第四跃升为 AI 训练与推理首选云之一，FY26 全年 IaaS 达 $18.1B（+77%），Q2 FY27 单季即达 $10.0B。',
+    hq:'美国西雅图 / 奥斯汀', products:['OCI Gen2 & Zettascale10','全球吉瓦级 AI 数据中心扩张']
+  },
+  {
+    id:'mike-sicilia', name:'Mike Sicilia 迈克·西西里亚（联席 CEO · 行业应用与 AI 商业化）', abbr:'CO-CEO', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'深耕垂直行业软件多年的实战派高管，2025 年 9 月同步晋升联席 CEO，打通“算力 → 数据库 → 行业 Agent”变现闭环',
+    analogy:'懂银行、懂医院、懂工程的行业老炮，专门负责把底层昂贵的 GPU 算力变成大企业愿意按结果买单的智能应用。',
+    topics:['talent.founders_coceo'],
+    capabilityLabels:['2025.09 晋升甲骨文联席 CEO','掌舵 Fusion / 医疗云 / 行业线','推动 25% 消费/结果计费转型'],
+    route:'全面整合 Fusion Cloud ERP、NetSuite、Oracle Health 与金融/能源/零售垂直行业套件，在全线产品植入 AI Agent 并将商业模式向消费与业务结果计费升级。',
+    metric:'与马古尔克形成“底层超算 + 上层行业应用”黄金双核，共同领衔冲刺 FY27 $900 亿+ 与 FY30 $2,250 亿+ 宏伟营收目标。',
+    hq:'甲骨文奥斯汀总部', products:['Fusion Cloud & Oracle Health','行业 AI Agent 结果计费体系']
+  },
+  {
+    id:'karan-batta', name:'Karan Batta 卡兰·巴塔（OCI 产品高级副总裁 · 多芯片总操盘手）', abbr:'SVP-OCI', exchange:'核心管理层', ticker:'', groupId:'talent_org',
+    one:'OCI 产品战略核心掌舵人，主导多芯片可互换（Fungibility）路线图，把五大芯片与量子计算全装进甲骨文云',
+    analogy:'不把鸡蛋放进一个篮子的“算力总指挥”：英伟达、AMD、英特尔、谷歌 TPU、Cerebras 甚至量子计算，客户想用啥 OCI 都能无缝配齐。',
+    topics:['talent.oci_product'],
+    capabilityLabels:['主导 OCI 下一个十年架构','推动引入 Google TPU & Cerebras','布局 Quantinuum 量子计算'],
+    route:'2026 年 10 月发布 OCI 下一个十年蓝图，强调训练、推理与 Agent 工具调用需要不同硬件组合，同步推进 NVIDIA Vera Rubin、AMD E7、Intel X14、Google TPU（2027）、SambaNova/Cerebras 推理与 Snowflake 原生集成。',
+    metric:'以“算力可互换 + Acceleron 统一网络 + 多云数据互通”三板斧，锁定 OCI 未来十年的长期架构护城河。',
+    hq:'美国西雅图 OCI 总部', products:['OCI 多芯片可互换算力矩阵','Quantinuum 量子 AI 算力测试']
+  }
+];
+
+const RELATIONS = [
+  // Suppliers -> Oracle
+  {id:'r1', source:'nvidia', target:'oracle', type:'supplier', label:'Vera Rubin NVL72 & 40万颗 GB200', detail:'英伟达为阿比林 Stargate 园区与 OCI Zettascale10 供应核心 GPU 与 BlueField-4，单集群最高扩展至 80 万颗 GPU。', url:'https://www.nvidia.com'},
+  {id:'r2', source:'amd', target:'oracle', type:'supplier', label:'第6代 EPYC E7 + Pensando DPU', detail:'AMD 为 OCI Compute E7 提供最新 EPYC 处理器并以 Pensando DPU 赋能 Acceleron 网卡，构建多芯片算力第二引擎。', url:'https://www.amd.com'},
+  {id:'r3', source:'intel', target:'oracle', type:'supplier', label:'Diamond Rapids 驱动 OCI X14', detail:'英特尔与甲骨文签署多年期合作，以 Diamond Rapids 处理器赋能 Agent 工具调度与企业核心数据库 X14 实例。', url:'https://www.intel.com'},
+  {id:'r4', source:'supermicro', target:'oracle', type:'supplier', label:'DLC 直接液冷 AI 整机柜集成', detail:'超微电脑提供模块化 Vera Rubin / GB200 直接液冷整机柜，助力甲骨文吉瓦级超算园区极速交付上线。', url:'https://www.supermicro.com'},
+  {id:'r5', source:'dell', target:'oracle', type:'supplier', label:'AI Factory 高密整柜与混合云', detail:'戴尔科技提供企业级 AI Factory 整柜服务器与全球供应链维保，协同甲骨文拓展超算与政企私有云市场。', url:'https://www.dell.com'},
+  {id:'r6', source:'bloom-energy', target:'oracle', type:'supplier', label:'最高 2.8GW 燃料电池 55天通电', detail:'Bloom Energy 与甲骨文签下最高 2.8 GW 固体氧化物燃料电池框架（首批 1.2 GW 部署中），支持 800V DC 原生直供。', url:'https://www.bloomenergy.com'},
+  {id:'r7', source:'arista', target:'oracle', type:'supplier', label:'400G/800G 开放以太网 AI 交换', detail:'Arista 以机柜级低延迟以太网交换机与 EOS 深度契合 Oracle Acceleron RoCEv2 多平面网络架构。', url:'https://www.arista.com'},
+  {id:'r8', source:'broadcom', target:'oracle', type:'supplier', label:'高密以太网交换芯片与 LPO 光互连', detail:'博通提供 Tomahawk 高密交换 ASIC 与高速 SerDes/光互连 DSP，构筑 OCI 百万卡开放以太网硅片底座。', url:'https://www.broadcom.com'},
+  {id:'r9', source:'vertiv', target:'oracle', type:'supplier', label:'2.3MW 闭环零蒸发液冷 CDU', detail:'维谛技术通过 NVIDIA DSX 认证的 2.3 MW 液冷单元全面适配甲骨文闭环零蒸发冷却，破解干旱区超算散热难题。', url:'https://www.vertiv.com'},
+  {id:'r10', source:'crusoe', target:'oracle', type:'supplier', label:'德州阿比林 1.2GW 8栋机房提前完工', detail:'Crusoe 承建德州阿比林 1.2 GW Stargate 旗舰园区并配套现场发电，2026 年 12 月正式宣布提前竣工交付。', url:'https://www.crusoe.ai'},
+
+  // Four Moats -> Oracle
+  {id:'r11', source:'moat-oci-zetta', target:'oracle', type:'moat', label:'壁垒①：IaaS 暴涨 146% · 17 ZettaFLOPS', detail:'OCI Zettascale10 叠加 Acceleron 多平面 RoCEv2 网络，推动 Q2 FY27 云基建单季飙升 146% 至 100 亿美元。', url:'https://www.oracle.com/cloud/'},
+  {id:'r12', source:'moat-db-multi', target:'oracle', type:'moat', label:'壁垒②：Database@AWS/Azure/GCP 全互通', detail:'把甲骨文数据库机柜直接部署进三大友商云机房，结合向量索引与 cuVS 加速锁死企业核心交易数据。', url:'https://www.oracle.com/database/'},
+  {id:'r13', source:'moat-saas-health', target:'oracle', type:'moat', label:'壁垒③：Fusion + 医疗云 25% 结果计费', detail:'Q2 FY27 云应用达 $4.3B（+10%），行业 AI Agent 推动消费/结果计费占比升至 25%，打开软件增长天花板。', url:'https://www.oracle.com/applications/'},
+  {id:'r14', source:'moat-rpo-prepaid', target:'oracle', type:'moat', label:'壁垒④：$6,380亿 RPO + $750亿预付硬件', detail:'客户预付或自带 GPU 高达 $750 亿，配合 $200 亿收官融资与低息供应商信贷，预计 2H FY28 自由现金流转正。', url:'https://investor.oracle.com'},
+
+  // Oracle -> Global Markets & Whales
+  {id:'r15', source:'oracle', target:'market-americas', type:'customer', label:'第一大主场：TTM $485.3亿 (~72%)', detail:'美洲贡献逾七成营收，阿比林 1.2 GW 与新墨西哥 Project Jupiter 构成北美最密集清洁能源 AI 超算走廊。', url:'https://www.oracle.com/data-centers/'},
+  {id:'r16', source:'oracle', target:'market-emea', type:'customer', label:'第二大区域：TTM $123.1亿 (~18%)', detail:'欧盟主权云（EU Sovereign Cloud）与轻量化专属云满足欧洲金融与中东国家级 AI 合规刚需。', url:'https://www.oracle.com/cloud/sovereign-cloud/'},
+  {id:'r17', source:'oracle', target:'market-apac', type:'customer', label:'第三大区域：TTM $68.0亿 (~10%)', detail:'日本本土 Alloy 专属云携手新加坡、印度核心节点，持续承接亚太金融与制造巨头核心系统上云。', url:'https://www.oracle.com/jp/'},
+  {id:'r18', source:'oracle', target:'openai-stargate', type:'customer', label:'5年 $3,000亿 / 4.5GW 世纪算力大单', detail:'与 OpenAI 及软银联合推进 5,000 亿美元 Stargate 计划，阿比林旗舰基地已率先上线运行前沿模型。', url:'https://www.oracle.com/news/'},
+  {id:'r19', source:'oracle', target:'google-meta-snow', type:'customer', label:'Q2 新签 $420亿 + 2027 首发外部 TPU', detail:'Q2 FY27 与 Google、Meta 等签下 $420 亿新云合同，并宣布 2027 年外部首发吉瓦级 TPU 及原生引入 Snowflake。', url:'https://www.oracle.com/news/'},
+
+  // Talent -> Oracle & Moats
+  {id:'r20', source:'larry-ellison', target:'oracle', type:'talent', label:'82岁创始人 CTO 拍板星际之门与多云', detail:'Larry Ellison 持续主导核心技术路线，以多云开放与吉瓦超算押注带领甲骨文实现历史级二次腾飞。', url:'https://www.oracle.com/corporate/executives/'},
+  {id:'r21', source:'safra-catz', target:'moat-rpo-prepaid', type:'talent', label:'守住 42% 营利率与 $200亿收官融资', detail:'Safra Catz 转任董事会执行副主席，护航千亿基建周期的财务纪律、预付机制与 FY28 现金流转正目标。', url:'https://investor.oracle.com'},
+  {id:'r22', source:'clay-magouyrk', target:'moat-oci-zetta', type:'talent', label:'联席 CEO 缔造单季百亿 OCI 引擎', detail:'Clay Magouyrk 从零打造 OCI 并主导 Zettascale10 与 Acceleron 架构，推动 IaaS 单季暴涨 146%。', url:'https://www.oracle.com/cloud/'},
+  {id:'r23', source:'mike-sicilia', target:'moat-saas-health', type:'talent', label:'联席 CEO 引领行业 SaaS 与医疗云 AI', detail:'Mike Sicilia 统筹 Fusion、Oracle Health 与垂直行业套件，加速 AI Agent 落地与 25% 结果计费商业升级。', url:'https://www.oracle.com/applications/'},
+  {id:'r24', source:'karan-batta', target:'moat-db-multi', type:'talent', label:'操盘多芯片可互换与 Snowflake 结盟', detail:'Karan Batta 主导 OCI 下一个十年产品架构，整合五大芯片、多云数据库与原生 Snowflake 数据云生态。', url:'https://www.oracle.com/cloud/'}
+];
+
+const RELATION_COLORS = {
+  supplier: '#C74634',
+  moat: '#10B981',
+  customer: '#F59E0B',
+  talent: '#8B5CF6'
+};
+
+const PRIORITY = [
+  'oracle',
+  'nvidia','bloom-energy','arista','crusoe','supermicro',
+  'moat-oci-zetta','moat-db-multi','moat-saas-health','moat-rpo-prepaid',
+  'market-americas','market-emea','market-apac','openai-stargate','google-meta-snow',
+  'larry-ellison','safra-catz','clay-magouyrk','mike-sicilia','karan-batta',
+  'amd','intel','dell','broadcom','vertiv'
+];
+
+const ENTITY_META = {
+  'oracle': {
+    tag: 'Q2 FY27 $221亿',
+    stats: [
+      {label:'Q2 FY27 单季营收', value:'$22.1B', sub:'+38% YoY · 超指引近 $10亿'},
+      {label:'云基建 IaaS', value:'$10.0B', sub:'+146% YoY · 云总计 $14.3B'},
+      {label:'在手订单 RPO', value:'$638B', sub:'+$115B YoY · 单季新签 $42B'},
+      {label:'FY27 / FY30 指引', value:'$90B+ / $225B+', sub:'Non-GAAP 营利率 42%'}
+    ]
+  },
+  'nvidia': {
+    tag: 'Vera Rubin 首发',
+    stats: [
+      {label:'阿比林采购规模', value:'~40万颗', sub:'约 $40B 采购 GB200 系列'},
+      {label:'单集群上限', value:'80万 GPU', sub:'Zettascale10 峰值 17+ ZettaFLOPS'}
+    ]
+  },
+  'amd': {
+    tag: 'EPYC + DPU',
+    stats: [
+      {label:'新一代云主机', value:'OCI E7', sub:'第6代 EPYC + Pensando DPU'},
+      {label:'多芯片角色', value:'第二引擎', sub:'同步承接 MI450 多元推理'}
+    ]
+  },
+  'intel': {
+    tag: 'Diamond Rapids',
+    stats: [
+      {label:'新一代实例', value:'OCI X14', sub:'多年期深度合作定制 CPU'},
+      {label:'核心场景', value:'Agent & DB', sub:'企业事务与智能体工具调度'}
+    ]
+  },
+  'supermicro': {
+    tag: 'DLC 液冷整柜',
+    stats: [
+      {label:'核心方案', value:'全液冷整柜', sub:'全面扩产 Vera Rubin / GB200'},
+      {label:'核心优势', value:'模块化快交', sub:'缩短吉瓦园区通电周期'}
+    ]
+  },
+  'dell': {
+    tag: 'AI Factory',
+    stats: [
+      {label:'核心产品', value:'AI Factory', sub:'2026.05 升级液冷整柜方案'},
+      {label:'交付优势', value:'全球维保', sub:'超算集群与政企混合云双覆盖'}
+    ]
+  },
+  'bloom-energy': {
+    tag: '2.8GW 燃料电池',
+    stats: [
+      {label:'框架总规模', value:'最高 2.8 GW', sub:'首批 1.2 GW 已签约部署中'},
+      {label:'通电速度', value:'55天通电', sub:'原生 800V DC · 减非算力CapEx 27%'}
+    ]
+  },
+  'arista': {
+    tag: '800G AI 以太网',
+    stats: [
+      {label:'Q2 26 营收', value:'$3.04B', sub:'+37.7% YoY · GAAP营利率 45.4%'},
+      {label:'组网协同', value:'RoCEv2', sub:'支撑 Acceleron 多平面低延迟网'}
+    ]
+  },
+  'broadcom': {
+    tag: 'AI 交换芯片',
+    stats: [
+      {label:'Q3 26 AI芯片', value:'$16.7B', sub:'单季 AI 半导体营收创新高'},
+      {label:'底层作用', value:'以太网基石', sub:'Tomahawk 芯片 + LPO 光互连'}
+    ]
+  },
+  'vertiv': {
+    tag: '2.3MW 液冷 CDU',
+    stats: [
+      {label:'散热认证', value:'2.3 MW', sub:'获 NVIDIA DSX 冷却单元认证'},
+      {label:'节水特性', value:'闭环零蒸发', sub:'适配德州/新墨西哥干旱区园区'}
+    ]
+  },
+  'crusoe': {
+    tag: '阿比林 1.2GW',
+    stats: [
+      {label:'旗舰交付', value:'提前竣工', sub:'德州阿比林 8栋机房 (1.2 GW)'},
+      {label:'资本实力', value:'$3.9B E轮', sub:'2026 年完成巨额基建融资'}
+    ]
+  },
+  'moat-oci-zetta': {
+    tag: 'IaaS +146%',
+    stats: [
+      {label:'Q2 FY27 IaaS', value:'$10.0B', sub:'同比暴涨 146% 领跑全球云厂'},
+      {label:'网络延迟', value:'<10 微秒', sub:'2.1 Eb/s RDMA · 多平面自愈'}
+    ]
+  },
+  'moat-db-multi': {
+    tag: '多云全互通',
+    stats: [
+      {label:'云商覆盖', value:'三大云全通', sub:'AWS / Azure / Google Cloud'},
+      {label:'软件现金牛', value:'$5.6B / 季', sub:'叠加向量检索与原生 Snowflake'}
+    ]
+  },
+  'moat-saas-health': {
+    tag: 'SaaS $43亿',
+    stats: [
+      {label:'Q2 / FY26 SaaS', value:'$4.3B / $15.9B', sub:'稳健双位数增长 (+10%~11%)'},
+      {label:'商业升级', value:'25% 结果计费', sub:'行业 AI Agent 突破席位上限'}
+    ]
+  },
+  'moat-rpo-prepaid': {
+    tag: '预付 $750亿',
+    stats: [
+      {label:'在手订单 RPO', value:'$638B', sub:'同比大增 $115B 锁定长期增长'},
+      {label:'现金转正', value:'2H FY28', sub:'$200B 收官融资完成 · FY29 FCF $30B+'}
+    ]
+  },
+  'market-americas': {
+    tag: '占比 ~72%',
+    stats: [
+      {label:'TTM 营收', value:'$48.53B', sub:'核心利润主场 · 占全球约 72%'},
+      {label:'超级园区', value:'阿比林+Jupiter', sub:'配套 1.7GW+ 德州风电绿电'}
+    ]
+  },
+  'market-emea': {
+    tag: '占比 ~18%',
+    stats: [
+      {label:'TTM 营收', value:'$12.31B', sub:'占全球约 18% · 高合规溢价'},
+      {label:'核心王牌', value:'欧盟主权云', sub:'精准卡位欧洲金融与中东 AI'}
+    ]
+  },
+  'market-apac': {
+    tag: '占比 ~10%',
+    stats: [
+      {label:'TTM 营收', value:'$6.80B', sub:'占全球约 10% · 日印双核驱动'},
+      {label:'本地策略', value:'日本 Alloy', sub:'携手本土巨头承接金融上云'}
+    ]
+  },
+  'openai-stargate': {
+    tag: '5年 $3,000亿',
+    stats: [
+      {label:'世纪算力单', value:'$300B / 4.5GW', sub:'5 年期锁定 OCI 旗舰算力'},
+      {label:'星际之门总盘', value:'$500B / 10GW', sub:'OpenAI + Oracle + 软银联合'}
+    ]
+  },
+  'google-meta-snow': {
+    tag: 'Q2 新签 $420亿',
+    stats: [
+      {label:'Q2 新增合同', value:'$42B', sub:'Google / Meta 等顶级大厂签约'},
+      {label:'破冰生态', value:'TPU + Snowflake', sub:'2027 外部首发吉瓦级 Google TPU'}
+    ]
+  },
+  'larry-ellison': {
+    tag: '创始人 · CTO',
+    stats: [
+      {label:'掌舵年限', value:'49年', sub:'1977年创立至今仍任 CTO'},
+      {label:'核心押注', value:'多云+星际之门', sub:'驱动甲骨文史诗级二次腾飞'}
+    ]
+  },
+  'safra-catz': {
+    tag: '执行副主席',
+    stats: [
+      {label:'交棒时间', value:'2025.09', sub:'高位交棒 CEO 护航董事会'},
+      {label:'利润纪律', value:'42% 营利率', sub:'目标净债/EBITDA <3.5x'}
+    ]
+  },
+  'clay-magouyrk': {
+    tag: '联席 CEO',
+    stats: [
+      {label:'核心战绩', value:'OCI 缔造者', sub:'单季 IaaS 破 $100亿 (+146%)'},
+      {label:'履历背景', value:'前 AWS 架构师', sub:'2025.09 晋升甲骨文联席 CEO'}
+    ]
+  },
+  'mike-sicilia': {
+    tag: '联席 CEO',
+    stats: [
+      {label:'主抓板块', value:'行业应用+医疗', sub:'Fusion ERP / Oracle Health'},
+      {label:'核心转型', value:'Agent 商业化', sub:'25% 行业 SaaS 消费/结果计费'}
+    ]
+  },
+  'karan-batta': {
+    tag: 'SVP OCI 产品',
+    stats: [
+      {label:'核心战略', value:'多芯片可互换', sub:'NVDA + AMD + INTC + TPU + Cerebras'},
+      {label:'前沿布局', value:'量子+数据云', sub:'Snowflake 原生 + Quantinuum'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+ 2. INTERACTIVE 3D GOOGLE TPU v7 IRONWOOD LIQUID-COOLED RACK (Three.js r128)
+ ========================================================= */
+class GoogleIronwoodRackScene {
+ constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+ this.stage = stage;
+ this.onState = onState;
+ this.onSelectGroup = onSelectGroup;
+ this.onError = onError;
+ this.state = {
+ topic: null,
+ group: null,
+ playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+ speed: 1,
+ interior: false,
+ separation: 0,
+ focusedGroups: []
+ };
+ this.phase = 0;
+ this.explode = 0;
+ this.interiorBlend = 0;
+ this.suspended = false;
+ this.labels = [];
+ this.pulses = [];
+ this.focusRings = [];
+ this.shellMeshes = [];
+ this.explodeLayers = [];
+
+ this.target = new THREE.Vector3(0.0, 2.30, 0.0);
+ this.desiredTarget = this.target.clone();
+ this.theta = 0.56;
+ this.phi = 1.12;
+ this.desiredTheta = this.theta;
+ this.desiredPhi = this.phi;
+ this.zoom = 1.0;
+ this.desiredZoom = 1.0;
+ this.span = 9.4;
+ this.desiredSpan = 9.4;
+ this.dragging = false;
+ this.lastPtr = null;
+
+ if (typeof THREE === 'undefined') {
+ this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧谷歌四维图谱与筛选功能。');
+ return;
+ }
+ try {
+ this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+ } catch (e) {
+ this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧谷歌四维图谱与筛选功能。');
+ return;
+ }
+
+ this.renderer.setClearColor(0x09090c);
+ this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+ this.stage.prepend(this.renderer.domElement);
+
+ this.scene = new THREE.Scene();
+ this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+ this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+ this.scene.add(this.ambientLight);
+ const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+ key.position.set(14, 22, 18);
+ this.scene.add(key);
+ const fill = new THREE.DirectionalLight(0xb8f5d0, 0.54);
+ fill.position.set(-16, 12, -10);
+ this.scene.add(fill);
+ const rim = new THREE.DirectionalLight(0xd8b4fe, 0.36);
+ rim.position.set(8, -6, -14);
+ this.scene.add(rim);
+
+ this.buildRack();
+ this.bindPointer();
+ this.resize();
+ new ResizeObserver(() => this.resize()).observe(this.stage);
+
+ this.lastTime = performance.now();
+ this.tick = this.tick.bind(this);
+ this.raf = requestAnimationFrame(this.tick);
+ onReady?.();
+ this.emit();
+ }
+
+ setTheme(isDark) {
+ if (!this.renderer) return;
+ this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+ if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.72 : 0.86;
+ if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+ if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+ if (this.rackFrameMat) this.rackFrameMat.color.setHex(isDark ? 0x3b4252 : 0x64748b);
+ if (this.doorGlassMat) this.doorGlassMat.color.setHex(isDark ? 0x0d1526 : 0x1e2c44);
+ }
+
+ mat(color, opts = {}) {
+ return new THREE.MeshStandardMaterial({
+ color,
+ roughness: opts.roughness ?? 0.40,
+ metalness: opts.metalness ?? 0.38,
+ transparent: !!opts.transparent,
+ opacity: opts.opacity ?? 1,
+ emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+ emissiveIntensity: opts.emissiveIntensity ?? 0,
+ side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+ });
+ }
+
+ addBox(parent, w, h, d, x, y, z, mat) {
+ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+ m.position.set(x, y, z);
+ parent.add(m);
+ return m;
+ }
+
+ addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+ const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 24), mat);
+ m.position.set(x, y, z);
+ m.rotation.x = rotX;
+ m.rotation.z = rotZ;
+ parent.add(m);
+ return m;
+ }
+
+ addTube(parent, pts, radius, color, opacity = 0.85) {
+ const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+ const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+ const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+ const m = new THREE.Mesh(geo, mat);
+ parent.add(m);
+ return {mesh: m, curve};
+ }
+
+ addPulse(parent, curve, color, radius = 0.065, speed = 0.30, offset = 0) {
+ const m = new THREE.Mesh(
+ new THREE.SphereGeometry(radius, 10, 8),
+ new THREE.MeshBasicMaterial({color})
+ );
+ parent.add(m);
+ this.pulses.push({mesh: m, curve, speed, offset});
+ return m;
+ }
+
+ buildRack() {
+ const root = new THREE.Group();
+ this.scene.add(root);
+
+ // 1. Data Center Floor Plinth
+ const baseGroup = new THREE.Group();
+ root.add(baseGroup);
+ this.plinthMat = this.mat(0x13161e, {roughness: 0.82, metalness: 0.12});
+ this.gridMat = this.mat(0x222836, {roughness: 0.9});
+ this.addBox(baseGroup, 6.8, 0.22, 6.8, 0, -0.11, 0, this.plinthMat);
+ for (let x = -2.8; x <= 2.8; x += 0.7) {
+ this.addBox(baseGroup, 0.018, 0.015, 6.4, x, 0.01, 0, this.gridMat);
+ }
+ for (let z = -2.8; z <= 2.8; z += 0.7) {
+ this.addBox(baseGroup, 6.4, 0.015, 0.018, 0, 0.01, z, this.gridMat);
+ }
+ const plinthRing = new THREE.Mesh(
+ new THREE.TorusGeometry(1.85, 0.025, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x4285f4, transparent: true, opacity: 0.45})
+ );
+ plinthRing.position.set(0, 0.04, 0);
+ plinthRing.rotation.x = Math.PI / 2;
+ baseGroup.add(plinthRing);
+
+ // Materials
+ this.rackFrameMat = this.mat(0x3b4252, {roughness: 0.32, metalness: 0.78});
+ this.doorGlassMat = this.mat(0x0d1526, {transparent: true, opacity: 0.62, roughness: 0.14, metalness: 0.25});
+ const tpuBlue = this.mat(0xc74634, {emissive: 0xc74634, emissiveIntensity: 0.85, roughness: 0.20});
+ const hbmViolet = this.mat(0x0ea5e9, {emissive: 0x0ea5e9, emissiveIntensity: 0.68, roughness: 0.25});
+ const ocsYellow = this.mat(0xf59e0b, {emissive: 0xf59e0b, emissiveIntensity: 0.68, roughness: 0.22});
+ const googleGreen = this.mat(0x10b981, {emissive: 0x10b981, emissiveIntensity: 0.58, roughness: 0.25});
+ const coolantBlue = this.mat(0x00c7e6, {metalness: 0.65, roughness: 0.22});
+ const coolantRed = this.mat(0xea4335, {metalness: 0.65, roughness: 0.22});
+ const copperMat = this.mat(0xc87d4b, {metalness: 0.84, roughness: 0.22});
+ const trayMat = this.mat(0x161c28, {metalness: 0.45, roughness: 0.38});
+
+ const RW = 1.72, RH = 3.92, RD = 1.48;
+ const RY = 2.12;
+
+ // 2. Rack Structural Frame & Vertical Liquid Cooling Manifolds
+ const frameGroup = new THREE.Group();
+ root.add(frameGroup);
+ [[-RW/2, -RD/2], [RW/2, -RD/2], [-RW/2, RD/2], [RW/2, RD/2]].forEach(([cx, cz]) => {
+ this.addBox(frameGroup, 0.09, RH, 0.09, cx, RY, cz, this.rackFrameMat);
+ });
+ this.addBox(frameGroup, RW + 0.09, 0.10, RD + 0.09, 0, RY + RH/2, 0, this.rackFrameMat);
+ this.addBox(frameGroup, RW + 0.09, 0.12, RD + 0.09, 0, RY - RH/2, 0, this.rackFrameMat);
+ // Left/Right Vertical Coolant Supply (Blue) & Return (Red) Manifolds
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, RW/2 + 0.11, RY, 0.22, coolantBlue);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, RW/2 + 0.11, RY, -0.22, coolantRed);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, -RW/2 - 0.11, RY, 0.22, coolantBlue);
+ this.addCyl(frameGroup, 0.055, 0.055, RH - 0.25, -RW/2 - 0.11, RY, -0.22, coolantRed);
+
+ // 3. Front & Rear Transparent Rack Doors (Fade on X-Ray, Explode +Z / -Z)
+ const frontDoorGroup = new THREE.Group();
+ root.add(frontDoorGroup);
+ this.explodeLayers.push({group: frontDoorGroup, dx: 0, dz: 1.45});
+ const frontDoor = this.addBox(frontDoorGroup, RW - 0.08, RH - 0.16, 0.04, 0, RY, RD/2 + 0.03, this.doorGlassMat);
+ this.shellMeshes.push(frontDoor);
+ // Google 4-Color Status Strip on Rack Top Front
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, -0.54, RY + RH/2 - 0.14, RD/2 + 0.06, tpuBlue);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, -0.18, RY + RH/2 - 0.14, RD/2 + 0.06, coolantRed);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, 0.18, RY + RH/2 - 0.14, RD/2 + 0.06, ocsYellow);
+ this.addBox(frontDoorGroup, 0.34, 0.045, 0.03, 0.54, RY + RH/2 - 0.14, RD/2 + 0.06, googleGreen);
+
+ const rearDoorGroup = new THREE.Group();
+ root.add(rearDoorGroup);
+ this.explodeLayers.push({group: rearDoorGroup, dx: 0, dz: -1.35});
+ const rearDoor = this.addBox(rearDoorGroup, RW - 0.08, RH - 0.16, 0.04, 0, RY, -RD/2 - 0.03, this.doorGlassMat);
+ this.shellMeshes.push(rearDoor);
+
+ // 4. Top OCS (Optical Circuit Switch) & Jupiter Fabric Shelf (Explodes +0.85Z)
+ const ocsGroup = new THREE.Group();
+ root.add(ocsGroup);
+ this.explodeLayers.push({group: ocsGroup, dx: 0, dz: 0.85});
+ this.addBox(ocsGroup, RW - 0.18, 0.38, RD - 0.20, 0, RY + 1.54, 0, trayMat);
+ for (let i = -2; i <= 2; i++) {
+ this.addBox(ocsGroup, 0.18, 0.16, 0.12, i * 0.28, RY + 1.54, RD/2 - 0.08, ocsYellow);
+ }
+
+ // 5. Four Stacked Ironwood TPU v7 Liquid-Cooled Compute Trays (Staggered Explode!)
+ const trayYs = [RY + 0.96, RY + 0.36, RY - 0.24, RY - 0.84];
+ trayYs.forEach((ty, idx) => {
+ const tg = new THREE.Group();
+ root.add(tg);
+ const dir = idx % 2 === 0 ? 1 : -1;
+ this.explodeLayers.push({group: tg, dx: dir * 0.42, dz: dir * (0.65 + idx * 0.12)});
+ this.addBox(tg, RW - 0.18, 0.32, RD - 0.22, 0, ty, 0, trayMat);
+ // 4 Dual-Chip TPU v7 Packages + HBM3E + Copper Cold Plates per Tray
+ [[-0.42, 0.24], [0.42, 0.24], [-0.42, -0.24], [0.42, -0.24]].forEach(([px, pz]) => {
+ this.addBox(tg, 0.34, 0.08, 0.30, px, ty + 0.18, pz, tpuBlue);
+ this.addBox(tg, 0.12, 0.09, 0.26, px + 0.22, ty + 0.18, pz, hbmViolet);
+ this.addBox(tg, 0.30, 0.035, 0.24, px, ty + 0.23, pz, copperMat);
+ });
+ // Front OSFP Optical Transceiver Cages
+ for (let c = -2; c <= 2; c++) {
+ this.addBox(tg, 0.12, 0.12, 0.08, c * 0.26, ty, RD/2 - 0.09, googleGreen);
+ }
+ });
+
+ // 6. Bottom Axion Arm Host & ORv3 Power Shelf (Explodes -0.75Z)
+ const powerGroup = new THREE.Group();
+ root.add(powerGroup);
+ this.explodeLayers.push({group: powerGroup, dx: 0, dz: -0.75});
+ this.addBox(powerGroup, RW - 0.18, 0.42, RD - 0.20, 0, RY - 1.48, 0, this.mat(0x1f2430, {metalness: 0.6}));
+ this.addBox(powerGroup, 0.48, 0.12, 0.44, -0.35, RY - 1.24, 0.08, googleGreen);
+ this.addBox(powerGroup, 0.48, 0.12, 0.44, 0.35, RY - 1.24, 0.08, copperMat);
+
+ // 7. Superpod Optical Interconnect Halos & Animated Light Pulses
+ const flowGroup = new THREE.Group();
+ root.add(flowGroup);
+ const halo1 = new THREE.Mesh(
+ new THREE.TorusGeometry(2.20, 0.022, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x4285f4, transparent: true, opacity: 0.44})
+ );
+ halo1.position.set(0, RY + 0.35, 0);
+ halo1.rotation.x = Math.PI / 2.25;
+ halo1.rotation.y = 0.22;
+ flowGroup.add(halo1);
+
+ const halo2 = new THREE.Mesh(
+ new THREE.TorusGeometry(1.92, 0.018, 10, 64),
+ new THREE.MeshBasicMaterial({color: 0x34a853, transparent: true, opacity: 0.38})
+ );
+ halo2.position.set(0, RY - 0.25, 0);
+ halo2.rotation.x = Math.PI / 1.85;
+ halo2.rotation.y = -0.25;
+ flowGroup.add(halo2);
+
+ const ocsLoop = this.addTube(flowGroup, [[-0.55, RY + 1.54, 0.75], [0.0, RY + 2.38, 0.0], [0.55, RY + 1.54, -0.65]], 0.022, 0xfbbc05, 0.75);
+ const iciLoop = this.addTube(flowGroup, [[-0.95, RY + 0.96, 0.45], [-1.35, RY + 0.10, 0.25], [-0.95, RY - 0.84, 0.45]], 0.022, 0x4285f4, 0.72);
+ const cloudLoop = this.addTube(flowGroup, [[0.95, RY - 0.84, 0.35], [1.45, RY + 0.30, 0.20], [0.85, RY + 1.45, 0.35]], 0.020, 0xa855f7, 0.70);
+
+ this.addPulse(flowGroup, ocsLoop.curve, 0xfbbc05, 0.070, 0.36, 0.0);
+ this.addPulse(flowGroup, iciLoop.curve, 0x4285f4, 0.068, 0.34, 0.25);
+ this.addPulse(flowGroup, iciLoop.curve, 0x34a853, 0.062, 0.34, 0.75);
+ this.addPulse(flowGroup, cloudLoop.curve, 0xa855f7, 0.065, 0.32, 0.50);
+
+ this.focusLayer = new THREE.Group();
+ root.add(this.focusLayer);
+ }
+
+ bindPointer() {
+ const dom = this.renderer.domElement;
+ this.ptrs = new Map();
+ this.pinchDist = 0;
+ dom.addEventListener('pointerdown', e => {
+ if (e.button !== 0 && e.pointerType === 'mouse') return;
+ this.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+ if (this.ptrs.size === 1) {
+ this.dragging = true;
+ this.lastPtr = {x: e.clientX, y: e.clientY};
+ } else if (this.ptrs.size === 2) {
+ this.dragging = false;
+ const [a, b] = [...this.ptrs.values()];
+ this.pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+ }
+ dom.setPointerCapture(e.pointerId);
+ });
+ dom.addEventListener('pointermove', e => {
+ if (this.ptrs.has(e.pointerId)) {
+ this.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+ }
+ if (this.ptrs.size === 2) {
+ const [a, b] = [...this.ptrs.values()];
+ const dist = Math.hypot(a.x - b.x, a.y - b.y);
+ if (this.pinchDist > 10 && dist > 10) {
+ this.desiredZoom = Math.max(0.55, Math.min(3.5, this.desiredZoom * (dist / this.pinchDist)));
+ }
+ this.pinchDist = dist;
+ return;
+ }
+ if (!this.dragging || !this.lastPtr) return;
+ const dx = e.clientX - this.lastPtr.x;
+ const dy = e.clientY - this.lastPtr.y;
+ this.lastPtr = {x: e.clientX, y: e.clientY};
+ this.desiredTheta -= dx * 0.0075;
+ this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+ });
+ const end = e => {
+ this.ptrs.delete(e.pointerId);
+ if (this.ptrs.size < 2) this.pinchDist = 0;
+ if (this.ptrs.size === 1) {
+ const [rem] = [...this.ptrs.values()];
+ this.dragging = true;
+ this.lastPtr = {x: rem.x, y: rem.y};
+ } else {
+ this.dragging = false;
+ this.lastPtr = null;
+ }
+ if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+ };
+ dom.addEventListener('pointerup', end);
+ dom.addEventListener('pointercancel', end);
+ dom.addEventListener('wheel', e => {
+ e.preventDefault();
+ const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+ this.desiredZoom = Math.max(0.55, Math.min(3.5, this.desiredZoom * f));
+ }, {passive: false});
+ }
+
+ overviewSpan() {
+ const asp = Math.max(0.45, this.aspect || 0.75);
+ return Math.max(8.2, 9.4 / asp);
+ }
+
+ resize() {
+ if (!this.renderer) return;
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ if (!w || !h) return;
+ this.renderer.setSize(w, h, false);
+ this.aspect = w / h;
+ if (!this.state.group) {
+ this.desiredSpan = this.overviewSpan();
+ if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+ }
+ this.updateCameraFrustum();
+ }
+
+ updateCameraFrustum() {
+ if (!this.camera || !this.aspect) return;
+ const halfH = this.span / 2;
+ const halfW = halfH * this.aspect;
+ this.camera.left = -halfW;
+ this.camera.right = halfW;
+ this.camera.top = halfH;
+ this.camera.bottom = -halfH;
+ this.camera.zoom = this.zoom;
+ this.camera.updateProjectionMatrix();
+ }
+
+ overview() {
+ this.state.topic = null;
+ this.state.group = null;
+ this.labels = [];
+ this.desiredTarget.set(0.0, 2.30, 0.0);
+ this.desiredTheta = 0.56;
+ this.desiredPhi = 1.12;
+ this.desiredZoom = 1.0;
+ this.desiredSpan = this.overviewSpan();
+ this.emit();
+ }
+
+ reset() {
+ if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+ else this.overview();
+ }
+
+ front() {
+ this.desiredTheta = 0.02;
+ this.desiredPhi = 1.40;
+ }
+
+ focusGroup(groupId, topicObj = null) {
+ const g = groupById.get(groupId);
+ if (!g) return;
+ this.state.group = groupId;
+ this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+ this.labels = this.state.topic?.labels || [];
+ const [ax, ay, az] = g.anchor;
+ this.desiredTarget.set(ax, ay, az);
+ const presets = {
+ suppliers_semi: {theta: 0.42, phi: 1.02, zoom: 1.60},
+ suppliers_sys: {theta: -0.72, phi: 1.08, zoom: 1.45},
+ tech_moats: {theta: 0.50, phi: 0.96, zoom: 1.48},
+ customers: {theta: 0.65, phi: 1.02, zoom: 1.38},
+ talent_org: {theta: -0.55, phi: 1.08, zoom: 1.38}
+ };
+ const p = presets[groupId] || {theta: 0.56, phi: 1.12, zoom: 1.45};
+ this.desiredTheta = p.theta;
+ this.desiredPhi = p.phi;
+ this.desiredZoom = p.zoom;
+ if (['suppliers_semi','suppliers_sys','tech_moats'].includes(groupId)) this.state.interior = true;
+ this.emit();
+ }
+
+ focusCompanyGroups(groupIds = []) {
+ this.state.focusedGroups = [...new Set(groupIds)];
+ while (this.focusLayer.children.length) {
+ const ch = this.focusLayer.children[0];
+ ch.geometry?.dispose();
+ ch.material?.dispose();
+ this.focusLayer.remove(ch);
+ }
+ this.focusRings = [];
+ for (const gid of this.state.focusedGroups) {
+ const g = groupById.get(gid);
+ if (!g) continue;
+ const ring = new THREE.Mesh(
+ new THREE.TorusGeometry(0.76, 0.05, 12, 48),
+ new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+ );
+ ring.position.set(g.anchor[0], g.anchor[1], g.anchor[2]);
+ ring.renderOrder = 30;
+ this.focusLayer.add(ring);
+ this.focusRings.push(ring);
+ }
+ this.emit();
+ }
+
+ setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+ setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+ togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+ setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+ emit() { this.onState?.({...this.state}); }
+
+ projectToScreen(vec3) {
+ const v = vec3.clone().project(this.camera);
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+ }
+
+ updateOverlays() {
+ const w = this.stage.clientWidth;
+ const h = this.stage.clientHeight;
+ if (!w || !h) return;
+
+ const hotspotsEl = $('hotspots');
+ const linesEl = $('hotspot-lines');
+ const showHotspots = !this.state.group;
+ hotspotsEl.classList.toggle('hidden', !showHotspots);
+ linesEl.classList.toggle('hidden', !showHotspots);
+
+ if (showHotspots) {
+ let lineSvg = '';
+ if (!hotspotsEl.children.length) {
+ hotspotsEl.innerHTML = GROUPS.map(g =>
+ `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+ ).join('');
+ }
+ GROUPS.forEach((g, i) => {
+ const btn = hotspotsEl.children[i];
+ if (!btn) return;
+ const p = this.projectToScreen(new THREE.Vector3(...g.anchor));
+ const tx = Math.max(72, Math.min(w - 72, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+ const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.92)));
+ btn.style.left = tx + 'px';
+ btn.style.top = ty + 'px';
+ btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+ lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+ });
+ linesEl.innerHTML = lineSvg;
+ }
+
+ const labelsEl = $('part-labels');
+ if (this.labels.length && this.state.group) {
+ if (labelsEl.children.length !== this.labels.length) {
+ labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+ }
+ this.labels.forEach((l, i) => {
+ const el = labelsEl.children[i];
+ if (!el) return;
+ const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+ el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+ el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+ });
+ } else if (labelsEl.children.length) {
+ labelsEl.innerHTML = '';
+ }
+ }
+
+ tick(now) {
+ this.raf = requestAnimationFrame(this.tick);
+ if (this.suspended) return;
+ const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+ this.lastTime = now;
+
+ const k = 1 - Math.exp(-dt * 7.5);
+ this.target.lerp(this.desiredTarget, k);
+ this.theta += (this.desiredTheta - this.theta) * k;
+ this.phi += (this.desiredPhi - this.phi) * k;
+ this.zoom += (this.desiredZoom - this.zoom) * k;
+ this.span += (this.desiredSpan - this.span) * k;
+
+ const r = 34;
+ this.camera.position.set(
+ this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+ this.target.y + r * Math.cos(this.phi),
+ this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+ );
+ this.camera.lookAt(this.target);
+ this.updateCameraFrustum();
+
+ const sk = 1 - Math.exp(-dt * 8);
+ this.explode += (this.state.separation - this.explode) * sk;
+ this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+ for (const item of this.explodeLayers) {
+ item.group.position.x = this.explode * (item.dx || 0);
+ item.group.position.z = this.explode * (item.dz || 0);
+ }
+
+ for (const m of this.shellMeshes) {
+ m.material.opacity = 0.62 * (1 - this.interiorBlend * 0.88);
+ m.material.depthWrite = this.interiorBlend < 0.4;
+ }
+
+ if (this.state.playing) {
+ this.phase += dt * this.state.speed;
+ for (const p of this.pulses) {
+ const t = (this.phase * p.speed + p.offset) % 1;
+ p.mesh.position.copy(p.curve.getPointAt(t));
+ }
+ }
+ for (const ring of this.focusRings) {
+ const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+ ring.scale.set(pulse, pulse, 1);
+ }
+
+ this.renderer.render(this.scene, this.camera);
+ this.updateOverlays();
+ }
+}
+
+/* =========================================================
+ 3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+ ========================================================= */
+function shortName(name, width) {
+ const clean = name.split('（')[0];
+ let result = '', units = 0;
+ const maxUnits = Math.max(6, (width - 6) / 6.2);
+ for (const ch of clean) {
+ units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+ if (units > maxUnits) return result + '…';
+ result += ch;
+ }
+ return result;
+}
+
+function partition(items, box, result) {
+ if (items.length === 1) {
+ result.set(items[0].id, box);
+ return;
+ }
+ const total = items.reduce((s, x) => s + x.weight, 0);
+ let sum = 0, split = 1, best = Infinity;
+ for (let i = 1; i < items.length; i++) {
+ sum += items[i - 1].weight;
+ const diff = Math.abs(total / 2 - sum);
+ if (diff < best) { best = diff; split = i; }
+ }
+ const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+ const gap = 22;
+ if (box.w >= box.h) {
+ const w = (box.w - gap) * frac;
+ partition(items.slice(0, split), {...box, w}, result);
+ partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+ } else {
+ const h = (box.h - gap) * frac;
+ partition(items.slice(0, split), {...box, h}, result);
+ partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+ }
+}
+
+class CompanyGraph {
+ constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+ Object.assign(this, {
+ host, companies, relations, onCompany, onGroup, onRelation,
+ selection: null, visibleIds: null, focusTopics: [], groupId: null,
+ scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+ });
+ this.points = new Map();
+ this.centers = new Map();
+ this.boxes = new Map();
+ this.layout();
+
+ host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="谷歌 TPU 供应链、全球市场、四大 AI 护城河与核心团队全维图谱" style="touch-action:none">
+ <defs>
+ <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+ <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+ </marker>
+ </defs>
+ <g class="graph-world"></g>
+ </svg>`;
+ this.svg = host.querySelector('svg');
+ this.world = host.querySelector('.graph-world');
+
+ this.svg.addEventListener('click', e => {
+ if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+ const c = e.target.closest('[data-network-company]');
+ const g = e.target.closest('[data-network-group]');
+ const r = e.target.closest('[data-network-relation]');
+ if (c) this.onCompany?.(c.dataset.networkCompany);
+ else if (g) this.onGroup?.(g.dataset.networkGroup);
+ else if (r) this.onRelation?.(r.dataset.networkRelation);
+ });
+
+ const toggleEdgeLabel = (e, show) => {
+ const edge = e.target.closest('[data-network-relation]');
+ if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+ const lbl = edge.querySelector('.relation-label');
+ if (lbl) lbl.style.opacity = show ? '1' : '0';
+ };
+ this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+ this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+ this.svg.addEventListener('pointerdown', e => {
+ if (e.button !== 0 || this.down) return;
+ this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+ this.dragged = false;
+ });
+ this.svg.addEventListener('pointermove', e => {
+ if (!this.down || this.down.id !== e.pointerId) return;
+ const dx = e.clientX - this.down.x;
+ const dy = e.clientY - this.down.y;
+ if (!this.dragged && Math.hypot(dx, dy) > 5) {
+ this.dragged = true;
+ this.svg.setPointerCapture(e.pointerId);
+ this.svg.style.cursor = 'grabbing';
+ }
+ if (this.dragged) {
+ const m = this.svg.getScreenCTM();
+ if (!m) return;
+ const inv = m.inverse();
+ const o = new DOMPoint(0, 0).matrixTransform(inv);
+ const d = new DOMPoint(dx, dy).matrixTransform(inv);
+ this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+ this.transform();
+ }
+ });
+ const end = e => {
+ if (!this.down || this.down.id !== e.pointerId) return;
+ if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+ this.down = null;
+ this.svg.style.cursor = '';
+ if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+ };
+ this.svg.addEventListener('pointerup', end);
+ this.svg.addEventListener('pointercancel', end);
+ this.svg.addEventListener('wheel', e => {
+ e.preventDefault();
+ this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+ }, {passive: false});
+
+ this.render();
+ }
+
+ layout() {
+ const lists = new Map(GROUPS.map(g => [
+ g.id,
+ this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+ const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+ return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+ })
+ ]));
+ const boxes = new Map();
+ partition(
+ GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+ {x: 28, y: 20, w: 1174, h: 870},
+ boxes
+ );
+ this.boxes = boxes;
+ for (const g of GROUPS) {
+ const box = boxes.get(g.id);
+ const list = lists.get(g.id);
+ this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+ if (!list.length) continue;
+ const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+ let cols = 1, bestScore = -Infinity;
+ for (let c = 1; c <= list.length; c++) {
+ const rows = Math.ceil(list.length / c);
+ const val = Math.min(area.w / c / 84, area.h / rows / 82);
+ if (val > bestScore) { bestScore = val; cols = c; }
+ }
+ const rows = Math.ceil(list.length / cols);
+ const dx = area.w / cols;
+ const dy = area.h / rows;
+ list.forEach((c, i) => {
+ const row = Math.floor(i / cols);
+ const rowCount = Math.min(cols, list.length - row * cols);
+ const offset = (cols - rowCount) * dx / 2;
+ this.points.set(c.id, {
+ x: area.x + dx * (i % cols + 0.5) + offset,
+ y: area.y + dy * (row + 0.5) - 4,
+ labelWidth: Math.max(76, dx - 8),
+ c
+ });
+ });
+ }
+ }
+
+ setState({selected, visibleIds, topicIds, groupId} = {}) {
+ const prevKey = this.filterKey;
+ const hadFiltered = !!this.filteredPoints;
+ this.selection = selected || null;
+ this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+ this.focusTopics = topicIds || [];
+ this.groupId = groupId || null;
+ this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+ this.filteredPoints = null;
+ this.filteredCenters = null;
+
+ if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+ const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+ const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+ this.filteredPoints = new Map(shown.map((p, i) => {
+ const row = Math.floor(i / cols);
+ const rowCount = Math.min(cols, shown.length - row * cols);
+ return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 150, y: 465 + row * 108, labelWidth: 138}];
+ }));
+ const hubs = this.displayedGroups();
+ const hubCols = Math.min(5, hubs.length);
+ this.filteredCenters = new Map(hubs.map((g, i) => {
+ const row = Math.floor(i / hubCols);
+ const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+ return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 195, 265 + row * 85]];
+ }));
+ }
+
+ if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+ this.scale = 1;
+ this.pan = {x: 0, y: 0};
+ if (this.filteredPoints) this.fitFiltered();
+ }
+ this.render();
+ }
+
+ groupCount(g) {
+ return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+ }
+
+ displayedGroups() {
+ return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+ }
+
+ drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+ centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+ fitFiltered() {
+ const bounds = [];
+ for (const orig of this.points.values()) {
+ if (this.visibleIds.has(orig.c.id)) {
+ const p = this.drawPoint(orig);
+ bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+ }
+ }
+ for (const g of this.displayedGroups()) {
+ const [x, y] = this.centerFor(g.id);
+ bounds.push([x - 84, y - 28, x + 84, y + 28]);
+ }
+ if (!bounds.length) return;
+ const left = Math.min(...bounds.map(b => b[0]));
+ const top = Math.min(...bounds.map(b => b[1]));
+ const right = Math.max(...bounds.map(b => b[2]));
+ const bottom = Math.max(...bounds.map(b => b[3]));
+ this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+ this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+ }
+
+ relatedIds() {
+ const ids = new Set();
+ if (this.selection) {
+ ids.add(this.selection);
+ for (const r of this.relations) {
+ if (r.source === this.selection || r.target === this.selection) {
+ ids.add(r.source);
+ ids.add(r.target);
+ }
+ }
+ }
+ return ids;
+ }
+
+ zoom(factor) {
+ this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+ this.transform();
+ }
+
+ reset() {
+ this.scale = 1;
+ this.pan = {x: 0, y: 0};
+ this.transform();
+ }
+
+ transform() {
+ this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+ }
+
+ render() {
+ const neighbors = this.relatedIds();
+ const sel = byId.get(this.selection);
+ const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+ const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+ const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+ const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+ let zones = '';
+ if (!this.filteredPoints) {
+ for (const g of this.displayedGroups()) {
+ const box = this.boxes.get(g.id);
+ if (!box) continue;
+ const zActive = this.groupId === g.id || selGroups.has(g.id);
+ zones += `<g style="--zone-color:${g.color}">
+ <rect class="zone-panel ${zActive ? 'active' : ''}" x="${(box.x - 4).toFixed(1)}" y="${(box.y - 6).toFixed(1)}" width="${(box.w + 8).toFixed(1)}" height="${(box.h + 8).toFixed(1)}" rx="18"/>
+ <text class="zone-tag" x="${(box.x + 12).toFixed(1)}" y="${(box.y + 12).toFixed(1)}">${esc(g.pillar)}</text>
+ </g>`;
+ }
+ }
+
+ let hubs = '';
+ for (const g of this.displayedGroups()) {
+ const [x, y] = this.centerFor(g.id);
+ const count = this.groupCount(g);
+ const active = this.groupId === g.id || selGroups.has(g.id);
+ hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+ <rect x="${x - 84}" y="${y - 20}" width="168" height="40" rx="20" fill="${g.color}"/>
+ <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+ <text class="hub-count" x="${x}" y="${y + 13}">${count} 核心节点</text>
+ </g>`;
+ }
+
+ let techLinks = '';
+ for (const orig of this.points.values()) {
+ const p = this.drawPoint(orig);
+ if (!isVisible(p.c)) continue;
+ const active = p.c.id === this.selection;
+ const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+ for (const g of links) {
+ const [x, y] = this.centerFor(g.id);
+ const hi = active || !!this.visibleIds;
+ techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+ }
+ }
+
+ let directLinks = '';
+ for (const r of this.relations) {
+ const oa = this.points.get(r.source), ob = this.points.get(r.target);
+ const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+ if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+ const active = r.source === this.selection || r.target === this.selection;
+ const color = RELATION_COLORS[r.type] || '#C74634';
+ const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+ const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+ const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+ const bend = Math.min(48, len * 0.13);
+ const mx = (ax + bx) / 2 - dy / len * bend;
+ const my = (ay + by) / 2 + dx / len * bend;
+ const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+ const lx = (ax + 2 * mx + bx) / 4;
+ const ly = (ay + 2 * my + by) / 4;
+ directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+ <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+ <path class="edge-hit" d="${path}"/>
+ <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+ </g>`;
+ }
+
+ let nodes = '';
+ const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+ .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+ for (const p of ordered) {
+ const c = p.c;
+ if (!isVisible(c)) continue;
+ const active = c.id === this.selection;
+ const neighbor = neighbors.has(c.id);
+ const dim = !isRelevant(c);
+ const color = groupById.get(c.groupId)?.color || '#C74634';
+ const isCore = c.id === 'oracle';
+ nodes += `<g class="company-node ${isCore ? 'core-node' : ''} ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+ <title>${esc(c.name + ' · ' + c.one)}</title>
+ <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+ <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+ <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+ <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+ ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+ <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+ </g>`;
+ }
+
+ this.world.innerHTML = `<g class="zone-layer">${zones}</g>
+ <g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+ <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+ ${hubs}
+ <g>${nodes}</g>`;
+ this.transform();
+ }
+}
+
+/* =========================================================
+ 4. APP STATE & SYNCHRONIZED UI CONTROLLER
+ ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+ isDark = Boolean(dark);
+ document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+ $('theme-icon-moon').classList.toggle('hidden', isDark);
+ $('theme-icon-sun').classList.toggle('hidden', !isDark);
+ scene?.setTheme(isDark);
+ try { localStorage.setItem('oracle_atlas_full_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+ const color = groupById.get(c.groupId)?.color || '#C74634';
+ return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+ let list = COMPANIES;
+ if (topicId) {
+ list = list.filter(c => c.topics.includes(topicId));
+ } else if (groupId) {
+ const g = groupById.get(groupId);
+ list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+ }
+ if (listedOnly) list = list.filter(c => c.ticker);
+ if (query) {
+ list = list.filter(c => [
+ c.name, c.abbr, c.one, c.analogy, c.ticker, c.exchange, c.route, c.metric,
+ ...(c.capabilityLabels || []), ...(c.products || []),
+ ...c.topics.map(topicName)
+ ].join(' ').toLowerCase().includes(query));
+ }
+ return list;
+}
+
+function companyCards(list) {
+ return list.map(c => {
+ const meta = ENTITY_META[c.id];
+ const shortTitle = c.name.split('（')[0];
+ const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+ return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+ ${badge(c)}
+ <span>
+ <span class="company-head">
+ <strong>${esc(shortTitle)}</strong>
+ ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+ </span>
+ <p>${esc(c.one)}</p>
+ </span>
+ <span class="card-arrow">↗</span>
+ </button>`;
+ }).join('');
+}
+
+function relationDetails(c) {
+ const rels = relationsFor(c.id);
+ if (!rels.length) return '';
+ const dirLabel = (r, cid) => {
+ if (r.type === 'supplier') return r.source === cid ? '供货给 →' : '← 上游供应';
+ if (r.type === 'customer') return r.source === cid ? '卖向 →' : '← 核心来源';
+ if (r.type === 'moat') return '护城河支撑';
+ return '组织与领导';
+ };
+ return `<div class="relationship-list">
+ <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+ ${rels.map(r => {
+ const other = byId.get(r.source === c.id ? r.target : r.source);
+ return `<div class="relation-card spotlight-card">
+ <button type="button" data-company="${esc(other.id)}">
+ ${badge(other)}
+ <strong>${esc(other.name.split('（')[0])}</strong>
+ <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+ </button>
+ <p>${esc(r.detail)}</p>
+ ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">官方/公开资料 ↗</a>` : ''}
+ </div>`;
+ }).join('')}
+ </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'suppliers_semi', label:'第 1/4 步 · 谁帮甲骨文造吉瓦超算', desc:'英伟达 Vera Rubin、AMD/英特尔多芯片与 Bloom 2.8GW 能源'},
+  {gid:'customers', label:'第 2/4 步 · 谁撑起 $6,380 亿订单', desc:'美洲 72% 主场、OpenAI $3,000亿与 Google/Meta 新签 $420亿'},
+  {gid:'tech_moats', label:'第 3/4 步 · 为什么别人很难替代', desc:'IaaS 暴涨 146% + 多云数据库 + $750亿客户预付硬件'},
+  {gid:'talent_org', label:'第 4/4 步 · 创始人与双 CEO 如何掌舵', desc:'埃里森 CTO × 卡茨执行副主席 × 马古尔克 & 西西里亚联席 CEO'}
+];
+
+function guideBarHTML(currentGid) {
+ const idx = GUIDE_STEPS.findIndex(st => st.gid === currentGid || (currentGid === 'suppliers_sys' && st.gid === 'suppliers_semi'));
+ if (idx < 0) return '';
+ const cur = GUIDE_STEPS[idx];
+ const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+ return `<div class="guide-bar">
+ <div class="guide-bar-info">
+ <strong>${esc(cur.label)}</strong>
+ <span>${esc(cur.desc)}</span>
+ </div>
+ <div class="guide-actions">
+ <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+ <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+ </div>
+ </div>`;
+}
+
+function splitSentences(text) {
+ return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+ const stats = ENTITY_META[c.id]?.stats || [];
+ if (!stats.length) return '';
+ return `<div class="stat-grid">
+ ${stats.map(st => `<div class="stat-card">
+ <span>${esc(st.label)}</span>
+ <strong>${esc(st.value)}</strong>
+ <small>${esc(st.sub)}</small>
+ </div>`).join('')}
+ </div>`;
+}
+
+function companyDetailHTML(c) {
+ const g = groupById.get(c.groupId);
+ const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+ return `<div class="detail-back-row">
+ <span class="eyebrow">${esc(g?.pillar || 'ORACLE ATLAS')}</span>
+ <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+ </div>
+ <div class="company-hero">
+ ${badge(c)}
+ <div>
+ <h2>${esc(c.name.split('（')[0])}</h2>
+ <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+ </div>
+ </div>
+ ${statsGridHTML(c)}
+ ${c.analogy ? `<div class="analogy-box"><strong>💡 白话秒懂：</strong>${esc(c.analogy)}</div>` : ''}
+ <div class="detail-section">
+ <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+ <ul class="logic-bullets">
+ <li>${esc(c.one)}</li>
+ ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+ </ul>
+ </div>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+ <div class="company-actions">
+ <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+ <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+ </div>
+ ${relationDetails(c)}`;
+}
+
+function updateUI() {
+ const list = visibleCompanies();
+ const active = byId.get(selected);
+
+ $('inventory').textContent = `4 大支柱 · ${COMPANIES.length} 核心节点 · ${RELATIONS.length} 强连接`;
+ $('group-list').innerHTML = GROUPS.map(g =>
+ `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+ ).join('');
+
+ $('network-title').textContent = active
+ ? `${active.name.split('（')[0]}的生态连接`
+ : topicId
+ ? `${topicName(topicId)} · 全维图谱`
+ : groupId
+ ? `${groupById.get(groupId).name} · 全维图谱`
+ : '一座吉瓦级 OCI 液冷超算，撬动 $6,380 亿 RPO 与全球企业数据库帝国';
+
+ $('network-subtitle').textContent = active
+ ? `${active.capabilityLabels.join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+ : `${list.length} 个核心节点 · 点击任意节点查看通俗比喻、Q2 FY27 财务指标与上下游绑定`;
+
+ let ids = list.map(c => c.id);
+ if (active && !query && !listedOnly) {
+ ids = [...new Set([...ids, ...peersOf(active.id)])];
+ }
+ graph?.setState({
+ selected,
+ visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+ topicIds: active?.topics || (topicId ? [topicId] : []),
+ groupId
+ });
+
+ if (active) {
+ $('selection-info').innerHTML = '';
+ } else if (topicId) {
+ $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+ <div class="eyebrow">${esc(groupById.get(groupId)?.pillar || '')}</div>
+ <h2>${esc(topicName(topicId))}</h2>
+ <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+ } else if (groupId) {
+ const g = groupById.get(groupId);
+ $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+ <div class="eyebrow">${esc(g.pillar)}</div>
+ <h2>${esc(g.name)}</h2>
+ <p>点选下方细分主题，左侧 3D OCI Zettascale10 机柜会同步透视对应硬件位置，下方列出该环节核心企业与指标。</p>`;
+ } else {
+ const reportHref = `${byId.get('oracle')?.ticker || 'ORCL'}.html`;
+  $('selection-info').innerHTML = `<div class="eyebrow">Q2 FY27 核心财报速览 (2026.12)</div>
+  <h2>一图看懂甲骨文怎么赚钱</h2>
+  <div class="kpi-strip">
+  <div class="kpi-item"><span class="kpi-label">Q2 FY27 单季营收</span><span class="kpi-val">221<small>亿美元</small></span><span class="kpi-sub">同比 +38% · 超指引近 $10亿</span></div>
+  <div class="kpi-item"><span class="kpi-label">云基建 IaaS</span><span class="kpi-val">100<small>亿美元</small></span><span class="kpi-sub">同比 +146% · 云总计 $143亿</span></div>
+  <div class="kpi-item"><span class="kpi-label">在手订单 RPO</span><span class="kpi-val">6,380<small>亿美元</small></span><span class="kpi-sub">同比 +$1,150亿 · 新签 $420亿</span></div>
+  <div class="kpi-item"><span class="kpi-label">FY27 全年指引</span><span class="kpi-val">900<small>亿美元+</small></span><span class="kpi-sub">CapEx $900-950亿 · FY30 $2,250亿+</span></div>
+  </div>
+  <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 Oracle (ORCL) 财报页">
+  <div class="mix-header">
+  <strong>钱从哪来？Q2 FY27 营收结构</strong>
+  <span>合计 $22.1B<em class="mix-report-cue">财报 ↗</em></span>
+  </div>
+  <div class="mix-bar">
+  <div class="mix-seg" style="width:45.2%;background:#C74634" title="云基础设施 IaaS 45.2%"></div>
+  <div class="mix-seg" style="width:25.3%;background:#0EA5E9" title="软件许可与支持 25.3%"></div>
+  <div class="mix-seg" style="width:19.5%;background:#10B981" title="云应用 SaaS 19.5%"></div>
+  <div class="mix-seg" style="width:10.0%;background:#F59E0B" title="硬件与服务 10.0%"></div>
+  </div>
+  <div class="mix-legend">
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#C74634"></i>云基建 IaaS</span><span class="mix-legend-val">$100亿 (45%)</span></div>
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#0EA5E9"></i>软件许可支持</span><span class="mix-legend-val">$56亿 (25%)</span></div>
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#10B981"></i>云应用 SaaS</span><span class="mix-legend-val">$43亿 (20%)</span></div>
+  <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>硬件与服务</span><span class="mix-legend-val">$22亿 (10%)</span></div>
+  </div>
+  </a>
+  <div class="detail-section-label">🧭 按顺序拆解甲骨文 4 大支柱</div>
+  <div class="pillar-list">
+  <button type="button" class="pillar-row spotlight-card" data-group="suppliers_semi" style="--p-color:#C74634">
+  <span class="pillar-num">01</span>
+  <span class="pillar-row-body"><strong>超算供应链 · 谁来造？</strong><span>英伟达 NVL72 + Bloom 2.8GW 能源 + Arista 光网</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="customers" style="--p-color:#F59E0B">
+  <span class="pillar-num">02</span>
+  <span class="pillar-row-body"><strong>全球市场 · 卖给谁？</strong><span>美洲 72% · OpenAI $3,000亿 · 大厂新签 $420亿</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="tech_moats" style="--p-color:#10B981">
+  <span class="pillar-num">03</span>
+  <span class="pillar-row-body"><strong>四大护城河 · 凭什么不可替代？</strong><span>IaaS +146% + 多云数据库 + $6,380亿在手订单</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  <button type="button" class="pillar-row spotlight-card" data-group="talent_org" style="--p-color:#8B5CF6">
+  <span class="pillar-num">04</span>
+  <span class="pillar-row-body"><strong>创始人与双 CEO · 谁来管？</strong><span>埃里森 CTO · 卡茨执行副主席 · 双 CEO 铁军</span></span>
+  <span class="pillar-row-arrow">→</span>
+  </button>
+  </div>`;
+  }
+
+const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+ $('topic-tabs').innerHTML = tabTopics.map(t =>
+ `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+ ).join('');
+
+ $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+ let listToShow;
+ if (active) {
+ const pSet = peersOf(selected);
+ listToShow = list
+ .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+ .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+ } else {
+ listToShow = [...list];
+ if (!topicId && !groupId && !query) {
+ listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+ }
+ }
+
+ $('company-list-title').textContent = active ? '同维度与直接关联节点' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+ $('related-count').textContent = `${listToShow.length} 节点`;
+ $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试搜索“博通”、“台积电”、“TPU”、“Gemini”、“Waymo”、“哈萨比斯”或股票代码（GOOGL、AVGO、TSM、CLS）。</p>';
+
+ $('compare-bar').classList.toggle('hidden', !compare.length);
+ if (compare.length) {
+ $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+ }
+}
+
+function renderSceneControls(s) {
+ const host = $('scene-controls');
+ host.classList.toggle('hidden', !s.group);
+ if (!s.group) return;
+ const g = groupById.get(s.group);
+ const t = s.topic;
+ host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与机柜拆解控制</span></div>
+ <div class="structure-controls">
+ <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视机柜玻璃门</span></label>
+ <label>托盘分层拆解 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+ </div>
+ <div class="playback">
+ <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+ <label>光脉冲流速 <select id="speed">
+ <option value="0.4">慢速</option>
+ <option value="1">常速</option>
+ <option value="2">快速</option>
+ </select></label>
+ <span id="readouts">${s.interior ? '机柜透视' : '机柜闭合'} · 拆解 ${Math.round(s.separation * 100)}%</span>
+ </div>`;
+ $('speed').value = String(s.speed);
+ $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+ $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+ $('play').addEventListener('click', () => scene?.togglePlay());
+ $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+ const active = byId.get(selected);
+ $('scene-caption').textContent = active
+ ? `${active.name.split('（')[0]} · ${active.capabilityLabels.join(' · ')}`
+ : s.topic
+ ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+ : '点选机柜模块或四大支柱热点，一键拆解 AI 算力供应链、吉瓦能源、多云护城河与双CEO铁军';
+
+ const qx = $('quick-xray');
+ const qe = $('quick-explode');
+ const ck = $('stage-color-key');
+ if (qx) qx.setAttribute('aria-pressed', String(!!s.interior));
+ if (qe) qe.setAttribute('aria-pressed', String(s.separation > 0.1));
+ if (ck) {
+ ck.classList.toggle('hidden', !(s.interior || s.separation > 0.1));
+ ck.classList.toggle('shifted', !!s.group);
+ }
+
+ const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+ if (sig !== lastControlSig) {
+ lastControlSig = sig;
+ renderSceneControls(s);
+ } else if ($('readouts')) {
+ $('readouts').textContent = `${s.interior ? '机柜透视' : '机柜闭合'} · 拆解 ${Math.round(s.separation * 100)}%`;
+ }
+}
+
+function chooseGroup(gid, tid = null) {
+ const g = groupById.get(gid);
+ if (!g) return;
+ selected = null;
+ groupId = gid;
+ topicId = tid || g.topics[0];
+ $('relation-popover').classList.add('hidden');
+ scene?.focusCompanyGroups([]);
+ scene?.focusGroup(gid, TOPICS[topicId]);
+ updateUI();
+ showMobileToast(g.name, TOPICS[topicId]?.name || '点击右侧查看该维度详情');
+}
+
+function chooseTopic(tid) {
+ const t = TOPICS[tid];
+ if (!t) return;
+ chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+ const c = byId.get(id);
+ if (!c) return;
+ query = '';
+ $('global-search').value = '';
+ selected = id;
+ topicId = null;
+ groupId = null;
+ $('relation-popover').classList.add('hidden');
+ scene?.overview();
+ scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+ updateUI();
+ $('sidebar').scrollTop = 0;
+ showMobileToast(c.name.split('（')[0], c.one);
+}
+
+const isMobileView = () => window.matchMedia('(max-width: 980px)').matches;
+let mobileToastTimer = null;
+
+function setMobileTab(tab) {
+ $('workspace').dataset.mobileTab = tab;
+ document.querySelectorAll('#mobile-bottom-nav button[data-mobile-tab]').forEach(b => {
+ b.setAttribute('aria-pressed', String(b.dataset.mobileTab === tab));
+ if (tab === 'overview') b.classList.remove('has-badge');
+ });
+ if (tab === 'overview') hideMobileToast();
+ if (tab === 'stage') setTimeout(() => scene?.resize(), 40);
+}
+
+function showMobileToast(title, sub) {
+ if (!isMobileView() || $('workspace').dataset.mobileTab === 'overview') return;
+ $('mobile-toast-title').textContent = title;
+ $('mobile-toast-sub').textContent = sub;
+ $('mobile-toast').classList.remove('hidden');
+ const ovBtn = document.querySelector('#mobile-bottom-nav button[data-mobile-tab="overview"]');
+ if (ovBtn) ovBtn.classList.add('has-badge');
+ clearTimeout(mobileToastTimer);
+ mobileToastTimer = setTimeout(hideMobileToast, 5500);
+}
+
+function hideMobileToast() {
+ $('mobile-toast')?.classList.add('hidden');
+ clearTimeout(mobileToastTimer);
+}
+
+function resetAll() {
+ selected = null;
+ hideMobileToast();
+ topicId = null;
+ groupId = null;
+ query = '';
+ listedOnly = false;
+ $('global-search').value = '';
+ $('listed-only').checked = false;
+ $('relation-popover').classList.add('hidden');
+ scene?.setSeparation(0);
+ scene?.setInterior(false);
+ scene?.focusCompanyGroups([]);
+ scene?.overview();
+ graph?.reset();
+ updateUI();
+}
+
+function openRelationPopover(rid) {
+ const r = RELATIONS.find(x => x.id === rid);
+ if (!r) return;
+ const src = byId.get(r.source), tgt = byId.get(r.target);
+ const pop = $('relation-popover');
+ pop.classList.remove('hidden');
+ pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+ <b>${esc(src.name.split('（')[0])} → ${esc(tgt.name.split('（')[0])}</b><br>
+ <strong>${esc(r.label)}</strong>
+ <p>${esc(r.detail)}</p>
+ ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+ $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+ $('dialog-content').innerHTML = html;
+ if (scene) scene.suspended = true;
+ $('company-dialog').showModal();
+}
+
+function openPrimerModal() {
+  showDialog(`<article class="profile">
+  <div class="eyebrow">EXECUTIVE PRIMER · 3 分钟读懂甲骨文 AI 云与数据库帝国 (FY26 &amp; Q2 FY27)</div>
+  <h1>为什么老牌数据库巨头甲骨文能在 AI 时代引爆 146% 云增速并锁定 $6,380 亿超级订单？</h1>
+  <p>甲骨文的终极逆袭，来自全球独树一帜的<strong>“多芯片吉瓦级超算 + 燃料电池极速供电 + 多云数据库收费站 + 创始人双 CEO 铁军”</strong>四重闭环：</p>
+  <section>
+  <h2>01 超算与能源供应链（Vera Rubin NVL72 × Bloom 2.8GW 燃料电池）</h2>
+  <p>甲骨文率先上线 <strong>NVIDIA Vera Rubin NVL72</strong> 并采购约 40 万颗 GB200，同时引入 <strong>AMD EPYC E7 / Pensando DPU</strong> 与 <strong>Intel Diamond Rapids X14</strong> 实现多芯片可互换；更绝的是签下 <strong>Bloom Energy</strong> 最高 <strong>2.8 GW</strong> 燃料电池（55 天极速通电、支持原生 800V DC 直供），携手 <strong>Crusoe</strong> 提前完工德州阿比林 1.2 GW 旗舰基地，配合 <strong>Arista/博通</strong> 800G 开放以太网与 <strong>Vertiv</strong> 2.3 MW 闭环液冷，彻底绕开传统电网瓶颈。</p>
+  </section>
+  <section>
+  <h2>02 财务爆发与资本纪律（Q2 FY27 营收 $22.1B +38% · RPO $6,380亿）</h2>
+  <p>FY2026 甲骨文全年营收达 $67.4B（+17%）；2026 年 12 月 14 日最新公布的 <strong>Q2 FY27</strong> 单季营收进一步加速至 <strong>$22.1B（+38%）</strong>，超指引近 10 亿美元，Non-GAAP 营业利润率稳守 <strong>42%（$9.3B）</strong>，Non-GAAP EPS $2.04（剔除上年一次性收益同比 +33%）。公司重申 FY27 营收 <strong>$90B+</strong>、FY30 目标 <strong>$225B+（CAGR 35%+）</strong>；本轮周期最后 <strong>$200 亿</strong>融资（股债各半）已全部完成，预计 2H FY28 自由现金流转正。</p>
+  </section>
+  <section>
+  <h2>03 四大核心护城河（IaaS 狂飙 · 多云数据库 · $750亿客户预付）</h2>
+  <ul>
+  <li><strong>OCI Zettascale10 + Acceleron</strong>：单集群最高 80 万颗 GPU、峰值 17+ ZettaFLOPS、<10 微秒 RDMA 延迟，推动 Q2 FY27 IaaS 狂飙 <strong>146%</strong> 至单季 $100 亿；</li>
+  <li><strong>多云数据库全渗透</strong>：Oracle AI Database 直接部署进 AWS、Azure 与 Google Cloud，并引入原生 Snowflake，牢牢锁死企业核心数据；</li>
+  <li><strong>行业 SaaS 与医疗云升级</strong>：Q2 SaaS 达 $43 亿（+10%），内嵌行业 AI Agent 将 <strong>25%</strong> 行业 SaaS 收入转为消费/结果导向计费；</li>
+  <li><strong>$6,380 亿 RPO 与预付硬件</strong>：手握 OpenAI 5 年 $3,000 亿大单及 Q2 新签 Google/Meta 等 $420 亿合同，客户预付或自带硬件高达 <strong>$750 亿</strong>。</li>
+  </ul>
+  </section>
+  <section>
+  <h2>04 创始人坐镇与双 CEO 梯队</h2>
+  <p>82 岁联合创始人 <strong>Larry Ellison</strong> 继续以董事会主席兼 CTO 身份把控技术战略，<strong>Safra Catz</strong> 于 2025 年 9 月高位转任执行副主席守住资本纪律；OCI 缔造者 <strong>Clay Magouyrk</strong> 与行业应用老将 <strong>Mike Sicilia</strong> 联席出任 CEO，协同 OCI 产品高级副总裁 <strong>Karan Batta</strong> 推进多芯片与多云长期蓝图。</p>
+  </section>
+  </article>`);
+}
+
+function openProfile(id) {
+ const c = byId.get(id);
+ if (!c) return;
+ const g = groupById.get(c.groupId);
+ showDialog(`<article class="profile">
+ <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(g?.pillar || '')}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small></div></div>
+ <p>${esc(c.one)}</p>
+ ${statsGridHTML(c)}
+ ${c.analogy ? `<div class="analogy-box"><strong>💡 白话秒懂：</strong>${esc(c.analogy)}</div>` : ''}
+ <table>
+ <tr><td>所属支柱</td><td>${esc(g?.pillar || '')}（${esc(g?.name || '')}）</td></tr>
+ <tr><td>上市/属性</td><td>${esc(listing(c) || '核心 AI 壁垒 / 区域市场 / 管理层')}</td></tr>
+ <tr><td>归属定位</td><td>${esc(c.hq)}</td></tr>
+ <tr><td>核心指标</td><td>${esc(c.metric)}</td></tr>
+ </table>
+ <section>
+ <h2>商业逻辑与护城河拆解</h2>
+ <p>${esc(c.route)}</p>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+ </section>
+ <section>
+ <h2>代表产品、技术模块或核心职责</h2>
+ <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+ </section>
+ ${relationDetails(c)}
+ </article>`);
+}
+
+function openCompare() {
+ const list = compare.map(id => byId.get(id)).filter(Boolean);
+ if (!list.length) return;
+ showDialog(`<article class="profile">
+ <div class="eyebrow">COMPARE ENTITIES</div>
+ <h1>谷歌生态核心节点横向对比</h1>
+ <div class="comparison">
+ ${list.map(c => `<section>
+ <div class="company-hero">${badge(c)}<div><h2>${esc(c.name.split('（')[0])}</h2><small>${esc(groupById.get(c.groupId)?.pillar || '')}</small></div></div>
+ <h3>一句话定位</h3>
+ <p>${esc(c.one)}</p>
+ <h3>通俗理解</h3>
+ <p>${esc(c.analogy || c.route)}</p>
+ <h3>核心指标与价值</h3>
+ <p>${esc(c.metric)}</p>
+ <h3>关联环节</h3>
+ <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+ </section>`).join('')}
+ </div>
+ </article>`);
+}
+
+/* =========================================================
+ 5. INITIALIZATION & EVENT BINDING
+ ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+ companies: COMPANIES,
+ relations: RELATIONS,
+ onCompany: selectCompany,
+ onGroup: gid => chooseGroup(gid),
+ onRelation: openRelationPopover
+});
+
+scene = new GoogleIronwoodRackScene($('stage'), {
+ onState: onSceneState,
+ onSelectGroup: gid => chooseGroup(gid),
+ onError: msg => {
+ $('scene-loading').classList.add('hidden');
+ $('scene-error').textContent = msg;
+ $('scene-error').classList.remove('hidden');
+ },
+ onReady: () => {
+ $('scene-loading').classList.add('hidden');
+ }
+});
+
+try {
+ const saved = localStorage.getItem('oracle_atlas_full_theme');
+ if (saved === 'light') applyTheme(false);
+ else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+$('btn-primer-modal').addEventListener('click', openPrimerModal);
+
+document.addEventListener('keydown', e => {
+ if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+ e.preventDefault();
+ $('global-search').focus();
+ $('global-search').select();
+ } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+ $('global-search').blur();
+ }
+});
+
+document.addEventListener('click', e => {
+ if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+ const hs = e.target.closest('[data-hotspot-group]');
+ if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+ const g = e.target.closest('[data-group]');
+ if (g) { chooseGroup(g.dataset.group); return; }
+
+ const t = e.target.closest('[data-topic]');
+ if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+ const c = e.target.closest('[data-company]');
+ if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+ const mt = e.target.closest('button[data-mobile-tab]');
+ if (mt) { setMobileTab(mt.dataset.mobileTab); return; }
+
+ if (e.target.id === 'mobile-toast-go') { setMobileTab('overview'); return; }
+
+ const l = e.target.closest('button[data-layout]');
+ if (l) {
+ $('workspace').dataset.layout = l.dataset.layout;
+ document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+ setTimeout(() => scene?.resize(), 30);
+ return;
+ }
+
+ const p = e.target.closest('[data-profile]');
+ if (p) { openProfile(p.dataset.profile); return; }
+
+ const co = e.target.closest('[data-compare]');
+ if (co) {
+ const id = co.dataset.compare;
+ if (compare.includes(id)) compare = compare.filter(x => x !== id);
+ else compare = [...compare.slice(-2), id];
+ updateUI();
+ return;
+ }
+
+ if (e.target.id === 'show-compare') openCompare();
+ else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+ selected = null; topicId = null; groupId = null;
+ scene?.focusCompanyGroups([]);
+ scene?.overview();
+ updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+$('quick-xray').addEventListener('click', () => {
+ if (!scene) return;
+ scene.setInterior(!scene.state.interior);
+});
+$('quick-explode').addEventListener('click', () => {
+ if (!scene) return;
+ const next = scene.state.separation > 0.1 ? 0 : 0.85;
+ scene.setSeparation(next);
+ if (next > 0 && !scene.state.interior) scene.setInterior(true);
+});
+
+$('global-search').addEventListener('input', e => {
+ query = e.target.value.trim().toLowerCase();
+ updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+ listedOnly = e.target.checked;
+ updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+ graph.showTechnology = e.target.checked;
+ graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+ graph.showRelations = e.target.checked;
+ graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+ if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+function updateMorphIndicator() {
+ const nav = document.getElementById('view-tabs');
+ const ind = document.getElementById('morph-indicator');
+ const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+ if (!nav || !ind || !activeBtn) return;
+ const navRect = nav.getBoundingClientRect();
+ const btnRect = activeBtn.getBoundingClientRect();
+ ind.style.width = btnRect.width + 'px';
+ ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+ const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+ if (card) {
+ if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+ const r = card.getBoundingClientRect();
+ card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+ card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+ }
+ const net = e.target.closest('#network-panel');
+ if (net) {
+ const r = net.getBoundingClientRect();
+ const glow = document.getElementById('network-glow');
+ if (glow) {
+ glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+ glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+ }
+ }
+});
+document.addEventListener('click', function(e) {
+ if (e.target.closest('button[data-layout]')) {
+ requestAnimationFrame(updateMorphIndicator);
+ }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

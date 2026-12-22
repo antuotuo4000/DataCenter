@@ -1,0 +1,3933 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SpaceX Atlas · NASDAQ: SPCX 星舰 V3 筷子捕获、Starlink V3 与 xAI 万亿帝国全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · SpaceX Ion Cyan + Raptor Plume Amber ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(217, 119, 87, 0.50);
+
+  --accent: #38BDF8;
+  --accent-2: #F59E0B;
+  --accent-3: #BF5AF2;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 87, 0.16);
+  --accent-tint-hover: rgba(217, 119, 87, 0.25);
+
+  --spotlight-color: rgba(217, 119, 87, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(194, 89, 59, 0.38);
+
+  --accent: #0284C7;
+  --accent-2: #D97706;
+  --accent-3: #8944AB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(194, 89, 59, 0.10);
+  --accent-tint-hover: rgba(194, 89, 59, 0.16);
+
+  --spotlight-color: rgba(194, 89, 59, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(217, 119, 87, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(217, 119, 87, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(217, 119, 87, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(217, 119, 87, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(217, 119, 87, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(217, 119, 87, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(217, 119, 87, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(217, 119, 87, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(217, 119, 87, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(217, 119, 87, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">SPACEX ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 星舰 V3 筷子捕获、Starlink 天地直连与 xAI 万亿生态</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找火箭、卫星、股票代码或高管" aria-label="搜索 SpaceX 火箭、Starlink、xAI 或合作伙伴">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 SpaceX Starship V3 与 Super Heavy 最新大火箭三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / STARSHIP V3 · RAPTOR 3</span>
+      <span id="configuration-label" class="pane-badge">NASDAQ: SPCX · ~$1.98T</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整机全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 SpaceX Starship V3 大火箭、33 台 Raptor 3 与 Mechazilla 塔架模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选 Starship V3 箭体层级或生态热点，查看筷子捕获、Starlink V3 与 xAI 协同</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一枚 Starship V3 大火箭，串联 1,360 万 Starlink 订户、xAI 与 $1.98T 帝国</h1>
+      <p id="network-subtitle">Starship V3 筷子首捕 × 33 台 Raptor 3 × Starlink Mobile V2 × xAI & Cursor × $85.7B IPO</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>SPACEX ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',       name:'SPCX 主体与 2026 核心高管', color:'#38BDF8', topics:['spcx_empire','exec_team'],          anchor:[ 0.00, 2.35,  0.42], hotspotOffset:[  54, -138], view:'front'},
+  {id:'starship',   name:'Starship V3 与筷子捕获系统', color:'#F59E0B', topics:['starship_v3_ops','raptor_mechazilla'], anchor:[-0.65, 3.20, 0.35], hotspotOffset:[-126,  -72], view:'front'},
+  {id:'starlink',   name:'Starlink 星座与 Mobile V2',   color:'#10B981', topics:['starlink_scale','direct_to_cell'],    anchor:[ 0.78, 2.75,  0.38], hotspotOffset:[ 118,  -78], view:'front'},
+  {id:'xai_ai',     name:'xAI 合并与太空算力生态',     color:'#A855F7', topics:['xai_cursor','orbital_compute'],       anchor:[ 0.72, 1.50,  0.32], hotspotOffset:[ 116,  104], view:'front'},
+  {id:'launch_ops', name:'猎鹰主力与 Starbase 发射网', color:'#60A5FA', topics:['falcon_cadence','launch_sites'],      anchor:[-0.70, 1.25, -0.30], hotspotOffset:[-118,   82], view:'rear'},
+  {id:'partners',   name:'全球电信运营商与国家盟友',   color:'#FB7185', topics:['telco_alliances','gov_contracts'],    anchor:[ 1.05, 2.08,  0.05], hotspotOffset:[ 124,   12], view:'front'},
+  {id:'finance',    name:'$85.7B IPO 与 Q3 暴增财报',   color:'#22C55E', topics:['nasdaq_ipo','q3_revenue_surge'],      anchor:[-0.42, 3.80,  0.15], hotspotOffset:[ -86, -152], view:'front'}
+];
+
+const TOPICS = {
+  spcx_empire: {
+    id:'spcx_empire', group:'core', name:'NASDAQ: SPCX 太空+AI 综合体',
+    characteristic:'2026 年 2 月收购 xAI、6 月 12 日以 $1.77T 估值完成华尔街史上最大 IPO，截至 2026 年 10 月市值达 ~$1.98T，将火箭发射、低轨卫星通信与前沿 AI 融为一体。',
+    labels:[
+      {text:'NASDAQ: SPCX · ~$1.98T', point:[0.0, 3.85, 0.20]},
+      {text:'年化运行率目标 >$100B', point:[0.0, 2.15, 0.50]}
+    ]
+  },
+  exec_team: {
+    id:'exec_team', group:'core', name:'Elon Musk 与 Gwynne Shotwell 核心班底',
+    characteristic:'创始人兼 CEO Elon Musk 统领星舰与 xAI 战略，总裁兼 COO Gwynne Shotwell 掌舵全球商业与运营，Starbase 总经理 Kathy Lueders 与 Starlink SVP Michael Nicolls 分兵推进。',
+    labels:[
+      {text:'Musk · Shotwell · Lueders', point:[0.0, 3.35, 0.25]}
+    ]
+  },
+  starship_v3_ops: {
+    id:'starship_v3_ops', group:'starship', name:'Starship V3 入轨与 Flight 15 筷子首捕',
+    characteristic:'2026 年 9 月 Flight 14 首次成功入轨并部署 26 颗 Starlink V3 卫星；11 月 13–14 日 Flight 15 实现 Mechazilla 发射塔“筷子”历史性首次空中捕获 Starship 上级（Ship 42）。',
+    labels:[
+      {text:'Flight 14 首批 26 颗 V3 入轨', point:[-0.55, 3.35, 0.35]},
+      {text:'Flight 15 筷子首捕上级', point:[-0.65, 2.75, 0.35]}
+    ]
+  },
+  raptor_mechazilla: {
+    id:'raptor_mechazilla', group:'starship', name:'33 台 Raptor 3 与 Super Heavy 助推器',
+    characteristic:'Super Heavy 搭载 33 台全新 Raptor 3 液氧甲烷发动机，起飞推力超 1,800 万磅；配合热分离环与 Mechazilla 塔架，实现全箭完全快速可重复使用闭环。',
+    labels:[
+      {text:'33× Raptor 3 · 1,800万磅推力', point:[-0.65, 1.45, 0.35]}
+    ]
+  },
+  starlink_scale: {
+    id:'starlink_scale', group:'starlink', name:'1,360 万订户与 75% 在轨活跃卫星',
+    characteristic:'截至 2026 年 9 月 30 日 Starlink 消费订户突破 1,360 万（较 2025 年底 890 万暴增），占据地球轨道约 75% 活跃可控卫星，2025 年独立营收 $11.4B、营业利润 $4.4B。',
+    labels:[
+      {text:'13.6M 订户 · 75% 在轨卫星', point:[0.82, 2.85, 0.44]}
+    ]
+  },
+  direct_to_cell: {
+    id:'direct_to_cell', group:'starlink', name:'Starlink Mobile V2 与 800MHz 频谱',
+    characteristic:'MWC 2026 正式发布 Starlink Mobile 品牌，新一代 V2 卫星单星吞吐量提升 20×、数据密度提升 100×；2026 年 10 月收购全美 800 MHz 频谱冲击主流移动运营商。',
+    labels:[
+      {text:'Mobile V2 · 100× 数据密度', point:[0.72, 2.38, 0.44]}
+    ]
+  },
+  xai_cursor: {
+    id:'xai_cursor', group:'xai_ai', name:'xAI 合并、Grok 与 Cursor 收购',
+    characteristic:'2026 年 2 月 SpaceX 全股收购 xAI（$250B 估值），随后又并购 AI 编程巨头 Cursor（8–9 月贡献 $608M 营收）；Q3 2026 AI 板块营收暴增 830% 至 $7.56B。',
+    labels:[
+      {text:'Q3 AI 营收 $7.56B (+830%)', point:[0.78, 1.75, 0.40]}
+    ]
+  },
+  orbital_compute: {
+    id:'orbital_compute', group:'xai_ai', name:'宇宙数据中心与星地 AI 算力网',
+    characteristic:'SpaceX 与 xAI 正联合 KDDI 等全球伙伴推进“宇宙数据中心”与低轨太阳能 AI 算力节点构想，借助 Starship 低成本运力部署太空计算集群。',
+    labels:[
+      {text:'太空数据中心 × xAI 算力', point:[0.62, 1.35, 0.40]}
+    ]
+  },
+  falcon_cadence: {
+    id:'falcon_cadence', group:'launch_ops', name:'300+ 次 Starlink 专列与猎鹰高频复用',
+    characteristic:'Falcon 9 Block 5 已累计完成超 300 次 Starlink 专属发射（2025 年单年逾 120 次专门补网），单枚助推器高频复用持续压低单位公斤入轨成本。',
+    labels:[
+      {text:'300+ 猎鹰专列 · 极致复用', point:[-0.75, 1.72, -0.35]}
+    ]
+  },
+  launch_sites: {
+    id:'launch_sites', group:'launch_ops', name:'Starbase 德州星舰基地与佛州 LC-39A',
+    characteristic:'德州 Boca Chica Starbase（年研发投入约 $1.5B）已成为星舰研发制造与发射回收总部，协同肯尼迪航天中心 LC-39A 与范登堡基地构成全美三线高频发射网。',
+    labels:[
+      {text:'Starbase · LC-39A · 范登堡', point:[-0.62, 1.38, -0.35]}
+    ]
+  },
+  telco_alliances: {
+    id:'telco_alliances', group:'partners', name:'T-Mobile T-Satellite 与 KDDI 亚洲首发',
+    characteristic:'北美携手 T-Mobile 商业化 T-Satellite（$10/月直连），日本 KDDI 于 2026 年 8 月签署亚洲首份 Starlink Mobile V2 协议并拓展至海外漫游、SOS 与无人机飞控。',
+    labels:[
+      {text:'T-Mobile · KDDI Mobile V2', point:[1.08, 2.22, 0.12]}
+    ]
+  },
+  gov_contracts: {
+    id:'gov_contracts', group:'partners', name:'NASA Artemis HLS 与 EchoStar 频谱',
+    characteristic:'持续履约 NASA Artemis 载人登月着陆器（HLS）关键里程碑，同时通过收购 EchoStar 及 Grain Management 频谱夯实卫星直连手机频率护城河。',
+    labels:[
+      {text:'NASA HLS · EchoStar 频谱', point:[1.02, 1.92, -0.05]}
+    ]
+  },
+  nasdaq_ipo: {
+    id:'nasdaq_ipo', group:'finance', name:'2026.06.12 史上最大 $85.7B IPO',
+    characteristic:'以 $135/股在纳斯达克挂牌（NASDAQ: SPCX），募资净额 $85.7B、IPO 估值 $1.77T；首日收涨 19.2% 至 $160.95，最高触及 $201.80，10 月估值稳居 ~$1.98T。',
+    labels:[
+      {text:'$85.7B 募资 · 史上最大 IPO', point:[-0.45, 3.80, 0.25]}
+    ]
+  },
+  q3_revenue_surge: {
+    id:'q3_revenue_surge', group:'finance', name:'Q3 2026 营收 $14.58B (+161%)',
+    characteristic:'2026 年单季营收由 Q1 $4.69B → Q2 $7.81B → Q3 $14.58B 呈指数级跳升，Q3 实现营业利润 $2.79B；前九个月净亏损大幅收窄至 $413M。',
+    labels:[
+      {text:'Q3 $14.58B · 营业利润 $2.79B', point:[-0.38, 3.45, 0.10]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (5)
+  {id:'spacex_corp', name:'SpaceX (SPCX)', abbr:'SPCX', hq:'美国德州 Starbase',
+   capabilityLabels:['NASDAQ: SPCX · ~$1.98T','Q3 26 营收 $14.58B','Starlink 1,360 万订户'],
+   products:['Starship V3 & Falcon 9 运载火箭','Starlink 全球卫星互联网与 Mobile V2','xAI (Grok) 与 Cursor 太空+AI 算力'],
+   groupId:'core', topics:['spcx_empire','nasdaq_ipo'], listed:true, exchange:'NASDAQ', ticker:'SPCX', country:'美国',
+   one:'横跨航天发射、全球卫星通信与前沿 AI 的万亿级超级科技帝国（NASDAQ: SPCX），2026 年 10 月市值约 $1.98T',
+   route:'2026 年 2 月全股并购 xAI 后于 6 月完成 $85.7B 史上最大 IPO，形成“Starship 极低成本入轨 → Starlink 1,360 万全球现金牛 → xAI 太空算力”的闭环飞轮。',
+   metric:'Q3 2026 营收 $14.58B（+161% YoY），营业利润 $2.79B；Starlink 占在轨活跃卫星 ~75%，目标 2026 年底年化营收超 $100B。'},
+  {id:'elon_musk', name:'Elon Musk', abbr:'CEO', hq:'美国德州 Starbase',
+   capabilityLabels:['创始人兼 CEO','持股约 $937B 市值','统筹 SPCX + xAI'],
+   products:['主导 Starship 火星与快速复用路线','拍板 2026.02 并购 xAI 与 $85.7B IPO','推进宇宙数据中心与 Mobile V2'],
+   groupId:'core', topics:['exec_team','spcx_empire'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 创始人、首席执行官兼首席工程师，2026 年将 SpaceX 与 xAI 整合推上近 $2T 公开市场估值',
+   route:'坚持第一性原理不锈钢火箭与全箭复用路线，2026 年 11 月亲临 Starbase 见证 Flight 15 筷子首捕 Starship 上级，并定调年底 $100B+ 年化运行率目标。',
+   metric:'截至 2026 年 10 月其所持 SPCX 股份市值约 $937B，成为人类史上首位跨航天与 AI 万亿级上市掌门人。'},
+  {id:'gwynne_shotwell', name:'Gwynne Shotwell', abbr:'PRES', hq:'美国加州 / 德州',
+   capabilityLabels:['总裁兼 COO','商业航天定海神针','主导全球电信合作'],
+   products:['统筹全球商业发射与政府大单','主导 KDDI Mobile V2 等国际签约','推进猎鹰向星舰 400 次发射过渡'],
+   groupId:'core', topics:['exec_team','telco_alliances'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 总裁兼首席运营官，二十余年来将工程奇迹转化为全球最高效商业订单与现金流的操盘手',
+   route:'在 2026 年亲自接待 KDDI 社长签署亚洲首份 Starlink Mobile V2 协议，并规划未来 6–8 年由 Starship 全面接棒 Falcon 9 与 Dragon 的载人及货运任务。',
+   metric:'带领公司从传统发射服务商跃升为覆盖全球 32 亿人口可及范围的天基电信运营商。'},
+  {id:'kathy_lueders', name:'Kathy Lueders', abbr:'STBS', hq:'美国德州 Starbase',
+   capabilityLabels:['Starbase 总经理','前 NASA 载人航天局长','星舰高频发射推手'],
+   products:['Starbase 星舰基地日常制造与发射','FAA 审批与试飞节奏加速','NASA Artemis HLS 工程对接'],
+   groupId:'core', topics:['exec_team','launch_sites'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'前 NASA 人类探索与运营任务局局长，现任 SpaceX Starbase 总经理，负责德州星舰基地全天候生产与试飞',
+   route:'将载人航天级安全严谨性与 SpaceX 极速硬件迭代结合，推动星舰在 2026 年跨越入轨部署与筷子捕获上级两大难关。',
+   metric:'Starbase 基地年度研发与运营投入约 $1.5B，不到单次 NASA SLS 发射成本的一半。'},
+  {id:'michael_nicolls', name:'Michael Nicolls', abbr:'STLK', hq:'美国华盛顿州雷德蒙德',
+   capabilityLabels:['Starlink 工程高级副总裁','MWC 2026 发布 Mobile V2','天基通信架构师'],
+   products:['Starlink 卫星星座轨道构型优化','Starlink Mobile V2 百倍密度卫星','全球地面信关站与激光链路'],
+   groupId:'core', topics:['exec_team','direct_to_cell'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX Starlink 工程高级副总裁，2026 年 3 月在 MWC 2026 正式揭晓 Starlink Mobile 战略品牌',
+   route:'主导卫星降轨优化与激光星间链路升级，使 Starlink Mobile 中位延迟控制在 142ms 以内并全面冲刺 2,500 万用户目标。',
+   metric:'2025 年全年仅 V2 Mini 补网就为星座新增超 270 Tbps 容量，支撑 1,360 万付费订户流畅体验。'},
+
+  // 2. Starship V3 (5)
+  {id:'starship_v3', name:'Starship V3 上级飞船 (Ship 42)', abbr:'SHIP', hq:'德州 Starbase',
+   capabilityLabels:['2026.11 筷子首捕成功','2026.09 首飞入轨部署','6 台 Raptor 3 引擎'],
+   products:['不锈钢耐高温隔热瓦再入系统','26 颗 Starlink V3 卫星轨道部署舱','全复用轨道加注与深空母舰'],
+   groupId:'starship', topics:['starship_v3_ops'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 最新一代完全可重复使用超重型飞船上级，在 2026 年下半年连续完成历史性突破',
+   route:'2026 年 9 月 28 日 Flight 14 首次入轨部署 26 颗 Starlink V3 卫星并成功溅落；11 月 14 日 Flight 15（Ship 42）在 6 台 Raptor 3 护航下被 Mechazilla 筷子首次空中捕获！',
+   metric:'彻底打通“上级回收复用”最后一环，为后续轨道燃料加注、登月 HLS 及千吨级 Starlink V3 组网扫清障碍。'},
+  {id:'super_heavy_b', name:'Super Heavy 重型助推器', abbr:'BSTR', hq:'德州 Starbase',
+   capabilityLabels:['33 台 Raptor 3 引擎','1,800 万磅+ 起飞推力','T+2:21 热级间分离'],
+   products:['304L 不锈钢超重型箭体','4 片大型钛合金/钢制网格舵','热分离环与自动返场着陆'],
+   groupId:'starship', topics:['raptor_mechazilla'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'人类航天史上推力最猛的火箭第一级，搭载 33 台猛禽 3 号发动机提供逾 1,800 万磅起飞推力',
+   route:'采用热分离（Hot-Staging）技术将 Starship 推入亚轨道/轨道后，通过余弦栅格舵与中心发动机精确制导返场或进行极限液氧耗尽测试。',
+   metric:'配合 Starship 上级形成高达 120+ 米的完全可复用巨型运载系统，单次运力远超历史上任何火箭。'},
+  {id:'raptor_3_engine', name:'Raptor 3 猛禽三代发动机', abbr:'RAP3', hq:'加州霍桑 / 德州 McGregor',
+   capabilityLabels:['全流量分级燃烧','液氧甲烷推进剂','取消外置隔热罩极简设计'],
+   products:['单台海平面极高推重比引擎','内部再生冷却流道一体化打印','零外露脆弱管线高可靠性'],
+   groupId:'starship', topics:['raptor_mechazilla'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'代表全球液氧甲烷火箭发动机巅峰水准的第三代猛禽引擎，实现极简轻量化与免隔热罩裸奔飞行',
+   route:'将二次流道与传感器全部内嵌于 3D 打印合金壳体中，大幅降低单台重量与造价，同时耐受再入极端热流。',
+   metric:'Flight 15 由 33 台助推器 Raptor 3 与 6 台上级 Raptor 3 联袂完成，展现出惊人的集群可靠性。'},
+  {id:'mechazilla_tower', name:'Mechazilla 发射与筷子捕获塔', abbr:'CHOP', hq:'Starbase / LC-39A',
+   capabilityLabels:['2026.11 首捕 Starship','发射/回收一体化塔架','小时级周转复飞目标'],
+   products:['双机械臂“筷子”精准缓冲系统','快速推进剂加注臂与水冷导流盘','Starbase 与佛州双塔并发布局'],
+   groupId:'starship', topics:['raptor_mechazilla','starship_v3_ops'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'颠覆传统“发射台+海上驳船”模式的巨型发射与捕获塔架，既是发射架也是空中接住火箭的“巨型筷子”',
+   route:'通过在箭体顶部预设承力销，让助推器与上级飞船直接悬停落入塔架机械臂怀中，省去笨重的着陆腿重量与海上拖运周期。',
+   metric:'2026 年 11 月 14 日首次成功夹住返回的 Starship Ship 42，将航天器周转效率推向民航客机级。'},
+  {id:'nasa_artemis_hls', name:'NASA Artemis HLS 登月舱', abbr:'HLS', hq:'美国 NASA 合同',
+   capabilityLabels:['数十亿美元政府大单','月球南极载人着陆器','依赖 Starship 在轨加注'],
+   products:['Starship 改装版月球着陆器','高环月轨道低温推进剂转移','顶部登月电梯与月面居住舱'],
+   groupId:'starship', topics:['gov_contracts','starship_v3_ops'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'NASA 阿尔忒弥斯计划选定的核心载人月球着陆系统，基于 Starship 架构深度定制',
+   route:'Flight 14/15 的成功入轨与上级捕获直接验证了 HLS 所需的轨道运行与高频次加注发射底座能力。',
+   metric:'锁定 SpaceX 长期高毛利国家级航天基础设施订单，并与军方点对点极速投送形成技术协同。'},
+
+  // 3. Starlink (5)
+  {id:'starlink_network', name:'Starlink 全球卫星互联网', abbr:'SLNK', hq:'华盛顿州雷德蒙德',
+   capabilityLabels:['1,360 万消费订户 (26.09)','占全球活跃卫星 ~75%','2025 营收 $11.4B'],
+   products:['家庭/商业宽带终端（$69/月 ARPU）','Starlink Aviation 航空 Wi-Fi','Starlink Maritime 远洋海事通信'],
+   groupId:'starlink', topics:['starlink_scale'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'全球最大低轨宽带星座与 SpaceX 核心现金奶牛，2026 年 9 月订户已达 1,360 万，占在轨活跃卫星约 75%',
+   route:'2025 年营收达 $11.4B、营业利润 $4.4B；在 2026 年 Q3 美国市场每失去 1 名用户便净抢回 4 名竞争对手（Spectrum/Comcast）用户。',
+   metric:'不独立分拆上市，SPCX（NASDAQ: SPCX）是目前公开市场唯一可直接持有 Starlink 的投资标的。'},
+  {id:'starlink_v3_sat', name:'Starlink V3 巨型卫星', abbr:'SLV3', hq:'Starbase / Starship 载荷',
+   capabilityLabels:['2026.09 Flight 14 首部署','26 颗首批成功通信','专为星舰定制大型载荷'],
+   products:['超大容量 Tbps 级激光链路星体','星舰“Pepsi-dispenser”舱门投放','百倍数据密度天基骨干节点'],
+   groupId:'starlink', topics:['starlink_scale','starship_v3_ops'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'专为 Starship V3 巨型整流罩设计的新一代高通量卫星，在 2026 年 9 月 Flight 14 中完成首批 26 颗入轨部署',
+   route:'单颗体积与发电功率远超 Falcon 9 搭载的 V2 Mini，每次星舰发射即可向全球网络注入前所未有的带宽增量。',
+   metric:'全数 26 颗卫星在入轨后立即与地面站建立稳定通信，验证了星舰商业化部署 V3 星座的完整链路。'},
+  {id:'starlink_mobile_v2', name:'Starlink Mobile V2 直连', abbr:'MOB2', hq:'全球移动网络',
+   capabilityLabels:['MWC 2026 正式定名','单星吞吐 +20×','数据密度 +100×'],
+   products:['普通 4G/5G 手机免改机直连','海外漫游、SOS 救援与物联网','圈外 AI 无人机实时飞控'],
+   groupId:'starlink', topics:['direct_to_cell'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 3 月在 MWC 2026 正式启用的卫星直连手机品牌，旨在把传统地面信号塔变成“可选项”',
+   route:'通过大幅扩大星载相控阵天线尺寸，下一代 Mobile V2 卫星实现单星 20 倍吞吐与 100 倍数据密度，支持常规高速上网与 VoLTE 语音通话。',
+   metric:'配合 2026 年 12 月推进的混合天地网络架构，直接向 AT&T、Verizon 等传统巨头发起正面挑战。'},
+  {id:'bastrop_dish_fab', name:'Bastrop 德州终端超级工厂', abbr:'BAST', hq:'美国德州巴斯特罗普',
+   capabilityLabels:['Starlink 硬件垂直自产','百万级 Dishy 产能','大幅压低终端补贴成本'],
+   products:['Starlink Standard / Mini 相控阵天线','自动化 PCB 与射频模组产线','全球直邮零售硬件供应链'],
+   groupId:'starlink', topics:['starlink_scale'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'位于德克萨斯州巴斯特罗普的 Starlink 用户终端与路由器垂直制造超级工厂',
+   route:'通过高度自动化自研相控阵天线生产，持续压低硬件制造成本，使 Starlink 得以在降价促销的同时保持强劲营业利润。',
+   metric:'支撑 2026 年单季新增超 160 万净订户的庞大硬件交付需求。'},
+  {id:'echostar_grain_800', name:'EchoStar & 800MHz 频谱收购', abbr:'SPEC', hq:'美国频谱资产',
+   capabilityLabels:['2026.10 收购 800 MHz','2025 收购 EchoStar 频谱','奠基美国主流移动运营商'],
+   products:['全美范围 800 MHz 黄金低频段','L/S 波段卫星移动通信牌照','混合卫星-地面蜂窝通信底座'],
+   groupId:'starlink', topics:['direct_to_cell','gov_contracts'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 在 2025–2026 年连续大手笔并购的珍稀无线电频谱资产库，彻底打通天地直连法律与物理通道',
+   route:'2025 年 9 月收购 EchoStar 频谱后，2026 年 10 月再宣布从 Grain Management 收购全美 800 MHz 频谱，为 Starlink Mobile 铺平成为美国主流运营商之路。',
+   metric:'频谱与轨道槽位共同构成任何后来者短期内无法逾越的物理层护城河。'},
+
+  // 4. xAI & Orbital AI (4)
+  {id:'xai_grok', name:'xAI & Grok 前沿大模型', abbr:'XAI', hq:'美国加州 / 孟菲斯',
+   capabilityLabels:['2026.02 并入 SpaceX','合并估值 $250B','Q3 AI 营收 $7.56B'],
+   products:['Grok 系列前沿推理与多模态模型','企业级 AI 云服务与 API','X 平台实时全网数据飞轮'],
+   groupId:'xai_ai', topics:['xai_cursor'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年 2 月被 SpaceX 以约 $250B 估值全股票收购的顶尖 AI 实验室，成为 SPCX 营收爆发的第一引擎',
+   route:'合并后与 Starlink、X 深度整合，推动 Q3 2026 AI 板块营收同比暴增 830% 至 $7.56B（占公司总营收过半）。',
+   metric:'把 SpaceX 从“高资本开支航天基建股”重估为“全球最强航天+AI 双轮复合体”。'},
+  {id:'cursor_ai', name:'Cursor 编程智能体', abbr:'CRSR', hq:'美国旧金山',
+   capabilityLabels:['2026 年被 SpaceX 收购','8-9 月创收 $608M','全球开发者 AI IDE 标杆'],
+   products:['Cursor AI 原生代码编辑器','企业级多智能体软件工程平台','与 Grok 深度融合的代码推理'],
+   groupId:'xai_ai', topics:['xai_cursor'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年被合并后的 SpaceX 收购的头部 AI 编程工具，瞬间为上市公司注入高毛利软件订阅现金流',
+   route:'仅在 2026 年 8 月 14 日至 9 月 30 日短短一个半月内，Cursor 就为 SpaceX 贡献了高达 $608M 的确认营收。',
+   metric:'与 xAI Grok 模型及企业云合同形成合力，奠定 SpaceX 冲击年化 $100B 营收的软件底座。'},
+  {id:'space_datacenter', name:'宇宙数据中心与太空算力网', abbr:'ORBT', hq:'低地球轨道',
+   capabilityLabels:['太空数据中心构想','24h 太阳能+太空散热','KDDI 探讨联合落地'],
+   products:['低轨高算力 AI 推理载荷','星间激光高速算力回传','摆脱地面电网与水冷瓶颈'],
+   groupId:'xai_ai', topics:['orbital_compute'], listed:false, exchange:'', ticker:'', country:'太空',
+   one:'SpaceX、xAI 与国际电信盟友（如日本 KDDI）共同擘画的下一代“轨道 AI 数据中心”基础设施',
+   route:'利用 Starship 极低入轨成本将 GPU/ASIC 集群送入太空，借助无遮挡太阳能与宇宙背景辐射散热，通过 Starlink 激光网毫秒级分发推理结果。',
+   metric:'成为支撑 SpaceX 长期万亿市值想象空间的核心远景增长极。'},
+  {id:'x_platform', name:'X 实时社交与数据平台', abbr:'XAPP', hq:'美国德州',
+   capabilityLabels:['并表 SPCX 报表','全球实时语料库','Starlink/Grok 分发入口'],
+   products:['实时公共对话与新闻信息流','Grok 原生消费级订阅入口','全球品牌广告与支付生态'],
+   groupId:'xai_ai', topics:['xai_cursor'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'随 xAI 合并一并纳入 SpaceX 合并财务报表的全球实时社交与信息网络',
+   route:'持续为 Grok 大模型提供独家实时世界知识语料，同时作为 Starlink 与 SpaceX 火箭发射直播的全球第一流量阵地。',
+   metric:'完成“底层卫星通信（Starlink）—实时信息层（X）—智能引擎（Grok/Cursor）”的垂直整合。'},
+
+  // 5. Launch Ops & Sites (4)
+  {id:'falcon_9_heavy', name:'Falcon 9 & Falcon Heavy 主力火箭', abbr:'F9H', hq:'佛州 / 加州',
+   capabilityLabels:['累计 300+ 次星链发射','2025 年 >120 次专列','全球商业发射垄断级'],
+   products:['Falcon 9 Block 5 高频可复用火箭','Falcon Heavy 重型三芯同步发射','政府/商业载荷全球拼车服务'],
+   groupId:'launch_ops', topics:['falcon_cadence'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'目前人类航天史上发射频率最高、可靠性最强的主力运载火箭家族，支撑了 Starlink 前 1,360 万订户星座搭建',
+   route:'仅 2025 年就执行超 120 次 Starlink 专属补网任务，单年为星座新增 270 Tbps 带宽；预计未来 6–8 年逐步将任务移交 Starship。',
+   metric:'凭借一二级整流罩极致复用，占据全球绝大部分商业入轨载荷吨位份额。'},
+  {id:'dragon_crew', name:'Dragon 龙飞船载人/货运', abbr:'DRGN', hq:'美国霍桑 / 轨道',
+   capabilityLabels:['ISS 空间站唯一美方飞船','商业私人太空行走','高毛利载人订单'],
+   products:['Crew Dragon 载人往返飞船','Cargo Dragon 空间站补给船','Polaris 商业深空探索任务'],
+   groupId:'launch_ops', topics:['falcon_cadence','gov_contracts'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'目前西方世界最成熟可靠的现役载人航天器，长期承担 NASA 国际空间站宇航员轮换与商业太空旅游',
+   route:'在 Starship 完成载人认证与全面接棒前，Dragon 仍将是 SpaceX 高利润政府载人发射收入的核心来源。',
+   metric:'累计安全运送数十名各国宇航员与商业乘客往返近地轨道。'},
+  {id:'starbase_texas', name:'Starbase 德州星舰制造发射基地', abbr:'BASE', hq:'美国德州博卡奇卡',
+   capabilityLabels:['Starship 研发总装中心','年运营成本 ~$1.5B','2026.11 筷子首捕发生地'],
+   products:['Starfactory 百万平方英尺火箭工厂','Orbital Launch Mount A/B 双工位','大型液氧甲烷低温储罐农场'],
+   groupId:'launch_ops', topics:['launch_sites','starship_v3_ops'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'位于德州南部墨西哥湾畔的“未来星舰城市”，集火箭流水线制造、静态点火与轨道发射捕获于一体',
+   route:'通过高度垂直整合的 Starfactory，实现每周下线新火箭的工业化节拍，年度总投入仅约 $1.5B。',
+   metric:'2026 年连续见证 Flight 14 入轨与 Flight 15 筷子捕获上级的航天史里程碑。'},
+  {id:'ksc_vandenberg', name:'KSC LC-39A & 范登堡发射场', abbr:'LC39', hq:'佛州 / 加州',
+   capabilityLabels:['阿波罗历史工位 LC-39A','极轨专场范登堡','三海岸高频发射网'],
+   products:['LC-39A 载人龙飞船与星舰二号塔','SLC-40 高频猎鹰发射工位','范登堡极地轨道卫星快速部署'],
+   groupId:'launch_ops', topics:['launch_sites'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 在美国东海岸（佛罗里达）与西海岸（加州）的核心发射枢纽，与德州 Starbase 形成三角协同',
+   route:'东海岸覆盖赤道与低倾角星链/载人任务，西海岸专攻极地与太阳同步轨道发射，确保全年不受单一气象影响。',
+   metric:'三地高频并发支撑起每年百余次级别的惊人发射密度。'},
+
+  // 6. Partners & Telco (3)
+  {id:'tmobile_tsat', name:'T-Mobile (T-Satellite) 北美盟友', abbr:'TMUS', hq:'美国贝尔维尤',
+   capabilityLabels:['NASDAQ: TMUS','T-Satellite $10/月','覆盖 50万+ 平方英里盲区'],
+   products:['全美无塔区短信与应急 911','兼容主流 4G/5G 智能手机','卫星直连应用生态扩展'],
+   groupId:'partners', topics:['telco_alliances'], listed:true, exchange:'NASDAQ', ticker:'TMUS', country:'美国',
+   one:'SpaceX 在北美最重要的 Direct-to-Cell 电信合作伙伴，通过 T-Satellite 服务将星链信号接入千万手机',
+   route:'覆盖美国超过 50 万平方英里地面基站盲区，同时面向非 T-Mobile 用户以 $10/月开放订阅，大幅拓展无线频谱变现边界。',
+   metric:'与 SpaceX 自建 800MHz 频谱能力共同重塑北美移动通信版图。'},
+  {id:'kddi_au_direct', name:'KDDI (au Starlink Direct)', abbr:'KDDI', hq:'日本东京',
+   capabilityLabels:['TYO: 9433','2026.08 亚洲首签 V2','手机/IoT/无人机直连'],
+   products:['au Starlink Direct 全日本覆盖','2027 年推 Mobile V2 语音+宽带','海外漫游、SOS 中心与无人机飞控'],
+   groupId:'partners', topics:['telco_alliances','orbital_compute'], listed:true, exchange:'TYO', ticker:'9433', country:'日本',
+   one:'日本电信巨头 KDDI，自 2021 年起深度携手 SpaceX，并于 2026 年 8 月签署亚洲首份 Starlink Mobile V2 协议',
+   route:'2025 年 4 月率先实现日本全境手机直连，2026 年连续落地全球首个卫星漫游、SOS 中心、IoT 直连及茨城县圈外无人机飞控，并深化 xAI/宇宙数据中心合作。',
+   metric:'计划 2027 年底前正式向日本偏远山区与离岛用户提供高速宽带与 VoLTE 卫星通话。'},
+  {id:'rogers_global', name:'Rogers & 全球运营商联盟', abbr:'RCI', hq:'加拿大 / 全球 7 大洲',
+   capabilityLabels:['Rogers 加拿大卫星测试','覆盖全球 150+ 国家/市场','应急救灾零收费政策'],
+   products:['加拿大 1,250 万用户卫星短信覆盖','能登半岛/加州山火免费应急通信','全球海事航空 B2B 漫游伙伴'],
+   groupId:'partners', topics:['telco_alliances'], listed:true, exchange:'NYSE', ticker:'RCI', country:'加拿大/全球',
+   one:'以加拿大 Rogers Wireless 为代表的全球多国电信联盟，将 Starlink Direct to Cell 推向七大洲商业化',
+   route:'在加美日澳欧等多地接入当地运营商频谱，同时延续 SpaceX 在地震、火灾等重大灾害期间向受灾民众免费开放服务的公益准则。',
+   metric:'已连接全球七大洲超过 150 个国家与地区的陆海空终端用户。'},
+
+  // 7. Finance & IPO (3)
+  {id:'nasdaq_spcx_ipo', name:'$85.7B 纳斯达克史上最大 IPO', abbr:'IPO', hq:'NASDAQ: SPCX',
+   capabilityLabels:['2026.06.12 挂牌','$135 发行价 / $1.77T','募资净额 $85.7B'],
+   products:['公开发行 6.389 亿股','首日收涨 +19.2% ($160.95)','2026.10 市值稳居 ~$1.98T'],
+   groupId:'finance', topics:['nasdaq_ipo'], listed:true, exchange:'NASDAQ', ticker:'SPCX', country:'美国',
+   one:'2026 年 6 月 12 日落地的华尔街历史第一大 IPO，正式终结 SpaceX 长达二十余年的私募二级市场估值时代',
+   route:'从 2024.12 $350B → 2025.07 $400B → 2025.12 $800B → 2026.02 合并 xAI $1.25T → 2026.06 IPO $1.77T，完成史诗级跃迁。',
+   metric:'巨额募资直接为星舰量产、Starlink V3 组网与 xAI 算力中心注入充沛弹药。'},
+  {id:'q3_2026_earnings', name:'Q3 2026 营收 $14.58B 跃升', abbr:'Q326', hq:'上市财务报表',
+   capabilityLabels:['Q3 营收 $14.58B (+161%)','Q3 营业利润 $2.79B','9M26 净亏收窄至 $413M'],
+   products:['AI 板块 $7.56B (+830% YoY)','Starlink + 发射核心 $7.02B','目标 12 月年化运行率 >$100B'],
+   groupId:'finance', topics:['q3_revenue_surge'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'SpaceX 上市后交出的首份完整爆发式季报，AI 收入首次超越传统航天与卫星宽带成为第一大增量',
+   route:'Q1 $4.69B → Q2 $7.81B → Q3 $14.58B 连续翻倍式增长，其中 Cursor 并表 47 天即贡献 $608M，营业利润达 $2.79B。',
+   metric:'全年 9M 净亏损从 2025 年全年的 $4.94B 戏剧性收窄至 $413M，经调整已实现稳健盈利。'},
+  {id:'spcx_capex_lng', name:'超 2× 营收的资本开支与 LNG 基建', abbr:'CAPX', hq:'重资产基建投入',
+   capabilityLabels:['CapEx 超营收 2 倍','推进 LNG 液化天然气基建','星舰+卫星+AI 集群'],
+   products:['Starbase 自有 LNG 甲烷液化设施','Starlink V3 & Mobile V2 量产线','xAI 万卡级超算与太空数据中心'],
+   groupId:'finance', topics:['q3_revenue_surge','spcx_empire'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'支撑 SpaceX 万亿护城河的极限重资产资本开支引擎，曾导致 2026 年 8 月股价短暂回调 13.6%',
+   route:'管理层坚持将绝大部分经营现金流与 IPO 募资投入发射基地、LNG 燃料基建、星舰工厂与 AI 算力，以换取未来十年的绝对垄断。',
+   metric:'2026 年 12 月正同步推进 Starlink Mobile 地面混合网与大型 LNG 基础设施建设。'}
+];
+
+const RELATION_COLORS = {
+  '帝国治理': '#38BDF8',
+  '星舰工程': '#F59E0B',
+  '星链通信': '#10B981',
+  'AI 协同':  '#A855F7',
+  '发射基石': '#60A5FA',
+  '盟友频谱': '#FB7185',
+  '资本财报': '#22C55E'
+};
+
+const PRIORITY = [
+  'spacex_corp','starship_v3','starlink_network','xai_grok','nasdaq_spcx_ipo','mechazilla_tower','kddi_au_direct',
+  'elon_musk','gwynne_shotwell','kathy_lueders','michael_nicolls',
+  'super_heavy_b','raptor_3_engine','nasa_artemis_hls',
+  'starlink_v3_sat','starlink_mobile_v2','bastrop_dish_fab','echostar_grain_800',
+  'cursor_ai','space_datacenter','x_platform',
+  'falcon_9_heavy','dragon_crew','starbase_texas','ksc_vandenberg',
+  'tmobile_tsat','rogers_global','q3_2026_earnings','spcx_capex_lng'
+];
+
+const RELATIONS = [
+  {id:'r01', source:'elon_musk', target:'spacex_corp', type:'帝国治理', label:'统筹星舰、Starlink 与 xAI 万亿版图', detail:'持股约 $937B，主导 2026.02 收购 xAI 与 2026.06 $85.7B 纳斯达克上市。'},
+  {id:'r02', source:'gwynne_shotwell', target:'spacex_corp', type:'帝国治理', label:'掌舵全球商业发射与国际电信大单', detail:'推进猎鹰向星舰 400 次发射过渡，亲签 KDDI Mobile V2 等战略合作。'},
+  {id:'r03', source:'kathy_lueders', target:'starbase_texas', type:'帝国治理', label:'加速 Starbase 制造与星舰高频试飞', detail:'将载人航天严谨性注入德州基地，实现 Flight 14 入轨与 Flight 15 筷子捕获。'},
+  {id:'r04', source:'michael_nicolls', target:'starlink_mobile_v2', type:'帝国治理', label:'MWC 2026 揭晓 Starlink Mobile 品牌', detail:'优化低轨构型与百倍数据密度 V2 卫星，冲刺 2,500 万用户目标。'},
+  {id:'r05', source:'starship_v3', target:'spacex_corp', type:'星舰工程', label:'2026 下半年完成入轨部署与筷子回收', detail:'Flight 14 部署 26 颗 V3 卫星，Flight 15 实现人类首次 Mechazilla 捕获上级。'},
+  {id:'r06', source:'super_heavy_b', target:'starship_v3', type:'星舰工程', label:'33 台 Raptor 3 提供 1,800 万磅推力', detail:'T+2:21 热分离将 Ship 42 送往轨道高度，支撑全箭快速复用。'},
+  {id:'r07', source:'raptor_3_engine', target:'super_heavy_b', type:'星舰工程', label:'极简免隔热罩液氧甲烷引擎集群', detail:'33 台助推器+6 台上级引擎联袂驱动 Flight 15 历史性试飞。'},
+  {id:'r08', source:'mechazilla_tower', target:'starship_v3', type:'星舰工程', label:'2026.11.14 筷子机械臂首捕 Ship 42', detail:'省去着陆腿与海上拖运，把巨型火箭周转效率推向民航客机级。'},
+  {id:'r09', source:'starship_v3', target:'nasa_artemis_hls', type:'星舰工程', label:'验证在轨运行与低温加注登月基座', detail:'直接支撑 NASA Artemis 载人月球南极着陆系统关键里程碑。'},
+  {id:'r10', source:'starlink_network', target:'spacex_corp', type:'星链通信', label:'1,360 万订户与 75% 在轨卫星核心现金牛', detail:'2025 营收 $11.4B、营业利润 $4.4B，SPCX 为唯一公开投资入口。'},
+  {id:'r11', source:'starlink_v3_sat', target:'starlink_network', type:'星链通信', label:'Flight 14 部署首批 26 颗 V3 巨型卫星', detail:'专为星舰定制的大容量激光链路星体，成倍扩容星座总带宽。'},
+  {id:'r12', source:'starlink_mobile_v2', target:'starlink_network', type:'星链通信', label:'单星吞吐 +20×、数据密度 +100×', detail:'将地面基站盲区全面纳入手机直连高速宽带与 VoLTE 语音网。'},
+  {id:'r13', source:'bastrop_dish_fab', target:'starlink_network', type:'星链通信', label:'德州垂直制造压低相控阵终端成本', detail:'支撑 2026 年单季超 160 万净增用户的海量 Dishy 硬件交付。'},
+  {id:'r14', source:'echostar_grain_800', target:'starlink_mobile_v2', type:'星链通信', label:'2026.10 收购全美 800 MHz 黄金频谱', detail:'联合此前 EchoStar 频谱，为 Starlink Mobile 成为主流运营商奠基。'},
+  {id:'r15', source:'xai_grok', target:'spacex_corp', type:'AI 协同', label:'2026.02 $250B 并入并引爆 AI 营收', detail:'Q3 2026 AI 板块飙升 830% 至 $7.56B，占 SPCX 总营收过半。'},
+  {id:'r16', source:'cursor_ai', target:'xai_grok', type:'AI 协同', label:'2026 年并购入列并在 47 天创收 $608M', detail:'全球头部 AI 编程 IDE 与 Grok 推理深度整合，高速变现企业软件预算。'},
+  {id:'r17', source:'space_datacenter', target:'xai_grok', type:'AI 协同', label:'星舰运力+低轨太阳能打造太空 AI 算力', detail:'借助宇宙背景散热与激光链路，突破地面电网与散热瓶颈。'},
+  {id:'r18', source:'x_platform', target:'xai_grok', type:'AI 协同', label:'独家实时社交数据流与 Grok 分发入口', detail:'随 xAI 合并纳入 SPCX 体系，形成通信-数据-AI 三位一体。'},
+  {id:'r19', source:'falcon_9_heavy', target:'starlink_network', type:'发射基石', label:'300+ 次专列搭建千万级订户星座底座', detail:'2025 年单年超 120 次专列新增 270 Tbps 容量，未来逐步交棒星舰。'},
+  {id:'r20', source:'dragon_crew', target:'nasa_artemis_hls', type:'发射基石', label:'高毛利 ISS 载人轮换积累安全工程经验', detail:'在星舰完成载人认证前持续贡献稳定政府载人航天利润。'},
+  {id:'r21', source:'starbase_texas', target:'mechazilla_tower', type:'发射基石', label:'年投入 $1.5B 的星舰工厂与筷子捕获总部', detail:'实现火箭制造、静态点火、入轨发射与机械臂回收全闭环。'},
+  {id:'r22', source:'ksc_vandenberg', target:'falcon_9_heavy', type:'发射基石', label:'佛州与加州双海岸保障百次级并发发射', detail:'覆盖低倾角、极轨与同步轨道全谱系，彻底摆脱单点气象约束。'},
+  {id:'r23', source:'tmobile_tsat', target:'starlink_mobile_v2', type:'盟友频谱', label:'T-Satellite 商业化覆盖 50万+ 平方英里盲区', detail:'向全美普通手机提供 $10/月卫星直连与免费 911 应急通信。'},
+  {id:'r24', source:'kddi_au_direct', target:'starlink_mobile_v2', type:'盟友频谱', label:'2026.08 亚洲首签 V2 并验证无人机飞控', detail:'拓展至全球漫游、SOS 与 IoT，并探讨合作宇宙数据中心与 AI。'},
+  {id:'r25', source:'rogers_global', target:'starlink_network', type:'盟友频谱', label:'携手多国运营商覆盖 150+ 市场', detail:'加拿大 Rogers 测试千万人级覆盖，并在灾害期间免费开放应急接入。'},
+  {id:'r26', source:'nasdaq_spcx_ipo', target:'spacex_corp', type:'资本财报', label:'$85.7B 募资成就 ~$1.98T 上市巨头', detail:'2026.06.12 以 $135/股挂牌，首日大涨 19.2% 刷新华尔街历史纪录。'},
+  {id:'r27', source:'q3_2026_earnings', target:'nasdaq_spcx_ipo', type:'资本财报', label:'Q3 营收 $14.58B (+161%) 验证高增长', detail:'单季营业利润 $2.79B，9M 净亏损收窄至 $413M，冲击年底 $100B 年化。'},
+  {id:'r28', source:'spcx_capex_lng', target:'starbase_texas', type:'资本财报', label:'超 2× 营收 CapEx 投向星舰、LNG 与算力', detail:'用极致重资产投入构筑他人无法追赶的物理层代差优势。'},
+  {id:'r29', source:'starship_v3', target:'space_datacenter', type:'星舰工程', label:'大吨位复用运力解锁轨道计算集群部署', detail:'把每公斤入轨成本降至数量级以下，使太空数据中心具备经济性。'},
+  {id:'r30', source:'q3_2026_earnings', target:'spcx_capex_lng', type:'资本财报', label:'强劲 AI+Starlink 现金流反哺百亿级基建', detail:'实现硬件制造、卫星网络与 AI 商业变现的自我造血正循环。'}
+];
+
+const ENTITY_META = {
+  spacex_corp: {
+    tag:'NASDAQ: SPCX · ~$1.98T',
+    stats:[
+      {label:'最新市值', value:'~$1.98T', sub:'2026.06 IPO $1.77T'},
+      {label:'Q3 26 营收', value:'$14.58B', sub:'同比暴增 +161%'},
+      {label:'Starlink 订户', value:'13.6M', sub:'在轨活跃卫星 ~75%'},
+      {label:'年底目标', value:'>$100B', sub:'年化营收运行率'}
+    ]
+  },
+  elon_musk: {
+    tag:'Founder & CEO · SPCX + xAI',
+    stats:[
+      {label:'持股市值', value:'~$937B', sub:'2026.10 收盘估算'},
+      {label:'战略整合', value:'xAI 并购', sub:'2026.02 全股 $250B'},
+      {label:'核心突破', value:'筷子首捕', sub:'2026.11 Ship 42'},
+      {label:'公开指引', value:'$100B+', sub:'12 月年化运行率'}
+    ]
+  },
+  gwynne_shotwell: {
+    tag:'President & COO · 商业运营',
+    stats:[
+      {label:'核心职能', value:'全球商业', sub:'政府与电信生态大单'},
+      {label:'远期规划', value:'400 次', sub:'4 年星舰发射潜能'},
+      {label:'亚太签约', value:'KDDI V2', sub:'2026 亲赴签约落地'},
+      {label:'路线接棒', value:'星舰替代', sub:'6-8 年接替猎鹰与龙'}
+    ]
+  },
+  kathy_lueders: {
+    tag:'Starbase GM · 前 NASA 局长',
+    stats:[
+      {label:'管辖基地', value:'Starbase', sub:'德州制造与发射总部'},
+      {label:'基地成本', value:'~$1.5B/年', sub:'不到 SLS 单发一半'},
+      {label:'2026 战果', value:'F14 & F15', sub:'入轨部署+筷子首捕'},
+      {label:'专业背景', value:'NASA', sub:'前载人航天局局长'}
+    ]
+  },
+  michael_nicolls: {
+    tag:'Starlink 工程 SVP',
+    stats:[
+      {label:'发布品牌', value:'Mobile V2', sub:'MWC 2026 正式揭晓'},
+      {label:'年度目标', value:'2,500 万', sub:'全网用户冲刺目标'},
+      {label:'降轨成果', value:'142ms', sub:'手机直连中位往返'},
+      {label:'容量扩张', value:'+270Tbps', sub:'2025 V2 Mini 增量'}
+    ]
+  },
+  starship_v3: {
+    tag:'Starship V3 · Ship 42',
+    stats:[
+      {label:'Flight 14', value:'2026.09', sub:'首次入轨+26 颗 V3'},
+      {label:'Flight 15', value:'2026.11', sub:'筷子首次空中捕获'},
+      {label:'上级动力', value:'6× Rap3', sub:'悬停精准落入塔臂'},
+      {label:'战略地位', value:'完全复用', sub:'重塑全人类入轨成本'}
+    ]
+  },
+  super_heavy_b: {
+    tag:'Super Heavy · 33× Raptor 3',
+    stats:[
+      {label:'引擎数量', value:'33 台', sub:'Raptor 3 液氧甲烷'},
+      {label:'起飞推力', value:'1,800万磅+', sub:'人类史上最强推力'},
+      {label:'级间分离', value:'T+2:21', sub:'65km 高空热分离'},
+      {label:'箭体材质', value:'不锈钢', sub:'低成本高耐热结构'}
+    ]
+  },
+  raptor_3_engine: {
+    tag:'Raptor 3 · 猛禽三代引擎',
+    stats:[
+      {label:'循环方式', value:'全流量', sub:'分级燃烧甲烷引擎'},
+      {label:'结构革新', value:'免隔热罩', sub:'流道内嵌 3D 打印'},
+      {label:'单发规模', value:'33 + 6 台', sub:'上下级联袂驱动'},
+      {label:'核心优势', value:'极高推重', sub:'更轻更省更耐高温'}
+    ]
+  },
+  mechazilla_tower: {
+    tag:'Mechazilla · 筷子发射捕获塔',
+    stats:[
+      {label:'历史时刻', value:'2026.11.14', sub:'首次夹住 Starship 上级'},
+      {label:'结构创新', value:'无着陆腿', sub:'靠塔臂接住节省死重'},
+      {label:'复飞目标', value:'小时级', sub:'发射回收无缝衔接'},
+      {label:'双塔布局', value:'德州+佛州', sub:'高频并发发射底座'}
+    ]
+  },
+  nasa_artemis_hls: {
+    tag:'NASA Artemis HLS · 月球着陆器',
+    stats:[
+      {label:'客户性质', value:'NASA', sub:'国家级重返月球核心'},
+      {label:'技术依赖', value:'在轨加注', sub:'星舰高频燃料转移'},
+      {label:'商业价值', value:'数十亿美元', sub:'长期高确定性大单'},
+      {label:'进度支撑', value:'F14/F15', sub:'入轨与回收全面验证'}
+    ]
+  },
+  starlink_network: {
+    tag:'1,360 万订户 · 2025 营收 $11.4B',
+    stats:[
+      {label:'消费订户', value:'1,360 万', sub:'2026.09 (25 底 8.9M)'},
+      {label:'在轨占比', value:'~75%', sub:'全球活跃可控卫星'},
+      {label:'2025 财报', value:'$11.4B', sub:'营业利润 $4.4B'},
+      {label:'Q3 ARPU', value:'$69/月', sub:'美国 4:1 抢夺竞争者'}
+    ]
+  },
+  starlink_v3_sat: {
+    tag:'Starlink V3 · F14 首批 26 颗',
+    stats:[
+      {label:'首飞部署', value:'26 颗', sub:'2026.09.28 全数通信'},
+      {label:'运载平台', value:'Starship', sub:'专为巨型载荷舱定制'},
+      {label:'带宽飞跃', value:'Tbps 级', sub:'成倍扩容星间激光网'},
+      {label:'商业意义', value:'降低单bit', sub:'支撑千万人并发'}
+    ]
+  },
+  starlink_mobile_v2: {
+    tag:'Starlink Mobile V2 · 天地直连',
+    stats:[
+      {label:'发布时间', value:'MWC 2026', sub:'直连未改装普通手机'},
+      {label:'吞吐提升', value:'20×', sub:'较初代卫星单星能力'},
+      {label:'数据密度', value:'100×', sub:'支持高速上网+VoLTE'},
+      {label:'竞争态势', value:'混合组网', sub:'正面挑战 AT&T/VZ'}
+    ]
+  },
+  bastrop_dish_fab: {
+    tag:'Bastrop 超级工厂 · 硬件垂直自产',
+    stats:[
+      {label:'所在地点', value:'德州巴斯特', sub:'邻近奥斯汀生态圈'},
+      {label:'核心产出', value:'Dishy', sub:'相控阵地面终端天线'},
+      {label:'交付节奏', value:'160万+/季', sub:'支撑高速净增订户'},
+      {label:'成本优势', value:'高度自研', sub:'持续压低硬件补贴'}
+    ]
+  },
+  echostar_grain_800: {
+    tag:'EchoStar & 800 MHz 黄金频谱',
+    stats:[
+      {label:'最新收购', value:'800 MHz', sub:'2026.10 购自 Grain'},
+      {label:'此前并购', value:'EchoStar', sub:'2025.09 卫星频谱'},
+      {label:'战略定位', value:'移动牌照', sub:'铺平主流运营商之路'},
+      {label:'壁垒属性', value:'不可再生', sub:'频谱与轨道稀缺资源'}
+    ]
+  },
+  xai_grok: {
+    tag:'xAI & Grok · Q3 AI 营收 $7.56B',
+    stats:[
+      {label:'并购时间', value:'2026.02', sub:'全股合并估值 $250B'},
+      {label:'Q3 AI 营收', value:'$7.56B', sub:'同比暴增 +830%'},
+      {label:'营收占比', value:'51.9%', sub:'首次超越航天通信'},
+      {label:'核心驱动', value:'Grok+云', sub:'企业 AI 云服务放量'}
+    ]
+  },
+  cursor_ai: {
+    tag:'Cursor AI · 47 天创收 $608M',
+    stats:[
+      {label:'并购状态', value:'2026 并入', sub:'成为 SPCX 软件支柱'},
+      {label:'短期创收', value:'$608M', sub:'2026.08.14–09.30'},
+      {label:'产品定位', value:'AI IDE', sub:'全球研发团队标配'},
+      {label:'协同效应', value:'Grok 赋能', sub:'加速企业级代码订阅'}
+    ]
+  },
+  space_datacenter: {
+    tag:'宇宙数据中心 · 太空 AI 算力',
+    stats:[
+      {label:'能源优势', value:'24h 光伏', sub:'无大气衰减太阳能'},
+      {label:'散热优势', value:'太空辐射', sub:'摆脱地面水冷与电网'},
+      {label:'运输底座', value:'Starship', sub:'极低成本批量发射'},
+      {label:'生态伙伴', value:'KDDI 等', sub:'共建 AI 时代天基网'}
+    ]
+  },
+  x_platform: {
+    tag:'X 实时信息平台 · 并表 SPCX',
+    stats:[
+      {label:'财务口径', value:'已并表', sub:'随 xAI 合并纳入 SPCX'},
+      {label:'数据价值', value:'实时语料', sub:'Grok 独家世界知识'},
+      {label:'流量入口', value:'直连分发', sub:'火箭直播与 AI 订阅'},
+      {label:'生态闭环', value:'网+云+端', sub:'天基通信连接信息流'}
+    ]
+  },
+  falcon_9_heavy: {
+    tag:'Falcon 9 / Heavy · 300+ 专列',
+    stats:[
+      {label:'星链专列', value:'300+ 次', sub:'2025 单年 >120 次'},
+      {label:'复用纪录', value:'行业垄断', sub:'级间与整流罩高频复用'},
+      {label:'重型型号', value:'Heavy', sub:'深空与高轨同步载荷'},
+      {label:'接棒节奏', value:'6-8 年', sub:'逐步过渡至 Starship'}
+    ]
+  },
+  dragon_crew: {
+    tag:'Dragon 龙飞船 · 载人航天支柱',
+    stats:[
+      {label:'任务类型', value:'载人/货运', sub:'ISS 与商业私人任务'},
+      {label:'美方地位', value:'核心唯一', sub:'高利润政府稳定订单'},
+      {label:'安全纪录', value:'极高可靠', sub:'数十名宇航员安全往返'},
+      {label:'未来演进', value:'逐步交棒', sub:'由 Starship 接替深空'}
+    ]
+  },
+  starbase_texas: {
+    tag:'Starbase · 德州星舰城',
+    stats:[
+      {label:'年化投入', value:'~$1.5B', sub:'高效极简研发底座'},
+      {label:'核心设施', value:'Starfactory', sub:'火箭流水线量产工厂'},
+      {label:'发射工位', value:'双塔并发', sub:'配备 Mechazilla 筷子'},
+      {label:'重大里程碑', value:'2026.11', sub:'首捕 Starship 上级'}
+    ]
+  },
+  ksc_vandenberg: {
+    tag:'LC-39A & 范登堡 · 双海岸基地',
+    stats:[
+      {label:'东海岸', value:'LC-39A', sub:'载人龙与星舰二号塔'},
+      {label:'西海岸', value:'范登堡', sub:'极地轨道太阳同步专场'},
+      {label:'高频工位', value:'SLC-40', sub:'猎鹰 9 号高密度主力'},
+      {label:'协同优势', value:'全倾角', sub:'三地联动防气象延误'}
+    ]
+  },
+  tmobile_tsat: {
+    tag:'T-Mobile · T-Satellite ($10/月)',
+    stats:[
+      {label:'股票代码', value:'TMUS', sub:'北美第一卫星合作伙伴'},
+      {label:'覆盖盲区', value:'50万+ mi²', sub:'美国无地面塔区域'},
+      {label:'商业定价', value:'$10/月', sub:'支持全网用户加购'},
+      {label:'应急服务', value:'免费 911', sub:'兼容近四年主流手机'}
+    ]
+  },
+  kddi_au_direct: {
+    tag:'KDDI · 2026.08 亚洲首签 V2',
+    stats:[
+      {label:'股票代码', value:'TYO: 9433', sub:'日本 2021 起深度盟友'},
+      {label:'V2 计划', value:'2027 年底', sub:'提供高速宽带+VoLTE'},
+      {label:'2026 创新', value:'无人机飞控', sub:'圈外卫星直连实时操控'},
+      {label:'前沿合作', value:'AI+数据中心', sub:'共研宇宙算力基建'}
+    ]
+  },
+  rogers_global: {
+    tag:'Rogers & 全球 150+ 国家联盟',
+    stats:[
+      {label:'覆盖范围', value:'150+ 市场', sub:'遍及全球七大洲'},
+      {label:'北美伙伴', value:'Rogers', sub:'加拿大 1,250 万用户'},
+      {label:'灾害救援', value:'0 元免费', sub:'能登/加州灾区即开即用'},
+      {label:'行业影响', value:'基站替补', sub:'重塑全球电信格局'}
+    ]
+  },
+  nasdaq_spcx_ipo: {
+    tag:'NASDAQ: SPCX · $85.7B IPO',
+    stats:[
+      {label:'上市日期', value:'2026.06.12', sub:'发行价 $135/股'},
+      {label:'募资净额', value:'$85.7B', sub:'华尔街史上最大 IPO'},
+      {label:'首日表现', value:'+19.2%', sub:'收盘 $160.95 (最高 $201.8)'},
+      {label:'最新市值', value:'~$1.98T', sub:'2026.10 ($146.03/股)'}
+    ]
+  },
+  q3_2026_earnings: {
+    tag:'Q3 2026 营收 $14.58B (+161%)',
+    stats:[
+      {label:'Q3 总营收', value:'$14.58B', sub:'Q1 $4.69B → Q2 $7.81B'},
+      {label:'营业利润', value:'$2.79B', sub:'经调整已稳健盈利'},
+      {label:'9M 净亏损', value:'-$413M', sub:'较 25 全年 -$4.94B 骤减'},
+      {label:'12 月目标', value:'$100B+', sub:'年化营收运行率'}
+    ]
+  },
+  spcx_capex_lng: {
+    tag:'2× 营收 CapEx · LNG 与基建',
+    stats:[
+      {label:'投资强度', value:'>2× 营收', sub:'极限重资产护城河'},
+      {label:'燃料基建', value:'自有 LNG', sub:'2026.12 推进液化站'},
+      {label:'卫星产线', value:'V3+MobV2', sub:'全自动批量制造'},
+      {label:'市场波动', value:'8 月回调', sub:'短期消化高 CapEx'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class SpaceXStarshipScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧 SpaceX 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧 SpaceX 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildStarshipV3();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildStarshipV3() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Starbase Launch Pad Plinth & Orbital Grid
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x0b111b, {roughness: 0.78, metalness: 0.22});
+    this.gridMat = this.mat(0x1e293b, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.4; x <= 2.41; x += 0.6) {
+      this.addBox(baseGroup, 0.012, 0.006, 4.8, x, 0.005, 0, this.gridMat);
+    }
+    for (let z = -2.0; z <= 2.01; z += 0.5) {
+      this.addBox(baseGroup, 5.6, 0.006, 0.012, 0, 0.005, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.95, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.55})
+    );
+    plinthRing.rotation.x = Math.PI / 2;
+    plinthRing.position.y = 0.02;
+    baseGroup.add(plinthRing);
+
+    // Orbital Launch Mount (OLM) Circular Stand
+    const olmMat = this.mat(0x334155, {roughness: 0.45, metalness: 0.75});
+    this.addCyl(baseGroup, 0.68, 0.78, 0.36, 0, 0.18, 0, olmMat);
+
+    // 2. Mechazilla Launch & Catch Tower + Chopstick Arms (Standing beside rocket at x = -1.25)
+    const towerGroup = new THREE.Group();
+    root.add(towerGroup);
+    const towerMat = this.mat(0x1e293b, {roughness: 0.40, metalness: 0.78});
+    const trussMat = this.mat(0x475569, {roughness: 0.35, metalness: 0.80});
+    this.addBox(towerGroup, 0.46, 4.30, 0.46, -1.25, 2.15, -0.10, towerMat);
+    // Horizontal Lattice Braces on Tower
+    for (let y = 0.5; y <= 4.0; y += 0.5) {
+      this.addBox(towerGroup, 0.52, 0.05, 0.52, -1.25, y, -0.10, trussMat);
+    }
+    // Dual Mechazilla Chopstick Arms (positioned at Starship catch height y = 3.15)
+    const chopMat = this.mat(0xf59e0b, {emissive: 0xd97706, emissiveIntensity: 0.32, roughness: 0.28, metalness: 0.82});
+    const armL = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.11, 0.10), chopMat);
+    armL.position.set(-0.56, 3.18,  0.34);
+    armL.rotation.y = 0.18;
+    towerGroup.add(armL);
+    const armR = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.11, 0.10), chopMat);
+    armR.position.set(-0.56, 3.18, -0.44);
+    armR.rotation.y = -0.18;
+    towerGroup.add(armR);
+
+    // Rocket Materials: Stainless Steel 304L, Black Heat Shield Tiles, Raptor Nozzle
+    const steelMat = this.mat(0xcbd5e1, {roughness: 0.24, metalness: 0.88});
+    const darkSteelMat = this.mat(0x64748b, {roughness: 0.32, metalness: 0.82});
+    const tileMat = this.mat(0x0f172a, {roughness: 0.70, metalness: 0.25});
+    const plumeMat = this.mat(0x38bdf8, {emissive: 0x0ea5e9, emissiveIntensity: 0.72, transparent: true, opacity: 0.88});
+
+    // 3. Super Heavy Booster (Stage 1, explodes downward dy: -0.35)
+    const boosterGroup = new THREE.Group();
+    root.add(boosterGroup);
+    // Main Stainless Steel Booster Tank (y: 0.45 -> 2.45)
+    this.addCyl(boosterGroup, 0.36, 0.36, 2.00, 0, 1.45, 0, steelMat);
+    // Chine Aerodynamic Strakes
+    this.addBox(boosterGroup, 0.08, 1.75, 0.08,  0.35, 1.42, 0, darkSteelMat);
+    this.addBox(boosterGroup, 0.08, 1.75, 0.08, -0.35, 1.42, 0, darkSteelMat);
+    // 4 Black Grid Fins at Top of Booster
+    const finOffsets = [[0.42, 0], [-0.42, 0], [0, 0.42], [0, -0.42]];
+    for (const [fx, fz] of finOffsets) {
+      this.addBox(boosterGroup, fx ? 0.28 : 0.16, 0.04, fz ? 0.28 : 0.16, fx, 2.28, fz, tileMat);
+    }
+    // 33 Raptor 3 Engine Bells Cluster (Outer ring + inner ring + center)
+    const engineMat = this.mat(0x475569, {roughness: 0.26, metalness: 0.90});
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      this.addCyl(boosterGroup, 0.032, 0.052, 0.14, Math.cos(a) * 0.28, 0.38, Math.sin(a) * 0.28, engineMat);
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      this.addCyl(boosterGroup, 0.030, 0.048, 0.14, Math.cos(a) * 0.15, 0.38, Math.sin(a) * 0.15, engineMat);
+    }
+    this.addCyl(boosterGroup, 0.04, 0.06, 0.15, 0, 0.38, 0, engineMat);
+    // Glowing Methane Plume Cone below OLM
+    const plume = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.45, 24), plumeMat);
+    plume.rotation.x = Math.PI;
+    plume.position.set(0, 0.16, 0);
+    boosterGroup.add(plume);
+    this.explodeLayers.push({group: boosterGroup, dy: -0.32});
+
+    // 4. Hot-Staging Interstage Ring (Vented Truss Ring, explodes dy: +0.18)
+    const stageGroup = new THREE.Group();
+    root.add(stageGroup);
+    const hotRing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.365, 0.365, 0.16, 24, 1, true),
+      this.mat(0xf59e0b, {emissive: 0xd97706, emissiveIntensity: 0.40, roughness: 0.3, metalness: 0.8, doubleSide: true})
+    );
+    hotRing.position.set(0, 2.53, 0);
+    stageGroup.add(hotRing);
+    this.explodeLayers.push({group: stageGroup, dy: 0.18});
+
+    // 5. Starship V3 Upper Stage (Ship 42, explodes upward dy: +0.72)
+    const shipGroup = new THREE.Group();
+    root.add(shipGroup);
+    // Main Upper Stage Body (y: 2.61 -> 3.65)
+    this.addCyl(shipGroup, 0.35, 0.35, 1.04, 0, 3.13, 0, steelMat);
+    // Payload Bay Translucent Window showing Starlink V3 Stack inside
+    this.glassMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a, roughness: 0.10, metalness: 0.25, transparent: true, opacity: 0.58
+    });
+    const bayRing = new THREE.Mesh(new THREE.CylinderGeometry(0.356, 0.356, 0.42, 28), this.glassMat);
+    bayRing.position.set(0, 3.38, 0);
+    shipGroup.add(bayRing);
+    // Starlink V3 Flat-Pack Satellites stacked inside payload bay
+    const satMat = this.mat(0x10b981, {emissive: 0x059669, emissiveIntensity: 0.45, roughness: 0.25});
+    for (let s = 0; s < 4; s++) {
+      this.addBox(shipGroup, 0.42, 0.045, 0.28, 0, 3.24 + s * 0.085, 0, satMat);
+    }
+    // Ogive Nosecone (y: 3.65 -> 4.28)
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.64, 32), steelMat);
+    nose.position.set(0, 3.97, 0);
+    shipGroup.add(nose);
+    // Black Thermal Protection Heat Shield Tiles on Windward Side (+Z)
+    const shield = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.358, 0.358, 1.02, 24, 1, false, -Math.PI * 0.42, Math.PI * 0.84),
+      tileMat
+    );
+    shield.position.set(0, 3.13, 0);
+    shipGroup.add(shield);
+    const noseShield = new THREE.Mesh(
+      new THREE.ConeGeometry(0.356, 0.63, 24, 1, false, -Math.PI * 0.42, Math.PI * 0.84),
+      tileMat
+    );
+    noseShield.position.set(0, 3.97, 0);
+    shipGroup.add(noseShield);
+    // Forward & Aft Aerodynamic Flaps
+    this.addBox(shipGroup, 0.28, 0.34, 0.04,  0.42, 3.82, 0, tileMat);
+    this.addBox(shipGroup, 0.28, 0.34, 0.04, -0.42, 3.82, 0, tileMat);
+    this.addBox(shipGroup, 0.36, 0.48, 0.05,  0.46, 2.84, 0, tileMat);
+    this.addBox(shipGroup, 0.36, 0.48, 0.05, -0.46, 2.84, 0, tileMat);
+    // 6 Upper Stage Raptor 3 Engines inside Skirt
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      this.addCyl(shipGroup, 0.04, 0.075, 0.14, Math.cos(a) * 0.16, 2.55, Math.sin(a) * 0.16, engineMat);
+    }
+    this.explodeLayers.push({group: shipGroup, dy: 0.72});
+
+    // 6. Starlink Orbital Laser-Link Halo & xAI Compute Pulses
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.48})
+    );
+    halo1.rotation.x = Math.PI / 2;
+    halo1.rotation.y = 0.22;
+    halo1.position.y = 2.65;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.05, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.38})
+    );
+    halo2.rotation.x = Math.PI / 2;
+    halo2.rotation.y = -0.25;
+    halo2.position.y = 3.25;
+    flowGroup.add(halo2);
+
+    const bus1 = this.addTube(flowGroup, [[-1.20, 0.70, 0.35], [-1.55, 2.15, 0.55], [-0.40, 3.60, 0.45]], 0.020, 0xf59e0b, 0.76);
+    const bus2 = this.addTube(flowGroup, [[ 0.90, 0.85, 0.25], [ 1.35, 2.30, 0.40], [ 0.75, 3.45, 0.25]], 0.020, 0x10b981, 0.76);
+    const bus3 = this.addTube(flowGroup, [[-0.85, 1.50,-0.45], [ 0.00, 2.55,-0.92], [ 0.85, 3.15,-0.45]], 0.018, 0xa855f7, 0.72);
+    this.addPulse(flowGroup, bus1.curve, 0xf59e0b, 0.048, 0.34, 0.0);
+    this.addPulse(flowGroup, bus2.curve, 0x10b981, 0.048, 0.32, 0.4);
+    this.addPulse(flowGroup, bus3.curve, 0xa855f7, 0.044, 0.28, 0.7);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:       {theta: 0.32, phi: 1.12, zoom: 1.24},
+      models_mcp: {theta: 0.24, phi: 1.16, zoom: 1.56},
+      cloud_asic: {theta: -0.24, phi: 1.16, zoom: 1.56},
+      enterprise: {theta: 0.60, phi: 1.08, zoom: 1.40},
+      capital:    {theta: 2.62, phi: 1.08, zoom: 1.50},
+      safety_gov: {theta: 0.48, phi: 1.08, zoom: 1.30},
+      leadership: {theta: -0.46, phi: 1.08, zoom: 1.30}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['models_mcp','cloud_asic'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      if (item.dy) item.group.position.y = this.explode * item.dy;
+      if (item.dz) item.group.position.z = this.explode * item.dz;
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="SpaceX 星舰、Starlink 与 xAI 万亿太空生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#38BDF8';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D97757';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('spacex_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D97757';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '多云与芯片') return r.source === cid ? '算力与托管 →' : '← 底层算力底座';
+    if (r.type === '模型与协议' || r.type === '企业生态') return r.source === cid ? '能力与生态集成 →' : '← 核心模型/客户';
+    if (r.type === '资本与上市') return r.source === cid ? '投资与上市 →' : '← 资本与市值支撑';
+    if (r.type === '安全与治理') return r.source === cid ? '安全与制衡 →' : '← 治理约束';
+    return '核心团队与掌舵';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'starship',   matches:['starship'],           label:'第 1/4 步 · Starship V3 与筷子首捕', desc:'33 台 Raptor 3 + F14 26 颗 V3 入轨 + F15 筷子捕获上级'},
+  {gid:'starlink',   matches:['starlink','partners'],label:'第 2/4 步 · 1,360 万订户与 Mobile V2', desc:'在轨卫星占 75% · 800MHz 频谱 · T-Mobile/KDDI 直连'},
+  {gid:'xai_ai',     matches:['xai_ai'],             label:'第 3/4 步 · xAI 合并与 $7.56B AI 营收', desc:'Grok + Cursor (47天 $608M) + 宇宙数据中心布局'},
+  {gid:'finance',    matches:['finance','launch_ops'],label:'第 4/4 步 · $85.7B IPO 与 ~$1.98T',  desc:'Q3 营收 $14.58B (+161%) · Starbase 与猎鹰发射底座'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || 'SpaceX 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一枚 Starship V3 大火箭，串联 1,360 万 Starlink 订户、xAI 与 $1.98T 帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看星舰 V3、Starlink V3/Mobile、xAI 或发射基地`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D Starship V3 与 Mechazilla 发射塔架模型中定位对应层，并查看核心指标。</p>`;
+  } else {
+    const reportHref = 'SPCX.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">2026 IPO 与 Q3 爆发业绩速览</div>
+      <h2>一图看懂 SpaceX 万亿帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">NASDAQ: SPCX</span><span class="kpi-val">~$1.98<small>T</small></span><span class="kpi-sub">IPO $1.77T · 募资 $85.7B</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 营收</span><span class="kpi-val">$14.58<small>B</small></span><span class="kpi-sub">同比 +161% · 营业利润 $2.79B</span></div>
+        <div class="kpi-item"><span class="kpi-label">Starlink 订户</span><span class="kpi-val">13.6<small>M</small></span><span class="kpi-sub">占在轨卫星 75% · ARPU $69</span></div>
+        <div class="kpi-item"><span class="kpi-label">Starship V3</span><span class="kpi-val">F15<small>首捕</small></span><span class="kpi-sub">33× Raptor 3 · 筷子接上级</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 SpaceX (SPCX) Q3 财报与 IPO 详情页">
+        <div class="mix-header">
+          <strong>Q3 2026 营收双引擎 · 总计 $14.58B</strong>
+          <span>12月年化目标 >$100B<em class="mix-report-cue">SPCX ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:51.9%;background:#A855F7" title="AI 板块 (xAI / Grok / Cursor) $7.56B"></div>
+          <div class="mix-seg" style="width:48.1%;background:#38BDF8" title="Starlink 与航天发射板块 $7.02B"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>AI 板块 (xAI/Cursor)</span><span class="mix-legend-val">$7.56B (51.9%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>Starlink + 航天发射</span><span class="mix-legend-val">$7.02B (48.1%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#10B981"></i>Starlink 2025 营收</span><span class="mix-legend-val">$11.4B (利润 $4.4B)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#F59E0B"></i>Cursor (47 天并表)</span><span class="mix-legend-val">$608M 营收贡献</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解 SpaceX 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="starship" style="--p-color:#F59E0B">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>Starship V3 · 运力怎么革命？</strong><span>33 台 Raptor 3 + F14 入轨 V3 + F15 筷子首捕上级</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="starlink" style="--p-color:#10B981">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>Starlink · 凭什么垄断轨道？</strong><span>1,360 万订户 + Mobile V2 百倍密度 + 800MHz 频谱</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="xai_ai" style="--p-color:#A855F7">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>xAI 与 Cursor · 为何单季暴涨？</strong><span>Q3 AI 营收 $7.56B (+830%) + 宇宙数据中心蓝图</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="finance" style="--p-color:#22C55E">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>IPO 与基建 · 万亿靠什么支撑？</strong><span>$85.7B 史上最大 IPO + 300+ 猎鹰专列 + 超 2× CapEx</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 SPCX、TMUS）或关键词（如 Starship、Raptor、Starlink、xAI）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选 Starship V3 箭体层级或生态热点，查看筷子捕获、Starlink V3 与 xAI 协同';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 SpaceX 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>SpaceX 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new SpaceXStarshipScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('spacex_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

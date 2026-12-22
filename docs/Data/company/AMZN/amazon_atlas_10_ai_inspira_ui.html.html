@@ -1,0 +1,3905 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amazon Atlas · NASDAQ: AMZN 全球电商履约、FBA 机器人、数字广告与 AWS/AI 全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · Amazon Smile Orange + AWS Cloud Cyan ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(217, 119, 87, 0.50);
+
+  --accent: #FF9900;
+  --accent-2: #F59E0B;
+  --accent-3: #BF5AF2;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 87, 0.16);
+  --accent-tint-hover: rgba(217, 119, 87, 0.25);
+
+  --spotlight-color: rgba(217, 119, 87, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(194, 89, 59, 0.38);
+
+  --accent: #EA580C;
+  --accent-2: #D97706;
+  --accent-3: #8944AB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(194, 89, 59, 0.10);
+  --accent-tint-hover: rgba(194, 89, 59, 0.16);
+
+  --spotlight-color: rgba(194, 89, 59, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(217, 119, 87, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(217, 119, 87, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(217, 119, 87, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(217, 119, 87, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(217, 119, 87, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(217, 119, 87, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(217, 119, 87, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(217, 119, 87, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(217, 119, 87, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(217, 119, 87, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">AMAZON ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 全球电商平台、FBA 仓储机器人、数字广告与 AWS $184B 云生态</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找电商平台、FBA 机器人、AWS 或股票代码" aria-label="搜索 Amazon 电商、FBA 机器人、AWS、Anthropic 或 Leo 卫星节点">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的亚马逊电商履约中心与 AWS 云枢纽三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / AMAZON · FBA & AWS</span>
+      <span id="configuration-label" class="pane-badge">NASDAQ: AMZN · ~$2.71T</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">平台全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">物流分拣</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建亚马逊自动化履约中心、Prime 快递车、无人机与 AWS 云塔模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选亚马逊平台层级或生态热点，查看 FBA 机器人、广告飞轮、AWS 与 Leo 卫星</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一座智能履约枢纽，串联 $201.9B 季度营收、61% 第三方卖家、$19.6B 广告与 AWS $184B 引擎</h1>
+      <p id="network-subtitle">电商平台 × FBA 机器人 × $19.6B 数字广告 × AWS +39% ($184B ARR) × $220B AI CapEx</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>AMAZON ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',        name:'AMZN 主体与核心领导层',    color:'#FF9900', topics:['amzn_flywheel','jassy_exec'],     anchor:[ 0.00, 2.45,  0.00], hotspotOffset:[ 76, -20]},
+  {id:'ecommerce',   name:'全球电商平台与 3P 生态',   color:'#38BDF8', topics:['retail_3p','grocery_now'],        anchor:[-1.55, 1.50,  0.85], hotspotOffset:[-58, -24]},
+  {id:'logistics',   name:'FBA 机器人与最后一公里',   color:'#F59E0B', topics:['fba_robotics','last_mile_fleet'], anchor:[ 1.55, 1.45,  0.85], hotspotOffset:[ 66, -12]},
+  {id:'advertising', name:'数字广告与 Prime 内容生态',color:'#EC4899', topics:['ads_agent','prime_media'],        anchor:[-1.45, 0.45, -0.85], hotspotOffset:[-58,  22]},
+  {id:'aws_ai',      name:'AWS 云计算与 Trainium3/AI',color:'#A855F7', topics:['aws_growth','trainium_anthropic'],anchor:[ 1.55, 0.45, -0.85], hotspotOffset:[ 66,  30]},
+  {id:'frontier',    name:'Amazon Leo 卫星与 Zoox',   color:'#10B981', topics:['amazon_leo','zoox_robotaxi'],     anchor:[ 0.00,-0.38,  1.35], hotspotOffset:[-10,  48]},
+  {id:'finance',     name:'Q3 2026 业绩与 $220B 开支',color:'#22C55E', topics:['q3_record_oi','capex_220b'],      anchor:[ 0.00, 2.95, -0.45], hotspotOffset:[-18, -26]},
+];
+
+const TOPICS = {
+  amzn_flywheel: {
+    id:'amzn_flywheel', group:'core', name:'电商 + 广告 + AWS 三重飞轮 (NASDAQ: AMZN)',
+    characteristic:'以全球电商与 Prime 会员为流量底座，叠加高毛利 3P 履约（61% 销量占比）、$19.64B 数字广告及年化 $184B 的 AWS 云计算；2026.12 市值 ~$2.71T。',
+    labels:[
+      {text:'NASDAQ: AMZN · ~$2.71T', point:[0.0, 2.45, 0.0]},
+      {text:'零售 × 广告 × 云算力飞轮', point:[0.0, 1.55, 0.25]}
+    ]
+  },
+  jassy_exec: {
+    id:'jassy_exec', group:'core', name:'Andy Jassy、Doug Herrington 与 Matt Garman',
+    characteristic:'CEO Andy Jassy 主导零售效率革命（创 13.9% 历史最高营业利润率）与 $220B AI 基础设施豪赌；Herrington 掌管全球零售，Garman 领军 AWS 冲刺 40%+ 增速。',
+    labels:[
+      {text:'Jassy · Herrington · Garman', point:[0.0, 1.95, -0.15]}
+    ]
+  },
+  retail_3p: {
+    id:'retail_3p', group:'ecommerce', name:'自营直采 ($68.5B) 与 3P 第三方卖家 ($46.5B)',
+    characteristic:'Q3 2026 全球付费商品件数同比 +12%，第三方卖家占比高达 61%，带动 3P 卖家服务营收增至 $46.49B（+9% YoY）；北美零售营业利润率跃升至 7.7%。',
+    labels:[
+      {text:'3P 卖家占 61% · $46.5B', point:[-1.35, 1.35, 0.85]},
+      {text:'北美营业利润 $8.7B (7.7%)', point:[-1.15, 0.75, 1.05]}
+    ]
+  },
+  grocery_now: {
+    id:'grocery_now', group:'ecommerce', name:'Amazon Now 极速达与生鲜日百 (~50% 件数)',
+    characteristic:'生鲜杂货与日用必需品增速达大盘约 3 倍，在 Q3 已占总售出件数的近一半；超快配送 Amazon Now 订单量同比暴增 10 倍，显著拉升 Prime 复购黏性。',
+    labels:[
+      {text:'Amazon Now 10x · 生鲜占半壁', point:[-1.45, 0.90, 0.35]}
+    ]
+  },
+  fba_robotics: {
+    id:'fba_robotics', group:'logistics', name:'Sequoia / Vulcan / Sparrow / Proteus 仓储机器人',
+    characteristic:'Shreveport 等新一代履约中心集成 Sequoia 货箱系统（容量超 3,000 万件）、Vulcan 力觉抓取臂、Sparrow 分拣臂与 Proteus 自主移动车，大幅压低单件履约成本。',
+    labels:[
+      {text:'Sequoia 3,000万件 · Vulcan', point:[1.30, 1.40, 0.75]}
+    ]
+  },
+  last_mile_fleet: {
+    id:'last_mile_fleet', group:'logistics', name:'50,000+ 电动货车与 Prime Air MK30 无人机',
+    characteristic:'全球部署超 50,000 辆电动配送车（含 Rivian EDV 定制厢式车），搭载 VAPR 车内AI寻包裹指引；MK30 无人机 1 小时送达 5 磅包裹，2026 年底覆蓋美国 500 个区域。',
+    labels:[
+      {text:'Rivian EDV · MK30 无人机', point:[1.35, 0.85, 0.55]}
+    ]
+  },
+  ads_agent: {
+    id:'ads_agent', group:'advertising', name:'Q3 $19.64B 广告营收与 Amazon Ads Agent',
+    characteristic:'Q3 广告服务营收 $19.64B（+11% YoY，受 Prime Day 挪至 Q2 影响，Q4 指引高双位数增长）；推出 AI 驱动的全漏斗 Amazon Ads Agent 自动规划投放。',
+    labels:[
+      {text:'广告 $19.64B · Ads Agent', point:[-1.30, 0.55, -0.75]}
+    ]
+  },
+  prime_media: {
+    id:'prime_media', group:'advertising', name:'Prime Video & Amazon MGM ($1.2B+ 票房)',
+    characteristic:'《侠探杰克 Reacher》第四季上线 28 天斩获 6,600 万全球观众；Amazon MGM Studios 2026 年全球票房突破 $12 亿美元（《挽救计划》等热映），强力赋能流媒体广告。',
+    labels:[
+      {text:'Reacher 6,600万 · MGM $1.2B', point:[-1.10, 0.85, -1.05]}
+    ]
+  },
+  aws_growth: {
+    id:'aws_growth', group:'aws_ai', name:'AWS 营收 $46.0B (+39.3%) · 年化 $184B',
+    characteristic:'Q3 2026 AWS 创近五年最快增速（+39.3% YoY），营业利润同比大增 56% 至 $17.8B（利润率 38.7%）；CEO 预计 2027–2028 年增速有望继续超 40%。',
+    labels:[
+      {text:'AWS $46B (+39%) · 利润率 38.7%', point:[1.40, 0.60, -0.75]}
+    ]
+  },
+  trainium_anthropic: {
+    id:'trainium_anthropic', group:'aws_ai', name:'Trainium3 3nm 芯片、Bedrock 与 Anthropic 5GW',
+    characteristic:'2026.04 扩大对 Anthropic 最高 $25B 追加投资，换取后者 10 年 $100B+ AWS 算力支出与 5GW 容量（含约 1GW Trn2/Trn3）；Bedrock 企业支出同比飙升近 7 倍。',
+    labels:[
+      {text:'Trainium3 · Anthropic 5GW', point:[1.20, 0.15, -0.90]}
+    ]
+  },
+  amazon_leo: {
+    id:'amazon_leo', group:'frontier', name:'Amazon Leo (原 Kuiper) 396 星低轨宽带网',
+    characteristic:'2025.11 正式更名 Amazon Leo，截至 2026.07 已发射 396 颗量产卫星（FCC 批复 3,236 颗），并与 AT&T、JetBlue、L3Harris 签约，年内开启初期商用。',
+    labels:[
+      {text:'Amazon Leo 396 星 · AT&T', point:[0.0, -0.15, 1.25]}
+    ]
+  },
+  zoox_robotaxi: {
+    id:'zoox_robotaxi', group:'frontier', name:'Zoox 无方向盘 Robotaxi 拉斯维加斯收费运营',
+    characteristic:'2026.08 获 NHTSA 米国首个无踏板商业豁免（年限 2,500 辆）并在拉斯维加斯开启付费载客（9 月解除 100 辆上限），同步推进旧金山、奥斯汀与迈阿密测试。',
+    labels:[
+      {text:'Zoox 拉斯维加斯商业化', point:[0.55, -0.25, 1.05]}
+    ]
+  },
+  q3_record_oi: {
+    id:'q3_record_oi', group:'finance', name:'Q3 营收 $201.9B 与 13.9% 历史最高营业利润率',
+    characteristic:'Q3 2026 净销售额 $201.9B（+12% YoY），营业利润飙升 61% 至 $28.1B（13.9% 创历史新高），净利 $20.7B；Q4 指引营收 $240B–$247B、营业利润 $28.5B–$33.5B。',
+    labels:[
+      {text:'$201.9B · 13.9% 创纪录利润率', point:[0.0, 2.90, -0.35]}
+    ]
+  },
+  capex_220b: {
+    id:'capex_220b', group:'finance', name:'$168.3B 经营现金流与 ~$220B AI 资本开支',
+    characteristic:'TTM 经营现金流大增 29% 至 $168.3B，但因 2026 年预计投入约 $220B 现金资本开支（主攻 AI/AWS 基建，Q3 单季 PPE $77.3B），TTM FCF 暂时转负至 -$42.4B。',
+    labels:[
+      {text:'OCF $168.3B · CapEx $220B', point:[0.45, 2.55, -0.55]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (4)
+  {id:'AMZN', name:'Amazon.com, Inc.', abbr:'AMZN', hq:'美国华盛顿州西雅图',
+   capabilityLabels:['NASDAQ: AMZN · ~$2.71T','Q3 26 营收 $201.9B','营业利润率 13.9% 新高'],
+   products:['全球电商与 Prime 生态 ($156B 零售)','AWS 云计算 ($46B / +39.3% YoY)','数字广告 ($19.64B) 与 Leo/Zoox'],
+   groupId:'core', topics:['amzn_flywheel','q3_record_oi'], listed:true, exchange:'NASDAQ', ticker:'AMZN', country:'美国',
+   one:'全球第一大电商平台与云计算基础设施巨头（NASDAQ: AMZN），2026 年 12 月市值约 $2.71T（全球第五）',
+   route:'通过“极速履约零售引流 → 3P 卖家抽佣 + 高毛利广告变现 → AWS 利润反哺 $220B AI 基建”打造全球最坚固的商业飞轮。',
+   metric:'Q3 2026 营收 $201.9B（+12% YoY），营业利润 $28.1B（13.9% 创历史最高），Q4 营收指引冲刺 $247B。'},
+  {id:'JASSY', name:'Andy Jassy', abbr:'CEO', hq:'美国西雅图',
+   capabilityLabels:['Amazon CEO','前 AWS 创始人','主导 $220B AI 豪赌'],
+   products:['区域化履约网络降本增效','推动 AWS 2027–28 冲刺 40%+ 增速','押注 Anthropic + OpenAI 双巨头'],
+   groupId:'core', topics:['jassy_exec','amzn_flywheel'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Amazon 首席执行官，兼顾零售利润率历史性扩张与全球最大规模的 AI 基础设施资本开支',
+   route:'一方面将美国物流拆分区域化推高北美零售利润率至 7.7%；另一方面果断向 Anthropic、Trainium3 与数据中心砸下 $220B 资本开支。',
+   metric:'在 2026 Q3 财报季明确指出 AWS 2027 与 2028 年营收增速有望突破 40%。'},
+  {id:'OLSAVSKY', name:'Brian Olsavsky', abbr:'CFO', hq:'美国西雅图',
+   capabilityLabels:['高级副总裁兼 CFO','TTM OCF $168.3B','统筹 $220B CapEx'],
+   products:['平衡 13.9% 利润率与巨额 PPE','管理 $70.5B 现金及长债融资','Q4 指引 $28.5B–$33.5B OI'],
+   groupId:'core', topics:['jassy_exec','capex_220b'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Amazon 首席财务官，坐镇每年超 $1,680 亿经营现金流的全球超级资金池',
+   route:'凭借主业强劲内生造血与合理债务融资，消化 TTM $210.7B 净资本开支，同时保持营业利润率连创新高。',
+   metric:'Q3 2026 账面现金及受限现金 $70.46B，为 2027 年“更显著增加”的 AI 投资留足弹药。'},
+  {id:'GARMAN', name:'Matt Garman & Doug Herrington', abbr:'EXEC', hq:'西雅图 / 阿灵顿',
+   capabilityLabels:['AWS CEO + 全球零售 CEO','双轮驱动核心搭档','Garman 领军 $184B ARR'],
+   products:['Garman：AWS +39.3% & Bedrock 7x','Herrington：FBA 区域化 & 生鲜 3x','AI Agent 全面渗透零售与云'],
+   groupId:'core', topics:['jassy_exec','aws_growth'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'分掌 Amazon 两大支柱（AWS 云计算与全球商店业务）的核心执行帅才',
+   route:'Garman 推动 AWS 创近五年最快增速（+39.3%），Herrington 则让生鲜日百与 Amazon Now 实现超高速增长并推升北美利润。',
+   metric:'两人合力贡献了 Amazon Q3 2026 $28.1B 营业利润中的绝大部分增量。'},
+
+  // 2. E-Commerce & 3P (4)
+  {id:'ONLINE_1P', name:'Amazon 自营零售与全球站点', abbr:'1P', hq:'北美 + 国际 20+ 站点',
+   capabilityLabels:['Q3 在线商店 $68.47B','北美 $112.9B / 国际 $43.1B','全球付费件数 +12%'],
+   products:['北美/欧洲/日本/印度等全球站点','Rufus AI 导购与个性化推荐','Prime 会员极速包邮底座'],
+   groupId:'ecommerce', topics:['retail_3p','amzn_flywheel'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'Amazon 电商帝国的流量入口与消费心智基石，Q3 北美营收 $112.9B、国际营收 $43.1B',
+   route:'虽然 2026 年 Prime Day 移至 Q2 导致 Q3 表观增速略放缓（剔除影响高出约 400bps），但北美营业利润同比大增 82% 至 $8.7B。',
+   metric:'国际业务营业利润同步提升至 $1.6B，全球电商盈利能力迈上全新台阶。'},
+  {id:'SELLER_3P', name:'3P 第三方卖家与 FBA 履约服务', abbr:'3P', hq:'全球数百万商家',
+   capabilityLabels:['Q3 服务营收 $46.49B (+9%)','占全球付费销量 61%','Seller Assistant AI 赋能'],
+   products:['FBA 仓储拣选打包配送全托管','Multichannel 多渠道履约与利润分析','集成 Claude/Quick 的卖家 AI 助手'],
+   groupId:'ecommerce', topics:['retail_3p'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'Amazon 电商平台上占比高达 61% 的第三方卖家生态，以极高资本效率撑起平台 SKU 丰富度',
+   route:'Q3 第三方卖家服务贡献 $46.49B 营收，并上线接入 Amazon Quick 与 Anthropic Claude 的 Seller Assistant 智能工作流。',
+   metric:'3P 生态不仅贡献丰厚 FBA 履约佣金，更是站内搜索广告最核心的付费买单群体。'},
+  {id:'GROCERY_NOW', name:'Amazon Now & 生鲜日百极速达', abbr:'NOW', hq:'全美与核心城市前置仓',
+   capabilityLabels:['Amazon Now 订单暴增 10x','生鲜日百增速达大盘 3 倍','占 Q3 售出件数近 50%'],
+   products:['生鲜杂货、日用百货高频复购','小时级/当日达前置履约','Whole Foods 与生鲜冷链整合'],
+   groupId:'ecommerce', topics:['grocery_now'], listed:false, exchange:'', ticker:'', country:'美国/全球',
+   one:'2026 年 Amazon 零售端最具爆发力的增量引擎：高频刚需日百生鲜已占据总销量件数半壁江山',
+   route:'通过高频生鲜与 Amazon Now 超快配送（订单同比暴增 10 倍），大幅提升 Prime 会员打开率与跨品类连带购买。',
+   metric:'生鲜及日用品增速达到全平台其他品类的 3 倍，彻底打通零售高频流量天花板。'},
+  {id:'RUFUS_AI', name:'Rufus & Amazon Quick 购物/办公 AI', abbr:'AI', hq:'全平台 AI 交互层',
+   capabilityLabels:['Rufus 生成式 AI 导购','Amazon Quick 嵌入 Office','Continuum 接入 Claude/Codex'],
+   products:['智能比价、评论提炼与选品问答','Quick 覆盖 Word/Excel/Outlook','卖家全自动选品与上架代理'],
+   groupId:'ecommerce', topics:['retail_3p'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'贯穿 C 端消费者购物决策与 B 端卖家/企业办公的智能 AI 交互层',
+   route:'一方面以 Rufus 提升消费转化率，另一方面将 Amazon Quick 扩展至微软 Office 套件并把 Continuum 接入 Claude Code 与 OpenAI Codex。',
+   metric:'将大模型能力直接转化为更高的电商转化率与卖家留存率。'},
+
+  // 3. Logistics & FBA Robotics (5)
+  {id:'SEQUOIA', name:'Sequoia 自动化货箱存储系统', abbr:'SEQ', hq:'Shreveport / 休斯顿等 FC',
+   capabilityLabels:['单仓容量 3,000 万+ 件商品','AS/RS 高密度立体货箱','入库拣选效率大幅跃升'],
+   products:['货箱级自动存取与工作站直达','搭配 Robin / Cardinal 机械臂','Shreveport 标杆自动化中心'],
+   groupId:'logistics', topics:['fba_robotics'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Amazon 新一代履约中心的核心骨架，用立体货箱存储替代传统货架大幅提升拣选密度',
+   route:'在路易斯安那州 Shreveport 等大型中心可容纳超 3,000 万件商品，直接将库存货箱精准推送至员工或机械臂工位。',
+   metric:'显著缩短库存从卸货上架到可供下单的时间，是北美零售利润率飙升至 7.7% 的工程秘诀。'},
+  {id:'VULCAN_BOT', name:'Vulcan 触觉力感知拣选机器人', abbr:'VULC', hq:'Spokane / 汉堡履约中心',
+   capabilityLabels:['具备“触觉”力反馈感知','专攻高/低层货架存取','联合 Sparrow 机械臂作业'],
+   products:['自适应挤入半满货格存货','视觉+吸盘精准抓取单品','大幅降低一线员工弯腰/登高'],
+   groupId:'logistics', topics:['fba_robotics'], listed:false, exchange:'', ticker:'', country:'美国/德国',
+   one:'2026 年在华盛顿州 Spokane 与德国汉堡加速部署的革命性“有触觉”仓储机器人',
+   route:'突破传统机械臂“不敢碰”易碎品或拥挤货格的难题，实时感知推力完成极窄空间的存货与拣货。',
+   metric:'与 Sparrow 单品分拣臂协同，把仓库中难度最高、最耗人力的异形件分拣全面自动化。'},
+  {id:'PROTEUS', name:'Proteus 自主移动机器人 (AMR)', abbr:'PROT', hq:'全美 25+ 站点 / 2027 欧洲',
+   capabilityLabels:['2026.06 已落地 25 座美仓','与人类员工同场安全混行','2027 版支持自然语言指令'],
+   products:['全自主规划路线搬运重型货车','识别人员避障无需隔离围栏','2027 欧洲部署与语音任务指派'],
+   groupId:'logistics', topics:['fba_robotics'], listed:false, exchange:'', ticker:'', country:'美国/欧洲',
+   one:'Amazon 首个真正走出隔离笼、在出货码头与人类员工并肩工作的全自主移动机器人',
+   route:'2026 年 6 月已覆盖 25 个美国仓库，并正在实验室测试支持自然语言指令的新一代 Proteus，计划 2027 上半年推广至欧洲。',
+   metric:'把出货码头的重体力推车搬运彻底无人化，打通仓内物流最后一环。'},
+  {id:'RIVIAN_EDV', name:'Rivian EDV & 50,000+ 电动配送车', abbr:'RIVN', hq:'全美与欧洲配送网络',
+   capabilityLabels:['NASDAQ: RIVN','全球超 50,000 辆电动货车','VAPR AI 激光寻包裹系统'],
+   products:['定制 Rivian 纯电厢式配送车','VAPR 车内聚光灯秒级定位包裹','配送员智能眼镜导航与扫描'],
+   groupId:'logistics', topics:['last_mile_fleet'], listed:true, exchange:'NASDAQ', ticker:'RIVN', country:'美国/欧洲',
+   one:'Amazon 全球最后一公里零排放车队主力，已突破 50,000 辆规模并深度集成车载视觉 AI',
+   route:'依托 Rivian 定制 EDV 与奔驰电动厢车，配合 VAPR 视觉辅助系统自动照亮当前站点的目标包裹，省去司机翻找时间。',
+   metric:'同步测试可免手机扫码、支持宠物预警与路径指引的“智能配送眼镜”，持续压缩每单派送耗时。'},
+  {id:'PRIME_AIR', name:'Prime Air MK30 无人机配送', abbr:'MK30', hq:'美英意多城市站点',
+   capabilityLabels:['1 小时内送达 5 磅包裹','航程 7.5 英里 (约 12km)','2026 底扩至美国 500 区域'],
+   products:['MK30 静音耐候无人配送机','机载感知避障支持超视距飞行','无缝衔接即时零售与医药急送'],
+   groupId:'logistics', topics:['last_mile_fleet'], listed:false, exchange:'', ticker:'', country:'美国/英国',
+   one:'Amazon 面向超短时效最后一公里打造的低空无人配送网络，核心机型为最新 MK30',
+   route:'具备更强抗风噪与自动避障能力，新站点落地首日即可执行超视距飞行，计划 2026 年底覆盖美国 500 个区域。',
+   metric:'与 Amazon Now 形成空地协同，重新定义即时电商的配送速度上限。'},
+
+  // 4. Advertising & Prime Media (4)
+  {id:'ADS_AGENT', name:'Amazon Ads & Ads Agent AI', abbr:'ADS', hq:'全球高毛利广告业务',
+   capabilityLabels:['Q3 营收 $19.64B (+11%)','Q4 指引高双位数增长','全漏斗 AI 自动投放代理'],
+   products:['站内搜索/展示/流媒体 TV 广告','Amazon Ads Agent 智能策划执行','万亿级购物+浏览+流媒体信号'],
+   groupId:'advertising', topics:['ads_agent'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'依托真实交易闭环构建的全球第三大数字广告帝国，Q3 创收 $19.64B，年化规模逼近 $80B+',
+   route:'Q3 推出基于万亿级购物与流媒体信号的 Amazon Ads Agent，全面打通搜索、展示、视频与流媒体电视全漏斗自动优化。',
+   metric:'极高的纯软件利润率成为支撑 Amazon 零售板块利润率突破历史新高的核心功臣。'},
+  {id:'PRIME_VIDEO', name:'Prime Video & Amazon MGM', abbr:'PRME', hq:'加州卡尔弗城 / 全球',
+   capabilityLabels:['Reacher S4 6,600 万观众','MGM 2026 票房破 $1.2B','NBA/NFL + 广告变现'],
+   products:['《侠探杰克》等爆款原创剧集','《挽救计划》院线+流媒体联动','Prime Video 贴片与互动广告'],
+   groupId:'advertising', topics:['prime_media'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'集顶级体育版权、院线电影与原创爆款剧集于一体的全球内容引擎，兼具拉新与高溢价广告价值',
+   route:'2026 年 Amazon MGM Studios 全球票房突破 $12 亿美元，《侠探杰克》第四季首月吸引 6,600 万观众。',
+   metric:'源源不断的优质内容流为 Amazon Ads 提供了极具吸引力的 CTV 联网电视广告库存。'},
+  {id:'PRIME_MEM', name:'Prime 会员生态与 1 亿+ 黏性底座', abbr:'MEMB', hq:'全球 2 亿+ 付费会员',
+   capabilityLabels:['当日达/次日达包邮权益','绑定购物+视频+生鲜+音乐','高客单价高复购消费群'],
+   products:['Prime Day（2026 移师 Q2 举办）','Prime 会员专享折扣与极速履约','全生态交叉补贴护城河'],
+   groupId:'advertising', topics:['prime_media','retail_3p'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'Amazon 商业飞轮最核心的锁客制度：一次订阅打通购物包邮、流媒体娱乐与生鲜配送',
+   route:'持续升级的履约速度（如 Amazon Now 10x 增长）与爆款内容不断抬高会员续费率，形成难以撼动的用户资产。',
+   metric:'Prime 会员的高频消费行为直接喂养了 Rufus AI 与 Ads Agent 的精准推荐模型。'},
+  {id:'DEVICES_AI', name:'Alexa+ & 智能硬件设备矩阵', abbr:'DEVC', hq:'西雅图 / Lab126',
+   capabilityLabels:['2026 发布 34 款新硬件','Echo / Fire TV / Kindle / Ring','家庭物理入口与广告触点'],
+   products:['新一代大语言模型驱动 Alexa','Fire TV 联网电视广告终端','Ring 安防与 Blink 智能家居'],
+   groupId:'advertising', topics:['prime_media'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'深入全球数亿家庭客厅与卧室的物理硬件触点网络，2026 年集中发布 34 款新品',
+   route:'通过 Fire TV、Echo 与 Kindle 将 Amazon 服务与 Prime Video 广告无缝嵌入家庭日常生活流。',
+   metric:'硬件作为生态入口，持续放大购物、流媒体与本地生活服务的使用频次。'},
+
+  // 5. AWS, Custom Silicon & AI (6)
+  {id:'AWS_CLOUD', name:'AWS 亚马逊云科技', abbr:'AWS', hq:'全球 30+ 地理区域',
+   capabilityLabels:['Q3 营收 $46.0B (+39.3%)','年化运行率达 $184B','营业利润 $17.8B (38.7%)'],
+   products:['EC2 / S3 全球云基础设施底座','企业传统架构上云 + AI 爆发','CEO 预计 2027–28 增速 >40%'],
+   groupId:'aws_ai', topics:['aws_growth'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'Amazon 最核心的利润奶牛与全球云计算霸主，Q3 2026 增速骤然加速至近五年最快的 39.3%',
+   route:'年化营收突破 $1,840 亿美元且营业利润率高达 38.7%（单季盈利 $17.8B），同时受益于传统企业上云复苏与生成式 AI 算力海啸。',
+   metric:'单季贡献公司合并营业利润的 63%，是支撑整个集团 $220B 资本开支的终极底座。'},
+  {id:'TRAINIUM3', name:'Trainium2 / Trainium3 / Trn4 芯片', abbr:'TRN3', hq:'Annapurna Labs',
+   capabilityLabels:['Trn3: 3nm / 144GB HBM3e','UltraServer 达 0.36 ExaFLOPS','推理成本比 H100 低 50%'],
+   products:['Trn2 (>100万片运行 Claude)','Trn3 2026 年底合计达 ~1GW','Trn4 (6x 性能 / NVLink Fusion)'],
+   groupId:'aws_ai', topics:['trainium_anthropic'], listed:false, exchange:'', ticker:'', country:'美国/以色列',
+   one:'AWS 自研 AI 训练与推理芯片家族，打破英伟达算力垄断与高昂成本的关键武器',
+   route:'3nm 工艺 Trainium3 单芯 FP8 算力达 2.52 PFLOPS，144 芯片 UltraServer 算力达 362 PFLOPS，能耗较上代降 40%。',
+   metric:'2026 年底 Trn2 与 Trn3 合并部署规模达 ~1GW，Trainium4 更将兼容 NVIDIA NVLink Fusion 实现异构集群。'},
+  {id:'ANTHROPIC', name:'Anthropic (Claude) 深度绑定', abbr:'ANT', hq:'美国旧金山',
+   capabilityLabels:['2026.04 追加最高 $25B 投资','10 年 $100B+ AWS 算力协议','锁定 5GW 超大规模计算'],
+   products:['Claude 大模型全平台直连 AWS','年化营收破 $30B (同比 3 倍)','使用超 100 万片 Trainium2'],
+   groupId:'aws_ai', topics:['trainium_anthropic'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'Amazon 在基础大模型赛道最核心的战略盟友，2026 年 4 月达成震撼业界的 5GW 算力与百亿级合作',
+   route:'Amazon 追加最高 $25B 投资（估值 $380B），Anthropic 承诺 10 年内在 AWS 消费超 $1,000 亿美元并包下最多 5GW（约合 400 万户用电量）算力。',
+   metric:'AWS 客户无需另签合同即可原生调用全套 Claude 平台，成为驱动 AWS 重回 40% 高增长的核心引擎。'},
+  {id:'BEDROCK', name:'Amazon Bedrock 企业 AI 平台', abbr:'BDRK', hq:'AWS 全托管模型平台',
+   capabilityLabels:['500 强支出暴增近 7 倍','Token 调用量飙升近 17 倍','AWS 最快破十亿级服务'],
+   products:['汇聚 Claude / OpenAI / Grok / Kimi','企业级隐私合规与批处理半价','Agentic AI 工作流与 Kiro 编程'],
+   groupId:'aws_ai', topics:['trainium_anthropic','aws_growth'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'AWS 历史上增长最快的数十亿美元级新服务，成为企业级生成式 AI 的事实标准网关',
+   route:'不仅深度整合 Anthropic Claude，还引入 OpenAI、Kimi、GLM 与 xAI Grok 等多模型，让企业在同一安全框架下调用全球顶尖模型。',
+   metric:'Q3 2026 Fortune 500 企业支出同比暴增近 7 倍，总 Token 吞吐量更是飙升近 17 倍。'},
+  {id:'NVIDIA_AWS', name:'NVIDIA 英伟达 GPU 集群合作', abbr:'NVDA', hq:'美国加州圣克拉拉',
+   capabilityLabels:['NASDAQ: NVDA','AWS 核心外部 GPU 算力','Trn4 支持 NVLink Fusion'],
+   products:['H200 / B200 大规模 EC2 实例','CUDA 生态企业级训练底座','未来 Trn4 异构互联协同'],
+   groupId:'aws_ai', topics:['aws_growth'], listed:true, exchange:'NASDAQ', ticker:'NVDA', country:'美国',
+   one:'尽管 AWS 大力自研 Trainium，NVIDIA 依然是满足全球通用 CUDA AI 工作负载不可或缺的合作伙伴',
+   route:'Amazon 采取“自研芯片降本 + 采购英伟达保通用生态”的双轨策略，并让下一代 Trainium4 原生支持 NVLink Fusion。',
+   metric:'确保无论客户偏好 CUDA 还是性价比自研芯片，算力需求都留在 AWS 生态之内。'},
+  {id:'OPENAI_AWS', name:'OpenAI & 多模型生态协同', abbr:'OAI', hq:'美国旧金山',
+   capabilityLabels:['模型接入 Amazon Bedrock','Codex 集成 Continuum','AWS 中立基础设施赢家策略'],
+   products:['Bedrock 托管 OpenAI 系列模型','跨模型企业算力与 API 路由','通吃两大 AI 阵营算力支出'],
+   groupId:'aws_ai', topics:['trainium_anthropic'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'印证 Amazon “不赌单一模型赢家，只做所有赢家的云基础设施房东”的顶级生态策略',
+   route:'在重注 Anthropic 的同时，AWS 同样在 Bedrock 中引入 OpenAI 模型并将 Continuum 接入 OpenAI Codex。',
+   metric:'无论 AI 应用层格局如何演变，底层的算力消耗与企业数据留存都稳稳沉淀在 AWS。'},
+
+  // 6. Frontier: Amazon Leo & Zoox (3)
+  {id:'AMZN_LEO', name:'Amazon Leo 低轨卫星互联网', abbr:'LEO', hq:'华盛顿州雷德蒙德',
+   capabilityLabels:['原 Project Kuiper (2025.11更名)','已发射 396 颗量产卫星','签约 AT&T / JetBlue / L3Harris'],
+   products:['3,236 颗卫星低轨宽带星座','吉比特商用相控阵用户终端','2026.09 增购 Ariane 6 至 24 发'],
+   groupId:'frontier', topics:['amazon_leo'], listed:false, exchange:'', ticker:'', country:'美国/全球',
+   one:'Amazon 对标 Starlink 的天基宽带网络，2025 年 11 月正式定名 Amazon Leo 并加速向商用冲刺',
+   route:'截至 2026 年 7 月已有 396 颗量产卫星入轨，与 AT&T 达成美国首家大型电信企业/政府分销协议，并锁定澳洲 NBN 与捷蓝航空等大单。',
+   metric:'一旦完成 578 星初始部署开启商用，将与 AWS 偏远地区云接入及全球物流通信形成强大协同。'},
+  {id:'ZOOX', name:'Zoox 无方向盘 Robotaxi', abbr:'ZOOX', hq:'加州福斯特城 / 拉斯维加斯',
+   capabilityLabels:['2026.08 获 NHTSA 商业豁免','拉斯维加斯已开启付费载客','9 月解除 100 辆车队上限'],
+   products:['双向对称无方向盘 4 座无人车','年产 2,500 辆豁免配额推进中','测试旧金山 / 奥斯汀 / 迈阿密'],
+   groupId:'frontier', topics:['zoox_robotaxi'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2026 年抢先获得美国政府无方向盘/无踏板商业豁免并在拉斯维加斯正式收费运营的 Amazon 自动驾驶王牌',
+   route:'2026 年 8 月拿下 NHTSA 里程碑式豁免并启动收费运营，9 月内华达州取消 100 辆限制后加速在赌城及旧金山湾区放量。',
+   metric:'长远看不仅切入万亿 Robotaxi 出行市场，其无人车技术更具备赋能 Amazon 末梢物流的巨大想象力。'},
+  {id:'SPACEX_LAUNCH', name:'Ariane 6 / Vulcan / SpaceX 发射联盟', abbr:'LAUN', hq:'跨国航天发射采购',
+   capabilityLabels:['Ariane 6 增至 24 次发射','Vulcan / New Glenn / Falcon 9','保障 Leo 星座按期组网'],
+   products:['史上最大规模商业发射采购协议','多火箭冗余确保卫星入轨节奏','支撑 3,236 颗 Leo 卫星部署'],
+   groupId:'frontier', topics:['amazon_leo'], listed:false, exchange:'', ticker:'', country:'欧美',
+   one:'支撑 Amazon Leo 低轨星座快速组网的多元化重型火箭发射联盟',
+   route:'2026 年 9 月向 Arianespace 追加 6 次 Ariane 6 任务（总计 24 发），同时配合 Vulcan、New Glenn 等多款火箭并行发射。',
+   metric:'确保 Amazon Leo 在未来两年内快速跨越 578 星商用临界点。'},
+
+  // 7. Finance & CapEx (3)
+  {id:'Q3_2026_AMZN', name:'Q3 2026 $201.9B 创纪录业绩', abbr:'Q326', hq:'SEC 8-K / 10-Q',
+   capabilityLabels:['营收 $201.9B (+12% YoY)','营业利润 $28.1B (+61%)','13.9% 营业利润率创历史新高'],
+   products:['AWS $46.0B (+39.3%) 领跑','北美 $112.9B / 国际 $43.1B','Q4 指引 $240B–$247B'],
+   groupId:'finance', topics:['q3_record_oi'], listed:true, exchange:'NASDAQ', ticker:'AMZN', country:'美国',
+   one:'2026 年 10 月 29 日发布的亮眼季报：创下公司成立以来最高的 13.9% 合并营业利润率',
+   route:'AWS 增速飙至 39.3% 且利润率达 38.7%，叠加北美零售利润率跃升至 7.7%，推动营业利润暴增 61% 至 $28.1B。',
+   metric:'单季净利润 $20.7B（EPS $1.89），Q4 旺季营业利润指引进一步上看 $28.5B–$33.5B。'},
+  {id:'CAPEX_220B', name:'$220B AI 资本开支与 -$42.4B FCF', abbr:'CAPX', hq:'AI 基础设施投资周期',
+   capabilityLabels:['2026 全年 CapEx 约 $220B','Q3 单季 PPE 支出 $77.3B','TTM 净投资 $210.7B (+82%)'],
+   products:['重金新建 5GW+ AI 数据中心','自研 Trainium3/4 芯片大规模部署','短期压低 TTM FCF 至 -$42.4B'],
+   groupId:'finance', topics:['capex_220b'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'引发华尔街激烈博弈的史诗级资本开支计划：全年现金 CapEx 高达约 $2,200 亿美元',
+   route:'虽然导致 TTM 自由现金流从去年同期的 +$14.8B 转为 -$42.4B 且长债增至 $173.1B，但全部对应已签下千亿级长单的 AWS AI 需求。',
+   metric:'2027 年资本开支预计仍将“显著高于 2026 年”，是检验长期 ROIC 的核心观察窗口。'},
+  {id:'OCF_168B', name:'$168.3B 经营现金流造血引擎', abbr:'OCF', hq:'资产负债表',
+   capabilityLabels:['TTM OCF $168.3B (+29%)','期末现金 $70.46B','电商+广告+云三重现金牛'],
+   products:['高周转零售负营运资金红利','38.7% 利润率 AWS 现金奶牛','高毛利 $19.64B 广告变现'],
+   groupId:'finance', topics:['capex_220b','q3_record_oi'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'支撑 Amazon 敢于投入 $220B 资本开支而无需动摇根基的超级现金流发动机',
+   route:'截至 2026 年 9 月底的过去 12 个月经营活动现金流高达 $1,683 亿美元（同比大增 29%），账面现金及等价物稳居 $70.46B。',
+   metric:'强大的内生现金创造力使 Amazon 成为全球少数能靠自身运营支撑千亿级 AI 基建的巨头。'}
+];
+
+const RELATION_COLORS = {
+  '战略治理': '#FF9900',
+  '零售飞轮': '#38BDF8',
+  '物流履约': '#F59E0B',
+  '广告内容': '#EC4899',
+  '云与算力': '#A855F7',
+  '前沿探索': '#10B981',
+  '财务现金': '#22C55E'
+};
+
+const RELATIONS = [
+  {id:'r01', source:'JASSY',        target:'AMZN',         type:'战略治理', label:'统筹零售提效与 $220B AI 战略', detail:'推升合并营业利润率至 13.9% 新高并加码 AWS。'},
+  {id:'r02', source:'OLSAVSKY',     target:'OCF_168B',     type:'财务现金', label:'操盘 $168.3B 经营现金流与长债', detail:'支撑全球最大规模 AI 基础设施资本开支周期。'},
+  {id:'r03', source:'GARMAN',       target:'AWS_CLOUD',    type:'战略治理', label:'双轮统筹 AWS 39.3% 增速与零售', detail:'Garman 执掌 AWS，Herrington 推高北美零售利润。'},
+  {id:'r04', source:'AMZN',         target:'ONLINE_1P',    type:'零售飞轮', label:'全球 20+ 站点与 $156B 零售底座', detail:'北美 $112.9B + 国际 $43.1B 构成庞大流量入口。'},
+  {id:'r05', source:'ONLINE_1P',    target:'SELLER_3P',    type:'零售飞轮', label:'3P 第三方卖家贡献 61% 销量', detail:'Q3 卖家服务营收 $46.49B (+9% YoY)，丰富长尾 SKU。'},
+  {id:'r06', source:'ONLINE_1P',    target:'GROCERY_NOW',  type:'零售飞轮', label:'生鲜日百占半壁江山 / Now 10x', detail:'高频刚需消费增速达大盘 3 倍，强力拉升复购。'},
+  {id:'r07', source:'RUFUS_AI',     target:'ONLINE_1P',    type:'零售飞轮', label:'生成式 AI 导购提升购物转化率', detail:'Rufus 与 Seller Assistant 贯穿 C 端与 B 端。'},
+  {id:'r08', source:'SELLER_3P',    target:'SEQUOIA',      type:'物流履约', label:'FBA 依托自动化立体仓储履约', detail:'Sequoia 单仓容纳 3,000 万+ 件大幅压缩履约耗时。'},
+  {id:'r09', source:'SEQUOIA',      target:'VULCAN_BOT',   type:'物流履约', label:'立体货箱直连力觉机械臂拣选', detail:'Vulcan 与 Sparrow 攻克极窄货格与异形件抓取。'},
+  {id:'r10', source:'VULCAN_BOT',   target:'PROTEUS',      type:'物流履约', label:'分拣打包后交由 Proteus 自主转运', detail:'Proteus 2026 已覆盖 25 美仓，2027 推自然语言版。'},
+  {id:'r11', source:'PROTEUS',      target:'RIVIAN_EDV',   type:'物流履约', label:'出货码头衔接 5 万+ 电动配送车', detail:'Rivian EDV 搭载 VAPR 寻包裹与智能眼镜提速派送。'},
+  {id:'r12', source:'GROCERY_NOW',  target:'PRIME_AIR',    type:'物流履约', label:'MK30 无人机赋能小时级超快送达', detail:'2026 年底覆蓋美国 500 区域，5 磅包裹 1 小时达。'},
+  {id:'r13', source:'ONLINE_1P',    target:'ADS_AGENT',    type:'广告内容', label:'万亿购物信号变现 $19.64B 广告', detail:'推出全漏斗 Ads Agent，Q4 广告指引高双位数增长。'},
+  {id:'r14', source:'PRIME_MEM',    target:'PRIME_VIDEO',  type:'广告内容', label:'Prime 会员锁定流媒体与高复购', detail:'《Reacher》6,600 万观众 + MGM $1.2B 票房。'},
+  {id:'r15', source:'PRIME_VIDEO',  target:'ADS_AGENT',    type:'广告内容', label:'提供高溢价 CTV 联网电视广告位', detail:'搜索+展示+流媒体四合一自动投放闭环。'},
+  {id:'r16', source:'DEVICES_AI',   target:'PRIME_MEM',    type:'广告内容', label:'34 款新硬件构建家庭物理入口', detail:'Fire TV / Echo / Ring 持续放大生态触达频次。'},
+  {id:'r17', source:'AMZN',         target:'AWS_CLOUD',    type:'云与算力', label:'$46.0B 单季营收贡献 63% 营业利润', detail:'年化 $184B、营业利润率高达 38.7% 的超级引擎。'},
+  {id:'r18', source:'TRAINIUM3',    target:'AWS_CLOUD',    type:'云与算力', label:'自研 3nm 芯片降本 50% 支撑算力', detail:'2026 年底 Trn2+Trn3 部署规模达约 1GW。'},
+  {id:'r19', source:'ANTHROPIC',    target:'TRAINIUM3',    type:'云与算力', label:'百亿长单锁定 5GW AWS 自研算力', detail:'Amazon 追加最高 $25B 投资换取 $100B+ 10 年消费。'},
+  {id:'r20', source:'ANTHROPIC',    target:'BEDROCK',      type:'云与算力', label:'Claude 全平台直连驱动 Bedrock 7x', detail:'企业支出增近 7 倍、Token 吞吐暴增近 17 倍。'},
+  {id:'r21', source:'OPENAI_AWS',   target:'BEDROCK',      type:'云与算力', label:'多模型中立平台通吃 AI 工作负载', detail:'汇聚 Claude、OpenAI、Grok、Kimi 等顶尖模型。'},
+  {id:'r22', source:'NVIDIA_AWS',   target:'AWS_CLOUD',    type:'云与算力', label:'H200/B200 保障通用 CUDA 云需求', detail:'未来 Trainium4 还将支持 NVLink Fusion 异构互联。'},
+  {id:'r23', source:'AWS_CLOUD',    target:'AMZN_LEO',     type:'前沿探索', label:'天基宽带接入 AT&T 与偏远云服务', detail:'截至 2026.07 已发射 396 颗卫星，年内开启初始商用。'},
+  {id:'r24', source:'SPACEX_LAUNCH',target:'AMZN_LEO',     type:'前沿探索', label:'Ariane 6 (24发) 等重型火箭组网', detail:'多发射商并行推进 3,236 颗星座部署。'},
+  {id:'r25', source:'AMZN',         target:'ZOOX',         type:'前沿探索', label:'拉斯维加斯开启无方向盘付费载客', detail:'2026.08 获 NHTSA 商业豁免并取消 100 辆上限。'},
+  {id:'r26', source:'AWS_CLOUD',    target:'Q3_2026_AMZN', type:'财务现金', label:'贡献 $17.8B 营业利润创历史新高', detail:'推动集团合并营业利润率达到创纪录的 13.9%。'},
+  {id:'r27', source:'ONLINE_1P',    target:'Q3_2026_AMZN', type:'财务现金', label:'北美+国际零售营业利润达 $10.3B', detail:'自动化仓储与高毛利广告驱动零售盈利大爆发。'},
+  {id:'r28', source:'ADS_AGENT',    target:'Q3_2026_AMZN', type:'财务现金', label:'$19.64B 高毛利广告显著增厚利润', detail:'Q4 旺季指引营业利润 $28.5B–$33.5B。'},
+  {id:'r29', source:'Q3_2026_AMZN', target:'OCF_168B',     type:'财务现金', label:'转化 $168.3B TTM 经营现金流 (+29%)', detail:'账面持有 $70.46B 现金及等价物。'},
+  {id:'r30', source:'OCF_168B',     target:'CAPEX_220B',   type:'财务现金', label:'全力倾注 $220B AI/AWS 资本开支', detail:'短期压低 TTM FCF 至 -$42.4B，锁定长期算力霸权。'}
+];
+
+const PRIORITY = [
+  'AMZN','ONLINE_1P','SELLER_3P','SEQUOIA','ADS_AGENT','AWS_CLOUD','Q3_2026_AMZN',
+  'JASSY','OLSAVSKY','GARMAN',
+  'GROCERY_NOW','RUFUS_AI',
+  'VULCAN_BOT','PROTEUS','RIVIAN_EDV','PRIME_AIR',
+  'PRIME_VIDEO','PRIME_MEM','DEVICES_AI',
+  'TRAINIUM3','ANTHROPIC','BEDROCK','NVIDIA_AWS','OPENAI_AWS',
+  'AMZN_LEO','ZOOX','SPACEX_LAUNCH','CAPEX_220B','OCF_168B'
+];
+
+const ENTITY_META = {
+  AMZN: {
+    tag:'NASDAQ: AMZN · ~$2.71T',
+    stats:[
+      {label:'2026.12 市值', value:'~$2.71T', sub:'股价 $252–$253'},
+      {label:'Q3 26 营收', value:'$201.9B', sub:'同比 +12% (+13% ex-FX)'},
+      {label:'营业利润率', value:'13.9%', sub:'$28.1B 创历史新高'},
+      {label:'2026 CapEx', value:'~$220B', sub:'重注 AI 与 AWS 基建'}
+    ]
+  },
+  JASSY: {
+    tag:'CEO · Andy Jassy',
+    stats:[
+      {label:'集团利润率', value:'13.9%', sub:'公司史上最高纪录'},
+      {label:'AWS 展望', value:'40%+', sub:'预计 2027–28 持续高增'},
+      {label:'AI 资本开支', value:'~$220B', sub:'全力抢占算力基础设施'}
+    ]
+  },
+  OLSAVSKY: {
+    tag:'CFO · Brian Olsavsky',
+    stats:[
+      {label:'TTM OCF', value:'$168.3B', sub:'同比大增 +29%'},
+      {label:'TTM FCF', value:'-$42.4B', sub:'受 $210.7B 净 CapEx 影响'},
+      {label:'期末现金', value:'$70.46B', sub:'Q4 OI 指引 $28.5–33.5B'}
+    ]
+  },
+  GARMAN: {
+    tag:'AWS CEO & 全球零售 CEO',
+    stats:[
+      {label:'AWS 增速', value:'+39.3%', sub:'Garman 领军近 5 年最快'},
+      {label:'北美营业利润', value:'$8.7B', sub:'利润率 7.7% (上年 4.5%)'},
+      {label:'国际营业利润', value:'$1.6B', sub:'同比 +33% 稳步扩张'}
+    ]
+  },
+  ONLINE_1P: {
+    tag:'Amazon Retail · 全球电商底座',
+    stats:[
+      {label:'在线商店', value:'$68.47B', sub:'Q3 同比 +2% (含节移)'},
+      {label:'北美/国际', value:'$113/$43B', sub:'剔除 Prime Day 高 +400bps'},
+      {label:'付费件数', value:'+12%', sub:'全球销量保持双位数增长'}
+    ]
+  },
+  SELLER_3P: {
+    tag:'3P Marketplace & FBA 服务',
+    stats:[
+      {label:'3P 服务营收', value:'$46.49B', sub:'Q3 同比 +9%'},
+      {label:'销量占比', value:'61%', sub:'平台过半件数来自第三方'},
+      {label:'AI 工具', value:'Assistant', sub:'集成 Quick 与 Claude'}
+    ]
+  },
+  GROCERY_NOW: {
+    tag:'Amazon Now & 生鲜日百',
+    stats:[
+      {label:'Now 增速', value:'10x YoY', sub:'超快配送订单暴增十倍'},
+      {label:'品类增速', value:'3x 大盘', sub:'生鲜日百增长领跑全站'},
+      {label:'件数占比', value:'~50%', sub:'占 Q3 总售出件数近一半'}
+    ]
+  },
+  RUFUS_AI: {
+    tag:'Rufus & Amazon Quick AI',
+    stats:[
+      {label:'C 端导购', value:'Rufus', sub:'全站生成式购物助手'},
+      {label:'B 端办公', value:'Quick', sub:'接入 Word/Excel/Outlook'},
+      {label:'编程协同', value:'Continuum', sub:'打通 Claude Code/Codex'}
+    ]
+  },
+  SEQUOIA: {
+    tag:'Sequoia AS/RS 仓储系统',
+    stats:[
+      {label:'单仓容量', value:'3,000万+', sub:'Shreveport 标杆自动化仓'},
+      {label:'存储形态', value:'货箱级', sub:'高密度立体存储与直达'},
+      {label:'协同臂', value:'Robin/Card', sub:'自动转运与装车一体化'}
+    ]
+  },
+  VULCAN_BOT: {
+    tag:'Vulcan 力觉机器人 & Sparrow',
+    stats:[
+      {label:'核心突破', value:'触觉感知', sub:'力反馈适配拥挤货格'},
+      {label:'部署基地', value:'美/德', sub:'Spokane 与汉堡先行落地'},
+      {label:'人机减负', value:'高低层', sub:'接管弯腰与登高重作业'}
+    ]
+  },
+  PROTEUS: {
+    tag:'Proteus 自主移动机器人',
+    stats:[
+      {label:'当前部署', value:'25+ 美仓', sub:'2026.06 已大规模投用'},
+      {label:'下一代版', value:'2027 欧洲', sub:'支持自然语言直接派单'},
+      {label:'安全特性', value:'无围栏', sub:'与员工同场安全协作'}
+    ]
+  },
+  RIVIAN_EDV: {
+    tag:'NASDAQ: RIVN · 电动配送车队',
+    stats:[
+      {label:'全球电车队', value:'50,000+', sub:'Rivian EDV 与奔驰组成'},
+      {label:'车载 AI', value:'VAPR', sub:'聚光灯秒级照亮目标包裹'},
+      {label:'穿戴终端', value:'智能眼镜', sub:'免手机扫码与路径导航'}
+    ]
+  },
+  PRIME_AIR: {
+    tag:'Prime Air MK30 无人机配送',
+    stats:[
+      {label:'履约时效', value:'<1 小时', sub:'5 磅包裹 / 7.5 英里航程'},
+      {label:'覆盖目标', value:'500 区域', sub:'2026 年底美国扩张计划'},
+      {label:'飞行能力', value:'超视距', sub:'机载智能避障落地即飞'}
+    ]
+  },
+  ADS_AGENT: {
+    tag:'Amazon Advertising · 高毛利引擎',
+    stats:[
+      {label:'Q3 广告营收', value:'$19.64B', sub:'同比 +11% (+12% ex-FX)'},
+      {label:'Q4 增速指引', value:'高双位数', sub:'旺季营销全面回暖'},
+      {label:'AI 升级', value:'Ads Agent', sub:'全漏斗自动规划投放'}
+    ]
+  },
+  PRIME_VIDEO: {
+    tag:'Prime Video & Amazon MGM',
+    stats:[
+      {label:'Reacher S4', value:'6,600万', sub:'上线 28 天全球观众数'},
+      {label:'2026 票房', value:'$1.2B+', sub:'《挽救计划》等热映'},
+      {label:'商业价值', value:'CTV 广告', sub:'强力拉动流媒体广告库存'}
+    ]
+  },
+  PRIME_MEM: {
+    tag:'Amazon Prime 会员体系',
+    stats:[
+      {label:'权益矩阵', value:'购物+视频', sub:'包邮 + 生鲜 + 流媒体'},
+      {label:'Prime Day', value:'Q2 举办', sub:'2026 年大促节奏前移'},
+      {label:'生态黏性', value:'极高复购', sub:'支撑站内消费与广告转化'}
+    ]
+  },
+  DEVICES_AI: {
+    tag:'Alexa+ & 智能硬件矩阵',
+    stats:[
+      {label:'2026 新品', value:'34 款', sub:'Echo / Fire TV / Kindle'},
+      {label:'家庭入口', value:'数亿台', sub:'打通客厅与语音购物'},
+      {label:'广告触点', value:'Fire TV', sub:'重要联网电视变现终端'}
+    ]
+  },
+  AWS_CLOUD: {
+    tag:'AWS · $184B 年化营收云霸主',
+    stats:[
+      {label:'Q3 26 营收', value:'$46.0B', sub:'同比 +39.3% (5 年最快)'},
+      {label:'营业利润', value:'$17.8B', sub:'利润率高达 38.7%'},
+      {label:'未来增速', value:'40%+', sub:'2027–28 预期维持高增'}
+    ]
+  },
+  TRAINIUM3: {
+    tag:'AWS Trainium2 / 3 / 4 自研芯片',
+    stats:[
+      {label:'Trn3 规格', value:'3nm / 144G', sub:'2.52 PFLOPS FP8 算力'},
+      {label:'推理成本', value:'-50%', sub:'较 NVIDIA H100 减半'},
+      {label:'部署规模', value:'~1 GW', sub:'2026 年底 Trn2+Trn3 合计'}
+    ]
+  },
+  ANTHROPIC: {
+    tag:'Anthropic · $25B 投资与 5GW 算力',
+    stats:[
+      {label:'追加投资', value:'最高 $25B', sub:'2026.04 ($380B 估值)'},
+      {label:'AWS 承诺', value:'$100B+', sub:'10 年期超大规模云支出'},
+      {label:'算力锁仓', value:'5 GW', sub:'年化营收已破 $30B'}
+    ]
+  },
+  BEDROCK: {
+    tag:'Amazon Bedrock 全托管 AI 平台',
+    stats:[
+      {label:'500 强支出', value:'~7x YoY', sub:'企业级 AI 采购井喷'},
+      {label:'Token 总量', value:'~17x YoY', sub:'调用量呈指数级爆发'},
+      {label:'模型矩阵', value:'全覆盖', sub:'Claude/OpenAI/Grok/Kimi'}
+    ]
+  },
+  NVIDIA_AWS: {
+    tag:'NASDAQ: NVDA · 通用 GPU 伙伴',
+    stats:[
+      {label:'EC2 实例', value:'H200/B200', sub:'满足广泛 CUDA 训练需求'},
+      {label:'异构互联', value:'NVLink', sub:'下一代 Trn4 原生支持'},
+      {label:'战略定位', value:'双轨并行', sub:'自研降本 + 通用保生态'}
+    ]
+  },
+  OPENAI_AWS: {
+    tag:'OpenAI · Bedrock 多模型生态',
+    stats:[
+      {label:'平台接入', value:'Bedrock', sub:'OpenAI 模型入驻 AWS'},
+      {label:'工作流', value:'Codex', sub:'与 Continuum 深度打通'},
+      {label:'AWS 逻辑', value:'全包基础设施', sub:'无论谁赢都用 AWS 算力'}
+    ]
+  },
+  AMZN_LEO: {
+    tag:'Amazon Leo (原 Project Kuiper)',
+    stats:[
+      {label:'在轨卫星', value:'396 颗', sub:'截至 2026.07 量产发射'},
+      {label:'规划总量', value:'3,236 颗', sub:'FCC 批复低轨宽带星座'},
+      {label:'电信盟友', value:'AT&T', sub:'美国企业与政企首个大单'}
+    ]
+  },
+  ZOOX: {
+    tag:'Zoox · 无方向盘 Robotaxi',
+    stats:[
+      {label:'联邦豁免', value:'2026.08', sub:'NHTSA 首个商业化批文'},
+      {label:'商业运营', value:'拉斯维加斯', sub:'已收费载客并解除百辆限制'},
+      {label:'扩城测试', value:'旧金山等', sub:'奥斯汀与迈阿密同步推进'}
+    ]
+  },
+  SPACEX_LAUNCH: {
+    tag:'Amazon Leo 重型发射联盟',
+    stats:[
+      {label:'Ariane 6', value:'24 次', sub:'2026.09 追加 6 次任务'},
+      {label:'多箭齐发', value:'Vulcan/F9', sub:'多元火箭保障星座节奏'},
+      {label:'商用门槛', value:'578 颗', sub:'跨越门槛即开启规模服务'}
+    ]
+  },
+  Q3_2026_AMZN: {
+    tag:'Q3 2026 Financial Results',
+    stats:[
+      {label:'总净营收', value:'$201.9B', sub:'同比 +12% / Q4 指引 $243.5B'},
+      {label:'营业利润', value:'$28.1B', sub:'13.9% 创历史最高纪录'},
+      {label:'净利润', value:'$20.7B', sub:'稀释每股收益 $1.89'}
+    ]
+  },
+  CAPEX_220B: {
+    tag:'2026 $220B AI Infrastructure CapEx',
+    stats:[
+      {label:'2026 CapEx', value:'~$220B', sub:'Q3 单季 PPE 达 $77.3B'},
+      {label:'TTM 净投资', value:'$210.7B', sub:'同比暴增 +82%'},
+      {label:'TTM FCF', value:'-$42.4B', sub:'2027 预计进一步加码'}
+    ]
+  },
+  OCF_168B: {
+    tag:'$168.3B Operating Cash Flow',
+    stats:[
+      {label:'TTM OCF', value:'$168.3B', sub:'同比大增 +29%'},
+      {label:'现金储备', value:'$70.46B', sub:'现金及受限现金总额'},
+      {label:'长期债务', value:'$173.1B', sub:'辅助支撑千亿级 AI 建设'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class AmazonPlatformScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧 Amazon 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧 Amazon 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildAmazonPlatform();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildAmazonPlatform() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Illuminated Logistics & Cloud Turntable Pad
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x0c1018, {roughness: 0.80, metalness: 0.22});
+    this.gridMat = this.mat(0x1f2634, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.16, 5.4, 0, -0.08, 0, this.plinthMat);
+    for (let x = -2.4; x <= 2.41; x += 0.6) {
+      this.addBox(baseGroup, 0.012, 0.006, 4.6, x, 0.005, 0, this.gridMat);
+    }
+    for (let z = -2.0; z <= 2.01; z += 0.5) {
+      this.addBox(baseGroup, 5.6, 0.006, 0.012, 0, 0.005, z, this.gridMat);
+    }
+    const padRingOuter = new THREE.Mesh(
+      new THREE.TorusGeometry(2.22, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xff9900, transparent: true, opacity: 0.60})
+    );
+    padRingOuter.rotation.x = Math.PI / 2;
+    padRingOuter.position.y = 0.02;
+    baseGroup.add(padRingOuter);
+
+    const padRingInner = new THREE.Mesh(
+      new THREE.TorusGeometry(1.62, 0.014, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.42})
+    );
+    padRingInner.rotation.x = Math.PI / 2;
+    padRingInner.position.y = 0.018;
+    baseGroup.add(padRingInner);
+
+    // Palette
+    const steelMat   = this.mat(0x1e293b, {roughness: 0.42, metalness: 0.65});
+    const wallMat    = this.mat(0x273244, {roughness: 0.48, metalness: 0.38});
+    const smileMat   = this.mat(0xff9900, {emissive: 0xea580c, emissiveIntensity: 0.55, roughness: 0.25});
+    const primeBlue  = this.mat(0x0284c7, {emissive: 0x0ea5e9, emissiveIntensity: 0.40, roughness: 0.28});
+    const kraftMat   = this.mat(0xc29b6c, {roughness: 0.72, metalness: 0.06});
+    const awsGlow    = this.mat(0xa855f7, {emissive: 0x9333ea, emissiveIntensity: 0.65, roughness: 0.2});
+    const vanMat     = this.mat(0x1e3a5f, {roughness: 0.34, metalness: 0.52});
+    const tireMat    = this.mat(0x111318, {roughness: 0.85, metalness: 0.1});
+
+    // 2. Automated Conveyor Belts + Kiva/Proteus AGV Robots + Prime Parcels + Rivian EDV (dy: -0.25)
+    const logisticsGroup = new THREE.Group();
+    root.add(logisticsGroup);
+
+    // Main Outbound Conveyor Track running from FBA Hub to Loading Dock
+    this.addBox(logisticsGroup, 0.52, 0.12, 1.95, -0.45, 0.16, 1.05, steelMat);
+    this.addBox(logisticsGroup, 2.20, 0.10, 0.44,  0.35, 0.15, 1.48, steelMat);
+    // Conveyor glowing guide rails
+    this.addBox(logisticsGroup, 0.04, 0.03, 1.95, -0.71, 0.23, 1.05, smileMat);
+    this.addBox(logisticsGroup, 0.04, 0.03, 1.95, -0.19, 0.23, 1.05, smileMat);
+
+    // Iconic Amazon Prime Kraft Cardboard Boxes with Blue Prime Tape on conveyor & dock
+    const boxCoords = [
+      [-0.45, 0.32, 0.65, 0.26], [-0.45, 0.30, 1.15, 0.22],
+      [-0.05, 0.30, 1.48, 0.24], [ 0.55, 0.32, 1.48, 0.28],
+      [-1.05, 0.18, 0.95, 0.24], [-1.05, 0.39, 0.95, 0.18]
+    ];
+    boxCoords.forEach(([bx, by, bz, bs]) => {
+      this.addBox(logisticsGroup, bs, bs * 0.78, bs, bx, by, bz, kraftMat);
+      this.addBox(logisticsGroup, bs * 1.02, 0.028, bs * 0.22, bx, by + bs * 0.39, bz, primeBlue);
+      this.addBox(logisticsGroup, bs * 0.65, 0.028, 0.025, bx, by, bz + bs * 0.505, smileMat);
+    });
+
+    // 3 Proteus / Kiva Autonomous Mobile Robots carrying inventory pods
+    [[-1.35, 0.10, 0.45], [0.25, 0.10, 0.88], [1.15, 0.10, 0.95]].forEach(([rx, ry, rz]) => {
+      this.addBox(logisticsGroup, 0.34, 0.09, 0.34, rx, ry, rz, smileMat);
+      this.addBox(logisticsGroup, 0.28, 0.06, 0.28, rx, ry + 0.06, rz, steelMat);
+    });
+
+    // Iconic Amazon Prime Rivian Electric Delivery Van (EDV) parked at right loading dock
+    const van = new THREE.Group();
+    van.position.set(1.38, 0.24, 1.18);
+    van.rotation.y = -0.32;
+    this.addBox(van, 0.58, 0.44, 1.24, 0, 0.22, 0, vanMat);
+    // Rounded front cab windshield & headlights
+    this.addBox(van, 0.54, 0.24, 0.24, 0, 0.30, 0.56, this.mat(0x0f172a, {roughness: 0.1, metalness: 0.8}));
+    this.addBox(van, 0.48, 0.04, 0.03, 0, 0.12, 0.63, this.mat(0xf8fafc, {emissive: 0xe0f2fe, emissiveIntensity: 1.0}));
+    // Signature Amazon Smile & Prime Stripe on side of van
+    this.addBox(van, 0.03, 0.10, 0.92, -0.295, 0.22, -0.04, primeBlue);
+    this.addBox(van, 0.035, 0.045, 0.46, -0.30, 0.14, -0.04, smileMat);
+    // 4 Van Wheels
+    [[-0.28, -0.02, 0.38], [0.28, -0.02, 0.38], [-0.28, -0.02, -0.38], [0.28, -0.02, -0.38]].forEach(([wx, wy, wz]) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 18), tireMat);
+      w.rotation.z = Math.PI / 2;
+      w.position.set(wx, wy, wz);
+      van.add(w);
+    });
+    logisticsGroup.add(van);
+    this.explodeLayers.push({group: logisticsGroup, dy: -0.25});
+
+    // 3. Central Amazon FBA Automated Fulfillment Center + Sequoia Shelving + AWS Cloud Tower (dy: +0.18)
+    const hubGroup = new THREE.Group();
+    root.add(hubGroup);
+
+    // Main FBA Fulfillment Building Shell (left-center)
+    this.addBox(hubGroup, 1.85, 0.92, 1.45, -0.35, 0.48, -0.25, wallMat);
+    // Loading Dock Canopy & Bay Doors
+    this.addBox(hubGroup, 1.65, 0.08, 0.36, -0.35, 0.56, 0.62, steelMat);
+    [-0.85, -0.35, 0.15].forEach(dx => {
+      this.addBox(hubGroup, 0.32, 0.42, 0.05, dx, 0.25, 0.48, smileMat);
+    });
+    // Glowing Amazon Smile Roof Beacon Strip
+    this.addBox(hubGroup, 1.92, 0.07, 1.52, -0.35, 0.96, -0.25, steelMat);
+    this.addBox(hubGroup, 1.25, 0.05, 0.06, -0.35, 1.02,  0.48, smileMat);
+
+    // Sequoia Multi-Tier Internal Automated Racks (visible inside/above cutaway)
+    for (let r = 0; r < 3; r++) {
+      this.addBox(hubGroup, 1.45, 0.05, 0.95, -0.35, 0.28 + r * 0.26, -0.25, primeBlue);
+    }
+
+    // Integrated AWS Cloud & Trainium3 Server Rack Tower (rear-right)
+    this.addBox(hubGroup, 0.95, 1.58, 0.88, 1.05, 0.80, -0.58, steelMat);
+    for (let s = 0; s < 5; s++) {
+      this.addBox(hubGroup, 0.82, 0.06, 0.90, 1.05, 0.28 + s * 0.26, -0.58, awsGlow);
+    }
+    this.addBox(hubGroup, 0.98, 0.08, 0.92, 1.05, 1.62, -0.58, primeBlue);
+    this.explodeLayers.push({group: hubGroup, dy: 0.18});
+
+    // 4. Translucent Glass Facade + Hovering Prime Air MK30 Drone (dy: +0.85)
+    const canopyGroup = new THREE.Group();
+    root.add(canopyGroup);
+    this.glassMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a, roughness: 0.12, metalness: 0.65, transparent: true, opacity: 0.42, side: THREE.DoubleSide
+    });
+    // Translucent Glass Showroom Enclosure over FBA Hub
+    this.addBox(canopyGroup, 1.94, 0.98, 1.54, -0.35, 0.52, -0.25, this.glassMat);
+
+    // Prime Air MK30 Hex-Drone hovering above Fulfillment Center carrying a Prime box
+    const drone = new THREE.Group();
+    drone.position.set(0.15, 1.82, 0.55);
+    this.addBox(drone, 0.34, 0.08, 0.34, 0, 0, 0, this.mat(0xf1f5f9, {roughness: 0.25, metalness: 0.4}));
+    this.addBox(drone, 0.20, 0.16, 0.20, 0, -0.14, 0, kraftMat);
+    this.addBox(drone, 0.21, 0.03, 0.06, 0, -0.06, 0, primeBlue);
+    [[-0.28, 0.04, 0.28], [0.28, 0.04, 0.28], [-0.28, 0.04, -0.28], [0.28, 0.04, -0.28]].forEach(([px, py, pz]) => {
+      this.addBox(drone, 0.22, 0.02, 0.04, px * 0.6, 0.02, pz * 0.6, steelMat);
+      this.addCyl(drone, 0.16, 0.16, 0.015, px, py, pz, primeBlue);
+    });
+    canopyGroup.add(drone);
+    this.explodeLayers.push({group: canopyGroup, dy: 0.85});
+
+    // 5. Amazon Leo Satellite Halo & Commerce/Cloud Data Flows
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const leoRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.42, 0.016, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.44})
+    );
+    leoRing.rotation.x = Math.PI / 2;
+    leoRing.rotation.y = 0.18;
+    leoRing.position.y = 1.65;
+    flowGroup.add(leoRing);
+
+    const adsRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.08, 0.015, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xec4899, transparent: true, opacity: 0.38})
+    );
+    adsRing.rotation.x = Math.PI / 2;
+    adsRing.rotation.y = -0.22;
+    adsRing.position.y = 1.05;
+    flowGroup.add(adsRing);
+
+    const bus1 = this.addTube(flowGroup, [[-1.35, 0.35, 0.85], [-0.45, 1.25, 0.55], [0.15, 1.82, 0.55]], 0.018, 0xff9900, 0.78);
+    const bus2 = this.addTube(flowGroup, [[ 1.38, 0.45, 1.18], [ 1.15, 1.15, 0.25], [1.05, 1.62,-0.58]], 0.018, 0x38bdf8, 0.78);
+    const bus3 = this.addTube(flowGroup, [[-0.95, 0.85,-0.85], [ 0.15, 1.45,-1.05], [1.05, 1.55,-0.58]], 0.018, 0xa855f7, 0.74);
+    this.addPulse(flowGroup, bus1.curve, 0xff9900, 0.046, 0.34, 0.0);
+    this.addPulse(flowGroup, bus2.curve, 0x38bdf8, 0.046, 0.32, 0.38);
+    this.addPulse(flowGroup, bus3.curve, 0xa855f7, 0.044, 0.28, 0.72);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:       {theta: 0.32, phi: 1.12, zoom: 1.24},
+      models_mcp: {theta: 0.24, phi: 1.16, zoom: 1.56},
+      cloud_asic: {theta: -0.24, phi: 1.16, zoom: 1.56},
+      enterprise: {theta: 0.60, phi: 1.08, zoom: 1.40},
+      capital:    {theta: 2.62, phi: 1.08, zoom: 1.50},
+      safety_gov: {theta: 0.48, phi: 1.08, zoom: 1.30},
+      leadership: {theta: -0.46, phi: 1.08, zoom: 1.30}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['models_mcp','cloud_asic'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      if (item.dy) item.group.position.y = this.explode * item.dy;
+      if (item.dz) item.group.position.z = this.explode * item.dz;
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="Amazon 全球电商、智能物流、数字广告与 AWS 云计算全栈生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#FF9900';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D97757';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('amzn_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D97757';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '多云与芯片') return r.source === cid ? '算力与托管 →' : '← 底层算力底座';
+    if (r.type === '模型与协议' || r.type === '企业生态') return r.source === cid ? '能力与生态集成 →' : '← 核心模型/客户';
+    if (r.type === '资本与上市') return r.source === cid ? '投资与上市 →' : '← 资本与市值支撑';
+    if (r.type === '安全与治理') return r.source === cid ? '安全与制衡 →' : '← 治理约束';
+    return '核心团队与掌舵';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'ecommerce',   matches:['ecommerce'],            label:'第 1/4 步 · 全球电商与 3P 生态', desc:'$156B 零售盘子 + 61% 第三方卖家 + Amazon Now 10x'},
+  {gid:'logistics',   matches:['logistics'],            label:'第 2/4 步 · FBA 机器人履约',   desc:'Sequoia 3,000 万件 + Vulcan/Proteus + 5 万电动货车'},
+  {gid:'advertising', matches:['advertising'],          label:'第 3/4 步 · $19.6B 广告飞轮',  desc:'Ads Agent 全漏斗投放 + MGM $1.2B 票房 + Prime'},
+  {gid:'aws_ai',      matches:['aws_ai','finance'],     label:'第 4/4 步 · AWS +39% & $220B', desc:'$184B 年化云引擎 + Trainium3/Anthropic + 13.9% 利润率'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || 'Amazon 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一座智能履约枢纽，串联 $201.9B 季度营收、61% 第三方卖家、$19.6B 广告与 AWS $184B 引擎';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看电商平台、FBA 机器人、广告或 AWS`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D 亚马逊电商履约与 AWS 枢纽模型中定位对应层，并查看核心指标。</p>`;
+  } else {
+    const reportHref = 'AMZN.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">Q3 2026 业绩与电商/AWS 生态速览</div>
+      <h2>一图看懂 Amazon 帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">NASDAQ: AMZN</span><span class="kpi-val">~$2.71<small>T</small></span><span class="kpi-sub">股价 ~$253 · 全球第 5</span></div>
+        <div class="kpi-item"><span class="kpi-label">Q3 2026 营收</span><span class="kpi-val">$201.9<small>B</small></span><span class="kpi-sub">同比 +12% · Q4E $243.5B</span></div>
+        <div class="kpi-item"><span class="kpi-label">营业利润率</span><span class="kpi-val">13.9<small>%</small></span><span class="kpi-sub">$28.1B 创历史新高</span></div>
+        <div class="kpi-item"><span class="kpi-label">AWS 年化营收</span><span class="kpi-val">$184<small>B</small></span><span class="kpi-sub">Q3 +39.3% · 利润率 38.7%</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 Amazon (AMZN) Q3 财报与 AWS 详情页">
+        <div class="mix-header">
+          <strong>Q3 2026 营收结构 · 总计 $201.9B</strong>
+          <span>TTM OCF $168.3B<em class="mix-report-cue">AMZN ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:55.9%;background:#38BDF8" title="North America $112.9B (55.9%)"></div>
+          <div class="mix-seg" style="width:21.3%;background:#FF9900" title="International $43.1B (21.3%)"></div>
+          <div class="mix-seg" style="width:22.8%;background:#A855F7" title="AWS $46.0B (22.8%)"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>北美零售</span><span class="mix-legend-val">$112.9B (OI $8.7B)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#FF9900"></i>国际零售</span><span class="mix-legend-val">$43.1B (OI $1.6B)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>AWS 云计算</span><span class="mix-legend-val">$46.0B (OI $17.8B)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#EC4899"></i>广告 / 3P 卖家</span><span class="mix-legend-val">$19.6B / $46.5B</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解 Amazon 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="ecommerce" style="--p-color:#38BDF8">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>全球电商平台 · 护城河有多深？</strong><span>61% 第三方卖家 + Amazon Now 10x + 生鲜占半壁</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="logistics" style="--p-color:#F59E0B">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>FBA 机器人履约 · 如何降本？</strong><span>Sequoia + Vulcan + Proteus + 5 万辆电动配送车</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="advertising" style="--p-color:#EC4899">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>$19.6B 广告飞轮 · 怎么印钞？</strong><span>Ads Agent 全漏斗 AI + MGM $1.2B + Prime 生态</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="aws_ai" style="--p-color:#A855F7">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>AWS +39% &amp; $220B · 赌注在哪？</strong><span>Trainium3 + Anthropic 5GW + 13.9% 创纪录利润</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 AMZN、RIVN、ANT）或关键词（如 FBA、AWS、Trainium、Prime）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选亚马逊平台层级或生态热点，查看 FBA 机器人、广告飞轮、AWS 与 Leo 卫星';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 Amazon 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>Amazon 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new AmazonPlatformScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('amzn_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>

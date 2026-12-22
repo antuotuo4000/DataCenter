@@ -1,0 +1,3946 @@
+<!doctype html>
+<html lang="zh-CN" data-inspira-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Birkenstock Atlas · NYSE: BIRK 百年软木鞋床、德国自有制造与全球 DTC 扩张全维图谱 (Inspira UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================================
+   INSPIRA UI DESIGN SYSTEM TOKENS — APPLE EDITION
+   Obsidian Dark & Alabaster Light · Birkenstock Cork Amber + German Forest Emerald ·
+   Aurora Header · Morphing Tabs · Halo Search · Border Beam · Card Spotlight
+   ========================================================================= */
+:root,
+[data-inspira-theme="dark"] {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --bg: #09090C;
+  --bg-elevated: #111216;
+  --bg-card: rgba(20, 22, 28, 0.86);
+  --bg-card-solid: #14161D;
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --bg-glass: rgba(12, 13, 18, 0.82);
+  --bg-canvas: #09090C;
+
+  --fg: #F5F5F7;
+  --fg-secondary: #C7C7CC;
+  --fg-muted: #8E8E93;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(217, 119, 87, 0.50);
+
+  --accent: #E08E45;
+  --accent-2: #F59E0B;
+  --accent-3: #BF5AF2;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(217, 119, 87, 0.16);
+  --accent-tint-hover: rgba(217, 119, 87, 0.25);
+
+  --spotlight-color: rgba(217, 119, 87, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --svg-stroke-bg: #09090C;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+[data-inspira-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: rgba(9, 9, 11, 0.038);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-canvas: #EEF1F6;
+
+  --fg: #1D1D1F;
+  --fg-secondary: #515154;
+  --fg-muted: #6E6E73;
+
+  --border: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.17);
+  --border-glow: rgba(194, 89, 59, 0.38);
+
+  --accent: #B45309;
+  --accent-2: #D97706;
+  --accent-3: #8944AB;
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(194, 89, 59, 0.10);
+  --accent-tint-hover: rgba(194, 89, 59, 0.16);
+
+  --spotlight-color: rgba(194, 89, 59, 0.12);
+  --grid-dot: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --svg-stroke-bg: #F5F5F7;
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.10), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* =========================================================================
+   INSPIRA UI SIGNATURE ANIMATIONS & COMPONENTS
+   ========================================================================= */
+@keyframes inspira-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+}
+@keyframes inspira-radiant {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes inspira-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+@keyframes inspira-dash-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes inspira-modal-in {
+  0% { opacity: 0; transform: perspective(900px) translateY(14px) scale(0.96) rotateX(4deg); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+}
+
+.inspira-beam-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.inspira-beam-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 245deg,
+    var(--accent-2) 290deg,
+    var(--accent) 328deg,
+    var(--accent-3) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, -200px) var(--my, -200px),
+    var(--spotlight-color),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+.mui-btn-contained {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, #0058B8 100%);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px -4px rgba(217, 119, 87, 0.52);
+  white-space: nowrap;
+}
+.mui-btn-contained::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: inspira-shimmer 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.mui-btn-contained:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -4px rgba(217, 119, 87, 0.65);
+  filter: brightness(1.06);
+}
+.mui-btn-outlined {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.mui-btn-outlined:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* =========================================================================
+   AURORA HEADER BAR + MORPHING TABS
+   ========================================================================= */
+.inspira-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+.inspira-header::before {
+  content: "";
+  position: absolute;
+  inset: -60% -10%;
+  background:
+    radial-gradient(ellipse 36% 120% at 14% 50%, rgba(217, 119, 87, 0.20), transparent 70%),
+    radial-gradient(ellipse 32% 110% at 52% 20%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 110% at 86% 60%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 70%);
+  animation: inspira-aurora 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.inspira-header > * { position: relative; z-index: 1; }
+
+.inspira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.inspira-brand:hover { background: var(--bg-subtle); }
+.inspira-brand-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0058B8 0%, #0A84FF 55%, #5AC8FA 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(217, 119, 87, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.inspira-brand-text { display: flex; align-items: center; gap: 10px; }
+.inspira-brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(110deg, var(--fg) 25%, var(--accent) 48%, var(--accent-2) 58%, var(--fg) 78%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inspira-radiant 6s linear infinite;
+}
+.inspira-brand-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+
+/* Morphing Tabs */
+.morph-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.morph-tabs-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 78px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(217, 119, 87, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.morph-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.morph-tabs button:hover { color: var(--fg); }
+.morph-tabs button[aria-pressed="true"] { color: var(--accent); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#inventory {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.inspira-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+.inspira-icon-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   FILTER TOOLBAR (GLOW CHIPS + HALO SEARCH + SWITCH)
+   ========================================================================= */
+.inspira-toolbar {
+  min-height: 52px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 15;
+}
+#group-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mui-chip,
+#group-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mui-chip:hover,
+#group-list button:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mui-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--group-color, var(--accent));
+  box-shadow: 0 0 8px var(--group-color, var(--accent));
+  flex-shrink: 0;
+}
+.mui-chip[aria-pressed="true"],
+#group-list button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--group-color, var(--accent)) 18%, transparent);
+  border-color: var(--group-color, var(--accent));
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 0 14px -3px color-mix(in srgb, var(--group-color, var(--accent)) 55%, transparent);
+}
+
+.search-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.halo-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: var(--border);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+.halo-search:focus-within {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 20px -4px rgba(217, 119, 87, 0.52);
+}
+.halo-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 1px);
+  background: var(--bg-elevated);
+}
+.halo-search svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  transition: color 180ms;
+}
+.halo-search:focus-within svg { color: var(--accent); }
+.halo-search input[type="search"] {
+  width: 232px;
+  height: 32px;
+  padding: 0 42px 0 31px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.halo-search input[type="search"]::placeholder { color: var(--fg-muted); }
+.halo-search input[type="search"]:focus { outline: none; }
+.inspira-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.mui-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.mui-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mui-switch:checked {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.55);
+}
+.mui-switch:checked::after { transform: translateX(14px); }
+
+/* =========================================================================
+   MAIN 3-PANE WORKSPACE
+   ========================================================================= */
+main {
+  height: calc(100dvh - 112px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.90fr) minmax(380px, 1.18fr) 396px;
+  overflow: hidden;
+  background: var(--bg);
+}
+main[data-layout="network"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="network"] #stage { display: none; }
+main[data-layout="facility"] { grid-template-columns: minmax(0, 1fr) 408px; }
+main[data-layout="facility"] #network-panel { display: none; }
+
+/* =========================================================================
+   PANE 1: 3D STAGE (IPHONE 18 PRO MAX & A20 PRO 2NM CUTAWAY)
+   ========================================================================= */
+#stage {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+
+.pane-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#stage > .pane-label {
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pane-badge {
+  white-space: nowrap;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+#configuration-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-secondary);
+}
+
+.scene-toolbar {
+  position: absolute;
+  top: 50px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+.scene-toolbar button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.scene-toolbar button:hover {
+  background: var(--accent-tint);
+  color: var(--accent);
+  transform: translateY(-1px) scale(1.03);
+}
+
+#scene-footer {
+  position: absolute;
+  bottom: 10px; left: 14px; right: 14px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+#scene-caption { color: var(--fg-secondary); font-weight: 500; max-width: 72%; line-height: 1.4; }
+#hotspots, #part-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hotspot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--hs-color, var(--accent));
+  box-shadow: 0 0 8px var(--hs-color, var(--accent));
+}
+.hotspot:hover {
+  border-color: var(--hs-color, var(--accent));
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--hs-color, var(--accent)) 50%, transparent);
+}
+.hotspot.highlighted {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(217, 119, 87, 0.45);
+}
+.hotspot.highlighted::before { background: #fff; box-shadow: none; }
+
+#hotspot-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#hotspot-lines line { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.part-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  padding: 5px 10px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  max-width: 196px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+.part-label::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; left: 50%;
+  height: 10px; width: 1.5px;
+  background: var(--accent);
+}
+#scene-loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+#scene-error {
+  position: absolute;
+  bottom: 56px; left: 14px; right: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  z-index: 10;
+}
+
+#scene-controls {
+  position: absolute;
+  bottom: 34px; left: 14px; right: 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.control-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+.control-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.structure-controls, .playback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.structure-controls { margin: 6px 0 10px; }
+.structure-controls label, .playback label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+.structure-controls input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 110px;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.structure-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.7);
+}
+#play {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 12px;
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.playback select {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--fg);
+}
+#readouts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  margin-left: auto;
+}
+
+/* =========================================================================
+   PANE 2: ECOSYSTEM NETWORK (INTERACTIVE GRID PATTERN + ANIMATED BEAM)
+   ========================================================================= */
+#network-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 44px 44px, 44px 44px, 22px 22px;
+}
+#network-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 40%), rgba(217, 119, 87, 0.09), transparent 65%);
+  z-index: 0;
+}
+.network-heading {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.network-heading h1 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--fg);
+}
+.network-heading p { font-size: 12px; line-height: 1.5; color: var(--fg-secondary); margin: 0; }
+#network-host { position: absolute; inset: 82px 0 46px; z-index: 1; }
+.company-network { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.company-network:active { cursor: grabbing; }
+
+.technical-link { fill: none; stroke-width: 1.2; opacity: 0.25; pointer-events: none; }
+.technical-link.related { opacity: 0.45; }
+.network-hub { cursor: pointer; }
+.network-hub rect { opacity: 0.92; transition: opacity 150ms, filter 150ms; }
+.network-hub:hover rect { opacity: 1; filter: brightness(1.1); }
+.network-hub text { fill: #FFFFFF; text-anchor: middle; font: 700 12.5px var(--font-sans); pointer-events: none; }
+.network-hub .hub-count { font: 500 10.5px var(--font-mono); opacity: 0.9; }
+.network-hub.active rect { stroke: var(--fg); stroke-width: 2.5; }
+
+.company-node { cursor: pointer; transition: opacity 180ms; }
+.company-node.dim { opacity: 0.16; }
+.node-halo { fill: none; stroke-width: 2; opacity: 0; transition: opacity 150ms; }
+.node-card { fill: var(--bg-card-solid); stroke: var(--border-strong); stroke-width: 1.1; }
+.company-node:hover .node-halo,
+.company-node.selected .node-halo,
+.company-node.neighbor .node-halo { opacity: 1; }
+.company-node.selected .node-halo { stroke-width: 2.8; }
+.company-node.selected .node-card {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px rgba(217, 119, 87, 0.38));
+}
+.node-abbr {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-name {
+  font: 500 11.5px var(--font-sans);
+  text-anchor: middle;
+  fill: var(--fg-secondary);
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.company-node.selected .node-name { font-weight: 700; fill: var(--accent); }
+.listed-dot { fill: var(--accent-2); stroke: var(--bg-card-solid); stroke-width: 1.6; }
+
+.relationship { cursor: pointer; }
+.relationship path { fill: none; stroke-width: 1.3; opacity: 0.34; transition: opacity 150ms, stroke-width 150ms; }
+.relationship .edge-hit { stroke: transparent; stroke-width: 14; opacity: 1; pointer-events: stroke; }
+.relationship:hover path:not(.edge-hit),
+.relationship.active path:not(.edge-hit) {
+  stroke-width: 2.5;
+  opacity: 0.96;
+  stroke-dasharray: 6 4;
+  animation: inspira-dash-flow 1.15s linear infinite;
+}
+.relationship text {
+  font: 600 11px var(--font-sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--svg-stroke-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.off { display: none; }
+
+.network-legend {
+  position: absolute;
+  bottom: 12px; left: 16px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.network-legend label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.network-legend input { accent-color: var(--accent); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.legend-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.network-tools {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+.network-tools button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+.network-tools button:hover { background: var(--accent-tint); color: var(--accent); }
+
+#relation-popover {
+  position: absolute;
+  z-index: 6;
+  left: 18px; right: 18px; bottom: 56px;
+  padding: 16px 18px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+}
+#relation-popover b { font-size: 14.5px; color: var(--fg); }
+#relation-popover strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid var(--border-glow);
+}
+#relation-popover p { font-size: 13px; line-height: 1.65; margin: 8px 0 8px; color: var(--fg-secondary); }
+#relation-popover a { font-size: 12px; }
+.popover-close {
+  float: right;
+  width: 28px; height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.popover-close:hover { background: var(--bg-subtle); color: var(--fg); }
+
+/* =========================================================================
+   PANE 3: INSPECTOR SIDEBAR (UNIFIED RIGHT-HAND MENU ARCHITECTURE)
+   ========================================================================= */
+#sidebar {
+  overflow-y: auto;
+  padding: 20px 20px 26px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+#sidebar h2 { font-size: 19px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; margin: 4px 0 12px; color: var(--fg); }
+#sidebar h3 { font-size: 13px; font-weight: 700; margin: 14px 0 8px; color: var(--fg); }
+#sidebar p { font-size: 13.5px; line-height: 1.72; color: var(--fg-secondary); margin: 6px 0 10px; }
+
+#topic-tabs, .capabilities { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#topic-tabs:empty { display: none; }
+#topic-tabs button, .capabilities button {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+}
+#topic-tabs button:hover, .capabilities button:hover {
+  border-color: var(--border-glow);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+#topic-tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #0058B8);
+  color: var(--accent-contrast);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin: 14px 0 10px;
+}
+.section-heading h2 { font-size: 13.5px !important; font-weight: 700; margin: 0 !important; }
+.section-heading span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.company > span:nth-child(2) { flex: 1; min-width: 0; }
+.badge, .initial {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--badge-color, var(--accent));
+  box-shadow: 0 0 8px var(--badge-color, var(--accent));
+}
+.company-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.company strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company-kpi-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.company p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  margin: 4px 0 0 !important;
+  color: var(--fg-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-arrow { font-size: 13px; color: var(--fg-muted); padding-top: 2px; transition: transform 180ms, color 180ms; }
+.company:hover { border-color: var(--border-glow); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.company:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.company.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px -6px rgba(217, 119, 87, 0.48);
+}
+
+.company-hero { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.company-hero .badge { width: 46px; height: 46px; font-size: 12px; border-radius: 12px; }
+.company-hero h2 { margin: 0 !important; font-size: 19px; line-height: 1.28; }
+.company-hero small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); font-weight: 600; display: block; margin-top: 2px; }
+
+.company-actions { display: flex; gap: 8px; margin: 14px 0; }
+.company-actions button { flex: 1; text-align: center; }
+
+.relationship-list { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.relation-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.relation-card button { display: flex; gap: 8px; align-items: center; padding: 2px; text-align: left; width: 100%; }
+.relation-card button:hover strong { color: var(--accent); }
+.relation-card .badge { width: 26px; height: 26px; font-size: 8.5px; border-radius: 7px; }
+.relation-card strong { font-size: 13px; font-weight: 700; color: var(--fg); }
+.relation-card button > span:last-child {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.relation-card p { font-size: 12px !important; line-height: 1.58 !important; margin: 6px 0 4px !important; color: var(--fg-secondary); }
+.relation-card a { font-size: 11.5px; }
+.empty { padding: 20px 8px; color: var(--fg-muted); font-size: 13px; text-align: center; }
+
+#compare-bar {
+  position: sticky;
+  bottom: -26px;
+  margin: 14px -20px -26px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-glow);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  z-index: 4;
+}
+#compare-bar span { font-weight: 700; color: var(--fg); margin-right: auto; }
+
+/* Sidebar Overview KPI, Mix Card, Pillar List, Guide Bar & Detail Cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+.kpi-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kpi-label { font-size: 11.5px; color: var(--fg-muted); font-weight: 500; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; color: var(--fg-secondary); margin-left: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+.mix-card {
+  display: block;
+  padding: 12px 13px;
+  margin: 0 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.mix-card-link {
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover {
+  text-decoration: none;
+  border-color: var(--border-glow);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.mix-report-cue {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 5px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mix-card-link:hover .mix-report-cue { transform: translate(2px, -1px); }
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mix-header strong { font-size: 12.5px; font-weight: 700; color: var(--fg); }
+.mix-header span { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+.mix-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 9px;
+}
+.mix-seg { height: 100%; border-radius: 2px; }
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+}
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mix-legend-left { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mix-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mix-legend-val { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 4px;
+}
+.pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.pillar-row:hover {
+  border-color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 8%, var(--bg-card));
+  transform: translateY(-1px);
+}
+.pillar-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--p-color, var(--accent));
+  background: color-mix(in srgb, var(--p-color, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-color, var(--accent)) 35%, transparent);
+}
+.pillar-row-body { flex: 1; min-width: 0; }
+.pillar-row-body strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pillar-row-body span { display: block; font-size: 12px; color: var(--fg-secondary); margin-top: 2px; line-height: 1.4; }
+.pillar-row-arrow { color: var(--fg-muted); font-size: 14px; flex-shrink: 0; transition: transform 160ms, color 160ms; }
+.pillar-row:hover .pillar-row-arrow { color: var(--p-color, var(--accent)); transform: translateX(2px); }
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid var(--border-glow);
+  font-size: 11.5px;
+}
+.guide-bar-info { display: flex; flex-direction: column; gap: 1px; }
+.guide-bar-info strong { font-size: 12px; color: var(--fg); }
+.guide-bar-info span { font-size: 11px; color: var(--fg-secondary); }
+.guide-actions { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.guide-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.guide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.guide-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+
+.detail-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.back-overview-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.back-overview-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.stat-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+.stat-card span { display: block; font-size: 11px; color: var(--fg-muted); }
+.stat-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0 1px;
+  line-height: 1.25;
+}
+.stat-card small { display: block; font-size: 10.5px; color: var(--accent-2); font-weight: 500; }
+
+.detail-section {
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.detail-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logic-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.logic-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+}
+.logic-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rel-dir-tag {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background: var(--accent-tint);
+  color: var(--accent-2);
+}
+
+/* =========================================================================
+   ANIMATED MODAL DIALOG
+   ========================================================================= */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--fg);
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 44px);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog[open] { animation: inspira-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+dialog::backdrop { background: rgba(5, 5, 10, 0.68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  z-index: 2;
+}
+#dialog-content { padding: 24px 26px 32px; }
+.profile h1 { font-size: 23px; font-weight: 700; margin: 0; color: var(--fg); }
+.profile section { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 18px; }
+.profile h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--fg); }
+.profile p, .profile li { font-size: 13.5px; line-height: 1.78; color: var(--fg-secondary); }
+.profile ul { padding-left: 20px; margin: 6px 0; }
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.profile td { padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.profile tr:last-child td { border-bottom: 0; }
+.profile td:first-child { width: 120px; color: var(--fg-muted); font-weight: 600; background: var(--bg-subtle); }
+
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.comparison section {
+  min-width: 0;
+  border-top: 0;
+  margin-top: 0;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.comparison .company-hero { margin-top: 0; }
+.comparison .company-hero h2 { font-size: 16px; }
+.comparison h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+.comparison p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (min-width: 981px) {
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .inspira-header, .inspira-toolbar { flex-shrink: 0; }
+  main { flex: 1; height: auto; }
+}
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; }
+  .inspira-header { position: sticky; top: 0; height: auto; min-height: 58px; padding: 10px 14px; gap: 10px; }
+  .inspira-brand-pill, #inventory { display: none; }
+  .inspira-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-tools { width: 100%; gap: 8px; }
+  .halo-search { flex: 1; min-width: 0; }
+  .halo-search input[type="search"] { width: 100%; }
+  main { height: auto; min-height: 0; grid-template-columns: 1fr !important; overflow: visible; }
+  #stage { height: 56vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--border); }
+  #network-panel { height: 56vh; min-height: 400px; border-bottom: 1px solid var(--border); }
+  #sidebar { border-left: 0; overflow: visible; }
+  #dialog-content { padding: 18px 18px 28px; }
+}
+@media (max-width: 720px) {
+  .inspira-header { flex-wrap: wrap; row-gap: 8px; column-gap: 8px; padding: 10px 12px; }
+  .inspira-brand { padding: 2px 4px 2px 0; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .inspira-brand-orb { width: 28px; height: 28px; border-radius: 8px; }
+  .inspira-brand-title { font-size: 13px; letter-spacing: 0.04em; }
+  .inspira-brand-pill { display: inline-flex; font-size: 10px; padding: 1px 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { margin-left: auto; }
+  .morph-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
+  .morph-tabs button { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .header-right { display: none; }
+  .inspira-toolbar { padding: 8px 12px; gap: 8px; }
+  #group-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  #group-list::-webkit-scrollbar { display: none; }
+  .mui-chip, #group-list button { flex-shrink: 0; font-size: 12px; padding: 5px 10px; }
+  .halo-search input[type="search"] { padding-right: 10px; font-size: 12.5px; }
+  .inspira-kbd { display: none; }
+  .mui-switch-label { gap: 5px; font-size: 12px; }
+  #clear-filters { padding: 6px 10px; font-size: 12px; }
+  #configuration-label { display: none; }
+  .network-heading h1 { font-size: 16.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="inspira-header">
+  <button id="home" class="inspira-brand" type="button">
+    <span class="inspira-brand-orb" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="inspira-brand-text">
+      <span class="inspira-brand-title">BIRKENSTOCK ATLAS</span>
+      <span class="inspira-brand-pill">Inspira UI · 百年软木鞋床、德国自有制造与全球 DTC 扩张生态</span>
+    </span>
+  </button>
+
+  <nav id="view-tabs" class="morph-tabs" aria-label="视图切换">
+    <span id="morph-indicator" class="morph-tabs-indicator" aria-hidden="true"></span>
+    <button type="button" data-layout="linked" aria-pressed="true">联动视图</button>
+    <button type="button" data-layout="network" aria-pressed="false">生态全景</button>
+    <button type="button" data-layout="facility" aria-pressed="false">架构拆解</button>
+  </nav>
+
+  <div class="header-right">
+    <span id="inventory"></span>
+    <button id="theme-toggle" class="inspira-icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="theme-icon-moon" class="hidden" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="inspira-toolbar">
+  <div id="group-list" role="toolbar" aria-label="生态环节筛选"></div>
+  <div class="search-tools">
+    <div class="halo-search"><div class="halo-search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="global-search" type="search" placeholder="找工厂、鞋款、股票代码或联名伙伴" aria-label="搜索 Birkenstock 工厂、鞋款、高管或渠道伙伴">
+      <span class="inspira-kbd">⌘K</span>
+    </div></div>
+    <label class="mui-switch-label">
+      <input id="listed-only" class="mui-switch" type="checkbox">
+      <span>上市相关</span>
+    </label>
+    <button id="clear-filters" class="mui-btn-outlined" type="button">全部</button>
+  </div>
+</div>
+
+<main id="workspace" data-layout="linked">
+  <section id="stage" aria-label="可旋转的 Birkenstock 解剖学软木鞋床与德国制造网络三维拆解图谱">
+    <div class="pane-label">
+      <span class="pane-badge">01 / 1774 · FOOTBED</span>
+      <span id="configuration-label" class="pane-badge">NYSE: BIRK · €2.35B</span>
+    </div>
+    <svg id="hotspot-lines" aria-hidden="true"></svg>
+    <div id="hotspots"></div>
+    <div class="scene-toolbar">
+      <button id="back" type="button">整机全景</button>
+      <button id="reset" type="button">复位视角</button>
+      <button id="front" type="button">正面</button>
+    </div>
+    <div id="part-labels"></div>
+    <div id="scene-loading" role="status">正在构建 Birkenstock 软木鞋床剖面、德国工厂网与全球门店模型…</div>
+    <div id="scene-error" class="hidden" role="alert"></div>
+    <div id="scene-controls" class="inspira-beam-box hidden"></div>
+    <div id="scene-footer">
+      <span id="scene-caption">点选软木鞋床层级或生态热点，查看德国自有制造、1774 奢华线与全球扩张</span>
+      <span>拖动旋转 · 滚轮缩放</span>
+    </div>
+  </section>
+
+  <section id="network-panel">
+    <div id="network-glow" aria-hidden="true"></div>
+    <div class="network-heading">
+      <div class="pane-label">02 / ECOSYSTEM &amp; SUPPLY CHAIN NETWORK</div>
+      <h1 id="network-title">一块 250 年软木鞋床，串联 6 大欧洲自有工厂、134 家门店与 €2.35B 帝国</h1>
+      <p id="network-subtitle">德国/葡萄牙自有直造 × 软木乳胶解剖鞋床 × Boston 50周年 & 1774 × L Catterton × 亚太 +29% 扩张</p>
+    </div>
+    <div id="network-host"></div>
+    <div id="relation-popover" class="inspira-beam-box hidden" role="dialog" aria-label="合作关系详情"></div>
+    <div class="network-legend">
+      <label><input id="technology-edges" type="checkbox" checked>生态环节</label>
+      <label><input id="relation-edges" type="checkbox" checked>合作关系</label>
+      <span class="legend-dot">上市相关</span>
+    </div>
+    <div class="network-tools">
+      <button id="zoom-out" type="button" aria-label="缩小图谱">−</button>
+      <button id="zoom-in" type="button" aria-label="放大图谱">＋</button>
+      <button id="zoom-fit" type="button">全景</button>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div id="selection-info"></div>
+    <div id="topic-tabs"></div>
+    <div id="company-detail"></div>
+    <div class="section-heading">
+      <h2 id="company-list-title">核心节点速览（点击查看详情）</h2>
+      <span id="related-count"></span>
+    </div>
+    <div id="companies"></div>
+    <div id="compare-bar" class="hidden"></div>
+  </aside>
+</main>
+
+<dialog id="company-dialog">
+  <div class="dialog-top">
+    <span>BIRKENSTOCK ATLAS · INSPIRA UI / 生态档案</span>
+    <button id="dialog-close" class="mui-btn-outlined" type="button" aria-label="关闭档案">关闭 ×</button>
+  </div>
+  <div id="dialog-content"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   1. GROUNDED APPLE FY2026 & IPHONE 18 PRO ECOSYSTEM DATA
+      (7 Groups, 15 Topics, 28 Entities, 30 Verified Relations)
+   ========================================================= */
+const GROUPS = [
+  {id:'core',          name:'核心控股与 2026 高管中枢', color:'#E08E45', topics:['birk_holding','capital_backers'],    anchor:[ 0.00, 2.40,  0.15], hotspotOffset:[  18, -146], view:'front'},
+  {id:'footbed',       name:'解剖学软木鞋床核心工艺', color:'#D97706', topics:['cork_anatomy','ortho_heritage'],     anchor:[-0.70, 1.95,  0.35], hotspotOffset:[-122,  -64], view:'front'},
+  {id:'manufacturing', name:'德国与葡萄牙自有工厂网', color:'#10B981', topics:['german_plants','portugal_capacity'], anchor:[ 0.85, 1.85, -0.15], hotspotOffset:[ 122,  -68], view:'front'},
+  {id:'products',      name:'Boston 50周年与 1774 奢华线', color:'#F59E0B', topics:['iconic_clogs','luxury_1774'],    anchor:[ 0.35, 2.38,  0.48], hotspotOffset:[ 118,  128], view:'front'},
+  {id:'collabs',       name:'全球潮流联名与精选 B2B', color:'#FB7185', topics:['global_collabs','b2b_allocation'],   anchor:[-0.85, 1.65, -0.35], hotspotOffset:[-126,   72], view:'rear'},
+  {id:'channels',      name:'134 家门店与亚太高增引擎', color:'#38BDF8', topics:['dtc_retail','regional_growth'],    anchor:[ 1.00, 1.55,  0.22], hotspotOffset:[ 124,   16], view:'front'},
+  {id:'finance',       name:'57.8% 毛利与 €661M 回购', color:'#A855F7', topics:['margin_ebitda','capex_buyback'],     anchor:[-0.35, 2.95, -0.10], hotspotOffset:[ -78, -152], view:'front'}
+];
+
+const TOPICS = {
+  birk_holding: {
+    id:'birk_holding', group:'core', name:'NYSE: BIRK 上市主体与 FY26 战绩',
+    characteristic:'截至 2026 年 9 月 30 日的 FY2026 全年营收达 €2,350M（报告 +12% / 恒定汇率 +15%），调整后 EBITDA €728M（利润率 31.0%），2026 年 12 月市值约 $6.01B。',
+    labels:[
+      {text:'NYSE: BIRK · ~$6.01B', point:[0.0, 2.95, 0.52]},
+      {text:'FY26 营收 €2.35B (+15% CC)', point:[0.0, 2.05, 0.52]}
+    ]
+  },
+  capital_backers: {
+    id:'capital_backers', group:'core', name:'Oliver Reichert 与 L Catterton 控股结构',
+    characteristic:'CEO Oliver Reichert 与 2025 年 2 月履新的 CFO Ivica Krolo 掌舵经营；L Catterton 联合 LVMH 家族基金 Financière Agache 于 2021 年以约 €4B 估值控股并推动上市。',
+    labels:[
+      {text:'Reichert · Krolo · L Catterton', point:[0.0, 3.35, 0.25]}
+    ]
+  },
+  cork_anatomy: {
+    id:'cork_anatomy', group:'footbed', name:'四层解剖学软木乳胶鞋床专利结构',
+    characteristic:'由精选葡萄牙/西班牙天然软木颗粒与天然乳胶粘合定型，上下包覆双层黄麻纤维增强抗拉与吸湿性，表层采用透气翻毛麂皮，底部搭配轻量减震 EVA 大底。',
+    labels:[
+      {text:'天然软木 + 乳胶 + 双黄麻', point:[-0.85, 2.90, 0.45]},
+      {text:'麂皮内衬 + EVA 减震底', point:[-0.68, 2.40, 0.45]}
+    ]
+  },
+  ortho_heritage: {
+    id:'ortho_heritage', group:'footbed', name:'1774 年德国矫形足部哲学',
+    characteristic:'起源于 1774 年 Johann Adam Birkenstock 德国制鞋世家，首创贴合人类自然赤足步态（Naturgewolltes Gehen）的轮廓鞋床，250 多年来不可替代的功能壁垒。',
+    labels:[
+      {text:'Since 1774 · 德国矫形基因', point:[-0.90, 2.55, 0.25]}
+    ]
+  },
+  german_plants: {
+    id:'german_plants', group:'manufacturing', name:'德国东部现代化自有工厂群',
+    characteristic:'坚持绝大部分鞋履在德国本土自有制造，核心涵盖 Pasewalk 帕瑟瓦尔克自动化新厂、Görlitz 格尔利茨、Wittichenau 维蒂谢瑙及 Bernstadt 基地，筑牢稀缺品控壁垒。',
+    labels:[
+      {text:'Pasewalk · Görlitz · Wittichenau', point:[0.82, 2.85, 0.44]}
+    ]
+  },
+  portugal_capacity: {
+    id:'portugal_capacity', group:'manufacturing', name:'葡萄牙 Arouca 与 2027 扩产计划',
+    characteristic:'2026 年 8 月确认德国与葡萄牙 Arouca 工厂扩建与翻新全面按计划推进，FY2026 投入 €113M 资本开支，支撑至 2027 年每年 10% 的产量增长目标。',
+    labels:[
+      {text:'Arouca 扩产 · 年增 10% 产能', point:[0.72, 2.38, 0.44]}
+    ]
+  },
+  iconic_clogs: {
+    id:'iconic_clogs', group:'products', name:'Boston 50 周年与闭趾鞋四季化',
+    characteristic:'1976 年诞生的包头木屐鞋 Boston 于 2026 年迎来 50 周年庆典，携手经典双扣 Arizona 凉鞋与 Naples 莫卡辛推动品牌打破夏季季节性、向秋冬全季候扩张。',
+    labels:[
+      {text:'Boston 50周年 (1976-2026)', point:[0.78, 1.75, 0.40]}
+    ]
+  },
+  luxury_1774: {
+    id:'luxury_1774', group:'products', name:'Birkenstock 1774 高定与节日材质升级',
+    characteristic:'高端支线 1774 于 2026 年 6 月发布“Northeast Providence”Boston 50 周年 8 款限量系列（5.7万-9.9万日元），年底再推 Amalfi 光泽皮革与金属铆钉假日限定。',
+    labels:[
+      {text:'1774 高端线 · Amalfi 皮革', point:[0.62, 1.35, 0.40]}
+    ]
+  },
+  global_collabs: {
+    id:'global_collabs', group:'collabs', name:'Kith、atmos 与日本潮流别注矩阵',
+    characteristic:'2026 年冬季与纽约街头巨头 Kith 推出“Kithmas”假日联名，并在日本联合 atmos（星辰图案 Boston）、Adam et Rope（黑麂皮绒毛冬款）深化潮流溢价。',
+    labels:[
+      {text:'Kith · atmos · Adam et Rope', point:[-0.75, 1.72, -0.35]}
+    ]
+  },
+  b2b_allocation: {
+    id:'b2b_allocation', group:'collabs', name:'FY26 B2B +16% 与 FY27 美国主动控盘',
+    characteristic:'FY2026 B2B 批发营收 €1,471M（恒定汇率 +16%），新引入英国 Oliver Bonas 等精选伙伴；FY2027 主动收紧美国批发配额（指引北美持平）以守护稀缺性。',
+    labels:[
+      {text:'B2B €1,471M · 精选配额护城河', point:[-0.62, 1.38, -0.35]}
+    ]
+  },
+  dtc_retail: {
+    id:'dtc_retail', group:'channels', name:'134 家全球自营门店与 37% DTC 渗透',
+    characteristic:'FY2026 DTC 直营营收 €878M（恒定汇率 +14%，占比 37.4%），全年净新开 37 家自营门店使全球门店总数达 134 家，重点加密亚太与欧洲核心商圈。',
+    labels:[
+      {text:'134 家自营门店 (净增 +37)', point:[1.08, 2.22, 0.12]}
+    ]
+  },
+  regional_growth: {
+    id:'regional_growth', group:'channels', name:'美洲 €1.18B、欧洲 €896M、亚太 +29%',
+    characteristic:'FY2026 美洲营收 €1,176M（CC +14%）、EMEA €896M（+14%，53 家门店）、APAC €276M（报告 +25% / CC +29%，57 家门店），中国市场同比暴增近 40%。',
+    labels:[
+      {text:'APAC +29% · 中国近 +40%', point:[1.02, 1.92, -0.05]}
+    ]
+  },
+  margin_ebitda: {
+    id:'margin_ebitda', group:'finance', name:'31.0% EBITDA 利润率与 FY27 €790M 指引',
+    characteristic:'尽管受汇率折算（-110bps）与美国关税影响，FY26 调整后毛利率仍达 57.8%、EBITDA €728M（31.0%）；FY27 目标营收 €2.53B–€2.56B、EBITDA 至少 €790M。',
+    labels:[
+      {text:'EBITDA €728M (31.0%)', point:[-0.45, 3.65, 0.25]}
+    ]
+  },
+  capex_buyback: {
+    id:'capex_buyback', group:'finance', name:'€427M 经营现金流与 €661M 股票回购',
+    characteristic:'FY2026 经营现金流达 €427M（+11%），期末现金 €312M；全年大手笔斥资 €661M 回购 1,900 万股（总股本由 1.84 亿降至 1.65 亿），净杠杆维持健康 2.2x。',
+    labels:[
+      {text:'回购 €661M · 缩股 1,900 万股', point:[-0.38, 3.35, 0.10]}
+    ]
+  }
+};
+
+const COMPANIES = [
+  // 1. Core (5)
+  {id:'birkenstock_plc', name:'Birkenstock Holding plc', abbr:'BIRK', hq:'英国伦敦 / 德国林茨',
+   capabilityLabels:['NYSE: BIRK · ~$6.01B','FY26 €2.35B (+15% CC)','31.0% Adj. EBITDA'],
+   products:['百年解剖学软木乳胶鞋床鞋履','Boston / Arizona / 1774 全系列','全球 134 家自营门店与精选 B2B'],
+   groupId:'core', topics:['birk_holding','margin_ebitda'], listed:true, exchange:'NYSE', ticker:'BIRK', country:'德国/英国',
+   one:'拥有 250 多年历史的德国功能性鞋履帝国（NYSE: BIRK），2026 年 12 月市值约 $6.01B',
+   route:'以“德国自有重资产制造 + 不可复制的解剖学软木鞋床 + 饥饿配额分销 + 闭趾鞋/奢华线升级”构筑鞋履行业罕见的 57.8% 高毛利与 31% EBITDA 利润率。',
+   metric:'FY2026 营收 €2,350M（+12% / CC +15%），调整后 EBITDA €728M，调整后 EPS €2.02（+9%），经营现金流 €427M。'},
+  {id:'oliver_reichert', name:'Oliver Reichert', abbr:'CEO', hq:'德国林茨',
+   capabilityLabels:['首席执行官 CEO','前体育传媒高管','品牌重塑掌舵人'],
+   products:['战略定调“不打折的稀缺分销”','力推德国本土扩产与 DTC 扩张','2027 美国主动控盘调结构'],
+   groupId:'core', topics:['capital_backers','birk_holding'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'自 2013 年起执掌 Birkenstock 的首席执行官，成功将百年家族矫形鞋厂改造为全球奢侈与潮流符号',
+   route:'坚持拒绝外包至低成本亚洲代工、严控批发折扣并引入高端联名，2026 年底明确主动调降 2027 年美国批发增速以保护品牌长期定价权。',
+   metric:'在其任内公司营收突破 €2.35B，并于 FY2026 迎来波士顿 50 周年与亚太近 30% 高增长。'},
+  {id:'ivica_krolo', name:'Ivica Krolo', abbr:'CFO', hq:'德国慕尼黑/伦敦',
+   capabilityLabels:['首席财务官 CFO','2025.02 上任','前 EMH Partners 合伙人'],
+   products:['€113M 产能 CapEx 投资规划','€661M 股份回购与资本配置','57.8% 毛利与 2.2x 杠杆管控'],
+   groupId:'core', topics:['capital_backers','capex_buyback'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'2025 年 2 月接替 Erik Massmann 出任 Birkenstock 首席财务官，曾任私募 EMH Partners 合伙人兼 CFO 及 PwC/Mazars 审计高管',
+   route:'精准平衡欧洲扩产资本开支（€113M）与股东现金回报（€661M 回购），在汇率逆风与美国关税下依然实现 EBITDA 超预期。',
+   metric:'主导发布 FY2027 盈利指引：预计营收 €2,530–€2,560M，调整后 EBITDA 至少 €790M（利润率 31.2–31.7%）。'},
+  {id:'l_catterton', name:'L Catterton', abbr:'LCAT', hq:'美国格林威治 / 全球',
+   capabilityLabels:['全球最大消费品私募','2021 控股权收购','LVMH 生态关联'],
+   products:['2021 年 €4B 估值控股架构重塑','2023 年纽交所 IPO 资本运作','全球零售与 DTC 数字化赋能'],
+   groupId:'core', topics:['capital_backers'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'2021 年联合 Bernard Arnault 家族基金收购 Birkenstock 控股权的全球消费私募巨头，上市后仍为核心基石股东',
+   route:'将奢侈品级的渠道管理、门店选址资源与资本市场纪律注入德国百年家族企业，推动 DTC 占比提升至 37.4%。',
+   metric:'陪伴公司从 2021 年约 €4B 收购估值成长为营收 €2.35B 的高现金流跨国消费蓝筹。'},
+  {id:'financiere_agache', name:'Financière Agache', abbr:'AGAC', hq:'法国巴黎',
+   capabilityLabels:['Bernard Arnault 家族基金','控股 Christian Dior/LVMH','奢华时尚背书'],
+   products:['LVMH 系顶级设计/联名资源对接','巴黎 1774 高定工作室协同','长期战略耐力资本支持'],
+   groupId:'core', topics:['capital_backers','luxury_1774'], listed:false, exchange:'', ticker:'', country:'法国',
+   one:'LVMH 掌门人 Bernard Arnault 家族控股投资公司，2021 年携手 L Catterton 战略入主 Birkenstock',
+   route:'打通 Birkenstock 与 Dior、Manolo Blahnik 等一线奢侈品牌的跨界对话渠道，重塑全球消费者对“软木凉鞋”的时尚定价锚点。',
+   metric:'助力 Birkenstock 在消费品周期波动下维持近 58% 的奢侈品级毛利率水平。'},
+
+  // 2. Footbed & Core Craft (4)
+  {id:'cork_latex_core', name:'天然软木乳胶鞋床核心', abbr:'CORK', hq:'伊比利亚 / 德国制',
+   capabilityLabels:['葡萄牙/西班牙软木','100% 天然乳胶粘合','核心专利壁垒'],
+   products:['可随脚型自适应塑形的软木层','高弹性天然乳胶抗压基质','零化学粘合剂环保配方'],
+   groupId:'footbed', topics:['cork_anatomy'], listed:false, exchange:'', ticker:'', country:'葡萄牙/德国',
+   one:'Birkenstock 不可复制的灵魂部件，由伊比利亚半岛天然栓皮栎树皮颗粒与天然乳胶混合烘焙压制而成',
+   route:'穿着数周后软木乳胶会根据每位用户的足弓高低与步态压力产生微米级永久贴合形变，形成“越穿越合脚”的极强复购粘性。',
+   metric:'全球绝大部分竞争对手因成本与工艺难度改用全注塑发泡，唯 Birkenstock 坚持重资产天然软木鞋床标准。'},
+  {id:'suede_jute_lining', name:'双层黄麻与翻毛麂皮内衬', abbr:'JUTE', hq:'德国工艺标准',
+   capabilityLabels:['双层黄麻纤维增强','高透气吸湿麂皮','防撕裂结构骨架'],
+   products:['底层粗黄麻稳固鞋床轮廓','上层细黄麻导湿排汗网','亲肤植鞣/绒面麂皮表层'],
+   groupId:'footbed', topics:['cork_anatomy'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'包覆在软木乳胶芯体上下的双层天然黄麻织物与亲肤麂皮层，解决裸足穿着的吸汗与防裂难题',
+   route:'两层不同密度的黄麻分别承担结构拉力和水分导流，表层高克重翻毛麂皮直接接触足底，确保全年四季赤足或配袜皆舒适。',
+   metric:'配合立体足趾抓握杆（Toe Grip）与深跟杯设计，实现医学级足底压力均匀分散。'},
+  {id:'eva_outsole', name:'EVA 轻量高弹减震大底', abbr:'EVA', hq:'德国工厂自产',
+   capabilityLabels:['德国自有注塑线','骨形防滑纹路','可更换翻新设计'],
+   products:['轻量微孔 EVA 缓冲外底','经典骨骼波浪防滑底纹','全防水 EVA 涉水衍生款'],
+   groupId:'footbed', topics:['cork_anatomy'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'贴合于软木鞋床最底层的轻量化乙烯-醋酸乙烯共聚物（EVA）外底，兼顾城市步行缓震与耐磨寿命',
+   route:'通过自研配方平衡软木刚性与地面回弹感，并支持专业修鞋匠在磨损后单独更换大底而不损伤珍贵软木鞋床。',
+   metric:'同时衍生出高性价比全注塑 EVA 涉水凉鞋系列，成为吸引年轻入门客群的流量入口。'},
+  {id:'naturgewolltes_gehen', name:'1774 自然步态矫形哲学', abbr:'ORTH', hq:'德国 250+ 年传承',
+   capabilityLabels:['1774 年创立基因','Naturgewolltes Gehen','足部健康科学'],
+   products:['标准版与窄版双鞋楦体系','解剖学五区足弓支撑标准','医护/厨师专业劳保分支'],
+   groupId:'footbed', topics:['ortho_heritage'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'贯穿 Birkenstock 250 余年历史的“自然意愿行走（Naturgewolltes Gehen）”生物力学设计理念',
+   route:'不同于传统时尚鞋履强迫双脚适应鞋型，坚持让鞋床结构模仿人体踩在柔软沙滩上的自然受力分布。',
+   metric:'正因为具备真实的矫形舒适功能而非纯粹外观潮流，使 Birkenstock 成功穿越多次时尚周期波动。'},
+
+  // 3. Manufacturing Network (5)
+  {id:'pasewalk_plant', name:'Pasewalk 帕瑟瓦尔克新工厂', abbr:'PASW', hq:'德国梅克伦堡-前波莫瑞州',
+   capabilityLabels:['德国北部新建超级厂','高度自动化产线','核心增量产能引擎'],
+   products:['高度自动化 EVA 部件与大底','自动化鞋床压制与组装线','供给欧美与亚太新增需求'],
+   groupId:'manufacturing', topics:['german_plants','capex_expansion'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'Birkenstock 近年来在德国北部重金新建的现代化旗舰制造基地，显著缓解了全球长期供不应求的产能瓶颈',
+   route:'引入高精度自动化模具与机械臂协同产线，在保留“德国制造”工艺标准的同时大幅提升单人产出效率与单位成本吸收能力。',
+   metric:'FY2026 产能爬坡与更好的工厂吸收率有效对冲了部分原材料通胀与关税压力。'},
+  {id:'gorlitz_plant', name:'Görlitz 格尔利茨核心制造厂', abbr:'GORL', hq:'德国萨克森州',
+   capabilityLabels:['德国最大主力工厂之一','2026 持续扩建中','软木鞋床核心产地'],
+   products:['大批量软木乳胶鞋床成型','经典 Arizona / Boston 整鞋组装','2026 年技改与扩建主力'],
+   groupId:'manufacturing', topics:['german_plants'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'位于德国萨克森州的 Birkenstock 规模最大核心制造基地之一，承担全球主力鞋床与成品组装任务',
+   route:'2026 年 8 月公司明确 Görlitz 厂区的扩建与设备翻新工程全面按计划推进，为 2027 年 10% 年产能增速提供核心保障。',
+   metric:'汇聚数千名熟练德国制鞋技师与自动化压合产线，是公司“德国直造”护城河的压舱石。'},
+  {id:'wittichenau_plant', name:'Wittichenau 维蒂谢瑙工厂', abbr:'WITT', hq:'德国萨克森州',
+   capabilityLabels:['2026 扩产重点节点','德国东部产业带','精益制造升级'],
+   products:['专业鞋床与组件精加工','闭趾鞋与复杂工艺线分担','与 Görlitz 形成双子星协同'],
+   groupId:'manufacturing', topics:['german_plants'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'与 Görlitz 相邻的萨克森州重要制造基地，2026 年同步推进产能扩张与产线现代化升级',
+   route:'重点承接高附加值闭趾鞋（Closed-Toe）与季节性新品的柔性制造任务，降低单一爆款切换对主产线的干扰。',
+   metric:'2026 年 8 月管理层点名确认 Wittichenau 扩建进度完全符合三年产能规划时间表。'},
+  {id:'bernstadt_linz', name:'Bernstadt & Linz am Rhein 基地', abbr:'BERN', hq:'德国萨克森 / 莱茵兰',
+   capabilityLabels:['百年研发与总部渊源','核心模具与皮革加工','100% 欧盟品控'],
+   products:['鞋床模具设计与研发中心','高端皮革冲压与扣件装配','德国制造供应链中枢'],
+   groupId:'manufacturing', topics:['german_plants','ortho_heritage'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'承载 Birkenstock 历史根基（Linz am Rhein）与德国组件制造（Bernstadt）的双重枢纽',
+   route:'负责核心模具开发、特种皮革处理及高端系列小批量精密加工，把控从原料进厂到成鞋出库的全链路品控。',
+   metric:'确保几乎 100% 核心鞋床均在德国本土完成最终成型与质检。'},
+  {id:'arouca_portugal', name:'葡萄牙 Arouca 扩建基地', abbr:'AROU', hq:'葡萄牙阿罗卡',
+   capabilityLabels:['欧洲第二制造支点','鞋面裁剪与缝制','2026 同步扩建'],
+   products:['复杂皮革鞋面精密缝制','闭趾鞋/靴类部件配套','直连德国总装工厂快线'],
+   groupId:'manufacturing', topics:['portugal_capacity'], listed:false, exchange:'', ticker:'', country:'葡萄牙',
+   one:'Birkenstock 设于葡萄牙传统制鞋重镇阿罗卡的战略级自有工厂，专注高难度鞋面与闭趾鞋组件生产',
+   route:'2026 年持续加码 Arouca 厂房扩建，与德国南部/东部总装线形成高效欧陆内部闭环，并紧邻伊比利亚软木原产地。',
+   metric:'支撑公司将闭趾鞋（Clogs/Boots/Sneakers）占比提升并实现每年 10% 总产量增长。'},
+
+  // 4. Products & 1774 (5)
+  {id:'boston_clog', name:'Boston 勃肯包头鞋 (50 周年)', abbr:'BOST', hq:'1976-2026 经典图标',
+   capabilityLabels:['2026 年诞生 50 周年','秋冬闭趾鞋绝对爆款','高客单价溢价引擎'],
+   products:['经典麂皮 / 油蜡皮 Boston 木屐','50 周年纪念限定版','假日银色铆钉 Amalfi 皮革款'],
+   groupId:'products', topics:['iconic_clogs'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'诞生于 1976 年、在 2026 年迎来 50 周年里程碑的 Birkenstock 第一大增长引擎与社交爆款鞋型',
+   route:'凭借单扣包头极简廓形完美切入秋冬通勤与居家外穿场景，彻底打破品牌仅靠夏季凉鞋创收的传统局限。',
+   metric:'闭趾鞋单价显著高于开放式凉鞋，持续拉动集团整体平均售价（ASP）与毛利率上行。'},
+  {id:'arizona_sandal', name:'Arizona 双搭扣经典凉鞋', abbr:'ARIZ', hq:'1973 年问世常青款',
+   capabilityLabels:['全球认知度最高单品','男女通吃常青款','Droplet 金属扣升级'],
+   products:['双带可调金属扣 Arizona','软木+EVA 轻量及全防水版','2026 假日光泽 Amalfi 皮革款'],
+   groupId:'products', topics:['iconic_clogs'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'自 1973 年问世以来风靡半个世纪的标志性双搭扣凉鞋，Birkenstock 全球认知度的基石单品',
+   route:'通过每年精细迭代鞋扣造型（如 2026 假日季 Droplet 水滴形金属扣）、皮革纹理与配色保持常青生命力。',
+   metric:'在欧美夏秋季节及亚太全年温暖市场保持稳定高复购率，为品牌提供源源不断的现金流。'},
+  {id:'birkenstock_1774', name:'Birkenstock 1774 高端支线', abbr:'1774', hq:'法国巴黎 / 全球精品店',
+   capabilityLabels:['奢侈品定位支线','5.7万-9.9万日元定价','2026.06 50周年大作'],
+   products:['Northeast Providence 8 款限定','1774 专属全皮包边鞋床','顶奢买手店与官网限定发售'],
+   groupId:'products', topics:['luxury_1774'], listed:false, exchange:'', ticker:'', country:'法国/德国',
+   one:'以品牌创立年份命名的最高端创意与奢侈品支线，驻扎巴黎负责前沿材质实验与顶奢形象拔高',
+   route:'2026 年 6 月推出致敬 Boston 50 周年的“Northeast Providence”8 款系列，采用帆布、拉菲草与小牛皮重塑经典，单价高达 8–9.9 万日元。',
+   metric:'以极少量高溢价限定发售拉升主品牌天花板，成为全球买手店与时尚编辑追逐的稀缺藏品。'},
+  {id:'naples_gizeh', name:'Naples 莫卡辛 & Gizeh 矩阵', abbr:'NAPL', hq:'全季候扩张产品线',
+   capabilityLabels:['莫卡辛缝线闭趾鞋','夹趾优雅款 Gizeh','拓展正装/通勤场景'],
+   products:['Naples Wrapped 莫卡辛懒人鞋','Gizeh 人字夹趾优雅凉鞋','多季候全场景鞋履矩阵'],
+   groupId:'products', topics:['iconic_clogs','luxury_1774'], listed:false, exchange:'', ticker:'', country:'德国',
+   one:'以 Naples 莫卡辛包头鞋和 Gizeh 人字凉鞋为代表的新兴增长梯队，持续拓宽穿着场合边界',
+   route:'Naples 将传统意式莫卡辛缝线融入软木鞋床，切入商务休闲与春秋通勤刚需，丰富非凉鞋类 SKU 收入占比。',
+   metric:'1774 线亦将 Naples Wrapped 纳入 2026 重点重塑廓形，验证新品类的溢价潜力。'},
+  {id:'holiday_amalfi', name:'Amalfi 假日皮革与高端材质', abbr:'AMAL', hq:'2026.12 全球节日季',
+   capabilityLabels:['2026.12 假日上新','光泽 Amalfi 皮革','Droplet 精工金属扣'],
+   products:['全黑皮革包边软木鞋床款','Piumato 皮革同色内衬','节庆礼品高客单价组合'],
+   groupId:'products', topics:['luxury_1774'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'2026 年 12 月节日季推出的高质感材质升级系列，瞄准礼品消费与高端女性客群',
+   route:'用高光泽 Amalfi 皮革、同色 Piumato 皮革包覆鞋床内衬及银色花型铆钉，将日用拖鞋转化为轻奢礼品。',
+   metric:'在日本市场定价 27,500 日元起，持续优化产品结构向高毛利、高 ASP 迁移。'},
+
+  // 5. Collabs & B2B (4)
+  {id:'kith_collab', name:'Kith 纽约街头联名', abbr:'KITH', hq:'美国纽约',
+   capabilityLabels:['2026 假日 Kithmas','北美潮流风向标','高二级市场溢价'],
+   products:['Kith x Birkenstock 假日限定','联合 Coca-Cola/Braun 同台企划','全美旗舰店抽签秒罄'],
+   groupId:'collabs', topics:['global_collabs'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'纽约顶级街头生活方式品牌 Kith，于 2026 年假日“Kithmas”企划中再度携手 Birkenstock 推出限定鞋款',
+   route:'借力 Kith 在北美 Z 世代与球鞋收藏圈的极高号召力，强化品牌在年轻男性与街头玩家心中的潮流地位。',
+   metric:'联名款常年保持极低折扣率与秒罄热度，低成本反哺主线 Boston 与 Arizona 销量。'},
+  {id:'atmos_adam', name:'atmos & Adam et Rope 别注', abbr:'ATMS', hq:'日本东京',
+   capabilityLabels:['2026 东京潮流联名','atmos 首次星辰别注','Adam et Rope 冬绒款'],
+   products:['atmos 星辰元素定制 Boston','Adam et Rope 黑麂皮绒毛限定','亚洲时尚选品风向标'],
+   groupId:'collabs', topics:['global_collabs','regional_growth'], listed:false, exchange:'', ticker:'', country:'日本',
+   one:'日本最具代表性的球鞋买手店 atmos 与时尚选品店 Adam et Rope，于 2026 年冬密集推出独家别注款',
+   route:'atmos 首次定制星辰图案 Boston，Adam et Rope 则主推黑麂皮配蓬松内里绒毛的冬季款，深度契合亚洲本地审美。',
+   metric:'助推 Birkenstock 在日本及亚太高净值潮流人群中实现常态化溢价动销。'},
+  {id:'oliver_bonas', name:'Oliver Bonas 英国精选零售', abbr:'OBON', hq:'英国伦敦',
+   capabilityLabels:['2026.05 新引入伙伴','英国生活方式连锁','严选 B2B 增量'],
+   products:['精选高女性向生活方式门店铺货','标准正价陈列合作','欧洲精品百货补充网络'],
+   groupId:'collabs', topics:['b2b_allocation'], listed:false, exchange:'', ticker:'', country:'英国',
+   one:'2026 年 5 月正式获批引入 Birkenstock 鞋履销售的英国知名独立生活方式与服饰零售品牌',
+   route:'体现了公司“只选调性契合、坚持正价销售的精选 B2B 伙伴”的严苛扩网纪律，避开低端折扣大卖场。',
+   metric:'支撑 EMEA 地区 FY2026 实现 14% 的稳健双位数营收增长。'},
+  {id:'us_b2b_partners', name:'北美精选 B2B 与配额管控', abbr:'B2B', hq:'美国 / 全球批发',
+   capabilityLabels:['FY26 €1,471M (62.6%)','CC +16% 强增长','FY27 美国主动控盘'],
+   products:['核心百货与运动潮流大客户','严格限额供货与零清仓政策','门店陈列品牌专区共建'],
+   groupId:'collabs', topics:['b2b_allocation','regional_growth'], listed:false, exchange:'', ticker:'', country:'美国',
+   one:'贡献集团 62.6% 营收（€1,471M）的全球核心批发 B2B 网络，涵盖头部百货与专业运动鞋履零售商',
+   route:'在 FY2026 实现 16% 恒定汇率高增后，管理层于 2026 年 12 月主动宣布在 FY2027 收紧美国市场配额，防范渠道过度饱和。',
+   metric:'“宁可短期放缓北美增速（FY27 预算持平），绝不牺牲全价率与品牌稀缺性”的典型奢侈品操盘思路。'},
+
+  // 6. Channels & Regions (3)
+  {id:'americas_market', name:'美洲核心营收基石', abbr:'AMER', hq:'美国 / 加拿大 / 拉美',
+   capabilityLabels:['FY26 €1,176M (50%)','报告 +8% / CC +14%','FY27 主动调结构持平'],
+   products:['高客单价闭趾鞋主战场','美国核心百货与官网直营','应对美国关税与配额重塑'],
+   groupId:'channels', topics:['regional_growth','b2b_allocation'], listed:false, exchange:'', ticker:'', country:'美洲',
+   one:'占据集团整整一半营收（€1,176M）的最大区域市场，FY2026 按恒定汇率稳健增长 14%',
+   route:'面对 FY26 美国关税逆风与短期市场执行调整，公司在 FY27 主动对美国分销进行战略重置（预算持平），夯实健康库存。',
+   metric:'Q4 FY26 美洲仍录得 13% 报告增长（12% CC），展现出强大的底层终端消费需求。'},
+  {id:'emea_market', name:'EMEA 欧洲与中东大本营', abbr:'EMEA', hq:'德国 / 欧洲 / 中东',
+   capabilityLabels:['FY26 €896M (38.1%)','+14% 稳定双位数','53 家自营 DTC 门店'],
+   products:['FY26 净增 11 家欧洲直营店','本土高复购 DTC 官网生态','FY27 指引低双位数增长'],
+   groupId:'channels', topics:['regional_growth','dtc_retail'], listed:false, exchange:'', ticker:'', country:'欧洲',
+   one:'Birkenstock 发源地与第二大营收引擎，FY2026 创收 €896M（占比 38.1%），报告与恒定汇率均大增 14%',
+   route:'FY2026 在 EMEA 净新开 11 家自营门店使区域门店总数达 53 家，Q4 增速进一步加速至 16%。',
+   metric:'在宏观环境承压的欧洲零售市场中，FY2027 仍被赋予低双位数增长的高确定性指引。'},
+  {id:'apac_china_growth', name:'APAC 亚太与中国高增引擎', abbr:'APAC', hq:'中国 / 日本 / 亚太',
+   capabilityLabels:['FY26 €276M (CC +29%)','中国市场暴增近 40%','57 家亚太自营门店'],
+   products:['FY26 亚太净增 16 家直营店','中国大陆直营旗舰与电商破圈','FY27 指引 20% 低至中段增长'],
+   groupId:'channels', topics:['regional_growth','dtc_retail'], listed:false, exchange:'', ticker:'', country:'亚太',
+   one:'全球增长最快的战略新区，FY2026 营收达 €276M（报告 +25% / CC +29%），Q4 单季更飙升 30%',
+   route:'中国市场同比劲增近 40% 成为最大亮点，全年在亚太净开 16 家自营门店使总数达 57 家（反超 EMEA 的 53 家）。',
+   metric:'占集团总营收仅 11.7%，拥有极其广阔的渗透空间，FY2027 预计维持 20%+ 高增速。'},
+
+  // 7. Finance & Returns (3)
+  {id:'gross_ebitda_engine', name:'57.8% 毛利与 31.0% EBITDA', abbr:'EBIT', hq:'财务盈利模型',
+   capabilityLabels:['Adj. 毛利率 57.8%','Adj. EBITDA €728M','FY27 指引 ≥€790M'],
+   products:['高全价率直接定价权','欧洲新厂产能吸收降本','对冲汇率(-110bp)与关税'],
+   groupId:'finance', topics:['margin_ebitda'], listed:false, exchange:'', ticker:'', country:'德国/英国',
+   one:'跑赢绝大部分传统运动与休闲鞋履同行的奢侈品级盈利能力模型',
+   route:'FY2026 调整后毛利率 57.8%、调整后 EBITDA €728M（利润率 31.0%，超越管理层指引），调整后净利润 €365M（+6%）。',
+   metric:'FY2027 指引调整后毛利率回升至 58.0–58.5%，EBITDA 至少 €790M（31.2–31.7%），EPS €2.15–€2.30。'},
+  {id:'capex_expansion', name:'€113M 产能 CapEx 扩张', abbr:'CAPX', hq:'资本开支规划',
+   capabilityLabels:['FY26 CapEx €113M','FY25 CapEx €85M','支撑 10% 年产量增长'],
+   products:['Görlitz / Wittichenau 厂扩建','葡萄牙 Arouca 鞋面厂扩容','全球 37 家新直营店装修'],
+   groupId:'finance', topics:['capex_buyback','portugal_capacity'], listed:false, exchange:'', ticker:'', country:'欧洲',
+   one:'以重资产自建产能换取长期稀缺性与毛利护城河的纪律化资本开支引擎',
+   route:'FY2026 投入 €113M（FY25 为 €85M），重点投向德国与葡萄牙制造网络扩建及 37 家新增直营门店落地。',
+   metric:'完美匹配至 2027 年每年 10% 的产量增长目标，为亚太与闭趾鞋增量备足弹药。'},
+  {id:'buyback_leverage', name:'€661M 股票回购与现金流', abbr:'RETN', hq:'股东回报与资产负债表',
+   capabilityLabels:['FY26 回购 €661M','注销 1,900 万股','OCF €427M (+11%)'],
+   products:['流通股从 1.84 亿降至 1.65 亿','期末现金 €312M','净杠杆维持稳健 2.2x'],
+   groupId:'finance', topics:['capex_buyback'], listed:false, exchange:'', ticker:'', country:'全球',
+   one:'Birkenstock 在上市后展现出的强现金牛本色与果断股东回报机制',
+   route:'FY2026 经营现金流同比增长 11% 至 €427M，公司趁股价波动大手笔斥资 €661M 回购 1,900 万股（减少逾 10% 流通股）。',
+   metric:'净杠杆由 1.5x 温和升至 2.2x，仍处于极其安全的债务区间，持续增厚每股收益（EPS）。'}
+];
+
+const RELATION_COLORS = {
+  '控股治理': '#E08E45',
+  '鞋床工艺': '#D97706',
+  '自有制造': '#10B981',
+  '产品矩阵': '#F59E0B',
+  '联名渠道': '#FB7185',
+  '区域门店': '#38BDF8',
+  '财务回报': '#A855F7'
+};
+
+const PRIORITY = [
+  'birkenstock_plc','cork_latex_core','pasewalk_plant','boston_clog','apac_china_growth','gross_ebitda_engine','kith_collab',
+  'oliver_reichert','ivica_krolo','l_catterton','financiere_agache',
+  'suede_jute_lining','eva_outsole','naturgewolltes_gehen',
+  'gorlitz_plant','wittichenau_plant','bernstadt_linz','arouca_portugal',
+  'arizona_sandal','birkenstock_1774','naples_gizeh','holiday_amalfi',
+  'atmos_adam','oliver_bonas','us_b2b_partners',
+  'americas_market','emea_market','capex_expansion','buyback_leverage'
+];
+
+const RELATIONS = [
+  {id:'r01', source:'oliver_reichert', target:'birkenstock_plc', type:'控股治理', label:'掌舵稀缺定价权与全球扩产战略', detail:'2013 年起担任 CEO，推动百年矫形鞋厂向高毛利奢侈/潮流蓝筹蜕变。'},
+  {id:'r02', source:'ivica_krolo', target:'buyback_leverage', type:'控股治理', label:'统筹 €113M 扩产与 €661M 回购平衡', detail:'2025.02 履新 CFO，维持 2.2x 稳健杠杆并引导 FY27 EBITDA 冲刺 ≥€790M。'},
+  {id:'r03', source:'l_catterton', target:'birkenstock_plc', type:'控股治理', label:'2021 €4B 控股赋能 DTC 与上市', detail:'注入奢侈品零售运营纪律，推动 DTC 占比提升至 37.4%（134 家门店）。'},
+  {id:'r04', source:'financiere_agache', target:'birkenstock_1774', type:'控股治理', label:'Arnault 家族赋能高定与时尚跃迁', detail:'协同 LVMH 生态资源打通顶奢设计语言，拔高全品牌定价天花板。'},
+  {id:'r05', source:'cork_latex_core', target:'birkenstock_plc', type:'鞋床工艺', label:'天然软木+乳胶构筑 250 年核心护城河', detail:'随脚型自适应塑形的专利结构，造就极高复购率与不可替代壁垒。'},
+  {id:'r06', source:'suede_jute_lining', target:'cork_latex_core', type:'鞋床工艺', label:'双层黄麻与麂皮提供结构与吸湿', detail:'上下双层黄麻增强抗拉防裂，亲肤麂皮支撑四季赤足穿着。'},
+  {id:'r07', source:'eva_outsole', target:'cork_latex_core', type:'鞋床工艺', label:'德国注塑 EVA 大底实现缓震与可翻新', detail:'轻量化骨骼防滑外底吸收地面冲击，磨损后可独立更换。'},
+  {id:'r08', source:'naturgewolltes_gehen', target:'cork_latex_core', type:'鞋床工艺', label:'1774 矫形生物力学定义自然步态', detail:'模拟赤足踩在沙滩上的受力分布，穿越多轮时尚周期依然长青。'},
+  {id:'r09', source:'pasewalk_plant', target:'birkenstock_plc', type:'自有制造', label:'德国北部自动化超级厂破解产能瓶颈', detail:'大幅提升单人产出效率与产能吸收率，支撑全球持续放量。'},
+  {id:'r10', source:'gorlitz_plant', target:'cork_latex_core', type:'自有制造', label:'萨克森州主力工厂规模压制软木鞋床', detail:'2026 年持续扩建升级，是“德国直造”品质保障的压舱石。'},
+  {id:'r11', source:'wittichenau_plant', target:'boston_clog', type:'自有制造', label:'柔性产线承接高复杂度闭趾鞋增量', detail:'与 Görlitz 形成双子星协同，高效生产秋冬木屐与复杂款。'},
+  {id:'r12', source:'bernstadt_linz', target:'gorlitz_plant', type:'自有制造', label:'输出核心鞋床模具研发与高端皮革加工', detail:'把控从欧盟原料入库到德制成品出厂的全链路严苛品控。'},
+  {id:'r13', source:'arouca_portugal', target:'wittichenau_plant', type:'自有制造', label:'葡萄牙鞋面厂直连德国总装闭环', detail:'紧邻软木产地并承担精密鞋面缝制，2026 同步扩建支撑 10% 年增产。'},
+  {id:'r14', source:'boston_clog', target:'birkenstock_plc', type:'产品矩阵', label:'50 周年现象级闭趾鞋拉升 ASP 与秋冬销售', detail:'1976-2026 五十周年里程碑，彻底打破夏季凉鞋季节性局限。'},
+  {id:'r15', source:'arizona_sandal', target:'birkenstock_plc', type:'产品矩阵', label:'半世纪常青双扣款贡献稳定现金底盘', detail:'全球认知度最高的入门与复购基石单品，持续微创新保鲜。'},
+  {id:'r16', source:'birkenstock_1774', target:'boston_clog', type:'产品矩阵', label:'巴黎高定团队重塑 50 周年 8 款限量', detail:'2026.06 推出 Northeast Providence 系列，定价高达 8–9.9 万日元。'},
+  {id:'r17', source:'naples_gizeh', target:'boston_clog', type:'产品矩阵', label:'莫卡辛与夹趾矩阵拓宽通勤休闲场景', detail:'丰富非凉鞋类闭趾 SKU，深化全季候穿戴渗透。'},
+  {id:'r18', source:'holiday_amalfi', target:'arizona_sandal', type:'产品矩阵', label:'Amalfi 光泽皮革与金属扣拉高节日客单价', detail:'2026.12 假日季上新，加速主线向轻奢礼品属性迁移。'},
+  {id:'r19', source:'kith_collab', target:'americas_market', type:'联名渠道', label:'2026 Kithmas 假日联名引爆北美潮流热度', detail:'借助纽约顶流街头号召力巩固 Z 世代与男性收藏客群。'},
+  {id:'r20', source:'atmos_adam', target:'apac_china_growth', type:'联名渠道', label:'日本潮流别注款深耕亚洲高端选品生态', detail:'atmos 星辰 Boston 与 Adam et Rope 冬款驱动亚太潮流溢价。'},
+  {id:'r21', source:'oliver_bonas', target:'emea_market', type:'联名渠道', label:'2026.05 新增英国精选生活方式零售网点', detail:'严格筛选坚持正价陈列的 B2B 伙伴，助推 EMEA 增长 14%。'},
+  {id:'r22', source:'us_b2b_partners', target:'americas_market', type:'联名渠道', label:'FY26 B2B +16% 后主动收紧 FY27 美国配额', detail:'拒绝过度铺货与折扣稀释，宁可短期调平北美指引也要守住全价率。'},
+  {id:'r23', source:'americas_market', target:'birkenstock_plc', type:'区域门店', label:'€1,176M 贡献集团整整 50% 营收', detail:'FY2026 恒定汇率 +14%，Q4 单季仍录得 13% 报告增长。'},
+  {id:'r24', source:'emea_market', target:'birkenstock_plc', type:'区域门店', label:'€896M 欧洲大本营 + 53 家自营门店', detail:'FY2026 净增 11 家直营店，FY2027 维持低双位数稳健增长指引。'},
+  {id:'r25', source:'apac_china_growth', target:'birkenstock_plc', type:'区域门店', label:'€276M (+29% CC) 与 57 家亚太自营门店', detail:'中国市场暴增近 40%，门店数反超欧洲，FY27 预计保持 20%+ 高增。'},
+  {id:'r26', source:'gross_ebitda_engine', target:'birkenstock_plc', type:'财务回报', label:'57.8% 毛利与 €728M EBITDA 超越指引', detail:'强定价权与欧洲新厂产能吸收有效对冲汇率逆风与美国关税。'},
+  {id:'r27', source:'capex_expansion', target:'pasewalk_plant', type:'财务回报', label:'FY26 投入 €113M 重点扩建欧陆工厂与门店', detail:'确保至 2027 年每年 10% 产量增长与 37 家新增直营店顺利落地。'},
+  {id:'r28', source:'gross_ebitda_engine', target:'buyback_leverage', type:'财务回报', label:'€427M 经营现金流支撑 €661M 大手笔回购', detail:'FY26 注销 1,900 万股流通盘，持续增厚调整后 EPS 至 €2.02 (+9%)。'},
+  {id:'r29', source:'cork_latex_core', target:'gross_ebitda_engine', type:'鞋床工艺', label:'不可替代功能壁垒转化为 31.0% EBITDA 率', detail:'功能粘性与零打折纪律构筑鞋履赛道罕见的类奢侈品财务表现。'},
+  {id:'r30', source:'apac_china_growth', target:'capex_expansion', type:'区域门店', label:'亚太净开 16 家直营门店牵引零售 CapEx', detail:'直营店扩张加速 DTC 占比提升至 37.4%，捕获更高终端零售毛利。'}
+];
+
+const ENTITY_META = {
+  birkenstock_plc: {
+    tag:'NYSE: BIRK · ~$6.01B',
+    stats:[
+      {label:'FY26 营收', value:'€2.35B', sub:'报告 +12% · CC +15%'},
+      {label:'Adj. EBITDA', value:'€728M', sub:'利润率 31.0% 超指引'},
+      {label:'自营门店', value:'134 家', sub:'FY26 净增 37 家'},
+      {label:'FY27 指引', value:'€2.53-2.56B', sub:'EBITDA ≥€790M'}
+    ]
+  },
+  oliver_reichert: {
+    tag:'CEO · 2013 执掌至今',
+    stats:[
+      {label:'核心策略', value:'饥饿配额', sub:'严控 B2B 严禁打折'},
+      {label:'制造坚守', value:'德国直造', sub:'拒绝外包低价代工'},
+      {label:'FY27 动作', value:'美国控盘', sub:'主动调平北美保调性'},
+      {label:'营收跨越', value:'€2.35B', sub:'创历史新高纪录'}
+    ]
+  },
+  ivica_krolo: {
+    tag:'CFO · 2025.02 履新',
+    stats:[
+      {label:'前任履历', value:'EMH', sub:'私募合伙人 + PwC'},
+      {label:'FY26 OCF', value:'€427M', sub:'同比稳健增长 +11%'},
+      {label:'股票回购', value:'€661M', sub:'缩减 1,900 万股'},
+      {label:'净杠杆率', value:'2.2x', sub:'期末现金 €312M'}
+    ]
+  },
+  l_catterton: {
+    tag:'控股私募 · 2021 入主',
+    stats:[
+      {label:'收购估值', value:'~€4.0B', sub:'2021 年控股交易'},
+      {label:'核心赋能', value:'DTC 扩张', sub:'直营占比达 37.4%'},
+      {label:'合作方', value:'Arnault', sub:'联合 LVMH 家族基金'},
+      {label:'资本里程碑', value:'NYSE IPO', sub:'2023 成功登陆纽交所'}
+    ]
+  },
+  financiere_agache: {
+    tag:'Arnault 家族 · 奢华背书',
+    stats:[
+      {label:'关联集团', value:'LVMH', sub:'控股 Christian Dior'},
+      {label:'协作方向', value:'奢侈品化', sub:'拔高 1774 线调性'},
+      {label:'毛利表现', value:'57.8%', sub:'类奢侈品级盈利能力'},
+      {label:'持股性质', value:'基石股东', sub:'联合 L Catterton'}
+    ]
+  },
+  cork_latex_core: {
+    tag:'核心专利 · 天然软木+乳胶',
+    stats:[
+      {label:'原料产地', value:'伊比利亚', sub:'葡萄牙/西班牙栓皮栎'},
+      {label:'核心特性', value:'记忆塑形', sub:'越穿越贴合个人足弓'},
+      {label:'粘合配方', value:'天然乳胶', sub:'环保高弹抗压结构'},
+      {label:'壁垒属性', value:'极高门槛', sub:'同行难仿重资产工艺'}
+    ]
+  },
+  suede_jute_lining: {
+    tag:'四层结构 · 黄麻+麂皮',
+    stats:[
+      {label:'骨架层', value:'双层黄麻', sub:'抗撕裂稳固轮廓'},
+      {label:'导湿性', value:'强吸汗', sub:'赤足穿着干爽透气'},
+      {label:'贴肤层', value:'翻毛麂皮', sub:'高克重亲肤柔软'},
+      {label:'护足设计', value:'深跟杯', sub:'分散足底步态压力'}
+    ]
+  },
+  eva_outsole: {
+    tag:'德国注塑 · EVA 缓震底',
+    stats:[
+      {label:'材质特性', value:'轻量 EVA', sub:'微孔高弹缓冲吸震'},
+      {label:'标志纹路', value:'骨骼波纹', sub:'经典防滑抓地专利'},
+      {label:'环保延寿', value:'可换大底', sub:'保护软木主体翻新'},
+      {label:'衍生系列', value:'全水洗', sub:'年轻入门高性价比线'}
+    ]
+  },
+  naturgewolltes_gehen: {
+    tag:'Since 1774 · 矫形哲学',
+    stats:[
+      {label:'历史渊源', value:'250+ 年', sub:'1774 德国制鞋世家'},
+      {label:'设计理念', value:'自然步态', sub:'模拟赤足踏沙受力'},
+      {label:'鞋楦体系', value:'双宽度', sub:'Regular 与 Narrow'},
+      {label:'穿越周期', value:'功能刚需', sub:'非纯外观快时尚鞋'}
+    ]
+  },
+  pasewalk_plant: {
+    tag:'德国北部 · 自动化超级厂',
+    stats:[
+      {label:'工厂定位', value:'增量主力', sub:'新建现代化旗舰基地'},
+      {label:'工艺亮点', value:'高自动化', sub:'EVA 与软木高效组装'},
+      {label:'财务贡献', value:'降本增效', sub:'提升产能吸收率'},
+      {label:'战略意义', value:'破除瓶颈', sub:'缓解长期供不应求'}
+    ]
+  },
+  gorlitz_plant: {
+    tag:'萨克森州 · 最大核心基地',
+    stats:[
+      {label:'产能地位', value:'主力大厂', sub:'核心鞋床与整鞋装配'},
+      {label:'2026 动态', value:'扩建翻新', sub:'进度完全符合预期'},
+      {label:'技师团队', value:'数千人', sub:'德国本土熟练工匠'},
+      {label:'产出目标', value:'+10%/年', sub:'支撑至 2027 规划'}
+    ]
+  },
+  wittichenau_plant: {
+    tag:'萨克森州 · 柔性升级厂',
+    stats:[
+      {label:'区域协同', value:'双子星', sub:'紧邻 Görlitz 基地'},
+      {label:'产品分工', value:'闭趾/精工', sub:'承接高复杂度新品'},
+      {label:'2026 动态', value:'产线扩容', sub:'8 月确认如期推进'},
+      {label:'交付价值', value:'降干扰', sub:'保障爆款稳定供应'}
+    ]
+  },
+  bernstadt_linz: {
+    tag:'德国总部 · 研发与模具中枢',
+    stats:[
+      {label:'历史坐标', value:'Linz', sub:'集团发源地与总部'},
+      {label:'核心职能', value:'模具研发', sub:'精密鞋床模具开发'},
+      {label:'制造协同', value:'Bernstadt', sub:'组件与高端皮革加工'},
+      {label:'品控标准', value:'100% 欧盟', sub:'严苛出厂质检闭环'}
+    ]
+  },
+  arouca_portugal: {
+    tag:'葡萄牙阿罗卡 · 鞋面重镇',
+    stats:[
+      {label:'核心工序', value:'鞋面缝制', sub:'复杂闭趾鞋面裁剪'},
+      {label:'2026 投资', value:'厂房扩建', sub:'€113M CapEx 重点'},
+      {label:'区位优势', value:'近软木源', sub:'紧邻伊比利亚产区'},
+      {label:'供应链', value:'直连德国', sub:'欧陆内部高效闭环'}
+    ]
+  },
+  boston_clog: {
+    tag:'1976-2026 · 50 周年爆款',
+    stats:[
+      {label:'周年节点', value:'50 周年', sub:'1976 年经典诞生'},
+      {label:'增长贡献', value:'第一引擎', sub:'撬动秋冬全季销售'},
+      {label:'单价优势', value:'高 ASP', sub:'闭趾鞋毛利更优'},
+      {label:'破圈属性', value:'社交爆款', sub:'兼具居家与通勤穿搭'}
+    ]
+  },
+  arizona_sandal: {
+    tag:'1973 经典 · 全球认知图标',
+    stats:[
+      {label:'经典地位', value:'常青树', sub:'品牌全球名片单品'},
+      {label:'2026 升级', value:'水滴扣', sub:'Amalfi 光泽皮新品'},
+      {label:'客群覆盖', value:'全年龄段', sub:'男女通用极高复购'},
+      {label:'财务角色', value:'现金底盘', sub:'稳定低营销获客'}
+    ]
+  },
+  birkenstock_1774: {
+    tag:'巴黎 1774 · 顶奢创意支线',
+    stats:[
+      {label:'2026 大作', value:'50周年款', sub:'Northeast Providence'},
+      {label:'日本定价', value:'5.7-9.9万', sub:'日元区间奢华定位'},
+      {label:'材质突破', value:'帆布/拉菲草', sub:'全皮包边高级工艺'},
+      {label:'战略使命', value:'拉升调性', sub:'占领顶奢买手店'}
+    ]
+  },
+  naples_gizeh: {
+    tag:'全季扩张 · Naples & Gizeh',
+    stats:[
+      {label:'闭趾新锐', value:'Naples', sub:'莫卡辛懒人鞋廓形'},
+      {label:'夹趾代表', value:'Gizeh', sub:'优雅轻便夏季主力'},
+      {label:'场景突破', value:'商务休闲', sub:'切入春秋通勤刚需'},
+      {label:'高端联动', value:'1774 重塑', sub:'推出全皮与帆布变奏'}
+    ]
+  },
+  holiday_amalfi: {
+    tag:'2026.12 假日季 · 材质升级',
+    stats:[
+      {label:'核心材质', value:'Amalfi', sub:'高光泽细腻皮革'},
+      {label:'内衬升级', value:'Piumato', sub:'同色全皮包边鞋床'},
+      {label:'细节工艺', value:'银色铆钉', sub:'花型排列与水滴扣'},
+      {label:'日本售价', value:'¥27,500', sub:'锁定节日礼品消费'}
+    ]
+  },
+  kith_collab: {
+    tag:'2026 Kithmas · 纽约潮流联名',
+    stats:[
+      {label:'合作节点', value:'2026.12', sub:'Kithmas 假日大企划'},
+      {label:'联动品牌', value:'Kith NY', sub:'巩固北美年轻潮流圈'},
+      {label:'销售表现', value:'限量秒罄', sub:'零折扣拉高品牌势能'},
+      {label:'辐射效应', value:'反哺主线', sub:'带动 Boston 关注度'}
+    ]
+  },
+  atmos_adam: {
+    tag:'东京潮流联名 · atmos & Adam',
+    stats:[
+      {label:'球鞋渠道', value:'atmos', sub:'首次推出星辰 Boston'},
+      {label:'选品渠道', value:'Adam et Rope', sub:'黑麂皮绒毛冬款'},
+      {label:'区域作用', value:'亚太破圈', sub:'精准触达亚洲潮人'},
+      {label:'动销表现', value:'全价稀缺', sub:'提升日本市场溢价'}
+    ]
+  },
+  oliver_bonas: {
+    tag:'2026.05 引入 · 英国精选 B2B',
+    stats:[
+      {label:'合作时间', value:'2026.05', sub:'严选新增零售伙伴'},
+      {label:'门店属性', value:'生活方式', sub:'高调性英国连锁'},
+      {label:'分销原则', value:'全价陈列', sub:'拒绝低端折扣渠道'},
+      {label:'区域贡献', value:'EMEA', sub:'助推欧洲增长 14%'}
+    ]
+  },
+  us_b2b_partners: {
+    tag:'€1,471M B2B · 2027 美国控盘',
+    stats:[
+      {label:'FY26 B2B', value:'€1,471M', sub:'占比 62.6% · CC +16%'},
+      {label:'FY27 策略', value:'配额重置', sub:'主动压平美国增速'},
+      {label:'渠道管控', value:'零清仓', sub:'守卫全价零售生态'},
+      {label:'长期逻辑', value:'品牌优先', sub:'以稀缺换取高毛利'}
+    ]
+  },
+  americas_market: {
+    tag:'美洲市场 · 50% 营收支柱',
+    stats:[
+      {label:'FY26 营收', value:'€1,176M', sub:'报告 +8% · CC +14%'},
+      {label:'Q4 表现', value:'+13%', sub:'CC +12% 需求坚挺'},
+      {label:'FY27 预算', value:'持平重置', sub:'主动整理美国分销'},
+      {label:'核心挑战', value:'关税汇率', sub:'靠定价与产能对冲'}
+    ]
+  },
+  emea_market: {
+    tag:'EMEA 大本营 · 53 家直营店',
+    stats:[
+      {label:'FY26 营收', value:'€896M', sub:'占比 38.1% · +14% YoY'},
+      {label:'Q4 加速', value:'+16%', sub:'报告与恒定汇率一致'},
+      {label:'直营网络', value:'53 家', sub:'FY26 净增 11 家门店'},
+      {label:'FY27 指引', value:'低双位数', sub:'欧洲持续稳健扩张'}
+    ]
+  },
+  apac_china_growth: {
+    tag:'APAC 增长极 · 中国近 +40%',
+    stats:[
+      {label:'FY26 营收', value:'€276M', sub:'报告 +25% · CC +29%'},
+      {label:'中国引擎', value:'~+40%', sub:'领跑全球所有市场'},
+      {label:'直营门店', value:'57 家', sub:'FY26 净增 16 家反超欧洲'},
+      {label:'FY27 指引', value:'20%+ CC', sub:'低至中段二十位数'}
+    ]
+  },
+  gross_ebitda_engine: {
+    tag:'57.8% 毛利 · 31.0% EBITDA',
+    stats:[
+      {label:'Adj. 毛利率', value:'57.8%', sub:'FY27 指引 58.0-58.5%'},
+      {label:'Adj. EBITDA', value:'€728M', sub:'31.0% 跑赢业绩指引'},
+      {label:'Adj. 净利润', value:'€365M', sub:'EPS €2.02 (+9%)'},
+      {label:'FY27 EBITDA', value:'≥€790M', sub:'利润率 31.2-31.7%'}
+    ]
+  },
+  capex_expansion: {
+    tag:'€113M CapEx · 10% 扩产',
+    stats:[
+      {label:'FY26 CapEx', value:'€113M', sub:'FY25 €85M (+33%)'},
+      {label:'产线投向', value:'德葡工厂', sub:'Görlitz/Wittichenau/Arouca'},
+      {label:'门店投向', value:'+37 家店', sub:'全球直营扩至 134 家'},
+      {label:'产能目标', value:'+10%/年', sub:'稳步扩张至 2027 年'}
+    ]
+  },
+  buyback_leverage: {
+    tag:'€661M 回购 · 2.2x 净杠杆',
+    stats:[
+      {label:'FY26 回购', value:'€661M', sub:'回购注销 1,900 万股'},
+      {label:'股本缩减', value:'1.65 亿股', sub:'上年同期 1.84 亿股'},
+      {label:'FY26 OCF', value:'€427M', sub:'现金流同比 +11%'},
+      {label:'净杠杆', value:'2.2x', sub:'期末现金 €312M'}
+    ]
+  }
+};
+
+const byId = new Map(COMPANIES.map(c => [c.id, c]));
+const groupById = new Map(GROUPS.map(g => [g.id, g]));
+const topicName = id => TOPICS[id]?.name || id;
+const listing = c => [c.exchange, c.ticker].filter(Boolean).join(' ');
+const relationsFor = id => RELATIONS.filter(r => r.source === id || r.target === id);
+const peersOf = id => new Set(relationsFor(id).flatMap(r => [r.source, r.target]));
+const companyGroups = c => GROUPS.filter(g => g.id === c.groupId || c.topics.some(t => g.topics.includes(t)));
+
+/* =========================================================
+   2. INTERACTIVE 3D IPHONE 18 PRO MAX & A20 PRO CUTAWAY (Three.js r128)
+   ========================================================= */
+class BirkenstockFootbedScene {
+  constructor(stage, {onState, onSelectGroup, onError, onReady}) {
+    this.stage = stage;
+    this.onState = onState;
+    this.onSelectGroup = onSelectGroup;
+    this.onError = onError;
+    this.state = {
+      topic: null,
+      group: null,
+      playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      speed: 1,
+      interior: false,
+      separation: 0,
+      focusedGroups: []
+    };
+    this.phase = 0;
+    this.explode = 0;
+    this.interiorBlend = 0;
+    this.suspended = false;
+    this.labels = [];
+    this.pulses = [];
+    this.focusRings = [];
+    this.shellMeshes = [];
+    this.explodeLayers = [];
+
+    this.target = new THREE.Vector3(0.0, 2.25, 0.0);
+    this.desiredTarget = this.target.clone();
+    this.theta = 0.54;
+    this.phi = 1.12;
+    this.desiredTheta = this.theta;
+    this.desiredPhi = this.phi;
+    this.zoom = 1.0;
+    this.desiredZoom = 1.0;
+    this.span = 7.4;
+    this.desiredSpan = 7.4;
+    this.dragging = false;
+    this.lastPtr = null;
+
+    if (typeof THREE === 'undefined') {
+      this.onError?.('三维渲染引擎加载失败，您仍可完整使用右侧 Birkenstock 生态图谱与筛选功能。');
+      return;
+    }
+    try {
+      this.renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, preserveDrawingBuffer: true});
+    } catch (e) {
+      this.onError?.('当前环境不支持 WebGL 三维渲染，您仍可完整使用右侧 Birkenstock 生态图谱与筛选功能。');
+      return;
+    }
+
+    this.renderer.setClearColor(0x09090c);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.stage.prepend(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
+
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    this.scene.add(this.ambientLight);
+    const key = new THREE.DirectionalLight(0xf6f9ff, 0.96);
+    key.position.set(14, 22, 18);
+    this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0x90d5ff, 0.56);
+    fill.position.set(-16, 12, -10);
+    this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xd8b4fe, 0.34);
+    rim.position.set(8, -6, -14);
+    this.scene.add(rim);
+
+    this.buildBirkenstockFootbed();
+    this.bindPointer();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.stage);
+
+    this.lastTime = performance.now();
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
+    onReady?.();
+    this.emit();
+  }
+
+  setTheme(isDark) {
+    if (!this.renderer) return;
+    this.renderer.setClearColor(isDark ? 0x09090c : 0xeef1f6);
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.70 : 0.84;
+    if (this.plinthMat) this.plinthMat.color.setHex(isDark ? 0x13161e : 0xdce2ec);
+    if (this.gridMat) this.gridMat.color.setHex(isDark ? 0x222836 : 0xc2ccd9);
+    if (this.titaniumMat) this.titaniumMat.color.setHex(isDark ? 0x3b404c : 0x5c6473);
+  }
+
+  mat(color, opts = {}) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: opts.roughness ?? 0.38,
+      metalness: opts.metalness ?? 0.35,
+      transparent: !!opts.transparent,
+      opacity: opts.opacity ?? 1,
+      emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+      emissiveIntensity: opts.emissiveIntensity ?? 0,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+  }
+
+  addBox(parent, w, h, d, x, y, z, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    parent.add(m);
+    return m;
+  }
+
+  addCyl(parent, rt, rb, h, x, y, z, mat, rotX = 0, rotZ = 0) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 28), mat);
+    m.position.set(x, y, z);
+    m.rotation.x = rotX;
+    m.rotation.z = rotZ;
+    parent.add(m);
+    return m;
+  }
+
+  addTube(parent, pts, radius, color, opacity = 0.85) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const geo = new THREE.TubeGeometry(curve, 28, radius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({color, roughness: 0.3, metalness: 0.25, transparent: opacity < 1, opacity});
+    const m = new THREE.Mesh(geo, mat);
+    parent.add(m);
+    return {mesh: m, curve};
+  }
+
+  addPulse(parent, curve, color, radius = 0.055, speed = 0.30, offset = 0) {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 10, 8),
+      new THREE.MeshBasicMaterial({color})
+    );
+    parent.add(m);
+    this.pulses.push({mesh: m, curve, speed, offset});
+    return m;
+  }
+
+  buildBirkenstockFootbed() {
+    const root = new THREE.Group();
+    this.scene.add(root);
+
+    // 1. Studio Grid Plinth with Birkenstock Cork Amber Halo
+    const baseGroup = new THREE.Group();
+    root.add(baseGroup);
+    this.plinthMat = this.mat(0x13110e, {roughness: 0.82, metalness: 0.14});
+    this.gridMat = this.mat(0x2a231c, {roughness: 0.9});
+    this.addBox(baseGroup, 6.4, 0.20, 5.6, 0, -0.10, 0, this.plinthMat);
+    for (let x = -2.4; x <= 2.41; x += 0.6) {
+      this.addBox(baseGroup, 0.012, 0.006, 4.8, x, 0.005, 0, this.gridMat);
+    }
+    for (let z = -2.0; z <= 2.01; z += 0.5) {
+      this.addBox(baseGroup, 5.6, 0.006, 0.012, 0, 0.005, z, this.gridMat);
+    }
+    const plinthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.05, 0.024, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xe08e45, transparent: true, opacity: 0.55})
+    );
+    plinthRing.rotation.x = Math.PI / 2;
+    plinthRing.position.y = 0.02;
+    baseGroup.add(plinthRing);
+
+    // Master Sandal Assembly (elevated & angled so silhouette, footbed & dual buckles read immediately)
+    const sandalRoot = new THREE.Group();
+    sandalRoot.position.set(0.0, 1.92, 0.0);
+    sandalRoot.rotation.set(0.32, -0.52, 0.08);
+    root.add(sandalRoot);
+
+    // Authentic Anatomical Birkenstock Footbed 2D Outline (heel at x=-1.65, toe at x=+1.75)
+    const createFootShape = (scaleX = 1, scaleZ = 1) => {
+      const sh = new THREE.Shape();
+      sh.moveTo(-1.62 * scaleX, 0.00);
+      sh.bezierCurveTo(-1.62 * scaleX,  0.48 * scaleZ, -1.10 * scaleX,  0.54 * scaleZ, -0.55 * scaleX,  0.48 * scaleZ);
+      // Inner medial arch waist
+      sh.bezierCurveTo(-0.10 * scaleX,  0.42 * scaleZ,  0.30 * scaleX,  0.64 * scaleZ,  0.88 * scaleX,  0.70 * scaleZ);
+      // Big toe & rounded forefoot
+      sh.bezierCurveTo( 1.48 * scaleX,  0.74 * scaleZ,  1.80 * scaleX,  0.38 * scaleZ,  1.76 * scaleX, -0.05 * scaleZ);
+      // Outer lateral toe curve
+      sh.bezierCurveTo( 1.72 * scaleX, -0.52 * scaleZ,  1.22 * scaleX, -0.74 * scaleZ,  0.62 * scaleX, -0.70 * scaleZ);
+      // Outer midfoot & heel curve
+      sh.bezierCurveTo( 0.05 * scaleX, -0.66 * scaleZ, -0.55 * scaleX, -0.58 * scaleZ, -1.12 * scaleX, -0.52 * scaleZ);
+      sh.bezierCurveTo(-1.52 * scaleX, -0.46 * scaleZ, -1.62 * scaleX, -0.26 * scaleZ, -1.62 * scaleX,  0.00);
+      return sh;
+    };
+
+    const makeSoleGeo = (depth, scaleX = 1, scaleZ = 1, bevel = 0.04) => {
+      const geo = new THREE.ExtrudeGeometry(createFootShape(scaleX, scaleZ), {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 4,
+        curveSegments: 36
+      });
+      geo.rotateX(Math.PI / 2);
+      return geo;
+    };
+
+    // Layer 1: EVA Shock-Absorbing Outsole (Bottom, explodes downward)
+    const evaGroup = new THREE.Group();
+    sandalRoot.add(evaGroup);
+    const evaMat = this.mat(0x1e293b, {roughness: 0.58, metalness: 0.22});
+    const evaMesh = new THREE.Mesh(makeSoleGeo(0.16, 1.01, 1.01, 0.03), evaMat);
+    evaMesh.position.y = -0.14;
+    evaGroup.add(evaMesh);
+    // Bone-pattern EVA tread ribs under sole
+    const treadMat = this.mat(0x38bdf8, {emissive: 0x0284c7, emissiveIntensity: 0.28, roughness: 0.45});
+    for (let x = -1.25; x <= 1.35; x += 0.36) {
+      const w = Math.abs(x) < 0.4 ? 0.88 : 1.06;
+      this.addBox(evaGroup, 0.14, 0.035, w, x, -0.32, 0.02, treadMat);
+    }
+    this.explodeLayers.push({group: evaGroup, dy: -0.68});
+
+    // Layer 2: Natural Cork-Latex Footbed Core + Double Jute Layer (Middle)
+    const corkGroup = new THREE.Group();
+    sandalRoot.add(corkGroup);
+    const corkMat = this.mat(0xc87d3b, {emissive: 0x92400e, emissiveIntensity: 0.22, roughness: 0.78, metalness: 0.05});
+    const corkMesh = new THREE.Mesh(makeSoleGeo(0.26, 1.00, 1.00, 0.045), corkMat);
+    corkMesh.position.y = 0.14;
+    corkGroup.add(corkMesh);
+
+    // Double Jute Structural Rim Accent
+    const juteMat = this.mat(0x10b981, {emissive: 0x059669, emissiveIntensity: 0.35, roughness: 0.50});
+    const juteMesh = new THREE.Mesh(makeSoleGeo(0.035, 1.015, 1.015, 0.015), juteMat);
+    juteMesh.position.y = 0.02;
+    corkGroup.add(juteMesh);
+    this.explodeLayers.push({group: corkGroup, dy: -0.16});
+
+    // Layer 3: Suede Footbed Liner + Toe Grip & Deep Heel Cup (Upper-Middle)
+    const suedeGroup = new THREE.Group();
+    sandalRoot.add(suedeGroup);
+    const suedeMat = this.mat(0xd99b66, {emissive: 0xb45309, emissiveIntensity: 0.16, roughness: 0.85, metalness: 0.04});
+    const suedeMesh = new THREE.Mesh(makeSoleGeo(0.055, 0.94, 0.93, 0.025), suedeMat);
+    suedeMesh.position.y = 0.22;
+    suedeGroup.add(suedeMesh);
+
+    // Raised Footbed Perimeter Wall (Heel Cup & Toe Rim)
+    const rimCurvePts = [];
+    const shapePts = createFootShape(0.97, 0.97).getPoints(48);
+    for (const pt of shapePts) rimCurvePts.push(new THREE.Vector3(pt.x, 0.23, -pt.y));
+    rimCurvePts.push(rimCurvePts[0].clone());
+    const rimCurve = new THREE.CatmullRomCurve3(rimCurvePts, true);
+    const rimMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(rimCurve, 72, 0.068, 10, true),
+      corkMat
+    );
+    suedeGroup.add(rimMesh);
+
+    // Anatomical Toe Grip Bar & Arch Support Ridge
+    this.addCyl(suedeGroup, 0.05, 0.05, 0.92, 0.96, 0.23, -0.02, suedeMat, Math.PI / 2, 0);
+    this.explodeLayers.push({group: suedeGroup, dy: 0.32});
+
+    // Layer 4: Iconic Arizona Dual Leather Straps + Metallic Pin Buckles (Top, explodes upward)
+    const upperGroup = new THREE.Group();
+    sandalRoot.add(upperGroup);
+    this.glassMat = new THREE.MeshStandardMaterial({
+      color: 0x5c3419, roughness: 0.44, metalness: 0.16, transparent: true, opacity: 0.94
+    });
+    const buckleMat = this.mat(0xf59e0b, {emissive: 0xd97706, emissiveIntensity: 0.38, roughness: 0.20, metalness: 0.88});
+    const rivetMat  = this.mat(0xfbbf24, {roughness: 0.18, metalness: 0.92});
+
+    const buildStrap = (xCenter, halfWidthZ, archHeight, strapWidthX) => {
+      const strapPts = [
+        new THREE.Vector3(xCenter, 0.16, -halfWidthZ),
+        new THREE.Vector3(xCenter, 0.44 + archHeight * 0.55, -halfWidthZ * 0.72),
+        new THREE.Vector3(xCenter, 0.56 + archHeight, 0.0),
+        new THREE.Vector3(xCenter, 0.44 + archHeight * 0.55,  halfWidthZ * 0.72),
+        new THREE.Vector3(xCenter, 0.16,  halfWidthZ)
+      ];
+      const curve = new THREE.CatmullRomCurve3(strapPts);
+      // Extrude flat wide strap along curve using tube + flattened scale on X
+      const strapGeo = new THREE.TubeGeometry(curve, 28, strapWidthX, 8, false);
+      strapGeo.scale(1.0, 0.28, 1.0);
+      const strapMesh = new THREE.Mesh(strapGeo, this.glassMat);
+      strapMesh.position.y = 0.28;
+      upperGroup.add(strapMesh);
+
+      // Metallic Rectangular Birkenstock Pin Buckle on outer lateral side (-Z)
+      const buckleGroup = new THREE.Group();
+      buckleGroup.position.set(xCenter, 0.52 + archHeight * 0.35, -halfWidthZ * 0.78);
+      buckleGroup.rotation.x = 0.72;
+      this.addBox(buckleGroup, strapWidthX * 1.45, 0.055, 0.30, 0, 0, 0, buckleMat);
+      this.addBox(buckleGroup, 0.045, 0.065, 0.24, 0, 0.01, 0, rivetMat);
+      upperGroup.add(buckleGroup);
+
+      // Side Rivet Stud
+      this.addCyl(upperGroup, 0.045, 0.045, 0.04, xCenter, 0.24, halfWidthZ * 0.95, rivetMat, Math.PI / 2, 0);
+    };
+
+    // Front Forefoot Strap & Instep Strap
+    buildStrap( 0.68, 0.66, 0.28, 0.34);
+    buildStrap(-0.18, 0.58, 0.42, 0.36);
+
+    this.explodeLayers.push({group: upperGroup, dy: 0.92});
+
+    // 5. Orbital Craft & Global Supply-Chain Rings
+    const flowGroup = new THREE.Group();
+    root.add(flowGroup);
+    const halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.38, 0.018, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0xe08e45, transparent: true, opacity: 0.45})
+    );
+    halo1.rotation.x = Math.PI / 2;
+    halo1.rotation.y = 0.16;
+    halo1.position.y = 1.92;
+    flowGroup.add(halo1);
+
+    const halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.08, 0.015, 10, 64),
+      new THREE.MeshBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.36})
+    );
+    halo2.rotation.x = Math.PI / 2;
+    halo2.rotation.y = -0.20;
+    halo2.position.y = 2.08;
+    flowGroup.add(halo2);
+
+    const bus1 = this.addTube(flowGroup, [[-1.65, 1.55, 0.45], [0.0, 1.25, 1.15], [1.65, 1.85, 0.35]], 0.018, 0xd97706, 0.72);
+    const bus2 = this.addTube(flowGroup, [[-1.45, 2.30, -0.55], [0.0, 2.75, -0.95], [1.45, 2.15, -0.45]], 0.018, 0x10b981, 0.72);
+    this.addPulse(flowGroup, bus1.curve, 0xf59e0b, 0.048, 0.32, 0.0);
+    this.addPulse(flowGroup, bus2.curve, 0x10b981, 0.046, 0.30, 0.5);
+
+    this.focusLayer = new THREE.Group();
+    root.add(this.focusLayer);
+  }
+
+  bindPointer() {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      this.dragging = true;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', e => {
+      if (!this.dragging || !this.lastPtr) return;
+      const dx = e.clientX - this.lastPtr.x;
+      const dy = e.clientY - this.lastPtr.y;
+      this.lastPtr = {x: e.clientX, y: e.clientY};
+      this.desiredTheta -= dx * 0.0075;
+      this.desiredPhi = Math.max(0.28, Math.min(1.42, this.desiredPhi - dy * 0.0065));
+    });
+    const end = e => {
+      this.dragging = false;
+      this.lastPtr = null;
+      if (dom.hasPointerCapture?.(e.pointerId)) dom.releasePointerCapture(e.pointerId);
+    };
+    dom.addEventListener('pointerup', end);
+    dom.addEventListener('pointercancel', end);
+    dom.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.desiredZoom = Math.max(0.55, Math.min(3.4, this.desiredZoom * f));
+    }, {passive: false});
+  }
+
+  overviewSpan() {
+    const asp = Math.max(0.45, this.aspect || 0.75);
+    return Math.max(6.8, 7.6 / asp);
+  }
+
+  resize() {
+    if (!this.renderer) return;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.aspect = w / h;
+    if (!this.state.group) {
+      this.desiredSpan = this.overviewSpan();
+      if (!this._sizedOnce) { this.span = this.desiredSpan; this._sizedOnce = true; }
+    }
+    this.updateCameraFrustum();
+  }
+
+  updateCameraFrustum() {
+    if (!this.camera || !this.aspect) return;
+    const halfH = this.span / 2;
+    const halfW = halfH * this.aspect;
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.zoom = this.zoom;
+    this.camera.updateProjectionMatrix();
+  }
+
+  overview() {
+    this.state.topic = null;
+    this.state.group = null;
+    this.labels = [];
+    this.desiredTarget.set(0.0, 2.25, 0.0);
+    this.desiredTheta = 0.54;
+    this.desiredPhi = 1.12;
+    this.desiredZoom = 1.0;
+    this.desiredSpan = this.overviewSpan();
+    this.emit();
+  }
+
+  reset() {
+    if (this.state.group) this.focusGroup(this.state.group, this.state.topic);
+    else this.overview();
+  }
+
+  front() {
+    this.desiredTheta = 0.02;
+    this.desiredPhi = 1.40;
+  }
+
+  focusGroup(groupId, topicObj = null) {
+    const g = groupById.get(groupId);
+    if (!g) return;
+    this.state.group = groupId;
+    this.state.topic = topicObj || TOPICS[g.topics[0]] || null;
+    this.labels = this.state.topic?.labels || [];
+    const [ax, ay, az] = g.anchor;
+    this.desiredTarget.set(ax * 0.5, ay, az);
+    const presets = {
+      core:       {theta: 0.32, phi: 1.12, zoom: 1.24},
+      models_mcp: {theta: 0.24, phi: 1.16, zoom: 1.56},
+      cloud_asic: {theta: -0.24, phi: 1.16, zoom: 1.56},
+      enterprise: {theta: 0.60, phi: 1.08, zoom: 1.40},
+      capital:    {theta: 2.62, phi: 1.08, zoom: 1.50},
+      safety_gov: {theta: 0.48, phi: 1.08, zoom: 1.30},
+      leadership: {theta: -0.46, phi: 1.08, zoom: 1.30}
+    };
+    const p = presets[groupId] || {theta: 0.5, phi: 1.12, zoom: 1.4};
+    this.desiredTheta = p.theta;
+    this.desiredPhi = p.phi;
+    this.desiredZoom = p.zoom;
+    if (['models_mcp','cloud_asic'].includes(groupId)) this.state.interior = true;
+    this.emit();
+  }
+
+  focusCompanyGroups(groupIds = []) {
+    this.state.focusedGroups = [...new Set(groupIds)];
+    while (this.focusLayer.children.length) {
+      const ch = this.focusLayer.children[0];
+      ch.geometry?.dispose();
+      ch.material?.dispose();
+      this.focusLayer.remove(ch);
+    }
+    this.focusRings = [];
+    for (const gid of this.state.focusedGroups) {
+      const g = groupById.get(gid);
+      if (!g) continue;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({color: new THREE.Color(g.color), transparent: true, opacity: 0.92, depthTest: false})
+      );
+      ring.position.set(g.anchor[0] * 0.65, g.anchor[1], g.anchor[2]);
+      ring.renderOrder = 30;
+      this.focusLayer.add(ring);
+      this.focusRings.push(ring);
+    }
+    this.emit();
+  }
+
+  setInterior(v) { this.state.interior = Boolean(v); this.emit(); }
+  setSeparation(v) { this.state.separation = Math.max(0, Math.min(1, Number(v) || 0)); this.emit(); }
+  togglePlay() { this.state.playing = !this.state.playing; this.emit(); }
+  setSpeed(v) { this.state.speed = Number(v) || 1; this.emit(); }
+  emit() { this.onState?.({...this.state}); }
+
+  projectToScreen(vec3) {
+    const v = vec3.clone().project(this.camera);
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+  }
+
+  updateOverlays() {
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (!w || !h) return;
+
+    const hotspotsEl = $('hotspots');
+    const linesEl = $('hotspot-lines');
+    const showHotspots = !this.state.group;
+    hotspotsEl.classList.toggle('hidden', !showHotspots);
+    linesEl.classList.toggle('hidden', !showHotspots);
+
+    if (showHotspots) {
+      let lineSvg = '';
+      if (!hotspotsEl.children.length) {
+        hotspotsEl.innerHTML = GROUPS.map(g =>
+          `<button class="hotspot" type="button" data-hotspot-group="${g.id}" style="--hs-color:${g.color}">${esc(g.name)}</button>`
+        ).join('');
+      }
+      GROUPS.forEach((g, i) => {
+        const btn = hotspotsEl.children[i];
+        if (!btn) return;
+        const p = this.projectToScreen(new THREE.Vector3(g.anchor[0] * 0.72, g.anchor[1], g.anchor[2]));
+        const tx = Math.max(68, Math.min(w - 68, p.x + g.hotspotOffset[0] * (w < 460 ? 0.55 : 0.86)));
+        const ty = Math.max(92, Math.min(h - 54, p.y + g.hotspotOffset[1] * (h < 460 ? 0.65 : 0.90)));
+        btn.style.left = tx + 'px';
+        btn.style.top = ty + 'px';
+        btn.classList.toggle('highlighted', this.state.focusedGroups.includes(g.id));
+        lineSvg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      });
+      linesEl.innerHTML = lineSvg;
+    }
+
+    const labelsEl = $('part-labels');
+    if (this.labels.length && this.state.group) {
+      if (labelsEl.children.length !== this.labels.length) {
+        labelsEl.innerHTML = this.labels.map(l => `<span class="part-label">${esc(l.text)}</span>`).join('');
+      }
+      this.labels.forEach((l, i) => {
+        const el = labelsEl.children[i];
+        if (!el) return;
+        const p = this.projectToScreen(new THREE.Vector3(l.point[0], l.point[1], l.point[2]));
+        el.style.left = Math.max(88, Math.min(w - 88, p.x)) + 'px';
+        el.style.top = Math.max(78, Math.min(h - 120, p.y - 12)) + 'px';
+      });
+    } else if (labelsEl.children.length) {
+      labelsEl.innerHTML = '';
+    }
+  }
+
+  tick(now) {
+    this.raf = requestAnimationFrame(this.tick);
+    if (this.suspended) return;
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+
+    const k = 1 - Math.exp(-dt * 7.5);
+    this.target.lerp(this.desiredTarget, k);
+    this.theta += (this.desiredTheta - this.theta) * k;
+    this.phi += (this.desiredPhi - this.phi) * k;
+    this.zoom += (this.desiredZoom - this.zoom) * k;
+    this.span += (this.desiredSpan - this.span) * k;
+
+    const r = 34;
+    this.camera.position.set(
+      this.target.x + r * Math.sin(this.phi) * Math.sin(this.theta),
+      this.target.y + r * Math.cos(this.phi),
+      this.target.z + r * Math.sin(this.phi) * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+    this.updateCameraFrustum();
+
+    const sk = 1 - Math.exp(-dt * 8);
+    this.explode += (this.state.separation - this.explode) * sk;
+    this.interiorBlend += ((this.state.interior ? 1 : 0) - this.interiorBlend) * sk;
+
+    for (const item of this.explodeLayers) {
+      if (item.dy) item.group.position.y = this.explode * item.dy;
+      if (item.dz) item.group.position.z = this.explode * item.dz;
+    }
+
+    for (const m of this.shellMeshes) {
+      const baseOp = m.material.emissiveIntensity > 0.2 ? 0.82 : 0.78;
+      m.material.opacity = baseOp * (1 - this.interiorBlend * 0.86);
+      m.material.depthWrite = this.interiorBlend < 0.45;
+    }
+
+    if (this.state.playing) {
+      this.phase += dt * this.state.speed;
+      for (const p of this.pulses) {
+        const t = (this.phase * p.speed + p.offset) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(t));
+      }
+    }
+    for (const ring of this.focusRings) {
+      const pulse = 1 + Math.sin(now * 0.005) * 0.12;
+      ring.scale.set(pulse, pulse, 1);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.updateOverlays();
+  }
+}
+
+/* =========================================================
+   3. INTERACTIVE COMPANY NETWORK GRAPH (Weighted Partition SVG)
+   ========================================================= */
+function shortName(name, width) {
+  let result = '', units = 0;
+  const maxUnits = Math.max(6, (width - 6) / 6.2);
+  for (const ch of name) {
+    units += /[^\x00-\xff]/.test(ch) ? 2 : 1;
+    if (units > maxUnits) return result + '…';
+    result += ch;
+  }
+  return result;
+}
+
+function partition(items, box, result) {
+  if (items.length === 1) {
+    result.set(items[0].id, box);
+    return;
+  }
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let sum = 0, split = 1, best = Infinity;
+  for (let i = 1; i < items.length; i++) {
+    sum += items[i - 1].weight;
+    const diff = Math.abs(total / 2 - sum);
+    if (diff < best) { best = diff; split = i; }
+  }
+  const frac = items.slice(0, split).reduce((s, x) => s + x.weight, 0) / total;
+  const gap = 22;
+  if (box.w >= box.h) {
+    const w = (box.w - gap) * frac;
+    partition(items.slice(0, split), {...box, w}, result);
+    partition(items.slice(split), {...box, x: box.x + w + gap, w: box.w - w - gap}, result);
+  } else {
+    const h = (box.h - gap) * frac;
+    partition(items.slice(0, split), {...box, h}, result);
+    partition(items.slice(split), {...box, y: box.y + h + gap, h: box.h - h - gap}, result);
+  }
+}
+
+class CompanyGraph {
+  constructor(host, {companies, relations, onCompany, onGroup, onRelation}) {
+    Object.assign(this, {
+      host, companies, relations, onCompany, onGroup, onRelation,
+      selection: null, visibleIds: null, focusTopics: [], groupId: null,
+      scale: 1, pan: {x: 0, y: 0}, showRelations: true, showTechnology: true
+    });
+    this.points = new Map();
+    this.centers = new Map();
+    this.layout();
+
+    host.innerHTML = `<svg class="company-network" viewBox="0 0 1230 920" aria-label="Birkenstock 百年制造与全球零售生态图" style="touch-action:none">
+      <defs>
+        <marker id="network-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="graph-world"></g>
+    </svg>`;
+    this.svg = host.querySelector('svg');
+    this.world = host.querySelector('.graph-world');
+
+    this.svg.addEventListener('click', e => {
+      if (e.detail && performance.now() < (this.suppressClickUntil || 0)) return;
+      const c = e.target.closest('[data-network-company]');
+      const g = e.target.closest('[data-network-group]');
+      const r = e.target.closest('[data-network-relation]');
+      if (c) this.onCompany?.(c.dataset.networkCompany);
+      else if (g) this.onGroup?.(g.dataset.networkGroup);
+      else if (r) this.onRelation?.(r.dataset.networkRelation);
+    });
+
+    const toggleEdgeLabel = (e, show) => {
+      const edge = e.target.closest('[data-network-relation]');
+      if (!edge || (!show && edge.contains(e.relatedTarget))) return;
+      const lbl = edge.querySelector('.relation-label');
+      if (lbl) lbl.style.opacity = show ? '1' : '0';
+    };
+    this.svg.addEventListener('pointerover', e => toggleEdgeLabel(e, true));
+    this.svg.addEventListener('pointerout', e => toggleEdgeLabel(e, false));
+
+    this.svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || this.down) return;
+      this.down = {id: e.pointerId, x: e.clientX, y: e.clientY, pan: {...this.pan}};
+      this.dragged = false;
+    });
+    this.svg.addEventListener('pointermove', e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      const dx = e.clientX - this.down.x;
+      const dy = e.clientY - this.down.y;
+      if (!this.dragged && Math.hypot(dx, dy) > 5) {
+        this.dragged = true;
+        this.svg.setPointerCapture(e.pointerId);
+        this.svg.style.cursor = 'grabbing';
+      }
+      if (this.dragged) {
+        const m = this.svg.getScreenCTM();
+        if (!m) return;
+        const inv = m.inverse();
+        const o = new DOMPoint(0, 0).matrixTransform(inv);
+        const d = new DOMPoint(dx, dy).matrixTransform(inv);
+        this.pan = {x: this.down.pan.x + d.x - o.x, y: this.down.pan.y + d.y - o.y};
+        this.transform();
+      }
+    });
+    const end = e => {
+      if (!this.down || this.down.id !== e.pointerId) return;
+      if (this.dragged) this.suppressClickUntil = performance.now() + 280;
+      this.down = null;
+      this.svg.style.cursor = '';
+      if (this.svg.hasPointerCapture?.(e.pointerId)) this.svg.releasePointerCapture(e.pointerId);
+    };
+    this.svg.addEventListener('pointerup', end);
+    this.svg.addEventListener('pointercancel', end);
+    this.svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, {passive: false});
+
+    this.render();
+  }
+
+  layout() {
+    const lists = new Map(GROUPS.map(g => [
+      g.id,
+      this.companies.filter(c => c.groupId === g.id).sort((a, b) => {
+        const ai = PRIORITY.indexOf(a.id), bi = PRIORITY.indexOf(b.id);
+        return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name, 'zh');
+      })
+    ]));
+    const boxes = new Map();
+    partition(
+      GROUPS.map(g => ({id: g.id, weight: lists.get(g.id).length + 4})).sort((a, b) => b.weight - a.weight),
+      {x: 28, y: 20, w: 1174, h: 870},
+      boxes
+    );
+    for (const g of GROUPS) {
+      const box = boxes.get(g.id);
+      const list = lists.get(g.id);
+      this.centers.set(g.id, [box.x + box.w / 2, box.y + 24]);
+      if (!list.length) continue;
+      const area = {x: box.x + 10, y: box.y + 68, w: box.w - 20, h: Math.max(60, box.h - 84)};
+      let cols = 1, bestScore = -Infinity;
+      for (let c = 1; c <= list.length; c++) {
+        const rows = Math.ceil(list.length / c);
+        const val = Math.min(area.w / c / 84, area.h / rows / 82);
+        if (val > bestScore) { bestScore = val; cols = c; }
+      }
+      const rows = Math.ceil(list.length / cols);
+      const dx = area.w / cols;
+      const dy = area.h / rows;
+      list.forEach((c, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, list.length - row * cols);
+        const offset = (cols - rowCount) * dx / 2;
+        this.points.set(c.id, {
+          x: area.x + dx * (i % cols + 0.5) + offset,
+          y: area.y + dy * (row + 0.5) - 4,
+          labelWidth: Math.max(70, dx - 8),
+          c
+        });
+      });
+    }
+  }
+
+  setState({selected, visibleIds, topicIds, groupId} = {}) {
+    const prevKey = this.filterKey;
+    const hadFiltered = !!this.filteredPoints;
+    this.selection = selected || null;
+    this.visibleIds = visibleIds ? new Set(visibleIds) : null;
+    this.focusTopics = topicIds || [];
+    this.groupId = groupId || null;
+    this.filterKey = this.visibleIds ? [...this.visibleIds].sort().join('|') + '::' + this.groupId : null;
+    this.filteredPoints = null;
+    this.filteredCenters = null;
+
+    if (this.visibleIds && this.visibleIds.size <= 16 && !this.selection) {
+      const shown = [...this.points.values()].filter(p => this.visibleIds.has(p.c.id));
+      const cols = Math.min(5, Math.max(1, Math.ceil(Math.sqrt(shown.length * 1.4))));
+      this.filteredPoints = new Map(shown.map((p, i) => {
+        const row = Math.floor(i / cols);
+        const rowCount = Math.min(cols, shown.length - row * cols);
+        return [p.c.id, {...p, x: 615 + (i % cols - (rowCount - 1) / 2) * 148, y: 465 + row * 106, labelWidth: 136}];
+      }));
+      const hubs = this.displayedGroups();
+      const hubCols = Math.min(5, hubs.length);
+      this.filteredCenters = new Map(hubs.map((g, i) => {
+        const row = Math.floor(i / hubCols);
+        const rowCount = Math.min(hubCols, hubs.length - row * hubCols);
+        return [g.id, [615 + (i % hubCols - (rowCount - 1) / 2) * 190, 265 + row * 85]];
+      }));
+    }
+
+    if (prevKey !== this.filterKey || hadFiltered !== !!this.filteredPoints) {
+      this.scale = 1;
+      this.pan = {x: 0, y: 0};
+      if (this.filteredPoints) this.fitFiltered();
+    }
+    this.render();
+  }
+
+  groupCount(g) {
+    return this.companies.filter(c => (!this.visibleIds || this.visibleIds.has(c.id)) && companyGroups(c).some(l => l.id === g.id)).length;
+  }
+
+  displayedGroups() {
+    return GROUPS.filter(g => !this.visibleIds || this.groupCount(g) > 0 || g.id === this.groupId);
+  }
+
+  drawPoint(p) { return this.filteredPoints?.get(p.c.id) || p; }
+  centerFor(id) { return this.filteredCenters?.get(id) || this.centers.get(id); }
+
+  fitFiltered() {
+    const bounds = [];
+    for (const orig of this.points.values()) {
+      if (this.visibleIds.has(orig.c.id)) {
+        const p = this.drawPoint(orig);
+        bounds.push([p.x - 65, p.y - 36, p.x + 65, p.y + 46]);
+      }
+    }
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      bounds.push([x - 78, y - 28, x + 78, y + 28]);
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(b => b[0]));
+    const top = Math.min(...bounds.map(b => b[1]));
+    const right = Math.max(...bounds.map(b => b[2]));
+    const bottom = Math.max(...bounds.map(b => b[3]));
+    this.scale = Math.min(2.2, Math.max(0.7, Math.min(1040 / Math.max(180, right - left), 740 / Math.max(150, bottom - top))));
+    this.pan = {x: (615 - (left + right) / 2) * this.scale, y: (460 - (top + bottom) / 2) * this.scale};
+  }
+
+  relatedIds() {
+    const ids = new Set();
+    if (this.selection) {
+      ids.add(this.selection);
+      for (const r of this.relations) {
+        if (r.source === this.selection || r.target === this.selection) {
+          ids.add(r.source);
+          ids.add(r.target);
+        }
+      }
+    }
+    return ids;
+  }
+
+  zoom(factor) {
+    this.scale = Math.max(0.55, Math.min(3.5, this.scale * factor));
+    this.transform();
+  }
+
+  reset() {
+    this.scale = 1;
+    this.pan = {x: 0, y: 0};
+    this.transform();
+  }
+
+  transform() {
+    this.world.setAttribute('transform', `translate(${615 + this.pan.x} ${460 + this.pan.y}) scale(${this.scale}) translate(-615 -460)`);
+  }
+
+  render() {
+    const neighbors = this.relatedIds();
+    const sel = byId.get(this.selection);
+    const activeTopics = new Set(this.focusTopics.length ? this.focusTopics : (sel?.topics || []));
+    const selGroups = new Set(sel ? companyGroups(sel).map(g => g.id) : []);
+    const isVisible = c => !this.visibleIds || this.visibleIds.has(c.id);
+    const isRelevant = c => (!sel && !activeTopics.size && !this.groupId) || neighbors.has(c.id) || c.topics.some(t => activeTopics.has(t)) || c.groupId === this.groupId;
+
+    let hubs = '';
+    for (const g of this.displayedGroups()) {
+      const [x, y] = this.centerFor(g.id);
+      const count = this.groupCount(g);
+      const active = this.groupId === g.id || selGroups.has(g.id);
+      hubs += `<g class="network-hub ${active ? 'active' : ''}" data-network-group="${g.id}" role="button" tabindex="0">
+        <rect x="${x - 78}" y="${y - 20}" width="156" height="40" rx="20" fill="${g.color}"/>
+        <text x="${x}" y="${y - 1}">${esc(g.name)}</text>
+        <text class="hub-count" x="${x}" y="${y + 13}">${count} 节点</text>
+      </g>`;
+    }
+
+    let techLinks = '';
+    for (const orig of this.points.values()) {
+      const p = this.drawPoint(orig);
+      if (!isVisible(p.c)) continue;
+      const active = p.c.id === this.selection;
+      const links = (active || this.filteredPoints) ? companyGroups(p.c) : companyGroups(p.c).filter(g => g.id === p.c.groupId || (this.visibleIds && g.id === this.groupId));
+      for (const g of links) {
+        const [x, y] = this.centerFor(g.id);
+        const hi = active || !!this.visibleIds;
+        techLinks += `<path class="technical-link ${isRelevant(p.c) ? 'related' : ''}" d="M${x},${y} Q${p.x},${y} ${p.x},${p.y}" stroke="${g.color}" style="${hi ? 'opacity:.68;stroke-width:1.9;' : ''}" vector-effect="non-scaling-stroke"/>`;
+      }
+    }
+
+    let directLinks = '';
+    for (const r of this.relations) {
+      const oa = this.points.get(r.source), ob = this.points.get(r.target);
+      const a = oa && this.drawPoint(oa), b = ob && this.drawPoint(ob);
+      if (!a || !b || !isVisible(a.c) || !isVisible(b.c)) continue;
+      const active = r.source === this.selection || r.target === this.selection;
+      const color = RELATION_COLORS[r.type] || '#E08E45';
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ax = a.x + dx / len * 24, ay = a.y + dy / len * 24;
+      const bx = b.x - dx / len * 24, by = b.y - dy / len * 24;
+      const bend = Math.min(48, len * 0.13);
+      const mx = (ax + bx) / 2 - dy / len * bend;
+      const my = (ay + by) / 2 + dx / len * bend;
+      const path = `M${ax.toFixed(1)},${ay.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+      const lx = (ax + 2 * mx + bx) / 4;
+      const ly = (ay + 2 * my + by) / 4;
+      directLinks += `<g class="relationship ${active ? 'active' : ''}" data-network-relation="${esc(r.id)}" role="button" tabindex="0">
+        <path d="${path}" stroke="${color}" style="${active ? 'stroke-width:2.5;opacity:.95;' : ''}" vector-effect="non-scaling-stroke" marker-end="url(#network-arrow)"/>
+        <path class="edge-hit" d="${path}"/>
+        <text class="relation-label" x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" fill="${color}" style="opacity:${active ? '1' : '0'}">${esc(r.label)}</text>
+      </g>`;
+    }
+
+    let nodes = '';
+    const ordered = [...this.points.values()].map(p => this.drawPoint(p))
+      .sort((a, b) => Number(neighbors.has(a.c.id)) - Number(neighbors.has(b.c.id)) || Number(a.c.id === this.selection) - Number(b.c.id === this.selection));
+    for (const p of ordered) {
+      const c = p.c;
+      if (!isVisible(c)) continue;
+      const active = c.id === this.selection;
+      const neighbor = neighbors.has(c.id);
+      const dim = !isRelevant(c);
+      const color = groupById.get(c.groupId)?.color || '#D97757';
+      nodes += `<g class="company-node ${active ? 'selected' : ''} ${neighbor ? 'neighbor' : ''} ${dim ? 'dim' : ''}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" data-network-company="${esc(c.id)}" role="button" tabindex="0">
+        <title>${esc(c.name + ' · ' + c.one)}</title>
+        <circle class="node-halo" r="${active ? 27 : 24}" stroke="${color}"/>
+        <rect class="node-card" x="-20" y="-20" width="40" height="40" rx="10" style="${active ? 'stroke:' + color + ';stroke-width:2.2;' : ''}"/>
+        <rect x="-20" y="16" width="40" height="4" rx="2" fill="${color}" opacity=".9"/>
+        <text class="node-abbr" x="0" y="3">${esc(c.abbr)}</text>
+        ${c.ticker ? '<circle class="listed-dot" cx="17" cy="-17" r="4.2"/>' : ''}
+        <text class="node-name" y="35">${esc(shortName(c.name, p.labelWidth))}</text>
+      </g>`;
+    }
+
+    this.world.innerHTML = `<g class="technology-edges ${this.showTechnology ? '' : 'off'}">${techLinks}</g>
+      <g class="direct-edges ${this.showRelations ? '' : 'off'}">${directLinks}</g>
+      ${hubs}
+      <g>${nodes}</g>`;
+    this.transform();
+  }
+}
+
+/* =========================================================
+   4. APP STATE & SYNCHRONIZED UI CONTROLLER
+   ========================================================= */
+let scene, graph;
+let selected = null;
+let topicId = null;
+let groupId = null;
+let query = '';
+let listedOnly = false;
+let compare = [];
+let lastControlSig = '';
+let isDark = true;
+
+function applyTheme(dark) {
+  isDark = Boolean(dark);
+  document.documentElement.setAttribute('data-inspira-theme', isDark ? 'dark' : 'light');
+  $('theme-icon-moon').classList.toggle('hidden', isDark);
+  $('theme-icon-sun').classList.toggle('hidden', !isDark);
+  scene?.setTheme(isDark);
+  try { localStorage.setItem('birkenstock_atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+}
+
+function badge(c) {
+  const color = groupById.get(c.groupId)?.color || '#D97757';
+  return `<span class="badge" style="--badge-color:${color}">${esc(c.abbr)}</span>`;
+}
+
+function visibleCompanies() {
+  let list = COMPANIES;
+  if (topicId) {
+    list = list.filter(c => c.topics.includes(topicId));
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    list = list.filter(c => c.groupId === groupId || (g && c.topics.some(t => g.topics.includes(t))));
+  }
+  if (listedOnly) list = list.filter(c => c.ticker);
+  if (query) {
+    list = list.filter(c => [
+      c.name, c.abbr, c.one, c.ticker, c.exchange, c.route, c.metric,
+      ...(c.capabilityLabels || []), ...(c.products || []),
+      ...c.topics.map(topicName)
+    ].join(' ').toLowerCase().includes(query));
+  }
+  return list;
+}
+
+function companyCards(list) {
+  return list.map(c => {
+    const meta = ENTITY_META[c.id];
+    const tag = meta?.tag || (c.ticker ? c.ticker.split(' / ')[0] : '');
+    return `<button class="company spotlight-card ${selected === c.id ? 'active' : ''}" type="button" data-company="${esc(c.id)}">
+      ${badge(c)}
+      <span>
+        <span class="company-head">
+          <strong>${esc(c.name)}</strong>
+          ${tag ? `<span class="company-kpi-pill">${esc(tag)}</span>` : ''}
+        </span>
+        <p>${esc(c.one)}</p>
+      </span>
+      <span class="card-arrow">↗</span>
+    </button>`;
+  }).join('');
+}
+
+function relationDetails(c) {
+  const rels = relationsFor(c.id);
+  if (!rels.length) return '';
+  const dirLabel = (r, cid) => {
+    if (r.type === '多云与芯片') return r.source === cid ? '算力与托管 →' : '← 底层算力底座';
+    if (r.type === '模型与协议' || r.type === '企业生态') return r.source === cid ? '能力与生态集成 →' : '← 核心模型/客户';
+    if (r.type === '资本与上市') return r.source === cid ? '投资与上市 →' : '← 资本与市值支撑';
+    if (r.type === '安全与治理') return r.source === cid ? '安全与制衡 →' : '← 治理约束';
+    return '核心团队与掌舵';
+  };
+  return `<div class="relationship-list">
+    <div class="detail-section-label">🔗 上下游与生态连接 (${rels.length})</div>
+    ${rels.map(r => {
+      const other = byId.get(r.source === c.id ? r.target : r.source);
+      return `<div class="relation-card spotlight-card">
+        <button type="button" data-company="${esc(other.id)}">
+          ${badge(other)}
+          <strong>${esc(other.name)}</strong>
+          <span><em class="rel-dir-tag">${dirLabel(r, c.id)}</em>${esc(r.label)}</span>
+        </button>
+        <p>${esc(r.detail)}</p>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">参考资料 ↗</a>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const GUIDE_STEPS = [
+  {gid:'footbed',       matches:['footbed'],             label:'第 1/4 步 · 解剖学软木鞋床',     desc:'天然软木 + 乳胶 + 双黄麻 + 麂皮：250 年不可复制护城河'},
+  {gid:'manufacturing', matches:['manufacturing'],       label:'第 2/4 步 · 德国与葡萄牙自有工厂', desc:'Pasewalk / Görlitz / Arouca：€113M 扩产支撑 10% 年增产'},
+  {gid:'products',      matches:['products','collabs'],  label:'第 3/4 步 · Boston 50周年与 1774', desc:'闭趾鞋全季破圈 + Kith/atmos 联名 + 精选 B2B 控盘'},
+  {gid:'channels',      matches:['channels','finance'],  label:'第 4/4 步 · 134 家门店与亚太 +29%', desc:'中国劲增近 40% + 57.8% 毛利 + €661M 股票回购'}
+];
+
+function guideBarHTML(currentGid) {
+  const idx = GUIDE_STEPS.findIndex(st => st.matches.includes(currentGid));
+  if (idx < 0) return '';
+  const cur = GUIDE_STEPS[idx];
+  const next = GUIDE_STEPS[(idx + 1) % GUIDE_STEPS.length];
+  return `<div class="guide-bar">
+    <div class="guide-bar-info">
+      <strong>${esc(cur.label)}</strong>
+      <span>${esc(cur.desc)}</span>
+    </div>
+    <div class="guide-actions">
+      <button type="button" class="guide-btn" data-back-overview="1">全景</button>
+      <button type="button" class="guide-btn primary" data-group="${esc(next.gid)}">${idx < 3 ? '下一步 →' : '从头再看 ↺'}</button>
+    </div>
+  </div>`;
+}
+
+function splitSentences(text) {
+  return String(text || '').split(/[。；]/).map(x => x.trim()).filter(Boolean);
+}
+
+function statsGridHTML(c) {
+  const stats = ENTITY_META[c.id]?.stats || [];
+  if (!stats.length) return '';
+  return `<div class="stat-grid">
+    ${stats.map(st => `<div class="stat-card">
+      <span>${esc(st.label)}</span>
+      <strong>${esc(st.value)}</strong>
+      <small>${esc(st.sub)}</small>
+    </div>`).join('')}
+  </div>`;
+}
+
+function companyDetailHTML(c) {
+  const g = groupById.get(c.groupId);
+  const bullets = [...splitSentences(c.route), ...splitSentences(c.metric)].slice(0, 3);
+  return `<div class="detail-back-row">
+    <span class="eyebrow">NODE / ${esc(g?.name || 'Birkenstock 生态')}</span>
+    <button type="button" class="back-overview-btn" data-back-overview="1">← 返回全景</button>
+  </div>
+  <div class="company-hero">
+    ${badge(c)}
+    <div>
+      <h2>${esc(c.name)}</h2>
+      <small>${esc(c.hq)}${listing(c) ? ' · ' + esc(listing(c)) : ''}</small>
+    </div>
+  </div>
+  ${statsGridHTML(c)}
+  <div class="detail-section">
+    <div class="detail-section-label">📌 核心角色与商业逻辑</div>
+    <ul class="logic-bullets">
+      <li>${esc(c.one)}</li>
+      ${bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+    </ul>
+  </div>
+  <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+  <div class="company-actions">
+    <button class="mui-btn-contained" type="button" data-profile="${esc(c.id)}">展开完整档案 ↗</button>
+    <button class="mui-btn-outlined" type="button" data-compare="${esc(c.id)}">${compare.includes(c.id) ? '已加入比较 ✓' : '加入横向比较'}</button>
+  </div>
+  ${relationDetails(c)}`;
+}
+
+function updateUI() {
+  const list = visibleCompanies();
+  const active = byId.get(selected);
+
+  $('inventory').textContent = `${COMPANIES.length} 节点 · ${Object.keys(TOPICS).length} 环节 · ${RELATIONS.length} 连接`;
+  $('group-list').innerHTML = GROUPS.map(g =>
+    `<button class="mui-chip" type="button" data-group="${g.id}" aria-pressed="${groupId === g.id}" style="--group-color:${g.color}"><span class="chip-dot"></span>${esc(g.name)}</button>`
+  ).join('');
+
+  $('network-title').textContent = active
+    ? `${active.name}的生态连接`
+    : topicId
+      ? `${topicName(topicId)} · 生态图谱`
+      : groupId
+        ? `${groupById.get(groupId).name} · 生态图谱`
+        : '一块 250 年软木鞋床，串联 6 大欧洲自有工厂、134 家门店与 €2.35B 帝国';
+
+  $('network-subtitle').textContent = active
+    ? `${(active.capabilityLabels || []).join(' · ')}${listing(active) ? ' / ' + listing(active) : ''}`
+    : `${list.length} 个生态节点 · 点击节点查看软木鞋床工艺、德国工厂、1774 鞋款或全球渠道`;
+
+  let ids = list.map(c => c.id);
+  if (active && !query && !listedOnly) {
+    ids = [...new Set([...ids, ...peersOf(active.id)])];
+  }
+  graph?.setState({
+    selected,
+    visibleIds: (query || listedOnly || topicId || groupId) ? ids : null,
+    topicIds: active?.topics || (topicId ? [topicId] : []),
+    groupId
+  });
+
+  if (active) {
+    $('selection-info').innerHTML = '';
+  } else if (topicId) {
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">LAYER / ${esc(groupById.get(groupId)?.name || '')}</div>
+      <h2>${esc(topicName(topicId))}</h2>
+      <p>${esc(TOPICS[topicId]?.characteristic || '')}</p>`;
+  } else if (groupId) {
+    const g = groupById.get(groupId);
+    $('selection-info').innerHTML = `${guideBarHTML(groupId)}
+      <div class="eyebrow">ECOSYSTEM / ${esc(g.name)}</div>
+      <h2>${esc(g.name)}</h2>
+      <p>点选下方细分环节，在左侧 3D 解剖学软木鞋床与欧洲制造模型中定位对应层，并查看核心工厂、鞋款与财务指标。</p>`;
+  } else {
+    const reportHref = 'BIRK.html';
+    $('selection-info').innerHTML = `<div class="eyebrow">FY2026 全年业绩与增长速览</div>
+      <h2>一图看懂 Birkenstock 帝国</h2>
+      <div class="kpi-strip">
+        <div class="kpi-item"><span class="kpi-label">FY2026 总营收</span><span class="kpi-val">€2.35<small>B</small></span><span class="kpi-sub">报告 +12% · CC +15%</span></div>
+        <div class="kpi-item"><span class="kpi-label">Adj. EBITDA</span><span class="kpi-val">€728<small>M</small></span><span class="kpi-sub">利润率 31.0% · 毛利 57.8%</span></div>
+        <div class="kpi-item"><span class="kpi-label">全球自营门店</span><span class="kpi-val">134<small>家</small></span><span class="kpi-sub">FY26 净增 37 家 · DTC 37%</span></div>
+        <div class="kpi-item"><span class="kpi-label">FY26 经营现金流</span><span class="kpi-val">€427<small>M</small></span><span class="kpi-sub">同比 +11% · 回购 €661M</span></div>
+      </div>
+      <a class="mix-card mix-card-link spotlight-card" href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 Birkenstock (BIRK) 财务与区域数据页">
+        <div class="mix-header">
+          <strong>FY2026 区域营收结构 · 总计 €2,350M</strong>
+          <span>FY27E €2.53-2.56B<em class="mix-report-cue">BIRK ↗</em></span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg" style="width:50.0%;background:#E08E45" title="美洲 Americas €1,176M"></div>
+          <div class="mix-seg" style="width:38.2%;background:#10B981" title="欧洲中东 EMEA €896M"></div>
+          <div class="mix-seg" style="width:11.8%;background:#38BDF8" title="亚太 APAC €276M"></div>
+        </div>
+        <div class="mix-legend">
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#E08E45"></i>美洲 (Americas)</span><span class="mix-legend-val">€1,176M (50.0%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#10B981"></i>欧洲中东 (EMEA)</span><span class="mix-legend-val">€896M (38.1%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#38BDF8"></i>亚太 (中国近 +40%)</span><span class="mix-legend-val">€276M (11.7%)</span></div>
+          <div class="mix-legend-item"><span class="mix-legend-left"><i class="mix-dot" style="background:#A855F7"></i>渠道 B2B / DTC</span><span class="mix-legend-val">62.6% / 37.4%</span></div>
+        </div>
+      </a>
+      <div class="detail-section-label">🧭 按顺序拆解 Birkenstock 4 大支柱</div>
+      <div class="pillar-list">
+        <button type="button" class="pillar-row spotlight-card" data-group="footbed" style="--p-color:#D97706">
+          <span class="pillar-num">01</span>
+          <span class="pillar-row-body"><strong>软木鞋床 · 靠什么防抄袭？</strong><span>天然软木 + 乳胶 + 双黄麻 + 麂皮 250 年工艺壁垒</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="manufacturing" style="--p-color:#10B981">
+          <span class="pillar-num">02</span>
+          <span class="pillar-row-body"><strong>德国工厂 · 凭什么高毛利？</strong><span>Pasewalk / Görlitz / Arouca 自有产能年增 10%</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="products" style="--p-color:#F59E0B">
+          <span class="pillar-num">03</span>
+          <span class="pillar-row-body"><strong>爆款与联名 · 怎么打破季节？</strong><span>Boston 50 周年 + 1774 奢华线 + Kith/atmos 联名</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+        <button type="button" class="pillar-row spotlight-card" data-group="channels" style="--p-color:#38BDF8">
+          <span class="pillar-num">04</span>
+          <span class="pillar-row-body"><strong>直营与亚太 · 靠什么再翻倍？</strong><span>134 家门店 + 亚太 +29% (中国近 +40%) + 回购 €661M</span></span>
+          <span class="pillar-row-arrow">→</span>
+        </button>
+      </div>`;
+  }
+
+  const tabTopics = groupId ? (groupById.get(groupId)?.topics || []) : [];
+  $('topic-tabs').innerHTML = tabTopics.map(t =>
+    `<button type="button" data-topic="${esc(t)}" aria-pressed="${t === topicId}">${esc(topicName(t))}</button>`
+  ).join('');
+
+  $('company-detail').innerHTML = active ? companyDetailHTML(active) : '';
+
+  let listToShow;
+  if (active) {
+    const pSet = peersOf(selected);
+    listToShow = list
+      .filter(c => c.id !== selected && (pSet.has(c.id) || c.topics.some(t => active.topics.includes(t))))
+      .sort((a, b) => Number(pSet.has(b.id)) - Number(pSet.has(a.id)));
+  } else {
+    listToShow = [...list];
+    if (!topicId && !groupId && !query) {
+      listToShow.sort((a, b) => (PRIORITY.indexOf(a.id) < 0 ? 999 : PRIORITY.indexOf(a.id)) - (PRIORITY.indexOf(b.id) < 0 ? 999 : PRIORITY.indexOf(b.id)));
+    }
+  }
+
+  $('company-list-title').textContent = active ? '同环节与直接关联方' : topicId ? '该环节核心参与者' : '核心节点速览（点击查看详情）';
+  $('related-count').textContent = `${listToShow.length} 节点`;
+  $('companies').innerHTML = companyCards(listToShow) || '<p class="empty">没有找到匹配节点，试试股票代码（如 BIRK）或关键词（如 软木、Pasewalk、Boston、1774、亚太）。</p>';
+
+  $('compare-bar').classList.toggle('hidden', !compare.length);
+  if (compare.length) {
+    $('compare-bar').innerHTML = `<span>已选 ${compare.length} 项</span><button id="show-compare" class="mui-btn-contained" type="button">横向对比</button><button id="clear-compare" class="mui-btn-outlined" type="button">清空</button>`;
+  }
+}
+
+function renderSceneControls(s) {
+  const host = $('scene-controls');
+  host.classList.toggle('hidden', !s.group);
+  if (!s.group) return;
+  const g = groupById.get(s.group);
+  const t = s.topic;
+  host.innerHTML = `<div class="control-title">${esc(t ? t.name : g.name)}<span>3D 透视与拆解控制</span></div>
+    <div class="structure-controls">
+      <label class="mui-switch-label"><input id="interior" class="mui-switch" type="checkbox" ${s.interior ? 'checked' : ''}><span>透视前后玻璃</span></label>
+      <label>分层展开 <input id="separation" type="range" min="0" max="1" step="0.01" value="${s.separation.toFixed(2)}"></label>
+    </div>
+    <div class="playback">
+      <button id="play" type="button"><span>${s.playing ? '❚❚' : '▶'}</span><span>${s.playing ? '暂停' : '播放'}</span></button>
+      <label>信号流速 <select id="speed">
+        <option value="0.4">慢速</option>
+        <option value="1">常速</option>
+        <option value="2">快速</option>
+      </select></label>
+      <span id="readouts">${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%</span>
+    </div>`;
+  $('speed').value = String(s.speed);
+  $('interior').addEventListener('change', e => scene?.setInterior(e.target.checked));
+  $('separation').addEventListener('input', e => scene?.setSeparation(e.target.value));
+  $('play').addEventListener('click', () => scene?.togglePlay());
+  $('speed').addEventListener('change', e => scene?.setSpeed(e.target.value));
+}
+
+function onSceneState(s) {
+  const active = byId.get(selected);
+  $('scene-caption').textContent = active
+    ? `${active.name} · ${(active.capabilityLabels || []).join(' · ')}`
+    : s.topic
+      ? `${groupById.get(s.group)?.name} · ${s.topic.name}`
+      : '点选软木鞋床层级或生态热点，查看德国自有制造、1774 奢华线与全球扩张';
+
+  const sig = [s.group, s.topic?.id, s.playing, s.interior, s.speed].join('|');
+  if (sig !== lastControlSig) {
+    lastControlSig = sig;
+    renderSceneControls(s);
+  } else if ($('readouts')) {
+    $('readouts').textContent = `${s.interior ? '内部透视' : '机身闭合'} · 展开 ${Math.round(s.separation * 100)}%`;
+  }
+}
+
+function chooseGroup(gid, tid = null) {
+  const g = groupById.get(gid);
+  if (!g) return;
+  selected = null;
+  groupId = gid;
+  topicId = tid || g.topics[0];
+  $('relation-popover').classList.add('hidden');
+  scene?.focusCompanyGroups([]);
+  scene?.focusGroup(gid, TOPICS[topicId]);
+  updateUI();
+}
+
+function chooseTopic(tid) {
+  const t = TOPICS[tid];
+  if (!t) return;
+  chooseGroup(t.group, tid);
+}
+
+function selectCompany(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  query = '';
+  $('global-search').value = '';
+  selected = id;
+  topicId = null;
+  groupId = null;
+  $('relation-popover').classList.add('hidden');
+  scene?.overview();
+  scene?.focusCompanyGroups(companyGroups(c).map(g => g.id));
+  updateUI();
+  $('sidebar').scrollTop = 0;
+}
+
+function resetAll() {
+  selected = null;
+  topicId = null;
+  groupId = null;
+  query = '';
+  listedOnly = false;
+  $('global-search').value = '';
+  $('listed-only').checked = false;
+  $('relation-popover').classList.add('hidden');
+  scene?.setSeparation(0);
+  scene?.setInterior(false);
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  graph?.reset();
+  updateUI();
+}
+
+function openRelationPopover(rid) {
+  const r = RELATIONS.find(x => x.id === rid);
+  if (!r) return;
+  const src = byId.get(r.source), tgt = byId.get(r.target);
+  const pop = $('relation-popover');
+  pop.classList.remove('hidden');
+  pop.innerHTML = `<button class="popover-close" id="close-relation" type="button" aria-label="关闭">×</button>
+    <b>${esc(src.name)} → ${esc(tgt.name)}</b><br>
+    <strong>${esc(r.label)}</strong>
+    <p>${esc(r.detail)}</p>
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">查看参考资料 ↗</a>` : ''}`;
+  $('close-relation').addEventListener('click', () => pop.classList.add('hidden'));
+}
+
+function showDialog(html) {
+  $('dialog-content').innerHTML = html;
+  if (scene) scene.suspended = true;
+  $('company-dialog').showModal();
+}
+
+function openProfile(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  const gName = groupById.get(c.groupId)?.name || '';
+  showDialog(`<article class="profile">
+    <div class="company-hero">${badge(c)}<div><h1>${esc(c.name)}</h1><small>${esc(listing(c) || c.hq)}</small></div></div>
+    <p>${esc(c.one)}</p>
+    ${statsGridHTML(c)}
+    <table>
+      <tr><td>所属环节</td><td>${esc(gName)}</td></tr>
+      <tr><td>上市信息</td><td>${esc(listing(c) || '核心内部团队 / 区域市场 / 管理层')}</td></tr>
+      <tr><td>总部/区域</td><td>${esc(c.hq)}</td></tr>
+      <tr><td>核心数据</td><td>${esc(c.metric)}</td></tr>
+    </table>
+    <section>
+      <h2>在 Birkenstock 生态中的角色</h2>
+      <p>${esc(c.route)}</p>
+      <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))} ↗</button>`).join('')}</div>
+    </section>
+    <section>
+      <h2>代表产品、芯片或业务板块</h2>
+      <ul>${(c.products || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </section>
+    ${relationDetails(c)}
+  </article>`);
+}
+
+function openCompare() {
+  const list = compare.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  showDialog(`<article class="profile">
+    <div class="eyebrow">COMPARE ENTITIES</div>
+    <h1>Birkenstock 生态核心节点横向对比</h1>
+    <div class="comparison">
+      ${list.map(c => `<section>
+        <div class="company-hero">${badge(c)}<div><h2>${esc(c.name)}</h2><small>${esc(listing(c) || c.hq)}</small></div></div>
+        <h3>一句话定位</h3>
+        <p>${esc(c.one)}</p>
+        <h3>核心指标</h3>
+        <p>${esc(c.metric)}</p>
+        <h3>生态角色与路线</h3>
+        <p>${esc(c.route)}</p>
+        <h3>关联生态环节</h3>
+        <div class="capabilities">${c.topics.map(t => `<button type="button" data-topic="${esc(t)}">${esc(topicName(t))}</button>`).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </article>`);
+}
+
+/* =========================================================
+   5. INITIALIZATION & EVENT BINDING
+   ========================================================= */
+graph = new CompanyGraph($('network-host'), {
+  companies: COMPANIES,
+  relations: RELATIONS,
+  onCompany: selectCompany,
+  onGroup: gid => chooseGroup(gid),
+  onRelation: openRelationPopover
+});
+
+scene = new BirkenstockFootbedScene($('stage'), {
+  onState: onSceneState,
+  onSelectGroup: gid => chooseGroup(gid),
+  onError: msg => {
+    $('scene-loading').classList.add('hidden');
+    $('scene-error').textContent = msg;
+    $('scene-error').classList.remove('hidden');
+  },
+  onReady: () => {
+    $('scene-loading').classList.add('hidden');
+  }
+});
+
+try {
+  const saved = localStorage.getItem('birkenstock_atlas_theme');
+  if (saved === 'light') applyTheme(false);
+  else applyTheme(true);
+} catch (_) {}
+
+$('theme-toggle').addEventListener('click', () => applyTheme(!isDark));
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('global-search').focus();
+    $('global-search').select();
+  } else if (e.key === 'Escape' && document.activeElement === $('global-search')) {
+    $('global-search').blur();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-back-overview]')) { resetAll(); return; }
+
+  const hs = e.target.closest('[data-hotspot-group]');
+  if (hs) { chooseGroup(hs.dataset.hotspotGroup); return; }
+
+  const g = e.target.closest('[data-group]');
+  if (g) { chooseGroup(g.dataset.group); return; }
+
+  const t = e.target.closest('[data-topic]');
+  if (t) { $('company-dialog').close(); chooseTopic(t.dataset.topic); return; }
+
+  const c = e.target.closest('[data-company]');
+  if (c) { $('company-dialog').close(); selectCompany(c.dataset.company); return; }
+
+  const l = e.target.closest('button[data-layout]');
+  if (l) {
+    $('workspace').dataset.layout = l.dataset.layout;
+    document.querySelectorAll('button[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === l)));
+    setTimeout(() => scene?.resize(), 30);
+    return;
+  }
+
+  const p = e.target.closest('[data-profile]');
+  if (p) { openProfile(p.dataset.profile); return; }
+
+  const co = e.target.closest('[data-compare]');
+  if (co) {
+    const id = co.dataset.compare;
+    if (compare.includes(id)) compare = compare.filter(x => x !== id);
+    else compare = [...compare.slice(-2), id];
+    updateUI();
+    return;
+  }
+
+  if (e.target.id === 'show-compare') openCompare();
+  else if (e.target.id === 'clear-compare') { compare = []; updateUI(); }
+});
+
+$('home').addEventListener('click', resetAll);
+$('clear-filters').addEventListener('click', resetAll);
+$('back').addEventListener('click', () => {
+  selected = null; topicId = null; groupId = null;
+  scene?.focusCompanyGroups([]);
+  scene?.overview();
+  updateUI();
+});
+$('reset').addEventListener('click', () => scene?.reset());
+$('front').addEventListener('click', () => scene?.front());
+
+$('global-search').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  updateUI();
+});
+$('listed-only').addEventListener('change', e => {
+  listedOnly = e.target.checked;
+  updateUI();
+});
+
+$('technology-edges').addEventListener('change', e => {
+  graph.showTechnology = e.target.checked;
+  graph.render();
+});
+$('relation-edges').addEventListener('change', e => {
+  graph.showRelations = e.target.checked;
+  graph.render();
+});
+$('zoom-in').addEventListener('click', () => graph.zoom(1.2));
+$('zoom-out').addEventListener('click', () => graph.zoom(1 / 1.2));
+$('zoom-fit').addEventListener('click', () => graph.reset());
+
+$('dialog-close').addEventListener('click', () => $('company-dialog').close());
+$('company-dialog').addEventListener('close', () => { if (scene) scene.suspended = false; });
+$('company-dialog').addEventListener('click', e => {
+  if (e.target === $('company-dialog')) $('company-dialog').close();
+});
+
+updateUI();
+
+// Inspira UI Motion: Morphing Tabs Indicator + Card Spotlight + Interactive Grid Glow
+function updateMorphIndicator() {
+  const nav = document.getElementById('view-tabs');
+  const ind = document.getElementById('morph-indicator');
+  const activeBtn = nav && nav.querySelector('button[aria-pressed="true"]');
+  if (!nav || !ind || !activeBtn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  ind.style.width = btnRect.width + 'px';
+  ind.style.transform = 'translateX(' + (btnRect.left - navRect.left - 4) + 'px)';
+}
+document.addEventListener('pointermove', function(e) {
+  const card = e.target.closest('.company, .relation-card, .pillar-row, .mix-card-link, .comparison section');
+  if (card) {
+    if (!card.classList.contains('spotlight-card')) card.classList.add('spotlight-card');
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+  const net = e.target.closest('#network-panel');
+  if (net) {
+    const r = net.getBoundingClientRect();
+    const glow = document.getElementById('network-glow');
+    if (glow) {
+      glow.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }
+  }
+});
+document.addEventListener('click', function(e) {
+  if (e.target.closest('button[data-layout]')) {
+    requestAnimationFrame(updateMorphIndicator);
+  }
+});
+window.addEventListener('resize', updateMorphIndicator);
+requestAnimationFrame(updateMorphIndicator);
+
+})();
+</script>
+</body>
+</html>
