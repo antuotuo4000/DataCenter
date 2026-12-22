@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox (RBLX) 单季报利润表、负债与现金流深度分析 | 数据中心</title>
+  <style>
+    /* ==========================================================================
+       MUI Official Branding Design System (Aligned with Apple_Corporate_Culture_Analysis)
+       Crisp Light (#F8FAFC) + Dark Obsidian (#090D16) + Sapphire Glow (#0073E6 / #3399FF)
+       ========================================================================== */
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #F8FAFC;
+      --bg-canvas-elevated: #F1F5F9;
+      --bg-paper: rgba(255, 255, 255, 0.94);
+      --bg-paper-solid: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: rgba(0, 115, 230, 0.06);
+      --bg-active: rgba(0, 115, 230, 0.11);
+      --bg-compare: rgba(109, 40, 217, 0.08);
+      --bg-appbar: rgba(255, 255, 255, 0.84);
+
+      --border-subtle: #E2E8F0;
+      --border-default: #CBD5E1;
+      --border-strong: #0073E6;
+      --divider: #E2E8F0;
+
+      --text-primary: #0F1924;
+      --text-secondary: #334155;
+      --text-muted: #5B6B7C;
+      --text-inverse: #FFFFFF;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #0059B2;
+      --mui-primary-lighter: #0059B2;
+      --mui-primary-bg: rgba(0, 115, 230, 0.09);
+      --mui-primary-border: rgba(0, 115, 230, 0.28);
+
+      --mui-success-main: #15803D;
+      --mui-success-text: #15803D;
+      --mui-success-bg: rgba(21, 128, 61, 0.09);
+      --mui-success-border: rgba(21, 128, 61, 0.26);
+
+      --mui-warning-main: #B45309;
+      --mui-warning-text: #B45309;
+      --mui-warning-bg: rgba(180, 83, 9, 0.09);
+      --mui-warning-border: rgba(180, 83, 9, 0.26);
+
+      --mui-error-main: #C62828;
+      --mui-error-text: #C62828;
+      --mui-error-bg: rgba(198, 40, 40, 0.08);
+      --mui-error-border: rgba(198, 40, 40, 0.26);
+
+      --mui-violet-text: #6D28D9;
+      --mui-violet-bg: rgba(109, 40, 217, 0.08);
+      --mui-violet-border: rgba(109, 40, 217, 0.25);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+      --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+      --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+
+      --chart-grid: rgba(100, 116, 139, 0.16);
+      --chart-tick: #475569;
+      --chart-c1: #0073E6;
+      --chart-c2: #16A34A;
+      --chart-c3: #D97706;
+      --chart-c4: #7C3AED;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #090D16;
+      --bg-canvas-elevated: #0C1320;
+      --bg-paper: rgba(15, 25, 36, 0.84);
+      --bg-paper-solid: #0F1924;
+      --bg-subtle: rgba(19, 35, 55, 0.62);
+      --bg-hover: rgba(51, 153, 255, 0.08);
+      --bg-active: rgba(0, 115, 230, 0.16);
+      --bg-compare: rgba(167, 139, 250, 0.13);
+      --bg-appbar: rgba(9, 13, 22, 0.80);
+
+      --border-subtle: rgba(51, 153, 255, 0.14);
+      --border-default: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(51, 153, 255, 0.48);
+      --divider: rgba(148, 163, 184, 0.12);
+
+      --text-primary: #F3F6F9;
+      --text-secondary: #B2BAC2;
+      --text-muted: #7E8C9A;
+      --text-inverse: #090D16;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #3399FF;
+      --mui-primary-lighter: #66B2FF;
+      --mui-primary-bg: rgba(0, 115, 230, 0.15);
+      --mui-primary-border: rgba(51, 153, 255, 0.35);
+
+      --mui-success-main: #1AA251;
+      --mui-success-text: #66BB6A;
+      --mui-success-bg: rgba(26, 162, 81, 0.14);
+      --mui-success-border: rgba(102, 187, 106, 0.34);
+
+      --mui-warning-main: #DEA500;
+      --mui-warning-text: #FFB74D;
+      --mui-warning-bg: rgba(255, 183, 77, 0.14);
+      --mui-warning-border: rgba(255, 183, 77, 0.34);
+
+      --mui-error-main: #EB0014;
+      --mui-error-text: #FF6B6B;
+      --mui-error-bg: rgba(235, 0, 20, 0.14);
+      --mui-error-border: rgba(255, 107, 107, 0.34);
+
+      --mui-violet-text: #A78BFA;
+      --mui-violet-bg: rgba(139, 92, 246, 0.14);
+      --mui-violet-border: rgba(167, 139, 250, 0.32);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+      --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+
+      --chart-grid: rgba(148, 163, 184, 0.13);
+      --chart-tick: #94A3B8;
+      --chart-c1: #3399FF;
+      --chart-c2: #22C55E;
+      --chart-c3: #FFB74D;
+      --chart-c4: #A78BFA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: var(--mui-primary-lighter); text-decoration: none; transition: color 0.16s ease; }
+    a:hover { text-decoration: underline; }
+
+    .cite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--mui-primary-bg);
+      border: 1px solid var(--mui-primary-border);
+      color: var(--mui-primary-lighter);
+      white-space: nowrap;
+      vertical-align: baseline;
+      text-decoration: none !important;
+    }
+    .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); }
+
+    /* Reading Progress Bar */
+    #readingProgressBar {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%);
+      z-index: 1300;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Frosted Glass MUI AppBar */
+    .mui-appbar {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      height: 60px;
+      background: var(--bg-appbar);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mui-appbar-inner {
+      max-width: 1560px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .mui-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-paper);
+      color: var(--text-primary);
+      cursor: pointer; flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .mui-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-lighter); }
+
+    .brand-monogram {
+      width: 36px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.28);
+      color: #FFFFFF; font-weight: 800; font-size: 0.76rem; letter-spacing: 0.03em;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .breadcrumbs {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; color: var(--text-secondary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .crumb-brand { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-secondary); }
+    .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+    /* AppBar Quick Jump Search */
+    .quick-search-wrap { position: relative; width: 220px; }
+    .quick-search-input {
+      width: 100%; height: 34px; padding: 0 42px 0 32px;
+      border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--bg-paper); color: var(--text-primary);
+      font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+    }
+    .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+    .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+    .quick-search-kbd {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 5px;
+      border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+    }
+    .quick-jump-popover {
+      position: absolute; top: 40px; right: 0; width: 320px; max-height: 360px; overflow-y: auto;
+      border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover);
+      padding: 6px; display: none; z-index: 1250;
+    }
+    .quick-jump-popover.open { display: block; }
+    .quick-jump-item {
+      display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
+      padding: 8px 10px; border: none; border-radius: 8px; background: transparent;
+      color: var(--text-primary); cursor: pointer; font-family: inherit;
+    }
+    .quick-jump-item:hover { background: var(--bg-hover); }
+    .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+    .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    /* MUI Segmented Switch */
+    .mui-lang-switch, .mui-segmented {
+      display: inline-flex; align-items: center; padding: 3px;
+      border-radius: 10px; background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle); gap: 2px; flex-shrink: 0;
+    }
+    .mui-lang-btn, .mui-seg-btn {
+      border: none; background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 0.77rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 7px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease; white-space: nowrap;
+    }
+    .mui-lang-btn:hover, .mui-seg-btn:hover { color: var(--text-primary); }
+    .mui-lang-btn.active, .mui-seg-btn.active {
+      background: var(--bg-paper-solid); color: var(--mui-primary-lighter);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12), 0 0 0 1px var(--border-subtle);
+    }
+
+    /* MUI Chips */
+    .mui-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 24px; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700; letter-spacing: 0.01em;
+      border: 1px solid var(--border-subtle); background: var(--bg-subtle);
+      color: var(--text-secondary); white-space: nowrap;
+    }
+    .mui-chip-btn { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .mui-chip-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .mui-chip-btn.active { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+    .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+    .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+    .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+    .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+    .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+    /* MUI Outlined Action / Tool Button */
+    .mui-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-paper-solid);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 25, 36, 0.04);
+      transition: all 0.16s ease;
+    }
+    .mui-tool-btn:hover {
+      color: var(--mui-primary-lighter);
+      border-color: var(--mui-primary-border);
+      background: var(--mui-primary-bg);
+      box-shadow: 0 2px 6px rgba(0, 115, 230, 0.10);
+    }
+    .mui-tool-btn:active {
+      transform: translateY(1px);
+    }
+    .mui-tool-btn svg {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .mui-tool-btn.is-collapsed .caret-svg {
+      transform: rotate(180deg);
+    }
+
+    /* Main Centered MUI Layout Shell */
+    .layout-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Main Content Stack */
+    .main-content { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .mui-paper {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      min-width: 0;
+    }
+
+    /* Hero Blueprint Showcase Card */
+    .section-block { scroll-margin-top: 74px; padding: 24px; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background-image: var(--blueprint-grid);
+      background-size: 28px 28px;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; top: -90px; right: -90px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 115, 230, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .status-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero-overline {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em;
+      color: var(--mui-primary-lighter); margin-bottom: 8px;
+    }
+    .hero-h1 {
+      font-size: clamp(1.38rem, 2.2vw, 1.92rem);
+      font-weight: 800; line-height: 1.3; letter-spacing: -0.02em;
+      color: var(--text-primary); margin-bottom: 12px;
+    }
+    .hero-h1 .gradient-accent {
+      background: linear-gradient(90deg, #0059B2 0%, #0073E6 60%, #15803D 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="dark"] .hero-h1 .gradient-accent {
+      background: linear-gradient(90deg, #3399FF 0%, #66B2FF 55%, #66BB6A 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead-prose { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.72; margin-bottom: 18px; }
+    .lead-prose strong { color: var(--text-primary); font-weight: 700; }
+
+    /* Grids & KPI Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .kpi-card {
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 6px;
+      cursor: pointer; position: relative;
+    }
+    .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .kpi-card.kpi-active {
+      border-color: var(--mui-primary-main);
+      box-shadow: 0 0 0 1.5px var(--mui-primary-main), var(--shadow-card);
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .kpi-value { font-size: 1.62rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.2; margin: 2px 0; }
+    .kpi-desc { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.48; }
+
+    /* Section Header Pattern */
+    .sec-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--divider);
+    }
+    .sec-eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--mui-primary-lighter); margin-bottom: 4px;
+    }
+    .sec-h2 { font-size: clamp(1.16rem, 1.7vw, 1.38rem); font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; }
+    .sec-sub { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; }
+
+    /* Chart Showcase Card (Apple MUI High-DPI Canvas Style) */
+    .chart-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg-canvas-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .chart-toolbar {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .chart-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .chart-title { font-size: 0.96rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; }
+    .chart-caption { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+    .chart-presets-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .chart-presets-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .chart-axis-meta {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 6px; padding: 0 4px;
+    }
+    .canvas-stage { position: relative; width: 100%; height: 344px; overflow: hidden; }
+    .canvas-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: crosshair; }
+    .chart-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center;
+    }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper);
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .legend-pill:hover { border-color: var(--mui-primary-border); color: var(--text-primary); }
+    .legend-pill.muted { opacity: 0.42; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Floating Chart Tooltip */
+    #chartTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1400;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--bg-paper-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      box-shadow: var(--shadow-popover);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      max-width: 300px;
+    }
+
+    /* MUI Alert Box */
+    .mui-alert {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 13px 15px; border-radius: 12px;
+      border: 1px solid var(--mui-primary-border); background: var(--mui-primary-bg);
+      font-size: 0.83rem; color: var(--text-secondary); line-height: 1.62;
+    }
+    .mui-alert strong { color: var(--text-primary); }
+    .mui-alert-success { border-color: var(--mui-success-border); background: var(--mui-success-bg); }
+    .mui-alert-warning { border-color: var(--mui-warning-border); background: var(--mui-warning-bg); }
+
+    /* DataGrid Toolbar & Table */
+    .datagrid-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .mui-input-outlined {
+      height: 34px; width: 210px; padding: 0 12px;
+      border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas-elevated); color: var(--text-primary);
+      font-family: inherit; font-size: 0.81rem; outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mui-input-outlined:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+
+    .table-wrap {
+      width: 100%; overflow-x: auto; max-height: 640px; overflow-y: auto;
+      border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: var(--bg-paper-solid);
+    }
+    table.mui-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.81rem; }
+    table.mui-table thead th {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg-subtle); color: var(--text-muted);
+      font-weight: 800; font-size: 0.73rem; letter-spacing: 0.02em;
+      padding: 11px 12px; text-align: right;
+      border-bottom: 1px solid var(--border-subtle); white-space: nowrap;
+    }
+    table.mui-table thead th:first-child {
+      position: sticky; left: 0; z-index: 30; text-align: left; min-width: 245px;
+      box-shadow: 4px 0 8px -4px rgba(15, 25, 36, 0.10);
+    }
+    table.mui-table tbody tr { cursor: pointer; transition: background-color 0.14s ease; }
+    table.mui-table tbody tr td {
+      padding: 9px 12px; border-bottom: 1px solid var(--divider);
+      text-align: right; vertical-align: middle; white-space: nowrap;
+      background: var(--bg-paper-solid); transition: background-color 0.14s ease;
+    }
+    table.mui-table tbody tr td:first-child {
+      position: sticky; left: 0; z-index: 10; text-align: left;
+      box-shadow: 4px 0 8px -4px rgba(15, 25, 36, 0.08);
+    }
+    table.mui-table tbody tr:hover td { background: var(--bg-hover); }
+    table.mui-table tbody tr.row-selected td {
+      background: var(--bg-active);
+      border-top: 1px solid var(--mui-primary-border);
+      border-bottom: 1px solid var(--mui-primary-border);
+    }
+    table.mui-table tbody tr.row-selected td:first-child {
+      box-shadow: inset 3.5px 0 0 0 var(--mui-primary-main), 4px 0 8px -4px rgba(15, 25, 36, 0.10);
+    }
+    table.mui-table tbody tr.row-compared:not(.row-selected) td { background: var(--bg-compare); }
+    table.mui-table tbody tr.row-compared:not(.row-selected) td:first-child {
+      box-shadow: inset 3.5px 0 0 0 var(--mui-violet-text), 4px 0 8px -4px rgba(15, 25, 36, 0.08);
+    }
+    table.mui-table tbody tr.section-divider-row { cursor: default; }
+    table.mui-table tbody tr.section-divider-row td {
+      background: var(--bg-subtle); color: var(--text-muted);
+      font-size: 0.71rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 6px 12px; text-align: left;
+    }
+
+    .yoy-pos { color: var(--mui-success-text); }
+    .yoy-neg { color: var(--mui-error-text); }
+    .yoy-flat { color: var(--text-muted); }
+
+    .pin-btn {
+      width: 22px; height: 22px; border-radius: 6px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.15s ease; flex-shrink: 0; font-weight: 700;
+    }
+    .pin-btn:hover { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border-color: var(--mui-primary-border); }
+    .pin-btn.pinned { background: var(--mui-violet-bg); color: var(--mui-violet-text); border-color: var(--mui-violet-border); }
+
+    .table-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 12px; font-size: 0.77rem; color: var(--text-muted);
+    }
+
+    /* Sources Footer */
+    .sources-list {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px; list-style: none; margin-top: 12px; font-size: 0.79rem;
+    }
+    .sources-list li { display: flex; align-items: baseline; gap: 7px; color: var(--text-secondary); }
+
+    /* Snackbar */
+    #muiSnackbar {
+      position: fixed; bottom: 22px; right: 22px; z-index: 1500;
+      padding: 11px 16px; border-radius: 10px;
+      background: var(--bg-paper-solid); color: var(--text-primary);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-popover);
+      font-size: 0.82rem; font-weight: 600;
+      opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #muiSnackbar.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .hide-sm, .quick-search-wrap { display: none; }
+      .section-block { padding: 16px; }
+      .grid-4, .grid-2, .sources-list { grid-template-columns: minmax(0, 1fr); }
+      .mui-input-outlined { width: 100%; }
+      .mui-segmented { flex-wrap: wrap; }
+    }
+    @media print {
+      .mui-appbar, #readingProgressBar, #muiSnackbar, #chartTooltip { display: none !important; }
+      .layout-shell { max-width: 100% !important; padding: 0 !important; }
+      .mui-paper { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="readingProgressBar"></div>
+  <div id="muiSnackbar" role="status" aria-live="polite"></div>
+  <div id="chartTooltip"></div>
+
+  <!-- Sticky MUI Frosted Glass AppBar -->
+  <header class="mui-appbar">
+    <div class="mui-appbar-inner" style="max-width:1320px;">
+      <div class="appbar-left">
+        <span class="brand-monogram mono">RBLX</span>
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+          <span class="crumb-brand hide-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mui-primary-main);"><path d="M2 5.2L9.5 9.5v8.3L2 13.5V5.2zm20 0L14.5 9.5v8.3L22 13.5V5.2zM12 2L4.6 6.2 12 10.4l7.4-4.2L12 2z"/></svg>
+            <span id="crumb-hub">数据中心</span>
+          </span>
+          <span class="hide-sm" style="opacity:0.45;">/</span>
+          <span id="app-title" class="crumb-current">Roblox (RBLX) 单季报利润表、负债与现金流研报</span>
+        </nav>
+        <span class="mui-chip mui-chip-primary mono hide-sm">NYSE: RBLX</span>
+      </div>
+
+      <div class="appbar-right">
+        <div class="quick-search-wrap">
+          <span class="quick-search-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input type="search" id="quickJumpInput" class="quick-search-input" placeholder="检索章节或科目…" aria-label="快速跳转章节或科目" autocomplete="off" />
+          <span class="quick-search-kbd mono">⌘K</span>
+          <div id="quickJumpPopover" class="quick-jump-popover"></div>
+        </div>
+
+        <div class="mui-lang-switch hide-sm" role="group" aria-label="金额单位切换">
+          <button type="button" id="btn-unit-cn" class="mui-lang-btn active">亿/万</button>
+          <button type="button" id="btn-unit-usd" class="mui-lang-btn">$M</button>
+        </div>
+
+        <div id="langSwitchGroup" class="mui-lang-switch" role="group" aria-label="语言切换">
+          <button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh">中文</button>
+          <button type="button" id="langEnBtn" class="mui-lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" id="btn-export" class="mui-icon-btn hide-sm" aria-label="导出 CSV" title="导出 CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+
+        <button type="button" id="btn-print" class="mui-icon-btn hide-sm" aria-label="打印 / PDF" title="打印 / PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+
+        <button type="button" id="appbarThemeBtn" class="mui-icon-btn" aria-label="切换深浅色主题" title="切换浅色 / 深色主题">
+          <span id="appbarThemeIcon" style="display:inline-flex;align-items:center;"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Centered MUI Shell -->
+  <div class="layout-shell">
+    <!-- Main Analytical Content -->
+    <main class="main-content">
+
+      <!-- ================================================================
+           00 执行摘要与核心指标 (4 Requested Headline KPI Cards)
+           ================================================================ -->
+      <section id="sec-00" class="mui-paper hero-card section-block">
+        <div class="status-strip">
+          <span id="badge-verdict" class="mui-chip mui-chip-primary">财报透视：高递延预收驱动现金流 × 低有息杠杆全栈互动看板</span>
+          <span id="badge-span" class="mui-chip">覆盖周期：2024/Q3 – 2026/Q3（连续 9 个单季 · 41 项财务科目）</span>
+          <span class="mui-chip mui-chip-success mono">USD · US-GAAP</span>
+        </div>
+
+        <div id="hero-overline" class="hero-overline mono">
+          FINANCIAL TELEMETRY · 收入增长 × 利润率修复 × 销管费用扩张 × 递延负债与经营现金流
+        </div>
+
+        <h1 id="hero-h1" class="hero-h1">
+          Roblox Corporation (NYSE: RBLX) 单季财报深度分析：<span class="gradient-accent">利润表、负债结构与现金流联动研报</span>
+        </h1>
+
+        <p id="hero-lead" class="lead-prose">
+          本交互式研报整合 <strong>Roblox (NYSE: RBLX)</strong> 自 2024/Q3 至 2026/Q3 连续 9 个季度的利润表（24 项）、资产负债表（15 项）与核心现金流（2 项）数据。2026/Q3 公司实现单季营收 <strong>$15.72 亿（+15.59% YoY）</strong>，净亏损收窄至 <strong>-$2.30 亿</strong>（净利润率 <strong>-14.63%</strong>，同比改善 <strong>+4.34pp</strong>）；期末总负债 <strong>$100.72 亿（+22.82% YoY）</strong> 中 <strong>69.9%（$70.40 亿）</strong> 为用户预付 Robux 形成的非有息递延收入，长期有息债务仅 <strong>$10.09 亿</strong>，单季经营现金流达 <strong>$3.95 亿</strong>
+          <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/rblx-20260930.htm" target="_blank" rel="noopener noreferrer">SEC Q3 2026 10-Q ↗</a>
+          <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm" target="_blank" rel="noopener noreferrer">Q3 2026 Shareholder Letter ↗</a>。
+          点击下方任意核心指标卡或明细表行，图表将即时联动更新。
+        </p>
+
+        <!-- 4 Core Quarterly Financial KPI Cards (Exact User Specification) -->
+        <div class="grid-4" aria-label="Core Financial KPIs">
+          <div id="kpi-card-rev" class="mui-paper kpi-card" role="button" tabindex="0">
+            <div class="kpi-top">
+              <span id="kpi-1-label" class="kpi-label">最新季度销售额 (2026/Q3)</span>
+              <span id="kpi-1-badge" class="mui-chip mono"></span>
+            </div>
+            <div id="kpi-1-val" class="kpi-value mono"></div>
+            <div id="kpi-1-sub" class="kpi-desc mono"></div>
+          </div>
+
+          <div id="kpi-card-margin" class="mui-paper kpi-card" role="button" tabindex="0">
+            <div class="kpi-top">
+              <span id="kpi-2-label" class="kpi-label">净利润率 (2026/Q3)</span>
+              <span id="kpi-2-badge" class="mui-chip mono"></span>
+            </div>
+            <div id="kpi-2-val" class="kpi-value mono"></div>
+            <div id="kpi-2-sub" class="kpi-desc mono"></div>
+          </div>
+
+          <div id="kpi-card-sga" class="mui-paper kpi-card" role="button" tabindex="0">
+            <div class="kpi-top">
+              <span id="kpi-3-label" class="kpi-label">销售管理成本 (2026/Q3)</span>
+              <span id="kpi-3-badge" class="mui-chip mono"></span>
+            </div>
+            <div id="kpi-3-val" class="kpi-value mono"></div>
+            <div id="kpi-3-sub" class="kpi-desc mono"></div>
+          </div>
+
+          <div id="kpi-card-debt-cf" class="mui-paper kpi-card" role="button" tabindex="0">
+            <div class="kpi-top">
+              <span id="kpi-4-label" class="kpi-label">负债与现金流 (2026/Q3)</span>
+              <span id="kpi-4-badge" class="mui-chip mono"></span>
+            </div>
+            <div id="kpi-4-val" class="kpi-value mono"></div>
+            <div id="kpi-4-sub" class="kpi-desc mono"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           01 联动趋势与多维对比图
+           ================================================================ -->
+      <section id="sec-01" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 01 · INTERACTIVE DUAL-AXIS CHART &amp; MULTI-METRIC COMPARISON</div>
+            <h2 id="sec1-h2" class="sec-h2">一、科目趋势联动图表与多指标对比引擎</h2>
+            <p id="sec1-sub" class="sec-sub">点击下方财报表格任意一行或上方 KPI 卡片即可即时重绘图表，支持最多叠加 3 项科目同屏对比</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="chart-stmt-badge" class="mui-chip mui-chip-warning mono">资产负债表</span>
+            <button type="button" id="btn-toggle-chart" class="mui-tool-btn">
+              <span id="toggle-chart-label">收起图表</span>
+              <svg id="toggle-chart-caret" class="caret-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="chart-panel-body">
+          <div class="chart-card">
+            <div class="chart-toolbar">
+              <div class="chart-title-wrap">
+                <div id="chart-title" class="chart-title">总负债（2024/Q3 – 2026/Q3 · SEC Form 10-Q）</div>
+                <div id="chart-caption" class="chart-caption">点击下方财报表格任意科目行即时切换，悬停柱体查看精确单季数据与同比增幅</div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <div class="mui-segmented" role="group" aria-label="图表形态">
+                  <button id="chart-type-combo" class="mui-seg-btn active" type="button">柱状+同比</button>
+                  <button id="chart-type-line" class="mui-seg-btn" type="button">折线趋势</button>
+                </div>
+
+                <div class="mui-segmented" role="group" aria-label="季度区间">
+                  <button id="range-9" class="mui-seg-btn active" type="button">全部 9 季</button>
+                  <button id="range-6" class="mui-seg-btn" type="button">近 6 季</button>
+                  <button id="range-4" class="mui-seg-btn" type="button">近 4 季</button>
+                </div>
+
+                <div class="mui-segmented" role="group" aria-label="同比显示">
+                  <button id="btn-yoy-on" class="mui-seg-btn active" type="button">显示同比</button>
+                  <button id="btn-yoy-off" class="mui-seg-btn" type="button">仅数值</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-presets-bar">
+              <div class="chart-presets-group">
+                <span id="presets-label" style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-right:2px;">快捷对比:</span>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="debt_cf" type="button">总负债 vs 经营现金流</button>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="debt_struct" type="button">总负债 vs 递延收入 vs 长债</button>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="liquidity" type="button">现金及短投 vs 长期债务</button>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="core" type="button">收入 vs 毛利 vs 费用</button>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="opex" type="button">营业费用拆解</button>
+                <button class="mui-chip mui-chip-btn preset-btn" data-preset="profit" type="button">营业利润 vs 净利润</button>
+                <button id="btn-clear-compare" class="mui-chip mui-chip-btn mui-chip-error hidden" type="button">
+                  <span>×</span>
+                  <span id="clear-compare-label">清除对比</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="chartAxisMeta" class="chart-axis-meta mono"></div>
+
+            <div class="canvas-stage">
+              <canvas id="financialChart"></canvas>
+            </div>
+
+            <div class="chart-legend" id="chartLegend"></div>
+
+            <div class="mui-alert" style="margin-top:14px;">
+              <span class="mui-chip mui-chip-primary mono" style="flex-shrink:0;">INSIGHT</span>
+              <p id="chart-insight" style="margin:0;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 完整财报与负债明细表
+           ================================================================ -->
+      <section id="sec-02" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 02 · INTERACTIVE FINANCIAL STATEMENT DATAGRID</div>
+            <h2 id="sec2-h2" class="sec-h2">二、单季利润表、资产负债与现金流交互明细表</h2>
+            <p id="sec2-sub" class="sec-sub">点击任意行高亮并切换主图 · 点击行右侧 + 按钮可叠加对比最多 3 项指标 · 支持按模块与关键词实时筛选</p>
+          </div>
+          <span id="row-count-chip" class="mui-chip mui-chip-primary mono">41 项已核验科目</span>
+        </div>
+
+        <div class="datagrid-toolbar">
+          <div class="mui-segmented" role="tablist" id="category-tabs">
+            <button class="mui-seg-btn active" data-cat="liabilities" role="tab" type="button">负债与现金流 (17)</button>
+            <button class="mui-seg-btn" data-cat="all" role="tab" type="button">全部科目 (41)</button>
+            <button class="mui-seg-btn" data-cat="revenue" role="tab" type="button">收入与毛利</button>
+            <button class="mui-seg-btn" data-cat="opex" role="tab" type="button">营业费用</button>
+            <button class="mui-seg-btn" data-cat="nonop" role="tab" type="button">营业外项目</button>
+            <button class="mui-seg-btn" data-cat="profit" role="tab" type="button">利润与归母</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="search-input" class="mui-input-outlined" type="search" placeholder="搜索科目名称 (中/EN)…" autocomplete="off" />
+            <button id="btn-expand-all" class="mui-tool-btn" type="button" title="展开/收起子科目">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+              <span id="expand-all-label">折叠子项</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mui-table" id="statement-table">
+            <thead>
+              <tr id="table-head-row"></tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span id="footer-hint">点击任意行切换主图表 · 点击行内 <strong style="color: var(--mui-violet-text);">+</strong> 按钮可叠加最多 3 个科目对比 · 币种：USD</span>
+          <div style="display:flex;align-items:center;gap:14px;" class="mono">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--mui-success-text);"></span><span id="legend-pos">同比正增长</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--mui-error-text);"></span><span id="legend-neg">同比负增长</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           03 负债质量与偿债力双视角拆解
+           ================================================================ -->
+      <section id="sec-03" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 03 · LIABILITY QUALITY &amp; SOLVENCY DIAGNOSTIC</div>
+            <h2 id="sec3-h2" class="sec-h2">三、负债结构与偿债安全垫双视角拆解</h2>
+            <p id="sec3-sub" class="sec-sub">穿透 100.27% 账面资产负债率表象：区分良性递延预收与真实有息偿债压力</p>
+          </div>
+          <span class="mui-chip mui-chip-success mono">现金+投资 $62.38亿 · 覆盖长债 6.18x</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mui-alert mui-alert-success" style="flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="mui-chip mui-chip-success mono">SOLVENCY MOAT</span>
+              <strong id="solv-pos-title">正向财务特征：良性递延负债与充裕流动性</strong>
+            </div>
+            <p id="solv-pos-body" style="margin:0;">
+              <strong>1. 69.9% 总负债为无息预收款：</strong>流动递延收入（$47.81 亿）与非流动递延收入（$22.59 亿）合计达 <strong>$70.40 亿</strong>，系用户预购 Robux 虚拟货币后按 27 个月生命周期递延确认收入，无需现金偿还。<br/>
+              <strong>2. 极低有息债务与高现金覆盖：</strong>长期有息债务仅 <strong>$10.09 亿</strong>（主要为 2030 年到期 3.875% 高级票据），仅现金及短期投资（<strong>$31.96 亿</strong>）即可覆盖 <strong>3.17x</strong>，计入 $30.42 亿长期投资后广义流动性达 <strong>$62.38 亿</strong>。<br/>
+              <strong>3. 强劲自由现金流造血：</strong>2026/Q3 单季经营现金流 <strong>$3.95 亿</strong>、自由现金流 <strong>$3.64 亿</strong>，前九个月累计自由现金流达 <strong>$12.54 亿</strong>。
+            </p>
+          </div>
+
+          <div class="mui-alert mui-alert-warning" style="flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="mui-chip mui-chip-warning mono">RISK WATCH</span>
+              <strong id="solv-risk-title">客观风险追踪：权益转负、销管高增与诉讼计提</strong>
+            </div>
+            <p id="solv-risk-body" style="margin:0;">
+              <strong>1. 账面股东权益转负（-$2,700 万）：</strong>受累计亏损（-$57.17 亿）及 2026 年前三季累计 $5.80 亿股票回购影响，2026/Q3 资产负债率升至 <strong>100.27%</strong>。<br/>
+              <strong>2. 应计流动费用同比飙升 +323.18%：</strong>2026/Q3 达 <strong>$4.02 亿</strong>（去年同期 $0.95 亿），反映青少年安全相关法律和解计提与诉讼支出上升。<br/>
+              <strong>3. 销管费用增速快于营收：</strong>2026/Q3 销售及管理费用达 <strong>$3.14 亿（+48.11% YoY）</strong>，其中销售费用暴增 <strong>+65.67%</strong> 至 $1.11 亿，需持续跟踪 18+ 用户获客 ROI。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           04 数据来源与监管核验索引
+           ================================================================ -->
+      <footer id="sec-04" class="mui-paper section-block" style="padding: 20px 24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <strong id="src-title" style="font-size:0.9rem;">数据来源与一手监管核验索引（SEC EDGAR · Moomoo · StockAnalysis）</strong>
+          <span class="mui-chip mono">MUI Branding UI Architecture</span>
+        </div>
+        <p id="src-desc" style="font-size:0.79rem;color:var(--text-muted);line-height:1.6;">
+          利润表 24 项科目逐项转录自用户原始单季报数据（2024/Q3–2026/Q3），资产负债表 15 项科目及现金流 2 项科目核验自 Roblox Corporation SEC Form 10-Q、Q3 2026 股东信（Exhibit 99.1）及 Moomoo / StockAnalysis 季度披露，仅供财务分析参考，不构成投资建议。
+        </p>
+        <ul class="sources-list">
+          <li><span class="mono">[01]</span><a href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/rblx-20260930.htm" target="_blank" rel="noopener noreferrer">SEC Form 10-Q — Roblox Corporation (Period Ended Sep 30, 2026) ↗</a></li>
+          <li><span class="mono">[02]</span><a href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm" target="_blank" rel="noopener noreferrer">SEC Exhibit 99.1 — Roblox Q3 2026 Shareholder Letter &amp; Cash Flow ↗</a></li>
+          <li><span class="mono">[03]</span><a href="https://www.moomoo.com/stock/RBLX-US/financials-balance-sheet" target="_blank" rel="noopener noreferrer">Moomoo — Roblox (RBLX) Quarterly Balance Sheet (2024/Q3–2026/Q3) ↗</a></li>
+          <li><span class="mono">[04]</span><a href="https://www.moomoo.com/stock/RBLX-US/financials-cash-flow" target="_blank" rel="noopener noreferrer">Moomoo — Roblox (RBLX) Quarterly Cash Flow Statement ↗</a></li>
+        </ul>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. GROUNDED FINANCIAL DATASET — ROBLOX CORP (NYSE: RBLX)
+      //    Canonical unit: USD Millions ($M); 1亿 = 100M, 1万 = 0.01M
+      // =======================================================================
+      const QUARTERS = [
+        '2024/Q3', '2024/Q4',
+        '2025/Q1', '2025/Q2', '2025/Q3', '2025/Q4',
+        '2026/Q1', '2026/Q2', '2026/Q3'
+      ];
+
+      const ROWS = [
+        // ===================== INCOME STATEMENT (24 rows) =====================
+        { id: 'total_rev', statement: 'income', zh: '总收入', en: 'Total Revenue', category: 'revenue', level: 0, parent: null,
+          values: [919, 988, 1035, 1081, 1360, 1415, 1442, 1469, 1572], yoy: [28.84, 31.77, 29.17, 20.98, 47.99, 43.15, 39.32, 35.89, 15.59] },
+        { id: 'op_rev', statement: 'income', zh: '营业总收入', en: 'Operating Revenue', category: 'revenue', level: 0, parent: null,
+          values: [919, 988, 1035, 1081, 1360, 1415, 1442, 1469, 1572], yoy: [28.84, 31.77, 29.17, 20.98, 47.99, 43.15, 39.32, 35.89, 15.59] },
+        { id: 'cogs', statement: 'income', zh: '营业总成本', en: 'Total Cost of Revenue', category: 'revenue', level: 0, parent: null,
+          values: [205, 219, 225, 236, 296, 315, 294, 292, 318], yoy: [25.32, 27.42, 25.79, 18.86, 44.39, 44.14, 30.67, 23.73, 7.43] },
+        { id: 'gross_profit', statement: 'income', zh: '毛利', en: 'Gross Profit', category: 'revenue', level: 0, parent: null,
+          values: [714, 769, 810, 845, 1064, 1099, 1148, 1177, 1254], yoy: [29.89, 33.06, 30.13, 21.59, 49.03, 42.86, 41.73, 39.29, 17.86] },
+        { id: 'opex', statement: 'income', zh: '营业费用', en: 'Operating Expenses', category: 'opex', level: 0, parent: null, hasChildren: true,
+          values: [993, 1014, 1065, 1167, 1360, 1459, 1442, 1406, 1537], yoy: [16.85, 8.58, 15.16, 25.09, 36.97, 43.91, 35.40, 20.48, 13.01] },
+        { id: 'sga', statement: 'income', zh: '销售和管理费用', en: 'SG&A Expenses', category: 'opex', level: 1, parent: 'opex', hasChildren: true,
+          values: [151, 155, 167, 205, 212, 242, 273, 260, 314], yoy: [9.35, 5.30, 25.23, 44.45, 40.10, 56.23, 63.47, 26.83, 48.11] },
+        { id: 'selling', statement: 'income', zh: '销售费用', en: 'Selling & Marketing', category: 'opex', level: 2, parent: 'sga',
+          values: [52.592, 49.765, 48.00, 53.00, 67.00, 78.173, 64.00, 61.00, 111], yoy: [28.67, 2.60, 35.08, 46.05, 27.40, 57.08, 33.33, 15.09, 65.67] },
+        { id: 'ga', statement: 'income', zh: '管理费用', en: 'General & Admin', category: 'opex', level: 2, parent: 'sga',
+          values: [98.733, 105, 119, 152, 145, 164, 209, 199, 203], yoy: [1.26, 6.63, 21.65, 43.90, 46.86, 55.82, 75.63, 30.92, 40.00] },
+        { id: 'rd', statement: 'income', zh: '研发费用', en: 'R&D Expenses', category: 'opex', level: 1, parent: 'opex',
+          values: [365, 355, 374, 385, 399, 410, 422, 420, 435], yoy: [13.62, 4.08, 3.30, 6.45, 9.19, 15.41, 12.83, 9.09, 9.02] },
+        { id: 'other_opex', statement: 'income', zh: '其他营业费用', en: 'Other Operating Expenses', category: 'opex', level: 1, parent: 'opex',
+          values: [476, 503, 524, 577, 749, 807, 747, 726, 788], yoy: [22.18, 13.12, 22.05, 34.39, 57.31, 60.21, 42.56, 25.82, 5.21] },
+        { id: 'op_income', statement: 'income', zh: '营业利润', en: 'Operating Income', category: 'profit', level: 0, parent: null,
+          values: [-279, -244, -255, -322, -296, -359, -294, -229, -283], yoy: [7.04, 31.27, 15.65, -35.32, -6.12, -47.20, -15.29, 28.88, 4.39] },
+        { id: 'net_interest', statement: 'income', zh: '营业外利息收入（费用）', en: 'Net Non-Op Interest', category: 'nonop', level: 0, parent: null, hasChildren: true,
+          values: [36.432, 35.929, 36.00, 38.00, 42.00, 44.153, 45.00, 49.00, 49.00], yoy: [39.19, 22.91, 13.18, 11.18, 15.28, 22.89, 25.00, 28.95, 16.67] },
+        { id: 'interest_inc', statement: 'income', zh: '营业外利息收入', en: 'Interest Income', category: 'nonop', level: 1, parent: 'net_interest',
+          values: [46.718, 46.260, 46.00, 49.00, 52.00, 54.610, 55.00, 59.00, 60.00], yoy: [28.20, 17.03, 9.08, 10.40, 11.31, 18.05, 19.57, 20.41, 15.38] },
+        { id: 'interest_exp', statement: 'income', zh: '营业外利息费用', en: 'Interest Expense', category: 'nonop', level: 1, parent: 'net_interest',
+          values: [9.942, 9.983, 10.00, 11.00, 10.00, 9.030, 10.00, 10.00, 11.00], yoy: [0.05, 0.19, -0.25, 11.53, 0.58, -9.55, 0.00, -9.09, 10.00] },
+        { id: 'other_fin_exp', statement: 'income', zh: '其他财务费用', en: 'Other Financial Expenses', category: 'nonop', level: 1, parent: 'net_interest',
+          values: [0.344, 0.348, null, null, null, null, null, null, null], yoy: [3.93, 4.19, null, null, null, null, null, null, null] },
+        { id: 'other_net', statement: 'income', zh: '其他净收入（费用）', en: 'Other Net Income (Exp)', category: 'nonop', level: 0, parent: null, hasChildren: true,
+          values: [2.352, -10.221, 4.00, 5.00, -3.00, -1.836, 2.00, -3.00, 5.00], yoy: [155.19, -1238.20, 1256.07, 250.83, -227.55, 82.04, -50.00, -160.00, 266.67] },
+        { id: 'other_nonop', statement: 'income', zh: '其他营业外收入（支出）', en: 'Other Non-Op Income', category: 'nonop', level: 1, parent: 'other_net',
+          values: [2.352, -10.221, 4.00, 5.00, -3.00, -1.836, 2.00, -3.00, 5.00], yoy: [155.19, -1238.20, 1256.07, 250.83, -227.55, 82.04, -50.00, -160.00, 266.67] },
+        { id: 'pretax_inc', statement: 'income', zh: '税前利润', en: 'Pre-Tax Income', category: 'profit', level: 0, parent: null,
+          values: [-240, -218, -215, -279, -257, -317, -247, -183, -229], yoy: [13.66, 32.81, 20.63, -34.73, -7.02, -45.16, -14.88, 34.41, 10.89] },
+        { id: 'income_tax', statement: 'income', zh: '所得税', en: 'Income Tax Expense', category: 'profit', level: 1, parent: null,
+          values: [0.303, 2.648, 1.00, 1.00, 1.00, 0.593, 1.00, 2.00, 1.00], yoy: [-55.57, 855.96, -5.03, 809.09, 230.03, -77.61, 0.00, 100.00, 0.00] },
+        { id: 'net_income', statement: 'income', zh: '净利润', en: 'Net Income', category: 'profit', level: 0, parent: null,
+          values: [-240, -221, -216, -280, -258, -318, -248, -185, -230], yoy: [13.76, 32.06, 20.56, -35.14, -7.30, -43.68, -14.81, 33.93, 10.85] },
+        { id: 'cont_ops', statement: 'income', zh: '持续经营利润', en: 'Continuing Operations', category: 'profit', level: 1, parent: null,
+          values: [-240, -221, -216, -280, -258, -318, -248, -185, -230], yoy: [13.76, 32.06, 20.56, -35.14, -7.30, -43.68, -14.81, 33.93, 10.85] },
+        { id: 'minority', statement: 'income', zh: '少数股东损益', en: 'Non-Controlling Interest', category: 'profit', level: 0, parent: null,
+          values: [-1.123, -1.479, -1.00, -2.00, -2.00, -1.561, -2.00, -2.00, -3.00], yoy: [31.94, 9.93, 24.01, -52.44, -78.09, -5.54, -100.00, 0.00, -50.00] },
+        { id: 'parent_ni', statement: 'income', zh: '归属于母公司股东净利润', en: 'Net Income to Parent', category: 'profit', level: 0, parent: null,
+          values: [-239, -220, -215, -278, -256, -316, -246, -183, -227], yoy: [13.65, 32.17, 20.55, -35.03, -6.97, -43.94, -14.42, 34.17, 11.33] },
+        { id: 'common_ni', statement: 'income', zh: '归属于普通股股东净利润', en: 'Net Income to Common', category: 'profit', level: 0, parent: null,
+          values: [-239, -220, -215, -278, -256, -316, -246, -183, -227], yoy: [13.65, 32.17, 20.55, -35.03, -6.97, -43.94, -14.42, 34.17, 11.33] },
+
+        // ============== BALANCE SHEET & LIABILITIES (15 rows) ==============
+        { id: 'total_liab', statement: 'balance', zh: '总负债', en: 'Total Liabilities', category: 'liabilities', level: 0, parent: null, hasChildren: true,
+          values: [6510, 6966, 7156, 7508, 8201, 9182, 9416, 9616, 10072], yoy: [15.53, 14.21, 14.45, 18.06, 25.98, 31.81, 31.59, 28.08, 22.82] },
+        { id: 'curr_liab', statement: 'balance', zh: '流动负债合计', en: 'Total Current Liabilities', category: 'liabilities', level: 1, parent: 'total_liab', hasChildren: true,
+          values: [3440, 3663, 3820, 4060, 4530, 5126, 5310, 5520, 5945], yoy: [23.04, 20.01, 22.08, 22.95, 31.73, 39.94, 38.97, 36.01, 31.22] },
+        { id: 'curr_def_rev', statement: 'balance', zh: '流动递延收入', en: 'Current Deferred Revenue', category: 'liabilities', level: 2, parent: 'curr_liab',
+          values: [2790, 3005, 3140, 3370, 3710, 4169, 4430, 4600, 4781], yoy: [26.44, 24.88, 25.08, 26.42, 32.82, 38.74, 40.76, 36.56, 28.91] },
+        { id: 'curr_accrued', statement: 'balance', zh: '应计流动费用', en: 'Current Accrued Expenses', category: 'liabilities', level: 2, parent: 'curr_liab',
+          values: [76.63, 55.94, 72.76, 78.91, 95.00, 73.87, 180.00, 206.00, 402.00], yoy: [-2.24, -4.18, -6.51, 21.99, 23.96, 32.07, 147.41, 161.05, 323.18] },
+        { id: 'payables', statement: 'balance', zh: '应付账款及应交税费', en: 'Payables & Taxes Payable', category: 'liabilities', level: 2, parent: 'curr_liab',
+          values: [88.34, 97.49, 100.06, 110.81, 142.01, 163.48, 103.00, 98.00, 105.00], yoy: [-37.10, -18.56, 4.48, 28.40, 60.77, 67.68, 2.94, -11.56, -26.06] },
+        { id: 'st_debt_lease', statement: 'balance', zh: '短期债务及租赁负债', en: 'Short-Term Debt & Leases', category: 'liabilities', level: 2, parent: 'curr_liab',
+          values: [132.98, 128.86, 131.50, 151.61, 153.74, 166.25, 155.00, 158.00, 162.00], yoy: [31.01, 15.78, 7.11, 10.70, 15.61, 29.02, 17.87, 4.22, 5.37] },
+        { id: 'other_curr_liab', statement: 'balance', zh: '其他流动负债（含开发者分成）', en: 'Other Current Liab. (DevEx)', category: 'liabilities', level: 2, parent: 'curr_liab',
+          values: [335.69, 347.81, 360.02, 329.64, 405.30, 506.24, 426.00, 435.00, 465.00], yoy: [30.91, 7.16, 20.39, -1.57, 20.74, 45.55, 18.33, 31.96, 14.73] },
+        { id: 'noncurr_liab', statement: 'balance', zh: '非流动负债合计', en: 'Total Non-Current Liabilities', category: 'liabilities', level: 1, parent: 'total_liab', hasChildren: true,
+          values: [3070, 3303, 3340, 3450, 3670, 4056, 4110, 4100, 4127], yoy: [8.14, 8.40, 6.81, 12.79, 19.54, 22.78, 23.14, 18.75, 12.45] },
+        { id: 'lt_def_rev', statement: 'balance', zh: '非流动递延收入', en: 'Long-Term Deferred Revenue', category: 'liabilities', level: 2, parent: 'noncurr_liab',
+          values: [1400, 1567, 1610, 1750, 1980, 2337, 2380, 2310, 2259], yoy: [17.58, 14.11, 15.24, 33.37, 41.57, 49.14, 48.18, 31.92, 14.16] },
+        { id: 'lt_debt', statement: 'balance', zh: '长期债务（2030高级票据）', en: 'Long-Term Debt (2030 Notes)', category: 'liabilities', level: 2, parent: 'noncurr_liab',
+          values: [1006, 1006, 1007, 992.38, 992.74, 993.10, 1008, 1009, 1009], yoy: [0.14, 0.14, 0.14, -1.32, -1.32, -1.32, 0.13, 1.68, 1.64] },
+        { id: 'lt_lease', statement: 'balance', zh: '长期经营租赁负债', en: 'Long-Term Lease Liabilities', category: 'liabilities', level: 2, parent: 'noncurr_liab',
+          values: [620.26, 670.05, 666.96, 641.13, 617.90, 643.36, 625.00, 669.00, 739.00], yoy: [-1.51, 3.64, -3.87, -9.19, -0.38, -3.98, -6.29, 4.35, 19.60] },
+        { id: 'other_noncurr_liab', statement: 'balance', zh: '其他非流动负债', en: 'Other Non-Current Liabilities', category: 'liabilities', level: 2, parent: 'noncurr_liab',
+          values: [46.22, 59.71, 56.15, 66.35, 80.59, 82.34, 95.00, 110.00, 120.00], yoy: [190.61, 167.41, 85.43, 91.54, 74.37, 37.89, 69.19, 65.80, 48.90] },
+        { id: 'total_assets', statement: 'balance', zh: '总资产（偿债参考）', en: 'Total Assets (Reference)', category: 'liabilities', level: 0, parent: null,
+          values: [6688, 7175, 7452, 7846, 8591, 9557, 9827, 9745, 10045], yoy: [16.23, 16.32, 18.01, 21.25, 28.45, 33.20, 31.87, 24.21, 16.93] },
+        { id: 'cash_st_inv', statement: 'balance', zh: '现金及短期投资', en: 'Cash & Short-Term Investments', category: 'liabilities', level: 0, parent: null,
+          values: [2323, 2410, 2745, 2627, 2861, 3055, 3199, 3014, 3196], yoy: [7.73, 9.86, 13.87, 8.92, 23.14, 26.79, 16.56, 14.72, 11.73] },
+        { id: 'total_equity', statement: 'balance', zh: '股东权益合计', en: 'Total Stockholders\' Equity', category: 'liabilities', level: 0, parent: null,
+          values: [178.46, 208.65, 296.60, 337.66, 390.24, 374.98, 411.00, 129.00, -27.00], yoy: [48.90, 204.05, 373.14, 203.37, 118.67, 79.71, 38.57, -61.80, -106.92] },
+
+        // ============== CASH FLOW HIGHLIGHTS (2 rows) ==============
+        { id: 'op_cf', statement: 'cashflow', zh: '经营现金流', en: 'Operating Cash Flow', category: 'liabilities', level: 0, parent: null,
+          values: [247.43, 184.49, 444.00, 199.00, 546.00, 607.36, 629.00, 318.00, 395.00], yoy: [119.54, 28.74, 85.82, 31.40, 120.67, 229.21, 41.67, 59.80, -27.66] },
+        { id: 'fcf', statement: 'cashflow', zh: '自由现金流 (FCF)', en: 'Free Cash Flow (FCF)', category: 'liabilities', level: 0, parent: null,
+          values: [218.03, 120.63, 427.00, 176.00, 442.00, 307.88, 596.00, 294.00, 364.00], yoy: [266.38, 54.44, 123.48, 57.74, 102.73, 155.22, 39.58, 67.05, -17.65] }
+      ];
+
+      const PRESETS = {
+        debt_cf: ['total_liab', 'op_cf'],
+        debt_struct: ['total_liab', 'curr_def_rev', 'lt_debt'],
+        liquidity: ['cash_st_inv', 'lt_debt'],
+        core: ['total_rev', 'gross_profit', 'opex'],
+        opex: ['sga', 'rd', 'other_opex'],
+        profit: ['op_income', 'net_income']
+      };
+
+      const SERIES_COLORS = [
+        { bar: '#0073E6', barAlpha: 'rgba(0, 115, 230, 0.78)', border: '#3399FF' },
+        { bar: '#7C3AED', barAlpha: 'rgba(124, 58, 237, 0.74)', border: '#A78BFA' },
+        { bar: '#16A34A', barAlpha: 'rgba(22, 163, 74, 0.74)', border: '#34D399' }
+      ];
+
+      // =======================================================================
+      // 2. I18N DICTIONARY
+      // =======================================================================
+      const I18N = {
+        zh: {
+          crumbHub: '数据中心',
+          appTitle: 'Roblox (RBLX) 单季报利润表、负债与现金流研报',
+          sideTitle: 'Roblox 财报与负债研报',
+          sideSub: '单季利润表 × 负债结构 × 经营现金流 · 点击表格任意科目联动切换图表',
+          sideKpi1: '2026/Q3 总收入',
+          sideKpi2: '2026/Q3 净利润率',
+          sideKpi3: '总负债 / 现金覆盖',
+          tocLabel: '核心分析章节 (00 – 04)',
+          toc: ['执行摘要与核心指标', '联动趋势与多维对比图', '完整财报与负债明细表', '负债质量与偿债力拆解', '数据来源与监管核验'],
+          toolsLabel: '外观、单位与导出工具',
+          lblLight: '浅色外观',
+          lblDark: '深色外观',
+          exportCsv: '导出 CSV',
+          printPdf: '打印 / PDF',
+          badgeVerdict: '财报透视：高递延预收驱动现金流 × 低有息杠杆全栈互动看板',
+          badgeSpan: '覆盖周期：2024/Q3 – 2026/Q3（连续 9 个单季 · 41 项财务科目）',
+          heroOverline: 'FINANCIAL TELEMETRY · 收入增长 × 利润率修复 × 销管费用扩张 × 递延负债与经营现金流',
+          heroH1: 'Roblox Corporation (NYSE: RBLX) 单季财报深度分析：<span class="gradient-accent">利润表、负债结构与现金流联动研报</span>',
+          heroLead: '本交互式研报整合 <strong>Roblox (NYSE: RBLX)</strong> 自 2024/Q3 至 2026/Q3 连续 9 个季度的利润表（24 项）、资产负债表（15 项）与核心现金流（2 项）数据。2026/Q3 公司实现单季营收 <strong>$15.72 亿（+15.59% YoY）</strong>，净亏损收窄至 <strong>-$2.30 亿</strong>（净利润率 <strong>-14.63%</strong>，同比改善 <strong>+4.34pp</strong>）；期末总负债 <strong>$100.72 亿（+22.82% YoY）</strong> 中 <strong>69.9%（$70.40 亿）</strong> 为用户预付 Robux 形成的非有息递延收入，长期有息债务仅 <strong>$10.09 亿</strong>，单季经营现金流达 <strong>$3.95 亿</strong> <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/rblx-20260930.htm" target="_blank" rel="noopener noreferrer">SEC Q3 2026 10-Q ↗</a> <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm" target="_blank" rel="noopener noreferrer">Q3 2026 Shareholder Letter ↗</a>。点击下方任意核心指标卡或明细表行，图表将即时联动更新。',
+          kpi1: '最新季度销售额 (2026/Q3)',
+          kpi2: '净利润率 (2026/Q3)',
+          kpi3: '销售管理成本 (2026/Q3)',
+          kpi4: '负债与现金流 (2026/Q3)',
+          kpiNetIncPrefix: '净利润',
+          kpiRevSharePrefix: '占收入',
+          kpiLiabBadge: '负债',
+          kpiCfPrefix: '经营现金流',
+          qoqLabel: '环比 Q2',
+          sec1H2: '一、科目趋势联动图表与多指标对比引擎',
+          sec1Sub: '点击下方财报表格任意一行或上方 KPI 卡片即可即时重绘图表，支持最多叠加 3 项科目同屏对比',
+          sec2H2: '二、单季利润表、资产负债与现金流交互明细表',
+          sec2Sub: '点击任意行高亮并切换主图 · 点击行右侧 + 按钮可叠加对比最多 3 项指标 · 支持按模块与关键词实时筛选',
+          sec3H2: '三、负债结构与偿债安全垫双视角拆解',
+          sec3Sub: '穿透 100.27% 账面资产负债率表象：区分良性递延预收与真实有息偿债压力',
+          rowCount: '41 项已核验科目',
+          stmtIncome: '利润表',
+          stmtBalance: '资产负债表',
+          stmtCashflow: '现金流量表',
+          chartHint: '点击表格任意行即时切换',
+          compareHint: '多指标对比模式',
+          combo: '柱状+同比',
+          line: '折线趋势',
+          range9: '全部 9 季',
+          range6: '近 6 季',
+          range4: '近 4 季',
+          yoyOn: '显示同比',
+          yoyOff: '仅数值',
+          collapseChart: '收起图表',
+          expandChart: '展开图表',
+          presetsLabel: '快捷对比:',
+          presetDebtCf: '总负债 vs 经营现金流',
+          presetDebt: '总负债 vs 递延收入 vs 长债',
+          presetLiq: '现金及短投 vs 长期债务',
+          presetCore: '收入 vs 毛利 vs 费用',
+          presetOpex: '营业费用拆解',
+          presetProfit: '营业利润 vs 净利润',
+          clearCompare: '清除对比',
+          tabLiab: '负债与现金流 (17)',
+          tabAll: '全部科目 (41)',
+          tabRev: '收入与毛利',
+          tabOpex: '营业费用',
+          tabNonOp: '营业外项目',
+          tabProfit: '利润与归母',
+          searchPlaceholder: '搜索科目名称 (中/EN)…',
+          quickSearchPlaceholder: '检索章节或科目…',
+          expandAll: '全部展开',
+          collapseAll: '折叠子项',
+          colMetric: '科目 (币种: USD)',
+          colTrend: '趋势',
+          secIncome: '利润表 · 单季经营数据 (24 项)',
+          secBalance: '资产负债表 · 负债与偿债结构 (15 项)',
+          secCashflow: '现金流量表 · 核心现金流 (2 项)',
+          footerHint: '点击任意行切换主图表 · 点击行内 <strong style="color: var(--mui-violet-text);">+</strong> 按钮可叠加最多 3 个科目对比 · 币种：USD',
+          legendPos: '同比正增长',
+          legendNeg: '同比负增长',
+          yoySeries: '同比增长 (%)',
+          maxCompareToast: '最多同时对比 3 个科目',
+          exportToast: '已导出 Roblox 完整财报与负债 CSV 文件',
+          noMatch: '没有匹配的财报科目',
+          solvPosTitle: '正向财务特征：良性递延负债与充裕流动性',
+          solvRiskTitle: '客观风险追踪：权益转负、销管高增与诉讼计提',
+          srcTitle: '数据来源与一手监管核验索引（SEC EDGAR · Moomoo · StockAnalysis）'
+        },
+        en: {
+          crumbHub: 'Research Hub',
+          appTitle: 'Roblox (RBLX) Quarterly Financials, Liabilities & Cash Flow',
+          sideTitle: 'Roblox Financial Report',
+          sideSub: 'Income Statement × Liabilities × Cash Flow · Click any table row to update chart',
+          sideKpi1: '2026/Q3 Revenue',
+          sideKpi2: '2026/Q3 Net Margin',
+          sideKpi3: 'Liabilities / Cash Cover',
+          tocLabel: 'Report Chapters (00 – 04)',
+          toc: ['Executive Summary & KPIs', 'Interactive Linked Chart', 'Financial Statements Table', 'Liabilities & Solvency Lens', 'Primary SEC Filings'],
+          toolsLabel: 'Theme, Units & Export',
+          lblLight: 'Light',
+          lblDark: 'Dark',
+          exportCsv: 'Export CSV',
+          printPdf: 'Print / PDF',
+          badgeVerdict: 'Financial Brief: Deferred-Revenue Cash Engine × Low Interest-Bearing Debt',
+          badgeSpan: 'Horizon: 2024/Q3 – 2026/Q3 (9 Consecutive Quarters · 41 Verified Metrics)',
+          heroOverline: 'FINANCIAL TELEMETRY · REVENUE GROWTH × MARGIN RECOVERY × SG&A × LIABILITIES & CASH FLOW',
+          heroH1: 'Roblox Corporation (NYSE: RBLX) Quarterly Analysis: <span class="gradient-accent">Income, Liabilities &amp; Cash Flow Report</span>',
+          heroLead: 'This interactive report consolidates 9 consecutive quarters (2024/Q3–2026/Q3) of <strong>Roblox (NYSE: RBLX)</strong> Income Statement (24 items), Balance Sheet &amp; Liabilities (15 items), and Core Cash Flow (2 items). In 2026/Q3, GAAP revenue rose <strong>+15.59% YoY to $1.57B</strong> while net margin improved <strong>+4.34pp to -14.63%</strong>; <strong>69.9% ($7.04B)</strong> of $10.07B total liabilities consists of non-interest-bearing prepaid Robux Deferred Revenue, versus just <strong>$1.01B</strong> in long-term debt and <strong>$395M</strong> in quarterly operating cash flow <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/rblx-20260930.htm" target="_blank" rel="noopener noreferrer">SEC Q3 2026 10-Q ↗</a> <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm" target="_blank" rel="noopener noreferrer">Q3 2026 Shareholder Letter ↗</a>.',
+          kpi1: 'Latest Qtr Revenue (26Q3)',
+          kpi2: 'Net Profit Margin (26Q3)',
+          kpi3: 'SG&A Expenses (26Q3)',
+          kpi4: 'Liabilities & Cash Flow (26Q3)',
+          kpiNetIncPrefix: 'Net Inc',
+          kpiRevSharePrefix: 'of Rev',
+          kpiLiabBadge: 'Liab',
+          kpiCfPrefix: 'Op. CF',
+          qoqLabel: 'QoQ vs Q2',
+          sec1H2: '1. Linked Dual-Axis Chart & Multi-Metric Comparison',
+          sec1Sub: 'Click any KPI card above or statement row below to update the chart; pin up to 3 metrics simultaneously',
+          sec2H2: '2. Quarterly Income, Balance Sheet & Cash Flow DataGrid',
+          sec2Sub: 'Click any row to plot · Click + to compare up to 3 rows · Filter by statement tab or keyword',
+          sec3H2: '3. Liability Quality & Solvency Diagnostic',
+          sec3Sub: 'Looking past the 100.27% headline debt-to-assets ratio to separate deferred revenue from real debt risk',
+          rowCount: '41 Verified Line Items',
+          stmtIncome: 'Income Stmt',
+          stmtBalance: 'Balance Sheet',
+          stmtCashflow: 'Cash Flow',
+          chartHint: 'Click any table row to update',
+          compareHint: 'Multi-Metric Comparison',
+          combo: 'Bar + YoY',
+          line: 'Line Trend',
+          range9: 'All 9Q',
+          range6: 'Last 6Q',
+          range4: 'Last 4Q',
+          yoyOn: 'Show YoY',
+          yoyOff: 'Values Only',
+          collapseChart: 'Hide Chart',
+          expandChart: 'Show Chart',
+          presetsLabel: 'Quick Compare:',
+          presetDebtCf: 'Total Liab vs Op. CF',
+          presetDebt: 'Total Liab vs Def. Rev vs LT Debt',
+          presetLiq: 'Cash & ST Inv vs LT Debt',
+          presetCore: 'Rev vs GP vs OpEx',
+          presetOpex: 'OpEx Breakdown',
+          presetProfit: 'OpInc vs NetInc',
+          clearCompare: 'Clear',
+          tabLiab: 'Liabilities & CF (17)',
+          tabAll: 'All Items (41)',
+          tabRev: 'Revenue & GP',
+          tabOpex: 'Operating Exp',
+          tabNonOp: 'Non-Operating',
+          tabProfit: 'Profitability',
+          searchPlaceholder: 'Filter line items...',
+          quickSearchPlaceholder: 'Jump to section or item…',
+          expandAll: 'Expand All',
+          collapseAll: 'Collapse Sub',
+          colMetric: 'Line Item (USD)',
+          colTrend: 'Trend',
+          secIncome: 'Income Statement · Quarterly (24 items)',
+          secBalance: 'Balance Sheet · Liabilities & Solvency (15 items)',
+          secCashflow: 'Cash Flow Statement · Core Cash Flow (2 items)',
+          footerHint: 'Click any row to update chart · Click <strong style="color: var(--mui-violet-text);">+</strong> to compare up to 3 metrics · Currency: USD',
+          legendPos: 'YoY Positive',
+          legendNeg: 'YoY Negative',
+          yoySeries: 'YoY Growth (%)',
+          maxCompareToast: 'Compare up to 3 metrics at once',
+          exportToast: 'Exported Roblox Financials & Liabilities CSV',
+          noMatch: 'No matching line items found',
+          solvPosTitle: 'Solvency Strengths: Benign Deferred Revenue & Deep Liquidity',
+          solvRiskTitle: 'Risk Watch: Negative Book Equity, SG&A Surge & Legal Accruals',
+          srcTitle: 'Primary SEC Filings & Verified Data Sources Index'
+        }
+      };
+
+      // =======================================================================
+      // 3. STATE
+      // =======================================================================
+      const state = {
+        lang: 'zh',
+        theme: 'light',
+        unit: 'cn',
+        showYoY: true,
+        selectedId: 'total_liab',
+        compareIds: [],
+        chartType: 'combo',
+        rangeCount: 9,
+        chartExpanded: true,
+        category: 'liabilities',
+        search: '',
+        collapsedGroups: new Set()
+      };
+
+      let chartHitRegions = [];
+      let chartHoverIdx = -1;
+      let chartHiddenSeries = new Set();
+      let chartReady = false;
+      let toastTimer = null;
+
+      function getRow(id) { return ROWS.find(r => r.id === id) || ROWS[0]; }
+      function getRowLabel(row) { return state.lang === 'zh' ? row.zh : row.en; }
+
+      function formatValue(valM, compact = false) {
+        if (valM === null || valM === undefined || Number.isNaN(valM)) return '-';
+        const abs = Math.abs(valM);
+        const sign = valM < 0 ? '-' : '';
+        if (state.unit === 'cn') {
+          if (abs >= 100) return `${sign}${(abs / 100).toFixed(2)}亿`;
+          const wan = abs * 100;
+          return `${sign}${wan.toLocaleString('en-US', { minimumFractionDigits: compact ? 0 : 2, maximumFractionDigits: compact ? 1 : 2 })}万`;
+        } else {
+          if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(2)}B`;
+          return `${sign}$${abs.toLocaleString('en-US', { minimumFractionDigits: abs < 10 ? 2 : 1, maximumFractionDigits: abs < 10 ? 2 : 1 })}M`;
+        }
+      }
+
+      function formatYoY(val) {
+        if (val === null || val === undefined || Number.isNaN(val)) return '-';
+        return `${val > 0 ? '+' : ''}${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+      }
+
+      function yoyClass(val) {
+        if (val === null || val === undefined) return 'yoy-flat';
+        if (val > 0) return 'yoy-pos';
+        if (val < 0) return 'yoy-neg';
+        return 'yoy-flat';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('muiSnackbar');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // =======================================================================
+      // 4. THEME SYNC
+      // =======================================================================
+      function applyTheme(theme, silent) {
+        state.theme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const iconEl = document.getElementById('appbarThemeIcon');
+        if (iconEl) {
+          iconEl.innerHTML = state.theme === 'dark'
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
+        }
+
+        try { localStorage.setItem('rblx_mui_theme_v1', state.theme); } catch (e) {}
+        if (chartReady) renderChart();
+        if (!silent) {
+          showToast(state.theme === 'dark'
+            ? (state.lang === 'zh' ? '已切换至 MUI 深海黑曜石模式' : 'Switched to Dark Mode')
+            : (state.lang === 'zh' ? '已切换至 MUI 浅色明亮模式' : 'Switched to Light Mode'));
+        }
+      }
+
+      // =======================================================================
+      // 5. KPI STRIP RENDERING (4 Requested Headline KPIs)
+      // =======================================================================
+      function setBadge(el, val, text) {
+        el.textContent = text;
+        el.className = 'mui-chip mono ' + (val >= 0 ? 'mui-chip-success' : 'mui-chip-error');
+      }
+
+      function renderKPIs() {
+        const revRow = getRow('total_rev');
+        const niRow = getRow('net_income');
+        const sgaRow = getRow('sga');
+        const liabRow = getRow('total_liab');
+        const cfRow = getRow('op_cf');
+        const t = I18N[state.lang];
+
+        // Card 1: Latest Quarter Revenue (YoY)
+        const revNow = revRow.values[8], revPrev = revRow.values[7], revYoY = revRow.yoy[8];
+        const revQoQ = ((revNow - revPrev) / Math.abs(revPrev)) * 100;
+        document.getElementById('kpi-1-label').textContent = t.kpi1;
+        document.getElementById('kpi-1-val').textContent = formatValue(revNow);
+        setBadge(document.getElementById('kpi-1-badge'), revYoY, `YoY ${formatYoY(revYoY)}`);
+        document.getElementById('kpi-1-sub').innerHTML =
+          `${t.qoqLabel}: <span class="${yoyClass(revQoQ)}" style="font-weight:700;">${revQoQ > 0 ? '+' : ''}${revQoQ.toFixed(2)}%</span>`;
+
+        // Card 2: Net Profit Margin (YoY)
+        const marginNow = (niRow.values[8] / revRow.values[8]) * 100;
+        const marginBase = (niRow.values[4] / revRow.values[4]) * 100;
+        const marginDiff = marginNow - marginBase;
+        const niYoY = niRow.yoy[8];
+        document.getElementById('kpi-2-label').textContent = t.kpi2;
+        document.getElementById('kpi-2-val').textContent = `${marginNow.toFixed(2)}%`;
+        setBadge(document.getElementById('kpi-2-badge'), marginDiff, `YoY ${marginDiff > 0 ? '+' : ''}${marginDiff.toFixed(2)}pp`);
+        document.getElementById('kpi-2-sub').innerHTML =
+          `${t.kpiNetIncPrefix} ${formatValue(niRow.values[8], true)} · YoY <span class="${yoyClass(niYoY)}" style="font-weight:700;">${formatYoY(niYoY)}</span>`;
+
+        // Card 3: SG&A Expenses (YoY)
+        const sgaNow = sgaRow.values[8], sgaPrev = sgaRow.values[7], sgaYoY = sgaRow.yoy[8];
+        const sgaQoQ = ((sgaNow - sgaPrev) / Math.abs(sgaPrev)) * 100;
+        const sgaShare = (sgaNow / revNow) * 100;
+        document.getElementById('kpi-3-label').textContent = t.kpi3;
+        document.getElementById('kpi-3-val').textContent = formatValue(sgaNow);
+        setBadge(document.getElementById('kpi-3-badge'), sgaYoY, `YoY ${formatYoY(sgaYoY)}`);
+        document.getElementById('kpi-3-sub').innerHTML =
+          `${t.kpiRevSharePrefix} ${sgaShare.toFixed(2)}% · ${t.qoqLabel} <span class="${yoyClass(sgaQoQ)}" style="font-weight:700;">${sgaQoQ > 0 ? '+' : ''}${sgaQoQ.toFixed(1)}%</span>`;
+
+        // Card 4: Liabilities & Cash Flow (YoY)
+        const liabNow = liabRow.values[8], liabYoY = liabRow.yoy[8];
+        const cfNow = cfRow.values[8], cfYoY = cfRow.yoy[8];
+        document.getElementById('kpi-4-label').textContent = t.kpi4;
+        document.getElementById('kpi-4-val').textContent = formatValue(liabNow);
+        setBadge(document.getElementById('kpi-4-badge'), liabYoY, `${t.kpiLiabBadge} ${formatYoY(liabYoY)}`);
+        document.getElementById('kpi-4-sub').innerHTML =
+          `${t.kpiCfPrefix} <strong style="color:var(--text-primary);">${formatValue(cfNow, true)}</strong> (<span class="${yoyClass(cfYoY)}" style="font-weight:700;">${formatYoY(cfYoY)}</span>)`;
+
+        // Active Ring
+        document.getElementById('kpi-card-rev').classList.toggle('kpi-active', state.selectedId === 'total_rev' && state.compareIds.length === 0);
+        document.getElementById('kpi-card-margin').classList.toggle('kpi-active', state.selectedId === 'net_income' && state.compareIds.length === 0);
+        document.getElementById('kpi-card-sga').classList.toggle('kpi-active', state.selectedId === 'sga' && state.compareIds.length === 0);
+        document.getElementById('kpi-card-debt-cf').classList.toggle('kpi-active', state.selectedId === 'total_liab' || state.selectedId === 'op_cf' || state.selectedId === 'fcf');
+      }
+
+      // =======================================================================
+      // 6. APPLE-STYLE HIGH-DPI CANVAS CHART ENGINE
+      // =======================================================================
+      function getChartPalette() {
+        const cs = getComputedStyle(document.documentElement);
+        const isDark = state.theme === 'dark';
+        return {
+          isDark,
+          grid: cs.getPropertyValue('--chart-grid').trim() || (isDark ? 'rgba(148,163,184,0.13)' : 'rgba(100,116,139,0.16)'),
+          tick: cs.getPropertyValue('--chart-tick').trim() || '#475569',
+          text: cs.getPropertyValue('--text-primary').trim() || '#0F1924',
+          sub: cs.getPropertyValue('--text-secondary').trim() || '#334155',
+          pillBg: isDark ? 'rgba(9, 13, 22, 0.90)' : 'rgba(255, 255, 255, 0.95)',
+          pillBorder: isDark ? 'rgba(51, 153, 255, 0.30)' : 'rgba(0, 115, 230, 0.24)',
+          hoverBand: isDark ? 'rgba(51, 153, 255, 0.08)' : 'rgba(0, 115, 230, 0.05)',
+          c1: cs.getPropertyValue('--chart-c1').trim() || '#0073E6',
+          c2: cs.getPropertyValue('--chart-c2').trim() || '#16A34A',
+          c3: cs.getPropertyValue('--chart-c3').trim() || '#D97706',
+          err: '#DC2626'
+        };
+      }
+
+      const BAR_GRADS = [
+        ['#3399FF', '#0066CC', '#66B2FF', '#1985F1'], // Blue (primary)
+        ['#34D399', '#16A34A', '#4ADE80', '#15803D'], // Green (compare 2)
+        ['#FBBF24', '#D97706', '#FCD34D', '#B45309']  // Amber (compare 3)
+      ];
+
+      function prepareCanvas(id) {
+        const canvas = document.getElementById(id);
+        if (!canvas || !canvas.parentElement) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width));
+        const h = Math.max(220, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        const tw = Math.floor(w * dpr), th = Math.floor(h * dpr);
+        if (canvas.width !== tw) canvas.width = tw;
+        if (canvas.height !== th) canvas.height = th;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h, canvas };
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        if (w <= 0 || h <= 0) return;
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      function topRoundedBar(ctx, x, y, w, h, r) {
+        if (w <= 0 || h <= 0) return;
+        const rad = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y + h);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+      }
+
+      function bottomRoundedBar(ctx, x, y, w, h, r) {
+        if (w <= 0 || h <= 0) return;
+        const rad = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + w, y);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.closePath();
+      }
+
+      function drawValueBadge(ctx, text, cx, cy, fgColor, pal, borderColor) {
+        ctx.save();
+        ctx.font = '700 10.5px "IBM Plex Mono", system-ui, sans-serif';
+        const tw = ctx.measureText(text).width + 10;
+        const th = 18;
+        const bx = cx - tw / 2;
+        const by = cy - th / 2;
+        ctx.fillStyle = pal.pillBg;
+        roundRectPath(ctx, bx, by, tw, th, 5);
+        ctx.fill();
+        ctx.strokeStyle = borderColor || pal.pillBorder;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = fgColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, cx, cy + 0.5);
+        ctx.restore();
+      }
+
+      function drawSmoothLine(ctx, pts) {
+        if (pts.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) / 2;
+          ctx.bezierCurveTo(xc, pts[i].y, xc, pts[i + 1].y, pts[i + 1].x, pts[i + 1].y);
+        }
+      }
+
+      function niceRange(vals, includeZero) {
+        const clean = vals.filter(v => v !== null && v !== undefined && !isNaN(v));
+        if (!clean.length) return { min: 0, max: 100 };
+        let min = Math.min(...clean);
+        let max = Math.max(...clean);
+        if (includeZero) {
+          min = Math.min(0, min);
+          max = Math.max(0, max);
+        }
+        if (min === max) { min -= 10; max += 10; }
+        const span = max - min;
+        const padTop = span * 0.16;
+        const padBot = min < 0 ? span * 0.14 : 0;
+        return { min: min - padBot, max: max + padTop };
+      }
+
+      function renderChart() {
+        chartReady = true;
+        const t = I18N[state.lang];
+        const activeIds = [state.selectedId, ...state.compareIds.filter(id => id !== state.selectedId)];
+        const isCompare = activeIds.length > 1;
+        const primaryRow = getRow(state.selectedId);
+        const startIdx = QUARTERS.length - state.rangeCount;
+        const slicedQuarters = QUARTERS.slice(startIdx);
+        const pal = getChartPalette();
+        const seriesPalette = [pal.c1, pal.c2, pal.c3];
+
+        // Title & Caption (Apple style)
+        const titleStr = isCompare
+          ? activeIds.map(id => getRowLabel(getRow(id))).join(' vs ')
+          : getRowLabel(primaryRow);
+        document.getElementById('chart-title').textContent =
+          `${titleStr}（${slicedQuarters[0]} – ${slicedQuarters[slicedQuarters.length - 1]} · USD · SEC 10-Q）`;
+
+        const latestValStr = formatValue(primaryRow.values[8]);
+        const latestYoYStr = formatYoY(primaryRow.yoy[8]);
+        document.getElementById('chart-caption').textContent = isCompare
+          ? activeIds.map(id => {
+              const r = getRow(id);
+              return `${getRowLabel(r)} (${formatValue(r.values[8], true)}, ${formatYoY(r.yoy[8])})`;
+            }).join(' · ')
+          : (state.lang === 'zh'
+              ? `2026/Q3 最新单季：${latestValStr}（YoY ${latestYoYStr}）· 点击下方图例胶囊可开关图层，悬停查看精确数值`
+              : `Latest 2026/Q3: ${latestValStr} (YoY ${latestYoYStr}) · Click legend pills below to toggle series; hover for details`);
+
+        // Statement badge
+        const stmtBadge = document.getElementById('chart-stmt-badge');
+        if (primaryRow.statement === 'balance') {
+          stmtBadge.textContent = t.stmtBalance;
+          stmtBadge.className = 'mui-chip mui-chip-warning mono';
+        } else if (primaryRow.statement === 'cashflow') {
+          stmtBadge.textContent = t.stmtCashflow;
+          stmtBadge.className = 'mui-chip mui-chip-success mono';
+        } else {
+          stmtBadge.textContent = t.stmtIncome;
+          stmtBadge.className = 'mui-chip mui-chip-primary mono';
+        }
+
+        const clearBtn = document.getElementById('btn-clear-compare');
+        clearBtn.classList.toggle('hidden', !isCompare);
+        document.getElementById('clear-compare-label').textContent = t.clearCompare;
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          const p = PRESETS[btn.dataset.preset];
+          const matched = p && p.length === activeIds.length && p.every(id => activeIds.includes(id));
+          btn.classList.toggle('active', matched);
+        });
+
+        // Axis Meta Strip (Apple style)
+        const showYoYAxis = !isCompare && state.showYoY;
+        const axisMetaEl = document.getElementById('chartAxisMeta');
+        if (!isCompare) {
+          const leftMeta = state.lang === 'zh'
+            ? `■ 蓝色：${primaryRow.zh}（左轴 · USD · 最新 ${formatValue(primaryRow.values[8], true)}）`
+            : `■ Blue: ${primaryRow.en} (Left Axis · USD · Latest ${formatValue(primaryRow.values[8], true)})`;
+          const rightMeta = showYoYAxis
+            ? (state.lang === 'zh'
+                ? `● 绿色：同比增长率 YoY（右轴 · % · 最新 ${latestYoYStr}）`
+                : `● Green: YoY Growth Rate (Right Axis · % · Latest ${latestYoYStr})`)
+            : (state.lang === 'zh' ? '单指标数值视图' : 'Single Metric Value View');
+          axisMetaEl.innerHTML = `<span style="color:var(--chart-c1);">${leftMeta}</span><span style="color:var(--chart-c2);">${rightMeta}</span>`;
+        } else {
+          axisMetaEl.innerHTML = activeIds.map((id, idx) => {
+            const r = getRow(id);
+            const colVar = idx === 0 ? 'var(--chart-c1)' : idx === 1 ? 'var(--chart-c2)' : 'var(--chart-c3)';
+            return `<span style="color:${colVar};">■ ${getRowLabel(r)} (${formatValue(r.values[8], true)} · ${formatYoY(r.yoy[8])})</span>`;
+          }).join('');
+        }
+
+        // Bottom Interactive Legend Pills (Apple style)
+        const legendEl = document.getElementById('chartLegend');
+        const legendItems = activeIds.map((id, idx) => {
+          const r = getRow(id);
+          return {
+            key: `row:${id}`,
+            color: seriesPalette[idx % seriesPalette.length],
+            label: `${getRowLabel(r)} (2026/Q3: ${formatValue(r.values[8], true)} · ${formatYoY(r.yoy[8])})`,
+            removableId: idx > 0 ? id : null
+          };
+        });
+        if (showYoYAxis) {
+          legendItems.push({
+            key: 'yoy:primary',
+            color: pal.c2,
+            label: `${t.yoySeries} (2026/Q3: ${latestYoYStr})`,
+            removableId: null
+          });
+        }
+        legendEl.innerHTML = legendItems.map(item => {
+          const isMuted = chartHiddenSeries.has(item.key);
+          return `
+            <button type="button" class="legend-pill ${isMuted ? 'muted' : ''}" data-legend-key="${item.key}">
+              <span class="legend-dot" style="background:${item.color};"></span>
+              <span>${item.label}</span>
+              ${item.removableId ? `<span data-remove-compare="${item.removableId}" style="margin-left:4px;color:var(--text-muted);font-weight:800;padding:0 2px;" title="Remove">×</span>` : ''}
+            </button>`;
+        }).join('');
+
+        legendEl.querySelectorAll('.legend-pill').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const rem = e.target.closest('[data-remove-compare]');
+            if (rem) {
+              const rid = rem.getAttribute('data-remove-compare');
+              state.compareIds = state.compareIds.filter(x => x !== rid);
+              chartHiddenSeries.delete(`row:${rid}`);
+              renderAll();
+              return;
+            }
+            const k = btn.getAttribute('data-legend-key');
+            if (chartHiddenSeries.has(k)) chartHiddenSeries.delete(k);
+            else chartHiddenSeries.add(k);
+            renderChart();
+          });
+        });
+
+        // Insight text
+        const insightEl = document.getElementById('chart-insight');
+        if (!isCompare) {
+          const vals = primaryRow.values.slice(startIdx);
+          const firstValid = vals.find(v => v !== null);
+          const lastValid = [...vals].reverse().find(v => v !== null);
+          const latestYoY = primaryRow.yoy[8];
+          if (primaryRow.id === 'total_liab') {
+            insightEl.innerHTML = state.lang === 'zh'
+              ? `<strong>总负债</strong>在 2026/Q3 达 <strong>${formatValue(10072)}</strong>（同比 <span class="yoy-pos" style="font-weight:700;">+22.82%</span>），其中<strong>流动+非流动递延收入合计 ${formatValue(7040)}（占总负债 69.9%）</strong>，系用户预付 Robux 形成的无息负债；长期有息债务仅 <strong>${formatValue(1009)}</strong>，现金及短投覆盖率达 <strong>3.17x</strong>。`
+              : `<strong>Total Liabilities</strong> reached <strong>${formatValue(10072)}</strong> in 2026/Q3 (<span class="yoy-pos" style="font-weight:700;">+22.82%</span> YoY), of which <strong>Deferred Revenue totals ${formatValue(7040)} (69.9%)</strong> from prepaid Robux bookings; interest-bearing long-term debt is only <strong>${formatValue(1009)}</strong>, covered <strong>3.17x</strong> by Cash &amp; ST Investments.`;
+          } else if (firstValid !== null && firstValid !== undefined && lastValid !== null && lastValid !== undefined) {
+            const spanPct = firstValid !== 0 ? ((lastValid - firstValid) / Math.abs(firstValid)) * 100 : 0;
+            const sign = spanPct > 0 ? '+' : '';
+            insightEl.innerHTML = state.lang === 'zh'
+              ? `<strong>${primaryRow.zh}</strong> 在 ${slicedQuarters[0]} 至 ${slicedQuarters[slicedQuarters.length - 1]} 期间从 <strong>${formatValue(firstValid)}</strong> 变动至 <strong>${formatValue(lastValid)}</strong>（区间变化 <span class="${yoyClass(spanPct)}" style="font-weight:700;">${sign}${spanPct.toFixed(1)}%</span>），最新季度同比 <span class="${yoyClass(latestYoY)}" style="font-weight:700;">${formatYoY(latestYoY)}</span>。`
+              : `<strong>${primaryRow.en}</strong> moved from <strong>${formatValue(firstValid)}</strong> in ${slicedQuarters[0]} to <strong>${formatValue(lastValid)}</strong> in ${slicedQuarters[slicedQuarters.length - 1]} (<span class="${yoyClass(spanPct)}" style="font-weight:700;">${sign}${spanPct.toFixed(1)}%</span> across window), latest YoY <span class="${yoyClass(latestYoY)}" style="font-weight:700;">${formatYoY(latestYoY)}</span>.`;
+          } else {
+            insightEl.textContent = state.lang === 'zh'
+              ? `${primaryRow.zh} 在所选区间内无完整披露数据。`
+              : `${primaryRow.en} has no disclosed values in the selected window.`;
+          }
+        } else {
+          const summary = activeIds.map(id => {
+            const r = getRow(id);
+            return `<strong>${getRowLabel(r)}</strong> ${formatValue(r.values[8])} (${formatYoY(r.yoy[8])})`;
+          }).join(' · ');
+          insightEl.innerHTML = (state.lang === 'zh' ? '2026/Q3 多科目横向对比：' : '2026/Q3 Snapshot: ') + summary;
+        }
+
+        // Prepare High-DPI Canvas
+        const env = prepareCanvas('financialChart');
+        if (!env) return;
+        const { ctx, w, h } = env;
+        chartHitRegions = [];
+
+        const visibleSeries = activeIds
+          .map((id, idx) => ({ id, idx, row: getRow(id), vals: getRow(id).values.slice(startIdx), yoy: getRow(id).yoy.slice(startIdx) }))
+          .filter(s => !chartHiddenSeries.has(`row:${s.id}`));
+
+        const drawYoYLine = showYoYAxis && !chartHiddenSeries.has('yoy:primary');
+        const pad = { top: 32, right: drawYoYLine ? 56 : 22, bottom: 46, left: 66 };
+        const pw = w - pad.left - pad.right;
+        const ph = h - pad.top - pad.bottom;
+
+        // Y-axis range
+        const allVals = visibleSeries.flatMap(s => s.vals);
+        const yRange = niceRange(allVals, state.chartType === 'combo');
+        const mapY = v => pad.top + ph - ((v - yRange.min) / (yRange.max - yRange.min)) * ph;
+        const zeroY = mapY(0);
+
+        // Right Y-axis (YoY %) range
+        const yoyVals = primaryRow.yoy.slice(startIdx);
+        const yoyRange = niceRange(yoyVals, false);
+        const mapYoY = v => pad.top + ph - ((v - yoyRange.min) / (yoyRange.max - yoyRange.min)) * ph;
+
+        // Horizontal gridlines + Y-axis ticks
+        const gridSteps = 4;
+        for (let g = 0; g <= gridSteps; g++) {
+          const ratio = g / gridSteps;
+          const gy = pad.top + ph - ratio * ph;
+          ctx.strokeStyle = pal.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, gy);
+          ctx.lineTo(pad.left + pw, gy);
+          ctx.stroke();
+
+          const vTick = yRange.min + ratio * (yRange.max - yRange.min);
+          ctx.font = '11px "IBM Plex Mono", sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = pal.tick;
+          ctx.textAlign = 'right';
+          ctx.fillText(formatValue(vTick, true), pad.left - 8, gy);
+
+          if (drawYoYLine) {
+            const yTick = yoyRange.min + ratio * (yoyRange.max - yoyRange.min);
+            ctx.fillStyle = pal.c2;
+            ctx.textAlign = 'left';
+            ctx.fillText(`${yTick > 0 ? '+' : ''}${yTick.toFixed(0)}%`, pad.left + pw + 8, gy);
+          }
+        }
+
+        // Emphasized zero baseline if range crosses 0
+        if (yRange.min < 0 && yRange.max > 0) {
+          ctx.save();
+          ctx.strokeStyle = pal.isDark ? 'rgba(148,163,184,0.34)' : 'rgba(71,85,105,0.30)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, zeroY);
+          ctx.lineTo(pad.left + pw, zeroY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const n = slicedQuarters.length;
+        const step = pw / n;
+        const sCount = Math.max(1, visibleSeries.length);
+        const gap = sCount > 1 ? 4 : 0;
+        const maxBarW = sCount === 1 ? 44 : sCount === 2 ? 32 : 22;
+        const barW = Math.min(maxBarW, Math.max(11, (step * 0.68 - gap * (sCount - 1)) / sCount));
+        const groupW = sCount * barW + (sCount - 1) * gap;
+
+        // Hover column bands
+        for (let i = 0; i < n; i++) {
+          if (chartHoverIdx === i) {
+            ctx.fillStyle = pal.hoverBand;
+            roundRectPath(ctx, pad.left + step * i + 4, pad.top - 4, step - 8, ph + 6, 8);
+            ctx.fill();
+          }
+        }
+
+        // Draw bars OR lines for each visible series
+        if (state.chartType === 'combo') {
+          for (let i = 0; i < n; i++) {
+            const cx = pad.left + step * (i + 0.5);
+            const startX = cx - groupW / 2;
+            const isLatest = (i === n - 1);
+
+            visibleSeries.forEach((s, si) => {
+              const v = s.vals[i];
+              if (v === null || v === undefined) return;
+              const bx = startX + si * (barW + gap);
+              const vy = mapY(v);
+              const base = yRange.min < 0 && yRange.max > 0 ? zeroY : (yRange.max <= 0 ? pad.top : pad.top + ph);
+              const topY = Math.min(vy, base);
+              const bh = Math.max(2, Math.abs(vy - base));
+              const isNeg = v < 0;
+
+              const gStops = BAR_GRADS[s.idx % BAR_GRADS.length];
+              const grad = ctx.createLinearGradient(0, topY, 0, topY + bh);
+              if (isNeg && !isCompare) {
+                grad.addColorStop(0, '#FB7185');
+                grad.addColorStop(1, '#DC2626');
+              } else if (isLatest && !isCompare) {
+                grad.addColorStop(0, gStops[2]);
+                grad.addColorStop(1, gStops[3]);
+              } else {
+                grad.addColorStop(0, gStops[0]);
+                grad.addColorStop(1, gStops[1]);
+              }
+              ctx.fillStyle = grad;
+              if (isNeg) bottomRoundedBar(ctx, bx, topY, barW, bh, 5);
+              else topRoundedBar(ctx, bx, topY, barW, bh, 5);
+              ctx.fill();
+
+              // Floating pill badge above bars (smart spacing so labels never collide)
+              const showBadge = (sCount === 1 && (w >= 620 || i % 2 === 0 || isLatest))
+                || (sCount === 2 && (w >= 760 || isLatest || i === 0 || i === Math.floor(n / 2)))
+                || (sCount === 3 && (isLatest || chartHoverIdx === i));
+              if (showBadge) {
+                const badgeFg = (isNeg && !isCompare) ? pal.err : seriesPalette[s.idx % seriesPalette.length];
+                const badgeY = isNeg ? Math.min(pad.top + ph - 10, topY + bh + 12) : Math.max(pad.top - 12, topY - 12);
+                drawValueBadge(ctx, formatValue(v, true), bx + barW / 2, badgeY, badgeFg, pal);
+              }
+            });
+          }
+        } else {
+          // Smooth Bezier Line Mode
+          visibleSeries.forEach(s => {
+            const pts = [];
+            for (let i = 0; i < n; i++) {
+              const v = s.vals[i];
+              if (v !== null && v !== undefined) {
+                pts.push({ x: pad.left + step * (i + 0.5), y: mapY(v), v, i });
+              }
+            }
+            if (!pts.length) return;
+            const col = seriesPalette[s.idx % seriesPalette.length];
+            ctx.save();
+            drawSmoothLine(ctx, pts);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 2.8;
+            ctx.stroke();
+            ctx.restore();
+
+            pts.forEach((p, pi) => {
+              ctx.fillStyle = pal.pillBg;
+              ctx.beginPath(); ctx.arc(p.x, p.y, 5.8, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = col;
+              ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+              if (visibleSeries.length === 1 && (w >= 640 || pi === pts.length - 1 || pi === 0)) {
+                drawValueBadge(ctx, formatValue(p.v, true), p.x, Math.max(pad.top - 10, p.y - 16), col, pal);
+              } else if (visibleSeries.length > 1 && (pi === pts.length - 1 || chartHoverIdx === p.i)) {
+                drawValueBadge(ctx, formatValue(p.v, true), p.x, Math.max(pad.top - 10, p.y - 16), col, pal);
+              }
+            });
+          });
+        }
+
+        // Right-axis YoY Growth Smooth Curve (Apple dual-axis style)
+        if (drawYoYLine) {
+          const yPts = [];
+          for (let i = 0; i < n; i++) {
+            const yv = yoyVals[i];
+            if (yv !== null && yv !== undefined) {
+              yPts.push({ x: pad.left + step * (i + 0.5), y: mapYoY(yv), v: yv, i });
+            }
+          }
+          if (yPts.length >= 2) {
+            ctx.save();
+            drawSmoothLine(ctx, yPts);
+            ctx.strokeStyle = pal.c2;
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+            ctx.restore();
+          }
+          yPts.forEach((p, pi) => {
+            const dotCol = p.v < 0 ? pal.err : pal.c2;
+            ctx.fillStyle = pal.pillBg;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 5.8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = dotCol;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+            if (chartHoverIdx === p.i || (state.chartType === 'line' && pi === yPts.length - 1)) {
+              drawValueBadge(ctx, formatYoY(p.v), p.x, Math.max(pad.top - 10, p.y - 16), dotCol, pal);
+            }
+          });
+        }
+
+        // Two-line X-axis labels (Quarter + YoY %, matching Apple chart!)
+        for (let i = 0; i < n; i++) {
+          const cx = pad.left + step * (i + 0.5);
+          ctx.fillStyle = chartHoverIdx === i ? pal.c1 : pal.text;
+          ctx.font = '700 ' + (w < 540 ? '10.5px' : '11.5px') + ' "IBM Plex Mono", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(slicedQuarters[i], cx, pad.top + ph + 19);
+
+          const pYoY = primaryRow.yoy[startIdx + i];
+          if (pYoY !== null && pYoY !== undefined) {
+            ctx.fillStyle = pYoY >= 0 ? pal.c2 : pal.err;
+            ctx.font = '600 10px "IBM Plex Mono", sans-serif';
+            ctx.fillText(`${formatYoY(pYoY)}`, cx, pad.top + ph + 34);
+          } else {
+            ctx.fillStyle = pal.tick;
+            ctx.font = '600 10px "IBM Plex Mono", sans-serif';
+            ctx.fillText('—', cx, pad.top + ph + 34);
+          }
+
+          // Hit region for floating #chartTooltip
+          const rowsHtml = activeIds.map((id, idx) => {
+            const r = getRow(id);
+            const val = r.values[startIdx + i];
+            const yoy = r.yoy[startIdx + i];
+            const dotCol = seriesPalette[idx % seriesPalette.length];
+            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:3px;">
+              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${dotCol};margin-right:5px;"></span>${getRowLabel(r)}</span>
+              <strong class="mono">${formatValue(val)} <span class="${yoyClass(yoy)}" style="font-weight:700;">(${formatYoY(yoy)})</span></strong>
+            </div>`;
+          }).join('');
+
+          chartHitRegions.push({
+            idx: i,
+            x: pad.left + step * i,
+            y: pad.top - 10,
+            w: step,
+            h: ph + 46,
+            html: `<div style="font-weight:800;margin-bottom:4px;border-bottom:1px solid var(--divider);padding-bottom:4px;" class="mono">${slicedQuarters[i]} · Roblox (RBLX)</div>${rowsHtml}`
+          });
+        }
+      }
+
+      function wireChartTooltip() {
+        const canvas = document.getElementById('financialChart');
+        const tip = document.getElementById('chartTooltip');
+        if (!canvas || !tip) return;
+
+        function handlePointer(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          let matched = null;
+          for (let i = 0; i < chartHitRegions.length; i++) {
+            const r = chartHitRegions[i];
+            if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+              matched = r;
+              break;
+            }
+          }
+          const nextIdx = matched ? matched.idx : -1;
+          if (chartHoverIdx !== nextIdx) {
+            chartHoverIdx = nextIdx;
+            renderChart();
+          }
+          if (matched) {
+            tip.innerHTML = matched.html;
+            tip.style.display = 'block';
+            const left = Math.min(window.innerWidth - 310, Math.max(12, clientX + 14));
+            const top = Math.max(12, clientY - tip.offsetHeight - 14);
+            tip.style.left = left + 'px';
+            tip.style.top = top + 'px';
+          } else {
+            tip.style.display = 'none';
+          }
+        }
+
+        canvas.addEventListener('mousemove', e => handlePointer(e.clientX, e.clientY));
+        canvas.addEventListener('touchstart', e => {
+          if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        canvas.addEventListener('mouseleave', () => {
+          if (chartHoverIdx !== -1) {
+            chartHoverIdx = -1;
+            renderChart();
+          }
+          tip.style.display = 'none';
+        });
+
+        let resizeRaf = 0;
+        window.addEventListener('resize', () => {
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => { if (chartReady) renderChart(); });
+        });
+      }
+
+      // =======================================================================
+      // 7. SPARKLINE & TABLE RENDERING
+      // =======================================================================
+      function buildSparkline(values, isSelected) {
+        const valid = values.map((v, i) => ({ v, i })).filter(p => p.v !== null);
+        if (valid.length < 2) return '<span style="color:var(--text-muted);">-</span>';
+        const w = 54, h = 20, pad = 2;
+        const min = Math.min(...valid.map(p => p.v));
+        const max = Math.max(...valid.map(p => p.v));
+        const span = max - min || 1;
+        const pts = valid.map(p => {
+          const x = pad + (p.i / (values.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((p.v - min) / span) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const stroke = isSelected ? 'var(--mui-primary-main)' : (valid[valid.length - 1].v >= valid[0].v ? 'var(--mui-success-text)' : 'var(--mui-error-text)');
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;"><polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+      }
+
+      function isHiddenByCollapse(row) {
+        let cur = row.parent;
+        while (cur) {
+          if (state.collapsedGroups.has(cur)) return true;
+          const p = getRow(cur);
+          cur = p ? p.parent : null;
+        }
+        return false;
+      }
+
+      function renderRowHTML(row, visibleQuarters, startIdx, allowCollapse) {
+        const isSelected = row.id === state.selectedId;
+        const isCompared = state.compareIds.includes(row.id);
+        const isCollapsed = state.collapsedGroups.has(row.id);
+        const padLeft = row.level === 0 ? 4 : row.level === 1 ? 22 : 38;
+        const weight = row.level === 0 ? '700' : '500';
+        const prefix = row.level === 2 ? '<span style="color:var(--text-muted);margin-right:4px;">—</span>' : '';
+
+        const chevronBtn = row.hasChildren && allowCollapse
+          ? `<button type="button" data-toggle-group="${row.id}" style="width:18px;height:18px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-label="Toggle group">${isCollapsed ? '▸' : '▾'}</button>`
+          : row.level === 0
+            ? `<span style="width:6px;height:6px;border-radius:50%;flex-shrink:0;margin:0 4px;background:${isSelected ? 'var(--mui-primary-main)' : 'var(--border-default)'};"></span>`
+            : `<span style="width:12px;flex-shrink:0;"></span>`;
+
+        const cells = visibleQuarters.map((_, idx) => {
+          const realIdx = startIdx + idx;
+          const val = row.values[realIdx];
+          const yoy = row.yoy[realIdx];
+          return `
+            <td class="mono">
+              <div style="font-size:0.79rem;font-weight:600;color:var(--text-primary);">${formatValue(val)}</div>
+              ${state.showYoY ? `<div class="${yoyClass(yoy)}" style="font-size:0.69rem;margin-top:2px;">${formatYoY(yoy)}</div>` : ''}
+            </td>`;
+        }).join('');
+
+        return `
+          <tr data-row-id="${row.id}" class="${isSelected ? 'row-selected' : ''} ${isCompared ? 'row-compared' : ''}">
+            <td>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:${padLeft}px;">
+                <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                  ${chevronBtn}
+                  <span style="font-weight:${weight};font-size:0.8rem;color:${isSelected ? 'var(--mui-primary-lighter)' : 'var(--text-primary)'};overflow:hidden;text-overflow:ellipsis;">
+                    ${prefix}${getRowLabel(row)}
+                  </span>
+                </div>
+                <button type="button" data-pin-id="${row.id}" class="pin-btn ${isCompared ? 'pinned' : ''}" title="${state.lang === 'zh' ? '加入/移出对比' : 'Toggle compare'}" aria-label="Compare">
+                  ${isCompared ? '✓' : '+'}
+                </button>
+              </div>
+            </td>
+            <td style="text-align:center;">${buildSparkline(row.values.slice(startIdx), isSelected)}</td>
+            ${cells}
+          </tr>`;
+      }
+
+      function renderTable() {
+        const t = I18N[state.lang];
+        const startIdx = QUARTERS.length - state.rangeCount;
+        const visibleQuarters = QUARTERS.slice(startIdx);
+        const colCount = visibleQuarters.length + 2;
+
+        document.getElementById('table-head-row').innerHTML = `
+          <th>${t.colMetric}</th>
+          <th style="text-align:center;">${t.colTrend}</th>
+          ${visibleQuarters.map(q => `<th class="mono">${q}</th>`).join('')}`;
+
+        const q = state.search.trim().toLowerCase();
+        const allowCollapse = !q && (state.category === 'all' || state.category === 'liabilities' || state.category === 'opex' || state.category === 'nonop');
+        const filtered = ROWS.filter(row => {
+          if (state.category !== 'all' && row.category !== state.category) return false;
+          if (q) return row.zh.toLowerCase().includes(q) || row.en.toLowerCase().includes(q);
+          if (allowCollapse && isHiddenByCollapse(row)) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center;padding:32px;color:var(--text-muted);">${t.noMatch}</td></tr>`;
+          return;
+        }
+
+        let html = '';
+        let lastStmt = null;
+        filtered.forEach(row => {
+          if ((state.category === 'all' || state.category === 'liabilities') && !q && row.statement !== lastStmt) {
+            lastStmt = row.statement;
+            const secTitle = row.statement === 'income' ? t.secIncome : row.statement === 'balance' ? t.secBalance : t.secCashflow;
+            html += `<tr class="section-divider-row"><td colspan="${colCount}">${secTitle}</td></tr>`;
+          }
+          html += renderRowHTML(row, visibleQuarters, startIdx, allowCollapse);
+        });
+        tbody.innerHTML = html;
+
+        tbody.querySelectorAll('tr[data-row-id]').forEach(tr => {
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('[data-toggle-group]') || e.target.closest('[data-pin-id]')) return;
+            state.selectedId = tr.getAttribute('data-row-id');
+            if (!state.chartExpanded) {
+              state.chartExpanded = true;
+              syncChartVisibility();
+            }
+            renderAll();
+          });
+        });
+
+        tbody.querySelectorAll('[data-toggle-group]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const gid = btn.getAttribute('data-toggle-group');
+            if (state.collapsedGroups.has(gid)) state.collapsedGroups.delete(gid);
+            else state.collapsedGroups.add(gid);
+            syncStaticTexts();
+            renderTable();
+          });
+        });
+
+        tbody.querySelectorAll('[data-pin-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pid = btn.getAttribute('data-pin-id');
+            if (pid === state.selectedId) return;
+            if (state.compareIds.includes(pid)) {
+              state.compareIds = state.compareIds.filter(x => x !== pid);
+            } else {
+              if (state.compareIds.length >= 2) {
+                showToast(I18N[state.lang].maxCompareToast);
+                return;
+              }
+              state.compareIds.push(pid);
+            }
+            if (!state.chartExpanded) {
+              state.chartExpanded = true;
+              syncChartVisibility();
+            }
+            renderAll();
+          });
+        });
+      }
+
+      // =======================================================================
+      // 8. STATIC TEXT & VISIBILITY SYNC
+      // =======================================================================
+      function syncChartVisibility() {
+        const t = I18N[state.lang];
+        document.getElementById('chart-panel-body').classList.toggle('hidden', !state.chartExpanded);
+        document.getElementById('toggle-chart-label').textContent = state.chartExpanded ? t.collapseChart : t.expandChart;
+        document.getElementById('btn-toggle-chart').classList.toggle('is-collapsed', !state.chartExpanded);
+      }
+
+      function syncStaticTexts() {
+        const t = I18N[state.lang];
+        document.getElementById('crumb-hub').textContent = t.crumbHub;
+        document.getElementById('app-title').textContent = t.appTitle;
+        document.getElementById('btn-export').title = t.exportCsv;
+        document.getElementById('btn-export').setAttribute('aria-label', t.exportCsv);
+        document.getElementById('btn-print').title = t.printPdf;
+        document.getElementById('btn-print').setAttribute('aria-label', t.printPdf);
+        document.getElementById('badge-verdict').textContent = t.badgeVerdict;
+        document.getElementById('badge-span').textContent = t.badgeSpan;
+        document.getElementById('hero-overline').textContent = t.heroOverline;
+        document.getElementById('hero-h1').innerHTML = t.heroH1;
+        document.getElementById('hero-lead').innerHTML = t.heroLead;
+        document.getElementById('sec1-h2').textContent = t.sec1H2;
+        document.getElementById('sec1-sub').textContent = t.sec1Sub;
+        document.getElementById('sec2-h2').textContent = t.sec2H2;
+        document.getElementById('sec2-sub').textContent = t.sec2Sub;
+        document.getElementById('sec3-h2').textContent = t.sec3H2;
+        document.getElementById('sec3-sub').textContent = t.sec3Sub;
+        document.getElementById('row-count-chip').textContent = t.rowCount;
+        document.getElementById('btn-yoy-on').textContent = t.yoyOn;
+        document.getElementById('btn-yoy-off').textContent = t.yoyOff;
+        document.getElementById('chart-type-combo').textContent = t.combo;
+        document.getElementById('chart-type-line').textContent = t.line;
+        document.getElementById('range-9').textContent = t.range9;
+        document.getElementById('range-6').textContent = t.range6;
+        document.getElementById('range-4').textContent = t.range4;
+        document.getElementById('presets-label').textContent = t.presetsLabel;
+        document.querySelector('[data-preset="debt_cf"]').textContent = t.presetDebtCf;
+        document.querySelector('[data-preset="debt_struct"]').textContent = t.presetDebt;
+        document.querySelector('[data-preset="liquidity"]').textContent = t.presetLiq;
+        document.querySelector('[data-preset="core"]').textContent = t.presetCore;
+        document.querySelector('[data-preset="opex"]').textContent = t.presetOpex;
+        document.querySelector('[data-preset="profit"]').textContent = t.presetProfit;
+        document.querySelector('[data-cat="liabilities"]').textContent = t.tabLiab;
+        document.querySelector('[data-cat="all"]').textContent = t.tabAll;
+        document.querySelector('[data-cat="revenue"]').textContent = t.tabRev;
+        document.querySelector('[data-cat="opex"]').textContent = t.tabOpex;
+        document.querySelector('[data-cat="nonop"]').textContent = t.tabNonOp;
+        document.querySelector('[data-cat="profit"]').textContent = t.tabProfit;
+        document.getElementById('search-input').placeholder = t.searchPlaceholder;
+        document.getElementById('quickJumpInput').placeholder = t.quickSearchPlaceholder;
+        document.getElementById('expand-all-label').textContent = state.collapsedGroups.size > 0 ? t.expandAll : t.collapseAll;
+        document.getElementById('footer-hint').innerHTML = t.footerHint;
+        document.getElementById('legend-pos').textContent = t.legendPos;
+        document.getElementById('legend-neg').textContent = t.legendNeg;
+        document.getElementById('solv-pos-title').textContent = t.solvPosTitle;
+        document.getElementById('solv-risk-title').textContent = t.solvRiskTitle;
+        document.getElementById('src-title').textContent = t.srcTitle;
+        document.getElementById('langZhBtn').classList.toggle('active', state.lang === 'zh');
+        document.getElementById('langEnBtn').classList.toggle('active', state.lang === 'en');
+        syncChartVisibility();
+      }
+
+      function renderAll() {
+        syncStaticTexts();
+        renderKPIs();
+        renderChart();
+        renderTable();
+      }
+
+      // =======================================================================
+      // 9. EVENTS & QUICK JUMP
+      // =======================================================================
+      function initEvents() {
+        // Theme & Language
+        document.getElementById('appbarThemeBtn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark', false));
+
+        document.getElementById('langZhBtn').addEventListener('click', () => {
+          state.lang = 'zh'; state.unit = 'cn';
+          document.getElementById('btn-unit-cn').classList.add('active');
+          document.getElementById('btn-unit-usd').classList.remove('active');
+          renderAll();
+        });
+        document.getElementById('langEnBtn').addEventListener('click', () => {
+          state.lang = 'en'; state.unit = 'usd';
+          document.getElementById('btn-unit-usd').classList.add('active');
+          document.getElementById('btn-unit-cn').classList.remove('active');
+          renderAll();
+        });
+
+        // Unit & YoY toggles
+        document.getElementById('btn-unit-cn').addEventListener('click', () => {
+          state.unit = 'cn';
+          document.getElementById('btn-unit-cn').classList.add('active');
+          document.getElementById('btn-unit-usd').classList.remove('active');
+          renderAll();
+        });
+        document.getElementById('btn-unit-usd').addEventListener('click', () => {
+          state.unit = 'usd';
+          document.getElementById('btn-unit-usd').classList.add('active');
+          document.getElementById('btn-unit-cn').classList.remove('active');
+          renderAll();
+        });
+        document.getElementById('btn-yoy-on').addEventListener('click', () => {
+          state.showYoY = true;
+          document.getElementById('btn-yoy-on').classList.add('active');
+          document.getElementById('btn-yoy-off').classList.remove('active');
+          renderAll();
+        });
+        document.getElementById('btn-yoy-off').addEventListener('click', () => {
+          state.showYoY = false;
+          document.getElementById('btn-yoy-off').classList.add('active');
+          document.getElementById('btn-yoy-on').classList.remove('active');
+          renderAll();
+        });
+
+        // Chart controls
+        document.getElementById('chart-type-combo').addEventListener('click', () => {
+          state.chartType = 'combo';
+          document.getElementById('chart-type-combo').classList.add('active');
+          document.getElementById('chart-type-line').classList.remove('active');
+          renderChart();
+        });
+        document.getElementById('chart-type-line').addEventListener('click', () => {
+          state.chartType = 'line';
+          document.getElementById('chart-type-line').classList.add('active');
+          document.getElementById('chart-type-combo').classList.remove('active');
+          renderChart();
+        });
+        [9, 6, 4].forEach(n => {
+          document.getElementById(`range-${n}`).addEventListener('click', () => {
+            state.rangeCount = n;
+            [9, 6, 4].forEach(x => document.getElementById(`range-${x}`).classList.toggle('active', x === n));
+            renderAll();
+          });
+        });
+        document.getElementById('btn-toggle-chart').addEventListener('click', () => {
+          state.chartExpanded = !state.chartExpanded;
+          syncChartVisibility();
+        });
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ids = PRESETS[btn.dataset.preset];
+            if (!ids) return;
+            state.selectedId = ids[0];
+            state.compareIds = ids.slice(1);
+            renderAll();
+          });
+        });
+        document.getElementById('btn-clear-compare').addEventListener('click', () => {
+          state.compareIds = [];
+          renderAll();
+        });
+
+        // Clickable KPI Cards
+        const bindKpi = (elId, primaryId, compareList = []) => {
+          const el = document.getElementById(elId);
+          const trigger = () => {
+            state.selectedId = primaryId;
+            state.compareIds = [...compareList];
+            if (!state.chartExpanded) { state.chartExpanded = true; syncChartVisibility(); }
+            renderAll();
+          };
+          el.addEventListener('click', trigger);
+          el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
+        };
+        bindKpi('kpi-card-rev', 'total_rev');
+        bindKpi('kpi-card-margin', 'net_income');
+        bindKpi('kpi-card-sga', 'sga');
+        bindKpi('kpi-card-debt-cf', 'total_liab', ['op_cf']);
+
+        // Table tabs, search, expand
+        document.querySelectorAll('#category-tabs .mui-seg-btn').forEach(tab => {
+          tab.addEventListener('click', () => {
+            state.category = tab.dataset.cat;
+            document.querySelectorAll('#category-tabs .mui-seg-btn').forEach(x => x.classList.remove('active'));
+            tab.classList.add('active');
+            renderTable();
+          });
+        });
+        document.getElementById('search-input').addEventListener('input', e => {
+          state.search = e.target.value;
+          renderTable();
+        });
+        document.getElementById('btn-expand-all').addEventListener('click', () => {
+          const parentIds = ROWS.filter(r => r.hasChildren).map(r => r.id);
+          if (state.collapsedGroups.size > 0) state.collapsedGroups.clear();
+          else parentIds.forEach(id => state.collapsedGroups.add(id));
+          syncStaticTexts();
+          renderTable();
+        });
+
+        // Quick Jump ⌘K Popover (jumps to chapters OR selects any line item!)
+        const jumpInput = document.getElementById('quickJumpInput');
+        const jumpPop = document.getElementById('quickJumpPopover');
+        function renderJump(q) {
+          const kw = (q || '').trim().toLowerCase();
+          const t = I18N[state.lang];
+          const secItems = t.toc.map((title, idx) => ({
+            type: 'sec', id: `sec-0${idx}`, title: `0${idx} ${title}`, sub: state.lang === 'zh' ? '跳转章节' : 'Jump to section'
+          }));
+          const rowItems = ROWS.map(r => ({
+            type: 'row', id: r.id, title: getRowLabel(r), sub: `2026/Q3: ${formatValue(r.values[8])} (${formatYoY(r.yoy[8])})`
+          }));
+          const all = [...secItems, ...rowItems].filter(item => !kw || (item.title + ' ' + item.sub).toLowerCase().includes(kw)).slice(0, 10);
+          jumpPop.innerHTML = all.length
+            ? all.map(it => `<button type="button" class="quick-jump-item" data-jtype="${it.type}" data-jid="${it.id}"><span class="quick-jump-item-title">${it.title}</span><span class="quick-jump-item-sub mono">${it.sub}</span></button>`).join('')
+            : `<div style="padding:10px;font-size:0.78rem;color:var(--text-muted);">${t.noMatch}</div>`;
+          jumpPop.classList.add('open');
+        }
+        jumpInput.addEventListener('focus', () => renderJump(jumpInput.value));
+        jumpInput.addEventListener('input', () => renderJump(jumpInput.value));
+        jumpPop.addEventListener('click', e => {
+          const btn = e.target.closest('.quick-jump-item');
+          if (!btn) return;
+          const jtype = btn.getAttribute('data-jtype');
+          const jid = btn.getAttribute('data-jid');
+          if (jtype === 'sec') {
+            const el = document.getElementById(jid);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            state.selectedId = jid;
+            state.compareIds = [];
+            renderAll();
+            document.getElementById('sec-01').scrollIntoView({ behavior: 'smooth' });
+          }
+          jumpPop.classList.remove('open');
+        });
+        document.addEventListener('click', e => {
+          if (!e.target.closest('.quick-search-wrap')) jumpPop.classList.remove('open');
+        });
+        document.addEventListener('keydown', e => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); jumpInput.focus(); }
+          else if (e.key === 'Escape') { jumpPop.classList.remove('open'); }
+        });
+
+        // Export CSV & Print
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const headers = ['Statement', 'Line Item (ZH)', 'Line Item (EN)', ...QUARTERS.flatMap(q => [`${q} ($M)`, `${q} YoY (%)`])];
+          const lines = [headers.join(',')];
+          ROWS.forEach(r => {
+            lines.push([
+              `"${r.statement === 'balance' ? 'Balance Sheet' : r.statement === 'cashflow' ? 'Cash Flow' : 'Income Statement'}"`,
+              `"${r.zh}"`, `"${r.en}"`,
+              ...QUARTERS.flatMap((_, i) => [r.values[i] !== null ? r.values[i] : '', r.yoy[i] !== null ? r.yoy[i] : ''])
+            ].join(','));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'roblox_rblx_financials_liabilities_cashflow.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(I18N[state.lang].exportToast);
+        });
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+          const doc = document.documentElement;
+          const pct = Math.min(100, Math.max(0, ((window.scrollY || doc.scrollTop || 0) / Math.max(1, doc.scrollHeight - window.innerHeight)) * 100));
+          document.getElementById('readingProgressBar').style.width = pct + '%';
+        }, { passive: true });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          const saved = localStorage.getItem('rblx_mui_theme_v1');
+          if (saved === 'dark' || saved === 'light') state.theme = saved;
+        } catch (e) {}
+        applyTheme(state.theme, true);
+        initEvents();
+        wireChartTooltip();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
