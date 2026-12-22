@@ -12012,6 +12012,52 @@ html[data-inspira-theme="dark"] #lang-toggle.inspira-lang-btn:hover,
   .inspira-header > .header-right { gap: 5px !important; }
 }
 
+
+/* Business Brief Card (PRICING · CUSTOMERS · PEERS) */
+.td-biz-brief {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15, 25, 36, 0.04);
+}
+.td-biz-brief-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent, #0073E6);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.td-biz-brief-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--fg);
+  margin: 0 0 12px 0;
+  line-height: 1.35;
+}
+.td-biz-brief-grid {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  row-gap: 10px;
+  column-gap: 14px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.td-biz-brief-k {
+  color: var(--fg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.td-biz-brief-v {
+  color: var(--fg);
+}
+.td-biz-brief-v strong {
+  font-weight: 700;
+  color: var(--fg);
+}
+
 </style>
 
 </head>
@@ -12201,6 +12247,69 @@ const ENTITY_META = {
   'biz-whatsapp':   { tag: '商业消息', stats: [['Q3 其他收入','$1.1B'], ['同比增速','+59%'], ['核心产品','CTWA / API']], execs: ['exec-cox', 'exec-olivan'] },
   'biz-ads':        { tag: 'AI 广告引擎', stats: [['FY25 广告','$196.2B'], ['营收占比','97.6%'], ['Q3 均价','+14% YoY']], execs: ['exec-olivan', 'exec-susan'] },
   'biz-llama':      { tag: '开源大模型', stats: [['Meta AI','1B+ MAU'], ['战略路线','开源权重'], ['核心实验室','Superintelligence']], execs: ['exec-wang', 'exec-zuck'] }
+};
+
+const META_BIZ_BRIEF = {
+  mtia: {
+    what: 'Meta 自研定制 AI 推理与推荐排序 ASIC 芯片矩阵（MTIA 300/400/450/500），联合博通定制并与台积电 3nm/CoWoS 及 SK 海力士 HBM 深度绑定，承担广告排序、推荐系统与生成式 AI 推理负载。',
+    pricing: '纯内部自用、不对外零售；核心经济账是 TCO 降本——通过定制硅片将大规模推荐与推理单卡成本较外购通用 GPU 降低约 40%，直接改善 82% 毛利率的可持续性。',
+    customers: 'Meta 内部 Family of Apps（Facebook/Instagram/Reels）推荐与广告排序集群，以及 2027 年切入 Meta Superintelligence Labs（Llama 推理）的内部算力团队。',
+    peers: '<strong>vs Google TPU / AWS Trainium / NVIDIA GPU：</strong>起步晚于谷歌 TPU，暂未全面替代英伟达做万卡级前沿模型预训练，但凭借博通 CEO 陈福阳坐镇董事会与 24 个月迭代 4 代的节奏，在推荐排序与推理降本上追赶极快。'
+  },
+  datacenter: {
+    what: 'Meta 全球 GW 级 AI 超算数据中心网络，核心包括 1GW Prometheus 与 5GW Hyperion 液冷超级集群，承载 Llama 预训练、GEM 广告大模型与全球 36.4 亿日活实时推理。',
+    pricing: '重资产 CapEx 投入模式（FY25 $72.2B，FY26E 上调至 $135–145B），不对外售卖公有云 IaaS，而是通过提升广告转化率（ROAS）与 AI 助手渗透率在广告端间接回收投资。',
+    customers: '完全服务于 Meta 内部产品矩阵（FoA 广告推荐、Meta AI 助手、Llama 研发与 Reality Labs 空间计算后台），是公司最底层的算力护城河。',
+    peers: '<strong>vs AWS / Azure / Google Cloud：</strong>三大公有云靠对外出租算力直接创收，而 Meta 将 100% GW 级算力自用化，省去多租户云平台开销，但也意味着折旧压力全部由自有广告利润承担。'
+  },
+  glasses: {
+    what: 'Meta 联合 EssilorLuxottica 打造的消费级 AI 智能眼镜系列，涵盖 Ray-Ban Meta Gen 2、搭载单目微显示与 sEMG 肌电神经腕带的 Meta Ray-Ban Display 以及全息 AR 原型 Orion。',
+    pricing: '走“主流消费电子走量 + 高端技术旗舰”双轨定价：Ray-Ban Meta Gen 2 定价 $379 起（切入大众太阳镜/光学镜价格带），Display 神经腕带套装 $799，以微利或补贴换取下一代个人计算入口。',
+    customers: '追求时尚外观与第一视角拍摄的年轻消费者、高频使用多模态实时语音/视觉 AI 助手的早期科技用户，以及欧美连锁眼镜门店的配镜刚需人群。',
+    peers: '<strong>vs Apple Vision Pro / Google Android XR / Snap Spectacles：</strong>相比笨重且高价（$3,499）的头显，Ray-Ban Meta 率先跑通“全天候轻量化佩戴 + 时尚品牌渠道 + 实时 Meta AI”，成为全球首个千万级潜力的 AI 眼镜爆款。'
+  },
+  quest: {
+    what: '全球市占率第一的消费级 VR/MR 一体机硬件与 Horizon OS 空间操作系统，包含 Quest 3 与亲民版 Quest 3S，覆盖沉浸式游戏、MR 混合现实办公与社交元宇宙场景。',
+    pricing: '硬件采用激进补贴定价（Quest 3S $299 起、Quest 3 $499 起），以接近成本价换取装机量，并通过 Horizon Store 应用抽成（30%）与第三方 OEM 授权（华硕/联想）构建生态。',
+    customers: '主机与 PC VR 游戏玩家、健身与沉浸影音爱好者、企业级培训/设计客户，以及探索空间计算应用的独立开发者群体。',
+    peers: '<strong>vs Apple Vision Pro / Sony PS VR2 / Pico：</strong>硬件性价比与内容库遥遥领先，但 Reality Labs FY25 仍录得 $19.2B 营业亏损（FY27 指引收窄至 ~$15B），商业化变现周期远长于预期。'
+  },
+  network: {
+    what: '基于 Open Compute Project (OCP) 开源标准的全球数据中心网络与跨洋海底光缆，涵盖 Minipack3 800G 白盒交换机、分布式调度以太网（DSF）及康宁高密度光纤骨干网。',
+    pricing: '通过开源白盒硬件设计 + 标准化以太网（打破专有 InfiniBand 溢价）大幅压低每 Gbps 组网成本，把网络基础设施转化为高性价比的规模壁垒。',
+    customers: '连接 Meta 全球数十座超算园区、AI 万卡 GPU 集群内部东西向互联，以及遍布全球的边缘 PoP 节点，保障 36.4 亿日活用户的毫秒级视频与消息体验。',
+    peers: '<strong>vs NVIDIA InfiniBand / 思科专有交换机：</strong>Meta 是全球最激进的“开源以太网替代封闭互联”旗手，联合 Arista 与博通将 800G/1.6T 以太网推向万卡级 AI 训练，避免被单一网络巨头锁定。'
+  },
+  facebook: {
+    what: '全球规模最大的实名与兴趣社交平台（融合 Feed 信息流、Reels 短视频、Groups 兴趣社群与 Marketplace 本地交易），是 Family of Apps 36.4 亿日活的基石与现金牛底座。',
+    pricing: '对全球用户 100% 免费使用；商业化完全依赖信息流与 Reels 效果广告竞价，以及 Marketplace 本地商家与创作者生态带来的间接变现。',
+    customers: '覆盖全球各年龄层的数十亿个人用户、本地社区与二手交易人群，以及依赖精准人群触达的全球中小商家（SME）与跨国消费品牌。',
+    peers: '<strong>vs TikTok / YouTube / X：</strong>凭借统一 AI 推荐引擎将 Reels 时长推至新高，用户粘性与单用户变现（Q3 26 ARPP $17.72，+23%）远超传统社交对手，在成熟市场与新兴市场均具极强留存壁垒。'
+  },
+  instagram: {
+    what: '全球最具影响力的视觉社交、短视频与创作者经济平台，集 Stories 限时动态、IG Reels、私信（DM）病毒分享与 Threads 实时文字社区于一体。',
+    pricing: '免费面向用户与创作者开放；广告侧享有 Meta 体系内最高的 CPM 品牌溢价与电商转化单价，同时结合 Advantage+ Shopping 直接承接 DTC 品牌闭环成交。',
+    customers: '全球 Z 世代与千禧一代高消费力人群、时尚/美妆/消费品头部与长尾创作者，以及追求高 ROI 种草与即时转化的 DTC 电商与奢侈品牌。',
+    peers: '<strong>vs TikTok / Snapchat / Pinterest：</strong>在北美与欧洲市场兼具“短视频娱乐 + 熟人私信社交 + 品牌主页”三重心智，随着 Threads 快速起量，进一步补齐实时公共讨论短板。'
+  },
+  whatsapp: {
+    what: '全球渗透率最高的端到端加密即时通讯底座，正从免费聊天工具全面进化为“Click-to-WhatsApp 导流广告 + 付费商业消息 API + Business AI 客服代理”的第二增长曲线。',
+    pricing: '个人聊天永久免费无弹窗干扰；向企业按会话/模板消息收取商业 API 费用，叠加 Click-to-WhatsApp 导流广告与未来 Business AI 代理增值服务（推动 Q3 26 FoA 其他营收暴增 +59% 至 $1.1B）。',
+    customers: '拉美、印度、东南亚与欧洲的数十亿高频刚需通讯用户，以及全球海量中小型服务业商家、金融机构与跨境电商客服团队。',
+    peers: '<strong>vs 微信 (WeChat) / Telegram / iMessage：</strong>在海外市场拥有媲美微信的国民级渗透率，当前商业化率仍处于早期低位，是 Meta 未来 5 年最具确定性的百亿美元级增量金矿。'
+  },
+  ads: {
+    what: 'Meta 核心变现引擎（FY25 营收 $196.18B，占集团 97.6%），以 GEM & Andromeda 基础大模型、Advantage+ 全自动投放、GenAI 创意生成与 Conversions API (CAPI) 归因构成完整闭环。',
+    pricing: '全球实时竞价拍卖（CPC / CPM / oCPM 按转化出价）；AI 算力投入直接推高广告展示量（Q3 26 +10%）与平均单价（+14%），赋予 Meta 极强的抗通胀自由定价权。',
+    customers: '超过 1,000 万家活跃广告主，高度分散于全球长尾中小电商（SME）、游戏应用开发者、本地服务商与大型品牌广告主（无单一客户依赖）。',
+    peers: '<strong>vs Google Search Ads / Amazon Ads / TikTok Ads：</strong>Google 垄断“主动搜索意图”，Meta 垄断“AI 兴趣发现与主动种草”；凭借 82.0% 毛利率与 CAPI 走出 iOS ATT 阴影，ROI 表现稳居全球效果广告第一梯队。'
+  },
+  llama: {
+    what: '由 Meta Superintelligence Labs 主导的开源前沿多模态大模型家族与 10 亿+ 月活的 Meta AI 智能助手，全面嵌入 FB/IG/WhatsApp/Ray-Ban 眼镜，并开放权重构建开发者生态。',
+    pricing: '模型权重免费开源（超大型云厂商需遵循商业授权条款），不靠 API Token 差价赚钱，而是通过“开源商品化底层模型”削弱闭源对手溢价，同时靠 AI 助手和广告推荐间接收益。',
+    customers: '全球数百万开源 AI 开发者、云厂商（AWS/Azure/GCP/Oracle）、企业私有化部署客户，以及在社交 App 与智能眼镜中日常调用 Meta AI 的十亿级终端用户。',
+    peers: '<strong>vs OpenAI GPT / Google Gemini / Anthropic Claude：</strong>不与对手拼单薄的 C 端 $20 订阅费，而是以 36.4 亿日活零成本分发入口 + 开源生态号召力 + $135–145B 算力豪赌，守住 AI 时代操作系统级主动权。'
+  }
 };
 
 const APPLE_TEARDOWN_PRODUCTS = [
@@ -13546,6 +13655,20 @@ class GoogleStackScene {
       </div>
 
       <div class="td-detail-right">
+        ${(() => {
+          const b = META_BIZ_BRIEF[prod.id];
+          if (!b) return '';
+          return `<div class="td-biz-brief" id="tdBizBriefCard">
+            <div class="td-biz-brief-kicker">PRICING · CUSTOMERS · PEERS</div>
+            <h3 class="td-biz-brief-title">${esc(prod.name)} — 定价策略与行业对比</h3>
+            <div class="td-biz-brief-grid">
+              <div class="td-biz-brief-k">业务做什么</div><div class="td-biz-brief-v">${b.what}</div>
+              <div class="td-biz-brief-k">定价策略</div><div class="td-biz-brief-v">${b.pricing}</div>
+              <div class="td-biz-brief-k">卖给哪些人</div><div class="td-biz-brief-v">${b.customers}</div>
+              <div class="td-biz-brief-k">行业对比</div><div class="td-biz-brief-v">${b.peers}</div>
+            </div>
+          </div>`;
+        })()}
         <div class="td-eco-chart-card" id="tdEcoChartCard" data-prod-id="${prod.id}">
           <div class="td-eco-toolbar">
             <div class="td-eco-head">
@@ -14405,7 +14528,7 @@ function entityDetailHTML(c) {
   const AB_STATE = {
     chartMode: 'rev',
     auditFilter: 'all',
-    bfFilter: 'all',
+    bfFilter: 'unchecked',
     bfExpanded: new Set(),
     bfItems: [
       { id:1, g:'model', q:'这门生意是否易于理解？', h:'能力圈检验 · 能否用三句话讲清未来 10 年商业逻辑', pass:true, flag:false, note:'“全球 36.4 亿日活社交图谱 + Advantage+ AI 全自动广告竞价引擎 + WhatsApp 商业消息与 AI 眼镜新入口”商业闭环极其清晰。' },
@@ -14621,7 +14744,7 @@ function entityDetailHTML(c) {
       <div class="ab-bf-prog-track"><div class="ab-bf-prog-fill" style="width:${Math.round((passed/24)*100)}%"></div></div>
       <div class="ab-bf-filters">
         <button type="button" class="ab-bf-fbtn${f==='all'?' active':''}" data-bf-filter="all">全部 24 条</button>
-        <button type="button" class="ab-bf-fbtn${f==='unchecked'?' active':''}" data-bf-filter="unchecked">未勾选</button>
+        <button type="button" class="ab-bf-fbtn${f==='unchecked'?' active':''}" data-bf-filter="unchecked">未勾选 (${24 - passed})</button>
         <button type="button" class="ab-bf-fbtn${f==='model'?' active':''}" data-bf-filter="model">商业模式 (1–9)</button>
         <button type="button" class="ab-bf-fbtn${f==='mgmt'?' active':''}" data-bf-filter="mgmt">管理层 (10–18)</button>
         <button type="button" class="ab-bf-fbtn${f==='fin'?' active':''}" data-bf-filter="fin">财务状况 (19–24)</button>
